@@ -19,7 +19,7 @@ git-ignored by convention; set the variable to keep sweeps elsewhere).
    v18_si18	{"particles.terminal_velocity": 0.18, "path_splitter.split_interval": 18}
    ```
 
-   Anything not overridden comes from `model_spec.yaml` *as it is on disk
+   Anything not overridden comes from `legacy_model_spec.yaml` *as it is on disk
    when the run starts*, so edit the spec only when no queued run still
    depends on the old values.
 

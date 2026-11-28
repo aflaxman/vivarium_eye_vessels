@@ -19,7 +19,7 @@ from vivarium_eye_vessels.vnv import calibrate, metrics, simulation
 
 SPEC = (
     Path(__file__).resolve().parents[2]
-    / "src/vivarium_eye_vessels/model_specifications/model_spec.yaml"
+    / "src/vivarium_eye_vessels/model_specifications/legacy_model_spec.yaml"
 )
 
 

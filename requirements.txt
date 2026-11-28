@@ -1,24 +1,3 @@
-# Core simulation requirements (modern vivarium suite)
-vivarium>=4.1.0
-click
-loguru
-matplotlib
-numpy
-pandas
-pygame
-pyyaml
-scikit-image
-scipy
-# Development tools
-pytest
-black
-isort
-jupyterlab
-matplotlib
-scikit-learn
-pdbpp
-# GBD artifact/cluster tooling (unused by this sim; install via `pip install -e .[data]`)
-# gbd_mapping>=4.1.2
-# vivarium_public_health>=6.0.0
-# vivarium_inputs[data]>=5.2.2
-# vivarium_cluster_tools>=2.1.1
+# Development environment: the package itself, editable, with its test, lint and
+# visualizer extras. setup.py holds the one list of dependencies.
+-e .[dev]

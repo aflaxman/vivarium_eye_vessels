@@ -1,0 +1,432 @@
+components:
+    vivarium_eye_vessels.components:
+        - particles.Particle3D()
+        - particles.PathFreezer()
+        - particles.PathExtinction()
+        - particles.PathSplitter()
+        - particles.PathAnastomosis()
+        - flow.FlowRemodeler()
+        - plexus.PlexusLayers()
+        # - particles.PathDLA()
+        - boundaries.EllipsoidContainment()
+        - boundaries.CylinderExclusion()
+        - boundaries.PointRepulsion()
+        - boundaries.ArcadeGuidance()
+        - boundaries.FrozenRepulsion()
+        - boundaries.PerfusionDemand()
+        - boundaries.CapillaryBed()
+        - boundaries.DevelopmentalWave()
+        - visualizer.ParticleVisualizer3D()
+        - observers.SaveParticles()
+
+configuration:
+    randomness:
+        random_seed: 123456
+    time:
+        start:
+            year: 2025
+            month: 1
+            day: 1
+        end:
+            year: 2025
+            month: 9
+            day: 1
+        step_size: .05 # Days
+    population:
+        population_size: 500
+
+    # Base particle configuration
+    particles:
+        overall_max_velocity_change: 0.2
+        initial_velocity_range: [-0.2, 0.2]
+        terminal_velocity: 0.18        # Tip speed. The paired-perfusion deficit was the
+                                       # far periphery (59% of unsupplied sites beyond
+                                       # 2.5 from the disc): artery tips died mid-field
+                                       # before the front reached it. Faster tips reach
+                                       # it: 8-seed paired perfusion 0.81 -> 0.90 alone;
+                                       # 0.20 over-fills (FD, junction spacing)
+        initial_circle:
+            center: [1.0, 0.0, 0.0]    # Center of the frozen circle
+            radius: 0.05                # Radius of the circle
+            n_vessels: 6               # Root trunks at the disc (3 artery/vein pairs);
+                                       # more superficial arcades close most of the gap
+                                       # to the HRF density metrics (vnv_calibrate fit)
+        root_radius: 0.016             # Caliber of the root (vein) vessels: 8.2 px
+                                       # diameter at the V&V raster, where HRF's
+                                       # widest 1% of skeleton is 7.5 px. At 0.02
+                                       # a tenth of the superficial skeleton ran
+                                       # wider than 6 px against 4% in real eyes
+                                       # (thick_share); 0.017 with the wider artery
+                                       # roots below read 9%, 0.016 7%. 0.015
+                                       # starves the network (skeleton 3.0%) and
+                                       # thins the arteries back out of the thick
+                                       # class (twenty-fourth pass)
+        artery_caliber_ratio: 0.8      # Artery roots relative to vein roots. The
+                                       # clinical AVR of 0.67 was the wrong target
+                                       # for a raster reading: the HRF artery/vein
+                                       # labels read 0.86 under the harness's
+                                       # conventions, and at 0.67 the artery roots
+                                       # were 5.8 px, below the 6 px thick class,
+                                       # so no artery could ever read thick (1% of
+                                       # thick skeleton vs 23% in real eyes). 0.8
+                                       # reads 0.85 / 21%; 0.75 too thin (0.76 /
+                                       # 7%), 0.85 too thick (0.91 / 32%, pooled
+                                       # thick share 9%) (twenty-fourth pass)
+        noise_persistence_time: 0.0    # OU steering memory (days); 0 = white noise.
+                                       # Healthy tortuosity is already on target; raising
+                                       # this is the DR-like disease dial (tortuosity up,
+                                       # perfusion down) -- see realism roadmap idea 7
+        capillary_radius: 0.00095       # Capillary sprouts (CapillaryBed) ...
+        capillary_noise_factor: 1.0     # ... steer with this multiple of the random kick
+                                        # (twenty-third pass: the meander of real capillaries)
+        noise_caliber_reference: 0.004  # Tips at or below capillary caliber steer freely
+        noise_caliber_exponent: 1.5     # Wider tips hold their heading: random steering
+                                        # is attenuated by (reference/radius)^exponent so
+                                        # the arcades sweep smoothly instead of wandering
+
+    # Path freezing configuration
+    path_freezer:
+        freeze_interval: 2  # Steps between freezing positions
+        radius_taper: 0.998  # Gradual caliber taper along each path
+
+    # Path splitting configuration
+    path_splitter:
+        split_interval: 18     # Steps between checking for splits. 18 (from 15)
+                               # pays back the density the faster tips add:
+                               # fewer, longer segments (FD 1.39 -> 1.37, caliber
+                               # KS 0.09 -> 0.04) at the same paired perfusion
+        split_angle: 60         # Fallback angle when the parent has no caliber
+        split_probability: 0.95  # Split probability at the min_radius caliber floor
+        max_depth: 4
+        murray_exponent: 3.0   # r_parent^k = r_major^k + r_minor^k at bifurcations
+        flow_asymmetry: 0.15   # Minor daughter flow fraction drawn from [0.35, 0.5]
+        min_radius: 0.002      # Caliber floor of the arteriole tree (18 um)
+        capillary_radius: 0.00095  # Capillary sprouts (CapillaryBed) never split
+        caliber_cadence_exponent: 0.75  # Wider tips split less often (vnv_calibrate fit)
+        side_branch_flow: 0.15     # Comb mode: trunks shed side branches carrying
+                                   # ~15% of the flow at near-perpendicular angles
+                                   # (multi-seed caliber-profile fit: thicker teeth
+                                   # fill the 5-7 px band real fundi carry)
+        side_branch_radius: 0.006  # Parents wider than this side-branch instead of
+                                   # splitting dichotomously; 0.006 extends the comb
+                                   # one caliber class down (teeth grow sub-teeth),
+                                   # the structure real mid-vessels show. Robustness
+                                   # note: one of three calibration seeds stalls
+                                   # mid-growth under this -- see the roadmap
+        side_branch_probability: 0.5   # Tooth emission per split round: sets the
+                                       # comb spacing along the arcades. 0.65 packed
+                                       # the faster arcades to 15 px between
+                                       # junctions against HRF's 20.7; 0.5 opens them
+                                       # to 17 px and, with split_interval 18, holds
+                                       # paired perfusion at 0.93 on 8 seeds (0.4
+                                       # starves one seed's artery tree: supply 0.67)
+        type_scaled_comb: true     # Judge the comb threshold on each tree's own
+                                   # caliber scale (arteries: side_branch_radius x
+                                   # artery_caliber_ratio). With one absolute
+                                   # threshold, artery teeth (0.0071) fell out of comb
+                                   # mode after a fifth of the run while vein teeth
+                                   # (0.0106) combed throughout, the vein tree
+                                   # out-sprouted the artery tree 3:1 from the first
+                                   # 100 steps, and the artery tree ended 6x smaller
+                                   # with only 59-64% of the tissue under arterial
+                                   # supply on two of three calibration seeds. Scaled:
+                                   # 76-96% (roadmap seventeenth pass)
+        # Growth-reliability mechanisms (roadmap ninth pass), both OFF: every
+        # configuration that improved the calibration seeds hurt held-out
+        # seeds -- the growth front is near-critical, and these knobs
+        # reshuffle which seeds fill rather than making every seed viable
+        # (docs/vnv/contact_sheet.png tracks held-out reliability)
+        crowding_radius: 0.06   # Neighborhood for the crowding gate
+        max_crowding: 0         # Skip splits at tips with this many frozen
+                                # neighbors (comb teeth exempt); 0 = no gate
+        min_active_tips: 1      # Re-sprout when a tree's front thins below this;
+                                # 1 = legacy re-sprout only at total extinction
+        resprout_established_size: 200  # The tip floor only applies once a tree
+                                        # has this many frozen particles (a real
+                                        # front to lose); early on, few tips is
+                                        # the natural state
+        continuation_keeps_path: true   # At a split the continuing daughter keeps
+                                        # its parent's path_id, so its own fresh
+                                        # trail stays exempt from repulsion. Legacy
+                                        # relabeling killed root arcades at their
+                                        # first split and was the seed lottery:
+                                        # with it fixed, every calibration and
+                                        # held-out seed reaches full perfusion
+                                        # (roadmap thirteenth pass)
+
+    path_extinction:
+        force_threshold: 2.0  # Headroom over the stacked steering forces (perfusion
+                              # pull, plexus layering, planar crowding repulsion) so
+                              # tips survive long enough to colonize their layer
+
+    # Flow-based remodeling: Poiseuille flow on the frozen graph, then prune
+    # low-shear terminal segments and drift calibers toward the median shear
+    # (see docs/poiseuille_flow.md)
+    flow_remodeler:
+        remodel_interval: 25
+        start_time: '2025-01-08'   # Let the arcades establish before pruning begins
+        artery_pressure: 1.0
+        vein_pressure: -1.0
+        tissue_pressure: 0.0
+        leak_fraction: 0.01        # Per-node tissue leak vs. median segment conductance
+        shear_threshold_fraction: 0.65  # Prune terminal segments below this x median shear
+        prune_grace_days: 0.0      # Spare terminals younger than this from pruning. OFF:
+                                   # pruning also declutters -- spared dead-end stubs
+                                   # stay as repulsion sources that choke the tips, so
+                                   # 5-10 days rescues seed 7 (168 -> 80) but halves
+                                   # the fit seed's network (51 -> 122); 2.5 days is
+                                   # worse on every seed (roadmap eleventh pass)
+        adaptation_rate: 0.05      # Caliber drift toward the median-shear radius
+                                   # (vnv_calibrate composition fit: lower rate keeps
+                                   # adaptation from hollowing out the mid calibers)
+        min_radius: 0.001
+        max_radius: 0.02
+        capillary_radius: 0.001    # Capillary sprouts (below the adaptation floor)
+                                   # stay outside the flow solve: a bed confined to
+                                   # the macula is otherwise a local sink that steals
+                                   # flow from every other branch (arteriole pruning
+                                   # up a quarter, seed 7's macula emptied). At 0.002
+                                   # the cutoff also dropped arterioles adaptation had
+                                   # thinned to the floor and the baseline network
+                                   # shrank by a third (spec seed 25 -> 218)
+        max_adapted_radius: 0.003  # Shear-driven thickening saturates at the caliber
+                                   # of a precapillary arteriole/venule (1.5 px at the
+                                   # V&V raster scale); guards the anastomosis-shortcut
+                                   # runaway that promoted curly capillary paths to fat
+                                   # vessels. The adaptation median is set by the
+                                   # deep-plexus capillaries, so nearly every
+                                   # superficial segment reads as high-shear and is
+                                   # ground up to this cap: at 0.006 half the
+                                   # superficial length sat at 3 px where a real eye's
+                                   # finest fundus-visible vessels are 1-2 px
+                                   # (roadmap sixteenth pass; 3-seed mean 165 -> 27)
+        adaptation_deadband: 2.0   # Segments within 2x of their tree's median shear
+                                   # keep their born caliber instead of being ground
+                                   # toward the cap (multi-seed caliber-profile fit)
+        balanced_arterial_inflow: false  # Split total arterial inflow equally across
+                                         # the artery roots (current sources) so no
+                                         # arcade can starve its siblings. Physically
+                                         # right (unit-tested) but off by default:
+                                         # multi-seed evaluation shows it feeds flow
+                                         # into stalled fragments on collapse-prone
+                                         # seeds, worsening their score
+
+    # Stratified plexuses: superficial arcades, capillary-only deeper layers
+    # connected by diving vessels
+    plexus_layers:
+        layer_z: [0.04, 0.0, -0.04]  # Superficial, intermediate, deep z-planes
+        spring_constant: 6.0         # z-pull toward a vessel's own plexus plane
+        damping: 5.0                 # Damps vertical oscillation around the plane
+        max_force: 0.3               # Cap the pull below the extinction threshold
+        dive_radius: 0.003           # Only capillary-caliber tips dive deeper. Tips of
+                                     # 0.003-0.004 (1.5-2 px) are precapillary
+                                     # arterioles and venules, which real fundi show in
+                                     # the superficial plexus; keeping them there lifts
+                                     # superficial skeleton density 2.7% -> 3.1% (HRF
+                                     # 3.7%) without hurting perfusion (multi-seed fit
+                                     # with the adaptation cap, mean 27 -> 22)
+        min_dive_radius: 0.00095     # Capillary sprouts stay in their own layer's bed
+        arrival_caliber: 0.0009      # A diver becomes a capillary on reaching its plane:
+                                     # the intermediate and deep plexuses are capillary
+                                     # beds hung from vertical connectors, not arteriole
+                                     # trees (twenty-second pass)
+        plane_tolerance: 0.01
+        type_scaled_dive: true       # Artery tips dive at 0.67x the vein dive caliber
+                                     # (clinical AVR), else the artery tree bleeds
+                                     # tips into the deep beds (arterial supply 0.58)
+        dive_probability: 0.04       # Per-step chance an eligible tip dives. Kept at
+                                     # 0.04 when divers became capillaries: halving it
+                                     # (each dive now costs the arteriole tree a tip
+                                     # for good) left thin tips splitting superficially
+                                     # and the deep bed thinner; with the type-scaled
+                                     # dive caliber, 0.04 reads DVC 72 um / 11.5 mm/mm2
+                                     # against 62 / 13.7 at 0.02 (twenty-second pass)
+
+    # Anastomosis: capillary tips fuse onto the other tree, closing the loops
+    path_anastomosis:
+        capture_radius: 0.035     # Tip-to-target distance that triggers fusion
+                                  # (vnv_calibrate composition fit)
+        max_tip_radius: 0.004     # Only capillary-caliber tips anastomose
+        max_target_radius: 0.004  # And only onto capillary-caliber segments
+        probability: 0.5          # Per-step fusion probability once in range
+        capillary_radius: 0.00095 # Precapillary tips do not end in the capillary bed;
+                                  # only capillary sprouts fuse onto capillaries
+        capillary_any_tree: false # Fusion onto either tree's capillaries was tried
+                                  # (twenty-second pass): sprouts closed onto their
+                                  # neighbours at once and the beds thinned to half
+                                  # (140 um / 4.7 mm/mm2), even with a three-particle
+                                  # trail required first. Opposite-tree fusion keeps
+                                  # sprouts travelling until they meet the other tree
+        min_path_particles: 0
+
+    # Hypoxia-driven growth: space-colonization attraction toward unperfused tissue
+    perfusion_demand:
+        site_spacing: 0.1        # Lattice spacing of tissue demand sites
+        perfusion_radius: 0.15   # Tissue within this distance of a vessel is perfused
+        influence_radius: 2.0    # Hypoxic sites recruit growth tips within this distance
+        magnitude: 0.35          # Attraction strength, below the extinction threshold
+                                 # (vnv_calibrate fit)
+        min_radius: 0.00095      # Capillary sprouts do not count as perfusing a site:
+                                 # they carry blood only when an arteriole feeds them.
+                                 # Counting them let the bed satisfy the coarse demand
+                                 # and the macula's arterioles thinned to a third
+        survival_factor: 1.0     # Hypoxia as a survival signal: tips within
+                                 # perfusion_radius of unserved tissue tolerate this
+                                 # multiple of the extinction force threshold. OFF:
+                                 # every factor 1.5-3 rescues seed 7 (168 -> 67) but
+                                 # collapses seed 909 (125 -> 884, perfusion 0.47);
+                                 # see the roadmap's twelfth pass
+
+    # The capillary plexus (roadmap twenty-first pass): capillary-scale
+    # hypoxia in a disk around the fovea sprouts 9 um tips from the vessel
+    # walls, pulls them toward the tissue they serve and stops them when it
+    # is served; loops close by anastomosis and dead ends are pruned. The
+    # fundus cannot see them; the OCTA window (ROSE-1) measures them
+    capillary_bed:
+        enabled: true
+        region_radius: 0.0        # the whole field (twenty-second pass; 0.6 was the
+                                  # macular window while the bed was superficial-only)
+        site_spacing: [0.02, 0.10, 0.02]        # 90 um lattices in the superficial and deep
+        perfusion_radius: [0.02, 0.10, 0.02]    # beds, a sparse intermediate one. With the
+                                                # chord-drawing bug fixed (twenty-third pass)
+                                                # the beds read about half as dense as they
+                                                # had appeared: 0.02 gives 71 um / 9.5 mm/mm2
+                                                # superficially (ROSE 78 / 9.3) and 77 / 8.9
+                                                # in the DVC slab (74 / 9.4) on eight seeds;
+                                                # 0.04 read 125 / 4.9 and 163 / 4.2
+        influence_radius: 0.08
+        magnitude: 0.5
+        capillary_radius: 0.0009  # 8 um caliber, strictly below the remodeler's
+                                  # adaptation floor (0.001) so caliber alone tells a
+                                  # capillary sprout from a thinned arteriole
+        sprout_interval: 5
+        sprout_range: 0.05        # a site recruits a sprout from a wall within 225 um
+        max_sprouts: 400          # per round over the whole field (40 served the macula)
+        survival_factor: 3.0
+        starve_radius: 0.04
+        regression_days: 2.5      # a stopped sprout that closed no loop unwinds after this
+
+    # Closed-loop growth front (roadmap tenth pass): demand is exposed as an
+    # expanding wave from the disc that advances only while the tissue behind
+    # it is served, and a held front re-sprouts the stalled tree next to the
+    # unserved sites. First mechanism to improve every calibration seed at
+    # once (3-seed mean 581 -> 115) and it eliminates the catastrophic
+    # collapse mode on held-out seeds (min perfusion 0.40 -> 0.87)
+    developmental_wave:
+        enabled: true
+        start_radius: 0.15
+        wave_speed: 0.006        # Advance per step while the tissue behind is served
+        lookahead: 0.25          # Demand visible this far beyond the front
+        advance_threshold: 0.85  # Served fraction inside the front required to
+                                 # advance (0.75 outruns weak seeds, 0.95 makes
+                                 # strong seeds wait: swept, 0.85 is the balance)
+        advance_rule: combined   # Any-vessel service; per_type brakes healthy
+                                 # seeds on the artery tree's ~0.85 mid-field
+                                 # service ceiling
+        hold_resprout_steps: 15  # Held steps before targeted re-sprouting
+        resprout_count: 2        # Sprouts per stalled tree per trigger
+        gate_caliber_max: 0.006  # Tips wider than this (the arcade class, 3 px)
+                                 # see the whole hypoxic field; narrower tips only
+                                 # what the front exposes. A gated trunk that has
+                                 # caught up with the front feels no forward pull,
+                                 # only the sideways pull of the exposed sites
+                                 # beside it, and rides along the front: loops
+                                 # concentric with the disc (roadmap nineteenth
+                                 # pass; radial alignment 0.58 -> 0.75, reach 171
+                                 # -> 268 px). 0 gates every tip -- it scored
+                                 # better under the objective that could not see
+                                 # arcade geometry; 0.008 exempts too few tips
+
+    frozen_repulsion:
+        force_type: hookean
+        spring_constant: 1.5  # Spring constant for Hooke's law (force/distance)
+        interaction_radius: 0.12  # Real arcades carry a branch every ~23 px, so
+                                  # vessels must be allowed to pack that closely;
+                                  # at 0.15 the comb teeth crowd each other into
+                                  # extinction (vnv_calibrate composition fit)
+        delay: 1 # days
+        cross_type_factor: 0.1   # Weak artery-vein repulsion -> interdigitating arcades.
+                                 # 0.1 lets the artery tree reach the tissue the vein
+                                 # tree already holds (artery coverage 0.85 -> 0.88,
+                                 # paired perfusion 0.96 -> 0.98 on eight seeds); 0
+                                 # over-packs the trees (spacing 0.27 mm vs 0.31).
+                                 # Neither makes the trees cross as real ones do
+                                 # (2% of vessel pixels against 6%): crossings need
+                                 # depth, not tolerance (twenty-fourth pass)
+        capillary_radius: 0.00095            # Capillary sprouts (CapillaryBed) ...
+        capillary_interaction_radius: 0.02   # ... are repelled only within 90 um
+
+    path_dla:
+        dla_start_time: '2025-02-01'
+        dla_end_time: '2025-09-01'
+        stickiness: 1.0                   # Probability of sticking when near frozen particle
+        initial_near_radius: 0.04         # Distance for checking proximity to frozen particles
+        final_near_radius: 0.01           # Distance for checking proximity to frozen particles
+
+    ellipsoid_containment:
+        a: 2    # Ellipsoid x semi-major axis
+        b: 2    # Ellipsoid y semi-major axis
+        c: 0.1  # Ellipsoid z semi-major axis
+        force_type: hookean
+        spring_constant: 3
+    
+    # The foveal avascular zone: an exclusion cylinder on the fovea, through
+    # every plexus (the component has no height; the old height key was dead).
+    # Radii are in units of 4.5 mm (vnv.metrics.MM_PER_UNIT). At 0.4 with a
+    # spring of 3 the zone was 1.8 mm wide and porous: 950 frozen particles
+    # inside, a trunk through the fovea (roadmap twentieth pass)
+    cylinder_exclusion:
+        radius: 0.065           # Capillary-free radius, 0.29 mm: the ROSE-1 FAZ
+                                # clear radius (0.29 +/- 0.07). With the capillary
+                                # bed the ring of capillaries forms on this edge
+                                # and the zone reads 0.28 mm; before the bed, 0.05
+                                # was needed because the nearest vessels were
+                                # arterioles stopping 0.1 mm short (twentieth pass)
+        wide_radius: 0.10       # Arterioles and venules stop at 0.45 mm; the
+                                # macula a fundus photograph shows clear is
+                                # 0.53 +/- 0.09 mm (HRF), and the network's own
+                                # voids set the rest. 0.118 scored 47 on 8 seeds
+                                # (one seed collapsed to 140)
+        wide_min_radius: 0.0025 # Tips at or above this caliber are "wide" here:
+                                # above the capillary class (min_radius 0.002)
+        center: [-.05, 0.0, 0.0]  # The fovea (x, y); the axis runs through all layers
+        direction: [0.0, 0.0, 1.0]
+        force_type: hookean
+        spring_constant: 30     # Strong enough to stop a trunk under the arcade
+                                # guidance and hypoxia pulls (0.2 + 0.35) within
+                                # 0.02 units of the boundary
+        
+    point_repulsion:
+        position:
+            x: 1.0
+            y: 0.0
+            z: 0.0
+        force_type: hookean
+        spring_constant: .5  # Spring constant for Hooke's law (force/distance)
+        radius: 0.2  # Interaction radius
+
+    # Astrocyte-template guidance: arcade-caliber tips are pushed away from the
+    # disc so trunks run to the periphery instead of curling along the growth
+    # front (roadmap nineteenth pass)
+    arcade_guidance:
+        magnitude: 0.2      # Radial push on arcade tips, below the hypoxia pull
+                            # (0.35). With the demand gate and root caliber set,
+                            # 8-seed mean 27.3 -> 25.6 -- the same within noise --
+                            # but arterial supply >= 0.95 on every seed where
+                            # three seeds fall to 0.88-0.90 without it; 0.1 loses
+                            # half the gain, 0.3 pushes trunks past the tissue
+                            # (paired perfusion 0.93 on the spec seed)
+        min_radius: 0.006   # The arcade class, same threshold as the demand gate
+
+    visualization:
+        background_color: [0, 0, 0]
+        particle_size: 2
+        rotation_speed: 0.02
+        particle_color: [0, 120, 120]
+        projection_scale: 1000.0
+        fps: 60
+        ellipsoid_color: [150, 0, 150]
+        cylinder_color: [0, 0, 150]
+        ellipsoid_points: 15  # Number of points for wireframe detail
+        screen_height: 800
+        screen_width: 1200

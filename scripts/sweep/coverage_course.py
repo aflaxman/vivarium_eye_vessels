@@ -29,7 +29,7 @@ from vivarium_eye_vessels.vnv import calibrate, simulation
 
 SPEC = (
     Path(__file__).resolve().parents[2]
-    / "src/vivarium_eye_vessels/model_specifications/model_spec.yaml"
+    / "src/vivarium_eye_vessels/model_specifications/legacy_model_spec.yaml"
 )
 SWEEP_DIR = Path(os.environ.get("SWEEP_DIR", "sweep_out"))
 COLUMNS = [

@@ -1,5 +1,13 @@
 include LICENSE
 include README.rst
+include CHANGELOG.rst
+# setup.py reads the supported interpreters from this file
+include python_versions.json
 
-recursive-include src/vivarium_eye_vessels *.py *.yaml *.ipynb
-recursive-include tests *.py *txt *.yaml
+recursive-include src/vivarium_eye_vessels *.py *.yaml
+recursive-include tests *.py
+
+# Regenerated figures and notebooks with embedded outputs are megabytes of the
+# repository that no build or test reads.
+prune docs/vnv
+global-exclude *.ipynb

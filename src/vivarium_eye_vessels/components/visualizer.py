@@ -1,12 +1,22 @@
-import os
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
-import pygame
 from vivarium import Component
 from vivarium.framework.engine import Builder
 from vivarium.framework.event import Event
+
+try:
+    import pygame
+except ModuleNotFoundError as error:
+    raise ModuleNotFoundError(
+        "ParticleVisualizer3D draws with pygame, an optional dependency: "
+        "pip install 'vivarium_eye_vessels[visualizer]'",
+        name=error.name,
+    ) from error
+
+# SDL video drivers that render to memory: no window exists for a user to close.
+HEADLESS_VIDEO_DRIVERS = ("dummy", "offscreen")
 
 
 class ParticleVisualizer3D(Component):
@@ -58,8 +68,9 @@ class ParticleVisualizer3D(Component):
             "anastomosis_id",
         ]
 
-    def setup(self, builder: Builder):
+    def setup(self, builder: Builder) -> None:
         pygame.init()
+        self.window_closed = False
 
         self.config = builder.configuration.visualization
 
@@ -122,6 +133,9 @@ class ParticleVisualizer3D(Component):
         event : Event
             The event that triggered the function call.
         """
+        if self.window_closed:
+            return
+
         population = self.population_view.get(event.index, self.required_attributes)
 
         # Draw one final frame
@@ -175,61 +189,74 @@ class ParticleVisualizer3D(Component):
 
     def _wait_for_exit(self) -> None:
         """Run an event loop until the user exits."""
-        if os.environ.get("SDL_VIDEODRIVER") == "dummy":
-            # Headless run (e.g. CI): there is no window for a user to close.
-            pygame.quit()
+        if pygame.display.get_driver() in HEADLESS_VIDEO_DRIVERS:
+            self._close_window()
             return
 
-        running = True
-        while running:
+        while True:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT or (
                     event.type == pygame.KEYDOWN
                     and event.key in [pygame.K_ESCAPE, pygame.K_q]
                 ):
-                    running = False
-                    pygame.quit()
+                    self._close_window()
                     return
 
             # Small sleep to prevent maxing out CPU
             pygame.time.wait(50)
 
-    def _setup_ellipsoid(self, builder: Builder):
-        if "ellipsoid_containment" in builder.components.list_components():
-            try:
-                self.ellipsoid_params = {
-                    "a": float(builder.configuration.ellipsoid_containment.a),
-                    "b": float(builder.configuration.ellipsoid_containment.b),
-                    "c": float(builder.configuration.ellipsoid_containment.c),
-                }
-                self.has_ellipsoid = True
-                self.ellipsoid_lines = self._generate_ellipsoid_wireframe()
-            except AttributeError:
-                self.has_ellipsoid = False
-        else:
-            self.has_ellipsoid = False
+    def _close_window(self) -> None:
+        """Shut pygame down; every later event of this component is a no-op."""
+        self.window_closed = True
+        pygame.quit()
 
-    def _setup_cylinder(self, builder: Builder):
-        if "cylinder_exclusion" in builder.components.list_components():
-            try:
-                self.cylinder_params = {
-                    "radius": float(builder.configuration.cylinder_exclusion.radius),
-                    "height": float(builder.configuration.cylinder_exclusion.height),
-                    "center": np.array(
-                        builder.configuration.cylinder_exclusion.center, dtype=float
-                    ),
-                    "direction": np.array(
-                        builder.configuration.cylinder_exclusion.direction, dtype=float
-                    ),
-                }
-                self.cylinder_params["direction"] /= np.linalg.norm(
-                    self.cylinder_params["direction"]
-                )
-                self.has_cylinder = True
-            except AttributeError:
-                self.has_cylinder = False
-        else:
-            self.has_cylinder = False
+    def _setup_ellipsoid(self, builder: Builder) -> None:
+        self.has_ellipsoid = "ellipsoid_containment" in builder.components.list_components()
+        if not self.has_ellipsoid:
+            return
+
+        config = builder.configuration.ellipsoid_containment
+        self.ellipsoid_params = {
+            "a": float(config.a),
+            "b": float(config.b),
+            "c": float(config.c),
+        }
+        self.ellipsoid_lines = self._generate_ellipsoid_wireframe()
+
+    def _setup_cylinder(self, builder: Builder) -> None:
+        self.has_cylinder = "cylinder_exclusion" in builder.components.list_components()
+        if not self.has_cylinder:
+            return
+
+        config = builder.configuration.cylinder_exclusion
+        direction = np.array(config.direction, dtype=float)
+        direction /= np.linalg.norm(direction)
+        self.cylinder_params = {
+            "radius": float(config.radius),
+            "center": np.array(config.center, dtype=float),
+            "direction": direction,
+        }
+        self.cylinder_params["axial_range"] = self._cylinder_axial_range(config.get("height"))
+
+    def _cylinder_axial_range(self, height: Optional[float]) -> Tuple[float, float]:
+        """Extent of the drawn cylinder along its axis, measured from its center.
+
+        The exclusion zone has no ends, so a specification need not give a height:
+        without one the wireframe spans the containment ellipsoid, or one radius to
+        either side of the center when there is no ellipsoid.
+        """
+        if height is not None:
+            return 0.0, float(height)
+
+        radius = self.cylinder_params["radius"]
+        if not self.has_ellipsoid:
+            return -radius, radius
+
+        direction = self.cylinder_params["direction"]
+        semi_axes = np.array([self.ellipsoid_params[axis] for axis in "abc"])
+        half_extent = float(np.linalg.norm(semi_axes * direction))
+        ellipsoid_center = -float(np.dot(self.cylinder_params["center"], direction))
+        return ellipsoid_center - half_extent, ellipsoid_center + half_extent
 
     def _pre_render_controls(self):
         font = pygame.font.Font(None, 24)
@@ -278,7 +305,7 @@ class ParticleVisualizer3D(Component):
 
         lines = []
         radius = self.cylinder_params["radius"]
-        height = self.cylinder_params["height"]
+        low, high = self.cylinder_params["axial_range"]
         center = self.cylinder_params["center"]
         direction = self.cylinder_params["direction"]
 
@@ -286,11 +313,13 @@ class ParticleVisualizer3D(Component):
             angle1 = 2 * np.pi * i / num_segments
             angle2 = 2 * np.pi * (i + 1) / num_segments
 
-            base1 = center + radius * np.array([np.cos(angle1), np.sin(angle1), 0])
-            base2 = center + radius * np.array([np.cos(angle2), np.sin(angle2), 0])
+            ring1 = center + radius * np.array([np.cos(angle1), np.sin(angle1), 0])
+            ring2 = center + radius * np.array([np.cos(angle2), np.sin(angle2), 0])
 
-            top1 = base1 + height * direction
-            top2 = base2 + height * direction
+            base1 = ring1 + low * direction
+            base2 = ring2 + low * direction
+            top1 = ring1 + high * direction
+            top2 = ring2 + high * direction
 
             lines.append((base1, base2))
             lines.append((top1, top2))
@@ -337,7 +366,7 @@ class ParticleVisualizer3D(Component):
                     self.screen, self.config["ellipsoid_color"], start_pos, end_pos, 1
                 )
 
-    def _points_in_cylinder(self, points: np.ndarray) -> bool:
+    def _points_in_cylinder(self, points: np.ndarray) -> np.ndarray:
         """Vectorized check if points are within the cylinder bounds."""
         if not self.has_cylinder:
             return np.zeros(len(points), dtype=bool)
@@ -353,9 +382,9 @@ class ParticleVisualizer3D(Component):
         radials = point_vectors - projections
 
         # Check height bounds
-        height = self.cylinder_params["height"]
+        low, high = self.cylinder_params["axial_range"]
         proj_lengths = np.dot(point_vectors, axis)
-        height_check = (proj_lengths >= 0) & (proj_lengths <= height)
+        height_check = (proj_lengths >= low) & (proj_lengths <= high)
 
         # Check radius bounds
         radius = self.cylinder_params["radius"]
@@ -411,12 +440,19 @@ class ParticleVisualizer3D(Component):
                     self.screen.blit(label, (end_proj[0] + 5, end_proj[1] - 5))
 
     def on_time_step(self, event: Event) -> None:
+        if self.window_closed:
+            return
+
         population = self.population_view.get(event.index, self.required_attributes)
         if population.empty:
             return
 
         if not self._handle_input():
-            pygame.quit()
+            self._close_window()
+            self.logger.info(
+                "Visualizer window closed; the simulation continues without it "
+                "(Ctrl-C stops the run)."
+            )
             return
 
         self.screen.fill(self.config["background_color"])

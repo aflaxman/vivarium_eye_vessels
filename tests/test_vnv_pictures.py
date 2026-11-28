@@ -276,10 +276,14 @@ def two_vessels() -> pd.DataFrame:
 
 
 def channels(image: Image.Image) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Red, green and blue of a frame, without the corner that holds the legend."""
+    """Red, green and blue of a frame, without the corner that holds the legend.
+
+    The corner is taken generously: where the legend's letters fall depends on the font
+    rasteriser, by a few pixels from one installation to the next.
+    """
     pixels = np.asarray(image, dtype=int).copy()
     height, width = pixels.shape[:2]
-    pixels[: height // 8, -width // 4 :] = 255
+    pixels[: height // 6, -(2 * width) // 5 :] = 255
     return pixels[:, :, 0], pixels[:, :, 1], pixels[:, :, 2]
 
 

@@ -10,7 +10,8 @@ PACKAGE_DIR = BASE_DIR / "src" / "vivarium_eye_vessels"
 # against the imports under src/ and against the modules the console scripts name.
 
 # Everything the package imports directly, and pyarrow, which pandas needs to write
-# and read the vessel network as parquet.
+# and read the vessel network as parquet. pygame draws the viewer that the default
+# model specification includes; the viewer switches itself off where there is no display.
 INSTALL_REQUIREMENTS = [
     "vivarium>=4.1.0",
     "click",
@@ -19,20 +20,17 @@ INSTALL_REQUIREMENTS = [
     "pandas",
     "pillow",
     "pyarrow",
+    "pygame",
     "pyyaml",
     "scikit-image",
     "scipy",
 ]
 
-# pygame is needed only by components/visualizer.py, the interactive viewer of the
-# legacy particle model.
-VISUALIZER_REQUIREMENTS = ["pygame"]
-TEST_REQUIREMENTS = ["pytest"] + VISUALIZER_REQUIREMENTS
+TEST_REQUIREMENTS = ["pytest"]
 # Pinned, so that the formatting CI checks changes only when these lines do.
 LINT_REQUIREMENTS = ["black==26.10.1", "isort==9.0.2"]
 
 EXTRA_REQUIREMENTS = {
-    "visualizer": VISUALIZER_REQUIREMENTS,
     "test": TEST_REQUIREMENTS,
     "lint": LINT_REQUIREMENTS,
     "dev": TEST_REQUIREMENTS + LINT_REQUIREMENTS,
@@ -40,9 +38,16 @@ EXTRA_REQUIREMENTS = {
 
 CONSOLE_SCRIPTS = {
     "vnv_growth_gif": "vivarium_eye_vessels.vnv.animate:main",
-    "vnv_compare": "vivarium_eye_vessels.vnv.compare:main",
-    "vnv_calibrate": "vivarium_eye_vessels.vnv.calibrate:main",
     "vnv_contact_sheet": "vivarium_eye_vessels.vnv.contact_sheet:main",
+    "vnv_report": "vivarium_eye_vessels.vnv.report:main",
+    "vnv_blind_panel": "vivarium_eye_vessels.vnv.panel:main",
+}
+
+# The files that the package reads at run time and that are not Python modules, by the
+# package whose directory holds them. MANIFEST.in puts the same files into the sdist.
+PACKAGE_DATA = {
+    "vivarium_eye_vessels.model_specifications": ["*.yaml"],
+    "vivarium_eye_vessels.vnv.data": ["*.json"],
 }
 
 
@@ -76,9 +81,10 @@ if __name__ == "__main__":
             for major, minor in python_versions
         ],
         package_dir={"": "src"},
-        # Namespace discovery also ships the directories of YAML specifications,
-        # which hold no __init__.py.
+        # Namespace discovery also finds the directories without an __init__.py: the
+        # YAML specifications and the JSON reference data of the V&V harness.
         packages=find_namespace_packages(where="src"),
+        package_data=PACKAGE_DATA,
         include_package_data=True,
         python_requires=f">={oldest[0]}.{oldest[1]},<{newest[0]}.{newest[1] + 1}",
         install_requires=INSTALL_REQUIREMENTS,

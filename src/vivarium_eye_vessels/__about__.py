@@ -9,7 +9,7 @@ __all__ = [
 ]
 
 __title__ = "vivarium_eye_vessels"
-__summary__ = "Vivarium simulation model for the vivarium_eye_vessels project."
+__summary__ = "A Vivarium simulation of the development of the human retinal vasculature."
 __uri__ = "https://github.com/ihmeuw/vivarium_eye_vessels"
 
 __author__ = "The vivarium developers"

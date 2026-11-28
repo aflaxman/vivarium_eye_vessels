@@ -241,6 +241,27 @@ def test_vessel_tables_are_valid_at_every_stage(stages: List[Stage]) -> None:
             )
 
 
+@pytest.mark.parametrize("seed", [SEED, 5])
+def test_a_vessel_table_can_be_had_at_any_step_from_the_start(seed: int) -> None:
+    """Also while a tree is its root alone: before anything has grown and, for seed 5
+    with this plexus, again at step 2, after vessels had been drawn."""
+    state = plexus.init_state(seed, COARSE_PLEXUS)
+    segments = []
+    for step in range(13):
+        if step:
+            plexus.step(state)
+        nodes = geometry.vessel_nodes(state)
+        assert set(network.NODE_DTYPES) <= set(nodes.columns)
+        assert set(nodes["vtype"]) <= set(VESSEL_TYPES)
+        # the root of each system is a row of the table, whether or not a vessel leaves it
+        without_parent = nodes[nodes["parent"] < 0]
+        assert sorted(zip(without_parent["vtype"], without_parent["site"])) == [
+            (vessel_type, state["trees"][vessel_type].root) for vessel_type in VESSEL_TYPES
+        ]
+        segments.append(len(network.segments(nodes)))
+    assert segments[0] == 0 < segments[-1]
+
+
 def test_vessels_grow_into_two_trees(stages: List[Stage]) -> None:
     final = stages[-1].nodes
     assert set(final["vtype"]) == set(VESSEL_TYPES)

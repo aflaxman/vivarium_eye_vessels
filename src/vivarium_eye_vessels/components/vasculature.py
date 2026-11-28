@@ -141,7 +141,8 @@ class RetinalVasculature(Component):
     pressure      pressure difference to the root in model units; NaN until
                   perfused
     radius        lumen radius in mm of an element that is a vessel; NaN for an
-                  element at capillary level, which the geometry does not draw
+                  element that the geometry does not draw: one at capillary
+                  level, or a root that no vessel leaves
     arrival_day   developmental day on which the element was first perfused;
                   NaN before
     ============  =================================================================
@@ -238,7 +239,7 @@ class RetinalVasculature(Component):
         self._published: dict[str, np.ndarray] | None = None
         self._nodes: pd.DataFrame | None = None
         self._nodes_step = -1
-        self._vessels_seen = False
+        self._table_seen = False
 
         self.create_simulants = builder.population.get_simulant_creator()
         builder.population.register_initializer(
@@ -273,8 +274,9 @@ class RetinalVasculature(Component):
 
         One row per vessel node as :func:`vivarium_eye_vessels.retina.geometry.vessel_nodes`
         returns it (mm), with the provenance of the network in ``attrs["metadata"]``.
-        The table is computed once per developmental step and is empty until the first
-        vessel has formed.
+        The table is computed once per developmental step. It has no vessel segment
+        until the first vessel has formed, and while the eye develops it is empty at a
+        step for which the geometry cannot build a table.
         """
         if self._nodes is None or self._nodes_step != self.state["step"]:
             self._nodes = self._build_nodes()
@@ -395,28 +397,33 @@ class RetinalVasculature(Component):
         try:
             nodes = geometry.vessel_nodes(self.state, self.geometry_params)
         except Exception as error:
-            # Before the first channel reaches vessel level the geometry module may have
-            # nothing to build a table from. Once it has drawn vessels, or development
-            # is over, a failure is a failure.
-            if self._vessels_seen or self.development_complete:
+            # While the eye develops the geometry module may have nothing to build a
+            # table from: no channel at vessel level yet, or a tree that is back to its
+            # root alone. That step then has no vessels, which is worth a warning once
+            # there has been a table. When development is over, a failure is a failure.
+            if self.development_complete:
                 raise
-            self.logger.debug(
+            report = self.logger.warning if self._table_seen else self.logger.debug
+            report(
                 f"No vessel table at step {self.state['step']} "
-                f"({type(error).__name__}: {error}); taking it that no vessel has formed."
+                f"({type(error).__name__}: {error}); taking it that there is no vessel."
             )
             nodes = network.empty_network(self.state["anat"])
         else:
-            self._vessels_seen = True
+            self._table_seen = True
         nodes.attrs["metadata"] = network.provenance(
             self.state, self.seed, self.geometry_params
         )
         return nodes
 
     def _element_radius(self, nodes: pd.DataFrame) -> np.ndarray:
-        """Lumen radius of every element that the node table draws as a vessel."""
+        """Lumen radius of the elements that the node table draws as vessels: those at
+        the ends of its segments. A root that no vessel leaves is not one of them."""
         radius = np.full(self.n_elements, np.nan)
         site = nodes["site"].to_numpy()
-        at_site = site >= 0
+        parent = nodes["parent"].to_numpy()
+        on_a_segment = (parent >= 0) | np.isin(nodes.index.to_numpy(), parent)
+        at_site = (site >= 0) & on_a_segment
         block = np.searchsorted(VESSEL_TYPES, nodes["vtype"].to_numpy()[at_site])
         radius[block * self.n_sites + site[at_site]] = nodes["radius"].to_numpy()[at_site]
         return radius

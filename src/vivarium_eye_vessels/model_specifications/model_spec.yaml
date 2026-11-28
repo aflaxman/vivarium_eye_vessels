@@ -1,8 +1,13 @@
 # The retinal vasculature of one eye. A primitive capillary plexus spreads from the optic
 # disc as a front that is slow in the macula, and flow remodels it into arteriole and
-# venule trees. Runs headless:
+# venule trees.
 #
 #     simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o OUTPUT_DIRECTORY
+#
+# Where there is a display, a window shows the retina while it develops and stays open
+# after the last step until it is closed; the results are written before that. Without a
+# display the run is headless. To run without a window where there is a display, set
+# vessel_visualizer.open_window to false.
 #
 # The parameters below are the ones most likely to be changed. Every other parameter of
 # the growth engine and of the vessel geometry can be set in the sections
@@ -13,7 +18,7 @@ components:
     vivarium_eye_vessels.components:
         - vasculature.RetinalVasculature()
         - vasculature.VesselNetworkObserver()
-        # - <module>.<Visualizer>()       # an interactive viewer goes here
+        - vessel_visualizer.VesselVisualizer()   # shows the retina in a window; without a display it switches itself off
 
 configuration:
     randomness:
@@ -38,3 +43,10 @@ configuration:
         write_volume: false               # also write the voxel volume of the lumen (.npz)
         volume_shape: [500, 500, 50]      # voxels along x, y and z
         volume_extent: [[-9.0, 9.0], [-9.0, 9.0], [-0.9, 0.9]]   # mm covered along x, y and z
+
+    vessel_visualizer:
+        open_window: true                 # false: no window, the simulation runs unseen
+        window_size: [1000, 800]          # pixels
+        draw_interval: 2                  # steps of development between two pictures
+        hold_at_end: true                 # keep the window open after the last step until it is closed (Esc)
+        show: {arteries: true, veins: true, tissue: true, plexus: true}   # layers at the start; keys A, V, T, P switch them

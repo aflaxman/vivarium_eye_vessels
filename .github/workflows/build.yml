@@ -22,7 +22,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # The runners have no display: pygame renders to memory, matplotlib to files.
+  # The runners have no display: the viewer of the default model draws to memory and
+  # ends with the run, matplotlib writes to files.
   SDL_VIDEODRIVER: dummy
   MPLBACKEND: Agg
 

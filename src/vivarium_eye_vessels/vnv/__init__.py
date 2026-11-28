@@ -1,17 +1,32 @@
-"""Validation and verification tools for the eye vessel simulation.
+"""Verification and validation of the eye vessel simulation.
 
-This subpackage provides:
+The harness measures in physical units, compares a simulated eye with real vessel masks
+only after drawing it the way a camera and an expert labeller produce such a mask,
+checks anatomy on the network itself, and leaves the verdict on realism to a blind
+panel rather than to a score:
 
-- :mod:`~vivarium_eye_vessels.vnv.simulation`: run model specifications
-  headless (without the pygame visualizer)
-- :mod:`~vivarium_eye_vessels.vnv.metrics`: quantitative network metrics
-  (fractal dimension, skeleton density, segment lengths, tortuosity,
-  bifurcation angles)
-- :mod:`~vivarium_eye_vessels.vnv.reference_data`: download and cache
-  expert-labeled vessel masks from the public HRF dataset
+- :mod:`~vivarium_eye_vessels.vnv.simulation`: build a model specification headless, run
+  it and get the vessel network out of it
+- :mod:`~vivarium_eye_vessels.vnv.observation`: the observation model, from a node
+  table (mm) to the mask an expert would have drawn on a fundus photograph; the image
+  scale, and the frames and fields of view of the reference photographs
+- :mod:`~vivarium_eye_vessels.vnv.anatomy`: the anatomy scorecard, read on the network
+- :mod:`~vivarium_eye_vessels.vnv.structure`: image statistics, computed alike on
+  expert masks and on rendered eyes
+- :mod:`~vivarium_eye_vessels.vnv.report`: the ``vnv_report`` command, which grows
+  several seeds and writes their scorecard and image statistics with a summary; the
+  numbers are diagnostics
+- :mod:`~vivarium_eye_vessels.vnv.panel`: the blind panel (``vnv_blind_panel``):
+  shuffled tiles of simulated and real masks, instructions for the judges and the scores
+  of their ratings
+- :mod:`~vivarium_eye_vessels.vnv.contact_sheet`: the ``vnv_contact_sheet`` command,
+  several seeds above the expert masks of real eyes
 - :mod:`~vivarium_eye_vessels.vnv.animate`: the ``vnv_growth_gif`` command
-- :mod:`~vivarium_eye_vessels.vnv.compare`: the ``vnv_compare`` command
+- :mod:`~vivarium_eye_vessels.vnv.reference_data`: download and cache the public
+  reference data (HRF expert masks, fields of view and artery/vein labels)
 
-See ``docs/realism_roadmap.md`` for how these fit into the model development
-workflow.
+``data/`` holds what was measured once on the 15 healthy HRF eyes: the frame of every
+photograph, the anatomy targets and the image statistics. A model is therefore drawn
+and evaluated without downloading anything; the reference data is fetched only to show
+real masks beside simulated eyes and to derive those measurements again.
 """

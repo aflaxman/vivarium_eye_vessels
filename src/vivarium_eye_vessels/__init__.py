@@ -1,5 +1,5 @@
 """vivarium_eye_vessels
 
-Vivarium simulation model for the vivarium_eye_vessels project.
+A Vivarium simulation of the development of the human retinal vasculature.
 
 """

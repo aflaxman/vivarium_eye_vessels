@@ -2,9 +2,10 @@
 
 ``RetinalVasculature`` and ``VesselNetworkObserver`` are run in process, with a coarse
 plexus that takes a few seconds to grow, and once through ``simulate run``. The shipped
-specifications are built through the V&V helpers.
+specification is built through the V&V helpers.
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -86,9 +87,12 @@ def expected_elements(vasculature: RetinalVasculature) -> pd.DataFrame:
     state, n_sites = vasculature.state, len(vasculature.state["pts"])
     trees = [state["trees"][vessel_type] for vessel_type in VESSEL_TYPES]
     nodes = geometry.vessel_nodes(state, vasculature.geometry_params)
+    # the vessels that are drawn: both ends of every segment
+    segments = network.segments(nodes)
+    drawn = nodes.loc[np.union1d(segments["node"], segments["parent"])]
     radius = np.full(2 * n_sites, np.nan)
     for block, vessel_type in enumerate(VESSEL_TYPES):
-        at_site = nodes[(nodes["vtype"] == vessel_type) & (nodes["site"] >= 0)]
+        at_site = drawn[(drawn["vtype"] == vessel_type) & (drawn["site"] >= 0)]
         radius[block * n_sites + at_site["site"].to_numpy()] = at_site["radius"].to_numpy()
     return pd.DataFrame(
         {
@@ -226,13 +230,29 @@ def test_published_columns_equal_the_engine_state(grown: SimpleNamespace) -> Non
     ):
         pd.testing.assert_frame_equal(table[list(expected.columns)], expected)
         assert table["radius"].notna().any() and table["radius"].isna().any()
-        # a vessel is a perfused element that carries flow
+        # a vessel is a perfused element that carries flow, the two roots among them
         vessels = table[table["radius"].notna()]
         assert vessels["perfused"].all() and (vessels["flow"] > 0).all()
+        roots = vessels[vessels["parent_id"] == -1]
+        assert roots["vessel_type"].tolist() == list(VESSEL_TYPES)
         # pressure is known exactly where a system has arrived
         assert (table["pressure"].notna() == table["perfused"]).all()
         assert (table["pressure"].dropna() >= 0).all()
     assert grown.midway["perfused"].sum() < grown.final["perfused"].sum()
+
+
+def test_a_root_that_no_vessel_leaves_is_not_a_vessel() -> None:
+    """A tree is its root alone before its first vessel forms, and may be so again in
+    the first steps of an eye. In this one no channel ever reaches vessel level."""
+    out_of_reach = 1e9  # mm^2 of tissue
+    sim, vasculature = build(retinal_vasculature={"geometry": {"q_min": out_of_reach}})
+    sim.take_steps(6)
+
+    nodes = vasculature.vessel_nodes()
+    assert sorted(nodes["vtype"]) == list(VESSEL_TYPES) and (nodes["parent"] == -1).all()
+    table = sim.get_population(ELEMENT_COLUMNS)
+    assert table["perfused"].sum() > len(VESSEL_TYPES) and table["flow"].max() > 0
+    assert table["radius"].isna().all()
 
 
 def test_arrival_day_is_the_day_of_first_perfusion(grown: SimpleNamespace) -> None:
@@ -306,33 +326,63 @@ def test_a_step_of_another_size_is_refused() -> None:
         sim.step(pd.Timedelta(days=1))
 
 
-def test_vessel_table_before_and_after_the_first_vessel(
+def test_a_step_that_the_geometry_cannot_draw_is_a_step_without_vessels(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     sim, vasculature = build()
-    nothing_grown = vasculature.vessel_nodes()
-    assert set(network.NODE_DTYPES) <= set(nothing_grown.columns)
-    assert nothing_grown.attrs["metadata"]["step"] == 0
-    assert nothing_grown.attrs["anat"]["disc"] == list(vasculature.state["anat"]["disc"])
+    said: List[Tuple[str, str]] = []
+
+    def keep(message: Any) -> None:
+        record = message.record
+        if record["extra"].get("component") == vasculature.name:
+            said.append((record["level"].name, record["message"]))
 
     def nothing_to_draw(state: dict, params: Optional[dict] = None) -> pd.DataFrame:
         raise IndexError("no vessel to draw")
 
-    # a geometry that cannot draw an eye without vessels: the table is empty until
-    # the first vessel has been drawn ...
-    monkeypatch.setattr(geometry, "vessel_nodes", nothing_to_draw)
-    sim.take_steps(3)
-    assert len(vasculature.vessel_nodes()) == 0
-    assert sim.get_population(ELEMENT_COLUMNS)["radius"].isna().all()
-    monkeypatch.undo()
-    sim.take_steps(8)
-    assert len(vasculature.vessel_nodes()) > 0
-    assert sim.get_population(ELEMENT_COLUMNS)["radius"].notna().any()
+    sink = logger.add(keep, level="DEBUG")
+    try:
+        # a geometry that cannot draw an eye without vessels: the table is empty until
+        # it draws one, and nobody is alarmed ...
+        monkeypatch.setattr(geometry, "vessel_nodes", nothing_to_draw)
+        nothing_grown = vasculature.vessel_nodes()
+        assert len(nothing_grown) == 0
+        assert set(network.NODE_DTYPES) <= set(nothing_grown.columns)
+        assert nothing_grown.attrs["metadata"]["step"] == 0
+        assert nothing_grown.attrs["anat"]["disc"] == list(vasculature.state["anat"]["disc"])
+        sim.take_steps(3)
+        assert len(vasculature.vessel_nodes()) == 0
+        assert sim.get_population(ELEMENT_COLUMNS)["radius"].isna().all()
+        assert {level for level, _ in said} == {"DEBUG"}
+        monkeypatch.undo()
+        sim.take_steps(8)
+        assert len(vasculature.vessel_nodes()) > 0
+        assert sim.get_population(ELEMENT_COLUMNS)["radius"].notna().any()
+        assert {level for level, _ in said} == {"DEBUG"}
 
-    # ... and from then on a failure of the geometry is an error
-    monkeypatch.setattr(geometry, "vessel_nodes", nothing_to_draw)
-    with pytest.raises(IndexError, match="no vessel to draw"):
+        # ... a step that it cannot draw after that has no vessels either, with a
+        # warning, and the vessels are back at the next step that it can draw ...
+        monkeypatch.setattr(geometry, "vessel_nodes", nothing_to_draw)
         sim.step()
+        undrawn = vasculature.vessel_nodes()
+        assert len(undrawn) == 0 and undrawn.attrs["metadata"]["step"] == 12
+        assert sim.get_population(ELEMENT_COLUMNS)["radius"].isna().all()
+        assert said[-1][0] == "WARNING" and "No vessel table at step 12" in said[-1][1]
+        monkeypatch.undo()
+        sim.step()
+        pd.testing.assert_frame_equal(
+            vasculature.vessel_nodes(),
+            geometry.vessel_nodes(vasculature.state, vasculature.geometry_params),
+        )
+        assert sim.get_population(ELEMENT_COLUMNS)["radius"].notna().any()
+
+        # ... but the finished network has to be drawn
+        monkeypatch.setattr(geometry, "vessel_nodes", nothing_to_draw)
+        with pytest.raises(IndexError, match="no vessel to draw"):
+            simulation.run_development(sim)
+        assert vasculature.development_complete
+    finally:
+        logger.remove(sink)
 
 
 #########
@@ -620,21 +670,58 @@ def test_seed_and_overrides_of_the_helper() -> None:
         simulation.get_vasculature(InteractiveContext(logging_verbosity=0))
 
 
-def test_legacy_specification_still_builds_headless() -> None:
-    assert simulation.LEGACY_SPEC.exists() and simulation.DEFAULT_SPEC.exists()
-    logger.disable("vivarium")
+def test_the_helper_seeds_a_specification_that_names_no_seed(tmp_path: Path) -> None:
+    with open(simulation.DEFAULT_SPEC) as f:
+        spec = yaml.safe_load(f)
+    del spec["configuration"]["randomness"]  # Vivarium then takes its default seed
+    path = tmp_path / "no_seed.yaml"
+    path.write_text(yaml.safe_dump(spec))
+    sim = simulation.build_vasculature_simulation(
+        path, seed=SEED, overrides={"retinal_vasculature": {"plexus": COARSE_PLEXUS}}
+    )
+    assert simulation.get_vasculature(sim).seed == SEED
+
+    seeded = simulation.with_seed(spec, SEED)
+    assert seeded["configuration"]["randomness"] == {"random_seed": SEED}
+    assert "randomness" not in spec["configuration"], "the specification given is changed"
+    # a seed that is named is replaced, and the rest of its section is kept
+    seeded["configuration"]["randomness"]["key_columns"] = ["entrance_time"]
+    assert simulation.with_seed(seeded, SEED + 1)["configuration"]["randomness"] == {
+        "random_seed": SEED + 1,
+        "key_columns": ["entrance_time"],
+    }
+    assert seeded["configuration"]["randomness"]["random_seed"] == SEED
+
+
+@pytest.mark.parametrize(
+    "seed, plexus_parameters",
+    [(seed, COARSE_PLEXUS) for seed in range(1, 21)] + [(15, {})],
+    ids=[f"coarse-{seed}" for seed in range(1, 21)] + ["default-15"],
+)
+def test_the_default_model_takes_its_first_steps_whatever_the_seed(
+    seed: int, plexus_parameters: Dict[str, float]
+) -> None:
+    """A tree is not always more than its root in the first steps: that of seed 15 is
+    back to its root alone at step 3, as is that of seed 5 with a coarse plexus at
+    step 2, after vessels had been drawn."""
+    sim = simulation.build_vasculature_simulation(
+        seed=seed, overrides={"retinal_vasculature": {"plexus": plexus_parameters}}
+    )
+    vasculature = simulation.get_vasculature(sim)
+    alarms: List[str] = []
+
+    def keep(message: Any) -> None:
+        if message.record["extra"].get("component") == vasculature.name:
+            alarms.append(message.record["message"])
+
+    sink = logger.add(keep, level="WARNING")
     try:
-        sim = simulation.build_headless_simulation(simulation.LEGACY_SPEC)
-        simulation.run_steps(sim, 3)
+        sim.take_steps(12)
     finally:
-        logger.enable("vivarium")
-    assert "particle3_d" in sim.list_components()
-    assert not any("visualizer" in name for name in sim.list_components())
-    semi_axes = simulation.get_geometry(sim).semi_axes
-    assert len(semi_axes) == 3
-    particles = simulation.get_network(sim)
-    assert len(particles) > 0
-    assert {"x0", "y0", "x1", "y1", "radius"} <= set(simulation.tree_edges(particles).columns)
+        logger.remove(sink)
+    assert vasculature.state["step"] == 12
+    assert alarms == [], "the vessel table was lost at a step"
+    assert network.summary(vasculature.vessel_nodes())["segments"] > 0
 
 
 #######################
@@ -658,8 +745,11 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
             str(tmp_path / "output"),
         ],
         cwd=working_directory,
+        # the viewer of the specification would keep a window open after the last step
+        env={**os.environ, "SDL_VIDEODRIVER": "dummy"},
         capture_output=True,
         text=True,
+        timeout=600,
     )
     assert run.returncode == 0, run.stdout[-2000:] + run.stderr[-2000:]
     assert "Development complete" in run.stdout + run.stderr

@@ -1,12 +1,12 @@
 """Vessel geometry: from the trees on the plexus to the node table of drawable vessels.
 
-This module is the GEOMETRY half of the generator (see ../CONTRACT.md). It reads a
+This module is the GEOMETRY half of the generator. It reads a
 growth state (plexus.init_state / plexus.step) and returns the vessels as they are
 at that moment: which channels are vessels (flow above the capillary level), their
 calibers (from the flow they carry, so Murray-consistent by construction), and their
 paths (plexus zigzag relaxed to smooth courses without creating same-type crossings).
 
-    nodes = vessel_nodes(state)      # node table in the kit contract (mm)
+    nodes = vessel_nodes(state)      # the node table (mm) of the package docstring
 
 Flows are in mm^2 of tissue supplied (see plexus.py).
 """
@@ -63,6 +63,8 @@ def _main_child(parent: np.ndarray, flow: np.ndarray) -> np.ndarray:
     """The child that carries the most flow (-1 for a terminal)."""
     main = np.full(len(parent), -1, dtype=np.int64)
     has = np.flatnonzero(parent >= 0)
+    if len(has) == 0:
+        return main
     order = has[np.lexsort((flow[has], parent[has]))]
     last = np.r_[parent[order][1:] != parent[order][:-1], True]
     main[parent[order][last]] = order[last]
@@ -155,6 +157,8 @@ def _remove_crossings(t: dict) -> int:
     back to their plexus positions (the plexus is planar, so this ends clean)."""
     pos, safe, parent = t["pos"], t["safe"], t["parent"]
     child = np.flatnonzero(parent >= 0)
+    if len(child) == 0:
+        return 0
     reverted = np.zeros(len(parent), bool)
     for round_ in range(60):
         pairs = _crossing_pairs(pos[parent[child]], pos[child], child, parent[child])

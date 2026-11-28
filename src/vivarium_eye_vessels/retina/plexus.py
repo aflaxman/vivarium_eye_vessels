@@ -9,7 +9,7 @@ re-selects it each step from the pressures its neighbours feel while it is young
 Conductance follows flow, so pressure gradients are shallow in vessels that carry
 much flow: flow self-organises into a hierarchy as the perfused territory grows.
 
-This module is the TOPOLOGY half of the generator (see ../CONTRACT.md):
+This module is the TOPOLOGY half of the generator:
 
     state = init_state(seed)          # anatomy, plexus, empty trees
     while step(state): pass           # one developmental time step per call

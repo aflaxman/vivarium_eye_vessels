@@ -2,8 +2,8 @@
 
 Currently supports the healthy subset of the HRF (High-Resolution Fundus)
 image database: 15 fundus photographs of healthy eyes with binary vessel
-segmentations hand-labeled by experts, and the artery/vein labels of the
-same 15 eyes.
+segmentations hand-labeled by experts, the masks of the camera's field of
+view in those photographs, and the artery/vein labels of the same 15 eyes.
 
     Budai A, Bock R, Maier A, Hornegger J, Michelson G. Robust Vessel
     Segmentation in Fundus Images. Int J Biomed Imaging, 2013.
@@ -14,12 +14,21 @@ same 15 eyes.
     network. Comput Med Imaging Graph, 2019.
     https://github.com/rubenhx/av-segmentation
 
-The dataset is free for research use. Masks are cached locally (default
+The dataset is free for research use. Files are cached locally (default
 ``~/.cache/vivarium_eye_vessels``, override with the ``VEV_DATA_DIR``
 environment variable) and are not committed to this repository.
+
+Every ``fetch_hrf_*`` function returns the cached files when they are there
+and downloads them otherwise. With ``download=False`` it only looks in the
+cache. Data that is neither cached nor obtainable raises
+:class:`ReferenceDataUnavailable`, a ``FileNotFoundError`` whose message
+says where the files come from and where they belong, so that code which can
+do without the data (figures, tests) has one exception to catch.
 """
 
+import http.client
 import os
+import shutil
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -27,10 +36,16 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-HRF_SEGMENTATION_URL = (
-    "https://www5.cs.fau.de/fileadmin/research/datasets/fundus-images/"
-    "healthy_manualsegm.zip"
-)
+HRF_URL = "https://www5.cs.fau.de/fileadmin/research/datasets/fundus-images/"
+HRF_SEGMENTATION_URL = HRF_URL + "healthy_manualsegm.zip"
+HRF_FOV_URL = HRF_URL + "healthy_fovmask.zip"
+HRF_NAMES = tuple(f"{number:02d}_h" for number in range(1, 16))
+
+DOWNLOAD_TIMEOUT_SECONDS = 60
+
+
+class ReferenceDataUnavailable(FileNotFoundError):
+    """Reference data that is not in the cache and could not be downloaded."""
 
 
 def get_cache_dir() -> Path:
@@ -38,65 +53,107 @@ def get_cache_dir() -> Path:
     return Path(root).expanduser()
 
 
-def fetch_hrf_masks() -> list[Path]:
-    """Download (if needed) and return paths to the HRF healthy vessel masks."""
-    cache = get_cache_dir() / "hrf_healthy_manualsegm"
-    masks = sorted(cache.glob("*.tif"))
-    if masks:
-        return masks
-
-    cache.mkdir(parents=True, exist_ok=True)
-    archive = cache / "healthy_manualsegm.zip"
-    print(f"Downloading HRF healthy vessel masks to {cache} ...")
-    urllib.request.urlretrieve(HRF_SEGMENTATION_URL, archive)
-    with zipfile.ZipFile(archive) as zf:
-        zf.extractall(cache)
-    archive.unlink()
-
-    masks = sorted(cache.glob("*.tif"))
-    if not masks:
-        raise RuntimeError(f"No .tif masks found after extracting HRF archive to {cache}")
-    return masks
-
-
-ROSE_URL = "https://imed.nimte.ac.cn/dataofrose.html"
-
-
-def fetch_rose_images(projection: str = "SVC") -> list[Path]:
-    """Paths of the ROSE-1 en-face angiograms (train and test) for one projection.
-
-    ROSE (Retinal OCT-Angiography vessel SEgmentation) is released on
-    request, so nothing is downloaded: extract ROSE.zip under the cache
-    directory so that ``<cache>/rose/ROSE/ROSE-1/<projection>/...`` exists.
-    ``projection`` is SVC (superficial vascular complex), DVC or SVC_DVC.
-    """
-    return rose_files(projection, "img")
-
-
-def rose_files(projection: str, kind: str) -> list[Path]:
-    """Sorted ROSE-1 files of one ``kind`` (``img``, ``gt``, ``thick_gt``, ``thin_gt``)."""
-    root = get_cache_dir() / "rose" / "ROSE" / "ROSE-1" / projection
-    paths = sorted(
-        path
-        for split in ("train", "test")
-        for path in (root / split / kind).glob("*")
-        if path.suffix.lower() in (".tif", ".tiff", ".png")
+def fetch_hrf_masks(download: bool = True) -> list[Path]:
+    """Paths to the expert vessel masks of the HRF healthy eyes (``NN_h.tif``)."""
+    return _fetch_archive(
+        HRF_SEGMENTATION_URL,
+        get_cache_dir() / "hrf_healthy_manualsegm",
+        "HRF healthy vessel masks",
+        download,
     )
-    if not paths:
-        raise FileNotFoundError(
-            f"No ROSE-1 {projection} {kind} files under {root}. Request the dataset at "
-            f"{ROSE_URL} and extract ROSE.zip into {get_cache_dir() / 'rose'}."
-        )
-    return paths
 
 
-def fetch_rose_labels(projection: str = "SVC", kind: str = "gt") -> list[Path]:
-    """Paths of the ROSE-1 expert labels, paired by name with :func:`fetch_rose_images`.
+def fetch_hrf_fov_masks(download: bool = True) -> list[Path]:
+    """Paths to the field-of-view masks of the HRF healthy eyes (``NN_h_mask.tif``).
 
-    ``gt`` is the full pixel-level label (large vessels filled, capillaries
-    as centerlines); ``thick_gt`` and ``thin_gt`` split it by class.
+    A field-of-view mask marks the part of the 3504 x 2336 frame that the
+    camera imaged: a circle cut by the frame at the top and the bottom, with
+    a small orientation tab at its upper right.
     """
-    return rose_files(projection, kind)
+    return _fetch_archive(
+        HRF_FOV_URL,
+        get_cache_dir() / "hrf_healthy_fovmask",
+        "HRF healthy field-of-view masks",
+        download,
+    )
+
+
+def hrf_mask_path(name: str, download: bool = True) -> Path:
+    """Path to the expert vessel mask of one HRF healthy eye (a name of ``HRF_NAMES``)."""
+    return _named(fetch_hrf_masks(download), f"{name}.tif", "HRF healthy vessel masks")
+
+
+def hrf_fov_mask_path(name: str, download: bool = True) -> Path:
+    """Path to the field-of-view mask of one HRF healthy eye (a name of ``HRF_NAMES``)."""
+    return _named(
+        fetch_hrf_fov_masks(download), f"{name}_mask.tif", "HRF healthy field-of-view masks"
+    )
+
+
+def _named(paths: list[Path], file_name: str, description: str) -> Path:
+    """The file called ``file_name`` among ``paths``, which a partial cache may lack."""
+    for path in paths:
+        if path.name == file_name:
+            return path
+    raise ReferenceDataUnavailable(
+        f"{file_name} is not among the cached {description} in {paths[0].parent}. "
+        "Empty that directory to have all of them downloaded again."
+    )
+
+
+def _fetch_archive(url: str, cache: Path, description: str, download: bool) -> list[Path]:
+    """The ``.tif`` files of one archive of the HRF database, downloaded if needed."""
+    files = sorted(cache.glob("*.tif"))
+    if files:
+        return files
+    if not download:
+        raise ReferenceDataUnavailable(_not_cached(description, cache, url))
+
+    archive = cache / Path(url).name
+    print(f"Downloading {description} to {cache} ...")
+    _download(url, archive, description)
+    try:
+        with zipfile.ZipFile(archive) as zf:
+            zf.extractall(cache)
+    except zipfile.BadZipFile as error:
+        raise ReferenceDataUnavailable(
+            f"The archive of the {description} downloaded from {url} is not a zip file. "
+            f"Extract the archive into {cache} by hand."
+        ) from error
+    finally:
+        archive.unlink(missing_ok=True)
+
+    files = sorted(cache.glob("*.tif"))
+    if not files:
+        raise ReferenceDataUnavailable(
+            f"No .tif files found after extracting the {description} to {cache}"
+        )
+    return files
+
+
+def _download(url: str, destination: Path, description: str) -> None:
+    """Fetch ``url`` to ``destination``, which exists afterwards only if all of it arrived."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    partial = destination.with_name(destination.name + ".part")
+    try:
+        with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
+            with open(partial, "wb") as f:
+                shutil.copyfileobj(response, f)
+    except (OSError, http.client.HTTPException) as error:
+        partial.unlink(missing_ok=True)
+        raise ReferenceDataUnavailable(
+            f"The {description} could not be downloaded from {url} ({error}). Without "
+            f"network access, fetch the file elsewhere and put its contents into "
+            f"{destination.parent}."
+        ) from error
+    partial.replace(destination)
+
+
+def _not_cached(description: str, cache: Path, url: str) -> str:
+    return (
+        f"The {description} are not cached under {cache}. They are downloaded from {url} "
+        "when the function is called with download=True."
+    )
 
 
 def load_mask(path: Path) -> np.ndarray:
@@ -105,10 +162,15 @@ def load_mask(path: Path) -> np.ndarray:
         return np.array(image.convert("L"))
 
 
+def load_fov_mask(path: Path) -> np.ndarray:
+    """A field-of-view mask as a boolean array, True where the camera imaged."""
+    return load_mask(path) > 0
+
+
 HRF_AV_URL = "https://raw.githubusercontent.com/rubenhx/av-segmentation/master/HRF_AV_GT/"
 
 
-def fetch_hrf_av_labels() -> list[Path]:
+def fetch_hrf_av_labels(download: bool = True) -> list[Path]:
     """Download (if needed) and return the artery/vein labels of the HRF healthy eyes.
 
     Hemelings et al. labeled every vessel pixel of the 45 HRF images as
@@ -121,15 +183,24 @@ def fetch_hrf_av_labels() -> list[Path]:
     pairs with mask ``NN_h.tif``.
     """
     cache = get_cache_dir() / "hrf_av_gt"
-    labels = [cache / f"{number:02d}_h_AVmanual.png" for number in range(1, 16)]
-    if all(path.exists() for path in labels):
+    description = "HRF artery/vein labels"
+    labels = [cache / f"{name}_AVmanual.png" for name in HRF_NAMES]
+    missing = [path for path in labels if not path.exists()]
+    if not missing:
         return labels
-    cache.mkdir(parents=True, exist_ok=True)
-    print(f"Downloading HRF artery/vein labels to {cache} ...")
-    for path in labels:
-        if not path.exists():
-            urllib.request.urlretrieve(HRF_AV_URL + path.name, path)
+    if not download:
+        raise ReferenceDataUnavailable(_not_cached(description, cache, HRF_AV_URL))
+    print(f"Downloading {description} to {cache} ...")
+    for path in missing:
+        _download(HRF_AV_URL + path.name, path, description)
     return labels
+
+
+def hrf_av_label_path(name: str, download: bool = True) -> Path:
+    """Path to the artery/vein label of one HRF healthy eye (a name of ``HRF_NAMES``)."""
+    return _named(
+        fetch_hrf_av_labels(download), f"{name}_AVmanual.png", "HRF artery/vein labels"
+    )
 
 
 def load_av_label(path: Path) -> tuple[np.ndarray, np.ndarray]:

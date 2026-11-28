@@ -36,6 +36,10 @@ The node table has one row per vessel node (index = node id): ``x``, ``y``, ``z`
 ``parent`` (upstream node, -1 for a root; (parent, node) is a vessel segment), ``radius``
 (lumen radius of that segment, mm), ``vtype`` (1 artery, 2 vein), ``layer``, ``link``,
 ``flow`` (mm^2 of tissue) and ``site`` (tissue site, -1 for nodes inserted between sites).
+The root of a system is a row at every step, with the radius that its flow gives: until
+a vessel leaves it, it is a node without a segment. The ``attrs`` of the table hold the
+landmarks of the eye under ``"anat"`` (``disc``, ``disc_radius`` and ``fovea`` as plain
+numbers) and, under ``"stats"``, what the geometry reports about its own work.
 """
 
 ARTERY, VEIN = 1, 2

@@ -4,10 +4,10 @@ include CHANGELOG.rst
 # setup.py reads the supported interpreters from this file
 include python_versions.json
 
-recursive-include src/vivarium_eye_vessels *.py *.yaml
+recursive-include src/vivarium_eye_vessels *.py *.yaml *.json
 recursive-include tests *.py
 
-# Regenerated figures and notebooks with embedded outputs are megabytes of the
-# repository that no build or test reads.
+# Regenerated figures are megabytes of the repository, and no build or test reads
+# them or the notebook.
 prune docs/vnv
 global-exclude *.ipynb

@@ -152,21 +152,33 @@ def test_nothing_a_judge_can_read_names_a_source(
         assert not any(word in text for word in ("candidate", "seed", "_h"))
 
 
-def without_drawing(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Have the panel show blank renderings: for tests of what it chooses and records."""
+def without_drawing(monkeypatch: pytest.MonkeyPatch) -> List[Dict[str, Any]]:
+    """Have the panel show blank renderings: for tests of what it chooses and records.
+    Returns the list that the renderings asked for are added to."""
+    asked: List[Dict[str, Any]] = []
 
     def blank(
-        nodes: pd.DataFrame, frame: str, seed: int, params: Any = None, field: str = "auto"
+        nodes: pd.DataFrame,
+        frame: str,
+        seed: int,
+        params: Any = None,
+        field: str = "auto",
+        labels: bool = True,
     ) -> Dict[str, np.ndarray]:
+        asked.append({"frame": frame, "seed": seed, "labels": labels})
         empty = np.zeros(obs.WORKING_SHAPE, dtype=bool)
-        return {
+        images = {
             "all": empty,
             "artery": empty,
             "vein": empty,
             "fov": obs.working_fov(frame, field),
         }
+        if labels:
+            images.update({"label_artery": empty, "label_vein": empty, "unassigned": empty})
+        return images
 
     monkeypatch.setattr(obs, "render", blank)
+    return asked
 
 
 def test_the_same_seed_gives_the_same_panel_and_another_seed_another(
@@ -225,10 +237,51 @@ def test_a_simulated_tile_is_the_rendering_that_the_key_describes(
         if tile["set"] == "bw":
             expected = obs.to_display(images["all"] & common, common)
         else:
-            expected = obs.av_display(
-                images["artery"] & common, images["vein"] & common, common
-            )
+            expected = obs.label_display(images, common)
         assert np.array_equal(picture(directory, key, code)[::2, ::2], expected), code
+
+
+def test_a_simulated_artery_vein_tile_has_the_colours_of_a_labeller(
+    written: Tuple[Path, Dict[str, Any]],
+) -> None:
+    directory, key = written
+    common = obs.common_fov(FIELD)
+    by_name = {(n.source, n.name): n for n in AV}
+    assert panel.tile_codes(key, "av")
+    for code in panel.tile_codes(key, "av"):
+        tile = key["tiles"][code]
+        nodes = by_name[tile["source"], tile["name"]].nodes
+        images = obs.render(nodes, tile["frame"], tile["labeller_seed"], field=FIELD)
+        shown = picture(directory, key, code)[::2, ::2]
+        green = (shown == obs.BOTH_RGB).all(axis=2)
+        assert np.array_equal(green, images["unassigned"] & common)
+        # more is green than the places where an artery lies on a vein: the trunks on
+        # the optic disc are, as in the label of a real eye
+        overlaps = images["artery"] & images["vein"] & common
+        assert overlaps.any() and green.sum() > 1.5 * overlaps.sum()
+        by_true_kind = obs.av_display(
+            images["artery"] & common, images["vein"] & common, common
+        )
+        assert not np.array_equal(shown, by_true_kind)
+        # every pixel that is drawn has a colour, and nothing else has
+        coloured = (shown != 255).any(axis=2) & common
+        assert np.array_equal(
+            coloured, (images["label_artery"] | images["label_vein"]) & common
+        )
+
+
+def test_a_label_is_asked_for_where_it_is_shown(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked = without_drawing(monkeypatch)
+    key = write(tmp_path, "asked")
+    shown = {
+        (tile["frame"], tile["labeller_seed"]): tile["set"] for tile in key["tiles"].values()
+    }
+    assert len(asked) == len(BW) + len(AV)
+    for rendering in asked:
+        in_set = shown[rendering["frame"], rendering["seed"]]
+        assert rendering["labels"] == (in_set == "av")
 
 
 def test_frames_are_drawn_at_random_so_both_eyes_occur(
@@ -280,6 +333,9 @@ def test_real_masks_keep_their_own_frame(tmp_path: Path) -> None:
     artery, vein = obs.real_artery_vein("03_h", download=False)
     shown = picture(tmp_path / "named", key, real["03_h"])[::2, ::2]
     assert np.array_equal(shown, obs.av_display(artery & common, vein & common, common))
+    # which is how the label of a rendering is drawn
+    as_rendered = {"label_artery": artery, "label_vein": vein, "fov": obs.working_fov("03_h")}
+    assert np.array_equal(shown, obs.label_display(as_rendered, common))
 
 
 def test_real_eyes_are_drawn_at_random_and_none_is_in_both_sets(
@@ -395,6 +451,9 @@ def test_every_judge_gets_a_lens_the_tiles_and_the_form_of_the_answer(
         )
         assert f"ratings_{lens}.json" in text
         assert "Judge ONLY from the images" in text and "not disclosed" in text
+        # green is described as what it is in every tile, real or simulated
+        assert "green marks what the labeller left unassigned" in text
+        assert "the simulated tiles imitate this labelling" in text
         # the form names no tile, and an answer filled into it is what the scoring reads
         form = json.loads(text.split("```json\n")[1].split("\n```")[0])
         assert form["judge"] == lens

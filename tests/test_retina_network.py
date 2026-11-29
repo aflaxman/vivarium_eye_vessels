@@ -1,8 +1,9 @@
 """The utilities over the vessel node table, and the anatomy of a generated eye.
 
 Segments, summary, voxel volume and files are checked on small hand-made networks and
-on a coarse eye. The anatomy tests run once at the default resolution and state what a
-retina has to look like whatever engine grew it.
+on a coarse eye. The anatomy tests look at the eye of the default model that the session
+grows once (``default_eye`` in conftest.py) and state what a retina has to look like
+whatever engine grew it.
 """
 
 import json
@@ -30,11 +31,6 @@ SEED = 11
 @pytest.fixture(scope="module")
 def coarse_eye() -> pd.DataFrame:
     return network.generate(SEED, COARSE_PLEXUS)
-
-
-@pytest.fixture(scope="module")
-def default_eye() -> pd.DataFrame:
-    return network.generate(SEED)
 
 
 def vessel(points: list, radius: float, vessel_type: int = ARTERY) -> pd.DataFrame:
@@ -331,12 +327,16 @@ def test_network_file_round_trip(
     assert description["package_version"] == network.package_version()
     assert description["units"] == network.UNITS
     assert description["summary"] == network.summary(coarse_eye)
-    # tuples are written as lists
+    # every parameter is in the description, tuples written as lists
     assert description["plexus_parameters"]["h"] == COARSE_PLEXUS["h"]
-    assert description["plexus_parameters"]["disc"] == list(plexus.PARAMS["disc"])
-    assert description["geometry_parameters"]["smooth_levels"] == [
-        list(level) for level in geometry.GEOMETRY_PARAMS["smooth_levels"]
-    ]
+    for written, defaults in (
+        (description["plexus_parameters"], {**plexus.PARAMS, **COARSE_PLEXUS}),
+        (description["geometry_parameters"], geometry.GEOMETRY_PARAMS),
+    ):
+        assert set(written) == set(defaults)
+        for name, value in defaults.items():
+            assert written[name] == (list(value) if isinstance(value, tuple) else value)
+    assert any(isinstance(value, tuple) for value in plexus.PARAMS.values())
 
     # a table saved again from what was loaded describes itself the same way
     again_directory = tmp_path / "again"
@@ -376,13 +376,20 @@ def distance_to_segments(table: pd.DataFrame, point: np.ndarray) -> np.ndarray:
     return np.linalg.norm(nearest - point, axis=1)
 
 
-def test_no_wide_vessel_near_the_fovea(default_eye: pd.DataFrame) -> None:
+def test_the_fovea_has_an_avascular_centre_and_fine_vessels_around_it(
+    default_eye: pd.DataFrame,
+) -> None:
     table = network.segments(default_eye)
     fovea = np.array(default_eye.attrs["anat"]["fovea"])
-    near = distance_to_segments(table, fovea) < 0.5
-    assert (2 * table["radius"][near] <= 0.040).all()
-    # and the macula is not empty: thin vessels come within 1.5 mm of the fovea
-    assert (distance_to_segments(table, fovea) < 1.5).any()
+    distance = distance_to_segments(table, fovea)
+    diameter = 2 * table["radius"].to_numpy()
+    # no vessel of any caliber in the avascular zone, about 0.8 mm across
+    assert distance.min() > 0.35
+    # the macula around it is not empty, and what comes near the fovea is thin
+    assert distance.min() < 0.8
+    assert (diameter[distance < 1.0] <= 0.045).all()
+    # the trunks keep their distance: they arch around the macula
+    assert distance[diameter > 0.080].min() > 2.0
 
 
 def test_both_systems_reach_all_four_quadrants_around_the_disc(

@@ -180,6 +180,11 @@ def test_contact_sheets_of_the_default_model_need_no_reference_data(
             cell(colour, 0, column),
             obs.av_display(images["artery"], images["vein"], images["fov"]),
         )
+        # the coloured sheet shows what the model grew, every vessel by its true kind:
+        # no labeller has coloured it, and green is only where an artery lies on a vein
+        assert set(images) == {"all", "artery", "vein", "fov"}
+        green = (cell(colour, 0, column) == obs.BOTH_RGB).all(axis=2)
+        assert np.array_equal(green, images["artery"] & images["vein"])
     assert not np.array_equal(cell(black, 0, 0), cell(black, 0, 1))
 
 

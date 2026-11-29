@@ -36,7 +36,7 @@ from vivarium_eye_vessels.vnv import simulation
 COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 assert set(COARSE_PLEXUS) <= set(plexus.PARAMS), "the engine no longer has these parameters"
 SEED = 11
-STEP_DAYS = 2
+STEP_DAYS = 1
 WINDOW = (320, 240)
 EARLY_STEP = 12
 MIDWAY_STEP = 40
@@ -83,8 +83,11 @@ def said() -> Iterator[List[Tuple[str, str]]]:
 
 
 def configuration(
-    steps: int = 200, step_days: int = STEP_DAYS, **viewer: Any
+    steps: int = 200, step_days: int = STEP_DAYS, geometry_interval: int = 1, **viewer: Any
 ) -> Dict[str, Any]:
+    """Settings of a coarse eye and its viewer. The vessel geometry is computed at
+    every step unless ``geometry_interval`` says otherwise, so that the window, which
+    shows the vessels as they were computed last, shows them as they are."""
     end = pd.Timestamp(2025, 1, 1) + pd.Timedelta(days=step_days * steps)
     return {
         "randomness": {"random_seed": SEED},
@@ -94,19 +97,26 @@ def configuration(
             "end": {"year": end.year, "month": end.month, "day": end.day},
             "step_size": step_days,
         },
-        "retinal_vasculature": {"plexus": COARSE_PLEXUS},
+        "retinal_vasculature": {
+            "plexus": COARSE_PLEXUS,
+            "geometry_interval": geometry_interval,
+        },
         "vessel_visualizer": {"window_size": list(WINDOW), **viewer},
     }
 
 
 def build(
-    steps: int = 200, step_days: int = STEP_DAYS, viewer_first: bool = False, **viewer: Any
+    steps: int = 200,
+    step_days: int = STEP_DAYS,
+    viewer_first: bool = False,
+    geometry_interval: int = 1,
+    **viewer: Any,
 ) -> Tuple[InteractiveContext, RetinalVasculature, VesselVisualizer]:
     """A coarse eye and its viewer in a simulation that is configured to last ``steps``."""
     vasculature, visualizer = RetinalVasculature(), VesselVisualizer()
     sim = InteractiveContext(
         components=[visualizer, vasculature] if viewer_first else [vasculature, visualizer],
-        configuration=configuration(steps, step_days, **viewer),
+        configuration=configuration(steps, step_days, geometry_interval, **viewer),
         logging_verbosity=0,
     )
     return sim, vasculature, visualizer
@@ -690,7 +700,7 @@ def test_closing_the_view_lets_the_simulation_carry_on(
 
 
 def test_no_picture_is_drawn_while_nothing_changes() -> None:
-    sim, vasculature, viewer = build(step_days=8, draw_interval=1000)
+    sim, vasculature, viewer = build(step_days=8, draw_interval=1000, geometry_interval=1000)
     steps = simulation.run_development(sim)
     assert vasculature.development_complete
     assert viewer.frames_drawn == 1 + 1, "the start and the finished network"
@@ -1081,6 +1091,38 @@ def test_window_shows_the_picture_with_key_hints_until_h_is_pressed() -> None:
     press(pygame.K_h)
     sim.step()
     assert (window_content() != viewer.render_frame()).any()
+
+
+def test_window_shows_the_vessels_as_they_were_computed_last() -> None:
+    """The geometry of the vessels is costly, so the vasculature computes it at
+    intervals. Between two computations the window shows the vessels of the last one,
+    and says of which step they are; a picture that is asked for shows them as they are."""
+    interval = 6
+    sim, vasculature, viewer = build(
+        draw_interval=1, supersampling=1, geometry_interval=interval
+    )
+    press(pygame.K_h)  # without the key hints, the window is the picture
+    sim.take_steps(interval)
+    computed = window_content()
+    assert has_color(computed, "artery").any() and has_color(computed, "vein").any()
+    assert (computed == viewer.render_frame()).all()
+
+    sim.take_steps(interval - 1)
+    behind = window_content()
+    status = viewer._status_line(viewer._current_scene(latest=True))
+    assert status.endswith(f"mm of vessels at step {interval}")
+    for vessel in ("artery", "vein"):
+        assert (has_color(behind, vessel) == has_color(computed, vessel)).all()
+    # tissue and plexus are those of the present step all the same
+    assert has_color(behind, "tissue").sum() < has_color(computed, "tissue").sum()
+
+    present = viewer.render_frame()
+    assert has_color(present, "artery").sum() > has_color(behind, "artery").sum()
+    assert "at step" not in viewer._status_line(viewer._current_scene())
+
+    sim.step()
+    assert vasculature.state["step"] == 2 * interval
+    assert (window_content() == viewer.render_frame()).all()
 
 
 def test_hints_are_wrapped_to_the_width_they_have() -> None:

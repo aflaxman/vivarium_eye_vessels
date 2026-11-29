@@ -40,6 +40,8 @@ ELEMENT_COLUMNS = list(ELEMENT_DTYPES)
 # The front advance per step follows from the simulation's step size, never from a setting.
 STEP_PARAMETER = "dt"
 FRONT_SPEED_PARAMETER = "front_speed_mm_per_day"
+SITE_SPACING_PARAMETER = "h"
+STEP_LIMIT_PARAMETER = "max_steps"
 
 
 def configuration_defaults_of(parameters: dict[str, Any]) -> dict[str, Any]:
@@ -133,25 +135,36 @@ class RetinalVasculature(Component):
                   z is 0, the model has one layer)
     vessel_type   1 artery, 2 vein
     parent_id     the next element toward the root of the same system, which is
-                  on the optic disc; -1 for the root itself and for an element
-                  that is not perfused yet
-    perfused      whether the system has reached the site
+                  where its central vessel surfaces on the optic disc; -1 for
+                  the root itself and for an element that is not perfused yet
+    perfused      whether the system has reached the site. The vessels of the
+                  nerve head are perfused from the start; the retina follows
+                  as the plexus spreads
     flow          demand of the tissue supplied (artery) or drained (vein)
                   through the element, in mm^2 of tissue; 0 until perfused
-    pressure      pressure difference to the root in model units; NaN until
-                  perfused
-    radius        lumen radius in mm of an element that is a vessel; NaN for an
-                  element that the geometry does not draw: one at capillary
-                  level, or a root that no vessel leaves
+    pressure      pressure drop from the root along the channels of the system,
+                  in model units; NaN until perfused
+    radius        lumen radius in mm of the vessel at the site, as of the last
+                  computation of the vessel geometry (``geometry_interval``);
+                  NaN for an element that the geometry does not draw: one at
+                  capillary level, or a root that no vessel leaves. The
+                  caliber is that of the flow which the vessel carries at the
+                  site: less than ``flow`` where the geometry has moved the
+                  foot of a side branch to a point before the site
     arrival_day   developmental day on which the element was first perfused;
                   NaN before
     ============  =================================================================
 
     **Time.** One simulation step is one developmental step of the engine. The plexus
     front advances ``front_speed_mm_per_day`` times the step size in days per step, so
-    the clock counts days of development and ``time.step_size`` sets the resolution of
-    the process, not its speed. Development is complete when the engine says so; from
-    then on the network does not change.
+    the clock counts days of development. The rules of the engine are calibrated for
+    an advance of 0.2 mm per step, the spacing of its tissue sites. At the default
+    speed that is a step of 8/9 day, the step of the default model. With another step
+    size the eye is another one, which takes about as long to develop (a tenth less
+    at half the step). The front cannot enter more than one site per step: asked for
+    more, it falls behind the clock, and the component says so when it is set up.
+    Development is complete when the engine says so; from then on the network does
+    not change.
 
     **Randomness.** The engine is seeded with ``randomness.random_seed``: a model
     specification and a seed define one eye, the same one that
@@ -169,14 +182,18 @@ class RetinalVasculature(Component):
 
     **Configuration** (section ``retinal_vasculature``): ``plexus`` and ``geometry``
     hold every parameter of the growth engine and of the vessel geometry, with the
-    engine's defaults (``plexus.PARAMS`` without the step, ``geometry.GEOMETRY_PARAMS``);
-    ``geometry_interval`` is the number of steps between recomputations of the vessel
-    geometry that fills ``radius`` (it is always recomputed when development completes).
+    engine's defaults (``plexus.PARAMS`` without the step, ``geometry.GEOMETRY_PARAMS``).
+    ``geometry_interval`` is the number of steps between two computations of the vessel
+    geometry while the eye develops. On the grown network of the default model the
+    geometry costs as much as some 25 steps of development, so it is not computed at
+    every step: ``radius`` and the vessels that a viewer shows are those of the last
+    computation, and :meth:`vessel_nodes` computes the table of the present step when
+    it is asked for it. The geometry of the finished network is always computed.
     """
 
     CONFIGURATION_DEFAULTS = {
         "retinal_vasculature": {
-            "geometry_interval": 1,
+            "geometry_interval": 20,
             "plexus": configuration_defaults_of(
                 {
                     name: value
@@ -221,8 +238,10 @@ class RetinalVasculature(Component):
             name: value for name, value in plexus.PARAMS.items() if name != STEP_PARAMETER
         }
         self.plexus_params = engine_parameters(configured, defaults, "plexus")
-        self.plexus_params[STEP_PARAMETER] = (
-            self.plexus_params[FRONT_SPEED_PARAMETER] * self.step_days
+        # Rounded far below anything the model resolves, so that a step size which no
+        # float holds exactly, such as 8/9 day, gives the engine the round 0.2 mm it means.
+        self.plexus_params[STEP_PARAMETER] = round(
+            self.plexus_params[FRONT_SPEED_PARAMETER] * self.step_days, 12
         )
         self.geometry_params = engine_parameters(
             config.geometry.to_dict(), geometry.GEOMETRY_PARAMS, "geometry"
@@ -245,11 +264,21 @@ class RetinalVasculature(Component):
         builder.population.register_initializer(
             self.initialize_elements, columns=ELEMENT_COLUMNS
         )
+        advance = self.plexus_params[STEP_PARAMETER]
         self.logger.info(
             f"Seed {self.seed}: {self.n_sites} tissue sites, {self.n_elements} vessel "
             f"elements; one step is {self.step_days:g} days of development, "
-            f"{self.plexus_params[STEP_PARAMETER]:g} mm of front advance."
+            f"{advance:g} mm of front advance."
         )
+        spacing = self.plexus_params[SITE_SPACING_PARAMETER]
+        if advance > spacing * (1 + 1e-9):
+            longest = spacing / self.plexus_params[FRONT_SPEED_PARAMETER]
+            self.logger.warning(
+                f"One step advances the plexus front by {advance:g} mm, more than the "
+                f"{spacing:g} mm between tissue sites. The front enters one site per "
+                "step at most, so development will fall behind the clock: use a "
+                f"time.step_size of at most {longest:g} days."
+            )
 
     ##############
     # Public API #
@@ -269,16 +298,21 @@ class RetinalVasculature(Component):
         """State table label of the element of a tissue site in one vascular system."""
         return VESSEL_TYPES.index(vessel_type) * self.n_sites + site
 
-    def vessel_nodes(self) -> pd.DataFrame:
+    def vessel_nodes(self, latest: bool = False) -> pd.DataFrame:
         """The node table of the vessels as they are now.
 
         One row per vessel node as :func:`vivarium_eye_vessels.retina.geometry.vessel_nodes`
         returns it (mm), with the provenance of the network in ``attrs["metadata"]``.
-        The table is computed once per developmental step. It has no vessel segment
-        until the first vessel has formed, and while the eye develops it is empty at a
-        step for which the geometry cannot build a table.
+        The table of a step is computed once, when it is first asked for. Until the
+        first vessel has formed it holds the two roots and no segment, and while the eye
+        develops it is empty at a step for which the geometry cannot build a table.
+
+        With ``latest`` the table is the one that was computed last, which costs
+        nothing: while the eye develops it may be up to ``geometry_interval`` - 1 steps
+        old, and its ``attrs["metadata"]["step"]`` says of which step it is.
         """
-        if self._nodes is None or self._nodes_step != self.state["step"]:
+        present = self._nodes_step == self.state["step"]
+        if self._nodes is None or not (present or latest):
             self._nodes = self._build_nodes()
             self._nodes_step = self.state["step"]
         return self._nodes.copy(deep=False)
@@ -349,6 +383,13 @@ class RetinalVasculature(Component):
                 f"{size['length_mm']:.0f} mm of vessels. The network stays as it is "
                 "from here on."
             )
+            if self.state["step"] >= self.plexus_params[STEP_LIMIT_PARAMETER]:
+                self.logger.warning(
+                    "Development was ended by retinal_vasculature.plexus."
+                    f"{STEP_LIMIT_PARAMETER} ({self.plexus_params[STEP_LIMIT_PARAMETER]} "
+                    "steps), which with this step size may be before the retina is "
+                    "vascularised."
+                )
 
     ##################
     # Helper methods #

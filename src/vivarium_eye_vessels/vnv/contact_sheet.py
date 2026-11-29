@@ -13,9 +13,13 @@ placed, mirrored and cut to the field of view as that eye is, and drawn as its e
 labelled it. Below each simulated eye is the expert mask of that same photograph.
 ``contact_sheet.png`` shows the vessels in black, ``contact_sheet_av.png`` the same eyes
 with arteries red and veins blue above the expert artery/vein labels, and
-``contact_sheet.json`` records what was drawn. The pictures are laid into the sheets
-pixel for pixel: at this scale the thinnest vessels are one pixel wide and would not
-survive resampling. Without the HRF masks (not cached, no network) the sheets show the
+``contact_sheet.json`` records what was drawn. The coloured sheet shows what the model
+grew: every vessel of a simulated eye has the colour of its true kind, and green is
+only where an artery lies on a vein. In the expert labels below, green is what the
+experts left unassigned; a simulated eye coloured that way, as the blind panel shows
+it, is ``observation.label_display``. The pictures are laid into the sheets pixel for
+pixel: at this scale the thinnest vessels are one pixel wide and would not survive
+resampling. Without the HRF masks (not cached, no network) the sheets show the
 simulated eyes alone.
 """
 
@@ -139,12 +143,12 @@ def simulated_eye(spec_path: str | Path, seed: int, frame: str, field: str = "au
     The seed of the eye also seeds the labeller. Returns what the sheets and their
     record need: ``seed``, ``frame``, the size of the network, the share of the field
     that is vessel and, under ``images``, the working images ``all``, ``artery``,
-    ``vein`` and ``fov``.
+    ``vein`` (each tree by the true kind of its vessels) and ``fov``.
     """
     sim = simulation.build_vasculature_simulation(spec_path, seed=seed)
     simulation.run_development(sim)
     nodes = simulation.get_vessel_nodes(sim)
-    images = observation.render(nodes, frame=frame, seed=seed, field=field)
+    images = observation.render(nodes, frame=frame, seed=seed, field=field, labels=False)
     size = network.summary(nodes)
     return {
         "seed": int(seed),
@@ -230,15 +234,20 @@ def contact_sheet(
             colour[1].append((title, observation.av_display(artery, vein, fov)))
 
     above = "Simulated eyes, drawn as an expert labels a fundus photograph"
-    below = "(top), and the expert {} of the same photographs (bottom)"
+    below = " (top), and the expert {} of the same photographs (bottom)"
+    # green does not mean the same in a simulated eye and in an expert label
+    both = ": arteries red, veins blue, both green"
+    both_or_unassigned = ": arteries red, veins blue; green: both (top), unassigned (bottom)"
     sheets = {
-        "contact_sheet.png": (black, "masks", ""),
-        "contact_sheet_av.png": (colour, "labels", ": arteries red, veins blue, both green"),
+        "contact_sheet.png": (black, "masks", "", ""),
+        "contact_sheet_av.png": (colour, "labels", both, both_or_unassigned),
     }
-    for name, (rows, real, colours) in sheets.items():
+    for name, (rows, real, legend, legend_beside_labels) in sheets.items():
         rows = [row for row in rows if row]
-        between = f" {below.format(real)}" if len(rows) > 1 else ""
-        write_sheet(output / name, f"{above}{between}{colours}", rows)
+        heading = above + legend
+        if len(rows) > 1:
+            heading = above + below.format(real) + legend_beside_labels
+        write_sheet(output / name, heading, rows)
 
     record = {
         "model": "retinal vasculature",

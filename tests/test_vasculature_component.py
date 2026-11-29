@@ -24,6 +24,8 @@ from vivarium_eye_vessels.components.vasculature import (
     ELEMENT_DTYPES,
     RetinalVasculature,
     VesselNetworkObserver,
+    configuration_defaults_of,
+    engine_parameters,
 )
 from vivarium_eye_vessels.retina import (
     ARTERY,
@@ -39,9 +41,12 @@ from vivarium_eye_vessels.vnv import simulation
 COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 assert set(COARSE_PLEXUS) <= set(plexus.PARAMS), "the engine no longer has these parameters"
 SEED = 11
-STEP_DAYS = 2
+# days per step: the plexus front advances by less than the coarse spacing of the sites
+STEP_DAYS = 1
+# a step at which the default model computes the vessel geometry
 MIDWAY_STEP = 40
 SNAPSHOT_INTERVAL = 40
+EVERY_STEP = {"geometry_interval": 1}
 VOLUME_SHAPE = [60, 50, 6]
 VOLUME_EXTENT = [[-9.0, 9.0], [-7.5, 7.5], [-0.9, 0.9]]
 
@@ -172,12 +177,24 @@ def test_elements_are_created_on_the_first_step(grown: SimpleNamespace) -> None:
     assert len(grown.before_first_step) == 0
     assert list(grown.before_first_step.columns) == ELEMENT_COLUMNS
 
-    # the engine's table is there from the start: nothing has grown but the two roots
+    # the engine's table is there from the start: each system has its vessels on the
+    # nerve head, which carry nothing yet, and the retina has none
     initial = grown.elements_before_first_step
     assert len(initial) == vasculature.n_elements == 2 * vasculature.n_sites
-    assert initial["perfused"].sum() == len(VESSEL_TYPES)
-    assert (initial.loc[initial["perfused"], "arrival_day"] == 0).all()
-    assert initial["radius"].isna().all() and (initial["parent_id"] == -1).all()
+    perfused = initial[initial["perfused"]]
+    assert len(perfused) > len(VESSEL_TYPES)
+    anatomy = vasculature.state["anat"]
+    from_disc = np.hypot(
+        perfused["x"] - anatomy["disc"][0], perfused["y"] - anatomy["disc"][1]
+    )
+    assert (from_disc <= anatomy["disc_radius"]).all()
+    assert (perfused["arrival_day"] == 0).all()
+    roots = perfused[perfused["parent_id"] == -1]
+    assert sorted(roots["vessel_type"]) == list(VESSEL_TYPES)
+    assert initial["radius"].isna().all() and (initial["flow"] == 0).all()
+    unreached = initial[~initial["perfused"]]
+    assert (unreached["parent_id"] == -1).all()
+    assert unreached["arrival_day"].isna().all() and unreached["pressure"].isna().all()
 
 
 def test_columns_and_dtypes(grown: SimpleNamespace) -> None:
@@ -245,7 +262,9 @@ def test_a_root_that_no_vessel_leaves_is_not_a_vessel() -> None:
     """A tree is its root alone before its first vessel forms, and may be so again in
     the first steps of an eye. In this one no channel ever reaches vessel level."""
     out_of_reach = 1e9  # mm^2 of tissue
-    sim, vasculature = build(retinal_vasculature={"geometry": {"q_min": out_of_reach}})
+    sim, vasculature = build(
+        retinal_vasculature={"geometry": {"q_min": out_of_reach}, **EVERY_STEP}
+    )
     sim.take_steps(6)
 
     nodes = vasculature.vessel_nodes()
@@ -288,6 +307,7 @@ def test_the_clock_counts_days_of_development(grown: SimpleNamespace) -> None:
     assert vasculature.step_days == STEP_DAYS
     params = vasculature.state["params"]
     assert params["dt"] == pytest.approx(params["front_speed_mm_per_day"] * STEP_DAYS)
+    assert params["dt"] < params["h"], "the front would skip tissue sites"
 
 
 def test_development_completes_and_the_network_stays(grown: SimpleNamespace) -> None:
@@ -305,31 +325,71 @@ def test_development_completes_and_the_network_stays(grown: SimpleNamespace) -> 
     assert f"day {grown.steps * STEP_DAYS} " in completion[0]
 
 
-def test_halving_the_step_keeps_the_time_to_completion(grown: SimpleNamespace) -> None:
-    doubled = 2 * STEP_DAYS
-    sim, vasculature = build(step_size=doubled)
-    steps = simulation.run_development(sim)
-    assert vasculature.developmental_day == steps * doubled
+def test_the_step_size_sets_the_resolution_of_development_not_its_pace(
+    grown: SimpleNamespace,
+) -> None:
+    """Half the step is half the front advance per step: after the same number of days
+    the plexus has spread about as far. Not exactly, for a finer step is another eye."""
+    days = MIDWAY_STEP * STEP_DAYS
+    halved = STEP_DAYS / 2
+    sim, vasculature = build(step_size=halved)
+    sim.take_steps(2 * MIDWAY_STEP)
+    assert vasculature.developmental_day == days
+    assert vasculature.state["time_days"] == pytest.approx(days)
     assert vasculature.state["params"]["dt"] == pytest.approx(
-        2 * grown.vasculature.state["params"]["dt"]
+        grown.vasculature.state["params"]["dt"] / 2
     )
-    # the same eye takes the same time, to within the two steps that end a run,
-    # in about twice the number of steps
-    assert abs(grown.steps * STEP_DAYS - steps * doubled) <= 2 * doubled
-    assert grown.steps > 1.8 * steps
+    perfused = sim.get_population(ELEMENT_COLUMNS)["perfused"].mean()
+    assert perfused == pytest.approx(grown.midway["perfused"].mean(), rel=0.25)
+    assert 0.1 < perfused < 0.6, "the comparison is made while the plexus spreads"
+
+
+def test_a_step_beyond_the_spacing_of_the_tissue_sites_is_warned_about() -> None:
+    """The front enters one site per step at most: asked for more, it falls behind."""
+
+    def warnings_of(step_size: float) -> List[str]:
+        said: List[str] = []
+        sink = logger.add(
+            lambda message: said.append(message.record["message"]), level="WARNING"
+        )
+        try:
+            _, vasculature = build(step_size=step_size)
+        finally:
+            logger.remove(sink)
+        params = vasculature.state["params"]
+        assert (params["dt"] > params["h"]) is bool(said)
+        return said
+
+    assert warnings_of(STEP_DAYS) == []
+    (warning,) = warnings_of(2 * STEP_DAYS)
+    assert "time.step_size" in warning and "fall behind" in warning
+
+
+def test_development_that_the_step_limit_ends_is_reported() -> None:
+    limit = 5
+    sim, vasculature = build(plexus_parameters={**COARSE_PLEXUS, "max_steps": limit})
+    said: List[str] = []
+    sink = logger.add(lambda message: said.append(message.record["message"]), level="WARNING")
+    try:
+        assert simulation.run_development(sim) == limit
+    finally:
+        logger.remove(sink)
+    assert vasculature.development_complete
+    assert sim.get_population(ELEMENT_COLUMNS)["perfused"].mean() < 0.5
+    assert len(said) == 1 and "max_steps" in said[0]
 
 
 def test_a_step_of_another_size_is_refused() -> None:
     sim, _ = build()
     sim.step()
     with pytest.raises(ValueError, match="days per step"):
-        sim.step(pd.Timedelta(days=1))
+        sim.step(pd.Timedelta(days=2 * STEP_DAYS))
 
 
 def test_a_step_that_the_geometry_cannot_draw_is_a_step_without_vessels(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    sim, vasculature = build()
+    sim, vasculature = build(retinal_vasculature=EVERY_STEP)
     said: List[Tuple[str, str]] = []
 
     def keep(message: Any) -> None:
@@ -398,7 +458,7 @@ def test_the_simulation_grows_the_eye_of_its_seed(grown: SimpleNamespace) -> Non
     pd.testing.assert_frame_equal(grown.final_nodes, standalone)
     metadata = grown.final_nodes.attrs["metadata"]
     assert metadata["seed"] == SEED and metadata["development_complete"]
-    assert metadata["developmental_time_days"] == grown.steps * STEP_DAYS
+    assert metadata["developmental_time_days"] == pytest.approx(grown.steps * STEP_DAYS)
 
     _, other = build(seed=SEED + 1)
     assert other.seed == SEED + 1
@@ -412,16 +472,22 @@ def test_the_simulation_grows_the_eye_of_its_seed(grown: SimpleNamespace) -> Non
 #################
 
 
+def same_form(value: Any, default: Any) -> bool:
+    """Whether a parameter has the types of its default, at every level of nesting."""
+    if isinstance(default, tuple):
+        return isinstance(value, tuple) and all(map(same_form, value, default))
+    if isinstance(default, dict):
+        return isinstance(value, dict) and all(
+            same_form(value[key], item) for key, item in default.items()
+        )
+    return type(value) is type(default)
+
+
 def test_defaults_are_the_parameters_of_the_engine() -> None:
     sim, vasculature = build(plexus_parameters={})
     step = plexus.PARAMS["front_speed_mm_per_day"] * STEP_DAYS
     assert vasculature.plexus_params == {**plexus.PARAMS, "dt": step}
     assert vasculature.geometry_params == geometry.GEOMETRY_PARAMS
-
-    def same_form(value: Any, default: Any) -> bool:
-        if isinstance(default, tuple):
-            return isinstance(value, tuple) and all(map(same_form, value, default))
-        return type(value) is type(default)
 
     for name, default in {**plexus.PARAMS, **geometry.GEOMETRY_PARAMS}.items():
         value = {**vasculature.plexus_params, **vasculature.geometry_params}[name]
@@ -434,43 +500,130 @@ def test_defaults_are_the_parameters_of_the_engine() -> None:
             assert isinstance(tree["geometry"][name], list)
 
 
+def test_every_parameter_of_the_engine_can_be_written_in_a_model_specification() -> None:
+    """A specification that spells out every default grows the eye of the defaults."""
+    defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
+    written = yaml.safe_load(yaml.safe_dump(defaults))
+    assert written == defaults, "a default has a form that YAML does not keep"
+    _, vasculature = build(
+        plexus_parameters={**written["plexus"], **COARSE_PLEXUS},
+        retinal_vasculature={"geometry": written["geometry"]},
+    )
+    step = plexus.PARAMS["front_speed_mm_per_day"] * STEP_DAYS
+    in_force = vasculature.plexus_params
+    assert in_force == {**plexus.PARAMS, **COARSE_PLEXUS, "dt": step}
+    assert vasculature.geometry_params == geometry.GEOMETRY_PARAMS
+    for name, default in plexus.PARAMS.items():
+        assert same_form(in_force[name], default), name
+    for name, default in geometry.GEOMETRY_PARAMS.items():
+        assert same_form(vasculature.geometry_params[name], default), name
+
+
+def test_parameters_of_any_shape_keep_their_form_through_a_configuration() -> None:
+    """Whatever shape a parameter of the engine takes, a YAML file can state it and the
+    engine gets it back as it was: tuples within tuples, tables, whole numbers."""
+    defaults = {
+        "anchor": (0.485, 23.5),
+        "levels": ((0.0, 1), (1.39, 3), (17.3, 6)),
+        "table": {"reach": (3.5, 7.0), "rounds": 4, "label": "flow"},
+        "weights": np.array([0.25, 0.75]),
+        "count": 12,
+        "share": 0.5,
+        "switch": True,
+        "unset": None,
+    }
+    configured = configuration_defaults_of(defaults)
+    assert configured["levels"] == [[0.0, 1], [1.39, 3], [17.3, 6]]
+    assert configured["table"]["reach"] == [3.5, 7.0] and configured["weights"] == [
+        0.25,
+        0.75,
+    ]
+    restored = engine_parameters(
+        yaml.safe_load(yaml.safe_dump(configured)), defaults, "plexus"
+    )
+    weights = restored.pop("weights")
+    np.testing.assert_array_equal(weights, defaults["weights"])
+    assert weights.dtype == defaults["weights"].dtype
+    expected = {name: value for name, value in defaults.items() if name != "weights"}
+    assert restored == expected
+    assert all(same_form(restored[name], default) for name, default in expected.items())
+
+    # a file may state whole numbers where the engine has fractions, more or fewer
+    # levels, and part of a table
+    overrides = {
+        "anchor": [1, 20],
+        "levels": [[2, 5.0]],
+        "table": {"rounds": 6.0},
+        "count": 3.0,
+    }
+    restored = engine_parameters(overrides, defaults, "plexus")
+    assert restored == {
+        "anchor": (1.0, 20.0),
+        "levels": ((2.0, 5),),
+        "table": {"rounds": 6},
+        "count": 3,
+    }
+    assert all(same_form(restored[name], expected[name]) for name in ("anchor", "count"))
+    assert [type(item) for item in restored["levels"][0]] == [float, int]
+    assert type(restored["table"]["rounds"]) is int
+
+
 def test_overrides_reach_the_engine_in_its_own_form() -> None:
     disc = plexus.PARAMS["disc"]
     moved = [disc[0] - 0.2, disc[1] - 0.1]
-    levels = [[0, 2], [5.5, 4]]
+    wide_zone = 2 * plexus.PARAMS["faz_radius"]
     as_yaml = yaml.safe_dump(
         {
-            "plexus": {**COARSE_PLEXUS, "disc": moved, "relax_iters": 6.0},
-            "geometry": {"smooth_levels": levels, "vein_ratio": "1.5"},
+            "plexus": {
+                **COARSE_PLEXUS,
+                "disc": moved,
+                "faz_radius": wide_zone,
+                "relax_iters": 6.0,
+                "carry_levels": [1, 4],
+                "rim_twigs": [2.0, 3.0],
+            },
+            "geometry": {"twig": [0.485, 30], "vein_slack": "0.9"},
         }
     )
     overrides = yaml.safe_load(as_yaml)
     sim, vasculature = build(
         plexus_parameters=overrides["plexus"],
-        retinal_vasculature={"geometry": overrides["geometry"]},
+        retinal_vasculature={"geometry": overrides["geometry"], **EVERY_STEP},
     )
     in_force = vasculature.state["params"]
     assert in_force["disc"] == tuple(moved) and isinstance(in_force["disc"], tuple)
     assert in_force["relax_iters"] == 6 and isinstance(in_force["relax_iters"], int)
     assert in_force["h"] == COARSE_PLEXUS["h"]
-    # nested lists come back as the tuples of (flow, rounds) the geometry is given
-    assert vasculature.geometry_params["smooth_levels"] == ((0.0, 2), (5.5, 4))
-    assert [type(v) for v in vasculature.geometry_params["smooth_levels"][0]] == [float, int]
-    assert vasculature.geometry_params["vein_ratio"] == 1.5
+    # lists come back as the tuples the engine has, with numbers of its types
+    assert in_force["carry_levels"] == (1.0, 4.0)
+    assert [type(level) for level in in_force["carry_levels"]] == [float, float]
+    assert in_force["rim_twigs"] == (2, 3)
+    assert [type(count) for count in in_force["rim_twigs"]] == [int, int]
+    assert vasculature.geometry_params["twig"] == (0.485, 30.0)
+    assert [type(v) for v in vasculature.geometry_params["twig"]] == [float, float]
+    assert vasculature.geometry_params["vein_slack"] == 0.9
 
-    # the disc of this eye is where the override puts it, give or take its variation
+    # the eye is the one the overrides describe: its disc where they put it, give or
+    # take its variation, and no tissue site in the wider avascular zone
     spread = 2 * np.array(in_force["disc_sd"])
     assert (
         np.abs(vasculature.state["anat"]["disc"] - np.array(moved)) <= spread + 1e-12
     ).all()
+    from_fovea = np.hypot(*vasculature.state["pts"].T)
+    assert wide_zone <= from_fovea.min() < 1.5 * wide_zone
 
-    # the geometry in force draws the vessels
+    # the geometry in force draws the vessels and fills the state table
     sim.take_steps(15)
     nodes = vasculature.vessel_nodes()
     configured = geometry.vessel_nodes(vasculature.state, vasculature.geometry_params)
     pd.testing.assert_frame_equal(nodes, configured)
-    assert not nodes["radius"].equals(geometry.vessel_nodes(vasculature.state)["radius"])
-    assert nodes.attrs["metadata"]["geometry_parameters"]["vein_ratio"] == 1.5
+    by_default = geometry.vessel_nodes(vasculature.state)
+    assert nodes["radius"].median() > by_default["radius"].median()
+    assert nodes.attrs["metadata"]["geometry_parameters"]["vein_slack"] == 0.9
+    pd.testing.assert_series_equal(
+        sim.get_population(ELEMENT_COLUMNS)["radius"],
+        expected_elements(vasculature)["radius"],
+    )
 
 
 @pytest.mark.parametrize(
@@ -494,13 +647,41 @@ def test_configuration_mistakes_are_named(settings: Dict[str, Any], message: str
         build(**settings)
 
 
-def test_geometry_interval_delays_the_radius_but_not_the_network() -> None:
-    sim, vasculature = build(retinal_vasculature={"geometry_interval": 10})
-    sim.take_steps(19)
+def test_the_geometry_is_computed_at_its_interval_and_when_it_is_asked_for(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    interval = 10
+    sim, vasculature = build(retinal_vasculature={"geometry_interval": interval})
+    computed: List[int] = []
+    compute = geometry.vessel_nodes
+
+    def counted(state: dict, params: Optional[dict] = None) -> pd.DataFrame:
+        computed.append(state["step"])
+        return compute(state, params)
+
+    monkeypatch.setattr(geometry, "vessel_nodes", counted)
+    sim.take_steps(2 * interval - 1)
+    assert computed == [interval]
     lagging = sim.get_population(ELEMENT_COLUMNS)
+
+    # the table that was computed last costs nothing, that of the present step is
+    # computed once
+    latest = vasculature.vessel_nodes(latest=True)
+    assert latest.attrs["metadata"]["step"] == interval and computed == [interval]
+    present = vasculature.vessel_nodes()
+    assert present.attrs["metadata"]["step"] == 2 * interval - 1
+    assert len(network.segments(present)) > len(network.segments(latest))
+    pd.testing.assert_frame_equal(vasculature.vessel_nodes(), present)
+    pd.testing.assert_frame_equal(vasculature.vessel_nodes(latest=True), present)
+    assert computed == [interval, 2 * interval - 1]
+    monkeypatch.undo()
+
+    # the radius of the state table is that of the last scheduled computation, while
+    # the network itself is up to date
     current = expected_elements(vasculature)
     pd.testing.assert_series_equal(lagging["flow"], current["flow"])
     assert lagging["radius"].notna().sum() < current["radius"].notna().sum()
+    pd.testing.assert_frame_equal(sim.get_population(ELEMENT_COLUMNS), lagging)
     sim.step()
     pd.testing.assert_series_equal(
         sim.get_population(ELEMENT_COLUMNS)["radius"],
@@ -520,7 +701,7 @@ def test_observer_writes_the_final_network(grown: SimpleNamespace) -> None:
     pd.testing.assert_frame_equal(loaded, grown.final_nodes)
     metadata = loaded.attrs["metadata"]
     assert metadata["seed"] == SEED and metadata["development_complete"] is True
-    assert metadata["developmental_time_days"] == grown.steps * STEP_DAYS
+    assert metadata["developmental_time_days"] == pytest.approx(grown.steps * STEP_DAYS)
     assert metadata["plexus_parameters"]["h"] == COARSE_PLEXUS["h"]
     assert metadata["package_version"] == network.package_version()
     assert metadata["units"] == network.UNITS
@@ -537,7 +718,8 @@ def test_observer_writes_the_growth_series(grown: SimpleNamespace) -> None:
     for path, step in zip(snapshots, steps):
         nodes = network.load_network(path)
         assert nodes.attrs["metadata"]["step"] == step
-        assert nodes.attrs["metadata"]["developmental_time_days"] == step * STEP_DAYS
+        days = nodes.attrs["metadata"]["developmental_time_days"]
+        assert days == pytest.approx(step * STEP_DAYS)
         assert nodes.attrs["metadata"]["development_complete"] is (step == grown.steps)
         sizes.append(len(nodes))
     assert sizes == sorted(sizes) and sizes[0] < len(grown.final_nodes)
@@ -604,16 +786,24 @@ def shipped() -> SimpleNamespace:
     """The default specification run in process from its start to its end."""
     with open(simulation.DEFAULT_SPEC) as f:
         spec = yaml.safe_load(f)
-    sim = simulation.build_vasculature_simulation()
-    vasculature = simulation.get_vasculature(sim)
-    steps = simulation.run_development(sim)
-    sim.run()
+    alarms: List[str] = []
+    sink = logger.add(
+        lambda message: alarms.append(message.record["message"]), level="WARNING"
+    )
+    try:
+        sim = simulation.build_vasculature_simulation()
+        vasculature = simulation.get_vasculature(sim)
+        steps = simulation.run_development(sim)
+        sim.run()
+    finally:
+        logger.remove(sink)
     return SimpleNamespace(
         sim=sim,
         spec=spec,
         vasculature=vasculature,
         steps=steps,
         nodes=vasculature.vessel_nodes(),
+        alarms=alarms,
     )
 
 
@@ -623,9 +813,11 @@ def test_default_specification_completes_with_a_margin(shipped: SimpleNamespace)
     vasculature = shipped.vasculature
     assert vasculature.seed == shipped.spec["configuration"]["randomness"]["random_seed"]
     assert vasculature.development_complete
-    assert vasculature.developmental_day == shipped.steps * time["step_size"]
+    assert vasculature.developmental_day == pytest.approx(shipped.steps * time["step_size"])
+    assert vasculature.state["time_days"] == pytest.approx(vasculature.developmental_day)
     assert vasculature.developmental_day <= 0.85 * (end - start) / pd.Timedelta(days=1)
     assert shipped.sim.current_time >= end
+    assert shipped.alarms == []
 
     elements = shipped.sim.get_population(ELEMENT_COLUMNS)
     assert len(elements) == vasculature.n_elements
@@ -650,11 +842,26 @@ def test_default_specification_states_the_defaults_of_the_engine() -> None:
     with open(simulation.DEFAULT_SPEC) as f:
         section = yaml.safe_load(f)["configuration"]["retinal_vasculature"]
     assert section["plexus"], "the spec shows the parameters a user is likely to change"
-    for name, value in section["plexus"].items():
-        default = plexus.PARAMS[name]
-        assert value == (list(default) if isinstance(default, tuple) else default), name
-    for name, value in section.get("geometry", {}).items():
-        assert value == geometry.GEOMETRY_PARAMS[name], name
+    defaults = RetinalVasculature.CONFIGURATION_DEFAULTS["retinal_vasculature"]
+    assert set(section) <= set(defaults)
+    for name, value in section.items():
+        stated = value if isinstance(value, dict) else {name: value}
+        engine = defaults[name] if isinstance(value, dict) else defaults
+        for parameter, written in stated.items():
+            assert written == engine[parameter], parameter
+
+
+def test_default_specification_grows_the_eyes_of_the_engine_as_it_is(
+    shipped: SimpleNamespace,
+) -> None:
+    """Its step size is the one at which the front advances by the engine's own step:
+    a seed is the same eye in the default model and in ``network.generate``."""
+    vasculature = shipped.vasculature
+    assert vasculature.plexus_params == plexus.PARAMS
+    assert vasculature.geometry_params == geometry.GEOMETRY_PARAMS
+    metadata = shipped.nodes.attrs["metadata"]
+    assert metadata["plexus_parameters"] == plexus.PARAMS
+    assert metadata["geometry_parameters"] == geometry.GEOMETRY_PARAMS
 
 
 def test_seed_and_overrides_of_the_helper() -> None:
@@ -693,22 +900,27 @@ def test_the_helper_seeds_a_specification_that_names_no_seed(tmp_path: Path) -> 
     assert seeded["configuration"]["randomness"]["random_seed"] == SEED
 
 
+FIRST_STEPS = 12
+
+
 @pytest.mark.parametrize(
     "seed, plexus_parameters",
-    [(seed, COARSE_PLEXUS) for seed in range(1, 21)] + [(15, {})],
-    ids=[f"coarse-{seed}" for seed in range(1, 21)] + ["default-15"],
+    [(seed, COARSE_PLEXUS) for seed in range(1, 41)] + [(15, {}), (40, {})],
+    ids=[f"coarse-{seed}" for seed in range(1, 41)] + ["default-15", "default-40"],
 )
 def test_the_default_model_takes_its_first_steps_whatever_the_seed(
     seed: int, plexus_parameters: Dict[str, float]
 ) -> None:
-    """A tree is not always more than its root in the first steps: that of seed 15 is
-    back to its root alone at step 3, as is that of seed 5 with a coarse plexus at
-    step 2, after vessels had been drawn."""
+    """The first steps are where an eye has least to draw: a tree is its root alone
+    before its first vessel forms and may be so again a step later. The vessels are
+    drawn at every one of these steps, for every seed, without an error or a warning."""
     sim = simulation.build_vasculature_simulation(
-        seed=seed, overrides={"retinal_vasculature": {"plexus": plexus_parameters}}
+        seed=seed,
+        overrides={"retinal_vasculature": {"plexus": plexus_parameters, **EVERY_STEP}},
     )
     vasculature = simulation.get_vasculature(sim)
     alarms: List[str] = []
+    segments: List[int] = []
 
     def keep(message: Any) -> None:
         if message.record["extra"].get("component") == vasculature.name:
@@ -716,12 +928,18 @@ def test_the_default_model_takes_its_first_steps_whatever_the_seed(
 
     sink = logger.add(keep, level="WARNING")
     try:
-        sim.take_steps(12)
+        for step in range(FIRST_STEPS + 1):
+            if step:
+                sim.step()
+            nodes = vasculature.vessel_nodes()
+            assert nodes.attrs["metadata"]["step"] == vasculature.state["step"] == step
+            assert sorted(nodes.loc[nodes["parent"] < 0, "vtype"]) == list(VESSEL_TYPES)
+            segments.append(network.summary(nodes)["segments"])
     finally:
         logger.remove(sink)
-    assert vasculature.state["step"] == 12
     assert alarms == [], "the vessel table was lost at a step"
-    assert network.summary(vasculature.vessel_nodes())["segments"] > 0
+    assert segments[0] == 0 < segments[-1]
+    assert sim.get_population(ELEMENT_COLUMNS)["radius"].notna().any()
 
 
 #######################
@@ -766,4 +984,6 @@ def test_simulate_run_writes_the_network_of_the_default_specification(
     pd.testing.assert_frame_equal(from_cli, shipped.nodes)
     metadata = from_cli.attrs["metadata"]
     assert metadata["development_complete"] is True
-    assert metadata["developmental_time_days"] == shipped.vasculature.developmental_day
+    assert metadata["developmental_time_days"] == pytest.approx(
+        shipped.vasculature.developmental_day
+    )

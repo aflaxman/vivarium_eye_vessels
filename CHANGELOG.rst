@@ -1,3 +1,105 @@
+**Unreleased**
+
+ - The particle model is replaced by a model of a capillary plexus that
+   flow remodels into an arteriole tree and a venule tree
+
+   - **Why.** A review of the model of v0.33.0
+     (``docs/comprehensive_review.md``, 107 findings) found the texture of
+     its images close to a retina and its anatomy wrong: trunks looped,
+     arteries crossed arteries, a first-order vein ran through the macula
+     and calibers were unrelated to the tissue a vessel fed. The 33-term
+     score that the model was tuned against could not see any of this:
+     on its 19 image terms a real eye scored 26.4 +/- 20.2 leave-one-out
+     and the model's own seed 31.9. The review concluded that the growth
+     core had to be replaced, not tuned further
+   - **Where the old model is.** In the history of the repository. The
+     last revision that holds it complete is commit ``091564c``, the state
+     that the entry v0.33.0 below describes; every entry below this one
+     is about that model
+   - **The model** (``vivarium_eye_vessels.retina``, which does not need
+     Vivarium). ``plexus.py``: the retina is a planar mesh of about 11,500
+     tissue sites. A capillary plexus spreads over it from prescribed
+     vessels on the optic nerve head and goes round the macula before it
+     enters it. Each vascular system is a tree through the plexus in which
+     a channel conducts the better the more flow it carries, so the flow
+     sorts itself into trunks, branches and twigs. Arteries and veins
+     avoid each other, run as couples next to the disc and keep to a
+     watershed of their own temporal to the fovea (87 parameters).
+     ``geometry.py``: which channels are vessels, calibers as a function
+     of flow, junctions placed where wall tensions balance, paths as
+     elastic rods (29 parameters). ``network.py``: ``generate(seed)``,
+     vessel segments, voxel volumes (``to_volume``) and files. One seed is
+     one eye of about 61,000 vessel nodes and 3.4 m of vessel, grown in
+     about 6 s (``docs/model.md``)
+   - **Not carried over.** The model has one layer of vessels. The
+     intermediate and deep capillary plexus, the capillary bed as vessels
+     and the Poiseuille flow solve of the old model have no counterpart
+   - **Components.** ``vasculature.RetinalVasculature`` (two vessel
+     elements per tissue site, one step of the engine per time step),
+     ``vasculature.VesselNetworkObserver`` (the network as parquet with a
+     JSON description, optionally a voxel volume and snapshots) and
+     ``vessel_visualizer.VesselVisualizer`` (a window on the developing
+     retina, which switches itself off where there is no display).
+     ``model_spec.yaml`` is now the specification of this model: a time
+     step of 8/9 day, 280 days, ``population_size`` 0. ``simulate run``
+     of it works with and without a display and takes about 12 s
+   - **Validation.** New in ``vivarium_eye_vessels.vnv``: a model of the
+     camera and the labeller, which draws a network as an expert would
+     have labelled it in the frame of an HRF photograph, artery/vein
+     labels included (``observation.py``); an anatomy scorecard of 49
+     quantities whose targets are measured on the HRF labels by the
+     definition used on the network (``anatomy.py``); 31 image statistics
+     with five negative controls that must fail (``structure.py``); and
+     the measurements of the 15 real eyes as package data. The image
+     scale is 5.2 um per pixel of an HRF photograph, a 60 degree field
+     (the old harness assumed 45 degrees). There is no composite score any
+     more. Where the model stands (``docs/validation.md``): 34 of 49
+     anatomical quantities within one tolerance of their target and 4
+     beyond two; 30 of 31 image statistics inside the range of the real
+     eyes; and in three blind panels no simulated image called real, with
+     a realism of 5.7 out of 10 against 8.9 for expert masks of real eyes.
+     The judges of the panels were AI vision models, not clinicians
+   - **Commands.** New: ``vnv_report`` (the two scorecards for several
+     seeds) and ``vnv_blind_panel`` (``tiles`` writes shuffled tiles of
+     real and simulated eyes and their answer key, ``score`` scores the
+     ratings). ``vnv_contact_sheet`` and ``vnv_growth_gif`` draw the new
+     model and take the model specification as an optional argument.
+     Removed: ``vnv_compare``, ``vnv_calibrate`` and ``make_artifacts``
+   - **Removed with the old model.** The components ``particles.py``,
+     ``boundaries.py``, ``flow.py``, ``plexus.py``, ``visualizer.py`` and
+     ``observers.py``; the specifications ``basic_particles.yaml``,
+     ``particles_only.yaml``, ``path_freezer_demo.yaml``, ``splits.yaml``
+     and ``branches/scenarios.yaml``; ``vnv/metrics.py``,
+     ``vnv/compare.py`` and ``vnv/calibrate.py``, with the readers of the
+     ROSE data; ``scripts/sweep/``; 23 test files;
+     ``docs/realism_roadmap.md``, ``docs/poiseuille_flow.md``,
+     ``docs/vnv/metrics.json`` and the figures ``comparison.png``,
+     ``macula.png``, ``plexus.png`` and ``artery_vein.png``; and the
+     template scaffolding that the simulation never used (``constants/``,
+     ``data/``, ``tools/``, ``utilities.py``)
+   - **Packaging.** ``python_requires`` is set (``>=3.11,<3.14``, from
+     ``python_versions.json``); pillow and pyarrow are declared and
+     loguru is no longer a direct requirement; the extras are ``test``,
+     ``lint`` and ``dev`` (``cluster`` and ``data`` are gone), with black
+     and isort pinned; the model specification and the JSON reference
+     data are package data; the build asks for setuptools 64 and
+     setuptools_scm 8 in ``pyproject.toml`` and gives version 0.0.0 where
+     there is no git metadata
+   - **CI.** ``build.yml`` runs the formatting checks and the tests on
+     every supported Python and, in a second job, builds the wheel,
+     installs it without extras and runs the documented ``simulate run``
+     of the shipped specification. The steps that looked for upstream
+     branches of other repositories are gone
+   - **Tests.** 447 tests in 12 files replace the 132 of v0.33.0. They
+     build the shipped specification as written, check the invariants of
+     the two trees and need neither a display nor downloaded data
+   - **Python.** 3.11 or newer, as since v0.1.0, now enforced by the
+     package metadata; 3.11, 3.12 and 3.13 are tested
+   - **Documentation.** ``README.rst`` and ``CLAUDE.md`` are rewritten for
+     this model; ``docs/model.md`` and ``docs/validation.md`` are new;
+     ``docs/comprehensive_review.md`` ends with what became of each of
+     its findings
+
 **v0.33.0 - 09/08/26**
 
  - Artery/vein balance, from the labels of the same eyes

@@ -32,7 +32,12 @@ micrometre values use that pin. A pair written `a / b` is seed 123456 / seed 11;
 by "and" are the same two seeds in that order unless the sentence says otherwise. "Arteriole-class"
 means every vessel above the 0.00095 capillary cut-off. "Real eyes" always means the 15 healthy eyes
 of the HRF fundus dataset. File names and line numbers are those of the reviewed commit, so
-`model_spec.yaml` is the specification of the particle model reviewed here.
+`model_spec.yaml` is the specification of the particle model reviewed here. Most of the files that
+this review names (the particle components, the flow solver, the scoring modules `vnv/metrics.py`,
+`vnv/compare.py` and `vnv/calibrate.py`, `docs/realism_roadmap.md`, `docs/poiseuille_flow.md`, the
+tests and most specifications) have since been removed from the repository. They can be read at
+commit 091564c, for example with `git show 091564c:src/vivarium_eye_vessels/components/particles.py`.
+The last section says what became of each finding.
 
 ## 2. The verdict
 
@@ -618,7 +623,8 @@ through nearest-neighbour decimation (minor).
 Severity is the rating after verification; where the first review rated the finding differently,
 that rating follows in parentheses. Paths that start with `components/`, `vnv/`,
 `model_specifications/` or `tools/` are relative to `src/vivarium_eye_vessels/`; the others are
-relative to the repository root.
+relative to the repository root. All paths and line numbers are those of commit 091564c; most of
+these files are no longer in the repository.
 
 | Id | Severity | Verdict | Finding | File and line |
 |---|---|---|---|---|
@@ -732,4 +738,120 @@ relative to the repository root.
 
 ## What was done about it
 
-TO BE COMPLETED
+The growth core was replaced, and with it the flow solve, the plexus layers and the scoring
+harness. The model that the package holds now grows a capillary plexus over a planar mesh of tissue
+sites and lets flow remodel it into an arteriole tree and a venule tree; it is described in
+[model.md](model.md), and how it was tested in [validation.md](validation.md). The particle model
+is in the history of the repository, last complete at commit 091564c.
+
+The table sorts the 107 findings by what became of them. The numbers in the cells are the numbers
+of the findings within their group.
+
+- *Resolved by replacement*: the defect was in something a model of the retina, or its
+  measurement, has to do; the replacement does it in another way and the defect is absent, by
+  construction or as checked by a test or by the evaluation in validation.md.
+- *Fixed*: corrected as the finding asked.
+- *Removed with the old model*: the finding is about a mechanism or about code that no longer
+  exists and has no counterpart. Nothing was repaired; where a capability went with the code, the
+  paragraphs below say so.
+- *Still open*: the finding stands, wholly, in part or in a new form.
+
+| Group | Findings | Resolved by replacement | Fixed | Removed with the old model | Still open |
+|---|---|---|---|---|---|
+| growth-core | 20 | 01, 02, 03, 04, 10, 11, 12, 18 | 20 | 05, 06, 07, 08, 09, 13, 14, 15, 19 | 16, 17 |
+| fields-forces | 20 | 02, 03, 04, 05, 06, 08, 09, 17, 19, 20 | | 01, 07, 10, 11, 12, 13, 14, 15, 16, 18 | |
+| flow_plexus | 17 | 01, 02, 03, 04, 05, 06, 14 | 11 | 07, 08, 09, 10, 12, 13, 15, 16, 17 | |
+| measurement | 20 | 1, 2, 3, 14 | 4, 5, 6, 9, 10, 11, 13, 15, 18, 19 | 7, 8, 12, 20 | 16, 17 |
+| realism | 14 | 01, 02, 04, 06, 08, 11, 12, 13, 14 | | 09 | 03, 05, 07, 10 |
+| eng-health | 16 | 02, 03, 08, 09, 11, 13 | 01, 04, 05, 07, 10 | 12, 14 | 06, 15, 16 |
+| All | 107 | 44 | 17 | 35 | 11 |
+
+**Growth.** A vessel is no longer the trail of a steered tip. It is a channel of the plexus that
+tissue is supplied through, so a branch exists where tissue asks for it (02), growth ends when no
+tissue is left to enter and remodelling has settled (04), and the caliber of a vessel is a function
+of the tissue it supplies and never grows downstream (03). The six alternating spokes at the disc
+gave way to a central artery and a central vein with prescribed stems to the two poles (10), the
+trees meet only at capillary level (11), and there is no caliber floor for vessels to park on (12).
+Two findings stand in a new form. Several rules of the new engine still count in steps, and the
+engine is not invariant to the step size (16). And a comparison of two configurations at one seed
+still compares two realisations, because a change to a growth parameter changes the eye; only the
+parameters of the vessel geometry act on one and the same grown network (17). The junction
+exponents now follow from the caliber law, 3.7 for arteries and 3.25 for veins where the old model
+reported an untouched 3.00, and miss the measured 2.65 and 2.0: a defect of the new model, listed
+in model.md.
+
+**Fields and forces.** The soft forces were replaced by properties of the construction. The mesh
+is planar and a system uses an edge once, so no vessel crosses a vessel of its own type (06; 0
+crossings in every eye, held by a test). There are no tissue sites and no mesh edges at the fovea,
+so nothing grows into the avascular zone (17), and a vessel cannot lie outside the tissue (09).
+Every tissue site is attached to both systems in each of 30 seeds, so no tissue waits for a distant
+tip (04, 05). The arcades grow round a region that the plexus enters late; no wide vessel lies in
+the papillomacular sector of any simulated eye (08). The ten removed findings concern the capillary
+sprouts, the third dimension and the force caches. With them went the capillary bed as vessels and
+the depth of the retina, which the new model does not have.
+
+**Flow and plexus layers.** The Poiseuille solve is gone. The flow of a channel is the demand of
+the tissue downstream of it, an exact sum on a tree without leak or shunt (01, 06), and the
+adaptation of a channel to its flow enters where the trees are selected, not as a caliber rule
+held by clips (02). Vessel elements are persistent simulants, two per tissue site, never recycled
+(14). The intermediate and deep plexus have no counterpart: findings 07 to 10 are settled only in
+the sense that the new model has one layer. Flow is not in physical units and no circulation from
+artery to vein is computed.
+
+**Measurement.** The 33-term objective, its calibration loop and the capillary targets taken from
+OCT angiography were removed, and nothing is optimised against a score any more (1, 2, 14). In
+their place: a model of camera and labeller, so that a simulated eye is read as a drawing in the
+frame and field of view of a real photograph (3, 5, 15); an anatomy scorecard whose targets are
+measured on the real labels by the definition used on the network, from the true landmarks (9, 10,
+11, 13, 18); lengths that read 1.00 on a straight line at every angle (6); five negative controls
+that the statistics must reject, a trunk through the fovea among them (19); and blind panels as
+the arbiter. The image scale was settled at 5.2 um per pixel of a photograph, 20.8 um per working
+pixel, for a 60 degree field (4; the estimate in this review, about 23 um, was too high). Two
+findings stand. The reference is still 15 eyes of probably eight people, tolerances come from that
+sample and the quantities are not independent (16). And the same 15 eyes are the source of the
+targets, of the labeller's parameters and of the real images in the panels; there is no second
+dataset (17). What changed there is that scorecards are reported on seeds the model was not
+developed on and that the panels of validation.md used unseen seeds. The new scorecards have blind
+spots of their own, and an early version of them carried wrong targets that damaged the model
+before a panel caught it (validation.md, section 5).
+
+**Realism.** The defects that led to the replacement are gone: trunks do not loop (01), vessels of
+one type do not cross (02), calibers follow the tissue served (04), no vessel ends in a join with
+the other tree (06), thin vessels are continuous down to 10.6 um (11) and no vessel lies outside
+the tissue (12). In the one direct comparison, the first blind panel, the particle model was rated
+1.8 out of 10 for realism, the first version of the new model 6.6 to 6.9 and expert masks of real
+eyes 9.3 to 9.5. The new model does not pass for real either: in three panels no simulated image
+was called real, and the packaged model was rated 5.7 against 8.9 for real masks (the judges were
+AI vision models, not clinicians). Four findings stand in a new form. The layout at the disc (03):
+the number and the calibers of the trunks now agree with real labels, but one plan repeats in every
+eye and a trunk lies across the disc, the first thing the judges named. Branching (05): vessels now
+branch too often, and tissue is covered less evenly than in real eyes. Arteries and veins (07): they
+alternate and run as couples, but the couples are rails and the two systems cross too often. The
+macula (10): no trunk runs through it and small vessels point at the fovea, but it is schematic and
+wide vessels keep too far from the fovea. Finding 09, the capillary scale, was removed with the
+layers: capillaries are not modelled as vessels.
+
+**Engineering.** The documented `simulate run` works with and without a display, is tested and runs
+in CI from a built wheel (01, 04, 05). The specification defines the model that is validated, and
+development ends by the engine's own criterion (02). Tests hold the invariants of the trees (03).
+The model has 87 and 29 parameters in two commented tables, and a specification that names one it
+does not have is refused (08). A run takes about 12 s where the old model took 8 to 9 minutes (09). The network is written
+as a table with its description and, on request, as a voxel volume (10). The framework's command
+line, results directory and persistent simulants are used as intended (11), and the order of the
+components in the specification no longer matters (13). README, CLAUDE.md and two new documents
+describe the code that exists (07). Three findings are open in part. Packaging (06): the scripts
+and data files are tested and the supported Python versions are declared, but the repository still
+has no version tags beside a changelog that numbers releases. Leftovers of the project template
+(15): the unused packages are gone, `environment.sh` and `artifact_requirements.txt` remain.
+Hygiene (16): outputs now record version, seed and parameters and the reference measurements can
+be derived again, but the history keeps its size and the figures in `docs/vnv/` are still
+regenerated in place.
+
+**Where this departs from the review.** The review recommended keeping the framework, the particle
+table, the typed trees, the layers, the Poiseuille solver and the harness, and replacing the rules
+of growth (section 3.5). The framework, trees of parent pointers with a type and a caliber per
+node, the determinism of a seed and the idea of one image pipeline for real and simulated eyes
+were kept. The particle table, the layers, the solver and the scoring harness were not. The caution
+that verification attached to the verdict (section 2.3) stands as written: that tuning could not
+have salvaged the particle model remains a reasoned judgement, because the alternative was built
+and the tuning was not tried further.

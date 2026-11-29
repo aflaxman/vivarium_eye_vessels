@@ -1,6 +1,6 @@
-# The retinal vasculature of one eye. A primitive capillary plexus spreads from the optic
-# disc as a front that is slow in the macula, and flow remodels it into arteriole and
-# venule trees.
+# The retinal vasculature of one eye. A primitive capillary plexus spreads from the vessels
+# of the optic nerve head, fastest where it is fed best and last around the macula, and
+# flow remodels it into arteriole and venule trees.
 #
 #     simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o OUTPUT_DIRECTORY
 #
@@ -25,17 +25,20 @@ configuration:
         random_seed: 123456               # one seed, one eye
     time:
         start: {year: 2025, month: 1, day: 1}   # day 0 of development
-        end: {year: 2026, month: 2, day: 5}     # day 400, well after development completes (the log says when)
-        step_size: 2                      # days per step: the resolution of development, not its speed
+        end: {year: 2025, month: 10, day: 8}    # day 280, well after development completes, about day 190 (the log says when)
+        step_size: 0.888888888888889      # days per step, 8/9 of a day: 0.2 mm of front advance, the step the engine is calibrated for
     population:
         population_size: 0                # RetinalVasculature creates its vessel elements itself
 
     retinal_vasculature:
+        geometry_interval: 20             # steps between two computations of calibers and courses while the eye develops (costly)
         plexus:
             h: 0.20                       # mm between tissue sites in the imaged region (the resolution)
-            h_macula: 0.12                # mm between tissue sites at the centre of the macula
-            front_speed_mm_per_day: 0.1   # advance of the plexus front outside the macula
+            h_macula: 0.13                # mm between tissue sites at the centre of the macula
+            front_speed_mm_per_day: 0.225 # advance of a well fed plexus front in open retina; times step_size it is the advance per step
             disc: [4.7, 0.5]              # mm, mean position of the optic disc; the fovea is the origin
+        geometry:
+            twig: [0.485, 23.5]           # the thinnest vessel a fundus photograph shows: flow (mm^2 of tissue), lumen diameter (um)
 
     vessel_network_observer:
         output_directory: null            # default: the results directory of `simulate run`

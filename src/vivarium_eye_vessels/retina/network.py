@@ -24,7 +24,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from vivarium_eye_vessels.retina import ARTERY, VEIN, VESSEL_TYPES, geometry, plexus
+from vivarium_eye_vessels.retina import (
+    VESSEL_TYPE_NAMES,
+    VESSEL_TYPES,
+    geometry,
+    plexus,
+)
 
 NODE_DTYPES: dict[str, type] = {
     "x": np.float64,
@@ -56,8 +61,6 @@ DEFAULT_VOLUME_EXTENT: tuple[tuple[float, float], ...] = (
     (-9.0, 9.0),
     (-0.9, 0.9),
 )
-
-VESSEL_TYPE_NAMES: dict[int, str] = {ARTERY: "artery", VEIN: "vein"}
 
 # Sample points of a voxel volume handled at a time: bounds the memory it takes to make
 # one, whatever its resolution.

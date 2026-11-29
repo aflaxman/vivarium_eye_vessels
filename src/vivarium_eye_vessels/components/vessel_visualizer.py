@@ -100,6 +100,7 @@ class _Scene:
     step: int
     day: float
     complete: bool
+    vessels_step: int  # the step of development at which the vessels were as shown
     unreached: np.ndarray  # (k, 2) tissue sites that neither system perfuses yet
     channels: np.ndarray  # (m, 4) both ends of the capillary-level channels of the plexus
     paths: _Paths
@@ -347,6 +348,13 @@ class VesselVisualizer(Component):
     development, the number of vessel segments and their total length; a scale bar is
     in the corner beside it.
 
+    **The vessels in the window are those that the vasculature computed last.** Their
+    geometry costs much more than a picture, so the vasculature computes it every
+    ``retinal_vasculature.geometry_interval`` steps while the eye develops. Between
+    two computations the window shows tissue and plexus as they are and the vessels of
+    the last one, and the line at the top says of which step they are. The finished
+    network is always shown as it is.
+
     **Controls**
 
     =========================  =====================================================
@@ -377,9 +385,10 @@ class VesselVisualizer(Component):
     their results by then.
 
     **Pictures without a window.** :meth:`render_frame` paints the retina as it is now
-    on a surface of any size and returns it as an array. It needs pygame but neither a
-    display nor an open view: a loop over the steps of a simulation that collects its
-    arrays makes a film of the development.
+    on a surface of any size and returns it as an array, with the vessels of the
+    present step, whose geometry it has computed if need be. It needs pygame but
+    neither a display nor an open view: a loop over the steps of a simulation that
+    collects its arrays makes a film of the development.
 
     **Configuration** (section ``vessel_visualizer``)
 
@@ -391,7 +400,7 @@ class VesselVisualizer(Component):
     ``draw_interval``
         The picture is renewed every this many steps of development, and whenever
         the view changes. Higher values cost less time: at the default sizes of the
-        window and the plexus a picture takes about half as long as a step of
+        window and the plexus a picture takes somewhat longer than a step of
         development.
     ``supersampling``
         Vessels are painted this many times larger and scaled down, which smooths
@@ -787,7 +796,8 @@ class VesselVisualizer(Component):
             number += 1
             path = self.screenshot_directory / f"{stem}_{number}.png"
         picture = pygame.Surface(self._screen.get_size(), 0, 32)
-        self._paint(picture, self._current_scene(), self._current_view(), True, hints=False)
+        scene = self._current_scene(latest=True)
+        self._paint(picture, scene, self._current_view(), True, hints=False)
         try:
             self.screenshot_directory.mkdir(parents=True, exist_ok=True)
             pygame.image.save(picture, str(path))
@@ -809,7 +819,7 @@ class VesselVisualizer(Component):
         started = time.perf_counter()
         if self._frame is None or self._frame.get_size() != size:
             self._frame = pygame.Surface(size, 0, 32)
-        scene = self._current_scene()
+        scene = self._current_scene(latest=True)
         self._paint(self._frame, scene, self._current_view(), True, self._show_hints)
         self._screen.blit(self._frame, (0, 0))
         pygame.display.flip()
@@ -818,22 +828,32 @@ class VesselVisualizer(Component):
         self.frames_drawn += 1
         self.seconds_drawing += time.perf_counter() - started
 
-    def _current_scene(self) -> _Scene:
+    def _current_scene(self, latest: bool = False) -> _Scene:
+        """What there is to paint now: tissue and plexus as they are, and the vessels
+        as they are or, with ``latest``, as the vasculature computed them last."""
         state = self.vasculature.state
-        if self._scene is None or self._scene.step != state["step"]:
-            nodes = self.vasculature.vessel_nodes()
+        nodes = self.vasculature.vessel_nodes(latest)
+        vessels_step = int(nodes.attrs["metadata"]["step"])
+        scene = self._scene
+        if scene is None or (scene.step, scene.vessels_step) != (state["step"], vessels_step):
             sites = np.asarray(state["pts"], dtype=float)
             reached = np.logical_or.reduce(
                 [state["trees"][system].attached for system in VESSEL_TYPES]
             )
-            segments, length_mm = _segment_count_and_length(nodes)
+            same_vessels = scene is not None and scene.vessels_step == vessels_step
+            segments, length_mm = (
+                (scene.segments, scene.length_mm)
+                if same_vessels
+                else _segment_count_and_length(nodes)
+            )
             self._scene = _Scene(
                 step=int(state["step"]),
                 day=self.vasculature.developmental_day,
                 complete=self.vasculature.development_complete,
+                vessels_step=vessels_step,
                 unreached=sites[~reached],
                 channels=_capillary_channels(state, nodes),
-                paths=_vessel_paths(nodes),
+                paths=scene.paths if same_vessels else _vessel_paths(nodes),
                 segments=segments,
                 length_mm=length_mm,
             )
@@ -858,10 +878,12 @@ class VesselVisualizer(Component):
 
     def _status_line(self, scene: _Scene) -> str:
         text = (
-            f"day {scene.day:g}   step {scene.step}   "
+            f"day {round(scene.day, 1):g}   step {scene.step}   "
             f"{scene.segments:,} vessel segments   "
             f"{scene.length_mm:,.0f} mm of vessels"
         )
+        if scene.vessels_step != scene.step:
+            text += f" at step {scene.vessels_step}"
         if scene.complete:
             text += "   development complete"
         if self._ended:

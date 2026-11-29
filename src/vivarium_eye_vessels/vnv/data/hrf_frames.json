@@ -1,5 +1,5 @@
 {
- "about": "Landmarks of the 15 photographs of healthy eyes in the HRF database (Budai et al. 2013; 3504 x 2336 pixels) and descriptors of their expert vessel labels. Measured for this package on the photographs, the expert masks and the field-of-view masks of the dataset; the dataset itself is not redistributed here.",
+ "about": "Landmarks of the 15 photographs of healthy eyes in the HRF database (Budai et al. 2013; 3504 x 2336 pixels) and descriptors of their expert vessel labels and of their artery/vein labels (Hemelings et al. 2019). Measured for this package on the photographs, the expert masks, the artery/vein labels and the field-of-view masks; the data itself is not redistributed here.",
  "units": "pixels of the photograph as stored: x is the column, y the row, row 0 at the top",
  "fields": {
   "fovea_x, fovea_y": "centre of the fovea, placed by hand at the centre of the 8-20 % isophotes of the smoothed, vessel-inpainted green channel (on the foveal reflex ring in 11_h and 12_h); estimated error 10 px",
@@ -8,7 +8,11 @@
   "fov_cx, fov_cy, fov_diameter": "circle fitted to the boundary of the dataset's field-of-view mask (inlier RMS 0.6 px); the frame cuts the circle at the top and the bottom",
   "wobble": "raggedness of the label: standard deviation of the width of the thinnest labelled vessels (3-5 px) about its running mean over 41 px, read as twice the distance transform minus one along the skeleton; a perfectly even stroke reads 0.40",
   "rough": "raggedness of the edge of wide labels: pixels by which the label differs from its own smoothed outline, per pixel of outline, on vessels 8-25 px wide",
-  "thin_share": "share of the labelled centreline length whose width reads 3 px (2.5 to 3.5) by the estimate used for wobble: the strokes of the finest brushes, 3 to 4 px wide"
+  "thin_share": "share of the labelled centreline length whose width reads 3 px (2.5 to 3.5) by the estimate used for wobble: the strokes of the finest brushes, 3 to 4 px wide",
+  "hand_painted": "whether the vessel mask was painted by hand, with ragged edges (11_h to 15_h; wobble 0.96 to 1.41), instead of drawn in smooth strokes (01_h to 10_h; wobble 0.37 to 0.51)",
+  "usual_px": "the thin brush the labeller of the mask usually drew twigs with, where it is not the 4.2 px brush of the other masks: median width of the label 15 to 30 px back from the free ends of its twigs. Given for the hand-painted masks and for 03_h, a smooth label almost without thin strokes; the other nine masks read 4.06 to 4.35",
+  "handover": "artery/vein label: median distance from the centre of the optic disc, in disc radii (a quarter of disc_dh + disc_dv), at which a trunk on the disc changes from green (unassigned) to red or blue, over the hand-overs of vessels at least 7 px wide (7 to 22 in a label, 200 in all)",
+  "crossings_green": "artery/vein label: whether the places where an artery and a vein cross are painted green. The labels 05_h to 15_h hold 26 to 59 green crossing patches each; the labels 01_h to 04_h hold one between them and paint one vessel over the other"
  },
  "frames": {
   "01_h": {
@@ -24,7 +28,10 @@
    "fov_diameter": 3260.86,
    "wobble": 0.475,
    "rough": 0.0389,
-   "thin_share": 0.23
+   "thin_share": 0.23,
+   "hand_painted": false,
+   "handover": 0.78,
+   "crossings_green": false
   },
   "02_h": {
    "fovea_x": 1835.0,
@@ -39,7 +46,10 @@
    "fov_diameter": 3261.09,
    "wobble": 0.483,
    "rough": 0.0317,
-   "thin_share": 0.14
+   "thin_share": 0.14,
+   "hand_painted": false,
+   "handover": 0.62,
+   "crossings_green": false
   },
   "03_h": {
    "fovea_x": 1846.0,
@@ -54,7 +64,11 @@
    "fov_diameter": 3260.2,
    "wobble": 0.513,
    "rough": 0.0579,
-   "thin_share": 0.028
+   "thin_share": 0.028,
+   "hand_painted": false,
+   "usual_px": 5.34,
+   "handover": 0.87,
+   "crossings_green": false
   },
   "04_h": {
    "fovea_x": 1816.0,
@@ -69,7 +83,10 @@
    "fov_diameter": 3260.56,
    "wobble": 0.429,
    "rough": 0.0338,
-   "thin_share": 0.164
+   "thin_share": 0.164,
+   "hand_painted": false,
+   "handover": 0.46,
+   "crossings_green": false
   },
   "05_h": {
    "fovea_x": 1811.0,
@@ -84,7 +101,10 @@
    "fov_diameter": 3260.22,
    "wobble": 0.394,
    "rough": 0.029,
-   "thin_share": 0.182
+   "thin_share": 0.182,
+   "hand_painted": false,
+   "handover": 0.72,
+   "crossings_green": true
   },
   "06_h": {
    "fovea_x": 1821.0,
@@ -99,7 +119,10 @@
    "fov_diameter": 3260.02,
    "wobble": 0.425,
    "rough": 0.0199,
-   "thin_share": 0.262
+   "thin_share": 0.262,
+   "hand_painted": false,
+   "handover": 1.1,
+   "crossings_green": true
   },
   "07_h": {
    "fovea_x": 1835.0,
@@ -114,7 +137,10 @@
    "fov_diameter": 3260.64,
    "wobble": 0.366,
    "rough": 0.0175,
-   "thin_share": 0.229
+   "thin_share": 0.229,
+   "hand_painted": false,
+   "handover": 0.93,
+   "crossings_green": true
   },
   "08_h": {
    "fovea_x": 1819.0,
@@ -129,7 +155,10 @@
    "fov_diameter": 3260.45,
    "wobble": 0.405,
    "rough": 0.0194,
-   "thin_share": 0.256
+   "thin_share": 0.256,
+   "hand_painted": false,
+   "handover": 0.98,
+   "crossings_green": true
   },
   "09_h": {
    "fovea_x": 1821.0,
@@ -144,7 +173,10 @@
    "fov_diameter": 3260.97,
    "wobble": 0.403,
    "rough": 0.0199,
-   "thin_share": 0.334
+   "thin_share": 0.334,
+   "hand_painted": false,
+   "handover": 0.9,
+   "crossings_green": true
   },
   "10_h": {
    "fovea_x": 1828.0,
@@ -159,7 +191,10 @@
    "fov_diameter": 3260.69,
    "wobble": 0.438,
    "rough": 0.0177,
-   "thin_share": 0.352
+   "thin_share": 0.352,
+   "hand_painted": false,
+   "handover": 1.14,
+   "crossings_green": true
   },
   "11_h": {
    "fovea_x": 1957.0,
@@ -174,7 +209,11 @@
    "fov_diameter": 3260.98,
    "wobble": 0.986,
    "rough": 0.1193,
-   "thin_share": 0.103
+   "thin_share": 0.103,
+   "hand_painted": true,
+   "usual_px": 4.57,
+   "handover": 0.95,
+   "crossings_green": true
   },
   "12_h": {
    "fovea_x": 1905.0,
@@ -189,7 +228,11 @@
    "fov_diameter": 3260.44,
    "wobble": 1.018,
    "rough": 0.1085,
-   "thin_share": 0.09
+   "thin_share": 0.09,
+   "hand_painted": true,
+   "usual_px": 5.5,
+   "handover": 0.91,
+   "crossings_green": true
   },
   "13_h": {
    "fovea_x": 1777.0,
@@ -204,7 +247,11 @@
    "fov_diameter": 3260.38,
    "wobble": 0.956,
    "rough": 0.1007,
-   "thin_share": 0.125
+   "thin_share": 0.125,
+   "hand_painted": true,
+   "usual_px": 5.28,
+   "handover": 0.85,
+   "crossings_green": true
   },
   "14_h": {
    "fovea_x": 1837.0,
@@ -219,7 +266,11 @@
    "fov_diameter": 3259.61,
    "wobble": 1.276,
    "rough": 0.1526,
-   "thin_share": 0.111
+   "thin_share": 0.111,
+   "hand_painted": true,
+   "usual_px": 5.72,
+   "handover": 0.87,
+   "crossings_green": true
   },
   "15_h": {
    "fovea_x": 1812.0,
@@ -234,7 +285,11 @@
    "fov_diameter": 3260.49,
    "wobble": 1.414,
    "rough": 0.1596,
-   "thin_share": 0.088
+   "thin_share": 0.088,
+   "hand_painted": true,
+   "usual_px": 5.63,
+   "handover": 1.02,
+   "crossings_green": true
   }
  }
 }

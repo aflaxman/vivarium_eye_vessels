@@ -8,8 +8,9 @@ panel rather than to a score:
 - :mod:`~vivarium_eye_vessels.vnv.simulation`: build a model specification headless, run
   it and get the vessel network out of it
 - :mod:`~vivarium_eye_vessels.vnv.observation`: the observation model, from a node
-  table (mm) to the mask an expert would have drawn on a fundus photograph; the image
-  scale, and the frames and fields of view of the reference photographs
+  table (mm) to the mask an expert would have drawn on a fundus photograph and to the
+  artery/vein label that goes with it; the image scale, and the frames and fields of
+  view of the reference photographs
 - :mod:`~vivarium_eye_vessels.vnv.anatomy`: the anatomy scorecard, read on the network
 - :mod:`~vivarium_eye_vessels.vnv.structure`: image statistics, computed alike on
   expert masks and on rendered eyes
@@ -26,7 +27,8 @@ panel rather than to a score:
   reference data (HRF expert masks, fields of view and artery/vein labels)
 
 ``data/`` holds what was measured once on the 15 healthy HRF eyes: the frame of every
-photograph, the anatomy targets and the image statistics. A model is therefore drawn
-and evaluated without downloading anything; the reference data is fetched only to show
-real masks beside simulated eyes and to derive those measurements again.
+photograph and the hand of its labellers, the anatomy targets and the image statistics.
+A model is therefore drawn and evaluated without downloading anything; the reference
+data is fetched only to show real masks beside simulated eyes and to derive those
+measurements again.
 """

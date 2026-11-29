@@ -18,13 +18,20 @@ material of such a panel and scores what the judges return::
 or, from the command line, ``vnv_blind_panel tiles`` and ``vnv_blind_panel score``.
 
 **The tiles.** There are two sets: "bw", black vessels on white, and "av", arteries red
-and veins blue (green where both are). What keeps the test blind:
+and veins blue, with green for what an artery/vein label leaves unassigned. What keeps
+the test blind:
 
 - Every simulated network is drawn through the observation model
   (:mod:`~vivarium_eye_vessels.vnv.observation`) in the frame of a real photograph chosen
   at random. It then sits in the picture as real eyes do, fovea off the centre, as a
   right or a left eye, and its thin vessels are broken and its strokes as wide as in an
   expert's label.
+- In the "av" set a simulated eye is coloured as the experts of that photograph's
+  artery/vein label would have coloured it, not by the true kind of its vessels: green
+  on the optic disc, at crossings where that label uses green there, and on twigs that
+  were not typed. A tile that showed green only where an artery lies on a vein would be
+  known for a simulation by that alone. The picture is then made from the label images
+  exactly as the tile of a real label is.
 - Real masks keep their own frame, and get the same reduction.
 - One field mask, the part of the frame inside the field of view of all 15 photographs,
   is laid over every tile, so the outline of the field cannot tell the sources apart.
@@ -61,7 +68,7 @@ import pandas as pd
 from vivarium_eye_vessels.retina import network as vessel_network
 from vivarium_eye_vessels.vnv import observation, simulation
 
-SETS = ("bw", "av")  # black vessels on white; arteries red, veins blue, both green
+SETS = ("bw", "av")  # black vessels on white; arteries red, veins blue, unassigned green
 SIMULATED, REAL = "simulated", "real"
 VERDICTS = (REAL, SIMULATED)
 REAL_SOURCE = "HRF"  # the source under which the expert masks are scored
@@ -169,13 +176,14 @@ def write_panel(
     """Write the tiles of a blind panel, the judges' instructions and the answer key.
 
     ``bw`` and ``av`` are the simulated networks of the black-and-white and of the
-    artery/vein set. ``real_bw`` and ``real_av`` say which expert masks join them: a
-    number of eyes, drawn at random and never the same eye in both sets, or their names
-    (see ``observation.frames()``). The default is 8 and 5, and none in a set without
-    simulated networks. ``seed`` fixes everything that is random: the real eyes, the
-    frame and the labeller of every simulated network, and the code names. ``params``
-    and ``field`` go to :func:`observation.render`; ``scale`` enlarges every working
-    pixel of a tile.
+    artery/vein set; those of the artery/vein set are shown as the artery/vein labeller
+    of the observation model colours them. ``real_bw`` and ``real_av`` say which expert
+    masks join them: a number of eyes, drawn at random and never the same eye in both
+    sets, or their names (see ``observation.frames()``). The default is 8 and 5, and none
+    in a set without simulated networks. ``seed`` fixes everything that is random: the
+    real eyes, the frame and the labeller of every simulated network, and the code
+    names. ``params`` and ``field`` go to :func:`observation.render`; ``scale`` enlarges
+    every working pixel of a tile.
 
     The tiles go to ``tiles_directory/bw`` and ``tiles_directory/av`` as
     ``tile_<code>.png`` and the instructions to
@@ -208,7 +216,7 @@ def write_panel(
                 images = {"all": observation.real_mask(name, download)}
             else:
                 artery, vein = observation.real_artery_vein(name, download)
-                images = {"artery": artery, "vein": vein}
+                images = {"label_artery": artery, "label_vein": vein}
             entry = {"set": set_name, "kind": REAL, "source": REAL_SOURCE, "name": name}
             entries.append((entry, _picture(set_name, images, common)))
     for set_name in SETS:
@@ -216,7 +224,12 @@ def write_panel(
             frame = str(rng.choice(observation.frames()))
             labeller_seed = int(rng.integers(1 << 30))
             images = observation.render(
-                network.nodes, frame, labeller_seed, params, field=field
+                network.nodes,
+                frame,
+                labeller_seed,
+                params,
+                field=field,
+                labels=set_name == "av",
             )
             entry = {
                 "set": set_name,
@@ -330,10 +343,13 @@ def _real_eyes(
 def _picture(
     set_name: str, images: Mapping[str, np.ndarray], common: np.ndarray
 ) -> np.ndarray:
-    """A tile as a picture, under the field mask that all tiles share."""
+    """A tile as a picture, under the field mask that all tiles share. An artery/vein
+    tile is made from label images, those of a real label or of a rendering alike."""
     if set_name == "bw":
         return observation.to_display(images["all"] & common, common)
-    return observation.av_display(images["artery"] & common, images["vein"] & common, common)
+    return observation.av_display(
+        images["label_artery"] & common, images["label_vein"] & common, common
+    )
 
 
 def _code_names(rng: np.random.Generator, count: int) -> list[str]:
@@ -367,9 +383,10 @@ def judge_instructions(lens: str, bw_codes: Sequence[str], av_codes: Sequence[st
     if av_codes:
         material.append(
             f"- `av/` holds {len(av_codes)} images named `tile_<code>.png`: vessel maps of "
-            "the same kind in which arteries are red, veins are blue and pixels where the "
-            "two overlap are green (real ones come from expert artery/vein labels, in "
-            "which experts also used green for stretches they could not assign)."
+            "the same kind in which arteries are red, veins are blue and green marks what "
+            "the labeller left unassigned: typically the trunk on the optic disc, patches "
+            "where an artery and a vein cross, and some thin twigs (how much green is used "
+            "differs between labellers; the simulated tiles imitate this labelling as well)."
         )
         listed.append(f"av: {', '.join(sorted(av_codes))}")
     # every value describes what goes in its place: an example would point at a tile

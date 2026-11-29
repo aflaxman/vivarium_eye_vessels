@@ -1,8 +1,9 @@
 """Every model specification that ships with the package must run.
 
 Each one is built exactly as written, with its own component list and the viewer left
-in, stepped a few times and taken through the end-of-simulation and reporting phases,
-which is where observers write and where the viewer could keep a window open.
+in, stepped until its vessels have been computed and shown, and taken through the
+end-of-simulation and reporting phases, which is where observers write and where the
+viewer could keep a window open.
 """
 
 import os
@@ -16,7 +17,12 @@ import yaml
 from vivarium import InteractiveContext
 
 import vivarium_eye_vessels
-from vivarium_eye_vessels.components.vessel_visualizer import MEMORY_VIDEO_DRIVERS
+from vivarium_eye_vessels.components.vasculature import RetinalVasculature
+from vivarium_eye_vessels.components.vessel_visualizer import (
+    MEMORY_VIDEO_DRIVERS,
+    VesselVisualizer,
+)
+from vivarium_eye_vessels.retina import network
 
 SPECIFICATION_DIRECTORY = Path(vivarium_eye_vessels.__file__).parent / "model_specifications"
 SPECIFICATIONS: List[Path] = sorted(SPECIFICATION_DIRECTORY.rglob("*.yaml"))
@@ -85,10 +91,23 @@ def test_specification_runs_from_setup_to_report(
         configuration={"output_data": {"results_directory": str(results_directory)}},
         logging_verbosity=0,
     )
-    built = {type(component).__name__ for component in simulation.list_components().values()}
+    components = list(simulation.list_components().values())
+    built = {type(component).__name__ for component in components}
     assert set(listed_components(specification)) <= built
 
-    simulation.take_steps(3)
+    # far enough for the vessels to have been computed on schedule and shown twice
+    vasculatures = [c for c in components if isinstance(c, RetinalVasculature)]
+    viewers = [c for c in components if isinstance(c, VesselVisualizer)]
+    intervals = [vasculature.geometry_interval for vasculature in vasculatures]
+    intervals += [viewer.draw_interval for viewer in viewers]
+    simulation.take_steps(max(intervals, default=1) + 2)
+    for vasculature in vasculatures:
+        shown = vasculature.vessel_nodes(latest=True)
+        assert shown.attrs["metadata"]["step"] > 0
+        assert network.summary(shown)["segments"] > 0
+    for viewer in viewers:
+        # a view that fails is closed and the run carries on: it must not have failed
+        assert viewer.view_open and viewer.frames_drawn > 2
     simulation.finalize()
     simulation.report()
 

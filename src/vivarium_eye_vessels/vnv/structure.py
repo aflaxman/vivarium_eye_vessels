@@ -306,9 +306,11 @@ def rendered_image(
 ) -> VesselImage:
     """A node table drawn as an expert mask of the photograph ``frame`` would show it.
 
-    The arguments are those of :func:`observation.render`.
+    ``artery`` and ``vein`` hold every vessel that is drawn by its true kind, not as an
+    artery/vein labeller would have coloured it: unlike the labels of a real image, they
+    hold nothing unassigned. The arguments are those of :func:`observation.render`.
     """
-    images = observation.render(nodes, frame, seed, params, field=field)
+    images = observation.render(nodes, frame, seed, params, field=field, labels=False)
     return VesselImage(
         binary=images["all"],
         fov=images["fov"],

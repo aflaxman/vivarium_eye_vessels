@@ -2,206 +2,234 @@
 vivarium_eye_vessels
 ===============================
 
-Vivarium simulation model to create synthetic data that looks like the vascular system of the human eye.
+A `Vivarium <https://vivarium.readthedocs.io>`_ simulation of how the blood vessels of the human
+retina develop: a capillary plexus spreads over the retina from the optic nerve head, and the
+flow through it remodels it into a tree of arterioles and a tree of venules. A random seed gives
+one eye as a table of vessel segments with positions, lumen calibers and flows, which can be
+turned into a voxel volume or drawn the way an expert labels the vessels of a fundus photograph.
 
+.. image:: docs/vnv/contact_sheet.png
+   :alt: Four simulated eyes above the expert vessel masks of four real eyes
+   :width: 100%
+
+Top row: four simulated eyes (seeds 11, 202, 909 and 4242), each drawn as an expert would label
+it on a fundus photograph. Bottom row: the expert vessel masks of four real eyes from the HRF
+database, whose frame, side and labelling hand the drawings above them borrow. A simulated eye
+is not a copy of the eye below it. ``docs/vnv/contact_sheet_av.png`` shows the same eyes with
+arteries in red and veins in blue.
+
+.. image:: docs/vnv/growth.gif
+   :alt: The default eye developing from day 0 to day 190
+   :width: 480
+
+The default eye (seed 123456) from day 0 to day 190 of development: arteries red, veins blue,
+tissue that the plexus has not reached as grey dots; the dashed circle is the field of a fundus
+photograph.
 
 .. contents::
    :depth: 1
 
-Background
-----------
-
-Vivarium uses a modular approach to agent-based modeling, and this sim combines components
-for general spatial simulation with custom components to grow blood vessels, splitting them
-and avoiding existing vessels as they go.
-
-The simulation works by treating vessel segments as particles in 3D space that move according 
-to physics-based forces. Each particle has position, velocity, and state (active or frozen), 
-with particles freezing to form permanent vessel segments.
-
-Core Components
-~~~~~~~~~~~~~~~
-
-**Particle System (particles.py)**
-
-- **Particle3D()**: The foundational component that manages 3D particle positions, velocities, and states. Handles basic physics updates including velocity changes, terminal velocity limits, and initial particle placement in configurable patterns.
-
-- **PathFreezer()**: The core vessel-building component that periodically freezes moving particles to create permanent vessel segments. The ``freeze_interval`` parameter controls vessel appearance: values of 2-4 create detailed, continuous vessel networks ideal for retinal capillaries, while values of 8-15 create more scattered growth points suitable for sparse vessel distributions. The component automatically manages particle population by converting available particles into vessel continuations and maintains spatial indexing via KDTree for efficient queries by other components like FrozenRepulsion.
-
-- **PathSplitter()**: Creates vessel branching by splitting existing paths when certain conditions are met. Generates new particles at split points with modified trajectories, simulating how blood vessels branch into smaller vessels.
-
-- **PathExtinction()**: Removes particles that are no longer viable for vessel growth, typically when forces acting on them exceed a threshold, preventing unrealistic vessel extensions.
-
-- **PathDLA()**: Implements Diffusion Limited Aggregation dynamics where particles stick to frozen structures when they come within a specified radius, creating organic branching patterns similar to real vessel growth.
-
-**Boundary Forces (boundaries.py)**
-
-- **EllipsoidContainment()**: Applies forces to keep particles within an ellipsoidal boundary, simulating the overall shape constraint of the eye or specific eye regions.
-
-- **CylinderExclusion()**: Creates exclusion zones (like the optic nerve) where particles experience repulsive forces, preventing vessel growth in anatomically inappropriate areas.
-
-- **PointRepulsion()**: Applies localized repulsive forces from specific points, useful for creating clearance around critical structures.
-
-- **FrozenRepulsion()**: Prevents particles from colliding with existing frozen vessel segments, ensuring vessels maintain proper spacing and don't overlap.
-
-**Visualization and Analysis**
-
-- **ParticleVisualizer3D()**: Real-time 3D visualization using pygame, displaying particle positions, frozen vessel segments, and boundary constraints with configurable colors and viewing angles.
-
-- **SaveParticles()**: Records particle positions and states throughout the simulation for post-processing analysis and vessel network extraction.
-
-System Integration
-~~~~~~~~~~~~~~~~~~
-
-The components work together through Vivarium's event-driven architecture. Each timestep, 
-particles experience forces from boundary components, move according to physics updates, 
-and may undergo state changes (freezing, splitting, extinction) based on component-specific 
-logic. The result is an emergent vessel network that respects anatomical constraints while 
-exhibiting realistic branching patterns.
-
-
 Installation
 ------------
 
-You will need ``conda`` to install all of this repository's requirements.
-We recommend installing `Miniforge <https://github.com/conda-forge/miniforge>`_.
+The package needs Python 3.11 or newer and installs with ``pip``. It uses no data artifact and
+no large files; nothing has to be downloaded to run the model. With ``conda`` (for example
+`Miniforge <https://github.com/conda-forge/miniforge>`_), or with any other way of making a
+Python environment::
 
-Once you have conda installed, you should open up your normal shell
-(if you're on linux or OSX) or the ``git bash`` shell if you're on windows.
-You'll then make an environment, clone this repository, then install
-all necessary requirements as follows::
-
-  :~$ conda create --name=vivarium_eye_vessels python=3.13 git git-lfs
-  ...conda will download python and base dependencies...
+  :~$ conda create --name=vivarium_eye_vessels python=3.13
   :~$ conda activate vivarium_eye_vessels
   (vivarium_eye_vessels) :~$ git clone https://github.com/ihmeuw/vivarium_eye_vessels.git
-  ...git will copy the repository from github and place it in your current directory...
   (vivarium_eye_vessels) :~$ cd vivarium_eye_vessels
-  (vivarium_eye_vessels) :~$ pip install -e .
-  ...pip will install vivarium and other requirements...
+  (vivarium_eye_vessels) :~$ pip install -e .[dev]
 
 Supported Python versions: 3.11, 3.12, 3.13
 
-Note the ``-e`` flag that follows pip install. This will install the python
-package in-place, which is important for making the model specifications later.
+``-e`` installs the package in place, so that changes to the code and to the model specification
+take effect at once. ``[dev]`` adds what the tests and the formatting checks need (pytest, black
+and isort); ``pip install -e .`` is enough to run the model. ``requirements.txt`` holds the same
+line as the last command.
 
-To install requirements from a provided requirements.txt (e.g. installing an
-archived repository with the exact same requirements it was run with), replace
-`pip install -e .` with the following::
+Running the simulation
+----------------------
 
-  (vivarium_eye_vessels) :~$ pip install -r requirements.txt
+The model is described by one specification,
+``src/vivarium_eye_vessels/model_specifications/model_spec.yaml``::
 
-Cloning the repository should take a fair bit of time as git must fetch
-the data artifact associated with the demo (several GB of data) from the
-large file system storage (``git-lfs``). **If your clone works quickly,
-you are likely only retrieving the checksum file that github holds onto,
-and your simulations will fail.** If you are only retrieving checksum
-files you can explicitly pull the data by executing ``git-lfs pull``.
+  (vivarium_eye_vessels) :~$ simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o results
 
-Vivarium uses the Hierarchical Data Format (HDF) as the backing storage
-for the data artifacts that supply data to the simulation. You may not have
-the needed libraries on your system to interact with these files, and this is
-not something that can be specified and installed with the rest of the package's
-dependencies via ``pip``. If you encounter HDF5-related errors, you should
-install hdf tooling from within your environment like so::
+It grows one eye, the one of seed 123456. Without a window that takes 12 to 14 seconds on a
+four-core machine, and drawing the pictures adds about 3 seconds. Development is complete on day
+190 for this seed; the log says so, and the remaining time steps to the end of the simulation on
+day 280 change nothing.
 
-  (vivarium_eye_vessels) :~$ conda install hdf5
+**With a display**, a window titled "Retinal vasculature, seed 123456" shows the retina while it
+develops: arteries in red, veins in blue, the capillary plexus behind the front and the tissue
+that the front has yet to reach, with the day, the step, the number of vessel segments and the
+length of the vessels in a status line. The window stays open after the last step until it is
+closed; the results are written before that. Keys: ``Esc`` or ``Q`` close the window, ``Space``
+pauses, ``N`` advances one step while paused, the mouse wheel or ``+`` and ``-`` zoom, dragging
+or the arrow keys move the view, ``R`` shows the whole retina again, ``A``, ``V``, ``T`` and
+``P`` switch arteries, veins, tissue and plexus on and off, ``S`` saves a picture and ``H`` hides
+the list of keys. Closing the window does not stop or change the simulation.
 
-The ``(vivarium_eye_vessels)`` that precedes your shell prompt will probably show
-up by default, though it may not.  It's just a visual reminder that you
-are installing and running things in an isolated programming environment
-so it doesn't conflict with other source code and libraries on your
-system.
+**Without a display** (a server, a batch job) the log says "No display: the simulation runs
+without the vessel view." and the run ends by itself. To run without a window on a machine that
+has a display, set ``vessel_visualizer.open_window`` to ``false`` in the specification.
 
+**Outputs.** Vivarium gives every run a directory, ``results/model_spec/<date and time>/`` for the
+command above (``~/vivarium_results/...`` without ``-o``):
 
-Usage
------
+- ``results/vessel_network_seed123456.parquet``: the vessels of the finished eye as a node
+  table, one row per vessel node (about 61,000 rows, 2.2 MB). Columns: ``x``, ``y``, ``z`` (mm;
+  the fovea is the origin, the optic disc lies at positive x and +y is superior, a right eye as
+  a fundus photograph shows it; z is 0), ``parent`` (the upstream node, -1 for the root of a
+  system; a node and its parent are the two ends of a vessel segment), ``radius`` (lumen radius
+  of that segment, mm), ``vtype`` (1 artery, 2 vein), ``flow`` (tissue supplied through the
+  segment, mm^2), ``site`` (the tissue site of the node, or -1), and ``layer`` and ``link``
+  (0 and -1 throughout: the model has one layer and no anastomoses).
+- ``results/vessel_network_seed123456.json``: the description of that table: the seed, the step
+  and the day of development, whether development was complete, every parameter of the model,
+  the package version, the units, the position of the optic disc and the fovea, and a summary
+  of the network (3,422 mm of vessel in two trees for this seed).
+- ``simulation.log`` and ``metadata.yaml``, written by Vivarium, and one level up
+  ``model_specification.yaml``, the complete specification as it was run.
 
-You'll find six directories inside the main
-``src/vivarium_eye_vessels`` package directory:
+Two options of the specification add files: ``vessel_network_observer.write_volume: true`` writes
+``vessel_volume_seed<seed>.npz``, the lumen of arteries and veins as a voxel volume, and
+``vessel_network_observer.snapshot_interval: 50`` writes the growing network every 50 steps
+(``vessel_network_seed<seed>_step0050.parquet`` and so on).
 
-- ``artifacts``
+From Python
+-----------
 
-  This directory contains all input data used to run the simulations.
-  You can open these files and examine the input data using the vivarium
-  artifact tools.  A tutorial can be found at https://vivarium.readthedocs.io/en/latest/tutorials/artifact.html#reading-data
+The growth engine does not need Vivarium. The same eye in a few lines:
 
-- ``components``
+.. code-block:: python
 
-  This directory is for Python modules containing custom components for
-  the vivarium_eye_vessels project. You should work with the
-  engineering staff to help scope out what you need and get them built.
+   from vivarium_eye_vessels.retina import network
 
-- ``data``
+   nodes = network.generate(123456)             # the node table of one eye, about 6 seconds
+   network.summary(nodes)                       # counts, vessel length (mm), range of lumen radii (mm)
+   segments = network.segments(nodes)           # one row per segment: both ends, length, radius, type, flow
+   volume = network.to_volume(nodes)            # shape (2, 500, 500, 50): arteries, veins
+   network.save_network(nodes, "eye.parquet")   # and eye.json, its description
+   nodes = network.load_network("eye.parquet")
 
-  If you have **small scale** external data for use in your sim or in your
-  results processing, it can live here. This is almost certainly not the right
-  place for data, so make sure there's not a better place to put it first.
+``to_volume`` returns, for arteries and for veins, the fraction of each voxel that lies inside
+the lumen of a vessel; the default block is 18 x 18 x 1.8 mm centred on the fovea, in voxels of
+36 um, and both the shape and the extent can be given. ``generate(seed, params, geometry_params)``
+takes the same parameters as the specification (next section). The notebook
+``sim_outputs_to_numpy_array.ipynb`` goes from a seed to a NumPy array in a file.
 
-- ``model_specifications``
+Changing the eye
+----------------
 
-  This directory should hold all model specifications and branch files
-  associated with the project.
+Copy ``model_spec.yaml``, change it and run the copy. Its parameters are commented line by line.
 
-- ``results_processing``
+- **Another eye**: ``randomness.random_seed``. One seed is one eye, and the same seed is always
+  the same eye; a seed varies the position and the size of the optic disc, the plan of the
+  vessels on the nerve head, the extent of the macular region and the mesh of the tissue.
+- **The anatomy and the rules of growth**: the section ``retinal_vasculature.plexus``. The
+  specification lists the spacing of the tissue sites (``h``, 0.20 mm; ``h_macula``, 0.13 mm),
+  the speed of the plexus front (``front_speed_mm_per_day``) and the mean position of the optic
+  disc (``disc``). Any other of the 87 parameters of the growth engine can be added there, for
+  example ``faz_radius`` (the radius of the avascular zone round the fovea, 0.42 mm) or
+  ``pair_gain`` (how strongly trunks run as artery-vein couples next to the disc; 0 switches
+  that off).
+- **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 29
+  parameters, for example ``twig`` (flow and lumen diameter of the thinnest vessel that a fundus
+  photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
+- **Files and window**: ``vessel_network_observer`` and ``vessel_visualizer``.
 
-  Any post-processing and analysis code or notebooks you write should be
-  stored in this directory.
+Every parameter, its unit and its meaning are in ``src/vivarium_eye_vessels/retina/plexus.py``
+(``PARAMS``) and ``geometry.py`` (``GEOMETRY_PARAMS``). In a specification, a name that the model
+does not have is an error at the start of the run; ``generate`` does not check the names it is
+given. `docs/model.md <docs/model.md>`__ describes what the important parameters do, with the
+measured effect of several of them. Two cautions: a change to a growth parameter gives another
+eye, not the same eye with one feature altered; and the rules of growth are calibrated for the
+time step of the shipped specification (the simulation warns when the step is too long for the
+spacing of the tissue sites).
 
-- ``tools``
+Validation
+----------
 
-  This directory hold Python files used to run scripts used to prepare input
-  data or process outputs.
+The subpackage ``vivarium_eye_vessels.vnv`` compares simulated eyes with the expert vessel
+labels of the 15 healthy eyes of the public HRF database. Each command takes a model
+specification as an optional argument and uses the shipped one without it::
 
+  (vivarium_eye_vessels) :~$ vnv_report                # two scorecards for eight seeds, in vnv_report/
+  (vivarium_eye_vessels) :~$ vnv_contact_sheet         # the figure at the top of this page, in docs/vnv/
+  (vivarium_eye_vessels) :~$ vnv_growth_gif            # the animation at the top of this page, in docs/vnv/
+  (vivarium_eye_vessels) :~$ vnv_blind_panel tiles     # shuffled tiles of real and simulated eyes for graders
+  (vivarium_eye_vessels) :~$ vnv_blind_panel score ratings_*.json --key blind_panel/key
 
-Running Simulations
--------------------
+``vnv_report`` needs nothing but the package: the measurements of the real eyes are packaged.
+The commands that show real masks download the expert masks and labels of the HRF eyes on first
+use (about 30 MB, cached under ``~/.cache/vivarium_eye_vessels``). ``vnv_contact_sheet`` and
+``vnv_growth_gif`` overwrite the figures in ``docs/vnv/`` when they are run from the root of the
+repository, so that a change to the model shows as a change of the pictures. What each step
+measures, what it found and how to run a blind panel with human graders is in
+`docs/validation.md <docs/validation.md>`__.
 
-Before running a simulation, you should have a model specification file.
-A model specification is a complete description of a vivarium model in
-a yaml format.  An example model specification is provided with this repository
-in the ``model_specifications`` directory.
+How realistic is it?
+--------------------
 
-With this model specification file and your conda environment active, you can then run simulations by, e.g.::
+The simulated eyes have the plan of a healthy posterior pole (optic disc and fovea in place, two
+temporal arcades round a vessel-free centre, alternating arterioles and venules) and, drawn the
+way an expert labels a photograph, they agree with 15 real eyes on most of what was measured: in
+the mean of eight simulated eyes, 34 of 49 anatomical quantities lie within one tolerance of
+their target and 30 of 31 image statistics inside the range of the real eyes. They do not pass
+for real: in three blind panels not one of 204 ratings of a simulated image said "real", and the
+model of this package was rated 5.7 out of 10 for realism against 8.9 for expert masks of real
+eyes, by judges that were AI vision models and not ophthalmologists or trained graders, so no
+human has graded these images. What gives the simulated eyes away is, first, the optic disc (one
+thick trunk lies across it where real vessels converge on a cup), then arteries and veins that
+leave the disc as parallel rails, vessels of constant width between branch points, junctions
+unlike real ones and eyes that differ from each other less than real eyes do; the evidence, with
+every number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
-   (vivarium_eye_vessels) :~$ simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml
+Documentation
+-------------
 
-The ``-v`` flag will log verbosely, so you will get log messages every time
-step. For more ways to run simulations, see the tutorials at
-https://vivarium.readthedocs.io/en/latest/tutorials/running_a_simulation/index.html
-and https://vivarium.readthedocs.io/en/latest/tutorials/exploration.html
+- `docs/model.md <docs/model.md>`__: the model for a scientist: the anatomy it aims at with the
+  published numbers, each stage of development as the code implements it, the parameters, what
+  is not modelled, known differences from real eyes, performance.
+- `docs/validation.md <docs/validation.md>`__: the reference data, the model of camera and
+  labeller, the scorecards with every result, the blind panels, and how to repeat each step.
+- `docs/comprehensive_review.md <docs/comprehensive_review.md>`__: the review of the earlier
+  model that led to its replacement, and what became of each of its findings.
+- ``CHANGELOG.rst``: what changed and when.
 
-Validation and Verification
----------------------------
+The earlier model
+-----------------
 
-The ``vivarium_eye_vessels.vnv`` subpackage compares simulated vessel
-networks to expert-labeled vessel masks from the public HRF dataset, both
-visually and quantitatively (fractal dimension, skeleton density, segment
-lengths, tortuosity, bifurcation angles)::
+Until this model replaced it, the package grew vessels as the frozen trails of particles that
+forces steered through a three-dimensional eye, remodelled them with a Poiseuille flow solve and
+was tuned against a score of 33 image statistics. That model is in the history of the
+repository; the last revision that holds it complete is commit ``091564c``::
 
-   (vivarium_eye_vessels) :~$ vnv_growth_gif src/vivarium_eye_vessels/model_specifications/model_spec.yaml
-   (vivarium_eye_vessels) :~$ vnv_compare src/vivarium_eye_vessels/model_specifications/model_spec.yaml
+  (vivarium_eye_vessels) :~$ git show 091564c:README.rst      # one file as it was
+  (vivarium_eye_vessels) :~$ git checkout 091564c             # the whole repository as it was
 
-Both tools overwrite the current model's outputs in ``docs/vnv/`` in place;
-commit them with a model change so the before/after appears as an image diff
-in the pull request. See ``docs/realism_roadmap.md`` for the planned model
-enhancements these diagnostics are designed to track.
+A review of it (`docs/comprehensive_review.md <docs/comprehensive_review.md>`__, 107 findings)
+found the texture of its images close to a retina and its anatomy wrong: trunks looped and
+doubled back, arteries crossed arteries, a first-order vein ran through the macula and calibers
+were unrelated to the tissue a vessel fed. The score it was tuned against could not see any of
+this: the model already scored inside the range of real eyes. The review concluded that the
+growth core had to be replaced, not tuned further. The three-dimensional layers of that model
+(intermediate and deep capillary plexus) have no counterpart in this one, which has a single
+layer.
 
-Demonstrations
-~~~~~~~~~~~~~~
+Development
+-----------
 
-The repository includes several demonstration configurations and tests:
+::
 
-**Basic particle system**::
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 5 minutes
+  (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
+  (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-   python -m pytest tests/test_basic_visualization.py -v -s
-
-**PathFreezer vessel formation**::
-
-   python -m pytest tests/test_path_freezer_demo.py -v -s
-
-**Available model specifications**:
-
-- ``basic_particles.yaml``: Simple particle movement demo (100 particles, 5 seconds)
-- ``path_freezer_demo.yaml``: Vessel formation with PathFreezer (200+ particles, eye-like parameters)  
-- ``model_spec.yaml``: Full eye vessel simulation with all components
+The tests need no display and no downloaded data. The 17 tests that need the expert masks and
+labels of the HRF eyes are skipped until these are in the cache, which any command that shows
+real masks fills.

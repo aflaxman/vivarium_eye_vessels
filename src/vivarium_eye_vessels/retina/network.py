@@ -75,9 +75,12 @@ def generate(
 ) -> pd.DataFrame:
     """Grow one eye to completion and return its vessels as a node table.
 
-    ``params`` and ``geometry_params`` override entries of ``plexus.PARAMS`` and
-    ``geometry.GEOMETRY_PARAMS``. The same seed and parameters always give the same eye.
+    ``seed`` is a whole number from 0 up. ``params`` and ``geometry_params`` override
+    entries of ``plexus.PARAMS`` and ``geometry.GEOMETRY_PARAMS``; a name that these do
+    not have is an error, raised before anything is grown. The same seed and parameters
+    always give the same eye.
     """
+    geometry.parameters(geometry_params)
     state = plexus.run(seed, params)
     return vessel_network(state, seed, geometry_params)
 
@@ -101,23 +104,20 @@ def provenance(
         "developmental_time_days": float(state["time_days"]),
         "development_complete": bool(state["done"]),
         "plexus_parameters": dict(state["params"]),
-        "geometry_parameters": {**geometry.GEOMETRY_PARAMS, **(geometry_params or {})},
+        "geometry_parameters": geometry.parameters(geometry_params),
         "package_version": package_version(),
     }
 
 
 def empty_network(anatomy: dict | None = None) -> pd.DataFrame:
-    """A node table without vessels (the state of an eye before the first one forms)."""
+    """A node table without vessels, with the landmarks of ``anatomy`` if there is one
+    (:func:`vivarium_eye_vessels.retina.geometry.landmarks`)."""
     nodes = pd.DataFrame(
         {name: np.empty(0, dtype=dtype) for name, dtype in NODE_DTYPES.items()}
     )
     nodes.attrs["stats"] = {}
     if anatomy is not None:
-        nodes.attrs["anat"] = {
-            "disc": [float(value) for value in anatomy["disc"]],
-            "disc_radius": float(anatomy["disc_radius"]),
-            "fovea": [float(value) for value in anatomy["fovea"]],
-        }
+        nodes.attrs["anat"] = geometry.landmarks(anatomy)
     return nodes
 
 
@@ -389,8 +389,8 @@ def save_network(
     ``.csv.bz2``). The description goes to the same name with the suffix ``.json`` and
     holds the provenance the table carries in ``attrs["metadata"]`` (seed, parameters,
     developmental time, package version; see :func:`provenance`), the entries of
-    ``metadata``, the units, the landmarks of the eye and a summary of the network.
-    Returns the two paths.
+    ``metadata``, the units, the landmarks and traits of the eye under ``"anatomy"``
+    and a summary of the network. Returns the two paths.
     """
     table_path = Path(path)
     description_path = _description_path(table_path)

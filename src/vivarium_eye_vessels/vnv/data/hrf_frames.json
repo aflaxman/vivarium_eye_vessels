@@ -11,6 +11,8 @@
   "thin_share": "share of the labelled centreline length whose width reads 3 px (2.5 to 3.5) by the estimate used for wobble: the strokes of the finest brushes, 3 to 4 px wide",
   "hand_painted": "whether the vessel mask was painted by hand, with ragged edges (11_h to 15_h; wobble 0.96 to 1.41), instead of drawn in smooth strokes (01_h to 10_h; wobble 0.37 to 0.51)",
   "usual_px": "the thin brush the labeller of the mask usually drew twigs with, where it is not the 4.2 px brush of the other masks: median width of the label 15 to 30 px back from the free ends of its twigs. Given for the hand-painted masks and for 03_h, a smooth label almost without thin strokes; the other nine masks read 4.06 to 4.35",
+  "finest_px": "the finest brush of the labeller of the mask, where it is not the 3 px brush of the other masks: lower quartile of the widths of the thin strokes of the label. Given for 05_h, whose thin strokes read 4.0 (5th percentile 3.5), with 0.9 % of the label length under 3.5 px wide and no isolated pixel after the reduction; the other masks drawn in smooth strokes read 3.5 to 3.75 (5th percentile 2.8 to 3.0) and 2.6 to 7.7 %",
+  "d50_px": "the caliber at which the labeller of the mask stopped following a twig: median true caliber over the last 30 px of the free ends of the labelled twigs (49 to 229 ends in a mask), from the green absorbance of the photograph integrated across the vessel, calibrated on labels 8.5 to 14.5 px wide. The masks drawn in smooth strokes read 3.74 to 5.15 (mean 4.33), the hand-painted ones 4.60 to 4.89 (mean 4.74)",
   "handover": "artery/vein label: median distance from the centre of the optic disc, in disc radii (a quarter of disc_dh + disc_dv), at which a trunk on the disc changes from green (unassigned) to red or blue, over the hand-overs of vessels at least 7 px wide (7 to 22 in a label, 200 in all)",
   "crossings_green": "artery/vein label: whether the places where an artery and a vein cross are painted green. The labels 05_h to 15_h hold 26 to 59 green crossing patches each; the labels 01_h to 04_h hold one between them and paint one vessel over the other"
  },
@@ -30,6 +32,7 @@
    "rough": 0.0389,
    "thin_share": 0.23,
    "hand_painted": false,
+   "d50_px": 3.74,
    "handover": 0.78,
    "crossings_green": false
   },
@@ -48,6 +51,7 @@
    "rough": 0.0317,
    "thin_share": 0.14,
    "hand_painted": false,
+   "d50_px": 4.72,
    "handover": 0.62,
    "crossings_green": false
   },
@@ -67,6 +71,7 @@
    "thin_share": 0.028,
    "hand_painted": false,
    "usual_px": 5.34,
+   "d50_px": 5.15,
    "handover": 0.87,
    "crossings_green": false
   },
@@ -85,6 +90,7 @@
    "rough": 0.0338,
    "thin_share": 0.164,
    "hand_painted": false,
+   "d50_px": 4.77,
    "handover": 0.46,
    "crossings_green": false
   },
@@ -103,6 +109,8 @@
    "rough": 0.029,
    "thin_share": 0.182,
    "hand_painted": false,
+   "finest_px": 4.0,
+   "d50_px": 4.06,
    "handover": 0.72,
    "crossings_green": true
   },
@@ -121,6 +129,7 @@
    "rough": 0.0199,
    "thin_share": 0.262,
    "hand_painted": false,
+   "d50_px": 3.74,
    "handover": 1.1,
    "crossings_green": true
   },
@@ -139,6 +148,7 @@
    "rough": 0.0175,
    "thin_share": 0.229,
    "hand_painted": false,
+   "d50_px": 4.51,
    "handover": 0.93,
    "crossings_green": true
   },
@@ -157,6 +167,7 @@
    "rough": 0.0194,
    "thin_share": 0.256,
    "hand_painted": false,
+   "d50_px": 4.28,
    "handover": 0.98,
    "crossings_green": true
   },
@@ -175,6 +186,7 @@
    "rough": 0.0199,
    "thin_share": 0.334,
    "hand_painted": false,
+   "d50_px": 4.36,
    "handover": 0.9,
    "crossings_green": true
   },
@@ -193,6 +205,7 @@
    "rough": 0.0177,
    "thin_share": 0.352,
    "hand_painted": false,
+   "d50_px": 4.0,
    "handover": 1.14,
    "crossings_green": true
   },
@@ -212,6 +225,7 @@
    "thin_share": 0.103,
    "hand_painted": true,
    "usual_px": 4.57,
+   "d50_px": 4.6,
    "handover": 0.95,
    "crossings_green": true
   },
@@ -231,6 +245,7 @@
    "thin_share": 0.09,
    "hand_painted": true,
    "usual_px": 5.5,
+   "d50_px": 4.77,
    "handover": 0.91,
    "crossings_green": true
   },
@@ -250,6 +265,7 @@
    "thin_share": 0.125,
    "hand_painted": true,
    "usual_px": 5.28,
+   "d50_px": 4.83,
    "handover": 0.85,
    "crossings_green": true
   },
@@ -269,6 +285,7 @@
    "thin_share": 0.111,
    "hand_painted": true,
    "usual_px": 5.72,
+   "d50_px": 4.62,
    "handover": 0.87,
    "crossings_green": true
   },
@@ -288,6 +305,7 @@
    "thin_share": 0.088,
    "hand_painted": true,
    "usual_px": 5.63,
+   "d50_px": 4.89,
    "handover": 1.02,
    "crossings_green": true
   }

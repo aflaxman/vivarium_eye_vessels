@@ -44,8 +44,8 @@ LANDMARK_COLOR = "#8c8c8c"
 FRAME_DPI = 100
 DEFAULT_VIEW_MM = 10.0  # half the side of the view: the camera's field with a margin
 MIN_LINE_WIDTH = 0.3  # points: the thinnest vessels stay visible at any magnification
-# The default model develops in about 210 steps of 8/9 day: a frame every 3.6 days, some
-# 55 in all. The vessel geometry is computed for every frame.
+# The default model develops in about 230 steps of one day: a frame every 4 days, some
+# 60 in all. The vessel geometry is computed for every frame.
 STEPS_PER_FRAME = 4
 
 

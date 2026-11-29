@@ -23,9 +23,11 @@ the test blind:
 
 - Every simulated network is drawn through the observation model
   (:mod:`~vivarium_eye_vessels.vnv.observation`) in the frame of a real photograph chosen
-  at random. It then sits in the picture as real eyes do, fovea off the centre, as a
-  right or a left eye, and its thin vessels are broken and its strokes as wide as in an
-  expert's label.
+  at random, by the labeller of that photograph. It then sits in the picture as real
+  eyes do, fovea off the centre, as a right or a left eye; its thin vessels are broken
+  and its strokes as wide as in that expert's label, its trunks end on the optic disc
+  where they are lost in the cup, and its vessels are let go before the rim of the field.
+  The tiles of one model differ as the real masks do, by the hand that drew them.
 - In the "av" set a simulated eye is coloured as the experts of that photograph's
   artery/vein label would have coloured it, not by the true kind of its vessels: green
   on the optic disc, at crossings where that label uses green there, and on twigs that

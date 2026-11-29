@@ -1,5 +1,95 @@
 **Unreleased**
 
+ - The plexus model of the next entry is refined before its release:
+   every eye has traits of its own, the nerve head has a cup and a plan
+   of its own, and every photograph has its labeller
+
+   - **Why.** The third blind panel named what gave the first version of
+     the model away (``docs/validation.md``, section 4.7): one trunk
+     across the optic disc and the same disc in every eye, arteries and
+     veins as parallel rails, a nasal side of forking trees, and eyes
+     that differed from each other less than real eyes do. This is the
+     answer to that list, and the fourth panel judged it
+   - **Growth** (``retina/plexus.py``, 124 parameters, 87 before). A seed
+     now gives an eye a cup of its nerve head, beside which the central
+     artery and vein surface, and a plan of 25 to 35 vessels on the
+     nerve head that differs from eye to eye; which of them become
+     trunks is decided by flow. An eye has traits of its own: how wide
+     its vessels are, how wide its veins are for its arteries, the size
+     and outline of its avascular zone, the demand of its macula and how
+     far its trunks run as couples. The demand of the tissue is graded
+     (the nerve head has one, and it falls towards the periphery and
+     nasal of the disc), and a template of directions lets vessels run
+     radially out of the disc and towards the fovea. The vessels of the
+     nerve head carry flow from day 0
+   - **Vessel geometry** (``retina/geometry.py``, 42 parameters, 29
+     before). Calibers are multiplied by the two caliber traits of the
+     eye; forks of comparable daughters are opened; the gap between an
+     artery and a vein that run side by side varies along their course;
+     on the nerve head every trunk is a course of its own from where
+     its central vessel surfaces
+   - **Engine interface.** ``state["anat"]`` and the ``attrs["anat"]`` of
+     every node table gain ``cup_radius`` and ``eye``, the traits of the
+     eye as plain numbers, which ``save_network`` writes to the
+     description file. A parameter name that the engine does not have
+     and a negative seed now raise ``ValueError`` in ``plexus.init_state``,
+     ``geometry.vessel_nodes`` and ``network.generate`` too, not only in
+     a model specification. New: ``plexus.parameters``,
+     ``geometry.parameters`` and ``geometry.landmarks``
+   - **Components.** The plexus front advances 0.2 mm per day (0.225
+     before), so the time step of ``model_spec.yaml`` is one day and its
+     end day 320 (8/9 day and day 280 before); the default eye is
+     complete on day 231. ``RetinalVasculature`` computes the vessel
+     geometry at setup, so ``radius`` is defined before the first step,
+     and then every 30 steps (20 before);
+     ``vessel_nodes(latest=True)`` returns the table that was computed
+     last
+   - **Model of the labeller** (``vnv/observation.py``). A network is
+     drawn as the labeller of its frame drew: each of the 15 photographs
+     has its own visibility threshold (19 to 27 um), brushes and
+     raggedness, measured on its mask. Vessels are lost in the cup of the
+     nerve head and let go before the rim of the field, as in the real
+     masks; the green patch at a crossing has the shape of the overlap;
+     the stroke of a wide vessel wanders about the vessel by a pixel.
+     New: ``pooled_labeller_params`` and ``field_circle``
+   - **Where the model stands** (``docs/validation.md``). 32 of 49
+     anatomical quantities within one tolerance of their target and 3
+     beyond two (34 and 4 before); all 31 image statistics inside the
+     range of the real eyes in the mean of eight eyes (30 before), while
+     a single simulated eye now lies outside that range on 6.6 of them
+     and a real eye held out on 3.7. The spread of a quantity between
+     simulated eyes is 0.87 of its spread between real eyes in the
+     median (0.61 before). By the scorecards the refinement is not an
+     improvement; what it bought is eyes that differ about as much as
+     real eyes do and 0.7 points of realism over its base in the fourth
+     panel
+   - **The fourth blind panel.** Every simulated eye was shown once and
+     all 15 real eyes were shown. Realism out of 10, black-and-white /
+     artery-vein tiles: expert masks of real eyes 7.3 / 8.4, this model
+     5.8 / 5.7, the growth model of the second panel with the path model
+     of the third 5.6 / 6.0, level with it, and the first version of
+     this model 5.0 / 5.0. One of the 24 ratings of this model said
+     "real" (one judge, one artery/vein tile): the first such rating in
+     four panels and the only one among 258, not a sign that the eyes
+     pass for real. 14 of 45 ratings of real masks said "simulated"
+     (third panel: none), so the judges separated real from simulated
+     less well than before, in part because the repeated trees of the
+     third panel had helped them; one judge still separated all 33 tiles
+     correctly. The judges were AI vision models, not clinicians
+   - **What still gives it away**, most damaging first: the optic disc
+     (trunks that meet in one point as a star of straight spokes, where
+     real trunks form a knot beside a hollow cup); a vessel that seems
+     to link the superior and the inferior system temporal to the fovea,
+     new with this version; a sunburst of twigs round the macula;
+     vessels drawn as strokes of constant width; eyes at the thin end of
+     the caliber trait that are too sparse, new with this version; and
+     arteries and veins as rails in some eyes. Nothing was changed in
+     response to the fourth panel
+   - **Tests.** 472 tests (447 before)
+   - **Documentation.** ``docs/model.md``, ``docs/validation.md``,
+     ``README.rst`` and ``CLAUDE.md`` describe this version; the figures
+     in ``docs/vnv/`` are drawn from it
+
  - The particle model is replaced by a model of a capillary plexus that
    flow remodels into an arteriole tree and a venule tree
 
@@ -17,20 +107,19 @@
      that the entry v0.33.0 below describes; every entry below this one
      is about that model
    - **The model** (``vivarium_eye_vessels.retina``, which does not need
-     Vivarium). ``plexus.py``: the retina is a planar mesh of about 11,500
+     Vivarium). ``plexus.py``: the retina is a planar mesh of about 11,900
      tissue sites. A capillary plexus spreads over it from prescribed
      vessels on the optic nerve head and goes round the macula before it
      enters it. Each vascular system is a tree through the plexus in which
      a channel conducts the better the more flow it carries, so the flow
      sorts itself into trunks, branches and twigs. Arteries and veins
      avoid each other, run as couples next to the disc and keep to a
-     watershed of their own temporal to the fovea (87 parameters).
-     ``geometry.py``: which channels are vessels, calibers as a function
-     of flow, junctions placed where wall tensions balance, paths as
-     elastic rods (29 parameters). ``network.py``: ``generate(seed)``,
-     vessel segments, voxel volumes (``to_volume``) and files. One seed is
-     one eye of about 61,000 vessel nodes and 3.4 m of vessel, grown in
-     about 6 s (``docs/model.md``)
+     watershed of their own temporal to the fovea. ``geometry.py``: which
+     channels are vessels, calibers as a function of flow, junctions
+     placed where wall tensions balance, paths as elastic rods.
+     ``network.py``: ``generate(seed)``, vessel segments, voxel volumes
+     (``to_volume``) and files. One seed is one eye of about 61,000 vessel
+     nodes and 3.4 m of vessel, grown in about 7 s (``docs/model.md``)
    - **Not carried over.** The model has one layer of vessels. The
      intermediate and deep capillary plexus, the capillary bed as vessels
      and the Poiseuille flow solve of the old model have no counterpart
@@ -41,7 +130,7 @@
      ``vessel_visualizer.VesselVisualizer`` (a window on the developing
      retina, which switches itself off where there is no display).
      ``model_spec.yaml`` is now the specification of this model: a time
-     step of 8/9 day, 280 days, ``population_size`` 0. ``simulate run``
+     step of one day, 320 days, ``population_size`` 0. ``simulate run``
      of it works with and without a display and takes about 12 s
    - **Validation.** New in ``vivarium_eye_vessels.vnv``: a model of the
      camera and the labeller, which draws a network as an expert would
@@ -53,12 +142,9 @@
      the measurements of the 15 real eyes as package data. The image
      scale is 5.2 um per pixel of an HRF photograph, a 60 degree field
      (the old harness assumed 45 degrees). There is no composite score any
-     more. Where the model stands (``docs/validation.md``): 34 of 49
-     anatomical quantities within one tolerance of their target and 4
-     beyond two; 30 of 31 image statistics inside the range of the real
-     eyes; and in three blind panels no simulated image called real, with
-     a realism of 5.7 out of 10 against 8.9 for expert masks of real eyes.
-     The judges of the panels were AI vision models, not clinicians
+     more. Realism is judged by blind panels, of which four were run;
+     the entry above says where the model stands. The judges of the
+     panels were AI vision models, not clinicians
    - **Commands.** New: ``vnv_report`` (the two scorecards for several
      seeds) and ``vnv_blind_panel`` (``tiles`` writes shuffled tiles of
      real and simulated eyes and their answer key, ``score`` scores the
@@ -90,7 +176,7 @@
      installs it without extras and runs the documented ``simulate run``
      of the shipped specification. The steps that looked for upstream
      branches of other repositories are gone
-   - **Tests.** 447 tests in 12 files replace the 132 of v0.33.0. They
+   - **Tests.** 472 tests in 12 files replace the 132 of v0.33.0. They
      build the shipped specification as written, check the invariants of
      the two trees and need neither a display nor downloaded data
    - **Python.** 3.11 or newer, as since v0.1.0, now enforced by the

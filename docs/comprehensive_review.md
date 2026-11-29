@@ -770,8 +770,10 @@ of the findings within their group.
 tissue is supplied through, so a branch exists where tissue asks for it (02), growth ends when no
 tissue is left to enter and remodelling has settled (04), and the caliber of a vessel is a function
 of the tissue it supplies and never grows downstream (03). The six alternating spokes at the disc
-gave way to a central artery and a central vein with prescribed stems to the two poles (10), the
-trees meet only at capillary level (11), and there is no caliber floor for vessels to park on (12).
+gave way to a central artery and a central vein that surface beside the cup of the nerve head,
+with a plan of branches to the rim of the disc that differs from eye to eye and in which an
+artery and a vein share an exit (10), the trees meet only at capillary level (11), and there is no
+caliber floor for vessels to park on (12).
 Two findings stand in a new form. Several rules of the new engine still count in steps, and the
 engine is not invariant to the step size (16). And a comparison of two configurations at one seed
 still compares two realisations, because a change to a growth parameter changes the eye; only the
@@ -785,8 +787,10 @@ is planar and a system uses an edge once, so no vessel crosses a vessel of its o
 crossings in every eye, held by a test). There are no tissue sites and no mesh edges at the fovea,
 so nothing grows into the avascular zone (17), and a vessel cannot lie outside the tissue (09).
 Every tissue site is attached to both systems in each of 30 seeds, so no tissue waits for a distant
-tip (04, 05). The arcades grow round a region that the plexus enters late; no wide vessel lies in
-the papillomacular sector of any simulated eye (08). The ten removed findings concern the capillary
+tip (04, 05). The arcades grow round a region that the plexus enters late, and no trunk is aimed
+at the fovea: of eight simulated eyes one has a stretch of wide vessel in the papillomacular
+sector, less than the real eyes have (0.01 against 0.15 ± 0.27 DFD per DFD^2) (08). The ten
+removed findings concern the capillary
 sprouts, the third dimension and the force caches. With them went the capillary bed as vessels and
 the depth of the retina, which the new model does not have.
 
@@ -817,25 +821,49 @@ before a panel caught it (validation.md, section 5).
 
 **Realism.** The defects that led to the replacement are gone: trunks do not loop (01), vessels of
 one type do not cross (02), calibers follow the tissue served (04), no vessel ends in a join with
-the other tree (06), thin vessels are continuous down to 10.6 um (11) and no vessel lies outside
-the tissue (12). In the one direct comparison, the first blind panel, the particle model was rated
-1.8 out of 10 for realism, the first version of the new model 6.6 to 6.9 and expert masks of real
-eyes 9.3 to 9.5. The new model does not pass for real either: in three panels no simulated image
-was called real, and the packaged model was rated 5.7 against 8.9 for real masks (the judges were
-AI vision models, not clinicians). Four findings stand in a new form. The layout at the disc (03):
-the number and the calibers of the trunks now agree with real labels, but one plan repeats in every
-eye and a trunk lies across the disc, the first thing the judges named. Branching (05): vessels now
-branch too often, and tissue is covered less evenly than in real eyes. Arteries and veins (07): they
-alternate and run as couples, but the couples are rails and the two systems cross too often. The
-macula (10): no trunk runs through it and small vessels point at the fovea, but it is schematic and
-wide vessels keep too far from the fovea. Finding 09, the capillary scale, was removed with the
-layers: capillaries are not modelled as vessels.
+the other tree (06), thin vessels are continuous down to 7 to 10 um (11) and no vessel lies
+outside the tissue (12). In the one direct comparison, the first blind panel, the particle model
+was rated 1.8 out of 10 for realism, the first version of the new model 6.6 to 6.9 and expert
+masks of real eyes 9.3 to 9.5.
+
+The new model does not pass for real either. Four blind panels were run, and the model was
+refined after the third. In the fourth, in which every simulated eye was shown once and all 15
+real eyes were shown, the packaged model was rated 5.8 out of 10 on black-and-white tiles and 5.7
+on artery/vein tiles, against 7.3 and 8.4 for expert masks of real eyes. An earlier growth model
+(that of the second panel, with the path model of the third) was level with it at 5.6 and 6.0,
+and the model that the package held before the refinement had 5.0 and 5.0. One of the 24 ratings
+of the packaged model said "real", by one judge on one artery/vein tile: the first such rating in
+four panels and the only one among 258 ratings of simulated images, which is not evidence that
+the eyes pass for real. The judges were AI vision models, not clinicians, and in the fourth panel
+they separated real from simulated less well than before: 14 of their 45 ratings of real masks
+said "simulated", where the third panel had none, in part because the third panel had shown some
+trees twice, which helped them. One judge still separated all 33 tiles correctly.
+
+Four findings stand in a new form. The layout at the disc (03): the calibers of the trunks agree
+with real labels and every eye now has a cup and a plan of its own, but the trunks meet in one
+point as a star of straight spokes or leave it as a smooth bar, where real trunks form an
+irregular knot beside a hollow cup; it is still the first thing the judges name, and veins wider
+than 31 and 52 um at the disc are now too many (10.3 and 8.0 against 8.5 and 6.2). Branching
+(05): vessels still branch too often (unbranched runs of 0.115 against 0.138 DFD); how evenly
+tissue is covered is now inside the range of the real eyes in the mean and outside it in 8 of 30
+eyes. Arteries and veins (07): they alternate and leave the disc together, the gap between the
+two vessels of a couple now varies along their course, and the number of crossings of the two
+systems is within one tolerance of the real one (48.6 against 44.4 ± 8.3); but judges still find
+rails in some eyes, and temporal to the fovea they find a vessel that seems to link the superior
+and the inferior system, a fault that is new with the refinement. The macula (10): no trunk runs
+through it and small vessels point at the fovea, but it is a sunburst of twigs round a round free
+zone, and wide vessels keep too far from the fovea (0.47 against 0.35 DFD for vessels over
+60 um). The refinement brought one more fault that the review could not have listed: the trait
+that lets eyes differ in caliber makes some of them too sparse and some too heavy when they are
+drawn (the vessel area of 7 of 30 drawings lies outside the range of the real masks), and two of
+the eight eyes of the fourth panel were its sparsest tiles. Finding 09, the capillary scale, was
+removed with the layers: capillaries are not modelled as vessels.
 
 **Engineering.** The documented `simulate run` works with and without a display, is tested and runs
 in CI from a built wheel (01, 04, 05). The specification defines the model that is validated, and
 development ends by the engine's own criterion (02). Tests hold the invariants of the trees (03).
-The model has 87 and 29 parameters in two commented tables, and a specification that names one it
-does not have is refused (08). A run takes about 12 s where the old model took 8 to 9 minutes (09). The network is written
+The model has 124 and 42 parameters in two commented tables, and a name that it does not have is
+refused, in a specification and by the engine itself (08). A run takes about 12 s where the old model took 8 to 9 minutes (09). The network is written
 as a table with its description and, on request, as a voxel volume (10). The framework's command
 line, results directory and persistent simulants are used as intended (11), and the order of the
 components in the specification no longer matters (13). README, CLAUDE.md and two new documents

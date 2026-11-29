@@ -9,11 +9,13 @@ returns the vessels as they are at that moment:
 tissue, a pre-capillary vessel of about 9 um, and hangs on a vessel. The rest is the
 capillary bed.
 
-**Calibers.** The lumen diameter is a function of the flow and of the vessel type
-alone: one power law from a capillary to the thinnest twig that a fundus photograph
-shows and another from that twig to the trunks at the disc, fixed by anatomical anchors
-in micrometres. A vessel therefore never widens downstream, and a parent and its
-daughters obey a branching law of Murray's form, with the exponent of their power law
+**Calibers.** The lumen diameter is a function of the flow, of the vessel type and of
+the eye alone: one power law from a capillary to the thinnest twig that a fundus
+photograph shows and another from that twig to the trunks at the disc, fixed by
+anatomical anchors in micrometres, times the two caliber traits of the individual eye
+(``state["anat"]["eye"]``: ``caliber`` for every vessel, ``vein_to_artery`` for its
+veins). A vessel therefore never widens downstream, and a parent and its daughters obey
+a branching law of Murray's form, with the exponent of their power law
 (:func:`caliber_exponents`).
 
 **Where a side branch leaves its trunk.** Where three vessels meet, their walls pull on
@@ -31,8 +33,24 @@ side branch hangs on its trunk by a hinge and hardly pulls on it, so a trunk pas
 small side branch without a mark. Where a daughter of comparable size leaves, the rod
 is weakened: the course may change direction there, and the fork opens as a Y with a
 rounded corner. Tissue moves with the vessel that displaces it: side branches are
-carried along by their trunk, and an artery and a vein that run side by side keep their
-side and their distance, with a slit between their walls, so that couples stay couples.
+carried along by their trunk.
+
+**Forks.** The two daughters of a fork of comparable calibers leave each other at
+about a right angle; the plexus edges on which they grew meet more narrowly. The places
+that hold the two daughters are therefore turned about the branch point, away from each
+other, the more the more alike the daughters are, and less and less along each of them
+(:func:`_fork_shift`). The rods make of that what their stiffness allows.
+
+**Couples.** An artery and a vein that run side by side keep the side on which the
+plexus has them. The gap between their walls is not the same all along: it breathes
+with a smooth noise that is fixed in the tissue between them, closes here until the
+walls touch and opens there to a few times its width, so that the two courses are not
+copies of each other (:func:`_couples`).
+
+**The nerve head.** On the disc the feet of side branches stay where they grew, forks
+are neither weakened nor opened and branch points are held firmly. Every trunk is a
+course of its own from the point where its central vessel surfaces, and an artery and a
+vein are not held apart there: on a real nerve head they lie on each other.
 
 **No crossings within a system.** The plexus is planar and a system uses an edge at
 most once, so its vessels cannot cross where they grew. Where the balance has made two
@@ -40,13 +58,17 @@ of them cross, it is undone locally.
 
     nodes = vessel_nodes(state)      # the node table (mm) of the package docstring
 
-Nothing here draws random numbers or changes the state: the same state always gives
-the same table. Flows are in mm^2 of tissue supplied, lengths in mm and calibers, where
-a name says so, in micrometres.
+Nothing here changes the state, and the same state always gives the same table. The
+one pseudo-random ingredient is the noise of the couples: plane waves whose directions
+and phases come from a generator that is seeded with the landmarks and the first tissue
+sites of the eye. It is therefore the same at every step of the development of one eye
+and another in every eye. Flows are in mm^2 of tissue supplied, lengths in mm and
+calibers, where a name says so, in micrometres.
 """
 
 from __future__ import annotations
 
+import zlib
 from typing import Any, Protocol
 
 import numpy as np
@@ -65,6 +87,17 @@ TANGENT_ROUNDS = 30
 COUPLE_ROUNDS = 80
 # Two courses are parallel, and their vessels a couple, within this angle in degrees.
 PARALLEL_DEGREES = 30.0
+# The nerve head ends this far from the centre of the disc, in disc radii.
+NERVE_HEAD = 1.02
+# The turn of a fork fades along a daughter as a Gaussian and ends at this many of its
+# widths.
+FORK_FADE = 2.5
+# The noise of the couples: the number of its plane waves, how many tissue sites go into
+# the key of an eye, and the number that tells its random stream from any other that
+# may be drawn from that key.
+NOISE_WAVES = 24
+KEY_SITES = 32
+COUPLE_STREAM = 1
 
 GEOMETRY_PARAMS: dict[str, Any] = dict(
     # --- which channels are vessels -------------------------------------------------------
@@ -81,6 +114,12 @@ GEOMETRY_PARAMS: dict[str, Any] = dict(
     artery_trunk=(160.0, 113.0),
     # (mm^2 of tissue, um): the same for the widest venule and the central vein
     vein_trunk=(200.0, 150.0),
+    # relative: factor on every lumen diameter, which the caliber trait of the eye
+    # multiplies
+    eye_caliber=1.0,
+    # relative: further factor on the lumen diameters of veins, which the vein-to-artery
+    # trait of the eye multiplies
+    eye_vein_to_artery=1.0,
     # --- paths: an elastic rod under tension on an elastic foundation --------------------
     # vessel diameters: straightening length of a vessel, the square root of its wall
     # tension over the tether stiffness; a zigzag shorter than this is pulled straight
@@ -110,10 +149,31 @@ GEOMETRY_PARAMS: dict[str, Any] = dict(
     # trunk, which the branch follows (0: not at all)
     drag_lengths=1.5,
     # disc radii: radius of the nerve head, within which feet do not slide and forks are
-    # not weakened
+    # neither weakened nor opened
     disc_pin=1.0,
     # relative: tether of a branch point on the nerve head, that of an ordinary node being 1
     disc_hold=8.0,
+    # --- forks of comparable daughters open wider than the plexus edges they grew on -----
+    # degrees: the smaller daughter of a fork of equal daughters is turned away from the
+    # other by this, about the branch point
+    fork_open=36.0,
+    # degrees: and the larger one by this
+    fork_open_main=20.0,
+    # relative: caliber of the smaller daughter over that of the larger below which the
+    # smaller one is not turned, and below which the larger one is not
+    fork_from=(0.45, 0.15),
+    # relative: that ratio from which both are turned by the whole angle; in between the
+    # angle rises in proportion
+    fork_full=0.95,
+    # mm: the turn fades along a daughter as a Gaussian of this width
+    fork_reach=0.22,
+    # bending lengths of the daughter: or of this width if that is more, for a rod irons
+    # out a turn shorter than its bending length
+    fork_reach_bend=1.5,
+    # mm: the turn moves no node further than this from its place on the plexus
+    fork_shift_max=0.08,
+    # um: a fork whose smaller daughter is thinner than this is left as it grew
+    fork_min_um=18.0,
     # --- an artery and a vein that run side by side ---------------------------------------
     # tethers: stiffness of the tissue between neighbouring nodes of an artery and a vein
     # (0: the two systems do not hold each other)
@@ -122,10 +182,21 @@ GEOMETRY_PARAMS: dict[str, Any] = dict(
     couple_reach=0.3,
     # um: nor are vessels thinner than this
     couple_min_um=28.0,
-    # mm: least gap between the walls of an artery and a vein that run in parallel
+    # mm: least gap between the walls of an artery and a vein that run in parallel,
+    # before the gap breathes
     slit=0.03,
-    # relative: distance of the two vessels of a couple, their distance on the plexus being 1
-    couple_spread=1.15,
+    # relative: distance of the two vessels of a couple before the gap breathes, their
+    # distance on the plexus being 1
+    couple_spread=1.0,
+    # relative: the gap between the walls of a couple is multiplied by 1 + this times a
+    # smooth noise of unit variance that is fixed in the tissue; where that factor falls
+    # to zero the walls touch (0: the gap does not breathe)
+    couple_breath=0.75,
+    # relative: largest value of that factor
+    couple_breath_max=3.0,
+    # mm: correlation lengths of that noise, each of which has an equal share of its
+    # variance
+    couple_waves=(0.22, 0.55),
     # --- subdivision ----------------------------------------------------------------------
     # mm: longest segment of the node table
     max_segment=0.05,
@@ -144,6 +215,21 @@ GEOMETRY_PARAMS: dict[str, Any] = dict(
     # of the edge onwards, so that four vessels do not meet in a point
     stagger=0.4,
 )
+
+
+def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
+    """``GEOMETRY_PARAMS`` with the entries of ``params`` in place of the defaults.
+
+    A name that the geometry does not have is an error: it would otherwise draw the
+    vessels of the defaults without a word.
+    """
+    unknown = sorted(set(params or {}) - set(GEOMETRY_PARAMS))
+    if unknown:
+        raise ValueError(
+            f"Unknown parameters of the vessel geometry: {unknown}. "
+            f"geometry.GEOMETRY_PARAMS has: {sorted(GEOMETRY_PARAMS)}."
+        )
+    return {**GEOMETRY_PARAMS, **(params or {})}
 
 
 class VascularSystem(Protocol):
@@ -174,14 +260,78 @@ def caliber_exponents(g: dict[str, Any]) -> dict[str, float]:
 
 def diameter_um(flow: np.ndarray, vtype: int, g: dict[str, Any]) -> np.ndarray:
     """Lumen diameter (um) of a vessel of this type carrying this flow (mm^2 of tissue):
-    one power law from capillary to twig, another from twig to trunk."""
+    one power law from capillary to twig, another from twig to trunk, times
+    ``eye_caliber`` and, for a vein, ``eye_vein_to_artery``."""
     k = caliber_exponents(g)
     q_twig, d_twig = g["twig"]
     rel = np.maximum(np.asarray(flow, dtype=float), 1e-12) / q_twig
     exponent = np.where(
         rel < 1.0, 1.0 / k["fine"], 1.0 / (k["vein"] if vtype == VEIN else k["artery"])
     )
-    return d_twig * rel**exponent
+    trait = g["eye_caliber"] * (g["eye_vein_to_artery"] if vtype == VEIN else 1.0)
+    return trait * d_twig * rel**exponent
+
+
+def _of_eye(g: dict[str, Any], anat: dict[str, Any]) -> dict[str, Any]:
+    """The parameters as they hold in one eye: its two caliber traits multiply the
+    factors on the lumen diameters."""
+    eye = anat["eye"]
+    return dict(
+        g,
+        eye_caliber=g["eye_caliber"] * float(eye["caliber"]),
+        eye_vein_to_artery=g["eye_vein_to_artery"] * float(eye["vein_to_artery"]),
+    )
+
+
+def landmarks(anat: dict[str, Any]) -> dict[str, Any]:
+    """The landmarks and traits of an eye as plain numbers, as a node table carries them
+    in ``attrs["anat"]``: ``disc``, ``disc_radius`` and ``fovea`` and, of an anatomy
+    that has them, ``cup_radius`` and every trait of ``eye``."""
+    marks: dict[str, Any] = {
+        "disc": [float(v) for v in np.asarray(anat["disc"]).ravel()[:2]],
+        "disc_radius": float(anat["disc_radius"]),
+        "fovea": [float(v) for v in np.asarray(anat["fovea"]).ravel()[:2]],
+    }
+    if anat.get("cup_radius") is not None:
+        marks["cup_radius"] = float(anat["cup_radius"])
+    if "eye" in anat:
+        marks["eye"] = {name: float(value) for name, value in anat["eye"].items()}
+    return marks
+
+
+# ----------------------------------------------------------------------------
+# a noise fixed in the tissue of one eye
+# ----------------------------------------------------------------------------
+def _eye_key(state: dict[str, Any]) -> int:
+    """A number that is the same at every step of the development of one eye and
+    another in every eye: made of its landmarks and its first tissue sites, none of
+    which moves."""
+    anat = state["anat"]
+    parts = [
+        np.asarray(anat["disc"], dtype=float).ravel()[:2],
+        np.asarray(anat["fovea"], dtype=float).ravel()[:2],
+        np.asarray([float(anat["disc_radius"])]),
+        np.asarray(state["pts"], dtype=float)[:KEY_SITES, :2].ravel(),
+    ]
+    return zlib.crc32(np.round(np.concatenate(parts), 6).tobytes())
+
+
+def _waves(
+    key: int, stream: int, lengths: tuple[float, ...]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Wave vectors (per mm) and phases of the plane waves whose sum is a smooth noise
+    of unit variance over the retina. Its correlation is a mixture of Gaussians of the
+    given ``lengths`` (mm), in equal shares."""
+    rng = np.random.default_rng([int(key), int(stream)])
+    length = np.resize(np.asarray(lengths, dtype=float), NOISE_WAVES)
+    vectors = rng.normal(size=(NOISE_WAVES, 2)) / length[:, None]
+    return vectors, rng.uniform(0.0, 2.0 * np.pi, NOISE_WAVES)
+
+
+def _noise(xy: np.ndarray, waves: tuple[np.ndarray, np.ndarray]) -> np.ndarray:
+    """The noise of ``waves`` at the points ``xy`` (mm)."""
+    vectors, phase = waves
+    return np.sqrt(2.0 / len(phase)) * np.cos(xy @ vectors.T + phase).sum(axis=1)
 
 
 def _wall_tension(flow: np.ndarray, vtype: int, g: dict[str, Any]) -> np.ndarray:
@@ -206,16 +356,33 @@ def _rod(flow: np.ndarray, vtype: int, g: dict[str, Any]) -> tuple[np.ndarray, n
 # the vessels of one system on the plexus sites
 # ----------------------------------------------------------------------------
 def _crossing_pairs(
-    p0: np.ndarray, p1: np.ndarray, ids: np.ndarray, parents: np.ndarray
+    p0: np.ndarray,
+    p1: np.ndarray,
+    ids: np.ndarray,
+    parents: np.ndarray,
+    only: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Pairs (i, j) of segments that properly cross and do not share a node."""
+    """Pairs (i, j) of segments that properly cross and do not share a node. With
+    ``only``, a flag per segment, just the pairs with a flagged segment among the two."""
+    none = np.zeros((0, 2), dtype=np.int64)
     if len(p0) < 2:
-        return np.zeros((0, 2), dtype=np.int64)
+        return none
     mid = (p0 + p1) / 2
     half = np.linalg.norm(p1 - p0, axis=1) / 2
-    pairs = cKDTree(mid).query_pairs(r=2 * float(half.max()) + 1e-9, output_type="ndarray")
+    reach = 2 * float(half.max()) + 1e-9
+    if only is None:
+        pairs = cKDTree(mid).query_pairs(r=reach, output_type="ndarray")
+    else:
+        flagged = np.flatnonzero(only)
+        if len(flagged) == 0:
+            return none
+        near = cKDTree(mid).query_ball_point(mid[flagged], reach)
+        first = np.repeat(flagged, [len(found) for found in near])
+        second = np.concatenate([np.asarray(found, dtype=np.int64) for found in near])
+        pairs = np.column_stack([np.minimum(first, second), np.maximum(first, second)])
+        pairs = np.unique(pairs[pairs[:, 0] != pairs[:, 1]], axis=0)
     if len(pairs) == 0:
-        return pairs
+        return none
     i, j = pairs[:, 0], pairs[:, 1]
     adjacent = (ids[i] == parents[j]) | (ids[j] == parents[i]) | (parents[i] == parents[j])
     i, j = i[~adjacent], j[~adjacent]
@@ -488,6 +655,9 @@ def _prepare(
     chain of main children, and a side branch is the head of a new course.
     ``foot`` is the node of the trunk on which the course of a node hangs (-1 for the
     course of a root) and ``along`` the distance of the node from that foot.
+    ``tangent`` is the direction of the course at every node (:func:`_tangent`),
+    ``from_disc`` the distance of the node from the centre of the disc and ``on_disc``
+    whether it lies on the nerve head.
     """
     disc = np.asarray(anat["disc"], dtype=float)[:2]
     disc_radius = float(anat["disc_radius"])
@@ -518,7 +688,7 @@ def _prepare(
     tether = (
         np.bincount(par, 0.5 * rest[child], n) + np.bincount(child, 0.5 * rest[child], n)
     ).astype(float)
-    on_disc = np.hypot(*(mesh - disc).T) <= 1.02 * g["disc_pin"] * disc_radius
+    from_disc = np.hypot(*(mesh - disc).T)
     f.update(
         rest=rest,
         main=main,
@@ -529,9 +699,11 @@ def _prepare(
         straighten=straighten,
         bend=bend,
         tether=tether,
-        on_disc=on_disc,
+        from_disc=from_disc,
+        on_disc=from_disc <= NERVE_HEAD * g["disc_pin"] * disc_radius,
         radius=diameter_um(flow, vtype, g) / 2000.0,
     )
+    f["tangent"] = _tangent(f)
     return f, stats
 
 
@@ -545,7 +717,7 @@ def _energy(
     the tether weight of every node.
 
     With the tether stiffness of the tissue as the unit (1 per mm of vessel), node
-    positions x, their places a on the plexus, a parent p and a main child m::
+    positions x, the places a that hold them, a parent p and a main child m::
 
         E = sum over nodes      k |x - a|^2                 tether, k half the length
                                                             of the node's segments
@@ -559,8 +731,9 @@ def _energy(
     s of its tension only, and no bending term joins the direction of the trunk to that
     of the branch: it is hinged. Where a side branch leaves, the bending stiffness of
     the trunk is weakened by h, the more the larger the branch. On the nerve head the
-    trunks are smooth arcs: branch points are held more firmly, forks are not weakened,
-    and the two largest vessels of a root are one rod through the root.
+    trunks are smooth arcs: branch points are held more firmly and forks are not
+    weakened. No bending term passes through a root either, so every vessel that leaves
+    a root is a course of its own, in the direction that its channel has there.
     """
     parent, rest, main = f["parent"], f["rest"], f["main"]
     n = len(parent)
@@ -590,22 +763,6 @@ def _energy(
     )
     hinge[f["on_disc"][inner]] = 1.0
     stiff = f["bend"][inner] ** 4 * 0.5 * (lp + lm) * hinge
-    roots = np.flatnonzero((parent < 0) & (f["n_children"] >= 2))
-    if len(roots):
-        second = np.full(n, -1, dtype=np.int64)
-        rest_of = child[(main[par] != child) & np.isin(par, roots)]
-        order = rest_of[np.argsort(f["flow"][rest_of], kind="stable")]
-        second[parent[order]] = order  # the last written is the largest of the others
-        roots = roots[second[roots] >= 0]
-        r_up, r_down = second[roots], main[roots]
-        r_lp, r_lm = rest[r_up], rest[r_down]
-        up, inner, down = np.r_[up, r_up], np.r_[inner, roots], np.r_[down, r_down]
-        cp = np.r_[cp, 2.0 / ((r_lp + r_lm) * r_lp)]
-        cm = np.r_[cm, 2.0 / ((r_lp + r_lm) * r_lm)]
-        ci = -(cp + cm)
-        stiff = np.r_[
-            stiff, np.minimum(f["bend"][r_up], f["bend"][r_down]) ** 4 * 0.5 * (r_lp + r_lm)
-        ]
     rows = [np.arange(n), child, par, child, par]
     cols = [np.arange(n), child, par, par, child]
     vals = [hold, w, w, -w, -w]
@@ -633,18 +790,30 @@ def _tangent(f: dict[str, Any]) -> np.ndarray:
     return d / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-12)[:, None]
 
 
-def _couples(fa: dict[str, Any], fv: dict[str, Any], g: dict[str, Any]) -> dict[str, Any]:
+def _couples(
+    fa: dict[str, Any],
+    fv: dict[str, Any],
+    g: dict[str, Any],
+    disc_radius: float,
+    waves: tuple[np.ndarray, np.ndarray],
+) -> dict[str, Any]:
     """The tissue between the arteries ``fa`` and the veins ``fv``.
 
     Every artery node with a vein node beside it is tied to that node by a spring on
     their offset, so that the two rods, each smoothed in its own way, move as one bundle
     and a crossing keeps its place. Where the two run in parallel they are a couple:
-    the artery stays on the side of the vein on which the plexus has it, at the distance
-    at which the plexus has it times ``couple_spread``, and no closer than the two radii
-    and a slit. Side and distance are averaged along the artery, so that a zigzag of the
-    plexus does not make a couple cross back and forth; where the plexus really takes
-    the artery to the other side, the averaged side passes through zero, the rule lets
-    go and the vessels cross once.
+    the artery stays on the side of the vein on which the plexus has it. Side and
+    distance are averaged along the artery, so that a zigzag of the plexus does not make
+    a couple cross back and forth; where the plexus really takes the artery to the other
+    side, the averaged side passes through zero, the rule lets go and the vessels cross
+    once.
+
+    The gap between the walls of a couple is that of the plexus times ``couple_spread``,
+    at least a slit, times a factor that breathes along the couple with the noise of
+    ``waves`` at the point midway between the two vessels: from zero, where the walls
+    touch, to ``couple_breath_max``. The factor is never negative, so the artery keeps
+    its side and the breathing neither makes nor removes a crossing. On the nerve head
+    of radius ``disc_radius`` no couple is held apart.
 
     Returns the tied nodes ``a`` and ``v``, the stiffness ``c`` of each tie, the
     ``offset`` it asks for (artery minus vein) and the number ``n_side`` of ties
@@ -669,9 +838,9 @@ def _couples(fa: dict[str, Any], fv: dict[str, Any], g: dict[str, Any]) -> dict[
     ok = np.isfinite(dist)
     a, v, dist = ia[ok], iv[j[ok]], dist[ok]
     offset = fa["mesh"][a] - fv["mesh"][v]
-    along_vein = _tangent(fv)[v]
+    along_vein = fv["tangent"][v]
     across = np.column_stack([-along_vein[:, 1], along_vein[:, 0]])
-    parallel = np.abs((_tangent(fa)[a] * along_vein).sum(1)) > np.cos(
+    parallel = np.abs((fa["tangent"][a] * along_vein).sum(1)) > np.cos(
         np.radians(PARALLEL_DEGREES)
     )
     lateral = (offset * across).sum(1)
@@ -690,9 +859,15 @@ def _couples(fa: dict[str, Any], fv: dict[str, Any], g: dict[str, Any]) -> dict[
         weight = (weight + weight[up] + weight[down]) / 3.0
     side = total[a] / np.maximum(weight[a], 1e-9)
     spacing = apart[a] / np.maximum(weight[a], 1e-9)
-    need = fa["radius"][a] + fv["radius"][v] + g["slit"]
+    radii = fa["radius"][a] + fv["radius"][v]
+    need = radii + g["slit"]
     coupled = parallel & (weight[a] > 0.5) & (np.abs(side) > 0.35 * need)
-    target = np.sign(side) * np.maximum(g["couple_spread"] * spacing, need)
+    coupled &= fa["from_disc"][a] > NERVE_HEAD * disc_radius
+    gap = np.maximum(g["couple_spread"] * spacing - radii, g["slit"])
+    if g["couple_breath"] > 0:
+        noise = _noise(0.5 * (fa["mesh"][a] + fv["mesh"][v]), waves)
+        gap = gap * np.clip(1.0 + g["couple_breath"] * noise, 0.0, g["couple_breath_max"])
+    target = np.sign(side) * (radii + gap)
     offset[coupled] = target[coupled, None] * across[coupled]
     c = (
         g["couple"]
@@ -700,6 +875,80 @@ def _couples(fa: dict[str, Any], fv: dict[str, Any], g: dict[str, Any]) -> dict[
         * np.exp(-((dist / g["couple_reach"]) ** 2))
     )
     return dict(a=a, v=v, c=c, offset=offset, n_side=int(coupled.sum()))
+
+
+def _fork_shift(f: dict[str, Any], g: dict[str, Any]) -> np.ndarray:
+    """Displacement (mm) of the places that hold the nodes around forks.
+
+    The two daughters of a fork of comparable calibers leave each other at about a
+    right angle and then swing forward; plexus edges meet more narrowly. The places of
+    the nodes along each daughter are therefore turned about the branch point, away
+    from the other daughter: the side branch by up to ``fork_open`` degrees, the
+    continuation of the trunk by up to ``fork_open_main``. The angle grows with the
+    caliber of the side branch relative to the continuation, from none at the ratios
+    ``fork_from`` to all of it at ``fork_full``, and fades along the daughter as a
+    Gaussian of the width ``fork_reach`` or, if that is more, of ``fork_reach_bend``
+    bending lengths. No place is moved further than ``fork_shift_max``. Forks on the
+    nerve head, forks at a root and forks whose side branch is thinner than
+    ``fork_min_um`` stay as they grew.
+    """
+    parent, main, mesh = f["parent"], f["main"], f["mesh"]
+    radius, rest = f["radius"], f["rest"]
+    shift = np.zeros((len(parent), 2))
+    if g["fork_open"] <= 0 and g["fork_open_main"] <= 0:
+        return shift
+    child = np.flatnonzero(parent >= 0)
+    side = child[~f["is_main"][child]]
+    at = parent[side]
+    opens = (parent[at] >= 0) & ~f["on_disc"][at] & (main[at] >= 0)
+    opens &= radius[side] >= g["fork_min_um"] / 2000.0
+    side, at = side[opens], at[opens]
+    if len(side) == 0:
+        return shift
+    other = main[at]
+    ratio = radius[side] / radius[other]
+    tangent = f["tangent"]
+    # 1 where the side branch lies to the left of the trunk beyond the fork, -1 to the right
+    to_the_left = np.sign(
+        tangent[other, 0] * tangent[side, 1] - tangent[other, 1] * tangent[side, 0]
+    )
+    for daughter, least_ratio, degrees, sense in (
+        (side, g["fork_from"][0], g["fork_open"], to_the_left),
+        (other, g["fork_from"][1], g["fork_open_main"], -to_the_left),
+    ):
+        angle = np.radians(degrees) * np.clip(
+            (ratio - least_ratio) / (g["fork_full"] - least_ratio), 0.0, 1.0
+        )
+        turned = angle > 0
+        if not turned.any():
+            continue
+        node, pivot, angle = daughter[turned], at[turned], (sense * angle)[turned]
+        reach = np.maximum(g["fork_reach"], g["fork_reach_bend"] * f["bend"][node])
+        along = rest[node].copy()
+        # node by node down every daughter at once, for as far as the longest turn reaches
+        for _ in range(int(np.ceil(FORK_FADE * reach.max() / g["max_segment"]))):
+            near = along < FORK_FADE * reach
+            node, pivot, angle, reach, along = (
+                values[near] for values in (node, pivot, angle, reach, along)
+            )
+            if len(node) == 0:
+                break
+            theta = angle * np.exp(-0.5 * (along / reach) ** 2)
+            arm = mesh[node] - mesh[pivot]
+            cos, sin = np.cos(theta), np.sin(theta)
+            turned_arm = np.column_stack(
+                [cos * arm[:, 0] - sin * arm[:, 1], sin * arm[:, 0] + cos * arm[:, 1]]
+            )
+            move = turned_arm - arm
+            size = np.hypot(move[:, 0], move[:, 1])
+            move *= np.minimum(1.0, g["fork_shift_max"] / np.maximum(size, 1e-12))[:, None]
+            np.add.at(shift, node, move)
+            goes_on = main[node] >= 0
+            node, pivot, angle, reach, along = (
+                values[goes_on] for values in (main[node], pivot, angle, reach, along)
+            )
+            along = along + rest[node]
+    return shift
 
 
 def _drag(f: dict[str, Any], shift: np.ndarray, g: dict[str, Any]) -> np.ndarray:
@@ -732,15 +981,24 @@ def _remove_crossings(
     involved, then their neighbours in the tree, fall back towards their places on the
     plexus (``safe``), which is planar. ``pos`` is changed in place. Returns the number
     of nodes that were touched.
+
+    A crossing that a round leaves behind holds a segment of a node that the round has
+    moved, so the next round looks at those segments only; a look at all of them
+    confirms the end.
     """
     n = len(parent)
     child = np.flatnonzero(parent >= 0)
     par = parent[child]
     touched = np.zeros(n, bool)
+    moved = None  # the nodes that the round before has moved; None: look everywhere
     for round_ in range(40):
-        pairs = _crossing_pairs(pos[par], pos[child], child, par)
+        only = None if moved is None else moved[child] | moved[par]
+        pairs = _crossing_pairs(pos[par], pos[child], child, par, only)
         if len(pairs) == 0:
-            return int(touched.sum())
+            if moved is None or len(_crossing_pairs(pos[par], pos[child], child, par)) == 0:
+                return int(touched.sum())
+            moved = None
+            continue
         a, b = child[pairs[:, 0]], child[pairs[:, 1]]
         swap = flow[a] > flow[b]
         low, high = np.where(swap, b, a), np.where(swap, a, b)
@@ -772,6 +1030,7 @@ def _remove_crossings(
             w = weight[sel, None]
             pos[sel] = w * (safe[sel] + carry[sel]) + (1 - w) * pos[sel]
             touched[sel] = True
+            moved = weight > 0
             continue
         grow = np.zeros(n, bool)
         grow[np.r_[a, b, parent[a], parent[b]]] = True
@@ -787,6 +1046,7 @@ def _remove_crossings(
         pos[grow] = safe[grow]
         pos[ring] = 0.5 * (pos[ring] + safe[ring])
         touched |= grow | ring
+        moved = grow | ring
     pos[:] = safe
     return int(n)
 
@@ -794,25 +1054,25 @@ def _remove_crossings(
 def vessel_nodes(state: dict[str, Any], params: dict[str, Any] | None = None) -> pd.DataFrame:
     """The node table (mm) of the arteriole and venule trees as they are in ``state``.
 
-    ``params`` overrides entries of ``GEOMETRY_PARAMS``. The table can be had at any
-    step: the root of each system is a row of it from the start. Its
-    ``attrs["stats"]`` say what the geometry did: per system the number of vessel
-    ``sites``, the feet that were ``moved`` along their trunks and those ``sent_back``,
-    the largest displacement from the plexus (``max_shift_mm``) and the nodes that the
-    removal of crossings touched (``uncrossed``); for both, the ties between arteries
-    and veins (``couples``) and those of them between the vessels of a couple
-    (``couples_side_by_side``).
+    ``params`` overrides entries of ``GEOMETRY_PARAMS``; a name that ``GEOMETRY_PARAMS``
+    does not have is an error. The table can be had at any step: the root of each
+    system is a row of it from the start. Its ``attrs["anat"]`` hold the landmarks and
+    the traits of the eye (:func:`landmarks`) and its ``attrs["stats"]`` say what the
+    geometry did: per system the number of vessel ``sites``, the feet that were
+    ``moved`` along their trunks and those ``sent_back``, the largest displacement from
+    the plexus (``max_shift_mm``) and the nodes that the removal of crossings touched
+    (``uncrossed``); for both, the ties between arteries and veins (``couples``) and
+    those of them between the vessels of a couple (``couples_side_by_side``).
     """
-    g = dict(GEOMETRY_PARAMS)
-    if params:
-        g.update(params)
-    pts = np.asarray(state["pts"], dtype=float)
     anat = state["anat"]
+    g = _of_eye(parameters(params), anat)
+    pts = np.asarray(state["pts"], dtype=float)
     stats: dict[str, Any] = {
         "shared_edges_cut": state.get("shared_edges_cut", 0),
         "step": state.get("step"),
     }
     with np.errstate(all="ignore"):
+        waves = _waves(_eye_key(state), COUPLE_STREAM, g["couple_waves"])
         systems = {}
         for vtype in (ARTERY, VEIN):
             name = VESSEL_TYPE_NAMES[vtype]
@@ -824,7 +1084,7 @@ def vessel_nodes(state: dict[str, Any], params: dict[str, Any] | None = None) ->
         # between arteries and veins
         rows_a, cols_a, vals_a, hold_a = _energy(fa, g, 0)
         rows_v, cols_v, vals_v, hold_v = _energy(fv, g, na)
-        pair = _couples(fa, fv, g)
+        pair = _couples(fa, fv, g, float(anat["disc_radius"]), waves)
         pa, pv, pc = pair["a"], pair["v"] + na, pair["c"]
         rows = np.concatenate(rows_a + rows_v + [pa, pv, pa, pv])
         cols = np.concatenate(cols_a + cols_v + [pa, pv, pv, pa])
@@ -836,13 +1096,16 @@ def vessel_nodes(state: dict[str, Any], params: dict[str, Any] | None = None) ->
         np.add.at(pull, pa, pc[:, None] * pair["offset"])
         np.add.at(pull, pv, -pc[:, None] * pair["offset"])
         solve = splu(matrix).solve
-        pos = solve(hold[:, None] * mesh + pull)
+        # the places that hold the nodes: those on the plexus, turned about the forks
+        free = (hold < PINNED)[:, None]
+        turn = np.vstack([_fork_shift(fa, g), _fork_shift(fv, g)])
+        anchor = mesh + np.where(free, turn, 0.0)
+        pos = solve(hold[:, None] * anchor + pull)
         if g["drag_lengths"] > 0:
             # second pass: the tissue of a side branch has moved with its trunk
             shift = pos - mesh
             drag = np.vstack([_drag(fa, shift[:na], g), _drag(fv, shift[na:], g)])
-            free = (hold < PINNED)[:, None]
-            pos = solve(hold[:, None] * (mesh + np.where(free, drag, 0.0)) + pull)
+            pos = solve(hold[:, None] * (anchor + np.where(free, drag, 0.0)) + pull)
         stats["couples"] = int(len(pa))
         stats["couples_side_by_side"] = pair["n_side"]
         frames, offset = [], 0
@@ -874,9 +1137,5 @@ def vessel_nodes(state: dict[str, Any], params: dict[str, Any] | None = None) ->
             offset += hi - lo
     nodes = pd.concat(frames)
     nodes.attrs["stats"] = stats
-    nodes.attrs["anat"] = {
-        "disc": [float(v) for v in np.asarray(anat["disc"]).ravel()[:2]],
-        "disc_radius": float(anat["disc_radius"]),
-        "fovea": [float(v) for v in np.asarray(anat["fovea"]).ravel()[:2]],
-    }
+    nodes.attrs["anat"] = landmarks(anat)
     return nodes

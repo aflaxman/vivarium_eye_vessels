@@ -19,12 +19,12 @@ is not a copy of the eye below it. ``docs/vnv/contact_sheet_av.png`` shows the s
 arteries in red and veins in blue.
 
 .. image:: docs/vnv/growth.gif
-   :alt: The default eye developing from day 0 to day 190
+   :alt: The default eye developing from day 0 to day 231
    :width: 480
 
-The default eye (seed 123456) from day 0 to day 190 of development: arteries red, veins blue,
+The default eye (seed 123456) from day 0 to day 231 of development: arteries red, veins blue,
 tissue that the plexus has not reached as grey dots; the dashed circle is the field of a fundus
-photograph.
+photograph. On day 0 the eye has the vessels of its nerve head and nothing else.
 
 .. contents::
    :depth: 1
@@ -58,10 +58,10 @@ The model is described by one specification,
 
   (vivarium_eye_vessels) :~$ simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o results
 
-It grows one eye, the one of seed 123456. Without a window that takes 12 to 14 seconds on a
-four-core machine, and drawing the pictures adds about 3 seconds. Development is complete on day
-190 for this seed; the log says so, and the remaining time steps to the end of the simulation on
-day 280 change nothing.
+It grows one eye, the one of seed 123456. Without a window that takes about 12 seconds on a
+four-core machine, and drawing the pictures adds 4 to 7 seconds. One time step is one day of
+development. Development is complete on day 231 for this seed; the log says so, and the
+remaining time steps to the end of the simulation on day 320 change nothing.
 
 **With a display**, a window titled "Retinal vasculature, seed 123456" shows the retina while it
 develops: arteries in red, veins in blue, the capillary plexus behind the front and the tissue
@@ -81,7 +81,7 @@ has a display, set ``vessel_visualizer.open_window`` to ``false`` in the specifi
 command above (``~/vivarium_results/...`` without ``-o``):
 
 - ``results/vessel_network_seed123456.parquet``: the vessels of the finished eye as a node
-  table, one row per vessel node (about 61,000 rows, 2.2 MB). Columns: ``x``, ``y``, ``z`` (mm;
+  table, one row per vessel node (about 61,000 rows, 2.3 MB). Columns: ``x``, ``y``, ``z`` (mm;
   the fovea is the origin, the optic disc lies at positive x and +y is superior, a right eye as
   a fundus photograph shows it; z is 0), ``parent`` (the upstream node, -1 for the root of a
   system; a node and its parent are the two ends of a vessel segment), ``radius`` (lumen radius
@@ -90,8 +90,10 @@ command above (``~/vivarium_results/...`` without ``-o``):
   (0 and -1 throughout: the model has one layer and no anastomoses).
 - ``results/vessel_network_seed123456.json``: the description of that table: the seed, the step
   and the day of development, whether development was complete, every parameter of the model,
-  the package version, the units, the position of the optic disc and the fovea, and a summary
-  of the network (3,422 mm of vessel in two trees for this seed).
+  the package version, the units, the landmarks of this eye (optic disc, optic cup and fovea)
+  and its traits (how wide its vessels and its veins are, the size of its avascular zone, the
+  demand of its macula), and a summary of the network (3,414 mm of vessel in two trees for this
+  seed).
 - ``simulation.log`` and ``metadata.yaml``, written by Vivarium, and one level up
   ``model_specification.yaml``, the complete specification as it was run.
 
@@ -109,7 +111,7 @@ The growth engine does not need Vivarium. The same eye in a few lines:
 
    from vivarium_eye_vessels.retina import network
 
-   nodes = network.generate(123456)             # the node table of one eye, about 6 seconds
+   nodes = network.generate(123456)             # the node table of one eye, about 7 seconds
    network.summary(nodes)                       # counts, vessel length (mm), range of lumen radii (mm)
    segments = network.segments(nodes)           # one row per segment: both ends, length, radius, type, flow
    volume = network.to_volume(nodes)            # shape (2, 500, 500, 50): arteries, veins
@@ -119,33 +121,36 @@ The growth engine does not need Vivarium. The same eye in a few lines:
 ``to_volume`` returns, for arteries and for veins, the fraction of each voxel that lies inside
 the lumen of a vessel; the default block is 18 x 18 x 1.8 mm centred on the fovea, in voxels of
 36 um, and both the shape and the extent can be given. ``generate(seed, params, geometry_params)``
-takes the same parameters as the specification (next section). The notebook
-``sim_outputs_to_numpy_array.ipynb`` goes from a seed to a NumPy array in a file.
+takes the same parameters as the specification (next section). The landmarks and the traits of
+the eye are in ``nodes.attrs["anat"]``. The notebook ``sim_outputs_to_numpy_array.ipynb`` goes
+from a seed to a NumPy array in a file.
 
 Changing the eye
 ----------------
 
 Copy ``model_spec.yaml``, change it and run the copy. Its parameters are commented line by line.
 
-- **Another eye**: ``randomness.random_seed``. One seed is one eye, and the same seed is always
-  the same eye; a seed varies the position and the size of the optic disc, the plan of the
-  vessels on the nerve head, the extent of the macular region and the mesh of the tissue.
+- **Another eye**: ``randomness.random_seed``, a whole number from 0 up. One seed is one eye,
+  and the same seed is always the same eye. A seed varies the position and the size of the optic
+  disc, its cup and the plan of the vessels on it, the size and outline of the avascular zone,
+  the demand of the macula, how wide the vessels of the eye are and how wide its veins are for
+  its arteries, the extent of the macular region and the mesh of the tissue.
 - **The anatomy and the rules of growth**: the section ``retinal_vasculature.plexus``. The
-  specification lists the spacing of the tissue sites (``h``, 0.20 mm; ``h_macula``, 0.13 mm),
-  the speed of the plexus front (``front_speed_mm_per_day``) and the mean position of the optic
-  disc (``disc``). Any other of the 87 parameters of the growth engine can be added there, for
-  example ``faz_radius`` (the radius of the avascular zone round the fovea, 0.42 mm) or
-  ``pair_gain`` (how strongly trunks run as artery-vein couples next to the disc; 0 switches
-  that off).
-- **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 29
+  specification lists the spacing of the tissue sites (``h``, 0.20 mm; ``h_macula``, 0.118 mm
+  in the mean of eyes), the speed of the plexus front (``front_speed_mm_per_day``) and the mean
+  position of the optic disc (``disc``). Any other of the 124 parameters of the growth engine
+  can be added there, for example ``faz_radius`` (the radius of the avascular zone round the
+  fovea in the median eye, 0.42 mm) or ``eye_caliber_sd`` (how much the caliber of all vessels
+  differs from eye to eye; with 0 every eye has the calibers of the average eye).
+- **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 42
   parameters, for example ``twig`` (flow and lumen diameter of the thinnest vessel that a fundus
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
 - **Files and window**: ``vessel_network_observer`` and ``vessel_visualizer``.
 
 Every parameter, its unit and its meaning are in ``src/vivarium_eye_vessels/retina/plexus.py``
-(``PARAMS``) and ``geometry.py`` (``GEOMETRY_PARAMS``). In a specification, a name that the model
-does not have is an error at the start of the run; ``generate`` does not check the names it is
-given. `docs/model.md <docs/model.md>`__ describes what the important parameters do, with the
+(``PARAMS``) and ``geometry.py`` (``GEOMETRY_PARAMS``). A name that the model does not have is
+an error: in a specification at the start of the run, in ``generate`` before anything is grown.
+`docs/model.md <docs/model.md>`__ describes what the important parameters do, with the
 measured effect of several of them. Two cautions: a change to a growth parameter gives another
 eye, not the same eye with one feature altered; and the rules of growth are calibrated for the
 time step of the shipped specification (the simulation warns when the step is too long for the
@@ -176,18 +181,25 @@ How realistic is it?
 --------------------
 
 The simulated eyes have the plan of a healthy posterior pole (optic disc and fovea in place, two
-temporal arcades round a vessel-free centre, alternating arterioles and venules) and, drawn the
-way an expert labels a photograph, they agree with 15 real eyes on most of what was measured: in
-the mean of eight simulated eyes, 34 of 49 anatomical quantities lie within one tolerance of
-their target and 30 of 31 image statistics inside the range of the real eyes. They do not pass
-for real: in three blind panels not one of 204 ratings of a simulated image said "real", and the
-model of this package was rated 5.7 out of 10 for realism against 8.9 for expert masks of real
-eyes, by judges that were AI vision models and not ophthalmologists or trained graders, so no
-human has graded these images. What gives the simulated eyes away is, first, the optic disc (one
-thick trunk lies across it where real vessels converge on a cup), then arteries and veins that
-leave the disc as parallel rails, vessels of constant width between branch points, junctions
-unlike real ones and eyes that differ from each other less than real eyes do; the evidence, with
-every number that was missed, is in `docs/validation.md <docs/validation.md>`__.
+temporal arcades round a vessel-free centre, alternating arterioles and venules, trunk calibers
+that differ from eye to eye about as much as in real eyes) and, drawn the way an expert labels a
+photograph, they agree with 15 real eyes on most of what was measured: in the mean of eight
+simulated eyes, 32 of 49 anatomical quantities lie within one tolerance of their target and 3
+lie more than two tolerances away, and all 31 image statistics lie inside the range of the real
+eyes, although a single simulated eye falls outside that range in 6.6 of them where a single
+real eye does in 3.7. They do not pass for real: in the latest of four blind panels the model of
+this package was rated 5.8 out of 10 for realism on black-and-white tiles and 5.7 on
+artery/vein tiles against 7.3 and 8.4 for expert masks of real eyes, and one of its 24 ratings
+said "real" (one judge, one artery/vein tile), the only such rating among 258 ratings of
+simulated images in the four panels; the judges were AI vision models and not ophthalmologists
+or trained graders, so no human has graded these images, and in that panel 14 of their 45
+ratings of real masks said "simulated". What gives the simulated eyes away is, first, the
+optic disc (the trunks meet in one point as a star of straight spokes, where real trunks form
+an irregular knot beside a hollow cup), then a vessel that seems to link the superior and the
+inferior vessels temporal to the fovea, a sunburst of twigs round the macula, vessels drawn as
+strokes of constant width, arteries and veins that run as rails, and eyes at the thin end of
+the caliber trait that are too sparse; the evidence, with every number that was missed, is in
+`docs/validation.md <docs/validation.md>`__.
 
 Documentation
 -------------
@@ -226,7 +238,7 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 5 minutes
+  (vivarium_eye_vessels) :~$ pytest                # all tests, 5 to 6 minutes
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 

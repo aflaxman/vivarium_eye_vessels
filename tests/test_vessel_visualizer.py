@@ -369,12 +369,24 @@ def test_picture_has_the_size_asked_for(eye: SimpleNamespace) -> None:
         eye.viewer.render_frame(width_mm=0.0)
 
 
-def test_picture_shows_vessels_once_there_are_vessels(eye: SimpleNamespace) -> None:
-    assert not like_an_artery(eye.at_the_start).any()
-    assert not like_a_vein(eye.at_the_start).any()
+def test_picture_shows_the_vessels_that_there_are(eye: SimpleNamespace) -> None:
+    """Before the first step these are the vessels of the nerve head, on the optic disc
+    and nowhere else; then the two trees grow into the retina."""
+    anatomy = eye.vasculature.state["anat"]
+    center_x, center_y, width_mm = eye.viewer.field_of_view
+    frame = {"size": WINDOW, "center": (center_x, center_y), "width_mm": width_mm}
+    disc_column, disc_row = to_pixels(anatomy["disc"][0], anatomy["disc"][1], **frame)
+    disc_radius = WINDOW[0] / width_mm * anatomy["disc_radius"]
+    at_the_start = {}
+    for vessel, like in (("artery", like_an_artery), ("vein", like_a_vein)):
+        rows, columns = np.nonzero(like(eye.at_the_start))
+        assert len(rows) > 0
+        assert (np.hypot(columns - disc_column, rows - disc_row) <= disc_radius + 2).all()
+        at_the_start[vessel] = len(rows)
     assert len(eye.nodes) > 500
     now = eye.viewer.render_frame()
-    assert like_an_artery(now).sum() > 100 and like_a_vein(now).sum() > 100
+    assert like_an_artery(now).sum() > 100 + at_the_start["artery"]
+    assert like_a_vein(now).sum() > 100 + at_the_start["vein"]
 
 
 @pytest.mark.parametrize(
@@ -474,9 +486,12 @@ def test_tissue_ahead_of_the_front_is_dotted_and_the_plexus_behind_it_meshed(
     expected[ahead] = True
     assert ((has_color(tissue, "tissue") == expected) | has_color(tissue, "landmark")).all()
 
-    # a line along every perfused channel at capillary level: none where a vessel
+    # a line along every perfused channel at capillary level, but for the short ones
+    # of the nerve head that the ring of the disc is painted over: none where a vessel
     # runs, and hardly one that touches a site ahead of the front
-    mesh = has_color(picture(eye.viewer, {"plexus"}, **whole), "plexus")
+    behind = picture(eye.viewer, {"plexus"}, **whole)
+    mesh = has_color(behind, "plexus")
+    mesh_or_mark = mesh | has_color(behind, "landmark")
     capillaries, vessels = perfused_channels(state, eye.nodes)
     assert len(capillaries) > 200 and len(vessels) > 200
     for end in (
@@ -484,7 +499,9 @@ def test_tissue_ahead_of_the_front_is_dotted_and_the_plexus_behind_it_meshed(
         capillaries[:, 2:],
         capillaries.reshape(-1, 2, 2).mean(axis=1),
     ):
-        assert within_a_pixel(mesh, *to_pixels(end[:, 0], end[:, 1], **whole)).all()
+        at = to_pixels(end[:, 0], end[:, 1], **whole)
+        assert within_a_pixel(mesh_or_mark, *at).all()
+        assert within_a_pixel(mesh, *at).mean() > 0.98
     column, row = to_pixels(*vessels.reshape(-1, 2, 2).mean(axis=1).T, **whole)
     assert mesh[np.rint(row).astype(int), np.rint(column).astype(int)].mean() < 0.15
     assert mesh[ahead].mean() < 0.02

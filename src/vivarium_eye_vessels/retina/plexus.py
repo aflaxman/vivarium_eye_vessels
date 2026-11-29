@@ -7,26 +7,41 @@ the optic disc and, behind its front, the selection by flow of the channels that
 arterioles and venules. Its stages, in the order in which this module has them:
 
 **The eye** (:func:`anatomy`). A seed stands for one eye: where its optic disc lies and
-how large it is, the extent of the region around the macula that is vascularised late,
-the foveal core at the centre of that region, the watershed of each vascular system
-temporal to the fovea and the plan of the vessels on the nerve head.
+how large it is, the cup of its nerve head and the plan of the vessels on it, the
+outline of its foveal avascular zone, the extent of the region around the macula that
+is vascularised late, the foveal core at the centre of that region and the watershed of
+each vascular system temporal to the fovea. An eye also has traits of its own, drawn
+from fixed distributions: how wide its vessels are, how wide its veins are for its
+arteries, how much its macula asks for and how far from the disc its trunks run as
+couples.
 
 **The tissue** (:func:`build_plexus`). The sites are closest where the inner retina
 asks most of its vessels, in the macula, and along the temporal raphe, where the last
 branches of the superior and the inferior vessels meet. They are far apart in the
 periphery that no fundus photograph shows, and there is none in the foveal avascular
-zone. Every site stands for the oxygen demand of a patch of retina; the sites on the
-nerve head, which is not retina, ask for nothing.
+zone. Every site stands for the oxygen demand of a patch of retina. The retina thins
+towards the periphery and nasal of the disc, and its demand per area falls with it;
+the nerve head is tissue too and has a demand of its own. The channels are not all
+alike: the vessels follow the template that the nerve fibres and the astrocytes along
+them have laid before, so a channel along that template conducts better than one
+across it (:func:`_direction_field`). The fibres leave the disc radially, all round it
+and far into the nasal retina, and round the fovea everything converges on it.
 
-**The nerve head** (:func:`init_state`). The central artery and the central vein
-surface side by side in the cup of the disc. Each runs as a short stem towards the
-superior and towards the inferior pole and divides there into a temporal and a nasal
-branch that reach the rim, which gives the four arcades of each system their origins;
-artery and vein share the plan of a pole, so they leave the disc as couples. A few thin
-branches leave the central vessels towards the temporal and the nasal rim. These vessels
-are there before the retinal plexus and they are wide from the start: their channels
-have a low hydraulic resistance, without which the flow would pass them by. Everything
-in the retina is grown.
+**The nerve head** (:func:`_nerve_head_plan`, :func:`_nerve_head_vessels`). The nerve
+head has a cup, the pale pit temporal of its centre, and the central artery and the
+central vein surface side by side on the nasal wall of that cup. From there each
+system sends a temporal and a nasal main branch to the rim of the disc above and below:
+separate from the start, or as one stem that divides on the disc, or as one vessel that
+divides only in the retina, differently at either pole and in every eye. An artery and
+a vein share an exit, so they leave the disc together. Side branches, thin vessels
+towards the macula and towards the nasal retina and fine twigs reach the rest of the
+rim. The main branches go round the cup; a thin vessel towards the macula may cross it.
+These vessels are there before the retinal plexus and they conduct well from the start,
+the main branches unequally: that is why the trunks of an eye differ in caliber. Their
+channels carry the demand of the nerve head from the first moment. Everything in the
+retina is grown, and so are the calibers: which of the planned vessels becomes a trunk
+and which stays a capillary path is decided by the flow that the retina sends through
+it.
 
 **The spread of the plexus** (:func:`_colonise`). An unvascularised site next to
 perfused ones is entered at a rate that is the product of two things. The competence of
@@ -34,10 +49,10 @@ the tissue says how readily it admits vessels: it is low on the nerve head and b
 the disc on its nasal and temporal side, so that the plexus leaves the disc at its poles
 first, and low in the late field around the macula, which stays nearly closed until the
 plexus has grown round it, as the arcades do. The innermost part of that field, the
-foveal core, is closed until it is encircled and then matures towards the fovea. The
-supply says how well the front is fed: a site is entered the faster the more flow the
-channel that would feed it carries, so that the front runs ahead along the trunks and
-lags where it is fed through capillaries.
+foveal core, is closed until it is encircled and then matures towards the fovea, here
+sooner and there later. The supply says how well the front is fed: a site is entered
+the faster the more flow the channel that would feed it carries, so that the front runs
+ahead along the trunks and lags where it is fed through capillaries.
 
 **Supply and drainage** (:func:`_attach`, :func:`_remodel`). Arterial supply and
 venous drainage are routed through the plexus as two trees. Every site keeps, for each
@@ -48,19 +63,22 @@ again from the pressures that its neighbours feel. The conductance of a channel 
 the flow it carries, so the pressure gradient is shallow along channels with much flow,
 which makes them the way of choice for still more: the flow sorts itself into trunks,
 branches and twigs. Selection ends with age: some time after the plexus entered its
-site a channel is consolidated, sooner if it carries much flow, and stays.
+site a channel is consolidated, sooner if it carries much flow, and stays. In the
+foveal core that age varies from place to place, so the end branches of the macula are
+unequal.
 
 **Artery and vein** (:func:`_avoidance`, :func:`_couple_lanes`). The two systems shape
 each other in three ways. At the small scale they avoid each other, so that arterioles
 and venules alternate: a channel that touches a vessel of the other system has a higher
 resistance and one that runs along it a prohibitive one. Next to the disc the opposite
 holds for trunks: a channel in the lane beside a trunk of the other system has a lower
-resistance, so that the first arterioles and venules run as couples. And each system
-has a watershed of its own temporal to the fovea, displaced to one side of the
-horizontal meridian (the arteries to one side, the veins to the other) and undulating:
-a channel across it resists flow the more it is asked to carry, so that capillaries
-cross and vessels do not. The end twigs of the two systems therefore overlap on the
-meridian instead of leaving a vessel-free stripe along it.
+resistance, so that the first arterioles and venules run as couples, for a distance
+that differs between eyes. And each system has a watershed of its own temporal to the
+fovea, displaced to one side of the horizontal meridian (the arteries to one side, the
+veins to the other) and undulating: a channel across it resists flow the more it is
+asked to carry, so that capillaries cross and vessels do not. The end twigs of the two
+systems therefore overlap on the meridian instead of leaving a vessel-free stripe along
+it.
 
 **The end** (:func:`_finish`). Development is complete when no tissue is left to enter
 and remodelling has gone on for a while after the last site was reached. A venous
@@ -74,9 +92,9 @@ channel that would then lie in the same plexus edge as an arteriole leaves it.
 Lengths are in millimetres and flows in mm^2 of tissue supplied: the demand downstream
 of a channel, one unit being the demand of 1 mm^2 of mid-peripheral retina. The clock of
 development is the advance of a fully supplied front in fully competent tissue, ``dt``
-mm per step, which ``front_speed_mm_per_day`` turns into days.
-:mod:`~vivarium_eye_vessels.retina.geometry` turns a state into the node table of
-drawable vessels.
+mm per step, which ``front_speed_mm_per_day`` turns into days: one day per step at the
+defaults. :mod:`~vivarium_eye_vessels.retina.geometry` turns a state into the node table
+of drawable vessels.
 """
 
 from __future__ import annotations
@@ -95,10 +113,39 @@ OTHER = {ARTERY: VEIN, VEIN: ARTERY}
 
 # Area of the cell of a triangular lattice of unit spacing.
 LATTICE_CELL = 0.8660254
-# Between-eye variation is a normal variate cut off at this many standard deviations.
+# Random variation, between eyes and from place to place in one, is a normal variate
+# cut off at this many standard deviations.
 VARIATION_LIMIT = 2.0
-# The prescribed branches of the nerve head end this far from its centre, in disc radii.
+# The planned vessels of the nerve head end this far from its centre, in disc radii.
 RIM = 0.97
+# A vessel of the plan that leaves from where its central vessel surfaces starts at a
+# site of its system within this distance of the root, in mm.
+ROOT_REACH = 0.22
+# A vessel of the plan that leaves the nearest vessel of its system starts within this
+# distance of the centre of the disc, in disc radii.
+INNER_DISC = 0.7
+# Sites, the nearest to its target first, from which a vessel of the plan may start.
+STARTING_SITES = 6
+# A vessel of the plan has arrived if it ends within this distance of its target, in
+# disc radii.
+ARRIVED = 0.25
+# The plexus exists from the start within this distance of the place where the central
+# vessels surface, in mm.
+ROOT_PLEXUS = 0.25
+# The vessels of the nerve head are laid in this order: the main branches of both
+# systems, then their side branches and the thin vessels, then the fine twigs.
+LAYING_ORDER = (
+    ("stem", "trunk"),
+    ("side", "papillomacular", "nasal", "cilioretinal"),
+    ("fine",),
+)
+# Kinds of planned vessel that may run through the cup.
+THROUGH_THE_CUP = ("papillomacular", "cilioretinal")
+# The outline of the avascular zone has a second harmonic, its elongation, and these.
+FAZ_LOBE_ORDERS = (3, 4)
+# The radial template of the nerve fibres nasal of the disc reaches its full effect
+# this far outside the rim of the disc, in mm.
+FIBRE_ONSET = 0.5
 # Wavelengths in mm of the three undulations of a watershed line.
 WATERSHED_WAVELENGTHS = (1.7, 2.9, 4.6)
 # Rounds of attachment per system and step: sites that the plexus entered in this step
@@ -117,11 +164,16 @@ PARAMS: dict[str, Any] = dict(
     # mm: spacing of the tissue sites in the imaged region. Every site there stands for
     # the demand of LATTICE_CELL * h * h mm^2 of mid-peripheral retina.
     h=0.20,
-    # mm: spacing at the centre of the macula; a denser mesh is more demand per area
-    h_macula=0.13,
+    # mm: spacing at the centre of the macula, the mean over eyes; a denser mesh is more
+    # demand per area
+    h_macula=0.118,
+    # mm: between-eye standard deviation of that spacing
+    h_macula_sd=0.005,
     # semi-axes of the late field: the spacing rises from h_macula to h between these two
-    # elliptical radii about the centre of that field
+    # elliptical radii about the centre of the densely meshed zone
     macula_dense_rho=(0.25, 1.35),
+    # mm: that zone is centred this far temporal of the centre of the late field
+    macula_dense_shift=0.5,
     # mm: spacing in a strip along the horizontal meridian from 1 mm temporal of the fovea
     # outwards, the temporal raphe, where the end branches of both systems meet
     h_raphe=0.17,
@@ -129,8 +181,8 @@ PARAMS: dict[str, Any] = dict(
     raphe_band=0.5,
     # mm: spacing in the far periphery, which no fundus photograph shows
     h_coarse=0.60,
-    # mm: spacing on the nerve head, whose sites carry no demand
-    h_disc=0.13,
+    # mm: spacing on the nerve head, fine enough for the vessels of its plan
+    h_disc=0.10,
     # count: rounds of mutual repulsion that space the randomly thrown sites evenly
     relax_iters=12,
     # relative: standard deviation of the logarithm of the hydraulic resistance per unit
@@ -142,11 +194,29 @@ PARAMS: dict[str, Any] = dict(
     retina_center=(0.8, 0.0),
     # mm: radius of the simulated retina
     retina_radius=16.0,
-    # relative: demand per area of the far periphery, that of the mid-periphery being 1
-    periphery_demand=0.45,
-    # mm: radius of the foveal avascular zone; no tissue site lies inside
+    # --- the demand of the tissue (1 per area in the mid-periphery) ----------------------
+    # relative: demand per area of the far periphery
+    periphery_demand=0.55,
+    # mm from the fovea: the retina thins towards the periphery, and its demand per area
+    # falls from 1 to periphery_demand between these two eccentricities
+    demand_fall=(7.0, 10.0),
+    # (mm, mm, relative): nasal of the disc the demand per area falls by the third number,
+    # a share of itself, between the first two distances nasal of the centre of the disc
+    nasal_fall=(2.2, 4.6, 0.5),
+    # relative: demand per area of the nerve head, whose surface is fed by small branches
+    # of the retinal vessels
+    disc_demand=3.0,
+    # --- the foveal avascular zone -------------------------------------------------------
+    # mm: radius of the zone, the median over eyes; no tissue site lies inside
     faz_radius=0.42,
-    # --- the optic disc and the vessels on the nerve head -------------------------------
+    # relative: between-eye standard deviation of the logarithm of that radius
+    faz_radius_sd=0.12,
+    # relative: between-eye range of the elongation of the zone, the amplitude of the
+    # second harmonic of its outline
+    faz_oval=(0.0, 0.15),
+    # relative: greatest amplitude of the third and of the fourth harmonic of its outline
+    faz_lobes=0.07,
+    # --- the optic disc --------------------------------------------------------------------
     # mm: mean position of the centre of the disc; the fovea is the origin
     disc=(4.7, 0.5),
     # mm: between-eye standard deviation of that position
@@ -155,54 +225,119 @@ PARAMS: dict[str, Any] = dict(
     disc_radius=0.90,
     # relative: between-eye standard deviation of the radius of the disc
     disc_radius_sd=0.05,
-    # mm: horizontal offset from the centre of the disc of the points where the central
-    # artery and the central vein surface (the artery nasal, the vein temporal)
-    root_offset=(0.12, -0.10),
+    # --- the cup of the nerve head and where the central vessels surface -----------------
+    # disc radii: mean radius of the cup, the pale pit of the nerve head
+    cup_rel=0.55,
+    # disc radii: between-eye standard deviation of that radius
+    cup_rel_sd=0.055,
+    # disc radii: least and greatest radius of the cup
+    cup_rel_range=(0.46, 0.67),
+    # disc radii: the centre of the cup lies this far temporal of the centre of the disc
+    # (mean, between-eye standard deviation)
+    cup_offset=(0.27, 0.08),
+    # disc radii: the central vessels surface this far outside the edge of the cup, on
+    # its nasal side (mean, between-eye standard deviation)
+    hub_margin=(0.11, 0.07),
+    # degrees: between-eye standard deviation of the direction of that place as seen from
+    # the centre of the cup, about the nasal horizontal
+    hub_angle_sd=10.0,
+    # mm: distance between the points where the central artery and the central vein
+    # surface; either may lie to any side of the other
+    root_sep=0.16,
     # mm: between-eye standard deviation of each coordinate of those two points
-    root_sd=0.07,
-    # degrees: between-eye standard deviation of the tilt from the vertical of the line
-    # along which the stems of both systems run towards the poles
-    stem_tilt_sd=9.0,
-    # disc radii: between-eye range of the length of a stem, from where the central vessel
-    # surfaces to where it divides (one draw per pole, common to both systems)
-    fork_stem=(0.20, 0.60),
-    # degrees: between-eye range of the angle by which the temporal branch turns away
-    # from the direction of its stem (one draw per pole, common to both systems)
-    fork_temporal=(25.0, 50.0),
-    # degrees: the same for the nasal branch
-    fork_nasal=(20.0, 48.0),
-    # degrees: standard deviation of the difference between the artery's and the vein's
-    # direction of the same stem or branch
-    fork_jitter=3.0,
-    # count: between-eye range of the number of thin branches that each system sends from
-    # its central vessels towards the temporal and the nasal rim of the disc
-    rim_twigs=(4, 7),
-    # degrees: the thin branches point within this angle of the horizontal
-    rim_twig_sector=65.0,
-    # disc radii: range of the distance from the centre of the disc at which they end
-    rim_twig_reach=(0.72, 1.0),
-    # relative: hydraulic resistance of the stems and their branches, that of a plexus
-    # edge of the same length being 1; they are wide from the start
+    root_sd=0.05,
+    # cup radii: between-eye range, drawn for each system, of the part of the cup that
+    # its main branches, side branches, nasal and fine twigs stay out of; the artery and
+    # the vein therefore do not follow the same wall
+    cup_keep_out=(0.45, 1.0),
+    # --- the plan of the vessels on the nerve head (angles about the centre of the disc) -
+    # degrees: where the temporal main branches of a pole cross the rim, from the pole
+    # towards the temporal side (mean, between-eye standard deviation)
+    exit_temporal=(14.0, 9.0),
+    # degrees: the same for the nasal main branches, towards the nasal side
+    exit_nasal=(42.0, 10.0),
+    # degrees: between-eye range of the angle between the artery and the vein of one exit
+    exit_gap=(8.0, 24.0),
+    # probability that the arteries and the veins of a pole leave in the order in which
+    # their straight ways cross least; otherwise the order is left to chance
+    exit_order=0.85,
+    # probability that the temporal and the nasal main branch of a system at a pole are
+    # separate from where the central vessel surfaces
+    division_apart=0.45,
+    # probability that they are one stem that divides on the disc. In the remaining cases
+    # one vessel reaches the rim undivided, and its division is grown.
+    division_fork=0.30,
+    # relative: between-eye range of the place of that division on the way to the rim
+    fork_fraction=(0.20, 0.80),
+    # count: range of the number of side branches that the main branches of a system
+    # have on the disc at one pole
+    side_branches=(0, 1),
+    # degrees: range of the angle, to either side, between the place where a side branch
+    # reaches the rim and that of its main branch
+    side_branch_turn=(16.0, 48.0),
+    # count: range per system of the thin vessels that run to the temporal rim, towards
+    # the macula
+    papillomacular=(1, 3),
+    # degrees: they reach the rim within this angle of the temporal horizontal
+    papillomacular_sector=58.0,
+    # count: range per system of the thin vessels that run straight to the nasal rim
+    nasal_twigs=(2, 4),
+    # degrees: they reach the rim within this angle of the nasal horizontal
+    nasal_sector=40.0,
+    # count: range per system of the fine twigs that leave the nearest vessel for any
+    # part of the rim
+    fine_twigs=(3, 6),
+    # share of eyes with one wide arterial branch across the cup to the temporal rim,
+    # where a cilioretinal artery enters the retina of about a third of all eyes
+    cilioretinal=0.3,
+    # relative: hydraulic resistance of a stem and of that wide temporal branch, that of
+    # a plexus edge of the same length being 1, and the median of the same for a main
+    # branch: these vessels are wide from the start
     papillary_resistance=0.1,
-    # relative: range of the same for a thin branch (uniform in the logarithm). The first
-    # thin branch of each system, which runs to the temporal rim, takes the lower end.
-    rim_twig_resistance=(0.15, 0.7),
-    # mm: the plexus exists from the start within this distance of the point midway
-    # between the two central vessels
-    cup_radius=0.30,
+    # relative: standard deviation of the logarithm of the resistance of a main branch,
+    # which makes the trunks of an eye unequal
+    trunk_resistance_sd=0.5,
+    # relative: range of the same for a side branch or a nasal thin vessel (uniform in
+    # the logarithm)
+    rim_twig_resistance=(0.3, 2.5),
+    # relative: the same for a thin vessel towards the macula
+    papillomacular_resistance=(0.15, 0.7),
+    # relative: the same for a fine twig
+    fine_twig_resistance=(0.3, 1.5),
+    # --- the template that the vessels follow --------------------------------------------
+    # logarithm of resistance: nasal of the disc the nerve fibres run radially from it.
+    # The hydraulic resistance of a plexus edge along them is multiplied by exp(-gain),
+    # that of an edge across them by exp(gain).
+    fibre_gain=0.22,
+    # degrees from the nasal horizontal: the whole effect within the first angle, none
+    # beyond the second
+    fibre_sector=(55.0, 95.0),
+    # logarithm of resistance: the same law in a collar round the whole disc, which the
+    # fibres and the peripapillary capillaries leave radially
+    collar_gain=0.35,
+    # mm outside the rim of the disc: the collar rises to its full effect over the first
+    # distance, keeps it up to the second and is gone at the third
+    collar_reach=(0.3, 0.5, 1.4),
+    # logarithm of resistance: the same law about the fovea, on which the end branches
+    # converge: an edge that runs round it conducts worse
+    foveal_gain=0.45,
+    # mm from the fovea: the whole effect within the first distance, none beyond the second
+    foveal_reach=(1.5, 2.4),
     # --- competence of the tissue: how readily the plexus enters it (1 in open retina) ---
-    # mm per day: advance of a fully supplied front in fully competent tissue (a
-    # measurement in the macaque)
-    front_speed_mm_per_day=0.225,
+    # mm per day: advance of a fully supplied front in fully competent tissue, at the
+    # upper end of the 0.1 to 0.2 that are reported for the human retina
+    front_speed_mm_per_day=0.2,
     # relative: competence of the nerve head, which is not retina
     disc_competence=0.10,
-    # relative: loss of competence beside the disc on its nasal and its temporal side,
-    # where the nerve fibre layer is thin; the plexus leaves the disc at its poles first
-    polar_bias=0.85,
+    # relative: loss of competence beside the disc on its temporal side, where the nerve
+    # fibre layer is thin; the plexus leaves the disc at its poles first
+    polar_bias=0.6,
+    # relative: the same on the nasal side
+    polar_bias_nasal=0.65,
     # mm: distance from the rim of the disc over which that loss fades on the temporal side
     polar_reach=0.3,
-    # mm: the same on the nasal side, where no macula parts the two lobes of the plexus
-    polar_reach_nasal=5.0,
+    # mm: the same on the nasal side
+    polar_reach_nasal=1.5,
     # exponent: sharpness of the sectors above and below the disc that are spared
     polar_power=2.0,
     # degrees: lean of those two sectors towards the temporal side
@@ -229,9 +364,12 @@ PARAMS: dict[str, Any] = dict(
     # late field, which is closed until the plexus has grown round it
     core_axes=(1.5, 1.15),
     # relative: between-eye standard deviation of each semi-axis of the core
-    core_sd=0.10,
+    core_sd=0.16,
+    # mm: between-eye standard deviation of the position (horizontal, vertical) of the
+    # centre of the core
+    core_offset=(0.20, 0.15),
     # relative: irregularity of the edge of the core, in units of its radius
-    core_roughness=0.12,
+    core_roughness=0.25,
     # relative: competence of the late field outside the core until the plexus has grown
     # round the field, its later value being 1 (0: closed until then, 1: open from the start)
     outer_early=0.35,
@@ -242,6 +380,9 @@ PARAMS: dict[str, Any] = dict(
     # mm per mm of front advance: the core matures towards the fovea, and this is the pace
     # at which the wave of maturation comes in (0: the whole core at once)
     macula_wave=0.3,
+    # mm: irregularity of that wave, the standard deviation of the smooth random field
+    # that is added to the distance of a site from the fovea
+    wave_roughness=0.35,
     # --- the watershed of each system temporal to the fovea -----------------------------
     # mm: displacement of the watershed lines from the horizontal meridian, the arteries'
     # to one side and the veins' to the other
@@ -301,14 +442,17 @@ PARAMS: dict[str, Any] = dict(
     q_mature=5.2,
     # mm of front advance: least such age in the late field outside the core
     plastic_age_field=8.0,
-    # mm of front advance: greatest such age in the foveal core
-    plastic_age_macula=1.0,
+    # mm of front advance: greatest such age in the foveal core, the median over its sites
+    plastic_age_macula=1.3,
+    # relative: standard deviation over the core of the logarithm of that age, a smooth
+    # random field: the twigs of the macula settle here sooner and there later
+    plastic_macula_sd=0.8,
     # mm of front advance: least such age next to the disc, where the first trunks settle
     # late
     plastic_age_proximal=10.0,
     # mm from the centre of the disc: that holds in full within the first distance and
     # not at all beyond the second
-    proximal_radius=(4.0, 6.5),
+    proximal_radius=(2.0, 4.5),
     # --- artery and vein --------------------------------------------------------------------
     # mm^2 of tissue: flow from which a channel is a vessel that the other system avoids
     q_vessel=0.485,
@@ -326,14 +470,37 @@ PARAMS: dict[str, Any] = dict(
     # of the other system (both ends of the edge next to the trunk, neither on it)
     pair_gain=0.66,
     # mm^2 of tissue: flow from which a channel of the other system is a trunk in that sense
-    q_pair=10.0,
+    q_pair=18.0,
     # mm from the centre of the disc: the whole lowering within the first distance, none
-    # beyond the second
-    pair_reach=(3.5, 7.0),
+    # beyond the second, which is the mean over eyes
+    pair_reach=(1.5, 4.0),
+    # relative: between-eye standard deviation of that second distance
+    pair_reach_sd=0.2,
     # mm^2 of tissue: own flow of a site from which the lowering is complete; below, it
     # is in proportion to that flow
     q_pair_own=0.01,
+    # --- traits of the eye that the vessel geometry applies ------------------------------
+    # relative: between-eye standard deviation of the logarithm of the factor on every
+    # lumen diameter of an eye
+    eye_caliber_sd=0.07,
+    # relative: the same for the factor on the lumen diameters of its veins
+    eye_vein_to_artery_sd=0.06,
 )
+
+
+def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
+    """``PARAMS`` with the entries of ``params`` in place of the defaults.
+
+    A name that the engine does not have is an error: it would otherwise grow the eye
+    of the defaults without a word.
+    """
+    unknown = sorted(set(params or {}) - set(PARAMS))
+    if unknown:
+        raise ValueError(
+            f"Unknown parameters of the growth engine: {unknown}. "
+            f"plexus.PARAMS has: {sorted(PARAMS)}."
+        )
+    return {**PARAMS, **(params or {})}
 
 
 # ----------------------------------------------------------------------------
@@ -344,16 +511,35 @@ def _variates(rng: np.random.Generator, count: int) -> np.ndarray:
     return np.clip(rng.normal(0, 1, count), -VARIATION_LIMIT, VARIATION_LIMIT)
 
 
+def _variate(rng: np.random.Generator) -> float:
+    """One such variate."""
+    return float(np.clip(rng.normal(0, 1), -VARIATION_LIMIT, VARIATION_LIMIT))
+
+
 def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
-    """The eye of a seed: its landmarks and the plan of its nerve head.
+    """The eye of a seed: its landmarks, its traits and the plan of its nerve head.
 
     ``disc`` and ``disc_radius`` place the optic disc and ``fovea`` is the origin.
-    ``slow_center`` and ``slow_axes`` are the ellipse of the late field, which lies
-    between the disc and the temporal retina, ``core`` the ellipse of the foveal core
-    and ``raphe_lines`` the watershed of each system. ``pole_lean`` is the lean of the
-    sector above and of the sector below the disc in which the plexus spreads fastest.
-    ``roots``, ``papillary_forks`` and ``rim_twigs`` are the plan of the nerve head
-    (:func:`_nerve_head_plan`).
+    ``cup_radius`` and ``cup_center`` are the cup of the nerve head, ``hub`` the place
+    beside it where the central vessels surface, ``roots`` the point of each of them,
+    ``rays`` the vessels of each system on the disc and ``cup_keep_out`` the share of
+    the cup that the larger of them go round (:func:`_nerve_head_plan`). ``faz`` is the
+    outline of the foveal avascular zone (:func:`_faz_outline`). ``slow_center`` and
+    ``slow_axes`` are the ellipse of the late field, which lies between the disc and the
+    temporal retina, ``core`` the ellipse of the foveal core and ``raphe_lines`` the
+    watershed of each system. ``pole_lean`` is the lean of the sector above and of the
+    sector below the disc in which the plexus spreads fastest.
+
+    ``eye`` holds the traits of the individual as plain numbers. Two of them are for the
+    vessel geometry: ``caliber``, a factor on every lumen diameter, and
+    ``vein_to_artery``, a further factor on those of the veins. The others say what this
+    module made of the eye: ``faz_radius`` (mm) and ``faz_oval`` (the size and the
+    elongation of the avascular zone), ``h_macula`` (mm, the spacing of the tissue sites
+    at the centre of the macula, which is its demand), ``couple_reach`` (mm from the
+    centre of the disc, where trunks stop running as couples), ``cup_rel`` (the radius
+    of the cup in disc radii), ``vessel_origin_nasal_rel`` (how far nasal of the centre
+    of the disc the central vessels surface, in disc radii) and ``rim_vessels_planned``
+    (the number of vessels in the plan of the nerve head).
     """
     disc = np.array(p["disc"]) + _variates(rng, 2) * np.array(p["disc_sd"])
     disc_radius = float(p["disc_radius"] * (1 + p["disc_radius_sd"] * _variates(rng, 1)[0]))
@@ -369,7 +555,22 @@ def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
     )
     slow_center = np.array([0.5 * (x_nasal + x_temporal), 0.15 * wobble[3]])
     pole_lean = np.deg2rad(p["pole_lean"] + p["pole_lean_sd"] * _variates(rng, 2))
-    roots, forks, twigs = _nerve_head_plan(rng, p, disc, disc_radius)
+    trait = _variates(rng, 4)
+    faz = _avascular_zone(rng, p, trait[0])
+    eye = dict(
+        caliber=float(np.exp(p["eye_caliber_sd"] * trait[1])),
+        vein_to_artery=float(np.exp(p["eye_vein_to_artery_sd"] * trait[2])),
+        faz_radius=faz["radius"],
+        faz_oval=faz["oval"],
+        h_macula=float(p["h_macula"] + p["h_macula_sd"] * trait[3]),
+        couple_reach=float(
+            p["pair_reach"][1] * (1 + p["pair_reach_sd"] * _variates(rng, 1)[0])
+        ),
+    )
+    head = _nerve_head_plan(rng, p, disc, disc_radius)
+    eye["cup_rel"] = head["cup_radius"] / disc_radius
+    eye["vessel_origin_nasal_rel"] = float((head["hub"][0] - disc[0]) / disc_radius)
+    eye["rim_vessels_planned"] = float(sum(len(plan) for plan in head["rays"].values()))
     # Seven variates that no rule reads are drawn all the same: an eye is its seed, and
     # leaving them out would make every seed another eye.
     rng.normal(0, 1, 1)
@@ -378,87 +579,328 @@ def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
         disc=disc,
         disc_radius=disc_radius,
         fovea=np.zeros(2),
+        cup_radius=head["cup_radius"],
+        cup_center=head["cup_center"],
+        cup_keep_out=head["cup_keep_out"],
+        eye=eye,
+        faz=faz,
         slow_axes=slow_axes,
         slow_center=slow_center,
+        roots=head["roots"],
+        hub=head["hub"],
+        rays=head["rays"],
         pole_lean=pole_lean,
-        roots=roots,
-        papillary_forks=forks,
-        rim_twigs=twigs,
         raphe_lines=_watersheds(rng, p),
         core=_foveal_core(rng, p),
     )
 
 
+def _avascular_zone(
+    rng: np.random.Generator, p: dict[str, Any], size: float
+) -> dict[str, Any]:
+    """The outline of the foveal avascular zone of one eye (:func:`_faz_outline`).
+
+    ``radius`` (mm) follows from ``size``, a standard normal variate. ``oval`` is the
+    elongation of the zone and ``axis`` (radians) the direction of its long axis, which
+    lies near the horizontal meridian in most eyes and anywhere in the others. ``lobes``
+    are the amplitude and the phase of each further harmonic of the outline.
+    """
+    return dict(
+        radius=float(p["faz_radius"] * np.exp(p["faz_radius_sd"] * size)),
+        oval=float(rng.uniform(*p["faz_oval"])),
+        axis=(
+            float(rng.uniform(0, np.pi)) if rng.random() < 0.4 else float(rng.normal(0, 0.3))
+        ),
+        lobes=[
+            (p["faz_lobes"] * rng.uniform(0.3, 1.0), rng.uniform(0, 2 * np.pi))
+            for _ in FAZ_LOBE_ORDERS
+        ],
+    )
+
+
 def _nerve_head_plan(
     rng: np.random.Generator, p: dict[str, Any], disc: np.ndarray, disc_radius: float
-) -> tuple[dict[int, np.ndarray], dict[int, list], dict[int, list]]:
-    """Where the central vessels surface and where their branches on the disc run.
+) -> dict[str, Any]:
+    """The cup of the nerve head, where the central vessels surface beside it, and the
+    vessels that are to run from there to the rim of the disc.
 
-    Returns, per vascular system, the point at which its central vessel surfaces; for
-    the superior and for the inferior pole the point at which its stem divides and the
-    ends of the temporal and of the nasal branch near the rim; and for every thin branch
-    its end and the hydraulic resistance of its channel relative to a plexus edge.
+    Returned are ``cup_radius`` (mm) and ``cup_center``; ``hub``, the place on the nasal
+    side of the cup where the central vessels surface, and ``roots``, the point of each
+    of the two; ``cup_keep_out``, per system the share of the cup radius that its larger
+    vessels stay out of; and ``rays``, per system the list of its planned vessels.
 
-    The stems of a system continue each other across the cup along one line, which is
-    the same for both systems, as are the length of the stem and the turns of the two
-    branches at each pole: an artery and a vein leave the disc together.
+    A planned vessel is a dict. ``angle`` (degrees about the centre of the disc: 0
+    nasal, 90 superior, 180 temporal) and ``reach`` (disc radii) say where it ends,
+    ``start`` where it leaves the vessels laid before it: ``("hub",)`` where the central
+    vessel surfaces, ``("end", k)`` the end of vessel k of the list, ``("along", k, s)``
+    the share s of the way along vessel k, or ``("near",)`` the nearest vessel of its
+    system. ``resistance`` is the hydraulic resistance of its channels relative to a
+    plexus edge and ``kind`` one of ``trunk`` (a main branch), ``stem`` (the common
+    start of two main branches, which ends at the share ``fraction`` of its way to the
+    rim), ``side``, ``papillomacular``, ``nasal``, ``fine`` and ``cilioretinal``.
     """
-    tilt = np.deg2rad(p["stem_tilt_sd"] * _variates(rng, 1)[0])
-    pole_angle = np.array([np.pi / 2 + tilt, -np.pi / 2 + tilt])  # superior, inferior
-    stem = rng.uniform(*p["fork_stem"], 2) * disc_radius
-    turn_temporal = np.deg2rad(rng.uniform(*p["fork_temporal"], 2))
-    turn_nasal = np.deg2rad(rng.uniform(*p["fork_nasal"], 2))
+    cup_radius, cup_center, hub, roots = _cup_and_roots(rng, p, disc, disc_radius)
+    rays: dict[int, list[dict[str, Any]]] = {ARTERY: [], VEIN: []}
+    # the temporal side is that of the fovea: counter-clockwise from the superior pole,
+    # clockwise from the inferior one
+    for pole, sense in ((90.0, 1.0), (270.0, -1.0)):
+        divisions = {vessel_type: _division(rng, p) for vessel_type in (ARTERY, VEIN)}
+        exits = _exits(rng, p, pole, sense, divisions, roots, disc, disc_radius)
+        for vessel_type in (ARTERY, VEIN):
+            _plan_main_branches(
+                rng, p, rays[vessel_type], divisions[vessel_type], *exits[vessel_type]
+            )
+    for vessel_type in (ARTERY, VEIN):
+        _plan_thin_vessels(rng, p, rays[vessel_type])
+    if rng.random() < p["cilioretinal"]:
+        rays[ARTERY].append(
+            dict(
+                angle=180.0 + rng.uniform(-1, 1) * 40.0,
+                start=("hub",),
+                resistance=p["papillary_resistance"],
+                kind="cilioretinal",
+            )
+        )
+    for plan in rays.values():
+        for ray in plan:
+            ray["reach"] = RIM
+            ray["angle"] = float(ray["angle"]) % 360.0
+    cup_keep_out = {
+        vessel_type: float(rng.uniform(*p["cup_keep_out"])) for vessel_type in (ARTERY, VEIN)
+    }
+    return dict(
+        cup_radius=cup_radius,
+        cup_center=cup_center,
+        hub=hub,
+        roots=roots,
+        rays=rays,
+        cup_keep_out=cup_keep_out,
+    )
 
-    def to_circle(start: np.ndarray, angle: float, reach: float) -> np.ndarray:
-        """Where a ray from ``start`` meets the circle of radius ``reach`` about the disc."""
-        direction = np.array([np.cos(angle), np.sin(angle)])
-        offset = start - disc
-        along = float(offset @ direction)
-        inside = max(along * along - float(offset @ offset) + reach * reach, 0.0)
-        return start + (-along + np.sqrt(inside)) * direction
 
-    roots: dict[int, np.ndarray] = {}
-    forks: dict[int, list] = {}
-    twigs: dict[int, list] = {}
-    for vessel_type, offset in zip((ARTERY, VEIN), p["root_offset"]):
-        roots[vessel_type] = disc + [offset, 0.0] + p["root_sd"] * _variates(rng, 2)
-        forks[vessel_type] = []
-        # the temporal side is that of the fovea, at lower x: a turn to the left of the
-        # stem that runs up, to the right of the one that runs down
-        for pole, sense in ((0, 1.0), (1, -1.0)):
-            jitter = np.deg2rad(p["fork_jitter"] * _variates(rng, 3))
-            heading = pole_angle[pole] + jitter[0]
-            division = roots[vessel_type] + stem[pole] * (
-                1 + 0.12 * _variates(rng, 1)[0]
-            ) * np.array([np.cos(heading), np.sin(heading)])
-            ends = [
-                to_circle(
-                    division,
-                    heading + sense * turn_temporal[pole] + jitter[1],
-                    RIM * disc_radius,
+def _cup_and_roots(
+    rng: np.random.Generator, p: dict[str, Any], disc: np.ndarray, disc_radius: float
+) -> tuple[float, np.ndarray, np.ndarray, dict[int, np.ndarray]]:
+    """The radius and the centre of the cup, the place just outside its nasal edge where
+    the central vessels surface, and the point of each of the two, side by side."""
+    cup_radius = disc_radius * float(
+        np.clip(p["cup_rel"] + p["cup_rel_sd"] * _variate(rng), *p["cup_rel_range"])
+    )
+    temporal_shift = -(p["cup_offset"][0] + p["cup_offset"][1] * _variate(rng))
+    cup_center = disc + disc_radius * np.array([temporal_shift, 0.05 * _variate(rng)])
+    margin = disc_radius * max(p["hub_margin"][0] + p["hub_margin"][1] * _variate(rng), 0.02)
+    direction = np.deg2rad(p["hub_angle_sd"] * _variate(rng))
+    hub = cup_center + (cup_radius + margin) * np.array(
+        [np.cos(direction), np.sin(direction)]
+    )
+    apart = rng.uniform(0, 2 * np.pi)
+    half = 0.5 * p["root_sep"] * np.array([np.cos(apart), np.sin(apart)])
+    roots = {
+        ARTERY: hub + half + p["root_sd"] * np.array([_variate(rng), _variate(rng)]),
+        VEIN: hub - half + p["root_sd"] * np.array([_variate(rng), _variate(rng)]),
+    }
+    return float(cup_radius), cup_center, hub, roots
+
+
+def _division(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
+    """How a system reaches the temporal and the nasal exit of one pole.
+
+    ``kind`` is ``apart`` for two main branches that are separate from the start;
+    ``fork`` for a stem that divides at the share ``fraction`` of its way, which leans
+    ``lean`` degrees from the middle between the exits; and ``single`` for one vessel
+    that reaches the rim between them, at the share ``temporal_share`` of the way from
+    the nasal to the temporal exit.
+    """
+    drawn = rng.random()
+    if drawn < p["division_apart"]:
+        return dict(kind="apart")
+    if drawn < p["division_apart"] + p["division_fork"]:
+        return dict(
+            kind="fork",
+            fraction=float(rng.uniform(*p["fork_fraction"])),
+            lean=8.0 * _variate(rng),
+        )
+    return dict(kind="single", temporal_share=float(rng.uniform(0.35, 1.0)))
+
+
+def _exits(
+    rng: np.random.Generator,
+    p: dict[str, Any],
+    pole: float,
+    sense: float,
+    divisions: dict[int, dict[str, Any]],
+    roots: dict[int, np.ndarray],
+    disc: np.ndarray,
+    disc_radius: float,
+) -> dict[int, tuple[float, float]]:
+    """Where the main branches of each system cross the rim at one pole: the angles
+    (degrees) of its temporal and of its nasal exit.
+
+    The two systems share the exits of a pole, the artery a little to one side of the
+    vein. At either exit it may be the one or the other side: of the four orders the
+    one in which the straight ways of the two systems cross least is taken with the
+    probability ``exit_order``, and any of them otherwise.
+    """
+
+    def rim_point(angle: float) -> np.ndarray:
+        radians = np.deg2rad(angle)
+        return disc + disc_radius * np.array([np.cos(radians), np.sin(radians)])
+
+    def straight_ways(
+        vessel_type: int, temporal: float, nasal: float
+    ) -> list[tuple[np.ndarray, np.ndarray]]:
+        """The main branches of one system as straight lines."""
+        root, division = roots[vessel_type], divisions[vessel_type]
+        if division["kind"] == "apart":
+            return [(root, rim_point(temporal)), (root, rim_point(nasal))]
+        if division["kind"] == "single":
+            share = division["temporal_share"]
+            return [(root, rim_point(share * temporal + (1 - share) * nasal))]
+        towards = rim_point(0.5 * (temporal + nasal) + division["lean"])
+        fork = root + division["fraction"] * (towards - root)
+        return [(root, fork), (fork, rim_point(temporal)), (fork, rim_point(nasal))]
+
+    middle = {
+        "temporal": pole
+        + sense * (p["exit_temporal"][0] + p["exit_temporal"][1] * _variate(rng)),
+        "nasal": pole - sense * (p["exit_nasal"][0] + p["exit_nasal"][1] * _variate(rng)),
+    }
+    gap = {side: rng.uniform(*p["exit_gap"]) for side in middle}
+    orders = []
+    for at_temporal in (1.0, -1.0):
+        for at_nasal in (1.0, -1.0):
+            angles = {
+                ARTERY: (
+                    middle["temporal"] + 0.5 * at_temporal * gap["temporal"],
+                    middle["nasal"] + 0.5 * at_nasal * gap["nasal"],
                 ),
-                to_circle(
-                    division,
-                    heading - sense * turn_nasal[pole] + jitter[2],
-                    RIM * disc_radius,
+                VEIN: (
+                    middle["temporal"] - 0.5 * at_temporal * gap["temporal"],
+                    middle["nasal"] - 0.5 * at_nasal * gap["nasal"],
                 ),
-            ]
-            forks[vessel_type].append((division, ends))
-        twigs[vessel_type] = []
-        for number in range(int(rng.integers(p["rim_twigs"][0], p["rim_twigs"][1] + 1))):
-            # towards the temporal rim a little more often than towards the nasal one
-            side = np.pi if rng.random() < 0.6 else 0.0
-            angle = side + np.deg2rad(rng.uniform(-1, 1) * p["rim_twig_sector"])
-            reach = rng.uniform(*p["rim_twig_reach"]) * disc_radius
-            resistance = float(np.exp(rng.uniform(*np.log(p["rim_twig_resistance"]))))
-            if number == 0:
-                # one branch per system runs to the temporal rim, towards the macula, and
-                # is the widest of them
-                angle = np.pi + np.deg2rad(rng.uniform(-1, 1) * 0.5 * p["rim_twig_sector"])
-                reach, resistance = RIM * disc_radius, p["rim_twig_resistance"][0]
-            end = disc + reach * np.array([np.cos(angle), np.sin(angle)])
-            twigs[vessel_type].append((end, resistance))
-    return roots, forks, twigs
+            }
+            crossings = _proper_crossings(
+                straight_ways(ARTERY, *angles[ARTERY]), straight_ways(VEIN, *angles[VEIN])
+            )
+            orders.append((crossings, angles))
+    choice = int(rng.integers(len(orders)))
+    if rng.random() < p["exit_order"]:
+        fewest = min(crossings for crossings, _ in orders)
+        tidy = [k for k, (crossings, _) in enumerate(orders) if crossings == fewest]
+        choice = tidy[int(rng.integers(len(tidy)))]
+    return orders[choice][1]
+
+
+def _plan_main_branches(
+    rng: np.random.Generator,
+    p: dict[str, Any],
+    plan: list[dict[str, Any]],
+    division: dict[str, Any],
+    temporal: float,
+    nasal: float,
+) -> None:
+    """Add to the ``plan`` of a system its main branches at one pole, which reach the
+    rim at the angles ``temporal`` and ``nasal`` or between them, and the side branches
+    that leave them on the disc."""
+
+    def trunk(angle: float, start: tuple) -> dict[str, Any]:
+        resistance = p["papillary_resistance"] * np.exp(
+            p["trunk_resistance_sd"] * _variate(rng)
+        )
+        return dict(angle=angle, start=start, resistance=float(resistance), kind="trunk")
+
+    first = len(plan)
+    if division["kind"] == "apart":
+        plan += [trunk(temporal, ("hub",)), trunk(nasal, ("hub",))]
+    elif division["kind"] == "fork":
+        plan.append(
+            dict(
+                angle=0.5 * (temporal + nasal) + division["lean"],
+                start=("hub",),
+                resistance=p["papillary_resistance"],
+                kind="stem",
+                fraction=division["fraction"],
+            )
+        )
+        first += 1
+        plan += [trunk(temporal, ("end", first - 1)), trunk(nasal, ("end", first - 1))]
+    else:
+        share = division["temporal_share"]
+        plan.append(trunk(share * temporal + (1 - share) * nasal, ("hub",)))
+    mains = range(first, len(plan))
+    for _ in range(_count(rng, p["side_branches"])):
+        parent = int(mains[int(rng.integers(len(mains)))])
+        aside = rng.uniform(*p["side_branch_turn"]) * (1.0 if rng.random() < 0.5 else -1.0)
+        plan.append(
+            dict(
+                angle=plan[parent]["angle"] + aside,
+                start=("along", parent, float(rng.uniform(0.3, 0.85))),
+                resistance=_twig_resistance(rng, p["rim_twig_resistance"]),
+                kind="side",
+            )
+        )
+
+
+def _plan_thin_vessels(
+    rng: np.random.Generator, p: dict[str, Any], plan: list[dict[str, Any]]
+) -> None:
+    """Add to the ``plan`` of a system its thin vessels towards the macula and towards
+    the nasal retina and its fine twigs."""
+    for _ in range(_count(rng, p["papillomacular"])):
+        plan.append(
+            dict(
+                angle=180.0 + rng.uniform(-1, 1) * p["papillomacular_sector"],
+                start=("hub",) if rng.random() < 0.5 else ("near",),
+                resistance=_twig_resistance(rng, p["papillomacular_resistance"]),
+                kind="papillomacular",
+            )
+        )
+    for _ in range(_count(rng, p["nasal_twigs"])):
+        plan.append(
+            dict(
+                angle=rng.uniform(-1, 1) * p["nasal_sector"],
+                start=("hub",),
+                resistance=_twig_resistance(rng, p["rim_twig_resistance"]),
+                kind="nasal",
+            )
+        )
+    for _ in range(_count(rng, p["fine_twigs"])):
+        plan.append(
+            dict(
+                angle=rng.uniform(0.0, 360.0),
+                start=("near",),
+                resistance=_twig_resistance(rng, p["fine_twig_resistance"]),
+                kind="fine",
+            )
+        )
+
+
+def _count(rng: np.random.Generator, limits: tuple[int, int]) -> int:
+    """A whole number from ``limits[0]`` to ``limits[1]``, each as likely as the other."""
+    return int(rng.integers(limits[0], limits[1] + 1))
+
+
+def _twig_resistance(rng: np.random.Generator, limits: tuple[float, float]) -> float:
+    """A resistance between ``limits``, uniform in its logarithm."""
+    return float(np.exp(rng.uniform(*np.log(limits))))
+
+
+def _proper_crossings(
+    first: list[tuple[np.ndarray, np.ndarray]], second: list[tuple[np.ndarray, np.ndarray]]
+) -> int:
+    """How many straight lines of ``first`` cross one of ``second`` between their ends."""
+
+    def side(origin: np.ndarray, end: np.ndarray, point: np.ndarray) -> float:
+        return float(
+            (end[0] - origin[0]) * (point[1] - origin[1])
+            - (end[1] - origin[1]) * (point[0] - origin[0])
+        )
+
+    return sum(
+        side(a0, a1, b0) * side(a0, a1, b1) < 0 and side(b0, b1, a0) * side(b0, b1, a1) < 0
+        for a0, a1 in first
+        for b0, b1 in second
+    )
 
 
 def _watersheds(rng: np.random.Generator, p: dict[str, Any]) -> dict[int, dict[str, Any]]:
@@ -490,7 +932,7 @@ def _foveal_core(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, np.nd
     wobble = _variates(rng, 4)
     return dict(
         axes=np.array(p["core_axes"]) * (1 + p["core_sd"] * wobble[:2]),
-        center=np.array([0.12 * wobble[2], 0.10 * wobble[3]]),
+        center=np.array([p["core_offset"][0] * wobble[2], p["core_offset"][1] * wobble[3]]),
     )
 
 
@@ -523,6 +965,63 @@ def _relaxed_points(
     return pts
 
 
+def _faz_outline(q: np.ndarray, faz: dict[str, Any]) -> np.ndarray:
+    """Radius (mm) of the foveal avascular zone of an eye in the direction of each of
+    the points ``q``: a circle with an elongation and two finer lobes."""
+    theta = np.arctan2(q[:, 1], q[:, 0])
+    shape = 1.0 + faz["oval"] * np.cos(2 * (theta - faz["axis"]))
+    for order, (amplitude, phase) in zip(FAZ_LOBE_ORDERS, faz["lobes"]):
+        shape = shape + amplitude * np.cos(order * theta + phase)
+    return faz["radius"] * shape
+
+
+def _direction_field(
+    a: np.ndarray, b: np.ndarray, length: np.ndarray, anat: dict[str, Any], p: dict[str, Any]
+) -> np.ndarray:
+    """Factor on the hydraulic resistance of every plexus edge (from ``a`` to ``b``,
+    ``length`` long) that the template of the tissue gives it.
+
+    The vessels of the retina follow the nerve fibres and the astrocytes laid along
+    them. The fibres leave the nerve head radially: in a collar round the whole disc
+    and, nasal of it, far into the retina. Round the fovea everything converges on it.
+    With the angle phi between an edge and the radius from the disc or from the fovea,
+    the logarithm of the factor is ``gain * (1 - 2 cos(phi) ** 2)`` times how far the
+    field holds at the middle of the edge: an edge along the template conducts better,
+    an edge across it worse. The field is there before any vessel.
+    """
+    middle = 0.5 * (a + b)
+    along_edge = (b - a) / np.maximum(length, 1e-12)[:, None]
+
+    def about(origin: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """1 for an edge across the radius from ``origin`` and -1 for one along it, the
+        distance of the edge from ``origin`` and its direction from there in degrees."""
+        offset = middle - origin
+        distance = np.hypot(offset[:, 0], offset[:, 1])
+        radial = (along_edge * offset).sum(axis=1) / np.maximum(distance, 1e-9)
+        bearing = np.degrees(np.arctan2(offset[:, 1], offset[:, 0]))
+        return 1.0 - 2.0 * radial**2, distance, bearing
+
+    def fade(x: np.ndarray, lo: float, hi: float) -> np.ndarray:
+        """1 up to ``lo``, 0 from ``hi``, smooth in between."""
+        t = np.clip((x - lo) / (hi - lo), 0.0, 1.0)
+        return 1.0 - t * t * (3 - 2 * t)
+
+    across_disc, from_disc, bearing = about(np.asarray(anat["disc"]))
+    disc_radius = anat["disc_radius"]
+    fibres = fade(np.abs(bearing), *p["fibre_sector"]) * (
+        1.0 - fade(from_disc, disc_radius, disc_radius + FIBRE_ONSET)
+    )
+    outside = from_disc - disc_radius
+    rise, full, gone = p["collar_reach"]
+    collar = (1.0 - fade(outside, 0.0, rise)) * fade(outside, full, gone)
+    log_factor = np.maximum(p["fibre_gain"] * fibres, p["collar_gain"] * collar) * across_disc
+    across_fovea, from_fovea, _ = about(np.zeros(2))
+    log_factor = (
+        log_factor + p["foveal_gain"] * fade(from_fovea, *p["foveal_reach"]) * across_fovea
+    )
+    return np.exp(log_factor)
+
+
 def _late_field(pts: np.ndarray, anat: dict[str, Any], p: dict[str, Any]) -> np.ndarray:
     """How late the tissue at ``pts`` is vascularised: 1 at the centre of the late
     field, one half at its edge and 0 far from it."""
@@ -548,7 +1047,9 @@ def build_plexus(
         (n, k) the neighbours of every site, padded with -1.
     ``nlen``
         (n, k) hydraulic length of the edge to each neighbour: its length times a random
-        factor, the irregularity of the primitive plexus. Infinite where there is none.
+        factor, the irregularity of the primitive plexus, and times the factor of the
+        template that the vessels follow (:func:`_direction_field`). Infinite where
+        there is none.
     ``glen``
         (n, k) length of that edge, which the front of the plexus has to cover.
     ``raphe_sys``
@@ -556,8 +1057,9 @@ def build_plexus(
     ``weight``
         (n,) demand of every site, mm^2 of mid-peripheral retina: an imaged-region site
         stands for one cell of the mesh there, a macular site for the same demand on a
-        smaller area, a far-peripheral site for a larger and sparser area. The nerve
-        head is not retina and asks nothing of the retinal vessels.
+        smaller area, a far-peripheral site for a larger and sparser area. Within the
+        imaged region the demand falls with the distance from the fovea and nasal of
+        the disc. A site of the nerve head stands for the demand of its own cell there.
     ``src``, ``dst``
         Both directions of every edge as pairs of sites, sorted by ``src``.
     ``is_disc``
@@ -575,12 +1077,17 @@ def build_plexus(
     def demand_spacing(q: np.ndarray) -> np.ndarray:
         # denser in the macula, where the inner retina is thick and asks for more
         rho = np.sqrt(
-            ((q[:, 0] - anat["slow_center"][0]) / anat["slow_axes"][0]) ** 2
+            (
+                (q[:, 0] - anat["slow_center"][0] + p["macula_dense_shift"])
+                / anat["slow_axes"][0]
+            )
+            ** 2
             + ((q[:, 1] - anat["slow_center"][1]) / anat["slow_axes"][1]) ** 2
         )
         lo, hi = p["macula_dense_rho"]
         t = np.clip((rho - lo) / (hi - lo), 0, 1)
-        spacing = p["h_macula"] + (h - p["h_macula"]) * t * t * (3 - 2 * t)
+        h_macula = anat["eye"]["h_macula"]
+        spacing = h_macula + (h - h_macula) * t * t * (3 - 2 * t)
         # and along the temporal raphe: u is 0 in the strip and 1 away from it
         u = np.clip((np.abs(q[:, 1]) - 0.5 * p["raphe_band"]) / p["raphe_band"], 0, 1)
         u = np.maximum(u, np.clip(q[:, 0] + 1.0, 0, 1))
@@ -597,7 +1104,7 @@ def build_plexus(
         rng,
     )
     inside = (fine[:, 0] / axis_x) ** 2 + (fine[:, 1] / axis_y) ** 2 <= 1.0
-    inside &= np.hypot(fine[:, 0], fine[:, 1]) >= p["faz_radius"]
+    inside &= np.hypot(fine[:, 0], fine[:, 1]) >= _faz_outline(fine, anat["faz"])
     fine = fine[inside]
     coarse = _relaxed_points(
         (center_x - radius - 1, center_x + radius + 1),
@@ -626,9 +1133,9 @@ def build_plexus(
     length = np.hypot(*(a - b).T)
     scale = np.where(is_coarse[edges[:, 0]] | is_coarse[edges[:, 1]], h_coarse, h)
     keep = length < 1.9 * scale
-    nearest = np.clip((-a * (b - a)).sum(1) / np.maximum(length**2, 1e-12), 0, 1)
-    to_fovea = np.hypot(*(a + nearest[:, None] * (b - a)).T)
-    keep &= to_fovea > 0.9 * p["faz_radius"]
+    along = np.clip((-a * (b - a)).sum(1) / np.maximum(length**2, 1e-12), 0, 1)
+    nearest = a + along[:, None] * (b - a)  # the point of each edge nearest the fovea
+    keep &= np.hypot(*nearest.T) > 0.9 * _faz_outline(nearest, anat["faz"])
     edges, length = edges[keep], length[keep]
     a, b = pts[edges[:, 0]], pts[edges[:, 1]]
 
@@ -647,6 +1154,7 @@ def build_plexus(
         for vessel_type, line in anat["raphe_lines"].items()
     }
     hydraulic = length * np.exp(p["edge_noise"] * rng.normal(0, 1, len(length)))
+    hydraulic = hydraulic * _direction_field(a, b, length, anat, p)
 
     # every edge in both directions, as rows of neighbours
     src = np.r_[edges[:, 0], edges[:, 1]]
@@ -668,8 +1176,16 @@ def build_plexus(
         raphe_sys[vessel_type][src, column] = np.r_[across, across][order]
 
     site_area = LATTICE_CELL * h * h
-    weight = site_area * np.where(is_coarse, p["periphery_demand"] * (h_coarse / h) ** 2, 1.0)
-    weight[is_disc] = 0.0
+    lo, hi = p["demand_fall"]
+    t = np.clip((np.hypot(pts[:, 0], pts[:, 1]) - lo) / (hi - lo), 0.0, 1.0)
+    grade = 1.0 - (1.0 - p["periphery_demand"]) * t * t * (3 - 2 * t)
+    lo, hi, drop = p["nasal_fall"]
+    t = np.clip((pts[:, 0] - disc[0] - lo) / (hi - lo), 0.0, 1.0)
+    grade = grade * (1.0 - drop * t * t * (3 - 2 * t))
+    weight = site_area * np.where(
+        is_coarse, p["periphery_demand"] * (h_coarse / h) ** 2, grade
+    )
+    weight[is_disc] = p["disc_demand"] * LATTICE_CELL * p["h_disc"] ** 2
     return dict(
         pts=pts,
         nbr=nbr,
@@ -966,16 +1482,17 @@ def _plastic(state: dict[str, Any], tree: Tree, age: np.ndarray) -> np.ndarray:
     ``age`` is the front advance, mm, since the plexus entered each site. A channel
     consolidates the earlier the more flow it carries; later in the late field, whose
     feeders are to merge; latest next to the disc, where the first trunks sort
-    themselves into couples; and early in the foveal core, whose twigs stay fine. The
-    prescribed vessels of the nerve head never move.
+    themselves into couples; and early in the foveal core, whose twigs stay fine, at
+    an age that differs from place to place. The prescribed vessels of the nerve head
+    never move.
     """
     p = state["params"]
     mature = tree.flow >= p["q_mature"]
     limit = np.where(mature, p["plastic_age_vessel"], p["plastic_age"])
-    limit = np.where(state["core"], np.minimum(limit, p["plastic_age_macula"]), limit)
+    limit = np.where(state["core"], np.minimum(limit, state["core_plastic_age"]), limit)
     limit = np.where(state["field"], np.maximum(limit, p["plastic_age_field"]), limit)
     plastic = age < np.maximum(limit, p["plastic_age_proximal"] * state["proximal"])
-    plastic &= ~state["core"] | (age < p["plastic_age_macula"])
+    plastic &= ~state["core"] | (age < state["core_plastic_age"])
     plastic &= ~tree.fixed
     return plastic
 
@@ -996,24 +1513,30 @@ def _enclosed(blocked: np.ndarray, mesh: dict[str, Any]) -> np.ndarray:
     return label != label[np.flatnonzero(mesh["is_disc"])[0]]
 
 
+def _smooth_field(rng: np.random.Generator, nbr: np.ndarray, rounds: int) -> np.ndarray:
+    """A random field of unit variance over the sites that neighbours share: white
+    noise, averaged with that of the neighbours ``rounds`` times."""
+    field = rng.normal(0, 1, len(nbr))
+    for _ in range(rounds):
+        field = 0.5 * field + 0.5 * np.where(nbr >= 0, np.r_[field, 0.0][nbr], 0.0).sum(
+            axis=1
+        ) / np.maximum((nbr >= 0).sum(axis=1), 1)
+    return field / field.std()
+
+
 def _competence(
-    rng: np.random.Generator, p: dict[str, Any], anat: dict[str, Any], mesh: dict[str, Any]
+    p: dict[str, Any], anat: dict[str, Any], mesh: dict[str, Any], rough: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """How readily the plexus enters each site, and the sites of the two late regions.
 
     Returns the competence of every site (the speed of a fully supplied front there,
     relative to open retina), the sites of the foveal core and those of the whole late
-    field, of which the core is the innermost part. Both regions have a ragged edge.
+    field, of which the core is the innermost part. Both regions have a ragged edge,
+    which the smooth random field ``rough`` gives them.
     """
-    pts, nbr = mesh["pts"], mesh["nbr"]
+    pts = mesh["pts"]
     late = _late_field(pts, anat, p)
     competence = 1.0 - p["slow_kappa"] * late
-    rough = rng.normal(0, 1, len(pts))
-    for _ in range(2):  # a smooth random field: neighbours share their value
-        rough = 0.5 * rough + 0.5 * np.where(nbr >= 0, np.r_[rough, 0.0][nbr], 0.0).sum(
-            axis=1
-        ) / np.maximum((nbr >= 0).sum(axis=1), 1)
-    rough /= rough.std()
     ellipse = anat["core"]
     core_radius = np.hypot(
         (pts[:, 0] - ellipse["center"][0]) / ellipse["axes"][0],
@@ -1033,25 +1556,18 @@ def _competence(
         -np.sin(lean) * offset[:, 0] + np.cos(lean) * np.abs(offset[:, 1])
     ) / np.maximum(distance, 1e-9)
     beside = np.clip(1.0 - along_pole**2, 0.0, 1.0) ** (p["polar_power"] / 2.0)
-    extent = np.where(offset[:, 0] > 0, p["polar_reach_nasal"], p["polar_reach"])
+    nasal = offset[:, 0] > 0
+    extent = np.where(nasal, p["polar_reach_nasal"], p["polar_reach"])
     near = np.exp(-((np.maximum(distance - anat["disc_radius"], 0.0) / extent) ** 2))
-    competence *= 1.0 - p["polar_bias"] * beside * near
+    loss = np.where(nasal, p["polar_bias_nasal"], p["polar_bias"])
+    competence *= 1.0 - loss * beside * near
     competence[mesh["is_disc"]] = p["disc_competence"]
     return competence, core, field
 
 
-def _lay_vessel(
-    tree: Tree,
-    path: list[int],
-    mesh: dict[str, Any],
-    resistance: float,
-    crossed: np.ndarray | None = None,
-) -> None:
-    """Make the sites along ``path`` a prescribed vessel of ``tree``.
-
-    The hydraulic length of its channels is multiplied by ``resistance``, except where
-    a channel touches a site of ``crossed``, the prescribed vessels of the other system.
-    """
+def _lay_vessel(tree: Tree, path: list[int], mesh: dict[str, Any], resistance: float) -> None:
+    """Make the sites along ``path`` a prescribed vessel of ``tree``: the hydraulic
+    length of its channels is multiplied by ``resistance``."""
     nbr, nlen = mesh["nbr"], mesh["nlen"]
     for parent, child in zip(path[:-1], path[1:]):
         to_parent = int(np.flatnonzero(nbr[child] == parent)[0])
@@ -1060,20 +1576,25 @@ def _lay_vessel(
         tree.pk[child] = to_parent
         tree.attached[child] = True
         tree.fixed[child] = True
-        plain = crossed is not None and (crossed[child] or crossed[parent])
-        scale = 1.0 if plain else resistance
-        nlen[child, to_parent] *= scale
-        nlen[parent, to_child] *= scale
+        nlen[child, to_parent] *= resistance
+        nlen[parent, to_child] *= resistance
 
 
-def _nerve_head_vessels(
-    p: dict[str, Any], anat: dict[str, Any], mesh: dict[str, Any]
-) -> dict[int, Tree]:
+def _nerve_head_vessels(anat: dict[str, Any], mesh: dict[str, Any]) -> dict[int, Tree]:
     """The two vascular systems with the vessels that they have before the retina is
-    vascularised: the central vessels, their stems and first branches, and the thin
-    branches of the nerve head, all laid along mesh edges on the disc."""
+    vascularised: the plan of the nerve head, laid along mesh edges on the disc.
+
+    Every planned vessel is a walk over sites of the disc from a site of its system
+    towards the place on the rim where it is to end (:func:`_mesh_path`). The main
+    branches of both systems are laid first, then the side branches and thin vessels,
+    then the fine twigs. A vessel never steps on a site of its own system; it may cross
+    the other system but not run along it. All but the vessels that may run through the
+    cup first try a way round the part of it that their system stays out of, and take
+    one through the cup only if that way does not arrive.
+    """
     pts = mesh["pts"]
     n_nodes = len(pts)
+    disc, disc_radius = anat["disc"], anat["disc_radius"]
     disc_sites = np.flatnonzero(mesh["is_disc"])
     nearest = cKDTree(pts[disc_sites])
     taken = np.zeros(n_nodes, bool)
@@ -1082,26 +1603,95 @@ def _nerve_head_vessels(
         order = nearest.query(anat["roots"][vessel_type], k=min(8, len(disc_sites)))[1]
         root = int(next(disc_sites[j] for j in order if not taken[disc_sites[j]]))
         taken[root] = True
-        tree = Tree(n_nodes, root, mesh["raphe_sys"][vessel_type])
-        for division, ends in anat["papillary_forks"][vessel_type]:
-            stem = _mesh_path(root, division, mesh, taken)
-            _lay_vessel(tree, stem, mesh, p["papillary_resistance"])
-            taken[stem] = True
-            for end in ends:
-                branch = _mesh_path(stem[-1], end, mesh, taken)
-                _lay_vessel(tree, branch, mesh, p["papillary_resistance"])
-                taken[branch] = True
-        trees[vessel_type] = tree
-    # the thin branches, after both sets of trunks: one may cross the vessels of the
-    # other system on the disc, not those of its own
-    for vessel_type in (ARTERY, VEIN):
-        tree, other = trees[vessel_type], trees[OTHER[vessel_type]].fixed.copy()
-        for end, resistance in anat["rim_twigs"][vessel_type]:
-            own = np.flatnonzero(tree.fixed)
-            start = int(own[np.hypot(*(pts[own] - end).T).argmin()])
-            twig = _mesh_path(start, end, mesh, tree.fixed, other)
-            _lay_vessel(tree, twig, mesh, resistance, other)
+        trees[vessel_type] = Tree(n_nodes, root, mesh["raphe_sys"][vessel_type])
+    inner = np.hypot(*(pts - disc).T) < INNER_DISC * disc_radius
+    from_cup = np.hypot(*(pts - anat["cup_center"]).T)
+    laid: dict[int, dict[int, list[int]]] = {ARTERY: {}, VEIN: {}}
+    for kinds in LAYING_ORDER:
+        for vessel_type in (ARTERY, VEIN):
+            tree, other = trees[vessel_type], trees[OTHER[vessel_type]].fixed
+            in_cup = from_cup < anat["cup_keep_out"][vessel_type] * anat["cup_radius"]
+            paths = laid[vessel_type]
+            for number, ray in enumerate(anat["rays"][vessel_type]):
+                if ray["kind"] not in kinds:
+                    continue
+                angle = np.deg2rad(ray["angle"])
+                target = disc + ray["reach"] * disc_radius * np.array(
+                    [np.cos(angle), np.sin(angle)]
+                )
+                candidates = _starting_sites(ray["start"], tree, paths, target, pts, inner)
+                if ray["kind"] == "stem":
+                    target = pts[tree.root] + ray["fraction"] * (target - pts[tree.root])
+                if ray["kind"] in THROUGH_THE_CUP:
+                    barriers = [tree.fixed]
+                else:
+                    barriers = [tree.fixed | in_cup, tree.fixed]
+                paths[number] = _walk_towards(
+                    target, candidates, mesh, barriers, other, ARRIVED * disc_radius
+                )
+                _lay_vessel(tree, paths[number], mesh, ray["resistance"])
     return trees
+
+
+def _starting_sites(
+    start: tuple,
+    tree: Tree,
+    paths: dict[int, list[int]],
+    target: np.ndarray,
+    pts: np.ndarray,
+    inner: np.ndarray,
+) -> list[int]:
+    """Sites of ``tree`` from which a planned vessel may set out for ``target``, in the
+    order in which they are to be tried.
+
+    ``start`` is where the plan has the vessel leave (:func:`_nerve_head_plan`),
+    ``paths`` are the vessels of its system that have been laid and ``inner`` marks the
+    sites of the inner disc. A vessel that is to leave one too short to be left sets out
+    from where the central vessel surfaces.
+    """
+    parent = paths.get(start[1], []) if len(start) > 1 else []
+    if start[0] == "end" and len(parent) > 1:
+        return [parent[-1]]
+    if start[0] == "along" and len(parent) > 2:
+        return [parent[max(1, int(round(start[2] * (len(parent) - 1))))]]
+    own = np.flatnonzero(tree.fixed)
+    if start[0] == "near":
+        pool = own[inner[own]]
+    else:
+        pool = own[np.hypot(*(pts[own] - pts[tree.root]).T) < ROOT_REACH]
+    closest_first = np.argsort(np.hypot(*(pts[pool] - target).T))
+    return list(pool[closest_first][:STARTING_SITES])
+
+
+def _walk_towards(
+    target: np.ndarray,
+    candidates: list[int],
+    mesh: dict[str, Any],
+    barriers: list[np.ndarray],
+    other: np.ndarray,
+    near_enough: float,
+) -> list[int]:
+    """The walk over the nerve head that ends nearest to ``target``.
+
+    The ``candidates`` are tried as starting sites in their order, until one of them
+    gives a walk of more than one step. Each of ``barriers`` marks sites that a walk may
+    not enter: the second is tried only if no walk with the first ends within
+    ``near_enough`` of the target. Without a walk of at least one step the result is
+    empty.
+    """
+    best: list[int] = []
+    short = np.inf
+    for blocked in barriers:
+        for site in candidates:
+            path = _mesh_path(int(site), target, mesh, blocked, other)
+            remaining = float(np.hypot(*(mesh["pts"][path[-1]] - target)))
+            if len(path) > 1 and remaining < short:
+                best, short = path, remaining
+            if len(path) > 2:
+                break
+        if short < near_enough:
+            break
+    return best
 
 
 def _ramp(distance: np.ndarray, bounds: tuple[float, float]) -> np.ndarray:
@@ -1121,21 +1711,27 @@ def _rim(region: np.ndarray, mesh: dict[str, Any]) -> np.ndarray:
 def init_state(seed: int, params: dict[str, Any] | None = None) -> dict[str, Any]:
     """The eye of ``seed`` before its retina is vascularised.
 
-    ``params`` overrides entries of ``PARAMS``. The state holds the anatomy, the tissue
-    and the two vascular systems, which so far consist of the vessels on the nerve
-    head. The package docstring lists the entries that code outside the engine may
-    rely on; the others belong to this module:
+    ``seed`` is a whole number that is not negative. ``params`` overrides entries of
+    ``PARAMS``; a name that ``PARAMS`` does not have is an error. The state holds the
+    anatomy, the tissue and the two vascular systems, which so far consist of the
+    vessels on the nerve head. The package docstring lists the entries that code
+    outside the engine may rely on; the others belong to this module:
 
     ``mesh``, ``rng``
         The plexus (:func:`build_plexus`) and the random numbers of this eye.
     ``competence``
         How readily the plexus enters each site.
-    ``core``, ``core_rim``, ``core_open``, ``core_reach``, ``fovea_distance``
+    ``core``, ``core_rim``, ``core_open``, ``core_reach``, ``wave_distance``
         The sites of the foveal core, the sites that border it from outside, whether
         the plexus has grown round it, and what the wave of maturation needs: the
-        greatest distance of a core site from the fovea and the distance of every site.
+        greatest distance of a core site from the fovea, and for every site the
+        distance at which the wave finds it, which is its distance from the fovea and
+        an irregularity.
+    ``core_plastic_age``
+        Per site, the front advance (mm) after which a channel of the foveal core no
+        longer selects again.
     ``field``, ``field_rim``, ``field_open``
-        The same for the late field outside the core.
+        The same as the first three of the core for the late field outside the core.
     ``relief``, ``proximal``, ``couple``
         Per site, from 0 to 1: how far the two systems avoid each other there, how far
         the site is next to the disc, where trunks settle late, and how far trunks run
@@ -1149,31 +1745,35 @@ def init_state(seed: int, params: dict[str, Any] | None = None) -> dict[str, Any
     and at its end ``shared_edges_cut``, the number of venous channels that could not
     leave the plexus edge of an arteriole.
     """
+    if seed < 0:
+        raise ValueError(f"The seed of an eye is a whole number from 0 up, got {seed}.")
     with np.errstate(all="ignore"):
-        return _init_state(seed, params)
+        return _init_state(seed, parameters(params))
 
 
-def _init_state(seed: int, params: dict[str, Any] | None) -> dict[str, Any]:
-    p = dict(PARAMS)
-    if params:
-        p.update(params)
+def _init_state(seed: int, p: dict[str, Any]) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
     anat = anatomy(rng, p)
     mesh = build_plexus(rng, p, anat)
     pts = mesh["pts"]
-    competence, core, field = _competence(rng, p, anat, mesh)
-    trees = _nerve_head_vessels(p, anat, mesh)
+    rough = _smooth_field(rng, mesh["nbr"], 2)
+    settling = _smooth_field(rng, mesh["nbr"], 4)
+    competence, core, field = _competence(p, anat, mesh, rough)
+    trees = _nerve_head_vessels(anat, mesh)
 
     # the plexus exists at the start on the vessels of the nerve head, on the sites of
-    # the disc next to them and in the cup, so that both systems can attach to it
+    # the disc next to them and round the place where the central vessels surface, so
+    # that both systems can attach to it
     prescribed = trees[ARTERY].fixed | trees[VEIN].fixed
     beside = np.r_[prescribed, False][mesh["nbr"]].any(axis=1) & mesh["is_disc"]
-    cup_center = 0.5 * (anat["roots"][ARTERY] + anat["roots"][VEIN])
-    in_cup = np.hypot(*(pts - cup_center).T) < p["cup_radius"]
-    vascular = prescribed | beside | (in_cup & mesh["is_disc"])
+    at_the_roots = np.hypot(*(pts - anat["hub"]).T) < ROOT_PLEXUS
+    vascular = prescribed | beside | (at_the_roots & mesh["is_disc"])
 
     from_disc = np.hypot(pts[:, 0] - anat["disc"][0], pts[:, 1] - anat["disc"][1])
+    from_fovea = np.hypot(pts[:, 0], pts[:, 1])
     relief = _ramp(from_disc, p["disc_relief"])
+    couples_from = p["pair_reach"][0]
+    couples_to = max(anat["eye"]["couple_reach"], couples_from + 0.5)
     state = dict(
         seed=seed,
         params=p,
@@ -1191,12 +1791,16 @@ def _init_state(seed: int, params: dict[str, Any] | None) -> dict[str, Any]:
         field_open=False,
         relief=relief,
         proximal=1.0 - _ramp(from_disc, p["proximal_radius"]),
-        couple=1.0 - _ramp(from_disc, p["pair_reach"]),
+        couple=1.0 - _ramp(from_disc, (couples_from, couples_to)),
         vascular=vascular,
         vascular_time=np.where(vascular, 0.0, np.inf),
         progress=np.zeros(len(pts)),
-        fovea_distance=np.hypot(pts[:, 0], pts[:, 1]),
-        core_reach=float(np.hypot(pts[core, 0], pts[core, 1]).max()) if core.any() else 0.0,
+        wave_distance=from_fovea + p["wave_roughness"] * rough,
+        core_plastic_age=p["plastic_age_macula"]
+        * np.exp(
+            p["plastic_macula_sd"] * np.clip(settling, -VARIATION_LIMIT, VARIATION_LIMIT)
+        ),
+        core_reach=float(from_fovea[core].max()) if core.any() else 0.0,
         step=0,
         time_days=0.0,
         done=False,
@@ -1233,9 +1837,9 @@ def _competence_now(state: dict[str, Any], now: float) -> np.ndarray:
         )
     if state["core_open"]:
         # the core matures towards the fovea: a site becomes competent when the wave,
-        # which starts at the far end of the core, has come in to its distance
+        # which starts at the far end of the core, has come in to where it finds the site
         wave = state["core_reach"] - p["macula_wave"] * (now - state["core_open_time"])
-        ripe = (state["fovea_distance"] >= wave) if p["macula_wave"] > 0 else True
+        ripe = (state["wave_distance"] >= wave) if p["macula_wave"] > 0 else True
         return np.where(state["core"], np.where(ripe, p["macula_speed"], 0.0), competence)
     return np.where(state["core"], 0.0, competence)
 
@@ -1314,7 +1918,7 @@ def step(state: dict[str, Any]) -> bool:
     p, mesh, trees, rng = state["params"], state["mesh"], state["trees"], state["rng"]
     nbr = mesh["nbr"]
     state["step"] += 1
-    state["time_days"] = state["step"] * p["dt"] / p["front_speed_mm_per_day"]
+    state["time_days"] = state["step"] * (p["dt"] / p["front_speed_mm_per_day"])
     now = state["step"] * p["dt"]
     with np.errstate(all="ignore"):
         growing = _colonise(state, now)

@@ -284,6 +284,35 @@ def test_a_label_is_asked_for_where_it_is_shown(
         assert rendering["labels"] == (in_set == "av")
 
 
+def test_every_tile_is_drawn_by_the_labeller_of_its_frame_unless_parameters_are_given(
+    written: Tuple[Path, Dict[str, Any]], tmp_path: Path
+) -> None:
+    directory, key = written
+    common = obs.common_fov(FIELD)
+    # the labeller without what it knows of the nerve head and of the rim of the field
+    blind_to_places = {"cup_depth": 0.0, "rim_stop_thin": 0.0, "rim_stop_wide": 0.0}
+    given = write(tmp_path, "given", params=blind_to_places)
+    assert given["observation_parameters"] == obs.resolve_params(blind_to_places)
+    assert given["tiles"] == key["tiles"]  # the same eyes in the same frames
+    by_name = {(n.source, n.name): n for n in BW + AV}
+    more_is_drawn = 0
+    for code, tile in key["tiles"].items():
+        nodes = by_name[tile["source"], tile["name"]].nodes
+        frame, seed = tile["frame"], tile["labeller_seed"]
+        images = obs.render(nodes, frame, seed, blind_to_places, field=FIELD)
+        shown = picture(tmp_path / "given", given, code)[::2, ::2]
+        if tile["set"] == "av":
+            assert np.array_equal(shown, obs.label_display(images, common))
+            continue
+        assert np.array_equal(shown, obs.to_display(images["all"] & common, common))
+        # the labeller of the frame draws the same vessels, but for those it loses in
+        # the cup and lets go before the rim
+        usual = picture(directory, key, code)[::2, ::2]
+        assert not ((usual == 0) & (shown != 0)).any()
+        more_is_drawn += int(((shown == 0) & (usual != 0)).sum())
+    assert more_is_drawn > 0
+
+
 def test_frames_are_drawn_at_random_so_both_eyes_occur(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

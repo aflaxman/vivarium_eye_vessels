@@ -14,6 +14,7 @@ different is the network::
     images["label_artery"], images["label_vein"], images["unassigned"]   # as an expert label
     observation.label_display(images)   # that label as a picture: red, blue and green
     observation.frames()            # the 15 photographs whose frame can be borrowed
+    observation.frame_info("07_h")  # its landmarks and the hand of its labellers
     observation.real_mask("07_h")   # the expert mask of that photograph, same reduction
 
 What :func:`render` does:
@@ -28,7 +29,7 @@ What :func:`render` does:
 2. **Labeller.** The network is drawn at the native resolution of the photograph the way
    the expert of that photograph drew (``PARAMS``, and the hand of each labeller in
    :func:`frame_info`): which stretches of a vessel are seen, how wide the stroke is,
-   how ragged its edge.
+   where it lies and how ragged its edge is.
 3. **Artery/vein labeller.** Every stretch that is drawn gets the colour that the experts
    of the artery/vein labels would have given it: artery, vein, or the third colour of
    those labels, unassigned (below).
@@ -46,6 +47,24 @@ labeller was measured in pixels of the photographs and is kept in pixels; physic
 values follow through this one constant, here and in :func:`physical_params`. Lengths
 that anatomy fixes are better expressed in disc-fovea distances, which do not carry the
 uncertainty of the scale.
+
+**Fifteen labellers.** The masks were not drawn alike, and a network is drawn as the
+labeller of its frame drew. Ten masks are drawn in smooth strokes (01-10) and five are
+painted by hand, with ragged edges (11-15). Every labeller stopped following a twig at a
+caliber of their own (3.74-5.15 px at the free ends of the twigs of the 15 masks), six
+used a wider brush for twigs and one had no fine brush; every artery/vein label hands
+its trunks over to their colour at its own distance from the disc, and four use no
+green at crossings. One network therefore looks different from frame to frame, as real
+eyes do from mask to mask. At working resolution the vessel area of a network of the
+growth engine has a standard deviation of 0.4-0.5 % of the field of view over the 15
+frames (the default eye covers 9.1-10.7 %), and a drawing falls into 28-484 pieces per
+megapixel of field, with 0-39 isolated pixels; the 15 real masks cover 8.9-12.2 %
+(1.0 %) and fall into 32-562 pieces, with 0-43 isolated pixels. Eyes differ by more
+than frames do: every eye has calibers of its own, and eight eyes of the default model
+cover 8.0-15.0 % of the field in their 120 drawings.
+A statistic of a model is to be taken over several frames.
+:func:`pooled_labeller_params` draws a frame with the labeller pooled over the masks of
+its kind instead.
 
 **Two kinds of artery and vein images.** "artery" and "vein" hold every vessel that is
 drawn by its *true* kind, a pixel where the two overlap in both: they are what anatomy
@@ -65,10 +84,11 @@ labels (``PARAMS``):
 
 - a trunk is unassigned on the disc, out to a hand-over distance that differs from
   vessel to vessel and from labeller to labeller;
-- where an artery and a vein lie on each other the patch is unassigned and painted
-  generously, in the frames of the labels that use green there (05-15); in the frames of
-  01-04, and wherever only the edges of two strokes overlap, one vessel is painted over
-  the other;
+- where an artery and a vein lie on each other the patch is unassigned, in the frames
+  of the labels that use green there (05-15): the overlap of the two strokes and a
+  stretch beyond it along both vessels, longer along the thinner one and cut straight
+  across each. In the frames of 01-04, and wherever only the edges of two strokes
+  overlap, one vessel is painted over the other;
 - a thin vessel cannot be typed by its own look and takes the label of the place where
   it leaves its parent: a twig that leaves the unassigned trunk, or a crossing patch,
   stays unassigned over its whole length, and its twigs with it;
@@ -78,22 +98,43 @@ labels (``PARAMS``):
 Unassigned wins where an unassigned stroke lies on an assigned one, and the three colours
 share out exactly the pixels of the drawing.
 
-**What the model knows of anatomy.** It never adds, moves or bends a vessel. Whether and
-how wide a stretch is drawn depends only on its caliber and on local random noise: that
-part does not know where the disc or the macula is. The artery/vein labeller alone reads
-one piece of anatomy, as the experts did: the optic disc, from
-``nodes.attrs["anat"]["disc"]`` and ``["disc_radius"]`` (mm), else the mean position of
-the roots and the mean radius of the 15 real discs (``DISC_RADIUS_PX``). The same node
-table, frame and seed always give the same picture, and the drawing does not depend on
-whether its label is asked for.
+**What the model knows of places.** It never adds or bends a vessel; the stroke of a
+wide vessel wanders about the vessel by a pixel or two, as real strokes do
+(``WANDER_PX``). Whether and how wide a stretch is drawn depends on its caliber, on
+local random noise and on two places that the camera and the experts knew. Nothing
+else in the drawing knows where in the eye a vessel lies.
+
+- *The nerve head.* The central vessels come up through the cup of the optic disc, and
+  what descends to them over its wall is hidden from the camera. A share of the vessel
+  courses, which differs from eye to eye, is therefore not drawn closer to the place
+  where the central vessels emerge than a distance of its own (``cup_depth``): trunks
+  end bluntly on the disc and the trees may fall apart there, as they do in real
+  masks. That place is taken to be the roots of the trees; the radius of the cup is
+  read from ``nodes.attrs["anat"]["cup_radius"]`` (mm), else drawn per eye
+  (``CUP_RADIUS_DISC_RADII``). The artery/vein labeller leaves the trunk on the disc
+  unassigned, as its experts did; it reads the disc from ``attrs["anat"]["disc"]`` and
+  ``["disc_radius"]`` (mm), else takes the mean position of the roots and the mean
+  radius of the 15 real discs (``DISC_RADIUS_PX``).
+- *The rim of the field.* Towards the round stop of the camera a photograph is dark,
+  and the experts let most vessels go a little before it (``rim_stop_thin`` and the
+  parameters after it). The visibility threshold itself is the same over the field.
+
+The same node table, frame and seed always give the same picture, and the drawing does
+not depend on whether its label is asked for. With a visibility threshold of zero
+(``d50_px``) every vessel is drawn, at the nerve head and at the rim too, and no stroke
+wanders: the parameters with which a tracing of a real label is drawn again.
 
 **What a network must provide.** True lumen calibers, and twigs continued well below the
-visibility threshold (to 3.5 px, 18 um, or thinner). The labeller stops following a twig
-where its caliber falls below about 4.3 px (23 um); a tree that is itself cut near that
-caliber ends blunt, and no drawing can restore its last stretch. A network must not break,
-hide or dot its vessels to look like a mask: the dashes of thin vessels in working masks
-are made by the majority vote acting on strokes 3-4.5 px wide. At native resolution a
-real label is nearly one piece (3-17 components per eye).
+visibility threshold of the keenest labeller, 3.74 px in the frames of 01_h and 06_h: to
+3.2 px (17 um) or thinner. A labeller stops following a twig where its caliber falls
+below the threshold; a tree that is itself cut near that caliber ends blunt, and no
+drawing can restore its last stretch. Its roots where the central artery and vein
+emerge on the disc: the rule of the cup acts around every root. A network must not
+break, hide or dot its vessels to look like a mask: the dashes of thin vessels in
+working masks are made by the majority vote acting on strokes 3-4.5 px wide. At native
+resolution a real label is a few pieces (3-17 components per eye), of which the largest
+holds 92 % of the label in the mean, and half of it in two eyes whose upper and lower
+trees do not meet on the disc.
 
 **Known limits.**
 
@@ -104,28 +145,59 @@ real label is nearly one piece (3-17 components per eye).
   model's drawings. This is not visible at working resolution.
 - Real strokes come in whole brush sizes at every width. The model has the finest brush,
   the usual thin brush of each hand and a continuum above.
-- The visibility threshold is one value for the smooth masks 01-10 and one for the
-  hand-painted masks 11-15. Real labels differ within each group, partly the labeller
-  and partly the eye: between the eyes 01-10 the caliber at which twigs end is
-  3.7-5.2 px. Its mean there is 4.34 px, while the model's twigs end at 4.60 px in
-  those frames: the threshold was set on the median over all 15 eyes and was left there
-  when the hand-painted masks got their own.
+- The visibility threshold of a frame is the caliber at which the twigs of its own mask
+  end. A drawn twig ends where the drifting threshold first exceeds its caliber, which
+  is above the median of the threshold (drawn ends read 4.60 px for a threshold of
+  4.34 px), so a drawing follows its twigs a little less far than the mask whose frame
+  it borrows. The labellers account for 0.4 of the spread of the vessel area between
+  the real masks; the rest is the eye's. Drawings in the frames of the masks with most
+  thin labels are less broken up than those masks (01_h, 09_h and 10_h: 380, 310 and
+  320 pieces per megapixel against 562, 433 and 516), and in the frame of 05_h more
+  (220 against 104).
 - The calibers behind ``d_true_px`` and ``d50_px`` rest on labels 8.5-14.5 px wide being
   as wide as the blood column. If experts draw those 10 % wide, both are 10 % high.
-- The vessel mask does not treat the optic disc specially. In real masks the share of
-  the inner half of the disc that is labelled varies between eyes from 0.02 to 0.48,
-  while the outer half (0.21-0.34) and the ring outside (0.17-0.24) are stable; whether
-  that is the anatomy of the cup or the labeller cannot be told from the masks.
+- The rule of the cup hides vessels; it cannot move the knot of the trunks or empty
+  the cup. In the 15 eyes the central vessels emerge 0.39 disc radii (standard
+  deviation 0.11) nasal of the disc centre, on the nasal edge of the cup, and 0.235
+  (0.13) of the area within half a disc radius of the disc centre is label. Drawings
+  of networks of the growth engine hold 0.37 (0.05) there, and 0.43 without the rule;
+  they show 2.3 blunt ends of trunks on the disc (2.1) against 4.3 (3.1) in the real
+  masks and 0.2 without the rule, and their largest piece holds 0.98 of the label
+  (0.09; 0.51 at least) against 0.92 (0.16; 0.50 at least). The real masks also hold
+  4.5 thin twigs per eye that end on the disc, the drawings 2.0: a network has no such
+  vessels.
 - The artery/vein labeller never mistypes a vessel. Measured like the real labels
-  05-15, its labels of test networks hold as much green on the disc (3.4 % of the
-  vessel pixels against 3.3 %) and somewhat less at crossings (2.8 % against 3.3 %),
-  but few of the long thin green twigs of real labels: 1.5-2 disc radii from the disc
-  centre, 2 % of the thin vessels are green and connected to the green of the disc
-  against 17 %, and further out none against 5 %. A twig is unassigned over its length
-  only where the network has it leave the trunk on the disc or a crossing. The tracing
-  gives hardly any detached piece where real labels hold 5 per eye, so the rule for
-  detached pieces has little to act on, and the green of real detached pieces is
-  counted with the undetermined twigs (``undetermined_twig``).
+  05-15, its labels of networks of the growth engine are green in 6.0 % of their vessel
+  pixels (5.0-7.3 %) against 7.3 % (5.2-11.1 %): more on the disc (4.0 % against
+  3.3 %), less at crossings (1.9 % against 3.3 %), and few of the long thin green twigs
+  of real labels. 1.5-2 disc radii from the disc centre, 3 % of the thin vessels are
+  green and connected to the green of the disc against 17 %, and further out none
+  against 5 %: a twig is unassigned over its length only where the network has it
+  leave the trunk on the disc or a crossing. Trunks are handed over to their colour
+  1.06 disc radii from the disc centre in the median of a label (0.94 in the real
+  ones), at distances whose logarithms have a standard deviation of 0.29 within a
+  label (0.32). The hand-over is counted from the disc centre, so an eye whose central
+  vessels emerge further from it than the label of the frame hands over has no
+  unassigned trunk: in the frame of 04_h, which hands over nearest the centre, a
+  network whose roots lie half a disc radius nasal of the centre is drawn with 0.04 %
+  of green, where the real label holds 2.1 %. The tracing gives few detached pieces (2
+  per eye where real labels hold 5), so the rule for detached pieces has little to act
+  on, and the green of real detached pieces is counted with the undetermined twigs
+  (``undetermined_twig``).
+- Crossing patches are all painted by one rule. They have the shape of the real ones in
+  the median (1.69 times as long as wide against 1.73; 3.25, 1.97 and 1.61 against
+  3.06, 1.99 and 1.49 at crossings under 40, at 40-65 and over 65 degrees; 0.88 times
+  as long at the edges of the wider vessel as on its axis against 0.89), but vary less
+  (quartiles of the elongation 1.55 and 1.91 against 1.43 and 2.18) and lie closer to
+  the thinner vessel (11 degrees between it and the long axis against 19).
+- The wander of wide strokes was measured on labels 10-22 px wide and is faded out
+  below; hand-painted frames get none. Between chords of 0.12 mm, vessels wider than
+  10 px turn by 4.1-6.1 degrees in real masks, by 3.6-3.8 in drawings of test networks
+  and by 2.8-3.1 without the wander: the stroke accounts for half of the difference,
+  the rest is in the vessels that were drawn.
+- Where the frame cuts the field straight, thin labels thin out a little over the last
+  40 px (0.92, 0.61 and 0.77 of their density further in, in bands of 0-10, 10-20 and
+  20-40 px), which is not modelled.
 - The eye is neither rotated to the photograph's disc-fovea angle nor scaled to its
   disc-fovea distance, so the simulated disc does not sit on the photograph's own. The
   retina is drawn flat at one scale; the change of scale towards the edge of a 60 degree
@@ -145,7 +217,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from PIL import Image
-from scipy import ndimage
+from scipy import ndimage, signal, spatial
 
 from vivarium_eye_vessels.retina import ARTERY, VEIN
 from vivarium_eye_vessels.vnv import reference_data
@@ -167,8 +239,8 @@ Parameter = float | bool | Sequence[float] | None
 # The labeller. Every value was measured on the 15 HRF expert masks, artery/vein labels
 # and photographs at native resolution, in pixels. um and mm in the comments are at
 # UM_PER_NATIVE_PX. Where a labeller's hand differs from mask to mask the value is that of
-# the frame (frame_info) unless the parameter is given: see w_usual_px, d50_px,
-# edge_jitter_px, edge_slow_px, handover and crossings_green.
+# the frame (frame_info) unless the parameter is given: see w_usual_px, w_min_px, d50_px,
+# edge_jitter_px, edge_slow_px, wander_px, handover and crossings_green.
 PARAMS: dict[str, Parameter] = {
     # --- how wide a vessel is drawn -------------------------------------------------
     # Caliber (6.23 px, 32 um) above which a vessel is drawn at its true width. Below it
@@ -191,9 +263,14 @@ PARAMS: dict[str, Parameter] = {
     # The finest brush (15.6 um), used for twigs that are thin throughout. Evidence:
     # 0.7 % of the label length is under 3 px wide, 3.9 % under 3.5 px and 7.3 % under
     # 4.0 px (means of masks 01-10); 14 % of the free ends are under 3.5 px wide.
+    # One labeller had no brush this fine: in the frame of 05_h the finest brush is that
+    # hand's own ("finest_px" in frame_info), unless this parameter is given.
     "w_min_px": 3.0,
     # "Thin throughout": the stroke would already be finer than usual this far upstream
-    # on the same course (0.39 mm). Read off the real labels, not fitted.
+    # on the same course (0.39 mm). Read off the real labels, not fitted. "Finer than
+    # usual" is a stroke under the mean of w_min_px and w_usual_px by the width law,
+    # which holds a vessel of 4.73 px for the pooled labeller; for the labeller of a
+    # frame that caliber moves with the visibility threshold (see d50_px).
     "brush_lag_px": 75.0,
     # --- which stretches of a vessel are seen ---------------------------------------
     # Caliber (4.34 px, 22.6 um) below which an expert stops following a vessel: the
@@ -205,8 +282,21 @@ PARAMS: dict[str, Parameter] = {
     # a real end the integrated absorbance is 11 % of the value inside (1-2 % beside the
     # vessel): labels end where the vessel stops being detectable. Three standard
     # deviations of the background texture over 30 px correspond to 4.2 px.
-    # In the frames of the hand-painted masks the threshold is HAND_PAINTED_D50_GAIN
-    # times this, unless this parameter is given.
+    # This is the labeller pooled over the masks 01-10 (the mean of their per-eye
+    # medians is 4.33 px); pooled over the hand-painted masks the threshold is
+    # HAND_PAINTED_D50_GAIN times it. A frame is drawn with the threshold of its own
+    # labeller, the per-eye median of its mask ("d50_px" in frame_info), unless this
+    # parameter is given. Evidence that the medians differ by the labeller: the mask
+    # itself shows it, the logarithm of the threshold correlating with that of the
+    # length of thin label at -0.79 over the 15 masks (-0.74 over 01-10) and with the
+    # number of free ends at -0.74. The caliber under which a twig gets the finest
+    # brush moves with the threshold, in the ratio of the labeller's to the pooled one.
+    # Evidence: on the photographs a stroke of 3 px holds a vessel of 1.00 times the
+    # caliber at which the twigs of the same mask end (standard deviation 0.04 over
+    # the masks 01-10; correlation 0.89). With every labeller's own threshold but one
+    # pooled criterion for the brush, test networks in the frames of 01_h and 06_h
+    # broke into 815 pieces per megapixel of field at working resolution (the masks:
+    # 562 and 347) with 87-90 isolated pixels (43 and 12).
     "d50_px": 4.34,
     # Spread of that threshold from place to place, as the standard deviation of its
     # logarithm (5-95 %: 3.9-4.9 px). Not resolved by the data: within an eye the spread
@@ -258,6 +348,17 @@ PARAMS: dict[str, Parameter] = {
     # Length along the vessel of that slower wobble. Evidence: with it the second
     # difference of the stroke width fits the hand-painted masks at lags of 20 and 40 px.
     "edge_slow_corr_px": 6.0,
+    # --- where the stroke of a wide vessel lies -------------------------------------
+    # Standard deviation of the sideways wander of the stroke about the vessel, for
+    # strokes at least WANDER_FULL_PX wide. None takes WANDER_PX in the frames of the
+    # masks drawn in smooth strokes and nothing in the frames of the hand-painted ones;
+    # nothing either when edge_jitter_px is given or when the visibility threshold is
+    # switched off (d50_px of 0), as for a tracing of a real label, which carries its
+    # own wander.
+    "wander_px": None,
+    # Length along the vessel over which the wander persists: its correlation falls to
+    # 1/e. Measured with WANDER_PX.
+    "wander_corr_px": 18.0,
     # --- the artery/vein labeller: what is left unassigned --------------------------
     # Caliber (5.66 px, 29 um) from which a vessel is typed by its own look. A thinner
     # one takes the label of the place where it leaves its parent, and its twigs follow.
@@ -281,14 +382,40 @@ PARAMS: dict[str, Parameter] = {
     # frame_info): the labels 05-15 hold 26-59 such patches each, the labels 01-04 one
     # between them.
     "crossings_green": None,
-    # A crossing patch reaches this times sqrt(width of the artery x width of the vein)
-    # beyond the exact overlap, along both vessels. Evidence: the area of 331 patches is
-    # 2.8 times the product of the two widths in the median (quartiles 2.3 and 3.5),
-    # which as an arm beyond the overlap is 0.35-0.48 sqrt(width x width) over five
-    # classes of size (4.0 px in the median). Drawn patches measured the same way read
-    # an area ratio of 2.99 and an arm of 0.48 against 2.86 and 0.45 for real ones; the
-    # round end of a stroke already paints pi / 8 of its width, which is taken off.
+    # How far the unassigned stretch at a crossing reaches along each vessel beyond the
+    # exact overlap, as this times sqrt(width of the artery x width of the vein). It
+    # decides which twigs leave a crossing patch, and so stay unassigned; where the
+    # patch is not painted in the shape of the overlap (cross_arm_thin of 0) it is the
+    # patch itself, painted with the brush. Evidence: the area of 331 patches is 2.8
+    # times the product of the two widths in the median (quartiles 2.3 and 3.5), which
+    # as an arm beyond the overlap is 0.35-0.48 sqrt(width x width) over five classes
+    # of size (4.0 px in the median). Patches painted with the brush, measured the same
+    # way, read an area ratio of 2.99 and an arm of 0.48 against 2.86 and 0.45 for real
+    # ones; the round end of a stroke already paints pi / 8 of its width, which is
+    # taken off.
     "cross_arm": 0.43,
+    # How a crossing patch is painted: every pixel of the thinner of the two vessels
+    # within this many widths of its own stroke from the exact overlap, and every pixel
+    # of the wider vessel within cross_arm_wide widths of its own. That is the overlap
+    # and a stretch beyond it along both vessels, cut straight across each. 0 paints
+    # the patch with the brush instead (see cross_arm), which makes it round. Evidence:
+    # 435 patches of the labels 05-15 are 1.73 times as long as wide (quartiles 1.43
+    # and 2.18; 3.06, 1.99 and 1.49 where the vessels cross at under 40, at 40-65 and
+    # at more than 65 degrees), with the long axis 19 degrees from the thinner vessel.
+    # Along the wider vessel they are 1.40 times its width long, and 0.89 times as long
+    # at its edges as on its axis. The two values were set on drawings of test networks:
+    # patches painted with the brush read 1.34 (1.91, 1.45 and 1.25) and 0.79 there;
+    # painted this way 1.73 (quartiles 1.57 and 1.97; 2.53, 2.00 and 1.63), 1.37 along
+    # the wider vessel and 0.88. With the widths read as in this measurement, the
+    # largest circle inscribed in each stroke, the area of a patch is 2.44 times their
+    # product in real labels, 2.78 painted with the brush and 2.72 painted this way.
+    "cross_arm_thin": 0.56,
+    "cross_arm_wide": 0.26,
+    # How often it is the wider vessel that carries the longer arm. Evidence: the long
+    # axis of a real patch lies nearer the wider vessel in 27, 12, 7 and 8 % of the
+    # patches whose vessels differ in width by a factor of up to 1.25, 1.75, 3 and
+    # more; of patches painted without this, in 17, 5, 0 and 2 %.
+    "cross_swap": 0.08,
     # Where one vessel is painted over the other (every crossing in the frames of the
     # labels 01-04, overlapping edges elsewhere), how often it is the artery. Evidence:
     # in the labels 01-04 red is bridged across blue 54 times and blue across red 62.
@@ -314,6 +441,55 @@ PARAMS: dict[str, Parameter] = {
     # and ["disc_radius"], else the mean position of the roots and DISC_RADIUS_PX.
     "disc_mm": None,
     "disc_radius_mm": None,
+    # --- the nerve head: vessels that are lost in the cup ---------------------------
+    # Radius of the cup of the eye that is drawn, in mm of the eye's own coordinates.
+    # None reads it from the node table (attrs["anat"]["cup_radius"]), else draws it
+    # per eye as a share of the disc radius (CUP_RADIUS_DISC_RADII).
+    "cup_radius_mm": None,
+    # Share of the vessel courses that are lost on the wall of the cup. None draws it
+    # per eye (CUP_LOST_BETA): real eyes differ in it.
+    "cup_lost": None,
+    # Median distance from the place where the central vessels emerge, in cup radii, at
+    # which a lost vessel ends: nothing of it is drawn closer. That place is taken to be
+    # the roots of the trees; 0 switches the rule off. Evidence: the 42 blunt ends of
+    # trunks near the vessel origin of the 15 masks (see CUP_LOST_BETA) lie 0.30 disc
+    # radii from it in the median (quartiles 0.17 and 0.40), which is 0.55 radii of the
+    # cup of the photographs.
+    "cup_depth": 0.55,
+    # Spread of that distance from vessel to vessel, as the standard deviation of its
+    # logarithm: that of the same 42 distances.
+    "cup_sigma": 0.55,
+    # --- the rim of the field: vessels that are let go before it --------------------
+    # Share of the vessel courses that are let go before the round edge of the field,
+    # and the mean distance before it at which one is let go (exponentially distributed;
+    # 0.29 mm): for vessels thinner than rim_wide_px. Towards the field stop the
+    # illumination falls to a quarter. Evidence: the length of label centreline per
+    # area in bands 0-10, 10-20, 20-40, 40-80 and 80-160 px inside the round boundary
+    # of the field, relative to 80-320 px inside it, is 0.43, 0.58, 0.70, 0.76 and 0.97
+    # for the labels under 6 px wide of the 15 masks. Drawings of test networks that
+    # are only cut at the field mask read 1.83, 1.28, 1.12, 1.02; with this rule 0.53,
+    # 0.50, 0.68, 0.80 and 1.01 (the values were set by reading drawings back: a share
+    # of 0.62 and 45 px gave 0.65, 0.61, 0.78, 0.87). Networks of the growth engine
+    # read 1.38, 0.76, 0.90, 1.02 and 1.01 without the rule and 0.54, 0.43, 0.59, 0.93
+    # and 0.99 with it. The caliber at which twigs end does not rise towards the rim
+    # (relative to the median of the photograph 1.04, 0.94, 1.00, 0.97, 1.01, 1.01,
+    # 1.02 in bands of field radius bounded by 0, 0.3, 0.45, 0.6, 0.7, 0.8, 0.9 and 1;
+    # 2314 free ends), so the visibility threshold is the same over the field. Where
+    # the frame cuts the field straight, at the bright border of the sensor, the rule
+    # does not act.
+    "rim_stop_thin": 0.75,
+    "rim_margin_thin_px": 55.0,
+    # The same for the wider vessels (0.09 mm). Evidence: labels at least 6 px wide
+    # read 0.32, 0.76, 0.81, 0.89 and 0.98 in those bands; drawings of test networks
+    # cut at the field mask 0.83, 1.03, 0.99, 1.00, and with this rule 0.42, 0.66,
+    # 0.81, 0.94 and 0.98; networks of the growth engine 0.73, 0.88, 0.90, 0.94 and
+    # 0.96 without it and 0.35, 0.57, 0.73, 0.89 and 0.96 with it. At the straight cuts
+    # wide labels show no deficit.
+    "rim_stop_wide": 0.70,
+    "rim_margin_wide_px": 18.0,
+    # Caliber (31 um) from which a vessel counts as wide there. The width law draws it
+    # 5.9 px wide; the evidence divides the labels at a width of 6 px.
+    "rim_wide_px": 6.04,
     # --- numerics -------------------------------------------------------------------
     "step_px": 1.0,  # spacing of the brush stamps along a vessel
 }
@@ -349,10 +525,12 @@ WOBBLE_BASE, WOBBLE_GAIN = 0.40, 0.58
 SLOW_WOBBLE_RATIO = 1.2
 
 # The labellers of the hand-painted masks stopped following a twig at a larger caliber:
-# the visibility threshold d50_px is multiplied by this in their frames. Evidence: the
+# pooled over their masks, the visibility threshold is this times d50_px. Evidence: the
 # true caliber at the free ends of their twigs is 4.74 px (standard deviation between
 # masks 0.13 px) against 4.34 px (0.47 px) on the masks 01-10, with 109 against 177 free
-# ends per mask.
+# ends per mask. A frame is drawn with the threshold of its own labeller; the pooled one
+# is what that threshold is compared with for the finest brush (see d50_px), and what
+# pooled_labeller_params draws with.
 HAND_PAINTED_D50_GAIN = 1.09
 
 # Scale of the hand-over distances that are drawn. The distance is measured on a label
@@ -371,6 +549,47 @@ DISC_RADIUS_PX = 179.6
 # longer an arm than a crossing at a flat angle. A bound, not a measurement.
 CROSSING_RUN_WIDTHS = 6.0
 
+# Where a crossing patch is painted in the shape of the overlap, the brush stamps around
+# it that are unassigned for no other reason than the crossing give way to it: those
+# within this many times cross_arm x sqrt(width x width), plus this many pixels, of the
+# overlap. A margin around the reach of cross_arm, not a measurement.
+CROSSING_SURROUND_GAIN, CROSSING_SURROUND_PX = 1.25, 2.0
+
+# Radius of the cup of the nerve head in disc radii, mean and standard deviation between
+# eyes, for a node table that does not say how large its cup is: drawn per eye, within
+# CUP_RADIUS_MAX_DEVIATION standard deviations. Evidence: the pale pit of the discs of
+# the 15 photographs (vessel-free tissue brighter than half-way from the rim of the disc,
+# at 0.85-1 disc radii, to the brightest 2 %) has an equivalent radius of 0.55 disc radii
+# (standard deviation 0.055, range 0.46-0.67). Its centre lies 0.27 disc radii (0.08)
+# temporal of the disc centre; 0.10 of it (0.06) is label, against 0.35 (0.05) of the
+# rest of the disc.
+CUP_RADIUS_DISC_RADII = (0.55, 0.055)
+CUP_RADIUS_MAX_DEVIATION = 2.5
+
+# Share of the vessel courses that are lost on the wall of the cup: it differs from eye
+# to eye and is drawn per eye from the beta distribution with these two parameters (mean
+# 0.40, standard deviation 0.23). Evidence: of the trunks at least 7 px wide that a mask
+# shows on a circle of 0.6 disc radii about the vessel origin published with the
+# dataset, the share that end bluntly inside the circle is 0.385 over the 15 masks and
+# 0.40 in the mean of the eyes (none in two eyes; eight blunt ends for seven trunks in
+# 14_h), with a standard deviation of 0.29, of which 0.185 is the binomial scatter of
+# seven trunks.
+CUP_LOST_BETA = (1.45, 2.2)
+
+# Sideways wander of the stroke of a wide vessel about the vessel in the masks drawn in
+# smooth strokes: standard deviation of the offset, which persists over wander_corr_px
+# along the vessel. It is applied in full to strokes at least WANDER_FULL_PX wide and
+# fades to nothing at WANDER_FROM_PX. Evidence: the centre of labels 10-22 px wide
+# against the centroid of the absorbance dip of the vessel on the photograph. The mean
+# squared change of the offset between two places of a vessel 3, 5.5, 10.5, 22.5, 41 and
+# 65 px apart is 0.17, 0.30, 0.52, 0.90, 1.14 and 1.26 px^2 on the masks 01, 05, 07 and
+# 10, which is 2 x 0.81^2 x (1 - exp(-distance / 18 px)); mask by mask the standard
+# deviation is 0.87, 0.76, 0.79 and 0.74 px. On the hand-painted masks 12 and 14 it is
+# 0.44 px (0.12 to 0.39 px^2), less than their ragged edges move the centre of a drawn
+# stroke (0.6 px): their frames get no wander.
+WANDER_PX = 0.8
+WANDER_FROM_PX, WANDER_FULL_PX = 6.0, 10.0
+
 # Parameters may also be given in physical units; they convert through the image scale.
 PHYSICAL_ALIASES: dict[str, tuple[str, float]] = {
     "d_true_um": ("d_true_px", UM_PER_NATIVE_PX),
@@ -378,10 +597,13 @@ PHYSICAL_ALIASES: dict[str, tuple[str, float]] = {
     "w_usual_um": ("w_usual_px", UM_PER_NATIVE_PX),
     "w_min_um": ("w_min_px", UM_PER_NATIVE_PX),
     "d_typed_um": ("d_typed_px", UM_PER_NATIVE_PX),
+    "rim_wide_um": ("rim_wide_px", UM_PER_NATIVE_PX),
     "brush_lag_mm": ("brush_lag_px", MM_PER_NATIVE_PX),
     "vis_corr_mm": ("vis_corr_px", MM_PER_NATIVE_PX),
     "gap_max_mm": ("gap_max_px", MM_PER_NATIVE_PX),
     "min_dash_mm": ("min_dash_px", MM_PER_NATIVE_PX),
+    "rim_margin_thin_mm": ("rim_margin_thin_px", MM_PER_NATIVE_PX),
+    "rim_margin_wide_mm": ("rim_margin_wide_px", MM_PER_NATIVE_PX),
 }
 
 # The field of view of the camera in the frame: the circle of frame_info (fitted to the
@@ -406,8 +628,15 @@ BOTH_RGB = (30, 150, 30)  # in a label: what the expert left unassigned
 OUTSIDE_FIELD_GREY = 128
 
 # Random streams beside the one that draws the mask, so that the mask is the same whether
-# or not its label is drawn, and in a smooth frame the same with and without slow wobble
-_LABEL_STREAM, _SLOW_WOBBLE_STREAM = 3, 5
+# or not its label is drawn, and that each rule can be switched off without another
+# drawing differently
+_LABEL_STREAM, _SLOW_WOBBLE_STREAM, _CUP_STREAM, _RIM_STREAM = 3, 5, 7, 9
+_CROSSING_STREAM, _WANDER_STREAM = 13, 17
+# Stamps that the wander runs through before the first one, to have its spread from there
+_WANDER_RUN_IN = 200
+# An eye has two roots, and going through them one by one is fastest; a table of many
+# detached vessels has thousands, which are searched in a tree
+_MANY_PLACES = 32
 
 
 # ----------------------------------------------------------------------------
@@ -417,9 +646,10 @@ def resolve_params(params: dict | None = None) -> dict[str, Parameter]:
     """``PARAMS`` with ``params`` laid over it, every length in native pixels.
 
     Overrides are named as in ``PARAMS`` or by a physical alias (``d50_um``,
-    ``d_true_um``, ``w_usual_um``, ``w_min_um``, ``d_typed_um``, ``brush_lag_mm``,
-    ``vis_corr_mm``, ``gap_max_mm``, ``min_dash_mm``), which converts through the image
-    scale. Values that ``PARAMS`` leaves to the frame stay None here.
+    ``d_true_um``, ``w_usual_um``, ``w_min_um``, ``d_typed_um``, ``rim_wide_um``,
+    ``brush_lag_mm``, ``vis_corr_mm``, ``gap_max_mm``, ``min_dash_mm``,
+    ``rim_margin_thin_mm``, ``rim_margin_wide_mm``), which converts through the image
+    scale. Values that ``PARAMS`` leaves to the frame or to the eye stay None here.
     """
     resolved = dict(PARAMS)
     for name, value in (params or {}).items():
@@ -489,15 +719,17 @@ def frame_info(frame: str) -> dict:
     circle of the camera's field of view). Of the expert vessel mask: ``wobble``
     (raggedness of thin strokes, which sets the edge jitter), ``rough`` (raggedness of
     the edge of wide labels), ``thin_share`` (share of the label length drawn with the
-    finest brush), ``hand_painted`` (whether it is one of the ragged masks 11-15) and
-    ``usual_px`` (the brush its twigs are usually drawn with: ``PARAMS["w_usual_px"]``
-    but for six labellers). Of the artery/vein label: ``handover`` (median distance from
-    the disc centre, in disc radii, at which a trunk gets its colour) and
-    ``crossings_green`` (whether crossings are painted green). ``data/hrf_frames.json``
-    says how each was measured.
+    finest brush), ``hand_painted`` (whether it is one of the ragged masks 11-15),
+    ``d50_px`` (the caliber at which its labeller stopped following a twig), ``usual_px``
+    (the brush its twigs are usually drawn with: ``PARAMS["w_usual_px"]`` but for six
+    labellers) and ``finest_px`` (the finest brush: ``PARAMS["w_min_px"]`` but for one).
+    Of the artery/vein label: ``handover`` (median distance from the disc centre, in
+    disc radii, at which a trunk gets its colour) and ``crossings_green`` (whether
+    crossings are painted green). ``data/hrf_frames.json`` says how each was measured.
     """
     info = dict(_frame(frame))
     info.setdefault("usual_px", PARAMS["w_usual_px"])
+    info.setdefault("finest_px", PARAMS["w_min_px"])
     return info
 
 
@@ -507,15 +739,44 @@ def edge_jitter_px(frame: str) -> float:
     return WOBBLE_GAIN * float(np.sqrt(max(wobble**2 - WOBBLE_BASE**2, 0.0)))
 
 
+def pooled_labeller_params(frame: str) -> dict[str, float]:
+    """Parameters with which ``frame`` is drawn by the pooled labeller of its kind of
+    mask, blind to the nerve head and to the rim of the field.
+
+    The visibility threshold and the finest brush are those pooled over the masks drawn
+    in smooth strokes or over the hand-painted ones, whichever the mask of the frame is;
+    no vessel is lost in the cup or let go before the rim; strokes lie on their vessels;
+    crossing patches are painted with the brush. What then differs between two frames of
+    one kind is the place of the eye in the picture, the usual thin brush, the
+    raggedness of the edges and the habits of the artery/vein label, so the vessel mask
+    of a network varies little from frame to frame::
+
+        observation.render(nodes, frame, seed, observation.pooled_labeller_params(frame))
+    """
+    gain = HAND_PAINTED_D50_GAIN if _frame(frame)["hand_painted"] else 1.0
+    return {
+        "d50_px": PARAMS["d50_px"] * gain,
+        "w_min_px": PARAMS["w_min_px"],
+        "cup_depth": 0.0,
+        "rim_stop_thin": 0.0,
+        "rim_stop_wide": 0.0,
+        "wander_px": 0.0,
+        "cross_arm_thin": 0.0,
+    }
+
+
 @dataclass(frozen=True)
 class _Hand:
     """What the labellers of one photograph draw with, where ``PARAMS`` leaves it to
     the frame or the caller has not said."""
 
     brush_px: float  # the usual thin brush
+    finest_px: float  # the finest brush
     d50_px: float  # caliber below which a vessel is no longer followed
+    d50_to_pooled: float  # that caliber over the one pooled over masks of its kind
     jitter_px: float  # displacement of each edge of a stroke
     slow_px: float  # its slower part
+    wander_px: float  # sideways wander of the stroke of a wide vessel
     handover: float  # where a trunk gets its colour, in disc radii
     crossings_green: bool  # whether crossings are unassigned patches
 
@@ -526,19 +787,31 @@ def _hand(frame: str, p: dict, given: set[str]) -> _Hand:
     brush = p["w_usual_px"]
     if "w_usual_px" not in given:
         brush = info.get("usual_px", brush)
-    d50 = p["d50_px"]
-    if info["hand_painted"] and "d50_px" not in given:
-        d50 = d50 * HAND_PAINTED_D50_GAIN
+    finest = p["w_min_px"]
+    if "w_min_px" not in given:
+        finest = info.get("finest_px", finest)
+    d50, d50_to_pooled = p["d50_px"], 1.0
+    if "d50_px" not in given:
+        d50 = info["d50_px"]
+        pooled = p["d50_px"] * (HAND_PAINTED_D50_GAIN if info["hand_painted"] else 1.0)
+        d50_to_pooled = d50 / pooled
     own_jitter = p["edge_jitter_px"] is None
     jitter = edge_jitter_px(frame) if own_jitter else p["edge_jitter_px"]
     slow = p["edge_slow_px"]
     if slow is None:
         slow = SLOW_WOBBLE_RATIO * jitter if own_jitter and info["hand_painted"] else 0.0
+    wander = p["wander_px"]
+    if wander is None:
+        smooth_strokes = own_jitter and not info["hand_painted"]
+        wander = WANDER_PX if smooth_strokes and p["d50_px"] > 0 else 0.0
     return _Hand(
         brush_px=brush,
+        finest_px=finest,
         d50_px=d50,
+        d50_to_pooled=d50_to_pooled,
         jitter_px=jitter,
         slow_px=slow,
+        wander_px=wander,
         handover=info["handover"] if p["handover"] is None else p["handover"],
         crossings_green=bool(
             info["crossings_green"] if p["crossings_green"] is None else p["crossings_green"]
@@ -710,6 +983,39 @@ def native_fov(frame: str, source: str = "auto") -> np.ndarray:
 
 
 @lru_cache(maxsize=64)
+def _field_circle(
+    frame: str, source: str, cache_directory: Path
+) -> tuple[float, float, float]:
+    field = _native_fov(frame, source, cache_directory)
+    columns = np.flatnonzero(field.any(axis=0))
+    centre_col = 0.5 * (columns[0] + columns[-1])
+    radius = 0.5 * (columns[-1] - columns[0] + 1)
+    # the frame cuts the circle at the top and at the bottom: each cut is a chord
+    centre_rows = []
+    for row, towards_centre in ((0, 1.0), (field.shape[0] - 1, -1.0)):
+        half_chord = 0.5 * float(field[row].sum())
+        if 0 < half_chord < radius:
+            to_centre = float(np.sqrt(radius**2 - half_chord**2))
+            centre_rows.append(row + towards_centre * to_centre)
+    centre_row = float(np.mean(centre_rows)) if centre_rows else 0.5 * (field.shape[0] - 1)
+    return float(centre_col), centre_row, float(radius)
+
+
+def field_circle(frame: str, source: str = "auto") -> tuple[float, float, float]:
+    """Centre (column, row) and radius, in native pixels, of the round stop of the
+    camera's field in one photograph, read off its field of view (:func:`native_fov`,
+    which ``source`` chooses): the widest chord gives the radius, and the chords along
+    the first and the last row of the frame give the centre. It is the edge before
+    which the experts let vessels go (``rim_stop_thin`` in ``PARAMS``). The circle
+    packaged with the frame (``fov_cx``, ``fov_cy``, ``fov_diameter``) is a fit to the
+    boundary pixels of the dataset's mask: its centre lies within 1 px of this one and
+    its radius is 0.4 to 1.2 px smaller, as the pixels of a field reach beyond it.
+    """
+    _frame(frame)
+    return _field_circle(frame, field_source(source), reference_data.get_cache_dir())
+
+
+@lru_cache(maxsize=64)
 def _working_fov(frame: str, source: str, cache_directory: Path) -> np.ndarray:
     field = reduce(_native_fov(frame, source, cache_directory))
     field.flags.writeable = False
@@ -823,6 +1129,7 @@ class _Stamps:
     parent_stamp: np.ndarray  # per course: stamp of the parent course it leaves; -1 at a root
     depth: np.ndarray  # per course: courses between it and a root
     root: tuple[float, float] | None  # mean column and row of the roots
+    roots: np.ndarray  # column and row of every root, one root per line
 
 
 def _courses(parent: np.ndarray, radius: np.ndarray) -> list[list[int]]:
@@ -945,6 +1252,7 @@ def _stamps(nodes: pd.DataFrame, frame: str, step_px: float) -> _Stamps | None:
         parent_stamp=parent_stamp,
         depth=_course_depth(course, parent_stamp),
         root=(float(col[roots].mean()), float(row[roots].mean())) if len(roots) else None,
+        roots=np.c_[col[roots], row[roots]],
     )
 
 
@@ -968,21 +1276,25 @@ def _edge_wobble(
     return noise * (np.sqrt(2.0 * np.sqrt(np.pi) * corr_stamps) * deviation)
 
 
-def _stroke_width_px(stamps: _Stamps, p: dict, brush_px: float) -> np.ndarray:
+def _stroke_width_px(stamps: _Stamps, p: dict, hand: _Hand) -> np.ndarray:
     """Width (native px) of the stroke at every stamp.
 
     The width law gives the stroke for the local caliber. Experts do not thin the stroke
     as a twig fades towards its end: a twig keeps the usual thin brush of the hand
-    (``brush_px``) unless it was already finer than ``w_usual_px`` ``brush_lag_px``
-    upstream on the same course, in which case it is drawn with the finest brush
-    (``w_min_px``).
+    unless it was already finer than usual ``brush_lag_px`` upstream on the same course,
+    in which case it is drawn with the finest brush of the hand. Finer than usual is a
+    stroke that the law draws narrower than the mean of the finest brush and
+    ``w_usual_px``. That holds for the pooled labeller: for a hand that follows twigs to
+    another caliber the vessel that this stands for is wider or thinner in proportion
+    (``d50_to_pooled``), and its stroke by the square of that, as the law has it there.
     """
     law = _width_law_px(stamps.diameter, p)
     lag = np.rint(p["brush_lag_px"] / np.maximum(stamps.step, 1e-6)).astype(np.int64)
     course = stamps.course
     upstream = np.maximum(np.arange(len(law)) - lag[course], stamps.first[course])
-    usual = law[upstream] >= 0.5 * (p["w_min_px"] + p["w_usual_px"])
-    floor = np.where(usual, max(brush_px, p["w_min_px"]), p["w_min_px"])
+    finer_below = 0.5 * (hand.finest_px + p["w_usual_px"]) * hand.d50_to_pooled**2
+    usual = law[upstream] >= finer_below
+    floor = np.where(usual, max(hand.brush_px, hand.finest_px), hand.finest_px)
     return np.maximum(law, floor)
 
 
@@ -1062,6 +1374,136 @@ def _trace(
     return drawn, piece
 
 
+def _cup_radius_px(nodes: pd.DataFrame, p: dict, deviate: float) -> float:
+    """Radius (native px) of the cup of the eye that is drawn: what the caller or the
+    node table says, else the share of the disc radius that ``deviate``, a standard
+    normal draw, picks for this eye."""
+    anatomy = nodes.attrs.get("anat") or {}
+    radius_mm = p["cup_radius_mm"] or anatomy.get("cup_radius")
+    if radius_mm:
+        return float(radius_mm) / MM_PER_NATIVE_PX
+    mean, deviation = CUP_RADIUS_DISC_RADII
+    limit = CUP_RADIUS_MAX_DEVIATION
+    share = mean + deviation * float(np.clip(deviate, -limit, limit))
+    disc_radius_mm = p["disc_radius_mm"] or anatomy.get("disc_radius")
+    if disc_radius_mm:
+        return float(disc_radius_mm) * share / MM_PER_NATIVE_PX
+    return DISC_RADIUS_PX * share
+
+
+def _lost_in_the_cup(
+    nodes: pd.DataFrame, stamps: _Stamps, p: dict, rng: np.random.Generator
+) -> np.ndarray:
+    """The stamps that the camera does not show because the vessel has descended into
+    the cup of the nerve head.
+
+    The central vessels come up through the cup, and the vessels of the disc descend to
+    them over its wall: seen from the front that stretch is foreshortened, and hidden
+    behind the wall and the other vessels. An expert draws what can be followed, so in
+    real labels a share of the trunks end bluntly before they reach the central vessels
+    (``CUP_LOST_BETA``, ``cup_depth``). Here a vessel course is lost with the
+    probability of the eye, and then nothing of it is drawn closer than a distance of
+    its own to the place where the central vessels emerge: the nearest root of the
+    trees.
+    """
+    n = len(stamps.x)
+    if len(stamps.roots) == 0 or p["cup_depth"] <= 0:
+        return np.zeros(n, dtype=bool)
+    radius_draw, lost_in_this_eye = rng.standard_normal(), rng.beta(*CUP_LOST_BETA)
+    n_courses = len(stamps.first)
+    reach_draw, lost_draw = rng.standard_normal(n_courses), rng.random(n_courses)
+    lost = lost_in_this_eye if p["cup_lost"] is None else float(p["cup_lost"])
+    reach = (
+        _cup_radius_px(nodes, p, radius_draw)
+        * p["cup_depth"]
+        * np.exp(p["cup_sigma"] * reach_draw)
+    )
+    reach = np.where(lost_draw < lost, reach, 0.0)[stamps.course]
+    near = np.flatnonzero(reach > 0)
+    hidden = np.zeros(n, dtype=bool)
+    if len(near):
+        to_root_squared = _to_nearest_squared(stamps.x[near], stamps.y[near], stamps.roots)
+        hidden[near] = to_root_squared < reach[near] ** 2
+    return hidden
+
+
+def _to_nearest_squared(x: np.ndarray, y: np.ndarray, places: np.ndarray) -> np.ndarray:
+    """Squared distance of every point to the nearest of ``places`` (one per line)."""
+    if len(places) > _MANY_PLACES:
+        _, nearest = spatial.cKDTree(places).query(np.c_[x, y])
+        return (x - places[nearest, 0]) ** 2 + (y - places[nearest, 1]) ** 2
+    squared = np.full(len(x), np.inf)
+    for col, row in places:
+        squared = np.minimum(squared, (x - col) ** 2 + (y - row) ** 2)
+    return squared
+
+
+def _let_go_before_the_rim(
+    stamps: _Stamps, p: dict, frame: str, field: str, rng: np.random.Generator
+) -> np.ndarray:
+    """The stamps that are not drawn because the vessel was let go before the dark round
+    edge of the field.
+
+    In real masks the label thins out over the last 80 px before the field stop, which
+    a drawing cut at the field mask does not do. Every vessel course gets a margin of
+    its own before the stop (:func:`field_circle`): none for a share of the courses,
+    else exponentially distributed (``rim_stop_thin`` and the parameters after it, for
+    the thin and for the wide stretches of a course).
+    """
+    n = len(stamps.x)
+    if max(p["rim_stop_thin"], p["rim_stop_wide"]) <= 0:
+        return np.zeros(n, dtype=bool)
+    centre_col, centre_row, radius = field_circle(frame, field)
+    n_courses = len(stamps.first)
+    stop_draw = rng.random(n_courses)[stamps.course]
+    margin_draw = rng.exponential(1.0, n_courses)[stamps.course]
+    margin = np.where(
+        stamps.diameter >= p["rim_wide_px"],
+        np.where(stop_draw < p["rim_stop_wide"], margin_draw * p["rim_margin_wide_px"], 0.0),
+        np.where(stop_draw < p["rim_stop_thin"], margin_draw * p["rim_margin_thin_px"], 0.0),
+    )
+    to_edge = radius - np.hypot(stamps.x - centre_col, stamps.y - centre_row)
+    return to_edge < margin
+
+
+def _stroke_wander(
+    half: np.ndarray, p: dict, deviation: float, rng: np.random.Generator
+) -> np.ndarray:
+    """Sideways offset (px) of the stroke from its vessel at every stamp.
+
+    A walk along the stamps that is drawn back towards the vessel: it has a standard
+    deviation of ``deviation`` and persists over ``wander_corr_px``, for strokes at
+    least ``WANDER_FULL_PX`` wide (``half`` is half the width of the stroke), and fades
+    to nothing at ``WANDER_FROM_PX``. One walk runs through all courses in turn.
+    """
+    persistence = float(np.exp(-p["step_px"] / p["wander_corr_px"]))
+    steps = rng.standard_normal(len(half) + _WANDER_RUN_IN)
+    walk = signal.lfilter([np.sqrt(1.0 - persistence**2)], [1.0, -persistence], steps)
+    # smoothed over 1.5 stamps: a stroke has no kink from one stamp to the next
+    walk = ndimage.gaussian_filter1d(walk[_WANDER_RUN_IN:], 1.5, mode="nearest") * deviation
+    weight = np.clip(
+        (2.0 * half - WANDER_FROM_PX) / (WANDER_FULL_PX - WANDER_FROM_PX), 0.0, 1.0
+    )
+    return walk * weight
+
+
+def _moved_sideways(
+    stamps: _Stamps, x: np.ndarray, y: np.ndarray, shift: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Stamp positions moved by ``shift`` (px) across their vessel, whose direction at
+    a stamp is that between its neighbours on the same course."""
+    same_next = np.r_[stamps.course[1:] == stamps.course[:-1], False]
+    same_previous = np.r_[False, same_next[:-1]]
+    tangent_x = np.where(same_next, np.r_[x[1:], 0] - x, 0) + np.where(
+        same_previous, x - np.r_[0, x[:-1]], 0
+    )
+    tangent_y = np.where(same_next, np.r_[y[1:], 0] - y, 0) + np.where(
+        same_previous, y - np.r_[0, y[:-1]], 0
+    )
+    norm = np.maximum(np.hypot(tangent_x, tangent_y), 1e-9)
+    return x - shift * tangent_y / norm, y + shift * tangent_x / norm
+
+
 def _stamp(
     shape: tuple[int, int], cx: np.ndarray, cy: np.ndarray, r: np.ndarray
 ) -> np.ndarray:
@@ -1123,16 +1565,17 @@ def _disc(
     return float(col), float(row), radius
 
 
-def _crossing_patches(
+def _crossing_stamps(
     stamps: _Stamps, half: np.ndarray, overlap: np.ndarray, cross_arm: float
 ) -> np.ndarray:
-    """The stamps of the patches that are painted where an artery and a vein lie on
-    each other.
+    """The stamps of the stretches that are unassigned where an artery and a vein lie
+    on each other.
 
     ``overlap`` marks the stamps whose centre is inside the stroke of the other kind.
-    Every run of them along a vessel is one overlap. The patch is painted generously: it
-    reaches ``cross_arm`` * sqrt(width of the stroke * length of the run) beyond the run
-    at both ends, less what the round end of a stroke paints anyway.
+    Every run of them along a vessel is one overlap. The unassigned stretch is generous:
+    it reaches ``cross_arm`` * sqrt(width of the stroke * length of the run) beyond the
+    run at both ends, less what the round end of a stroke paints anyway. A twig that
+    leaves a vessel within the stretch leaves a crossing patch.
     """
     n = len(half)
     course, first, count, step = stamps.course, stamps.first, stamps.count, stamps.step
@@ -1178,7 +1621,7 @@ def _unassigned(
     handover: float,
     disc: tuple[float, float, float] | None,
     rng: np.random.Generator,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Which stamps the artery/vein labeller paints in the third colour, unassigned.
 
     What the experts of the HRF artery/vein labels did, as measured (``PARAMS``):
@@ -1186,8 +1629,8 @@ def _unassigned(
     - A trunk is unassigned on the disc, out to a distance from the disc centre that
       differs from vessel to vessel (``handover`` disc radii in the median, spread
       ``handover_sigma``).
-    - Where an artery and a vein lie on each other (``overlap``) the patch is unassigned
-      and painted generously (:func:`_crossing_patches`).
+    - Where an artery and a vein lie on each other (``overlap``) a stretch of both is
+      unassigned (:func:`_crossing_stamps`).
     - A vessel thinner than ``d_typed_px`` cannot be typed by its own look. It takes the
       label of the place where it leaves its parent: a thin twig that leaves the
       unassigned trunk or a crossing patch stays unassigned over its whole length (a
@@ -1196,8 +1639,9 @@ def _unassigned(
       ``detached_unassigned``, a thin side twig of an assigned vessel with probability
       ``undetermined_twig``.
 
-    Returns the unassigned stamps and, of those, the first ones of an undetermined twig:
-    they lie in the stroke of its assigned parent and are not painted.
+    Returns the unassigned stamps; of those, the first ones of an undetermined twig,
+    which lie in the stroke of its assigned parent and are not painted; and those that
+    are unassigned for no other reason than a crossing.
     """
     n = len(x)
     course, first, count, step = stamps.course, stamps.first, stamps.count, stamps.step
@@ -1209,9 +1653,12 @@ def _unassigned(
     piece_draw = rng.random(n)
     stay_draw = rng.random(n_courses)
 
-    unassigned = _crossing_patches(stamps, half, overlap, p["cross_arm"])
+    at_crossing = _crossing_stamps(stamps, half, overlap, p["cross_arm"])
     # every stamp of a piece reads the draw of the stamp at which the piece was picked up
-    unassigned |= (piece >= 0) & (piece_draw[np.maximum(piece, 0)] < p["detached_unassigned"])
+    unassigned = at_crossing | (
+        (piece >= 0) & (piece_draw[np.maximum(piece, 0)] < p["detached_unassigned"])
+    )
+    by_another_rule = unassigned & ~at_crossing
     if disc is None:
         lead = np.zeros(n_courses, dtype=np.int64)
         starts_unassigned = np.zeros(n_courses, dtype=bool)
@@ -1251,8 +1698,91 @@ def _unassigned(
         trim_px[these] = np.where(undetermined, half[origin], 0.0)
         level_stamps = stamps_outward[stamp_level[level] : stamp_level[level + 1]]
         of = course[level_stamps]
-        unassigned[level_stamps] |= whole[of] | (in_course[level_stamps] < kept_lead[of])
-    return unassigned, in_course * step[course] < trim_px[course]
+        ruled = whole[of] | (in_course[level_stamps] < kept_lead[of])
+        unassigned[level_stamps] |= ruled
+        by_another_rule[level_stamps] |= ruled
+    in_parent_stroke = in_course * step[course] < trim_px[course]
+    return unassigned, in_parent_stroke, at_crossing & ~by_another_rule
+
+
+def _paint_crossings(
+    artery: np.ndarray,
+    vein: np.ndarray,
+    col: np.ndarray,
+    row: np.ndarray,
+    half: np.ndarray,
+    overlap: np.ndarray,
+    is_artery: np.ndarray,
+    p: dict,
+    rng: np.random.Generator,
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """The unassigned patches at crossings as the experts painted them: shaped like the
+    overlap of the two strokes.
+
+    Where an artery crosses a vein, a real label is unassigned on the exact overlap of
+    the two strokes and a little beyond it along both, cut straight across each
+    vessel, and further along the thinner one. A patch is painted here as every pixel
+    of the thinner vessel within ``cross_arm_thin`` times its width of the overlap and
+    every pixel of the wider vessel within ``cross_arm_wide`` times its width; in a
+    share ``cross_swap`` of the patches the other way round.
+
+    ``artery`` and ``vein`` are the native drawings; ``col``, ``row`` and ``half`` the
+    pixel and the half width of every stamp; ``overlap`` marks the stamps whose centre
+    is inside the stroke of the other kind, which tell the width of the two vessels at
+    a crossing. Returns the patches and their surroundings, where the brush stamps that
+    are unassigned for the crossing alone give way to them; None when no artery crosses
+    a vein.
+    """
+    both = artery & vein
+    rows = np.flatnonzero(both.any(axis=1))
+    inside = np.flatnonzero(overlap)
+    if len(rows) == 0 or len(inside) == 0:
+        return None
+    cols = np.flatnonzero(both.any(axis=0))
+    box = (slice(rows[0], rows[-1] + 1), slice(cols[0], cols[-1] + 1))
+    labelled, n_overlaps = ndimage.label(both[box], structure=np.ones((3, 3), dtype=bool))
+    overlaps = np.zeros(both.shape, dtype=labelled.dtype)
+    overlaps[box] = labelled
+    # the overlap that every stamp lies in, and from the stamps the widths of its vessels
+    of_stamp = overlaps[
+        np.clip(row[inside], rows[0], rows[-1]), np.clip(col[inside], cols[0], cols[-1])
+    ]
+    size = n_overlaps + 1
+    counts, widths = [], []
+    for of_kind in (is_artery[inside], ~is_artery[inside]):
+        count = np.bincount(of_stamp[of_kind], minlength=size)
+        total = np.bincount(of_stamp[of_kind], half[inside][of_kind], size)
+        counts.append(count)
+        widths.append(2.0 * total / np.maximum(count, 1))
+    crossings = np.flatnonzero((counts[0] > 0) & (counts[1] > 0))
+    crossings = crossings[crossings > 0]
+    if len(crossings) == 0:
+        return None
+    artery_width, vein_width = widths
+    patches = np.zeros(both.shape, dtype=bool)
+    surroundings = np.zeros(both.shape, dtype=bool)
+    extents = ndimage.find_objects(overlaps)
+    swapped = rng.random(len(crossings)) < p["cross_swap"]
+    for k, swap in zip(crossings.tolist(), swapped.tolist()):
+        artery_is_thinner = (artery_width[k] <= vein_width[k]) != swap
+        long_arm, short_arm = p["cross_arm_thin"], p["cross_arm_wide"]
+        artery_arm = (long_arm if artery_is_thinner else short_arm) * artery_width[k]
+        vein_arm = (short_arm if artery_is_thinner else long_arm) * vein_width[k]
+        around = (
+            p["cross_arm"] * np.sqrt(artery_width[k] * vein_width[k]) * CROSSING_SURROUND_GAIN
+            + CROSSING_SURROUND_PX
+        )
+        pad = int(np.ceil(max(artery_arm, vein_arm, around))) + 2
+        window = tuple(
+            slice(max(extent.start - pad, 0), min(extent.stop + pad, side))
+            for extent, side in zip(extents[k - 1], both.shape)
+        )
+        distance = ndimage.distance_transform_edt(overlaps[window] != k)
+        patches[window] |= (artery[window] & (distance <= artery_arm)) | (
+            vein[window] & (distance <= vein_arm)
+        )
+        surroundings[window] |= distance <= around
+    return patches, surroundings
 
 
 def _paint_over(
@@ -1289,8 +1819,9 @@ def draw_native(
     three images that share out the pixels of the drawing between them: "label_artery"
     (red), "label_vein" (blue) and "label_unassigned" (green).
 
-    ``seed`` seeds the labeller's noise (where the visibility threshold drifts, how the
-    edges wobble, where a trunk gets its colour); ``params`` overrides entries of
+    ``seed`` seeds the labeller's noise (where the visibility threshold drifts, which
+    vessels are lost in the cup or let go before the rim, how the strokes wander and
+    their edges wobble, where a trunk gets its colour); ``params`` overrides entries of
     ``PARAMS``; ``field`` chooses the field of view (:func:`native_fov`).
     """
     p = resolve_params(params)
@@ -1312,10 +1843,16 @@ def draw_native(
         x, y = stamps.x, stamps.y
         n = len(x)
         # 1. how wide: the brush
-        half = 0.5 * _stroke_width_px(stamps, p, hand.brush_px)
-        # 2. which stretches are seen: caliber against a threshold that drifts with place
+        half = 0.5 * _stroke_width_px(stamps, p, hand)
+        # 2. which stretches are seen: caliber against a threshold that drifts with
+        # place, and the two places where a vessel that could be seen is not drawn
         piece = np.full(n, -1, dtype=np.int64)
-        if hand.d50_px > 0:
+        out_of_sight = np.zeros(n, dtype=bool)
+        if p["d50_px"] > 0:
+            rng_cup = np.random.default_rng(stream + [_CUP_STREAM])
+            rng_rim = np.random.default_rng(stream + [_RIM_STREAM])
+            out_of_sight = _lost_in_the_cup(nodes, stamps, p, rng_cup)
+            out_of_sight |= _let_go_before_the_rim(stamps, p, frame, field, rng_rim)
             threshold, cell = _smooth_field(rng, NATIVE_SHAPE, p["vis_corr_px"])
             drift = ndimage.map_coordinates(
                 threshold, [y / cell + 1.0, x / cell + 1.0], order=1, mode="nearest"
@@ -1339,7 +1876,12 @@ def draw_native(
             )
         else:
             drawn = np.ones(n, dtype=bool)
-        # 3. how ragged: each edge of the stroke wobbles on its own along the vessel
+        # 3. where the stroke lies: that of a wide vessel wanders about the vessel
+        if hand.wander_px > 0:
+            rng_wander = np.random.default_rng(stream + [_WANDER_STREAM])
+            wander = _stroke_wander(half, p, hand.wander_px, rng_wander)
+            x, y = _moved_sideways(stamps, x, y, wander)
+        # 4. how ragged: each edge of the stroke wobbles on its own along the vessel
         if hand.jitter_px > 0:
             corr = p["edge_corr_px"] / p["step_px"]
             left = _edge_wobble(rng, n, corr, hand.jitter_px)
@@ -1349,42 +1891,33 @@ def draw_native(
                 corr = p["edge_slow_corr_px"] / p["step_px"]
                 left = left + _edge_wobble(rng_slow, n, corr, hand.slow_px)
                 right = right + _edge_wobble(rng_slow, n, corr, hand.slow_px)
-            same_next = np.r_[stamps.course[1:] == stamps.course[:-1], False]
-            same_previous = np.r_[False, same_next[:-1]]
-            tangent_x = np.where(same_next, np.r_[x[1:], 0] - x, 0) + np.where(
-                same_previous, x - np.r_[0, x[:-1]], 0
-            )
-            tangent_y = np.where(same_next, np.r_[y[1:], 0] - y, 0) + np.where(
-                same_previous, y - np.r_[0, y[:-1]], 0
-            )
-            norm = np.maximum(np.hypot(tangent_x, tangent_y), 1e-9)
-            shift = 0.5 * (left - right)
-            x = x - shift * tangent_y / norm
-            y = y + shift * tangent_x / norm
+            x, y = _moved_sideways(stamps, x, y, 0.5 * (left - right))
             half = np.maximum(half + 0.5 * (left + right), np.minimum(half, 1.0))
         margin = 40
         keep = (
             drawn
+            & ~out_of_sight
             & (x > -margin)
             & (x < NATIVE_SHAPE[1] + margin)
             & (y > -margin)
             & (y < NATIVE_SHAPE[0] + margin)
         )
+        is_artery = stamps.vtype == ARTERY
         for key, vessel_type in (("artery", ARTERY), ("vein", VEIN)):
             chosen = keep & (stamps.vtype == vessel_type)
             drawing[key] = _stamp(NATIVE_SHAPE, x[chosen], y[chosen], half[chosen]) & fov
         if not labels:
             return drawing
-        # 4. which colour: the artery/vein labeller
+        # 5. which colour: the artery/vein labeller
         rng_label = np.random.default_rng(stream + [_LABEL_STREAM])
+        col = np.clip(np.rint(x).astype(np.int64), 0, NATIVE_SHAPE[1] - 1)
+        row = np.clip(np.rint(y).astype(np.int64), 0, NATIVE_SHAPE[0] - 1)
         overlap = np.zeros(n, dtype=bool)
         if hand.crossings_green:
-            col = np.clip(np.rint(x).astype(np.int64), 0, NATIVE_SHAPE[1] - 1)
-            row = np.clip(np.rint(y).astype(np.int64), 0, NATIVE_SHAPE[0] - 1)
             overlap = keep & np.where(
-                stamps.vtype == ARTERY, drawing["vein"][row, col], drawing["artery"][row, col]
+                is_artery, drawing["vein"][row, col], drawing["artery"][row, col]
             )
-        unassigned, in_parent_stroke = _unassigned(
+        unassigned, in_parent_stroke, for_crossing_alone = _unassigned(
             stamps,
             x,
             y,
@@ -1397,7 +1930,26 @@ def draw_native(
             rng_label,
         )
         chosen = keep & unassigned & ~in_parent_stroke
+        painted = None
+        if hand.crossings_green and p["cross_arm_thin"] > 0:
+            rng_crossing = np.random.default_rng(stream + [_CROSSING_STREAM])
+            painted = _paint_crossings(
+                drawing["artery"],
+                drawing["vein"],
+                col,
+                row,
+                half,
+                overlap,
+                is_artery,
+                p,
+                rng_crossing,
+            )
+        if painted is not None:
+            # a crossing is painted in the shape of the overlap, not with the brush
+            chosen &= ~(for_crossing_alone & painted[1][row, col])
         green = _stamp(NATIVE_SHAPE, x[chosen], y[chosen], half[chosen]) & fov
+        if painted is not None:
+            green |= painted[0] & fov
         red, blue = drawing["artery"] & ~green, drawing["vein"] & ~green
         _paint_over(red, blue, p["artery_on_top"], rng_label)
         drawing.update(label_artery=red, label_vein=blue, label_unassigned=green)

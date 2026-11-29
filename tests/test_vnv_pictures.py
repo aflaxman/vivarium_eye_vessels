@@ -360,7 +360,22 @@ def test_growth_frames_follow_development(coarse_spec: Path) -> None:
     )  # before the first step, after 12, 24 and the last of the 30 steps
     assert all(frame.size == (240, 240) for frame in frames)
     vessels = [int(reddish(frame).sum() + bluish(frame).sum()) for frame in frames]
-    assert vessels[0] == 0 < vessels[1] < vessels[2] < vessels[3]
+    assert vessels[0] < vessels[1] < vessels[2] < vessels[3]
+
+    # before the first step the eye has the vessels of its nerve head and no others; they
+    # are thin, and a larger frame shows them at their calibers
+    size, view = 960, animate.DEFAULT_VIEW_MM
+    (before,) = animate.growth_frames(coarse_spec, seed=3, max_steps=0, size=size)
+    sim = simulation.build_vasculature_simulation(coarse_spec, seed=3)
+    anatomy = simulation.get_vasculature(sim).state["anat"]
+    center_x, center_y, _ = animate.camera_field()
+    disc_column = (anatomy["disc"][0] - (center_x - view)) / (2 * view) * size
+    disc_row = ((center_y + view) - anatomy["disc"][1]) / (2 * view) * size
+    disc_radius = anatomy["disc_radius"] / (2 * view) * size
+    for vessel in (reddish(before), bluish(before)):
+        rows, columns = np.nonzero(vessel)
+        assert len(rows) > 30
+        assert (np.hypot(columns - disc_column, rows - disc_row) < disc_radius).all()
 
     grown = animate.growth_frames(coarse_spec, seed=3, steps_per_frame=60, size=240)
     assert len(grown) >= 3

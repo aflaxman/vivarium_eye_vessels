@@ -30,6 +30,14 @@ PAINTED_OVER_FRAME = LEFT_EYE_FRAME  # its label paints one vessel over the othe
 NO_NOISE = {"d50_px": 0.0, "edge_jitter_px": 0.0}  # every vessel drawn, with even edges
 # ... and every trunk handed over at the same distance, no twig left undetermined by chance
 ONE_HANDOVER = {**NO_NOISE, "handover_sigma": 0.0, "undetermined_twig": 0.0}
+# What the labeller knows of two places, switched off: no vessel is lost in the cup of
+# the nerve head (the vessels built here start anywhere) or let go before the rim
+NO_PLACES = {"cup_depth": 0.0, "rim_stop_thin": 0.0, "rim_stop_wide": 0.0}
+# A labeller who sees what is above the threshold and nothing below it, everywhere, and
+# draws it with even edges where it lies
+STEADY = {"vis_sigma": 0.0, "edge_jitter_px": 0.0, **NO_PLACES}
+KEEN_FRAME, STRICT_FRAME = "01_h", "03_h"  # twigs followed furthest, and least far
+ONE_FINE_BRUSH_FRAME = "05_h"  # its labeller had no brush under 4 px
 DISC_MM = (4.7, 0.5)  # optic disc of the eyes built here
 DISC_RADIUS_MM = 0.9
 # Share of the vessel pixels that are green in the real artery/vein labels at working
@@ -229,6 +237,25 @@ def test_frames_carry_the_hand_of_their_labellers() -> None:
     }
     assert sorted(own_brush) == ["03_h", "11_h", "12_h", "13_h", "14_h", "15_h"]
     assert all(4.5 < brush < 5.8 for brush in own_brush.values())
+    # one hand had no fine brush
+    own_finest = {
+        name: info["finest_px"]
+        for name, info in infos.items()
+        if info["finest_px"] != obs.PARAMS["w_min_px"]
+    }
+    assert own_finest == {ONE_FINE_BRUSH_FRAME: 4.0}
+    # every labeller stopped following a twig at a caliber of their own; pooled over the
+    # masks of a kind, it is the threshold of the parameters
+    thresholds = np.array([info["d50_px"] for info in infos.values()])
+    assert thresholds.min() == infos[KEEN_FRAME]["d50_px"] == 3.74
+    assert thresholds.max() == infos[STRICT_FRAME]["d50_px"] == 5.15
+    assert np.median(thresholds) == 4.60
+    pooled = obs.PARAMS["d50_px"]
+    assert thresholds[:10].mean() == pytest.approx(pooled, abs=0.01)
+    assert thresholds[10:].mean() == pytest.approx(
+        obs.HAND_PAINTED_D50_GAIN * pooled, abs=0.02
+    )
+    assert thresholds[:10].std(ddof=1) > 3 * thresholds[10:].std(ddof=1)
     # the artery/vein labels: where a trunk gets its colour, and what a crossing looks like
     handovers = np.array([info["handover"] for info in infos.values()])
     assert handovers.min() == 0.46 and handovers.max() == 1.14
@@ -333,7 +360,8 @@ def test_width_law_follows_the_photographic_calibration() -> None:
         modelled = np.sqrt(stroke_px * knee) if stroke_px < knee else stroke_px
         assert modelled == pytest.approx(caliber_px, abs=0.2), (stroke_px, caliber_px)
         assert obs.drawn_width_px(caliber_px) == pytest.approx(stroke_px, abs=0.3)
-    # experts under-draw thin vessels: a vessel at the visibility threshold gets the finest brush
+    # experts under-draw thin vessels: a vessel at the visibility threshold of the pooled
+    # labeller gets the finest brush
     threshold = obs.PARAMS["d50_px"]
     assert obs.drawn_width_px(threshold) == pytest.approx(obs.PARAMS["w_min_px"], abs=0.05)
 
@@ -367,9 +395,23 @@ def test_parameters_resolve_to_pixels_and_unknown_names_are_refused() -> None:
     assert physical["min_dash_mm"] == pytest.approx(0.15, abs=0.005)
     assert physical["d_typed_um"] == pytest.approx(29.4, abs=0.05)
     assert obs.resolve_params({"d_typed_um": 26.0})["d_typed_px"] == pytest.approx(5.0)
-    # what is left to the frame stays undecided until a frame is drawn
-    left_to_the_frame = ("edge_jitter_px", "edge_slow_px", "handover", "crossings_green")
-    assert all(physical[name] is None for name in left_to_the_frame)
+    # the rim of the field: how far before it a vessel is let go, and which vessels are wide
+    assert physical["rim_margin_thin_mm"] == pytest.approx(0.29, abs=0.005)
+    assert physical["rim_margin_wide_mm"] == pytest.approx(0.09, abs=0.005)
+    assert physical["rim_wide_um"] == pytest.approx(31.4, abs=0.05)
+    resolved = obs.resolve_params({"rim_margin_thin_mm": 0.52, "rim_wide_um": 26.0})
+    assert resolved["rim_margin_thin_px"] == pytest.approx(100.0)
+    assert resolved["rim_wide_px"] == pytest.approx(5.0)
+    # what is left to the frame, or to the eye, stays undecided until a frame is drawn
+    left_to_the_frame = (
+        "edge_jitter_px",
+        "edge_slow_px",
+        "wander_px",
+        "handover",
+        "crossings_green",
+    )
+    left_to_the_eye = ("disc_mm", "disc_radius_mm", "cup_radius_mm", "cup_lost")
+    assert all(physical[name] is None for name in left_to_the_frame + left_to_the_eye)
 
     with pytest.raises(ValueError, match="Unknown observation parameter"):
         obs.resolve_params({"d50": 4.0})
@@ -380,17 +422,19 @@ def stroke_width(
     x_mm: Tuple[float, float],
     copies: int = 16,
     frame: str = RIGHT_EYE_FRAME,
+    seen: Dict[str, float] = NO_NOISE,
     **params: float,
 ) -> float:
     """Mean width (native px) of the stroke of a horizontal vessel between two places.
 
     ``make(y_mm)`` builds the vessel at one height. A stroke covers a whole number of
     pixel rows, one more or one fewer with the place of its centre between two rows, so
-    the vessel is drawn ``copies`` times, each a further part of a pixel down.
+    the vessel is drawn ``copies`` times, each a further part of a pixel down. ``seen``
+    says how the labeller sees the vessels: all of them, unless told otherwise.
     """
     apart_px = 96 + 1 / copies
     heights = [2.0 - k * apart_px * obs.MM_PER_NATIVE_PX for k in range(copies)]
-    drawing = label(network(*(make(y) for y in heights)), frame, **{**NO_NOISE, **params})
+    drawing = label(network(*(make(y) for y in heights)), frame, **{**seen, **params})
     cols, _ = obs.to_native(np.array(x_mm), 0.0, frame)
     first, last = int(np.ceil(cols.min())), int(np.floor(cols.max()))
     return float(drawing[:, first:last].sum() / ((last - first) * copies))
@@ -433,19 +477,25 @@ def test_strokes_have_the_width_of_the_law_and_twigs_keep_their_brush() -> None:
 # visibility
 # ----------------------------------------------------------------------------
 def test_nothing_is_drawn_far_below_the_threshold_and_everything_far_above() -> None:
-    threshold = obs.PARAMS["d50_px"]
+    threshold = obs.frame_info(RIGHT_EYE_FRAME)["d50_px"]
     assert not label(comb(0.7 * threshold)).any()
 
-    clearly_visible = comb(1.5 * threshold)
-    drawn = label(clearly_visible)
+    # strokes under WANDER_FROM_PX wide: they lie on their vessels
+    clearly_visible = comb(1.3 * threshold)
+    assert obs.drawn_width_px(1.3 * threshold) < obs.WANDER_FROM_PX
+    drawn = label(clearly_visible, **NO_PLACES)
     assert np.array_equal(drawn, label(clearly_visible, d50_px=0.0))
     _, pieces = ndimage.label(drawn, structure=EIGHT_CONNECTED)
     assert pieces == 12  # every vessel in one piece
+    # in the cup and before the rim a vessel that could be seen is not drawn
+    as_the_frame_shows_it = label(clearly_visible)
+    assert as_the_frame_shows_it.any() and not (as_the_frame_shows_it & ~drawn).any()
+    assert 0.9 * drawn.sum() < as_the_frame_shows_it.sum() < drawn.sum()
 
 
 def test_a_long_vessel_near_the_threshold_is_drawn_in_runs_not_dots() -> None:
-    near_threshold = comb(1.1 * obs.PARAMS["d50_px"])
-    drawn = label(near_threshold, seed=0)
+    near_threshold = comb(1.1 * obs.frame_info(RIGHT_EYE_FRAME)["d50_px"])
+    drawn = label(near_threshold, seed=0, **NO_PLACES)
     everything = label(near_threshold, seed=0, d50_px=0.0)
     share = drawn.sum() / everything.sum()
     assert 0.15 < share < 0.85
@@ -462,7 +512,8 @@ def test_a_long_vessel_near_the_threshold_is_drawn_in_runs_not_dots() -> None:
 
 
 def test_a_lost_vessel_is_picked_up_only_close_to_where_it_was_lost() -> None:
-    faint, clear = 0.7 * obs.PARAMS["d50_px"], 2.0 * obs.PARAMS["d50_px"]
+    threshold = obs.frame_info(RIGHT_EYE_FRAME)["d50_px"]
+    faint, clear = 0.7 * threshold, 2.0 * threshold
 
     def with_gap(gap_mm: float) -> pd.DataFrame:
         """A clear vessel that turns faint for a stretch and is clear again after it."""
@@ -475,7 +526,8 @@ def test_a_lost_vessel_is_picked_up_only_close_to_where_it_was_lost() -> None:
         return table
 
     def pieces(gap_mm: float) -> int:
-        return ndimage.label(label(with_gap(gap_mm)), structure=EIGHT_CONNECTED)[1]
+        drawing = label(with_gap(gap_mm), **NO_PLACES)
+        return ndimage.label(drawing, structure=EIGHT_CONNECTED)[1]
 
     short_gap = 0.5 * obs.PARAMS["gap_max_px"] * obs.MM_PER_NATIVE_PX
     long_gap = 2.0 * obs.PARAMS["gap_max_px"] * obs.MM_PER_NATIVE_PX
@@ -484,7 +536,8 @@ def test_a_lost_vessel_is_picked_up_only_close_to_where_it_was_lost() -> None:
 
 
 def test_a_side_twig_is_a_piece_from_the_edge_of_its_parent_onwards() -> None:
-    faint, clear = 0.7 * obs.PARAMS["d50_px"], 2.0 * obs.PARAMS["d50_px"]
+    threshold = obs.frame_info(RIGHT_EYE_FRAME)["d50_px"]
+    faint, clear = 0.7 * threshold, 2.0 * threshold
     shortest = obs.PARAMS["min_dash_px"]
     trunk_px = 16.0
     in_the_trunk = trunk_px / 2  # of the twig's length lies in the stroke of the trunk
@@ -498,7 +551,7 @@ def test_a_side_twig_is_a_piece_from_the_edge_of_its_parent_onwards() -> None:
             vessel((0.0, 0.0), (0.0, top), clear, spacing_mm=0.02),
             vessel((0.0, top), (0.0, top + 1.0), faint),
         )
-        drawing = label(tree(trunk, (len(trunk) // 2, twig)), **params)
+        drawing = label(tree(trunk, (len(trunk) // 2, twig)), **NO_PLACES, **params)
         _, row = obs.to_native(0.0, 0.0, RIGHT_EYE_FRAME)
         return int(drawing[: int(row - trunk_px)].sum())
 
@@ -533,22 +586,128 @@ def test_twigs_are_drawn_with_the_usual_brush_of_the_labeller_of_the_frame() -> 
     assert given == pytest.approx(4.6, abs=0.15)
     in_um = stroke_width(straight(5.0), middle, frame=RAGGED_FRAME, w_usual_um=4.6 * 5.2)
     assert in_um == pytest.approx(given, abs=1e-9)
-    # a twig that is thin throughout gets the finest brush from every hand
+    # a twig that is thin throughout gets the finest brush of the hand
     thin = stroke_width(straight(3.5), middle, frame=RAGGED_FRAME)
     assert thin == pytest.approx(finest, abs=0.15)
+    # which one labeller did not have: the finest strokes of that mask are 4 px wide
+    only_brush = obs.frame_info(ONE_FINE_BRUSH_FRAME)["finest_px"]
+    assert finest + 0.5 < only_brush < usual
+    drawn = stroke_width(straight(3.5), middle, frame=ONE_FINE_BRUSH_FRAME)
+    assert drawn == pytest.approx(only_brush, abs=0.15)
+    given = stroke_width(straight(3.5), middle, frame=ONE_FINE_BRUSH_FRAME, w_min_px=finest)
+    assert given == pytest.approx(finest, abs=0.15)
 
 
-def test_hand_painted_labels_stop_following_a_twig_at_a_larger_caliber() -> None:
-    threshold = obs.PARAMS["d50_px"]
-    assert 1.0 < 1.05 < obs.HAND_PAINTED_D50_GAIN
-    between = comb(1.05 * threshold, n=3)
-    steady = {"vis_sigma": 0.0, "edge_jitter_px": 0.0}  # a threshold that does not drift
-    assert label(between, RIGHT_EYE_FRAME, **steady).any()
-    assert not label(between, RAGGED_FRAME, **steady).any()
+def test_every_frame_is_drawn_with_the_threshold_of_its_own_labeller() -> None:
+    frames = (KEEN_FRAME, RIGHT_EYE_FRAME, RAGGED_FRAME, STRICT_FRAME)
+    thresholds = [obs.frame_info(frame)["d50_px"] for frame in frames]
+    assert thresholds == sorted(thresholds) and thresholds[0] + 1.0 < thresholds[-1]
+    # vessels between the thresholds of two labellers are drawn by the one and not by
+    # the other
+    calibers = np.r_[thresholds[0] - 0.2, np.add(thresholds[:-1], thresholds[1:]) / 2, 5.5]
+    for seen_by, caliber in enumerate(calibers):
+        vessels = comb(caliber, n=3)
+        for k, frame in enumerate(frames):
+            assert label(vessels, frame, **STEADY).any() == (k < seen_by), (caliber, frame)
     # a threshold that is given is the threshold in every frame
-    given = label(between, RAGGED_FRAME, d50_px=threshold, **steady)
-    in_um = label(between, RAGGED_FRAME, d50_um=threshold * obs.UM_PER_NATIVE_PX, **steady)
-    assert given.any() and np.array_equal(given, in_um)
+    between = comb(calibers[1], n=3)
+    assert label(between, STRICT_FRAME, d50_px=thresholds[0], **STEADY).any()
+    assert not label(between, KEEN_FRAME, d50_px=thresholds[-1], **STEADY).any()
+    in_px = label(between, STRICT_FRAME, d50_px=4.0, **STEADY)
+    in_um = label(between, STRICT_FRAME, d50_um=4.0 * obs.UM_PER_NATIVE_PX, **STEADY)
+    assert np.array_equal(in_px, in_um)
+    # no threshold: every vessel is drawn, by every labeller
+    assert label(comb(1.0, n=3), STRICT_FRAME, d50_px=0.0).any()
+
+
+def test_the_caliber_that_gets_the_finest_brush_moves_with_the_threshold_of_the_labeller() -> (
+    None
+):
+    knee, usual, finest = (obs.PARAMS[key] for key in ("d_true_px", "w_usual_px", "w_min_px"))
+    middle = (-3.0, 3.0)
+    # for the pooled labeller a twig is thin throughout under 4.7 px
+    thin_below = float(np.sqrt(0.5 * (finest + usual) * knee))
+    assert thin_below == pytest.approx(4.74, abs=0.01)
+
+    def straight(caliber_px: float) -> Callable[[float], pd.DataFrame]:
+        def at_height(y: float) -> pd.DataFrame:
+            return vessel((-5.0, y), (4.9, y), caliber_px)
+
+        return at_height
+
+    def width(caliber_px: float, frame: str, **params: float) -> float:
+        return stroke_width(straight(caliber_px), middle, frame=frame, seen=STEADY, **params)
+
+    # the keenest labeller follows twigs to 3.74 px: a twig of 4.4 px is not a thin one
+    # for that hand, and gets the usual brush
+    keen = obs.frame_info(KEEN_FRAME)["d50_px"]
+    assert keen < keen / obs.PARAMS["d50_px"] * thin_below < 4.4 < thin_below
+    assert width(4.4, KEEN_FRAME) == pytest.approx(usual, abs=0.15)
+    assert width(3.9, KEEN_FRAME) == pytest.approx(finest, abs=0.15)
+    # with the same threshold given as a number, the hand is the pooled one
+    pooled_hand = width(4.4, KEEN_FRAME, d50_px=keen)
+    assert pooled_hand == pytest.approx(max(4.4**2 / knee, finest), abs=0.15)
+    # the labeller who follows twigs least far draws a vessel of 5.4 px as a thin one
+    strict = obs.frame_info(STRICT_FRAME)["d50_px"]
+    brush = obs.frame_info(STRICT_FRAME)["usual_px"]
+    assert strict < 5.4 < strict / obs.PARAMS["d50_px"] * thin_below
+    assert width(5.4, STRICT_FRAME) == pytest.approx(5.4**2 / knee, abs=0.15)
+    assert width(5.4, STRICT_FRAME, d50_px=strict) == pytest.approx(brush, abs=0.15)
+
+
+def test_the_pooled_labeller_draws_the_frames_of_one_kind_of_mask_alike() -> None:
+    switched_off = {
+        "cup_depth": 0.0,
+        "rim_stop_thin": 0.0,
+        "rim_stop_wide": 0.0,
+        "wander_px": 0.0,
+        "cross_arm_thin": 0.0,
+    }
+    for frame in obs.frames():
+        hand_painted = obs.frame_info(frame)["hand_painted"]
+        pooled = obs.pooled_labeller_params(frame)
+        gain = obs.HAND_PAINTED_D50_GAIN if hand_painted else 1.0
+        assert pooled == {
+            "d50_px": obs.PARAMS["d50_px"] * gain,
+            "w_min_px": obs.PARAMS["w_min_px"],
+            **switched_off,
+        }
+        assert obs.resolve_params(pooled)["d50_px"] == pooled["d50_px"]
+    with pytest.raises(ValueError, match="Unknown frame"):
+        obs.pooled_labeller_params("16_h")
+
+    quiet = {"vis_sigma": 0.0, "edge_jitter_px": 0.0}
+    # the threshold: what the keenest labeller draws and the pooled one does not
+    keen, pooled_threshold = obs.frame_info(KEEN_FRAME)["d50_px"], obs.PARAMS["d50_px"]
+    between = comb(0.5 * (keen + pooled_threshold), n=3)
+    pooled = obs.pooled_labeller_params(KEEN_FRAME)
+    assert label(between, KEEN_FRAME, **quiet).any()
+    assert not label(between, KEEN_FRAME, **quiet, **pooled).any()
+    # and the other way round where the labeller followed twigs less far
+    strict = obs.frame_info(STRICT_FRAME)["d50_px"]
+    between = comb(0.5 * (strict + pooled_threshold), n=3)
+    pooled = obs.pooled_labeller_params(STRICT_FRAME)
+    assert not label(between, STRICT_FRAME, **quiet).any()
+    assert label(between, STRICT_FRAME, **quiet, **pooled).any()
+    # blind to the nerve head and the rim, with every stroke on its vessel: what is
+    # above the threshold is drawn where it lies, as with no threshold at all
+    wide = eye(comb(10.0))
+    for frame in (RIGHT_EYE_FRAME, ONE_FINE_BRUSH_FRAME, RAGGED_FRAME):
+        drawn = label(wide, frame, **quiet, **obs.pooled_labeller_params(frame))
+        assert np.array_equal(drawn, label(wide, frame, **NO_NOISE))
+        in_the_cup = label(wide, frame, cup_lost=1.0, **quiet)
+        assert (drawn & ~in_the_cup).any() and not (in_the_cup & ~drawn).any()
+    # the finest brush is the one of the parameters in every frame
+    frame, middle = ONE_FINE_BRUSH_FRAME, (-3.0, 3.0)
+
+    def thin_twig(y: float) -> pd.DataFrame:
+        return vessel((-5.0, y), (4.9, y), 4.5)
+
+    seen = {**quiet, **obs.pooled_labeller_params(frame)}
+    width = stroke_width(thin_twig, middle, frame=frame, seen=seen)
+    assert width == pytest.approx(4.5**2 / obs.PARAMS["d_true_px"], abs=0.15)
+    own_width = stroke_width(thin_twig, middle, frame=frame, seen=STEADY)
+    assert own_width == pytest.approx(obs.frame_info(frame)["finest_px"], abs=0.15)
 
 
 def test_hand_painted_edges_also_wobble_slowly() -> None:
@@ -570,11 +729,330 @@ def test_hand_painted_edges_also_wobble_slowly() -> None:
     )
 
 
+def test_the_stroke_of_a_wide_vessel_wanders_about_the_vessel_in_smooth_frames() -> None:
+    frame = RIGHT_EYE_FRAME
+    seen = {"vis_sigma": 0.0, **NO_PLACES}  # the edges are left to the hand of the frame
+    columns = slice(1150, 2500)
+    rows = np.arange(obs.NATIVE_SHAPE[0])[:, None]
+
+    def centre(drawing: np.ndarray) -> np.ndarray:
+        """Row of the middle of a stroke that runs along the rows, column by column."""
+        stroke = drawing[:, columns]
+        return (stroke * rows).sum(axis=0) / stroke.sum(axis=0)
+
+    def across(caliber_px: float) -> pd.DataFrame:
+        """A vessel across the field, a little off the rows of the pixel grid."""
+        return vessel((-4.0, 0.0), (4.0, 0.3), caliber_px)
+
+    def wander(caliber_px: float, in_frame: str = frame, **params: float) -> np.ndarray:
+        """Offset of the stroke of a vessel from where it lies unmoved."""
+        moved = label(across(caliber_px), in_frame, **seen, **params)
+        unmoved = label(across(caliber_px), in_frame, **{**seen, **params, "wander_px": 0.0})
+        return centre(moved) - centre(unmoved)
+
+    def correlation(offset: np.ndarray, lag: int) -> float:
+        return float(np.corrcoef(offset[:-lag], offset[lag:])[0, 1])
+
+    # a stroke of 14 px wanders by WANDER_PX, and slowly: over wander_corr_px
+    offset = wander(14.0)
+    assert obs.WANDER_PX == 0.8 and obs.PARAMS["wander_corr_px"] == 18.0
+    assert 0.55 < offset.std() < 1.05
+    assert np.abs(offset).max() < 4 * obs.WANDER_PX
+    near, within_reach, far = (correlation(offset, lag) for lag in (2, 9, 90))
+    assert near > 0.8 and 0.3 < within_reach < 0.75 and abs(far) < 0.25
+    # the stroke moves as a whole and keeps its width
+    moved = label(across(14.0), frame, **seen)
+    unmoved = label(across(14.0), frame, wander_px=0.0, **seen)
+    assert unmoved[:, columns].sum() == pytest.approx(14.0 * 1350, rel=0.01)
+    assert moved[:, columns].sum() == pytest.approx(unmoved[:, columns].sum(), rel=0.015)
+    # narrower strokes wander less, and none under WANDER_FROM_PX
+    half_way = 0.5 * (obs.WANDER_FROM_PX + obs.WANDER_FULL_PX)
+    assert 0.35 * offset.std() < wander(half_way).std() < 0.8 * offset.std()
+    assert obs.drawn_width_px(5.5) < obs.WANDER_FROM_PX
+    assert not wander(5.5).any()
+    # a wander that is given is the wander
+    assert 1.6 * offset.std() < wander(14.0, wander_px=1.6).std() < 2.1 * offset.std()
+    # hand-painted strokes get none of their own, and take one that is given
+    assert not obs.frame_info(frame)["hand_painted"]
+    assert not wander(14.0, RAGGED_FRAME).any()
+    assert wander(14.0, RAGGED_FRAME, wander_px=0.8).std() > 0.5
+    # nor does a drawing whose edges are given, or one in which every vessel is drawn:
+    # the tracing of a real label carries the wander of its own strokes
+    assert not wander(14.0, edge_jitter_px=0.0).any()
+    assert not wander(14.0, d50_px=0.0).any()
+
+
+# ----------------------------------------------------------------------------
+# the nerve head and the rim of the field
+# ----------------------------------------------------------------------------
+STAR_HEADINGS = np.arange(24) * 15.0 + 7.0
+STAR_CALIBER_PX = 10.0
+# From this distance (px) on the stroke of a trunk of the star is clear of its neighbours'
+STAR_APART_PX = 26.0
+ROUND_END_PX = STAR_CALIBER_PX / 2  # what a stroke paints before its first stamp
+
+
+def star(length_mm: float = 2.5) -> pd.DataFrame:
+    """An eye of 24 trunks that leave the centre of the optic disc, each by itself."""
+    trunks = (
+        vessel(DISC_MM, polar(DISC_MM, heading, length_mm), STAR_CALIBER_PX)
+        for heading in STAR_HEADINGS
+    )
+    return eye(network(*trunks))
+
+
+def drawn_at(
+    drawing: np.ndarray, points_mm: Sequence[Sequence[float]], frame: str
+) -> np.ndarray:
+    """Whether a native drawing is label at points of the eye."""
+    points = np.asarray(points_mm, dtype=float).reshape(-1, 2)
+    cols, rows = obs.to_native(points[:, 0], points[:, 1], frame)
+    return drawing[np.rint(rows).astype(int), np.rint(cols).astype(int)]
+
+
+def drawn_from_px(drawing: np.ndarray, frame: str, length_mm: float) -> np.ndarray:
+    """Distance (px) from the disc centre at which every trunk of the star begins to be
+    drawn: ``STAR_APART_PX`` for a trunk that is drawn from its root on."""
+    sampled_px = np.arange(STAR_APART_PX, length_mm / obs.MM_PER_NATIVE_PX - 5.0)
+    starts = []
+    for heading in STAR_HEADINGS:
+        points = [polar(DISC_MM, heading, d * obs.MM_PER_NATIVE_PX) for d in sampled_px]
+        on = drawn_at(drawing, points, frame)
+        assert on.any(), "a trunk of the star is not drawn at all"
+        starts.append(sampled_px[np.argmax(on)])
+    return np.array(starts)
+
+
+def test_a_vessel_that_is_lost_in_the_cup_is_not_drawn_near_the_root_of_its_tree() -> None:
+    frame = RIGHT_EYE_FRAME
+    length_mm = 3.5
+    nodes = star(length_mm)
+    cup_mm, depth = 1.0, obs.PARAMS["cup_depth"]
+    one_cup = {**STEADY, "cup_depth": depth, "cup_radius_mm": cup_mm}
+
+    def drawn_from(seed: int = 0, **params: float | None) -> np.ndarray:
+        drawing = label(nodes, frame, seed, **{**one_cup, **params})
+        return drawn_from_px(drawing, frame, length_mm)
+
+    # no vessel is lost: every trunk is drawn from the root on
+    assert np.all(drawn_from(cup_lost=0.0) == STAR_APART_PX)
+    assert np.all(drawn_from(cup_lost=1.0, cup_depth=0.0) == STAR_APART_PX)
+    # every vessel is lost, at one depth: nothing is drawn within cup_depth cup radii
+    reach_px = depth * cup_mm / obs.MM_PER_NATIVE_PX
+    assert reach_px > 3 * STAR_APART_PX
+    alike = drawn_from(cup_lost=1.0, cup_sigma=0.0)
+    assert np.ptp(alike) <= 3.0
+    assert np.median(alike) == pytest.approx(reach_px - ROUND_END_PX, abs=3.0)
+    # every vessel at a depth of its own: the logarithms of 24 draws have a standard
+    # deviation of cup_sigma, 0.55
+    own = drawn_from(cup_lost=1.0) + ROUND_END_PX
+    assert 0.6 * reach_px < np.median(own) < 1.6 * reach_px
+    assert 0.3 < np.std(np.log(own)) < 0.8
+    assert not np.array_equal(own, drawn_from(seed=1, cup_lost=1.0) + ROUND_END_PX)
+    # a share of the vessels is lost, the others are drawn from the root on
+    half = drawn_from(cup_lost=0.5) > STAR_APART_PX
+    assert 6 <= half.sum() <= 18
+    # the share is the eye's: real eyes differ in it, from none to most of the trunks
+    shares = np.array([(drawn_from(seed) > STAR_APART_PX).mean() for seed in range(12)])
+    assert shares.min() < 0.2 and shares.max() > 0.6
+    assert 0.2 < shares.mean() < 0.6  # 0.40 in the mean of many eyes
+    # the label follows the drawing: what is not drawn has no colour, and beyond it the
+    # trunk is unassigned as far as it is on the disc
+    assert handover_mm(frame) > 1.2 * reach_px * obs.MM_PER_NATIVE_PX
+    native = painted(nodes, frame, cup_lost=1.0, cup_sigma=0.0, handover_sigma=0.0, **one_cup)
+    on_a_trunk = [
+        polar(DISC_MM, STAR_HEADINGS[0], share * reach_px * obs.MM_PER_NATIVE_PX)
+        for share in (0.5, 1.15, 2.0)
+    ]
+    assert colours(native, on_a_trunk, frame) == "-gr"
+
+
+def test_the_cup_is_as_large_as_the_network_or_the_caller_says() -> None:
+    frame = RIGHT_EYE_FRAME
+    all_lost = {**STEADY, "cup_depth": 0.5, "cup_lost": 1.0, "cup_sigma": 0.0}
+
+    def cup_radius_mm(nodes: pd.DataFrame, seed: int = 0, **params: float) -> float:
+        """The radius of the cup, read off where the trunks of a star begin."""
+        drawing = label(nodes, frame, seed, **all_lost, **params)
+        reach_px = np.median(drawn_from_px(drawing, frame, 2.5)) + ROUND_END_PX
+        return float(reach_px * obs.MM_PER_NATIVE_PX / all_lost["cup_depth"])
+
+    tolerance = 3.0 * obs.MM_PER_NATIVE_PX / all_lost["cup_depth"]
+    # a network that does not say how large its cup is has one of 0.55 disc radii, give
+    # or take 0.055 from eye to eye
+    silent = star()
+    assert "cup_radius" not in silent.attrs["anat"]
+    radii = np.array([cup_radius_mm(silent, seed) for seed in range(8)])
+    shares = radii / DISC_RADIUS_MM
+    mean, deviation = obs.CUP_RADIUS_DISC_RADII
+    assert (mean, deviation) == (0.55, 0.055)
+    assert np.all(np.abs(shares - mean) < 2.5 * deviation + tolerance / DISC_RADIUS_MM)
+    assert shares.mean() == pytest.approx(mean, abs=deviation)
+    assert 0.3 * deviation < shares.std(ddof=1) < 2.0 * deviation
+    # of the disc that the caller gives, when the caller gives one
+    larger = np.array([cup_radius_mm(silent, seed, disc_radius_mm=1.8) for seed in range(8)])
+    np.testing.assert_allclose(larger, 2 * radii, atol=3 * tolerance)
+    # what the network says counts for more, and what the caller says for more than both
+    told = star()
+    told.attrs["anat"]["cup_radius"] = 0.7
+    assert cup_radius_mm(told) == pytest.approx(0.7, abs=tolerance)
+    assert cup_radius_mm(told, seed=3) == pytest.approx(0.7, abs=tolerance)
+    assert cup_radius_mm(told, cup_radius_mm=0.4) == pytest.approx(0.4, abs=tolerance)
+    # a network without a disc of its own gets the cup of the mean real disc
+    bare = star()
+    bare.attrs = {}
+    mean_disc_mm = obs.DISC_RADIUS_PX * obs.MM_PER_NATIVE_PX
+    expected = radii * mean_disc_mm / DISC_RADIUS_MM
+    measured = [cup_radius_mm(bare, seed) for seed in range(8)]
+    np.testing.assert_allclose(measured, expected, atol=2 * tolerance)
+
+
+def test_the_cup_is_at_the_roots_of_the_trees_wherever_a_vessel_comes_from() -> None:
+    frame = RIGHT_EYE_FRAME
+    x, y = DISC_MM
+    # a vein that leaves the disc centre upwards, and an artery whose root lies 1 mm
+    # nasal of it and which runs across the root of the vein towards the fovea
+    vein = vessel(DISC_MM, (x, y + 2.0), 12.0, VEIN)
+    artery = vessel((x + 1.0, y), (x - 2.0, y), 12.0, ARTERY, spacing_mm=0.05)
+    nodes = eye(network(vein, artery))
+    reach_mm = 0.3
+    all_lost = {**STEADY, "cup_radius_mm": 1.0, "cup_depth": reach_mm, "cup_sigma": 0.0}
+    drawing = label(nodes, frame, cup_lost=1.0, **all_lost)
+    # the points looked at are clear of the round ends of the strokes, 6 px long
+    round_end_mm = 6.0 * obs.MM_PER_NATIVE_PX
+    assert 0.15 + round_end_mm < reach_mm < 0.5 - round_end_mm
+    # the artery: lost at its own root, drawn between the roots, lost at the root of the
+    # vein and drawn beyond it
+    along_the_artery = [(x + dx, y) for dx in (0.9, 0.5, 0.15, -0.15, -0.5)]
+    seen = drawn_at(drawing, along_the_artery, frame)
+    assert seen.tolist() == [False, True, False, False, True]
+    along_the_vein = [(x, y + 0.15), (x, y + 0.5)]
+    assert drawn_at(drawing, along_the_vein, frame).tolist() == [False, True]
+    kept = label(nodes, frame, cup_lost=0.0, **all_lost)
+    assert drawn_at(kept, along_the_artery + along_the_vein, frame).all()
+
+
+def test_a_table_of_many_detached_vessels_has_a_cup_at_every_root(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    frame = RIGHT_EYE_FRAME
+    rng = np.random.default_rng(0)
+    starts = rng.uniform(-5.0, 5.0, size=(60, 2))
+    headings = rng.uniform(0.0, 360.0, size=len(starts))
+    pieces = network(
+        *(
+            vessel(start, polar(start, heading, 1.0), 8.0, ARTERY + k % 2)
+            for k, (start, heading) in enumerate(zip(starts, headings))
+        )
+    )
+    all_lost = {**STEADY, "cup_radius_mm": 0.4, "cup_depth": 0.5, "cup_lost": 1.0}
+    drawn = label(pieces, frame, **all_lost)
+    everything = label(pieces, frame, **STEADY)
+    # every piece has lost its first stretch (0.2 mm of its 1 mm, give or take), and
+    # nothing but that
+    assert drawn_at(everything, starts, frame).all()
+    assert not drawn_at(drawn, starts, frame).any()
+    assert not (drawn & ~everything).any()
+    lost = (everything & ~drawn).sum() / everything.sum()
+    assert 0.15 < lost < 0.5
+    # so many roots are looked up in a tree: the drawing is the one that going through
+    # them one by one gives
+    assert len(starts) > obs._MANY_PLACES
+    monkeypatch.setattr(obs, "_MANY_PLACES", len(starts))
+    assert np.array_equal(label(pieces, frame, **all_lost), drawn)
+
+
+def spokes(
+    frame: str, headings_deg: Sequence[float], caliber_px: float, beyond_px: float = 60.0
+) -> pd.DataFrame:
+    """Vessels from the centre of the field of a frame outwards to beyond its rim."""
+    col, row, radius = obs.field_circle(frame, "analytic")
+    x, y = obs.from_native(col, row, frame)
+    centre = (float(x), float(y))
+    length = (radius + beyond_px) * obs.MM_PER_NATIVE_PX
+    return network(
+        *(
+            vessel(centre, polar(centre, heading, length), caliber_px, spacing_mm=0.5)
+            for heading in headings_deg
+        )
+    )
+
+
+def test_vessels_are_let_go_before_the_round_rim_of_the_field() -> None:
+    frame = RIGHT_EYE_FRAME
+    assert obs.frame_info(frame)["disc_on_right"]  # the eye's x runs along the columns
+    col, row, radius = obs.field_circle(frame, "analytic")
+    # towards the round rim on both sides, clear of the cuts and of the orientation tab
+    headings = np.r_[np.arange(-34.0, 20.0), np.arange(146.0, 215.0)]
+    sampled_px = np.arange(radius - 600.0, radius + 4.0)
+    seen = {"vis_sigma": 0.0, "edge_jitter_px": 0.0, "cup_depth": 0.0}
+    thin_px, wide_px = 5.0, 10.0
+    assert obs.frame_info(frame)["d50_px"] < thin_px < obs.PARAMS["rim_wide_px"] < wide_px
+
+    def margins(caliber_px: float, **params: float) -> np.ndarray:
+        """Distance (px) before the rim at which every spoke stops being drawn."""
+        drawing = label(spokes(frame, headings, caliber_px), frame, **seen, **params)
+        angles = np.radians(headings)[:, None]
+        cols = np.rint(col + sampled_px * np.cos(angles)).astype(int)
+        rows = np.rint(row - sampled_px * np.sin(angles)).astype(int)
+        on = drawing[rows, cols]
+        assert on[:, 0].all()
+        last = on.shape[1] - 1 - np.argmax(on[:, ::-1], axis=1)
+        return radius - sampled_px[last]
+
+    # without the rule a vessel is drawn up to the rim, where the field of view cuts it
+    for caliber_px in (thin_px, wide_px):
+        to_the_rim = margins(caliber_px, rim_stop_thin=0.0, rim_stop_wide=0.0)
+        assert np.abs(to_the_rim).max() <= 3.0
+    # thin vessels: three in four are let go, 55 px before the rim in the mean
+    stop, mean_px = obs.PARAMS["rim_stop_thin"], obs.PARAMS["rim_margin_thin_px"]
+    assert (stop, mean_px) == (0.75, 55.0)
+    thin = margins(thin_px)
+    let_go = thin > 3.0
+    assert let_go.mean() == pytest.approx(stop, abs=0.12)
+    assert thin[let_go].mean() == pytest.approx(mean_px, rel=0.3)
+    assert np.median(thin[let_go]) == pytest.approx(mean_px * np.log(2.0), rel=0.4)
+    assert thin[let_go].max() > 2.5 * mean_px
+    # wide vessels are followed closer to the rim
+    stop, mean_px = obs.PARAMS["rim_stop_wide"], obs.PARAMS["rim_margin_wide_px"]
+    assert (stop, mean_px) == (0.70, 18.0)
+    wide = margins(wide_px)
+    assert (wide > 3.0).mean() == pytest.approx(stop * np.exp(-8.0 / mean_px), abs=0.15)
+    assert wide.mean() < 0.4 * thin.mean()
+    # the rule can be given: every vessel is let go, 100 px before the rim in the mean,
+    # 0.52 mm; a vessel is wide from the caliber that is given
+    given = margins(thin_px, rim_stop_thin=1.0, rim_margin_thin_px=100.0)
+    assert (given > 3.0).mean() > 0.85 and given.mean() == pytest.approx(100.0, rel=0.25)
+    in_mm = {"rim_stop_thin": 1.0, "rim_margin_thin_mm": 100.0 * obs.MM_PER_NATIVE_PX}
+    np.testing.assert_array_equal(margins(thin_px, **in_mm), given)
+    as_wide = margins(thin_px, rim_wide_px=thin_px - 0.5)
+    assert as_wide.mean() < 0.4 * thin.mean()
+    # another seed lets other vessels go
+    assert not np.array_equal(margins(thin_px, seed=1) > 3.0, let_go)
+
+
+def test_vessels_are_drawn_up_to_the_straight_cuts_of_the_field() -> None:
+    frame = RIGHT_EYE_FRAME
+    col, row, radius = obs.field_circle(frame, "analytic")
+    # towards the top and the bottom of the frame, which cut the field well inside its rim
+    headings = np.r_[np.arange(75.0, 106.0, 3.0), np.arange(255.0, 286.0, 3.0)]
+    assert obs.NATIVE_SHAPE[0] - row < 0.75 * radius and row < 0.75 * radius
+    seen = {"vis_sigma": 0.0, "edge_jitter_px": 0.0, "cup_depth": 0.0}
+    every_vessel_let_go = {"rim_stop_thin": 1.0, "rim_stop_wide": 1.0}
+    for caliber_px in (5.0, 10.0):
+        nodes = spokes(frame, headings, caliber_px)
+        drawing = label(nodes, frame, **seen, **every_vessel_let_go)
+        for edge_row in (0, obs.NATIVE_SHAPE[0] - 1):
+            _, reached = ndimage.label(drawing[edge_row])
+            assert reached == len(headings) // 2, (caliber_px, edge_row)
+
+
 # ----------------------------------------------------------------------------
 # determinism, laterality, layers
 # ----------------------------------------------------------------------------
 def test_same_seed_and_frame_give_the_same_picture_and_another_seed_a_different_one() -> None:
-    nodes = comb(1.1 * obs.PARAMS["d50_px"])
+    # near the threshold of both labellers: all noise matters
+    nodes = comb(1.1 * obs.frame_info(RAGGED_FRAME)["d50_px"])
     first = obs.render(nodes, RAGGED_FRAME, seed=5, field="analytic")
     again = obs.render(nodes, RAGGED_FRAME, seed=5, field="analytic")
     other_seed = obs.render(nodes, RAGGED_FRAME, seed=6, field="analytic")
@@ -729,10 +1207,53 @@ def test_a_trunk_is_unassigned_on_the_disc_and_a_crossing_where_the_label_uses_g
     assert overlap.sum() == pytest.approx(widths, rel=0.1)
     assert not (overlap & ~drawn["label_unassigned"]).any()
     assert 2.3 < drawn["label_unassigned"].sum() / widths < 3.5
-    armless = around_the_crossing(
-        painted(crossing_eye(), frame, cross_arm=0.0, **NO_NOISE), frame
-    )
-    assert armless["label_unassigned"].sum() < 0.7 * drawn["label_unassigned"].sum()
+
+
+def test_a_crossing_patch_has_the_shape_of_the_overlap_and_is_longer_along_the_thinner_vessel() -> (
+    None
+):
+    frame = GREEN_CROSSINGS_FRAME
+    artery_px, vein_px = CROSSING_WIDTHS_PX  # the artery runs along the rows, the vein across
+    assert vein_px < artery_px
+    long_arm, short_arm = obs.PARAMS["cross_arm_thin"], obs.PARAMS["cross_arm_wide"]
+    assert (long_arm, short_arm) == (0.56, 0.26)
+
+    def patch(**params: float) -> Tuple[np.ndarray, np.ndarray, int]:
+        """The patch at the crossing: how long it is in every column of the vein and in
+        every row of the artery, and how many pixels it holds."""
+        native = painted(crossing_eye(), frame, **ONE_HANDOVER, **params)
+        drawn = around_the_crossing(native, frame)
+        vein_columns = np.flatnonzero(drawn["vein"][0])
+        artery_rows = np.flatnonzero(drawn["artery"][:, 0])
+        assert (len(vein_columns), len(artery_rows)) == (vein_px, artery_px)
+        green = drawn["label_unassigned"]
+        along_vein = green[:, vein_columns].sum(axis=0)
+        return along_vein, green[artery_rows].sum(axis=1), int(green.sum())
+
+    # the overlap and an arm beyond it on both sides: 0.56 of its own width along the
+    # thinner vessel, 0.26 of its own width along the wider one
+    along_vein, along_artery, area = patch()
+    assert along_vein.max() == pytest.approx(artery_px + 2 * long_arm * vein_px, abs=2.0)
+    assert along_artery.max() == pytest.approx(vein_px + 2 * short_arm * artery_px, abs=2.0)
+    assert along_vein.max() > along_artery.max() + 6
+    # cut straight across each vessel: as long at its edges as on its axis
+    assert np.ptp(along_vein) <= 1 and np.ptp(along_artery) <= 1
+    # in a share of the patches it is the wider vessel that carries the long arm
+    assert obs.PARAMS["cross_swap"] == 0.08
+    along_vein, along_artery, _ = patch(cross_swap=1.0)
+    assert along_vein.max() == pytest.approx(artery_px + 2 * short_arm * vein_px, abs=2.0)
+    assert along_artery.max() == pytest.approx(vein_px + 2 * long_arm * artery_px, abs=2.0)
+    assert patch(cross_swap=0.0)[2] == area
+    # arms that are given
+    along_vein, along_artery, _ = patch(cross_arm_thin=1.0, cross_arm_wide=0.5)
+    assert along_vein.max() == pytest.approx(artery_px + 2 * vein_px, abs=2.0)
+    assert along_artery.max() == pytest.approx(vein_px + artery_px, abs=2.0)
+    # without an arm the patch is painted with the brush: round, shorter at the edges of
+    # a vessel than on its axis, and as generous as cross_arm makes it
+    along_vein, _, with_the_brush = patch(cross_arm_thin=0.0)
+    assert np.ptp(along_vein) >= 4
+    assert 2.3 < with_the_brush / (artery_px * vein_px) < 3.5
+    assert patch(cross_arm_thin=0.0, cross_arm=0.0)[2] < 0.7 * with_the_brush
 
 
 def test_a_crossing_is_painted_in_one_colour_where_the_label_uses_no_green() -> None:
@@ -767,17 +1288,15 @@ def test_a_crossing_is_painted_in_one_colour_where_the_label_uses_no_green() -> 
 def test_trunks_get_their_colour_at_distances_that_differ_between_vessels_and_labellers() -> (
     None
 ):
-    headings = np.arange(24) * 15.0 + 7.0
-    trunks = (vessel(DISC_MM, polar(DISC_MM, heading, 2.5), 10.0) for heading in headings)
-    star = eye(network(*trunks))
+    nodes = star()
     sampled_px = np.arange(20.0, 460.0, 2.0)
 
     def handovers(frame: str, seed: int = 0, **params: float) -> np.ndarray:
         """Distance (px) from the disc centre at which every trunk of the star turns
         from unassigned to artery."""
-        native = painted(star, frame, seed, **{**NO_NOISE, **params})
+        native = painted(nodes, frame, seed, **{**NO_NOISE, **params})
         distances = []
-        for heading in headings:
+        for heading in STAR_HEADINGS:
             points = [polar(DISC_MM, heading, d * obs.MM_PER_NATIVE_PX) for d in sampled_px]
             letters = colours(native, points, frame)
             green = letters.count("g")
@@ -808,7 +1327,7 @@ def test_trunks_get_their_colour_at_distances_that_differ_between_vessels_and_la
 def test_a_thin_twig_takes_the_label_of_the_place_where_it_leaves_its_parent() -> None:
     frame = GREEN_CROSSINGS_FRAME
     thin_px, wide_px = 5.0, 8.0
-    assert obs.PARAMS["d50_px"] < thin_px < obs.PARAMS["d_typed_px"] < wide_px
+    assert obs.frame_info(frame)["d50_px"] < thin_px < obs.PARAMS["d_typed_px"] < wide_px
     x, y = DISC_MM
     trunk = vessel(DISC_MM, (-2.0, y), 16.0)  # a node every 0.1 mm, towards the fovea
     on_the_disc, beyond_it = 3, 20
@@ -851,7 +1370,8 @@ def test_a_thin_twig_takes_the_label_of_the_place_where_it_leaves_its_parent() -
 
 def test_detached_pieces_and_side_twigs_can_be_left_unassigned() -> None:
     frame = GREEN_CROSSINGS_FRAME
-    faint, clear = 0.7 * obs.PARAMS["d50_px"], 2.0 * obs.PARAMS["d50_px"]
+    threshold = obs.frame_info(frame)["d50_px"]
+    faint, clear = 0.7 * threshold, 2.0 * threshold
     gap = 0.5 * obs.PARAMS["gap_max_px"] * obs.MM_PER_NATIVE_PX
     # an artery far from the disc that is lost for a stretch and picked up again
     lost_and_found = eye(
@@ -862,8 +1382,8 @@ def test_detached_pieces_and_side_twigs_can_be_left_unassigned() -> None:
         )
     )
     attached, in_the_gap, detached = (-2.0, 0.0), (gap / 2 - 1.0, 0.0), (gap, 0.0)
-    always = painted(lost_and_found, frame, detached_unassigned=1.0)
-    never = painted(lost_and_found, frame, detached_unassigned=0.0)
+    always = painted(lost_and_found, frame, detached_unassigned=1.0, **NO_PLACES)
+    never = painted(lost_and_found, frame, detached_unassigned=0.0, **NO_PLACES)
     assert colours(always, [attached, in_the_gap, detached], frame) == "r-g"
     assert colours(never, [attached, in_the_gap, detached], frame) == "r-r"
 
@@ -897,7 +1417,8 @@ def test_the_labeller_finds_the_disc_where_the_network_or_the_caller_says() -> N
 
 
 def test_the_drawing_does_not_depend_on_whether_its_label_is_drawn() -> None:
-    nodes = eye(comb(1.1 * obs.PARAMS["d50_px"]))  # near the threshold: all noise matters
+    # near the threshold of both labellers: all noise matters
+    nodes = eye(comb(1.1 * obs.frame_info(PAINTED_OVER_FRAME)["d50_px"]))
     plain_keys = {"all", "artery", "vein", "fov"}
     plain_keys |= {"native_artery", "native_vein", "native_fov"}
     label_keys = {"label_artery", "label_vein", "unassigned"}
@@ -1017,17 +1538,51 @@ def test_a_typical_eye_gets_as_much_green_as_the_real_labels_have(
 ) -> None:
     shares: Dict[bool, List[float]] = {False: [], True: []}
     overlap_shares = []
-    # the four labels without green crossings, and every third of the eleven with them
-    for frame in ("01_h", "02_h", "03_h", "04_h", "05_h", "08_h", "11_h", "14_h"):
+    # every frame: the labellers differ, and so does the green of one eye between them
+    for frame in obs.frames():
         images = obs.render(typical_eye, frame, field="analytic")
         share = obs.unassigned_share(images["label_artery"], images["label_vein"])
         shares[obs.frame_info(frame)["crossings_green"]].append(share)
         overlap_shares.append(obs.unassigned_share(images["artery"], images["vein"]))
+    assert (len(shares[False]), len(shares[True])) == (4, 11)
     for green_crossings, (low, high) in REAL_UNASSIGNED_SHARE.items():
-        assert low < np.mean(shares[green_crossings]) < high, shares[green_crossings]
+        drawn = shares[green_crossings]
+        assert low < np.mean(drawn) < high, drawn
+        assert max(drawn) < high, drawn
     assert min(shares[True]) > np.mean(shares[False])
+    assert np.ptp(shares[True]) > 0.02
     # the overlaps of the two trees alone are a fraction of the green of a real label
     assert max(overlap_shares) < 0.5 * REAL_UNASSIGNED_SHARE[True][0]
+
+
+def test_every_rule_has_noise_of_its_own_and_the_same_seed_gives_the_same_drawing(
+    typical_eye: pd.DataFrame,
+) -> None:
+    frame, seed = GREEN_CROSSINGS_FRAME, 3
+    first = painted(typical_eye, frame, seed)
+    again = painted(typical_eye, frame, seed)
+    for key in first:
+        assert np.array_equal(first[key], again[key]), key
+    drawn = first["artery"] | first["vein"]
+    other = painted(typical_eye, frame, seed + 1)
+    assert not np.array_equal(drawn, other["artery"] | other["vein"])
+    assert not np.array_equal(first["label_unassigned"], other["label_unassigned"])
+
+    # a rule that is switched off leaves the others as they were: without the cup, or
+    # without the rim, the drawing is the same but for what that rule took away
+    col, row = obs.to_native(*DISC_MM, frame)
+    rows, cols = np.indices(obs.NATIVE_SHAPE, sparse=True)
+    from_disc = np.hypot(cols - col, rows - row) * obs.MM_PER_NATIVE_PX / DISC_RADIUS_MM
+    centre_col, centre_row, radius = obs.field_circle(frame, "analytic")
+    to_rim = radius - np.hypot(cols - centre_col, rows - centre_row)
+    without_cup = label(typical_eye, frame, seed, cup_depth=0.0)
+    without_rim = label(typical_eye, frame, seed, rim_stop_thin=0.0, rim_stop_wide=0.0)
+    in_the_cup, at_the_rim = without_cup & ~drawn, without_rim & ~drawn
+    assert not (drawn & ~without_cup).any() and not (drawn & ~without_rim).any()
+    assert in_the_cup.any() and from_disc[in_the_cup].max() < 2.0
+    longest_margin_px = 10 * obs.PARAMS["rim_margin_thin_px"]
+    assert at_the_rim.any() and to_rim[at_the_rim].max() < longest_margin_px
+    assert not (in_the_cup & at_the_rim).any()
 
 
 def test_real_labels_hold_the_green_that_the_model_is_held_to() -> None:
@@ -1153,6 +1708,33 @@ def test_analytic_field_is_the_real_one_but_for_its_rim(frame: str) -> None:
     assert (real_working ^ analytic_working).sum() < 0.0006 * real_working.sum()
     assert obs.field_source() == "real"
     assert np.array_equal(obs.working_fov(frame), real_working)
+    # and the round stop that is read off the two is the same circle within a pixel or so
+    real_stop = obs.field_circle(frame, "real")
+    analytic_stop = obs.field_circle(frame, "analytic")
+    assert np.hypot(real_stop[0] - analytic_stop[0], real_stop[1] - analytic_stop[1]) < 1.2
+    assert abs(real_stop[2] - analytic_stop[2]) <= 0.5
+    assert obs.field_circle(frame) == real_stop
+
+
+def test_the_round_stop_of_the_field_is_read_off_the_field_of_view() -> None:
+    for frame in obs.frames():
+        info = obs.frame_info(frame)
+        field = obs.native_fov(frame, "analytic")
+        col, row, radius = obs.field_circle(frame, "analytic")
+        # the widest chord of the field is its diameter
+        columns = np.flatnonzero(field.any(axis=0))
+        assert 2 * radius == columns[-1] - columns[0] + 1
+        assert field.sum(axis=1).max() == 2 * radius
+        # it is the circle packaged with the frame, a fit to the boundary of the field,
+        # within half a pixel, and reaches a pixel or so further out
+        assert np.hypot(col - info["fov_cx"], row - info["fov_cy"]) < 0.5
+        assert 0.3 < radius - info["fov_diameter"] / 2 < 1.3
+    # the frame cuts it at the top and at the bottom: its centre is not that of the frame
+    assert obs.NATIVE_SHAPE[0] < 2 * radius < obs.NATIVE_SHAPE[1]
+    with pytest.raises(ValueError, match="Unknown frame"):
+        obs.field_circle("16_h")
+    with pytest.raises(ValueError, match="field of view"):
+        obs.field_circle(RIGHT_EYE_FRAME, "camera")
 
 
 def test_rendering_needs_no_reference_data(

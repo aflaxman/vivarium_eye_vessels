@@ -141,35 +141,50 @@ class RetinalVasculature(Component):
                   nerve head are perfused from the start; the retina follows
                   as the plexus spreads
     flow          demand of the tissue supplied (artery) or drained (vein)
-                  through the element, in mm^2 of tissue; 0 until perfused
+                  through the element, in mm^2 of tissue; 0 until perfused.
+                  The vessels of the nerve head carry its demand from the start
     pressure      pressure drop from the root along the channels of the system,
                   in model units; NaN until perfused
     radius        lumen radius in mm of the vessel at the site, as of the last
-                  computation of the vessel geometry (``geometry_interval``);
-                  NaN for an element that the geometry does not draw: one at
-                  capillary level, or a root that no vessel leaves. The
-                  caliber is that of the flow which the vessel carries at the
-                  site: less than ``flow`` where the geometry has moved the
-                  foot of a side branch to a point before the site
-    arrival_day   developmental day on which the element was first perfused;
-                  NaN before
+                  computation of the vessel geometry (before the first step and
+                  then every ``geometry_interval`` steps); NaN for an element
+                  that the geometry does not draw: one at capillary level, or a
+                  root that no vessel leaves. The caliber is that of the flow
+                  which the vessel carries at the site: less than ``flow``
+                  where the geometry has moved the foot of a side branch to a
+                  point before the site
+    arrival_day   developmental day on which the element was first perfused,
+                  0 for the vessels of the nerve head; NaN before
     ============  =================================================================
 
     **Time.** One simulation step is one developmental step of the engine. The plexus
     front advances ``front_speed_mm_per_day`` times the step size in days per step, so
     the clock counts days of development. The rules of the engine are calibrated for
     an advance of 0.2 mm per step, the spacing of its tissue sites. At the default
-    speed that is a step of 8/9 day, the step of the default model. With another step
-    size the eye is another one, which takes about as long to develop (a tenth less
-    at half the step). The front cannot enter more than one site per step: asked for
-    more, it falls behind the clock, and the component says so when it is set up.
-    Development is complete when the engine says so; from then on the network does
-    not change.
+    speed of 0.2 mm per day that is a step of one day, the step of the default model.
+    With another step size the eye is another one, which takes about as long to
+    develop (a tenth less at half the step). The front cannot enter more than one
+    site per step: asked for more, it falls behind the clock, and the component says
+    so when it is set up. The engine takes ``max_steps`` steps at most, which at half
+    the step is too few for the eyes that develop slowest: the component reports a
+    development that ends there. Development is complete when the engine says so;
+    from then on the network does not change.
 
-    **Randomness.** The engine is seeded with ``randomness.random_seed``: a model
-    specification and a seed define one eye, the same one that
-    :func:`vivarium_eye_vessels.retina.network.generate` grows for that seed and those
-    parameters.
+    **Randomness.** The engine is seeded with ``randomness.random_seed``, a whole
+    number from 0 up: a model specification and a seed define one eye, the same one
+    that :func:`vivarium_eye_vessels.retina.network.generate` grows for that seed and
+    those parameters.
+
+    **The eye.** ``state["anat"]`` holds the landmarks of the eye that the seed has
+    made: the centre and the radius of the optic disc, the fovea, and ``cup_radius``,
+    the radius in mm of the optic cup, the pit of the nerve head beside which the
+    central artery and vein surface. Under ``eye`` it holds the traits of the
+    individual: ``caliber`` and ``vein_to_artery``, the factors by which all its
+    vessels and its veins are wider or narrower than those of the average eye, and what
+    the growth engine has drawn for it besides (the size of its avascular zone, the
+    demand of its macula, how far its trunks run as couples, its cup). Landmarks and
+    traits travel with every vessel table, in ``attrs["anat"]``, and into the
+    description file of a written network.
 
     **Order within a step.** Elements are created at the start of the first
     ``time_step__prepare`` and development advances at the start of ``time_step``
@@ -185,15 +200,16 @@ class RetinalVasculature(Component):
     engine's defaults (``plexus.PARAMS`` without the step, ``geometry.GEOMETRY_PARAMS``).
     ``geometry_interval`` is the number of steps between two computations of the vessel
     geometry while the eye develops. On the grown network of the default model the
-    geometry costs as much as some 25 steps of development, so it is not computed at
+    geometry costs as much as some 30 steps of development, so it is not computed at
     every step: ``radius`` and the vessels that a viewer shows are those of the last
     computation, and :meth:`vessel_nodes` computes the table of the present step when
-    it is asked for it. The geometry of the finished network is always computed.
+    it is asked for it. The geometry of the eye before its first step and that of the
+    finished network are always computed.
     """
 
     CONFIGURATION_DEFAULTS = {
         "retinal_vasculature": {
-            "geometry_interval": 20,
+            "geometry_interval": 30,
             "plexus": configuration_defaults_of(
                 {
                     name: value
@@ -225,6 +241,11 @@ class RetinalVasculature(Component):
             )
         config = self.configuration
         self.seed = int(builder.configuration.randomness.random_seed)
+        if self.seed < 0:
+            raise ValueError(
+                "randomness.random_seed is the seed of the eye and must be a whole "
+                f"number from 0 up, got {self.seed}."
+            )
         self._step_size = builder.time.step_size()()
         self.step_days = _in_days(self._step_size)
 
@@ -238,10 +259,8 @@ class RetinalVasculature(Component):
             name: value for name, value in plexus.PARAMS.items() if name != STEP_PARAMETER
         }
         self.plexus_params = engine_parameters(configured, defaults, "plexus")
-        # Rounded far below anything the model resolves, so that a step size which no
-        # float holds exactly, such as 8/9 day, gives the engine the round 0.2 mm it means.
-        self.plexus_params[STEP_PARAMETER] = round(
-            self.plexus_params[FRONT_SPEED_PARAMETER] * self.step_days, 12
+        self.plexus_params[STEP_PARAMETER] = (
+            self.plexus_params[FRONT_SPEED_PARAMETER] * self.step_days
         )
         self.geometry_params = engine_parameters(
             config.geometry.to_dict(), geometry.GEOMETRY_PARAMS, "geometry"
@@ -252,13 +271,12 @@ class RetinalVasculature(Component):
         self.n_sites = len(self.state["pts"])
         self.n_elements = len(VESSEL_TYPES) * self.n_sites
         self._index = pd.RangeIndex(self.n_elements)
-        self._radius = np.full(self.n_elements, np.nan)
         self._arrival_day = np.full(self.n_elements, np.nan)
         self._record_arrivals()
         self._published: dict[str, np.ndarray] | None = None
         self._nodes: pd.DataFrame | None = None
         self._nodes_step = -1
-        self._table_seen = False
+        self._radius = self._element_radius(self.vessel_nodes())
 
         self.create_simulants = builder.population.get_simulant_creator()
         builder.population.register_initializer(
@@ -303,9 +321,9 @@ class RetinalVasculature(Component):
 
         One row per vessel node as :func:`vivarium_eye_vessels.retina.geometry.vessel_nodes`
         returns it (mm), with the provenance of the network in ``attrs["metadata"]``.
-        The table of a step is computed once, when it is first asked for. Until the
-        first vessel has formed it holds the two roots and no segment, and while the eye
-        develops it is empty at a step for which the geometry cannot build a table.
+        The table of a step is computed once, when it is first asked for. Before the
+        first step it holds the vessels of the nerve head, and while the eye develops
+        it is empty at a step for which the geometry cannot build a table.
 
         With ``latest`` the table is the one that was computed last, which costs
         nothing: while the eye develops it may be up to ``geometry_interval`` - 1 steps
@@ -438,20 +456,16 @@ class RetinalVasculature(Component):
         try:
             nodes = geometry.vessel_nodes(self.state, self.geometry_params)
         except Exception as error:
-            # While the eye develops the geometry module may have nothing to build a
-            # table from: no channel at vessel level yet, or a tree that is back to its
-            # root alone. That step then has no vessels, which is worth a warning once
-            # there has been a table. When development is over, a failure is a failure.
+            # A step of development that the geometry cannot draw is a step without
+            # vessels and no reason to end the run. When development is over, a failure
+            # is a failure.
             if self.development_complete:
                 raise
-            report = self.logger.warning if self._table_seen else self.logger.debug
-            report(
+            self.logger.warning(
                 f"No vessel table at step {self.state['step']} "
                 f"({type(error).__name__}: {error}); taking it that there is no vessel."
             )
             nodes = network.empty_network(self.state["anat"])
-        else:
-            self._table_seen = True
         nodes.attrs["metadata"] = network.provenance(
             self.state, self.seed, self.geometry_params
         )

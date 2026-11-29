@@ -132,7 +132,8 @@ def test_summary_of_an_eye(coarse_eye: pd.DataFrame) -> None:
 
 
 def test_an_empty_network_is_a_node_table_without_rows() -> None:
-    empty = network.empty_network({"disc": (4.7, 0.5), "disc_radius": 0.85, "fovea": (0, 0)})
+    landmarks = {"disc": (4.7, 0.5), "disc_radius": 0.85, "fovea": (0, 0)}
+    empty = network.empty_network(landmarks)
     assert len(empty) == 0
     assert {name: empty[name].dtype for name in empty} == {
         name: np.dtype(dtype) for name, dtype in network.NODE_DTYPES.items()
@@ -142,6 +143,22 @@ def test_an_empty_network_is_a_node_table_without_rows() -> None:
         "disc_radius": 0.85,
         "fovea": [0.0, 0.0],
     }
+    # the cup and the traits of an eye that has them are kept, as plain numbers
+    of_an_eye = {
+        **landmarks,
+        "cup_radius": np.float64(0.5),
+        "eye": {"caliber": np.float64(1.05), "vein_to_artery": 1},
+        "roots": {ARTERY: np.zeros(2)},
+    }
+    carried = network.empty_network(of_an_eye).attrs["anat"]
+    assert carried == {
+        **empty.attrs["anat"],
+        "cup_radius": 0.5,
+        "eye": {"caliber": 1.05, "vein_to_artery": 1.0},
+    }
+    assert type(carried["cup_radius"]) is float
+    assert all(type(value) is float for value in carried["eye"].values())
+    json.dumps(carried)
     assert network.summary(empty)["length_mm"] == 0
     assert network.summary(empty)["max_radius_mm"] is None
     assert len(network.segments(empty)) == 0
@@ -302,6 +319,31 @@ def test_generated_eye_carries_its_provenance(coarse_eye: pd.DataFrame) -> None:
     assert metadata["package_version"] == network.package_version()
 
 
+def test_generation_refuses_what_the_engine_does_not_know() -> None:
+    """A misspelt parameter would give the eye of the defaults without a word, and a
+    misspelt one of the geometry only after the eye has been grown."""
+    with pytest.raises(ValueError, match=r"growth engine.*\['hh'\]"):
+        network.generate(SEED, {"hh": 0.4})
+    with pytest.raises(ValueError, match=r"vessel geometry.*\['twigg'\]"):
+        network.generate(SEED, COARSE_PLEXUS, {"twigg": (0.485, 23.5)})
+    with pytest.raises(ValueError, match="seed of an eye"):
+        network.generate(-1, COARSE_PLEXUS)
+
+
+def test_parameters_of_both_kinds_reach_the_generated_eye(coarse_eye: pd.DataFrame) -> None:
+    cut_short = {**COARSE_PLEXUS, "max_steps": 30}
+    young = network.generate(SEED, cut_short)
+    assert young.attrs["metadata"]["step"] == 30 < coarse_eye.attrs["metadata"]["step"]
+    assert young.attrs["metadata"]["plexus_parameters"]["max_steps"] == 30
+    assert len(young) < 0.5 * len(coarse_eye)
+    assert young.attrs["anat"] == coarse_eye.attrs["anat"]
+
+    thicker = network.generate(SEED, cut_short, {"twig": (0.485, 30.0)})
+    assert thicker.attrs["metadata"]["geometry_parameters"]["twig"] == (0.485, 30.0)
+    assert thicker["radius"].median() > 1.1 * young["radius"].median()
+    assert thicker.attrs["anat"] == young.attrs["anat"]
+
+
 @pytest.mark.parametrize("file_name", ["eye.parquet", "eye.csv", "eye.csv.gz"])
 def test_network_file_round_trip(
     coarse_eye: pd.DataFrame, tmp_path: Path, file_name: str
@@ -321,6 +363,12 @@ def test_network_file_round_trip(
     with open(description_path) as f:
         description = json.load(f)
     assert description == loaded.attrs["metadata"]
+    # the landmarks and the traits of the eye are in the description
+    anatomy = description["anatomy"]
+    assert set(anatomy) == {"disc", "disc_radius", "fovea", "cup_radius", "eye"}
+    assert 0 < anatomy["cup_radius"] < anatomy["disc_radius"]
+    assert {"caliber", "vein_to_artery"} <= set(anatomy["eye"])
+    assert all(isinstance(value, float) for value in anatomy["eye"].values())
     assert description["table"] == file_name and description["note"] == "a test"
     assert description["seed"] == SEED
     assert description["developmental_time_days"] > 0 and description["development_complete"]
@@ -383,11 +431,11 @@ def test_the_fovea_has_an_avascular_centre_and_fine_vessels_around_it(
     fovea = np.array(default_eye.attrs["anat"]["fovea"])
     distance = distance_to_segments(table, fovea)
     diameter = 2 * table["radius"].to_numpy()
-    # no vessel of any caliber in the avascular zone, about 0.8 mm across
-    assert distance.min() > 0.35
+    # no vessel of any caliber in the avascular zone, 0.5 to 1.1 mm across in an eye
+    assert distance.min() > 0.25
     # the macula around it is not empty, and what comes near the fovea is thin
     assert distance.min() < 0.8
-    assert (diameter[distance < 1.0] <= 0.045).all()
+    assert (diameter[distance < 1.0] <= 0.050).all()
     # the trunks keep their distance: they arch around the macula
     assert distance[diameter > 0.080].min() > 2.0
 

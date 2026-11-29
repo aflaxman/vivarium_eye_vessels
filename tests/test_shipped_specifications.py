@@ -6,6 +6,7 @@ end-of-simulation and reporting phases, which is where observers write and where
 viewer could keep a window open.
 """
 
+import json
 import os
 import runpy
 from pathlib import Path
@@ -114,3 +115,9 @@ def test_specification_runs_from_setup_to_report(
     assert not pygame.display.get_init(), "a window outlives the run"
     assert list(results_directory.iterdir()), "the run wrote no results"
     assert list(working_directory.iterdir()) == []
+    # what is written says which eye it is: its landmarks and its traits
+    for vasculature in vasculatures:
+        description = results_directory / f"vessel_network_seed{vasculature.seed}.json"
+        anatomy = json.loads(description.read_text())["anatomy"]
+        assert 0 < anatomy["cup_radius"] < anatomy["disc_radius"]
+        assert anatomy["eye"] == vasculature.state["anat"]["eye"]

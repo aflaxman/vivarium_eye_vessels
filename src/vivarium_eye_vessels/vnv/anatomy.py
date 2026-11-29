@@ -27,8 +27,9 @@ it, through the observation model's own functions:
 
 - Only vessels that would be labelled are counted. An expert follows a vessel from the
   disc outwards and stops where its caliber falls below
-  ``observation.physical_params()["d50_um"]`` (about 23 um); what lies downstream of
-  that point is not counted either.
+  ``observation.physical_params()["d50_um"]`` (about 23 um: the labeller pooled over
+  the masks, where a drawing has the threshold of the labeller of its frame); what lies
+  downstream of that point is not counted either.
 - Vessels are sorted into caliber classes by their *label* width,
   ``observation.drawn_width_um(true caliber)``: experts draw vessels below about 32 um
   narrower than they are. Class limits are those of the label measurements, in pixels
@@ -172,7 +173,8 @@ def class_name(width_px: float) -> str:
 # what an expert labels
 # ----------------------------------------------------------------------------
 def visibility_threshold_um() -> float:
-    """True caliber below which an expert stops following a vessel."""
+    """True caliber below which an expert stops following a vessel: that of the labeller
+    pooled over the masks drawn in smooth strokes."""
     return float(observation.physical_params()["d50_um"])
 
 

@@ -17,6 +17,9 @@ Vivarium dependency:
 - :mod:`~vivarium_eye_vessels.retina.network` works on that node table: one-call
   generation, vessel segments, voxel volumes, files and a summary.
 
+A seed is a whole number from 0 up, and a parameter name that ``PARAMS`` or
+``GEOMETRY_PARAMS`` does not have is an error.
+
 The growth state is a dict. Code outside the engine relies on these entries only:
 
 ``state["pts"]``
@@ -26,11 +29,24 @@ The growth state is a dict. Code outside the engine relies on these entries only
     One object per vascular system with arrays over the n sites: ``par`` (the site
     through which a site is perfused; -1 for the root and for sites not reached),
     ``flow`` (demand downstream of the channel (par[i], i) in mm^2 of tissue supplied;
-    the whole retina is about 550), ``attached`` (bool) and the site index ``root``,
+    the whole retina is about 570), ``attached`` (bool) and the site index ``root``,
     where the central vessel of the system surfaces on the disc. The sites of the
-    vessels on the nerve head are attached from the start; the retina follows.
+    vessels on the nerve head are attached from the start and carry the demand of the
+    nerve head; the retina follows.
 ``state["anat"]``
-    Landmarks of this eye: ``disc`` (2,), ``disc_radius`` (mm) and ``fovea`` (2,).
+    Landmarks of this eye: ``disc`` (2,), ``disc_radius`` (mm), ``fovea`` (2,) and
+    ``cup_radius`` (mm), the radius of the optic cup: the pit of the nerve head, beside
+    which the central vessels surface. Under ``eye`` it holds the traits of the
+    individual eye, drawn when the eye is made, as plain numbers. The geometry applies
+    two of them: ``caliber``, a factor on every lumen diameter, and ``vein_to_artery``,
+    a further factor on those of the veins. The others are the growth engine's own:
+    ``faz_radius`` (mm) and ``faz_oval`` (size and elongation of the foveal avascular
+    zone), ``h_macula`` (mm, spacing of the tissue sites at the centre of the macula),
+    ``couple_reach`` (mm from the centre of the disc, where trunks stop running as
+    couples), ``cup_rel`` (the cup radius in disc radii), ``vessel_origin_nasal_rel``
+    (how far nasal of the centre of the disc the central vessels surface, in disc
+    radii) and ``rim_vessels_planned`` (the number of vessels planned on the nerve
+    head).
 ``state["params"]``
     The parameters in force.
 ``state["step"]``, ``state["time_days"]``, ``state["done"]``
@@ -41,12 +57,13 @@ The node table has one row per vessel node (index = node id): ``x``, ``y``, ``z`
 (lumen radius of that segment, mm), ``vtype`` (1 artery, 2 vein), ``layer``, ``link``,
 ``flow`` (mm^2 of tissue supplied through the segment) and ``site`` (tissue site, -1 for
 the nodes that the geometry inserts between sites and where a side branch leaves its
-trunk). Arteries come first. The radius is a function of the flow and the vessel type
-alone, and no vessel widens downstream. The root of a system is a row at every step,
-with the radius that its flow gives: until a vessel leaves it, it is a node without a
-segment. The ``attrs`` of the table hold the landmarks of the eye under ``"anat"``
-(``disc``, ``disc_radius`` and ``fovea`` as plain numbers) and, under ``"stats"``, what
-the geometry reports about its own work, for each system under its name.
+trunk). Arteries come first. Within an eye the radius is a function of the flow and the
+vessel type alone, and no vessel widens downstream. The root of a system is a row at
+every step, with the radius that its flow gives: until a vessel leaves it, it is a node
+without a segment. The ``attrs`` of the table hold the landmarks and the traits of the
+eye under ``"anat"`` (``disc``, ``disc_radius``, ``fovea``, ``cup_radius`` and ``eye``
+as plain numbers and lists) and, under ``"stats"``, what the geometry reports about its
+own work, for each system under its name.
 """
 
 ARTERY, VEIN = 1, 2

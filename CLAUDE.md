@@ -98,7 +98,7 @@ Engine interface: `plexus.init_state(seed, params) -> state`, `plexus.step(state
 - A target measured on the real labels must be measured on the network by the same definition (`tests/test_vnv_anatomy.py` requires both sides to agree on synthetic trees).
 - Statistics must reject the negative controls and accept a held-out real eye (`tests/test_vnv_structure.py`).
 - The observation model never adds or bends a vessel (the stroke of a wide vessel wanders about it by a pixel or so, as hand-drawn strokes do), and a network must not break, hide or dot its own vessels to look like a mask.
-- The engine in the package is the one that the fourth blind panel judged; `docs/validation.md`, section 4.8, lists what gave it away, and `docs/model.md`, section 10, the known differences from real eyes.
+- The engine in the package is the one that the fourth blind panel judged, with one default changed after the panel: `plexus.eye_caliber_sd`, the spread of the caliber trait between eyes, is 0.055 where the eyes of the panel had 0.07. It was calibrated on drawings so that their vessel area differs as it does between the real masks (`docs/validation.md`, section 3.7); the trees do not depend on it, and with 0.07 a seed is exactly the eye that the panel saw. The calibrated spread has not been judged by a panel. `docs/validation.md`, section 4.8, lists what gave the eyes away, and `docs/model.md`, section 10, the known differences from real eyes.
 
 ### Packaging
 

@@ -1,5 +1,56 @@
 **Unreleased**
 
+ - The spread of vessel calibers between eyes is calibrated on drawings:
+   ``eye_caliber_sd`` is 0.055 (0.07 before)
+
+   - **Why.** The caliber of an eye is one factor on every lumen
+     diameter. Its spread between eyes had been set to the spread of
+     trunk calibers between real eyes. The fourth blind panel and the
+     scorecards then showed what the same factor does to the twigs at a
+     labeller's visibility threshold: thin eyes were drawn sparse and
+     wide eyes heavy. Two of the eight eyes of the panel were its
+     sparsest tiles, and the vessel area of 30 drawings was 8.2 to
+     14.1 % of the field, with 7 outside the 8.9 to 12.2 % of the 15
+     real masks, and varied 1.4 times as much as between the masks
+   - **What changed.** One default of ``retina/plexus.py``. With 0.055
+     the vessel area differs between drawings of simulated eyes as it
+     does between the real masks: 0.95 and 0.97 times as much in two
+     sets of 60 eyes that are not the eyes of the scorecards (1.14 in
+     both with 0.07). Of the drawings of 60 eyes by all 15 labellers,
+     14 % lie
+     outside the range of the masks (21 % with 0.07), where 2 of the 15
+     real eyes lie outside the range of the other 14. The spreads of
+     the other traits are unchanged. A seed is the same eye as before,
+     tree, flows and landmarks, with every lumen diameter multiplied by
+     one number; with ``eye_caliber_sd`` 0.07 it is exactly the eye
+     that the fourth panel saw
+   - **What it costs and what remains.** Trunk calibers now differ less
+     between eyes than real ones do: read on drawings, the venular
+     equivalent 0.9 times and the arteriolar 0.6 times as much as
+     between the real labels (1.05 and 0.77 before). One factor on
+     every diameter cannot give the real spread of vessel area and of
+     trunk calibers at once. Sparse and heavy drawings are rarer, not
+     gone: the 30 drawings cover 8.5 to 13.6 % of the field, 5 of them
+     outside the real range, and the two sparse eyes of the panel, drawn
+     again, cover 8.5 and 8.2 % (8.2 and 7.9 % before; the real minimum
+     is 8.9 %). What a label shows of the tree (centreline density,
+     junctions, loops) still varies 1.6 to 2.0 times as much as between
+     real masks, which the spread of a trait does not mend
+   - **Where the model stands** (``docs/validation.md``). 33 of 49
+     anatomical quantities within one tolerance of their target and 4
+     beyond two (32 and 3 with the spread of 0.07); all 31 image
+     statistics inside the range of the real eyes in the mean of eight
+     eyes, while a single simulated eye lies outside that range on 6.2
+     of them (6.6), and on 3.8 in a sample of thirty (4.3), where a
+     real eye held out lies outside on 3.7
+   - **Not judged.** The fourth blind panel saw the eyes with the spread
+     of 0.07. The calibrated spread has not been judged by a panel
+   - **Tests.** The test of the caliber traits also holds that their
+     spreads change nothing else about an eye. 472 tests, as before
+   - **Documentation.** ``docs/model.md``, ``docs/validation.md``,
+     ``README.rst`` and ``CLAUDE.md`` describe the calibrated model; the
+     figures in ``docs/vnv/`` are drawn from it
+
  - The plexus model of the next entry is refined before its release:
    every eye has traits of its own, the nerve head has a cup and a plan
    of its own, and every photograph has its labeller
@@ -52,23 +103,25 @@
      masks; the green patch at a crossing has the shape of the overlap;
      the stroke of a wide vessel wanders about the vessel by a pixel.
      New: ``pooled_labeller_params`` and ``field_circle``
-   - **Where the model stands** (``docs/validation.md``). 32 of 49
-     anatomical quantities within one tolerance of their target and 3
-     beyond two (34 and 4 before); all 31 image statistics inside the
-     range of the real eyes in the mean of eight eyes (30 before), while
-     a single simulated eye now lies outside that range on 6.6 of them
-     and a real eye held out on 3.7. The spread of a quantity between
-     simulated eyes is 0.87 of its spread between real eyes in the
-     median (0.61 before). By the scorecards the refinement is not an
-     improvement; what it bought is eyes that differ about as much as
-     real eyes do and 0.7 points of realism over its base in the fourth
-     panel
+   - **Where the model stood** as the fourth panel judged it, with the
+     caliber spread of 0.07 (the entry above has the numbers after the
+     calibration). 32 of 49 anatomical quantities within one tolerance
+     of their target and 3 beyond two (34 and 4 before); all 31 image
+     statistics inside the range of the real eyes in the mean of eight
+     eyes (30 before), while a single simulated eye lay outside that
+     range on 6.6 of them and a real eye held out on 3.7. The spread of
+     a quantity between simulated eyes was 0.87 of its spread between
+     real eyes in the median (0.61 before). By the scorecards the
+     refinement is not an improvement; what it bought is eyes that
+     differ about as much as real eyes do and 0.7 points of realism
+     over its base in the fourth panel
    - **The fourth blind panel.** Every simulated eye was shown once and
      all 15 real eyes were shown. Realism out of 10, black-and-white /
      artery-vein tiles: expert masks of real eyes 7.3 / 8.4, this model
-     5.8 / 5.7, the growth model of the second panel with the path model
-     of the third 5.6 / 6.0, level with it, and the first version of
-     this model 5.0 / 5.0. One of the 24 ratings of this model said
+     as it then was, with the caliber spread of 0.07, 5.8 / 5.7, the
+     growth model of the second panel with the path model of the third
+     5.6 / 6.0, level with it, and the first version of this model
+     5.0 / 5.0. One of the 24 ratings of this model said
      "real" (one judge, one artery/vein tile): the first such rating in
      four panels and the only one among 258, not a sign that the eyes
      pass for real. 14 of 45 ratings of real masks said "simulated"
@@ -83,12 +136,13 @@
      new with this version; a sunburst of twigs round the macula;
      vessels drawn as strokes of constant width; eyes at the thin end of
      the caliber trait that are too sparse, new with this version; and
-     arteries and veins as rails in some eyes. Nothing was changed in
-     response to the fourth panel
+     arteries and veins as rails in some eyes. Nothing but the spread
+     of the caliber trait (the entry above) was changed in response to
+     the fourth panel
    - **Tests.** 472 tests (447 before)
    - **Documentation.** ``docs/model.md``, ``docs/validation.md``,
-     ``README.rst`` and ``CLAUDE.md`` describe this version; the figures
-     in ``docs/vnv/`` are drawn from it
+     ``README.rst`` and ``CLAUDE.md`` describe this version, with the
+     calibration of the entry above
 
  - The particle model is replaced by a model of a capillary plexus that
    flow remodels into an arteriole tree and a venule tree
@@ -143,7 +197,7 @@
      scale is 5.2 um per pixel of an HRF photograph, a 60 degree field
      (the old harness assumed 45 degrees). There is no composite score any
      more. Realism is judged by blind panels, of which four were run;
-     the entry above says where the model stands. The judges of the
+     the two entries above say where the model stands. The judges of the
      panels were AI vision models, not clinicians
    - **Commands.** New: ``vnv_report`` (the two scorecards for several
      seeds) and ``vnv_blind_panel`` (``tiles`` writes shuffled tiles of

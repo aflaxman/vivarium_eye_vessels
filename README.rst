@@ -182,24 +182,34 @@ How realistic is it?
 
 The simulated eyes have the plan of a healthy posterior pole (optic disc and fovea in place, two
 temporal arcades round a vessel-free centre, alternating arterioles and venules, trunk calibers
-that differ from eye to eye about as much as in real eyes) and, drawn the way an expert labels a
+that are right in the mean and differ from eye to eye, those of the veins as much as in real
+eyes and those of the arteries 0.6 times as much) and, drawn the way an expert labels a
 photograph, they agree with 15 real eyes on most of what was measured: in the mean of eight
-simulated eyes, 32 of 49 anatomical quantities lie within one tolerance of their target and 3
+simulated eyes, 33 of 49 anatomical quantities lie within one tolerance of their target and 4
 lie more than two tolerances away, and all 31 image statistics lie inside the range of the real
-eyes, although a single simulated eye falls outside that range in 6.6 of them where a single
-real eye does in 3.7. They do not pass for real: in the latest of four blind panels the model of
-this package was rated 5.8 out of 10 for realism on black-and-white tiles and 5.7 on
-artery/vein tiles against 7.3 and 8.4 for expert masks of real eyes, and one of its 24 ratings
-said "real" (one judge, one artery/vein tile), the only such rating among 258 ratings of
-simulated images in the four panels; the judges were AI vision models and not ophthalmologists
-or trained graders, so no human has graded these images, and in that panel 14 of their 45
-ratings of real masks said "simulated". What gives the simulated eyes away is, first, the
-optic disc (the trunks meet in one point as a star of straight spokes, where real trunks form
-an irregular knot beside a hollow cup), then a vessel that seems to link the superior and the
-inferior vessels temporal to the fovea, a sunburst of twigs round the macula, vessels drawn as
-strokes of constant width, arteries and veins that run as rails, and eyes at the thin end of
-the caliber trait that are too sparse; the evidence, with every number that was missed, is in
-`docs/validation.md <docs/validation.md>`__.
+eyes, although a single simulated eye falls outside that range in 6.2 of them (3.8 in a sample
+of thirty eyes) where a single real eye does in 3.7.
+
+They do not pass for real: in the latest of four blind panels the model of this package was
+rated 5.8 out of 10 for realism on black-and-white tiles and 5.7 on artery/vein tiles against
+7.3 and 8.4 for expert masks of real eyes, and one of its 24 ratings said "real" (one judge,
+one artery/vein tile), the only such rating among 258 ratings of simulated images in the four
+panels; the judges were AI vision models and not ophthalmologists or trained graders, so no
+human has graded these images, and in that panel 14 of their 45 ratings of real masks said
+"simulated". What gave the simulated eyes away was, first, the optic disc (the trunks meet in
+one point as a star of straight spokes, where real trunks form an irregular knot beside a
+hollow cup), then a vessel that seems to link the superior and the inferior vessels temporal to
+the fovea, a sunburst of twigs round the macula, vessels drawn as strokes of constant width,
+arteries and veins that run as rails, and eyes at the thin end of the caliber trait that were
+drawn too sparse.
+
+One thing was changed after that panel. How much the caliber of the vessels differs from eye
+to eye (``eye_caliber_sd``) was narrowed from 0.07 to 0.055, the value at which the amount of
+vessel in a drawing differs between simulated eyes as it does between the real masks. A seed
+is the same eye as before, with calibers nearer to those of the average eye; sparse and heavy
+drawings are rarer and still occur. The panel judged the eyes before this change, and the eyes
+as they are now have not been judged by a panel. The evidence, with every number that was
+missed, is in `docs/validation.md <docs/validation.md>`__.
 
 Documentation
 -------------

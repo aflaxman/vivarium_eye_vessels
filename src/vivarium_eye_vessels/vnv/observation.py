@@ -57,11 +57,11 @@ its trunks over to their colour at its own distance from the disc, and four use 
 green at crossings. One network therefore looks different from frame to frame, as real
 eyes do from mask to mask. At working resolution the vessel area of a network of the
 growth engine has a standard deviation of 0.4-0.5 % of the field of view over the 15
-frames (the default eye covers 9.1-10.7 %), and a drawing falls into 28-484 pieces per
-megapixel of field, with 0-39 isolated pixels; the 15 real masks cover 8.9-12.2 %
+frames (the default eye covers 9.3-10.8 %), and a drawing falls into 37-491 pieces per
+megapixel of field, with 1-42 isolated pixels; the 15 real masks cover 8.9-12.2 %
 (1.0 %) and fall into 32-562 pieces, with 0-43 isolated pixels. Eyes differ by more
 than frames do: every eye has calibers of its own, and eight eyes of the default model
-cover 8.0-15.0 % of the field in their 120 drawings.
+cover 8.3-14.5 % of the field in their 120 drawings.
 A statistic of a model is to be taken over several frames.
 :func:`pooled_labeller_params` draws a frame with the labeller pooled over the masks of
 its kind instead.

@@ -481,9 +481,19 @@ PARAMS: dict[str, Any] = dict(
     q_pair_own=0.01,
     # --- traits of the eye that the vessel geometry applies ------------------------------
     # relative: between-eye standard deviation of the logarithm of the factor on every
-    # lumen diameter of an eye
-    eye_caliber_sd=0.07,
-    # relative: the same for the factor on the lumen diameters of its veins
+    # lumen diameter of an eye. Calibrated on drawings through the observation model,
+    # against the expert masks of the 15 HRF eyes: the factor moves twigs across the
+    # caliber at which a labeller stops, so the vessel area of a drawing goes as about
+    # its power 1.5. With 0.055 the vessel area differs between drawings of 60 eyes by
+    # the 15 labellers as it does between the masks (standard deviation 1.0 % of the
+    # field in both); with 0.07 it differed 1.2 times as much. The trunks then differ
+    # less than real ones: the central retinal venular equivalent of the drawings 0.9
+    # times and the arteriolar 0.6 times as much as between the real labels
+    eye_caliber_sd=0.055,
+    # relative: the same for the factor on the lumen diameters of its veins. With 0.06
+    # the ratio of the two equivalents differs between those drawings 0.9 times as much
+    # as between the real labels; without this trait the networks have a quarter of the
+    # real spread
     eye_vein_to_artery_sd=0.06,
 )
 

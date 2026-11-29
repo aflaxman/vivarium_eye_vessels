@@ -475,7 +475,8 @@ def test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels(growth: Gro
 
 def test_the_calibers_of_an_eye_carry_its_traits(growth: Growth) -> None:
     """Every vessel of an eye is wider or narrower by its caliber trait, every vein
-    by its vein-to-artery trait besides; the same two factors can be set for all eyes."""
+    by its vein-to-artery trait besides; the same two factors can be set for all eyes.
+    How much the two traits differ between eyes changes nothing else about an eye."""
     state = growth.state
     eye = state["anat"]["eye"]
     average_eye = {**geometry.GEOMETRY_PARAMS, "eye_caliber": 1.0, "eye_vein_to_artery": 1.0}
@@ -501,6 +502,20 @@ def test_the_calibers_of_an_eye_carry_its_traits(growth: Growth) -> None:
     )
     assert set_for_all[ARTERY] == pytest.approx(1.1 * of_this_eye[ARTERY])
     assert set_for_all[VEIN] == pytest.approx(1.1 * 0.9 * of_this_eye[VEIN])
+
+    # the same variates are drawn whatever the spread of a trait: half the spread of the
+    # caliber trait is the square root of the factor, in the same eye
+    other_spreads = {
+        **COARSE_PLEXUS,
+        "eye_caliber_sd": 0.5 * plexus.PARAMS["eye_caliber_sd"],
+        "eye_vein_to_artery_sd": 0.0,
+    }
+    same_eye = plexus.init_state(SEED, other_spreads)
+    traits = dict(same_eye["anat"]["eye"])
+    assert traits.pop("caliber") == pytest.approx(eye["caliber"] ** 0.5)
+    assert traits.pop("vein_to_artery") == 1.0
+    assert traits == {name: eye[name] for name in traits}
+    assert np.array_equal(same_eye["pts"], state["pts"])
 
 
 def test_the_breathing_of_couples_is_fixed_in_the_tissue_of_an_eye() -> None:

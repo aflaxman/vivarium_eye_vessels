@@ -788,8 +788,8 @@ crossings in every eye, held by a test). There are no tissue sites and no mesh e
 so nothing grows into the avascular zone (17), and a vessel cannot lie outside the tissue (09).
 Every tissue site is attached to both systems in each of 30 seeds, so no tissue waits for a distant
 tip (04, 05). The arcades grow round a region that the plexus enters late, and no trunk is aimed
-at the fovea: of eight simulated eyes one has a stretch of wide vessel in the papillomacular
-sector, less than the real eyes have (0.01 against 0.15 ± 0.27 DFD per DFD^2) (08). The ten
+at the fovea: of eight simulated eyes two have a stretch of wide vessel in the papillomacular
+sector, less than the real eyes have (0.02 against 0.15 ± 0.27 DFD per DFD^2) (08). The ten
 removed findings concern the capillary
 sprouts, the third dimension and the force caches. With them went the capillary bed as vessels and
 the depth of the retina, which the new model does not have.
@@ -837,27 +837,35 @@ four panels and the only one among 258 ratings of simulated images, which is not
 the eyes pass for real. The judges were AI vision models, not clinicians, and in the fourth panel
 they separated real from simulated less well than before: 14 of their 45 ratings of real masks
 said "simulated", where the third panel had none, in part because the third panel had shown some
-trees twice, which helped them. One judge still separated all 33 tiles correctly.
+trees twice, which helped them. One judge still separated all 33 tiles correctly. The fourth
+panel judged the model before one change that was made in answer to it: the spread of vessel
+calibers between eyes was narrowed (next paragraph), so the package now grows the same eyes
+with calibers nearer to those of the average eye. The model with the narrowed spread has not
+been judged by a panel.
 
 Four findings stand in a new form. The layout at the disc (03): the calibers of the trunks agree
 with real labels and every eye now has a cup and a plan of its own, but the trunks meet in one
 point as a star of straight spokes or leave it as a smooth bar, where real trunks form an
 irregular knot beside a hollow cup; it is still the first thing the judges name, and veins wider
-than 31 and 52 um at the disc are now too many (10.3 and 8.0 against 8.5 and 6.2). Branching
-(05): vessels still branch too often (unbranched runs of 0.115 against 0.138 DFD); how evenly
-tissue is covered is now inside the range of the real eyes in the mean and outside it in 8 of 30
+than 31 and 52 um at the disc are now too many (10.4 and 8.0 against 8.5 and 6.2). Branching
+(05): vessels still branch too often (unbranched runs of 0.114 against 0.138 DFD); how evenly
+tissue is covered is now inside the range of the real eyes in the mean and outside it in 7 of 30
 eyes. Arteries and veins (07): they alternate and leave the disc together, the gap between the
 two vessels of a couple now varies along their course, and the number of crossings of the two
-systems is within one tolerance of the real one (48.6 against 44.4 ± 8.3); but judges still find
+systems is within one tolerance of the real one (48.0 against 44.4 ± 8.3); but judges still find
 rails in some eyes, and temporal to the fovea they find a vessel that seems to link the superior
 and the inferior system, a fault that is new with the refinement. The macula (10): no trunk runs
 through it and small vessels point at the fovea, but it is a sunburst of twigs round a round free
-zone, and wide vessels keep too far from the fovea (0.47 against 0.35 DFD for vessels over
+zone, and wide vessels keep too far from the fovea (0.48 against 0.35 DFD for vessels over
 60 um). The refinement brought one more fault that the review could not have listed: the trait
-that lets eyes differ in caliber makes some of them too sparse and some too heavy when they are
-drawn (the vessel area of 7 of 30 drawings lies outside the range of the real masks), and two of
-the eight eyes of the fourth panel were its sparsest tiles. Finding 09, the capillary scale, was
-removed with the layers: capillaries are not modelled as vessels.
+that lets eyes differ in caliber made some of them too sparse and some too heavy when they were
+drawn (the vessel area of 7 of 30 drawings lay outside the range of the real masks), and two of
+the eight eyes of the fourth panel were its sparsest tiles. After that panel the spread of the
+trait was narrowed until the vessel area differs between drawings as it does between the real
+masks. Such drawings are rarer now (5 of the 30) and still occur, the trunks of the arteries
+differ less between eyes than real ones do, and no panel has judged the change (validation.md,
+section 3.7). Finding 09, the capillary scale, was removed with the layers: capillaries are not
+modelled as vessels.
 
 **Engineering.** The documented `simulate run` works with and without a display, is tested and runs
 in CI from a built wheel (01, 04, 05). The specification defines the model that is validated, and

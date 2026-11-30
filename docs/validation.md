@@ -400,8 +400,8 @@ round the disc count as one. The scorecard does not go through a drawing, so the
 nerve head and of the rim of the field (section 2.3) do not act on it. Each measurement exists
 for a label image and for a node table, and both feed one summary.
 
-Five things about the label side decide numbers, and four of them were wrong in earlier
-versions of the targets:
+Six things about the label side decide numbers. Four of them were wrong in earlier versions
+of the targets, and one is still read wrong at some crossings:
 
 - *The width of a labelled vessel* is the area of its stroke over its length, along a stretch
   of 2.5 widths each way about the place (`anatomy.stroke_width`). Twice the distance
@@ -523,6 +523,78 @@ versions of the targets:
   centreline in the mean of the 15 labels). The nearest vein of an artery may still be
   unassigned label, as the vein of a crossing patch is; with assigned veins alone the spacing
   of the real eyes would read 0.082 instead of 0.080 DFD.
+- *A stretch can lie in a patch or in a blob.* A width is read on a stretch of centreline about
+  the place where the curve reaches it, and nothing holds the stretch to the vessel that is
+  crossed. Unassigned label is in the image of either tree, and a patch in which an artery and a
+  vein cross reaches beyond the edges of each vessel along the other (section 2.4): the image is
+  wider there than the vessel. A stretch that reaches into a patch therefore reads the vessel
+  too wide, also where the curve lies on the vessel's own colour beside the patch, and so does
+  the stroke beside a patch from which a crossing on the patch takes its width. With no
+  unassigned label at all, the same happens where a stretch runs into the broad stroke in which
+  a label joins two vessels for a way before a fork or a confluence, or into the blob of a
+  junction, as where a twig meets a trunk more than twice as wide. None of this is repaired. Of
+  the 817 crossings that are counted on the circles and the station lines of the 15 labels (five
+  more are left to the other tree), 25 were found to read 1 to 5 px (5 to 25 um) wider than the
+  vessel is beside the patch or the blob, about half of them 2 px or more: twenty for a patch or
+  another piece of unassigned label, all in masks 05 to 15, which paint patches, and five for a
+  blob, one of them in mask 03; twelve on the circles and thirteen on the station lines. The
+  count is not sharp at its limit of 1 px. The twenty are 1 px or more narrower when the same
+  rules read them on the part of their stretch that lies beside the patch; but a painted vessel
+  is not of one width there, and the chords of the stroke, which are rough at that size
+  themselves, put one to three of the twenty below 1 px and three to five other crossings above
+  it. The blobs hold no unassigned label to go by and were found by chords and by eye (a twig of
+  mask 09 that is 3.7 to 4.0 px wide and reads 4.8 px next to its trunk is on the limit and not
+  among them). The widest vein of mask 11 reads 171 um where it is 158 um wide beside its patch
+  and the widest artery of mask 12 reads 150 um for 139; the widest artery of mask 15 reads
+  99 um beside a fork where it is 82 to 84 um wide (another, of 89 um, is then the widest); the
+  arcade vein of mask 08 at 0.25 DFD reads 172 um for 147 to 151; a vein of mask 08 that is
+  70 um wide at most reads 82 um and counts among those wider than 78 um; and a vein of mask 03
+  reads 83 um at 0.5 DFD, in the broad stroke before a confluence, where it is 69 um wide. The
+  least certain of those that decide an entry of a card is the arcade vein of mask 12 at
+  0.5 DFD, which reads 165 um on a stretch that lies half in an unassigned piece: it is 150 to
+  158 um wide beside that piece and 164 um by its chords next to the line. With the 25 as wide
+  as their vessels, 27 entries of the label cards of seven eyes would move and ten targets: the
+  widest artery from 118.5 to 116.5 um, 0.12 of its tolerance, and the widest vein, the two
+  central equivalents and their ratio, the veins wider than 78 um (4.47 for 4.53) and the four
+  arcade calibers by less than 0.1 of theirs; with the widths that chords give, the same entries
+  and targets move, the widest artery by 0.11. The tolerances of the ten would be 0.90 to 1.02
+  times what they are, and no quantity of section 3.5 would change its class, with eight seeds
+  or with thirty; nor would one with every crossing read beside its patches, however small the
+  difference, which moves the widest artery by 0.13 of its tolerance. The reading errs the other
+  way where a label paints one vessel across the other without a patch, as masks 01 to 04 do and
+  the others in places: where a curve passes the overlap, the vessel underneath is read on what
+  shows of it. Two crossings are known to be read so, a vein of 129 um in mask 05 that reads
+  90 um on the circle and an arcade vein of 103 um in mask 03 that reads 75 um at 1.0 DFD; there
+  may be more. With these two as well, 30 entries would move, the ratio of the equivalents by
+  0.07 of its tolerance and the venular equivalent by 0.03 where the 25 alone move it by 0.07.
+  Where a curve passes along such an overlap, the vessel underneath is a crossing on either side
+  of the vessel on top: two veins are counted twice so, on station lines of masks 01 and 02,
+  where only the widest vein of a side is read, and none on a circle. On the rays of the raphe
+  two crossings were found on the other side of 40 um for a blob: a spur of mask 14 that is 7 px
+  long and tapers from 10 to 3 px reads 46 um where a ray touches its tip, and where two ragged
+  vessels of mask 15 meet, neither of them wider than 38 um along its course, the ray that lies
+  along one of them reads 47 um. None was found on the horizontal line. No count moves, the
+  count of the raphe being that of the ray that the fewest vessels cross. The widths at
+  junctions are read on whole pieces of centreline, patches and all: read on what holds no
+  unassigned label, 182 of the 8,775 pieces would change by 1 px or more and 87 entries of the
+  cards, the area ratio at junctions most among their targets, by 0.11 of its tolerance (1.155
+  for 1.148); with the length of what is left taken run by run it is the asymmetry of junctions
+  with parents over 78 um, by 0.10 (0.420 for 0.427). No class changes with either, alone or
+  together with the crossings. Those pieces were not looked at one by one. Drawings are read
+  with the same faults, though not as often. Of the 3,564 crossings that are counted on the
+  circles and the station lines of the 60 drawings of the first set of section 3.7, 60 read 1 px
+  or more too wide by a reading beside patches and blobs that finds 22 on the real labels (1.7 %
+  against 2.7 %), and 39 by one that leaves the blobs as they are and finds 23 (1.1 % against
+  2.8 %). The widest artery of a drawing reads 1.6 ± 3.5 um above the one of its node table as
+  the package reads it and 0.7 ± 2.0 um above it beside patches by the first of these readings
+  (0.6 ± 2.0 um by the second). A vessel that is painted over is read on a drawing as on a
+  label: in the 16 drawings in the frames of masks 01 to 04 the widest vein reads 2.4 ± 9.9 um
+  below the one of the node table, where it reads 0.2 ± 2.9 um above it in the other 44, and
+  four vessels are counted twice on a circle. With both sides read beside their patches, the
+  five ratios of the table of section 3.7 that are read on labels would be 0.62, 0.82, 1.00,
+  0.53 and 0.79 at the spread of 0.055 by the first reading and 0.61, 0.82, 0.97, 0.53 and 0.80
+  by the second, where they are 0.64, 0.80, 1.00, 0.53 and 0.71: the widest vein of the real
+  eyes has a standard deviation of 16.6 um beside its patches and of 18.3 um with them.
 - *The field of a network grows with the eye.* A label is read in the field of its
   photograph, 17.0 mm across. A network is read in the mean field of the photographs in
   disc-fovea distances (`anatomy.standard_field`), 1.79 of its own disc-fovea distance in
@@ -899,7 +971,11 @@ artery and a vein cross where the line crosses a vessel beside it: the widest ar
 reads 139 um where the artery is 96 um wide, and the widest vein of mask 06 reads 123 um where
 the vein is 105 um wide. The table has the two as they are beside the patch (in mask 12 another
 artery, of 104 um, is then the widest on the line); as the functions read them, the real eyes
-have 98 ± 16 and 114 ± 16 um. Second, the 30 eyes drawn as artery/vein labels by the observation
+have 98 ± 16 and 114 ± 16 um. A third vessel on the line is read so, an artery of mask 06 that
+is 52 to 55 um wide beside its patch and reads 79 um; it is not the widest. The counts of the
+table are as the functions read them: with the artery of mask 12 as it is beside its patch, 1.5
+vessels would be wider than 104 um. Section 3.1 says how often the curves of the scorecard are
+read so, and what that moves. Second, the 30 eyes drawn as artery/vein labels by the observation
 model, each in the frame that the report gives it, and read as the real labels are, have 73 ± 6
 and 86 ± 9 um, 0.1 ± 1.4 and 1.3 ± 2.8 um from their node tables: neither the drawing nor the
 reading of a label makes the difference. Third, the anatomy scorecard holds a trace of it inside
@@ -1054,7 +1130,15 @@ eye: it took one to four vessels from the arteries or the veins counted at the d
 the 240 drawings, as it took three veins from two of the real eyes. The rows that are read on
 the working image, the vessel area on which the spread was calibrated among them, are within
 0.01 of what they were then: the field of view in its analytic form and the corrected rule of
-the rim do not move them.
+the rim do not move them. A width that is read too wide beside the patch of a crossing
+(section 3.1) is read so on drawings too, though not as often: read beside the patches on both
+sides, the rows of the right-hand column that are read on labels move by 0.03 at most, but for
+the widest vein, which has about 0.8 for 0.71. In the first table of this section only the real
+side is read on labels: with the 25 crossings of section 3.1 as wide as their vessels, the
+widest vein would have about 0.85 there for 0.77, the venular equivalent and the ratio of the
+two 1.03 and 1.10 for 0.99 and 1.03, the calibers of the arcade veins 0.73 to 1.13 for 0.73 to
+0.99 and the veins wider than 78 um 1.82 for 1.66; the arteriolar equivalent and the widest
+artery would move by 0.02 at most, and the median over the 41 quantities stays 0.89.
 Of what follows, the second set as `vnv_report` pairs eyes and frames was measured again in the
 same way, at 0.10 without the reading of labels. What is said of all 900 pairings, of the window
 of spreads, of a spread of 0 and of eyes without the traits of the macula is as it was measured

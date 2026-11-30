@@ -14,6 +14,7 @@ from typing import List, Sequence, Tuple
 import numpy as np
 import pandas as pd
 import pytest
+from scipy import ndimage
 
 from vivarium_eye_vessels.retina import ARTERY, VEIN
 from vivarium_eye_vessels.vnv import anatomy, observation, reference_data, structure
@@ -101,11 +102,18 @@ class Tree:
         top: float = 5.5,
         disc: Sequence[float] = DISC,
         field: anatomy.Field | None = None,
+        unassigned: Sequence[int] = (),
+        patches: Sequence[Tuple[Sequence[float], float]] = (),
     ) -> anatomy.Labels:
         """The tree as an expert would label it: every vessel above the visibility
         threshold as a stroke of its label width, a pixel being label when its centre
         lies within the stroke. The canvas spans ``left`` to ``right`` and ``bottom``
-        to ``top`` (mm); ``field`` is the camera's field of view on it (default: all)."""
+        to ``top`` (mm); ``field`` is the camera's field of view on it (default: all).
+
+        The vessels numbered in ``unassigned``, in the order in which they were added,
+        are left without a kind, as are all strokes within each of ``patches`` (centre
+        and radius in mm): they are in the artery label and in the vein label, as the
+        third colour of a real label is."""
         shape = (int(round((top - bottom) / MM)), int(round((right - left) / MM)))
         fovea = (-left / MM, top / MM)
         fov = np.ones(shape, dtype=bool)
@@ -116,8 +124,9 @@ class Tree:
         images = {}
         for vessel_type in (ARTERY, VEIN):
             starts, ends, widths = [], [], []
-            for points, diameter, vtype in self.strokes:
-                if vtype != vessel_type or diameter < THRESHOLD:
+            for number, (points, diameter, vtype) in enumerate(self.strokes):
+                of_type = vtype == vessel_type or number in unassigned
+                if not of_type or diameter < THRESHOLD:
                     continue
                 pixels = np.column_stack(
                     [fovea[1] - points[:, 1] / MM, fovea[0] + points[:, 0] / MM]
@@ -134,6 +143,16 @@ class Tree:
                 if starts
                 else np.zeros(shape, dtype=bool)
             )
+        rows, cols = np.indices(shape)
+        for centre, radius in patches:
+            within = (
+                np.hypot(
+                    cols - (fovea[0] + centre[0] / MM), rows - (fovea[1] - centre[1] / MM)
+                )
+                <= radius / MM
+            )
+            patch = (images[ARTERY] | images[VEIN]) & within
+            images[ARTERY], images[VEIN] = images[ARTERY] | patch, images[VEIN] | patch
         return anatomy.Labels(
             vessel=(images[ARTERY] | images[VEIN]) & fov,
             artery=images[ARTERY] & fov,
@@ -690,6 +709,25 @@ def test_the_raphe_is_the_ray_that_the_fewest_vessels_cross() -> None:
     )
 
 
+def test_the_raphe_is_read_between_its_two_distances_from_the_fovea() -> None:
+    """A vessel nearer to the fovea than 0.3 DFD and one beyond 1.0 DFD cross every ray
+    of the raphe and the horizontal meridian, outside the stretch that is read."""
+    assert anatomy.RAPHE_SPAN_DFD == (0.3, 1.0)
+    outside = Tree()
+    for x in (-0.2 * DFD, -1.2 * DFD):
+        outside.vessel((x, -3.0), [(x, 3.0)], 60.0)
+    inside = Tree()
+    for x in (-0.35 * DFD, -0.9 * DFD):
+        inside.vessel((x, -3.0), [(x, 3.0)], 60.0)
+
+    canvas = dict(left=-7.0, right=6.0, bottom=-3.5, top=3.5)
+    for tree, crossings in ((outside, 0), (inside, 2)):
+        for card in (card_of(tree), anatomy.label_card(tree.drawn(**canvas))):
+            assert card["raphe_crossings_all"] == crossings
+            assert card["raphe_crossings_gt40um"] == crossings
+            assert card["horizontal_meridian_crossings_all"] == crossings
+
+
 def test_landmark_geometry_of_the_eye() -> None:
     card = card_of(trunks([ARTERY, VEIN], [100.0, 120.0]))
 
@@ -769,6 +807,20 @@ def test_measured_targets_are_the_mean_and_spread_of_the_real_eyes() -> None:
     assert raphe.value == 0.0
     assert raphe.tolerance == max(real["raphe_crossings_gt40um"].max(), 1.0)
     assert "zero in" in raphe.source
+
+    # and every target is read from the column of its own name
+    measured = [name for name, target in targets.items() if target.kind == "measured"]
+    assert len(measured) >= 40
+    for name in measured:
+        if name == "raphe_crossings_gt40um":
+            continue
+        values = real[name].dropna().to_numpy()
+        spread = values.std(ddof=1)
+        if targets[name].unit == "um":
+            scale = observation.SCALE_RELATIVE_UNCERTAINTY * values.mean()
+            spread = np.hypot(spread, scale)
+        assert targets[name].value == pytest.approx(values.mean(), rel=1e-12), name
+        assert targets[name].tolerance == pytest.approx(spread, rel=1e-12), name
 
 
 def test_targets_carry_the_choices_made_between_sources() -> None:
@@ -867,9 +919,10 @@ def test_a_drawn_fork_reads_as_the_fork_it_is() -> None:
     assert np.isnan(rows["exponent"]).all()  # a label does not know which way blood flows
 
 
-# Calibers of the synthetic eye. Twice the distance transform resolves the width of a
-# stroke to a pixel (5.2 um), so the vessels that are sorted into classes stay clear of
-# the class limits (31, 40, 52, 60 and 78 um) by more than that.
+# Calibers of the synthetic eye. The vessels whose distance from the fovea is read by
+# class are sorted by the distance transform, which resolves the width of a stroke to a
+# pixel (5.2 um): they stay clear of those limits (40 and 60 um) by more than that. The
+# classes of the trunks at the disc have a test of their own beside their limits.
 TRUNK_CALIBERS = (96.0, 108.0, 122.0, 136.0, 148.0)
 BRANCH_CALIBERS = {46.0: (34.0, 26.0), 68.0: (46.0, 28.0)}  # branch: (onward, twig)
 THIN_CALIBERS = (26.0, 46.0, 68.0)
@@ -936,9 +989,11 @@ def eye_cards() -> Tuple[dict, dict]:
         ("disc_fovea_distance_mm", 0.01),
         ("fovea_below_disc_deg", 0.1),
         ("disc_circle_arteries_all", 0),
+        ("disc_circle_arteries_gt31um", 0),
         ("disc_circle_arteries_gt52um", 0),
         ("disc_circle_arteries_gt78um", 0),
         ("disc_circle_veins_all", 0),
+        ("disc_circle_veins_gt31um", 0),
         ("disc_circle_veins_gt52um", 0),
         ("disc_circle_veins_gt78um", 0),
         ("widest_artery_um", 3.0),
@@ -979,6 +1034,444 @@ def test_the_label_of_a_tree_reads_what_the_tree_reads(
 
     assert np.isfinite(from_network[quantity]), "the synthetic eye does not exercise this"
     assert from_label[quantity] == pytest.approx(from_network[quantity], abs=tolerance + 1e-9)
+
+
+def circle_points(labels: anatomy.Labels) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The circle around the disc on which trunks are counted, as :func:`label_card`
+    samples it: angles, columns and rows."""
+    radius = anatomy.DISC_CIRCLE_DFD * labels.dfd_px
+    around = np.linspace(0.0, 2.0 * np.pi, int(4.0 * np.pi * radius), endpoint=False)
+    return (
+        around,
+        labels.disc[0] + radius * np.cos(around),
+        labels.disc[1] + radius * np.sin(around),
+    )
+
+
+def circle_of(labels: anatomy.Labels) -> dict:
+    """What crosses the circle around the disc in a label, as :func:`label_card` reads
+    it."""
+    trees = anatomy.tree_labels(labels)
+    around, x, y = circle_points(labels)
+    widths, angles, shares = {}, {}, {}
+    for vessel_type in trees:
+        middles, crossed, shares[vessel_type] = anatomy.tree_crossings(
+            labels, trees, vessel_type, x, y, closed=True
+        )
+        widths[vessel_type] = crossed * UM
+        angles[vessel_type] = np.degrees(around[middles])
+    return anatomy.disc_circle_summary(widths, angles, shares)
+
+
+def true_caliber(label_um: float) -> float:
+    """The caliber that an expert draws ``label_um`` wide."""
+    for caliber in (label_um, label_um**2 / (observation.PARAMS["d_true_px"] * UM)):
+        if float(anatomy.label_width_um(caliber)) == pytest.approx(label_um, abs=1e-6):
+            return float(caliber)
+    drawn = float(
+        anatomy.label_width_um(np.sqrt(label_um * observation.PARAMS["d_true_px"] * UM))
+    )
+    assert drawn == pytest.approx(label_um, abs=1e-6), "the width law has changed its form"
+    return float(np.sqrt(label_um * observation.PARAMS["d_true_px"] * UM))
+
+
+# How far from a class limit a stroke is certainly on its side of it: the width of a
+# stroke is read to a tenth or two of a pixel.
+BESIDE_A_LIMIT_PX = 0.3
+
+
+@pytest.mark.parametrize("limit_px", anatomy.WIDTH_CLASSES_PX)
+def test_trunks_beside_a_class_limit_are_sorted_as_the_network_sorts_them(
+    limit_px: float,
+) -> None:
+    """Experts draw with brushes of whole pixels, and 6 and 10 px are class limits.
+    Twice the distance transform reads a stroke on a lattice that has those two values
+    and put half of the strokes just above a limit below it; the area of a stroke over
+    its length does not."""
+    headings = np.arange(7.0, 360.0, 18.0) + np.tile([0.0, 3.1, 6.7, 1.3, 9.2], 4)
+    name = anatomy.class_name(limit_px)
+    for offset in (-BESIDE_A_LIMIT_PX, BESIDE_A_LIMIT_PX):
+        tree = Tree()
+        caliber = true_caliber((limit_px + offset) * UM)
+        for k, heading in enumerate(headings):
+            tree.vessel(
+                DISC, [polar(DISC, heading, 3.0)], caliber, ARTERY if k % 2 == 0 else VEIN
+            )
+        from_network = card_of(tree)
+        from_label = circle_of(tree.drawn(left=0.5, right=9.0, bottom=-4.0, top=5.0))
+        expected = len(headings) / 2 if offset > 0 else 0
+        for kind in ("arteries", "veins"):
+            assert from_network[f"disc_circle_{kind}_{name}"] == expected
+            assert from_label[f"disc_circle_{kind}_{name}"] == expected, (kind, offset)
+            assert from_label[f"disc_circle_{kind}_all"] == len(headings) / 2
+
+
+def test_a_vessel_that_the_label_leaves_unassigned_is_half_of_either_kind() -> None:
+    """A twig in the third colour of an artery/vein label is in the artery label and in
+    the vein label. It is one vessel: half an artery and half a vein where vessels are
+    counted, and neither the widest of a tree nor one of its trunks."""
+    order = [ARTERY, VEIN, ARTERY, VEIN, ARTERY, VEIN]
+    tree = trunks(order, [110.0, 140.0, 90.0, 120.0, 70.0, 100.0])
+    assigned = circle_of(tree.drawn(left=0.5, right=9.0, bottom=-4.0, top=5.0))
+    tree.vessel(DISC, [polar(DISC, 47.0, 3.0)], 180.0, ARTERY)
+    from_network = card_of(tree)
+    labels = tree.drawn(left=0.5, right=9.0, bottom=-4.0, top=5.0, unassigned=[len(order)])
+    assert (labels.artery & labels.vein).sum() > 1000
+    from_label = circle_of(labels)
+
+    assert from_network["disc_circle_arteries_all"] == 4
+    assert from_network["disc_circle_veins_all"] == 3
+    assert assigned["disc_circle_arteries_all"] == assigned["disc_circle_veins_all"] == 3
+    for kind in ("arteries", "veins"):
+        for size in ("all", "gt31um", "gt52um", "gt78um"):
+            name = f"disc_circle_{kind}_{size}"
+            assert from_label[name] == assigned[name] + 0.5, name
+    # without a kind it is not the widest artery, although it is the widest vessel
+    for name in ("widest_artery_um", "widest_vein_um", "crae_um", "crve_um"):
+        assert from_label[name] == pytest.approx(assigned[name], abs=0.5), name
+    assert from_label["widest_artery_um"] == pytest.approx(110.0, abs=3.0)
+    assert from_label["disc_circle_alternation"] == assigned["disc_circle_alternation"] == 1.0
+
+
+def test_an_artery_and_a_vein_that_cross_in_a_patch_are_a_vessel_each() -> None:
+    """Where an artery and a vein cross, the label is unassigned in a patch that is as
+    wide as the two together. On the circle around the disc it is an artery of the
+    width of the artery and a vein of the width of the vein."""
+    order = [ARTERY, VEIN, ARTERY, VEIN, ARTERY, VEIN]
+    tree = trunks(order, [90.0, 120.0, 80.0, 100.0, 70.0, 95.0])
+    radius = anatomy.DISC_CIRCLE_DFD * DFD
+    heading = 47.0
+    crossing = polar(DISC, heading, radius)
+    tree.vessel(DISC, [polar(DISC, heading, 3.0)], 110.0, ARTERY)
+    # the vein comes from inside the circle and crosses the artery on the circle
+    tree.vessel(
+        polar(crossing, heading + 230.0, 0.9),
+        [polar(crossing, heading + 50.0, 1.5)],
+        150.0,
+        VEIN,
+    )
+    from_network = card_of(tree)
+    canvas = dict(left=0.5, right=9.0, bottom=-4.0, top=5.0)
+    labels = tree.drawn(**canvas, patches=[(crossing, 0.25)])
+    patch = labels.artery & labels.vein
+    assert 1500 < patch.sum() < 6000
+    from_label = circle_of(labels)
+
+    for name in (
+        "disc_circle_arteries_all",
+        "disc_circle_veins_all",
+        "disc_circle_arteries_gt78um",
+        "disc_circle_veins_gt78um",
+        "disc_circle_alternation",
+    ):
+        assert from_label[name] == from_network[name], name
+    assert (
+        from_network["disc_circle_arteries_all"] == from_network["disc_circle_veins_all"] == 4
+    )
+    assert from_network["widest_artery_um"] == pytest.approx(110.0)
+    assert from_network["widest_vein_um"] == pytest.approx(150.0)
+    assert from_label["widest_artery_um"] == pytest.approx(110.0, abs=4.0)
+    assert from_label["widest_vein_um"] == pytest.approx(150.0, abs=4.0)
+    # the patch itself is wider than either: the same label with its kinds read 2 px in
+    lattice = (
+        2.0
+        * UM
+        * max(
+            float(tree_label.distance[patch].max())
+            for tree_label in anatomy.tree_labels(labels).values()
+        )
+    )
+    assert lattice > 180.0
+
+
+ALTERNATING = [ARTERY, VEIN, ARTERY, VEIN, ARTERY, VEIN]
+CANVAS = dict(left=0.5, right=9.0, bottom=-4.0, top=5.0)
+CIRCLE = anatomy.DISC_CIRCLE_DFD * DFD  # mm
+TWIG = 27.0  # um: drawn about 4 px wide, as the twigs of a label are
+# A stroke beside a junction is read on the stretch that the blob of the junction leaves,
+# half as long as elsewhere: to four fifths of a pixel where a free stroke is read to a
+# half.
+BESIDE_A_JUNCTION_UM = 4.0
+
+
+def heading_of(number: int, count: int = len(ALTERNATING)) -> float:
+    """The direction in which trunk ``number`` of :func:`trunks` leaves the disc."""
+    return 15.0 + 360.0 * number / count
+
+
+def test_a_vessel_with_a_branch_along_the_circle_is_read_at_the_vessel() -> None:
+    """A twig that leaves a trunk on the circle and lies along it puts trunk and twig in
+    one run of the circle, most of it on the twig. What crosses the circle there is the
+    trunk, as wide as the trunk: the twig never leaves the circle."""
+    calibers = [110.0, 150.0, 90.0, 120.0, 70.0, 100.0]
+    tree = trunks(ALTERNATING, calibers)
+    plain = circle_of(tree.drawn(**CANVAS))
+    heading = heading_of(1)
+    inside = CIRCLE - 1.0 * MM
+    tree.vessel(
+        polar(DISC, heading, inside),
+        [polar(DISC, heading + turn, inside) for turn in np.arange(1.0, 17.0)],
+        TWIG,
+        VEIN,
+    )
+    from_network = card_of(tree)
+    labels = tree.drawn(**CANVAS)
+    from_label = circle_of(labels)
+
+    # one run of the circle holds both, and the twig lies under its middle
+    vein = anatomy.tree_labels(labels)[VEIN]
+    _, x, y = circle_points(labels)
+    crossed = anatomy.curve_crossings(vein, labels.fov, x, y, closed=True)
+    longest = max(crossed, key=lambda crossing: len(crossing.rows))
+    assert len(crossed) == 3 and len(longest.rows) > 150
+    assert 2.0 * vein.distance[longest.axis] * UM < 40.0
+    assert longest.width * UM == pytest.approx(150.0, abs=BESIDE_A_JUNCTION_UM)
+
+    assert from_network["disc_circle_veins_all"] == 3
+    assert from_network["widest_vein_um"] == pytest.approx(150.0)
+    for size in ("all", "gt31um", "gt52um", "gt78um"):
+        name = f"disc_circle_veins_{size}"
+        assert from_label[name] == from_network[name] == plain[name], name
+    for name, tolerance in (
+        ("widest_vein_um", BESIDE_A_JUNCTION_UM),
+        ("crve_um", 5.0),
+        ("avr", 0.03),
+    ):
+        assert from_label[name] == pytest.approx(from_network[name], abs=tolerance), name
+        assert from_label[name] == pytest.approx(plain[name], abs=tolerance), name
+
+
+def test_a_piece_of_a_trunk_between_two_branches_is_as_wide_as_the_trunk() -> None:
+    """Where twigs leave a trunk on either side of the circle, the piece of trunk that
+    the circle crosses is shorter than the blobs of its two junctions. It is read by
+    the distance transform there and by the trunk on either side."""
+    calibers = [110.0, 150.0, 90.0, 120.0, 70.0, 100.0]
+    tree = trunks(ALTERNATING, calibers)
+    heading = heading_of(1)
+    # one twig leaves inside the circle and runs inwards, the other outside and outwards
+    for offset, turn in ((-8.0, 110.0), (8.0, -70.0)):
+        foot = polar(DISC, heading, CIRCLE + offset * MM)
+        tree.vessel(foot, [polar(foot, heading + turn, 1.0)], TWIG, VEIN)
+    from_network = card_of(tree)
+    from_label = circle_of(tree.drawn(**CANVAS))
+
+    assert from_network["widest_vein_um"] == pytest.approx(150.0)
+    for size in ("all", "gt31um", "gt52um", "gt78um"):
+        name = f"disc_circle_veins_{size}"
+        assert from_label[name] == from_network[name] == 3, name
+    assert from_label["widest_vein_um"] == pytest.approx(150.0, abs=BESIDE_A_JUNCTION_UM)
+
+
+def test_a_short_piece_in_a_blob_is_no_wider_than_the_vessels_that_it_joins() -> None:
+    """Where two twigs leave a vessel close together and the label is a blob there, the
+    piece of centreline between them is too short to read a stroke on. A curve through
+    the junction at either end of it crosses the vessel, which is as wide as it is on
+    either side of the blob and not as wide as the blob."""
+    rows, cols = np.indices((240, 400))
+    vessel = np.abs(rows - 120) <= 5
+    blob = np.hypot(rows - 120, cols - 200) <= 11
+    twig_up = (np.abs(cols - 190) <= 1) & (rows > 40) & (rows < 120)
+    twig_down = (np.abs(cols - 210) <= 1) & (rows > 120) & (rows < 200)
+    mask = vessel | blob | twig_up | twig_down
+    field = np.ones_like(mask)
+    label = anatomy.measurable(mask, field)
+    junctions = label.graph.node_labels
+    assert junctions.max() == 2
+    piece = [branch for branch in label.graph.branches if min(branch.ends) >= 0]
+    assert len(piece) == 1 and len(piece[0].coords) < 11
+
+    y = np.arange(60.0, 180.0, 0.5)
+    for junction in (1, 2):
+        column = float(np.round(np.nonzero(junctions == junction)[1].mean()))
+        crossed = anatomy.curve_crossings(label, field, np.full_like(y, column), y)
+        assert len(crossed) == 1
+        # the blob is wider than the vessel where the curve crosses it
+        assert 2.0 * label.distance[crossed[0].rows, crossed[0].cols].max() > 14.0
+        assert crossed[0].width == pytest.approx(11.0, abs=0.3)
+
+
+def test_an_unassigned_trunk_with_a_branch_of_one_colour_keeps_its_width() -> None:
+    """An unassigned trunk from which a red twig leaves is an artery, as its twig says,
+    and as wide as the trunk: the twig is no stroke beside a patch."""
+    calibers = [110.0, 140.0, 90.0, 120.0, 70.0, 100.0]
+    tree = trunks(ALTERNATING, calibers)
+    heading = 47.0
+    tree.vessel(DISC, [polar(DISC, heading, 3.0)], 160.0, ARTERY)
+    foot = polar(DISC, heading, CIRCLE + 40 * MM)
+    tree.vessel(foot, [polar(foot, heading + 60.0, 1.2)], TWIG, ARTERY)
+    from_network = card_of(tree)
+    labels = tree.drawn(**CANVAS, unassigned=[len(ALTERNATING)])
+    assert (labels.artery & labels.vein).sum() > 1000
+    from_label = circle_of(labels)
+
+    assert from_network["disc_circle_arteries_all"] == 4
+    assert from_network["widest_artery_um"] == pytest.approx(160.0)
+    for kind in ("arteries", "veins"):
+        for size in ("all", "gt31um", "gt52um", "gt78um"):
+            name = f"disc_circle_{kind}_{size}"
+            assert from_label[name] == from_network[name], name
+    assert from_label["widest_artery_um"] == pytest.approx(160.0, abs=3.0)
+    assert from_label["widest_vein_um"] == pytest.approx(140.0, abs=3.0)
+
+
+def test_a_trunk_that_is_handed_over_beyond_the_circle_is_of_its_colour_only() -> None:
+    """A trunk that the label leaves unassigned to a point beyond the circle and paints
+    red from there is an artery, and no vein: only the other colour joins the piece in
+    the vein label."""
+    calibers = [110.0, 140.0, 90.0, 120.0, 70.0, 100.0]
+    tree = trunks(ALTERNATING, calibers)
+    heading = 47.0
+    handed_over = tree.vessel(DISC, [polar(DISC, heading, CIRCLE + 40 * MM)], 130.0, ARTERY)
+    tree.vessel(handed_over, [polar(DISC, heading, 3.0)], 130.0, ARTERY)
+    from_network = card_of(tree)
+    labels = tree.drawn(**CANVAS, unassigned=[len(ALTERNATING)])
+    from_label = circle_of(labels)
+
+    assert from_network["disc_circle_arteries_all"] == 4
+    assert from_network["disc_circle_veins_all"] == 3
+    for kind in ("arteries", "veins"):
+        for size in ("all", "gt31um", "gt52um", "gt78um"):
+            name = f"disc_circle_{kind}_{size}"
+            assert from_label[name] == from_network[name], name
+    assert from_label["widest_artery_um"] == pytest.approx(130.0, abs=3.0)
+    assert from_label["widest_vein_um"] == pytest.approx(140.0, abs=3.0)
+
+
+def test_an_unassigned_vessel_between_two_arteries_is_no_trunk_of_the_alternation() -> None:
+    """A wide vessel without a kind is left out where trunks are read in order around
+    the disc: counted as an artery and as a vein it would stand beside an artery
+    whichever of the two came first."""
+    order = [ARTERY, ARTERY, VEIN, ARTERY, VEIN, VEIN]
+    tree = trunks(order, [110.0, 100.0, 140.0, 90.0, 120.0, 130.0])
+    assigned = circle_of(tree.drawn(**CANVAS))
+    assert assigned["disc_circle_alternation"] == pytest.approx(4 / 6)
+    tree.vessel(DISC, [polar(DISC, 45.0, 3.0)], 150.0, VEIN)
+    from_label = circle_of(tree.drawn(**CANVAS, unassigned=[len(order)]))
+
+    assert from_label["disc_circle_arteries_gt52um"] == 3.5
+    assert from_label["disc_circle_veins_gt52um"] == 3.5
+    assert from_label["disc_circle_alternation"] == pytest.approx(4 / 6)
+
+
+def test_an_unassigned_twig_along_the_circle_is_read_whatever_its_length() -> None:
+    """A twig without a kind that crosses the circle at a shallow angle lies on it for
+    longer than the neighbourhood in which the label is looked at for its colour."""
+    tree = trunks(ALTERNATING, [110.0, 140.0, 90.0, 120.0, 70.0, 100.0])
+    assigned = circle_of(tree.drawn(**CANVAS))
+    turns = np.arange(0.0, 31.0)
+    path = [
+        polar(DISC, 30.0 + turn, CIRCLE + (turn - 15.0) / 15.0 * 1.0 * MM) for turn in turns
+    ]
+    tree.vessel(path[0], path[1:], TWIG, ARTERY)
+    labels = tree.drawn(**CANVAS, unassigned=[len(ALTERNATING)])
+    from_label = circle_of(labels)
+
+    assert card_of(tree)["disc_circle_arteries_all"] == 4
+    for kind in ("arteries", "veins"):
+        assert (
+            from_label[f"disc_circle_{kind}_all"] == assigned[f"disc_circle_{kind}_all"] + 0.5
+        )
+        for size in ("gt31um", "gt52um", "gt78um"):
+            name = f"disc_circle_{kind}_{size}"
+            assert from_label[name] == assigned[name], name
+
+
+def test_an_arcade_is_a_vein_and_not_a_vessel_without_a_kind() -> None:
+    """At a station the arcade is the widest vessel that the label calls a vein: a wider
+    one that it leaves unassigned is not read as the arcade."""
+    tree = Tree()
+    stations = (0.25, 0.5, 1.0, 1.5)
+    above = [station_point(s, o) for s, o in zip(stations, (0.55, 0.75, 0.95, 1.0))]
+    below = [station_point(s, o) for s, o in zip(stations, (-0.6, -0.7, -0.8, -0.85))]
+    tree.vessel(station_point(0.1, 0.3), above + [station_point(1.7, 1.0)], 130.0, VEIN)
+    tree.vessel(station_point(0.1, -0.3), below + [station_point(1.7, -0.85)], 110.0, VEIN)
+    tree.vessel(station_point(0.1, 0.15), [station_point(1.7, 0.3)], 150.0, VEIN)
+    canvas = dict(left=-4.5, right=6.0, bottom=-5.5, top=5.5)
+    from_label = anatomy.label_card(tree.drawn(**canvas, unassigned=[2]))
+
+    for station, up, down in zip(stations[:3], (0.55, 0.75, 0.95), (0.6, 0.7, 0.8)):
+        assert from_label[f"superior_vein_offset_dfd_at_{station}"] == pytest.approx(
+            up, abs=0.01
+        )
+        assert from_label[f"inferior_vein_offset_dfd_at_{station}"] == pytest.approx(
+            down, abs=0.01
+        )
+    for station in stations:
+        assert from_label[f"arcade_vein_caliber_um_at_{station}"] == pytest.approx(
+            120.0, abs=3.0
+        )
+
+
+def test_the_spacing_of_arteries_and_veins_leaves_out_what_has_no_kind() -> None:
+    """An unassigned twig is in both labels: read as an artery it would lie at no
+    distance from a vein, itself."""
+    tree = Tree()
+    for k in range(6):
+        vtype = ARTERY if k % 2 == 0 else VEIN
+        tree.vessel((0.5, 1.5 - 0.5 * k), [(4.0, 1.5 - 0.5 * k)], 60.0, vtype)
+    canvas = dict(left=-1.0, right=6.0, bottom=-2.5, top=3.0, disc=(9.0, 0.5))
+    plain = anatomy.label_card(tree.drawn(**canvas))
+    # three more vessels, of no kind, halfway between an artery and the vein above it
+    for k in range(3):
+        tree.vessel((0.5, 1.25 - 1.0 * k), [(4.0, 1.25 - 1.0 * k)], 60.0, ARTERY)
+    with_twigs = anatomy.label_card(tree.drawn(**canvas, unassigned=[6, 7, 8]))
+
+    stroke = float(anatomy.label_width_um(60.0)) / 1000.0
+    dfd = float(np.hypot(9.0, 0.5))
+    assert plain["artery_to_vein_spacing_dfd"] == pytest.approx(
+        (0.5 - stroke / 2) / dfd, abs=0.002
+    )
+    # the arteries now have a vessel that is also in the vein label a quarter of a mm away
+    assert with_twigs["artery_to_vein_spacing_dfd"] == pytest.approx(
+        (0.25 - stroke / 2) / dfd, abs=0.002
+    )
+    assert with_twigs["artery_share_of_length"] == pytest.approx(0.5, abs=0.02)
+
+
+def test_two_thin_strokes_that_cross_are_not_a_wide_vessel() -> None:
+    """Where two strokes cross, a disc wider than either fits, on the spot only: the
+    nearest wide vessel to the fovea is the one that is wide along its course."""
+    thin, wide = true_caliber(36.0), true_caliber(52.0)
+    tree = Tree()
+    tree.vessel((-0.6, 0.2), [(0.6, 1.4)], thin, ARTERY)
+    tree.vessel((-0.6, 1.4), [(0.6, 0.2)], thin, VEIN)
+    tree.vessel((-2.0, 2.2), [(2.0, 2.2)], wide, VEIN)
+    labels = tree.drawn(left=-3.0, right=6.0, bottom=-1.5, top=3.5)
+    from_label, from_tree = anatomy.label_card(labels), card_of(tree)
+
+    # a disc of 40 um does fit where the two strokes of 36 um cross
+    depth = ndimage.distance_transform_edt(labels.vessel)
+    crossing = (int(round(labels.fovea[1] - 0.8 / MM)), int(round(labels.fovea[0])))
+    assert 2.0 * depth[crossing] * UM > 44.0
+    assert from_tree["fovea_to_vessel_gt40um_dfd"] * DFD == pytest.approx(2.2 - 0.026)
+    assert from_label["fovea_to_vessel_gt40um_dfd"] == pytest.approx(
+        from_tree["fovea_to_vessel_gt40um_dfd"], abs=1.5 * MM / DFD
+    )
+    assert from_label["fovea_to_vessel_dfd"] == pytest.approx(
+        from_tree["fovea_to_vessel_dfd"], abs=1.5 * MM / DFD
+    )
+    assert np.isnan(from_label["fovea_to_vessel_gt60um_dfd"])
+
+
+def test_the_share_of_the_arteries_is_of_the_length_that_has_a_kind() -> None:
+    tree = Tree()
+    for k, vtype in enumerate((ARTERY, VEIN, ARTERY)):
+        tree.vessel((0.5, 1.0 - 0.5 * k), [(4.0, 1.0 - 0.5 * k)], 60.0, vtype)
+    canvas = dict(left=-1.0, right=6.0, bottom=-2.5, top=3.0, disc=(9.0, 0.5))
+    assert anatomy.label_card(tree.drawn(**canvas))["artery_share_of_length"] == (
+        pytest.approx(2.0 / 3.0, abs=0.01)
+    )
+    # two more vessels of the same length, which the label gives to neither kind
+    for k in range(2):
+        tree.vessel((0.5, -0.5 - 0.5 * k), [(4.0, -0.5 - 0.5 * k)], 60.0, ARTERY)
+    card = anatomy.label_card(tree.drawn(**canvas, unassigned=[3, 4]))
+    assert card["artery_share_of_length"] == pytest.approx(2.0 / 3.0, abs=0.01)
+    # they are vessels all the same: five now where there were three
+    plain = anatomy.label_card(tree.drawn(**canvas))
+    assert card["centreline_density_per_dfd"] == pytest.approx(
+        plain["centreline_density_per_dfd"], rel=0.01
+    )
+    assert plain["artery_share_of_length"] == pytest.approx(4.0 / 5.0, abs=0.01)
 
 
 def test_loops_of_a_label_are_the_crossings_of_its_two_trees() -> None:
@@ -1024,11 +1517,15 @@ def test_the_label_card_has_the_quantities_the_targets_are_measured_from(
 # ----------------------------------------------------------------------------
 def test_the_packaged_label_measurements_are_what_the_labels_give() -> None:
     frame = "07_h"
+    reference = anatomy.hrf_reference()
+    assert reference.attrs["field_of_view"] == observation.DEFAULT_FIELD
     try:
-        labels = anatomy.hrf_labels(frame, download=False)
+        labels = anatomy.hrf_labels(
+            frame, download=False, field=reference.attrs["field_of_view"]
+        )
     except reference_data.ReferenceDataUnavailable as error:
         pytest.skip(f"not cached: {error}")
-    packaged = anatomy.hrf_reference().loc[frame]
+    packaged = reference.loc[frame]
     card = anatomy.label_card(labels)
 
     assert labels.vessel.shape == observation.NATIVE_SHAPE

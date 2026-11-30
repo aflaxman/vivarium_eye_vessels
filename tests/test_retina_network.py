@@ -279,6 +279,15 @@ def test_volume_arguments_are_checked() -> None:
         network.to_volume(nodes, extent=((1.0, -1.0), (-1.0, 1.0), (-1.0, 1.0)))
     with pytest.raises(ValueError, match="samples_per_voxel"):
         network.to_volume(nodes, shape=(4, 4, 4), samples_per_voxel=0)
+    for shape in [(10, 0, 4), (10.5, 10, 4), "abc", 5]:
+        with pytest.raises(ValueError, match="shape must be three positive voxel counts"):
+            network.volume_block(shape, network.DEFAULT_VOLUME_EXTENT)
+    for extent in [((-1.0, 1.0), (-1.0, 1.0)), ((-1, 1), (-1, 1), (0, 1, 2)), None]:
+        with pytest.raises(ValueError, match="extent must be three"):
+            network.volume_block(network.DEFAULT_VOLUME_SHAPE, extent)
+    shape, bounds = network.volume_block([4.0, 5, 6], [[-1, 1], [-1, 1], [0, 1]])
+    assert shape == (4, 5, 6) and all(isinstance(count, int) for count in shape)
+    assert bounds.tolist() == [[-1.0, 1.0], [-1.0, 1.0], [0.0, 1.0]]
 
 
 def test_default_volume_is_a_block_of_isotropic_voxels_around_the_fovea() -> None:
@@ -328,6 +337,20 @@ def test_generation_refuses_what_the_engine_does_not_know() -> None:
         network.generate(SEED, COARSE_PLEXUS, {"twigg": (0.485, 23.5)})
     with pytest.raises(ValueError, match="seed of an eye"):
         network.generate(-1, COARSE_PLEXUS)
+
+
+def test_generation_refuses_a_list_of_the_wrong_length(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    with pytest.raises(ValueError, match="'disc' of the growth engine takes 2 values"):
+        network.generate(SEED, {**COARSE_PLEXUS, "disc": (4.7,)})
+
+    def grown(*args: object, **kwargs: object) -> None:
+        raise AssertionError("the eye was grown before its geometry was checked")
+
+    monkeypatch.setattr(plexus, "run", grown)
+    with pytest.raises(ValueError, match="'twig' of the vessel geometry takes 2 values"):
+        network.generate(SEED, COARSE_PLEXUS, {"twig": (0.485,)})
 
 
 def test_parameters_of_both_kinds_reach_the_generated_eye(coarse_eye: pd.DataFrame) -> None:
@@ -392,6 +415,14 @@ def test_network_file_round_trip(
     _, again_path = network.save_network(loaded, again_directory / file_name)
     with open(again_path) as f:
         assert json.load(f) == description
+    # and under another name it names the file that it describes
+    renamed = f"copy_of_{file_name}"
+    _, renamed_path = network.save_network(loaded, again_directory / renamed)
+    with open(renamed_path) as f:
+        assert json.load(f) == {**description, "table": renamed}
+    assert (
+        network.load_network(again_directory / renamed).attrs["metadata"]["table"] == renamed
+    )
 
 
 def test_a_table_without_description_still_loads(

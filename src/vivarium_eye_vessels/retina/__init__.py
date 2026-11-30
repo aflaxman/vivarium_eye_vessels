@@ -51,6 +51,12 @@ The growth state is a dict. Code outside the engine relies on these entries only
     The parameters in force.
 ``state["step"]``, ``state["time_days"]``, ``state["done"]``
     Step counter, developmental time and the finished flag.
+``state["shared_edges_left"]``
+    Present once development is complete: the number of plexus edges in which a venous
+    vessel still lies with an arterial vessel, because it could not leave the edge when
+    development closed. It is 0 in nearly every eye; about one eye in a hundred keeps
+    one such edge, seldom two, as a rule on the nerve head, where a prescribed vessel
+    cannot move.
 
 The node table has one row per vessel node (index = node id): ``x``, ``y``, ``z`` (mm),
 ``parent`` (upstream node, -1 for a root; (parent, node) is a vessel segment), ``radius``
@@ -66,6 +72,30 @@ as plain numbers and lists) and, under ``"stats"``, what the geometry reports ab
 own work, for each system under its name.
 """
 
+from typing import Any
+
 ARTERY, VEIN = 1, 2
 VESSEL_TYPES = (ARTERY, VEIN)
 VESSEL_TYPE_NAMES: dict[int, str] = {ARTERY: "artery", VEIN: "vein"}
+
+
+def check_lengths(
+    params: dict[str, Any], defaults: dict[str, Any], any_length: tuple[str, ...], owner: str
+) -> None:
+    """Refuse a parameter that is a list and was given as something else.
+
+    A parameter whose default is a tuple takes a tuple, a list or an array with as
+    many values, unless it is one of ``any_length``. A pair given as one number, or as
+    a list of one, would otherwise be misread without a word.
+    """
+    for name, value in params.items():
+        default = defaults[name]
+        if not isinstance(default, tuple):
+            continue
+        listed = hasattr(value, "__len__") and not isinstance(value, (str, bytes, dict))
+        if not listed or (name not in any_length and len(value) != len(default)):
+            count = "a list of values" if name in any_length else f"{len(default)} values"
+            raise ValueError(
+                f"Parameter {name!r} of {owner} takes {count}, like {default}; "
+                f"got {value!r}."
+            )

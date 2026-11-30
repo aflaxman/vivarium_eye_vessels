@@ -5,6 +5,8 @@ viewer, which is of no use to batch V&V runs. :func:`build_vasculature_simulatio
 builds one (``DEFAULT_SPEC`` unless told otherwise), :func:`run_development` steps it
 until the network is complete, and :func:`get_vasculature` and :func:`get_vessel_nodes`
 reach the model (:mod:`vivarium_eye_vessels.components.vasculature`) and its vessels.
+:func:`grow_eye` does all of it for one seed, and :func:`seed_list` reads the seeds that
+a command was given.
 """
 
 import copy
@@ -23,6 +25,9 @@ DEFAULT_SPEC = SPECIFICATION_DIRECTORY / "model_spec.yaml"
 
 # Components of modules with one of these words in their name are left out
 SKIPPED_MODULES = ("visualizer",)
+# What a batch run lays over a specification: it wants the finished eye only, so the
+# vessel geometry is not computed on the way.
+FINISHED_EYE_ONLY = {"retinal_vasculature": {"geometry_interval": 0}}
 
 
 def build_vasculature_simulation(
@@ -45,6 +50,34 @@ def build_vasculature_simulation(
     if overrides:
         spec["configuration"] = _overlaid(spec.get("configuration", {}), overrides)
     return _build_headless(spec, logging_verbosity)
+
+
+def grow_eye(spec_path: str | Path = DEFAULT_SPEC, seed: int | None = None) -> pd.DataFrame:
+    """The node table of one eye of a model specification, grown to completion.
+
+    The vessel geometry is computed before the first step and for the finished eye
+    only, whatever the specification says of ``geometry_interval``: calibers and
+    courses on the way cost a fifth of the time and do not change the eye.
+    """
+    sim = build_vasculature_simulation(spec_path, seed=seed, overrides=FINISHED_EYE_ONLY)
+    run_development(sim)
+    return get_vessel_nodes(sim)
+
+
+def seed_list(text: str) -> list[int]:
+    """The seeds of a comma-separated list such as "101, 102,103": whole numbers from
+    0 up, blanks skipped."""
+    seeds = []
+    for entry in text.split(","):
+        entry = entry.strip()
+        if not entry:
+            continue
+        if not entry.isdigit():
+            raise ValueError(
+                f"A seed is a whole number from 0 up, got {entry!r} in {text!r}."
+            )
+        seeds.append(int(entry))
+    return seeds
 
 
 def with_seed(spec: dict, seed: int) -> dict:

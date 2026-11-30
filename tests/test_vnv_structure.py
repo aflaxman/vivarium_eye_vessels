@@ -381,6 +381,116 @@ def test_void_statistics_equal_a_brute_force_search() -> None:
     )
 
 
+def test_the_straight_cuts_of_the_frame_are_edges_of_the_field() -> None:
+    """The frame of a photograph cuts its field at the first and at the last row. Tissue
+    beside such a cut is no void: it is nearer to the edge of the field than to a
+    vessel, as tissue at the round rim is."""
+    binary = np.zeros(SHAPE, dtype=bool)
+    binary[119:122, :] = True  # one vessel straight across the middle of the frame
+    marks = landmarks(fovea=(-500.0, -500.0), disc=(-500.0, -300.0))  # no zone is left out
+    field = np.ones(SHAPE, dtype=bool)
+    field[:, :5] = field[:, -5:] = False
+    values = structure.image_statistics(structure.VesselImage(binary & field, field, marks))
+
+    skeleton = structure.centreline(binary & field)
+    tissue = np.argwhere(field)
+    to_vessel, _ = cKDTree(np.argwhere(skeleton)).query(tissue)
+    outside = np.argwhere(~np.pad(field, 1)) - 1  # the pixels beyond the frame too
+    to_edge, _ = cKDTree(outside).query(tissue)
+    counted = to_vessel[to_edge > to_vessel] / marks["dfd"]
+    assert values["void_max_dfd"] == pytest.approx(counted.max())
+    assert values["void_median_dfd"] == pytest.approx(np.median(counted))
+    # halfway between the vessel and a cut, not all the way to it
+    assert values["void_max_dfd"] * marks["dfd"] == pytest.approx(60.0, abs=1.5)
+
+
+def test_voids_are_read_outside_the_macula_and_the_disc() -> None:
+    """The centre of the macula has no vessel in any eye: it is not a bare patch."""
+    marks = landmarks()
+    ring = [(60.0, 50.0), (60.0, 170.0), (180.0, 170.0), (180.0, 50.0), (60.0, 50.0)]
+    lines = [((row, 0.0), (row, 319.0)) for row in (20.0, 220.0)]
+    lines += [((20.0, col), (220.0, col)) for col in (230.0, 290.0)] + list(
+        zip(ring, ring[1:])
+    )
+    starts, ends = np.array([a for a, _ in lines]), np.array([b for _, b in lines])
+    binary = structure.draw_strokes(SHAPE, starts, ends, 2.0)
+    values = structure.image_statistics(image(binary))
+
+    rows, cols = np.indices(SHAPE)
+    from_fovea = np.hypot(rows - marks["fovea_row"], cols - marks["fovea_col"]) / marks["dfd"]
+    from_disc = np.hypot(rows - marks["disc_row"], cols - marks["disc_col"]) / marks["dfd"]
+    skeleton = structure.centreline(binary)
+    to_vessel, _ = cKDTree(np.argwhere(skeleton)).query(np.argwhere(np.ones(SHAPE, bool)))
+    to_vessel = to_vessel.reshape(SHAPE)
+    to_edge = np.minimum.reduce([rows + 1, SHAPE[0] - rows, cols + 1, SHAPE[1] - cols])
+    counted = (
+        (to_edge > to_vessel)
+        & (from_fovea > structure.MACULA_ZONE_DFD)
+        & (from_disc > structure.DISC_ZONE_DFD)
+    )
+    assert values["void_max_dfd"] == pytest.approx(to_vessel[counted].max() / marks["dfd"])
+    # the fovea lies in the middle of the ring, 60 px from its vessels: the largest bare
+    # patch of the whole frame, and not one of the voids
+    at_fovea = to_vessel[int(marks["fovea_row"]), int(marks["fovea_col"])]
+    assert at_fovea == pytest.approx(60.0, abs=1.5)
+    assert values["void_max_dfd"] * marks["dfd"] < at_fovea - 5.0
+
+
+def test_an_end_at_the_edge_of_the_field_is_not_a_free_end() -> None:
+    """A vessel that the field of view cuts has no end there, at the round rim and at
+    a straight cut of the frame alike."""
+    field = np.ones(SHAPE, dtype=bool)
+    field[:, 280:] = False
+    starts = np.array([(120.0, 60.0), (60.0, 150.0), (200.0, 40.0)])
+    ends = np.array([(120.0, 300.0), (-10.0, 150.0), (200.0, 140.0)])
+    binary = structure.draw_strokes(SHAPE, starts, ends, 3.0) & field
+    values = structure.image_statistics(structure.VesselImage(binary, field, landmarks()))
+    length_dfd = structure.skeleton_graph(binary).length / landmarks()["dfd"]
+    # one end each for the vessels that leave the field, two for the one inside it
+    assert values["free_ends_per_dfd"] * length_dfd == pytest.approx(4.0)
+
+
+def test_wide_is_wider_than_four_pixels() -> None:
+    binary = np.zeros(SHAPE, dtype=bool)
+    binary[100:104, 20:300] = True  # a stroke of exactly four pixels
+    four = structure.image_statistics(image(binary))
+    assert four["wide_share"] == 0.0 and np.isnan(four["fovea_to_wide_vessel_dfd"])
+    binary[100:106, 20:300] = True
+    six = structure.image_statistics(image(binary))
+    assert six["wide_share"] > 0.95 and np.isfinite(six["fovea_to_wide_vessel_dfd"])
+
+
+def test_a_loop_is_an_enclosed_region_of_thirty_pixels_or_more() -> None:
+    binary = np.zeros(SHAPE, dtype=bool)
+    for left, inside in ((40, 29), (120, 31)):  # two cells, one pixel high
+        binary[99:102, left : left + inside + 2] = True
+        binary[100, left + 1 : left + inside + 1] = False
+    areas = structure.enclosed_regions(binary, np.ones(SHAPE, dtype=bool))
+    assert sorted(areas.tolist()) == [29.0, 31.0]
+    values = structure.image_statistics(image(binary))
+    field_dfd2 = binary.size / landmarks()["dfd"] ** 2
+    assert structure.MIN_LOOP_PX == 30
+    assert values["loops_per_dfd2"] * field_dfd2 == pytest.approx(1.0)
+
+
+def test_the_layout_map_has_superior_up_and_the_disc_at_positive_x() -> None:
+    """A wide vessel above the fovea of a left eye, on the side of its disc."""
+    marks = landmarks(fovea=(120.0, 200.0), disc=(110.0, 80.0))  # the disc on the left
+    assert not marks["disc_on_right"]
+    binary = structure.draw_strokes(
+        SHAPE, np.array([(60.0, 100.0)]), np.array([(60.0, 180.0)]), 8.0
+    )
+    layout = structure.layout_map(
+        structure.VesselImage(binary, np.ones(SHAPE, dtype=bool), marks)
+    )
+    x, y = np.meshgrid(structure.LAYOUT_X_DFD, structure.LAYOUT_Y_DFD)
+    assert layout.shape == x.shape
+    dense = np.nan_to_num(layout) > 0.05
+    assert dense.any()
+    # 60 px above the fovea and 20 to 100 px towards the disc: superior, at positive x
+    assert (y[dense] > 0.2).all() and (x[dense] > 0.0).all()
+
+
 def test_trunk_calibers_fall_with_distance_from_the_disc_where_the_vessel_tapers() -> None:
     marks = landmarks(fovea=(120.0, 200.0), disc=(120.0, 300.0))
     xs = np.arange(300.0, 60.0, -10.0)
@@ -629,8 +739,9 @@ def test_a_dashed_network_is_its_vessels_in_pieces() -> None:
 # with the HRF masks
 # ----------------------------------------------------------------------------
 def cached_real_image(frame: str) -> structure.VesselImage:
+    """A real mask in the field of view under which the packaged reference was derived."""
     try:
-        return structure.real_image(frame, download=False)
+        return structure.real_image(frame, download=False, field=structure.reference().field)
     except reference_data.ReferenceDataUnavailable as error:
         pytest.skip(f"not cached: {error}")
 

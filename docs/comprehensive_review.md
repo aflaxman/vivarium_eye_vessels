@@ -847,9 +847,9 @@ Four findings stand in a new form. The layout at the disc (03): the calibers of 
 with real labels and every eye now has a cup and a plan of its own, but the trunks meet in one
 point as a star of straight spokes or leave it as a smooth bar, where real trunks form an
 irregular knot beside a hollow cup; it is still the first thing the judges name, and veins wider
-than 31 and 52 um at the disc are now too many (10.4 and 8.0 against 8.5 and 6.2). Branching
+than 31 and 52 um at the disc are now too many (10.4 and 8.0 against 8.3 and 6.3). Branching
 (05): vessels still branch too often (unbranched runs of 0.114 against 0.138 DFD); how evenly
-tissue is covered is now inside the range of the real eyes in the mean and outside it in 7 of 30
+tissue is covered is now inside the range of the real eyes in the mean and in all but 1 of 30
 eyes. Arteries and veins (07): they alternate and leave the disc together, the gap between the
 two vessels of a couple now varies along their course, and the number of crossings of the two
 systems is within one tolerance of the real one (48.0 against 44.4 ± 8.3); but judges still find
@@ -862,25 +862,30 @@ that lets eyes differ in caliber made some of them too sparse and some too heavy
 drawn (the vessel area of 7 of 30 drawings lay outside the range of the real masks), and two of
 the eight eyes of the fourth panel were its sparsest tiles. After that panel the spread of the
 trait was narrowed until the vessel area differs between drawings as it does between the real
-masks. Such drawings are rarer now (5 of the 30) and still occur, the trunks of the arteries
-differ less between eyes than real ones do, and no panel has judged the change (validation.md,
-section 3.7). Finding 09, the capillary scale, was removed with the layers: capillaries are not
-modelled as vessels.
+masks. Such drawings are rarer now (5 of the 30) and still occur, the trunks differ less
+between eyes than real ones do (those of the arteries about two thirds as much, those of the
+veins four fifths as much or more), and no panel has judged the change (validation.md,
+section 3.7). Finding 09, the capillary scale, was removed
+with the layers: capillaries are not modelled as vessels.
 
 **Engineering.** The documented `simulate run` works with and without a display, is tested and runs
 in CI from a built wheel (01, 04, 05). The specification defines the model that is validated, and
 development ends by the engine's own criterion (02). Tests hold the invariants of the trees (03).
 The model has 124 and 42 parameters in two commented tables, and a name that it does not have is
-refused, in a specification and by the engine itself (08). A run takes about 12 s where the old model took 8 to 9 minutes (09). The network is written
-as a table with its description and, on request, as a voxel volume (10). The framework's command
-line, results directory and persistent simulants are used as intended (11), and the order of the
-components in the specification no longer matters (13). README, CLAUDE.md and two new documents
-describe the code that exists (07). Three findings are open in part. Packaging (06): the scripts
-and data files are tested and the supported Python versions are declared, but the repository still
-has no version tags beside a changelog that numbers releases. Leftovers of the project template
-(15): the unused packages are gone, `environment.sh` and `artifact_requirements.txt` remain.
-Hygiene (16): outputs now record version, seed and parameters and the reference measurements can
-be derived again, but the history keeps its size and the figures in `docs/vnv/` are still
+refused, in a specification and by the engine itself (08). A run takes about 12 s where the
+800-step run of the old model took 4 to 9 minutes (257 s in this review, 8 to 9 minutes by its
+changelog) (09). The network is written as a table with its description and, on request, as a
+voxel volume (10). The framework's command line, results directory and persistent simulants are
+used as intended (11), and the order of the components in the specification no longer matters
+(13). README, CLAUDE.md and two new documents describe the code that exists (07). Three findings
+are open in part. Packaging (06): the scripts and data files are tested and the supported Python
+versions are declared, but the repository still has no version tags beside a changelog that
+numbers releases. Leftovers of the project template (15): the unused packages are gone,
+`environment.sh` and `artifact_requirements.txt` remain. Hygiene (16): outputs now record
+version, seed and parameters and the reference measurements can be derived again, but the
+version that is recorded is that of the installed package, which an editable installation fixes
+on the day it is made (after a pull the package has to be installed again for the record to name
+the code that ran); the history keeps its size and the figures in `docs/vnv/` are still
 regenerated in place.
 
 **Where this departs from the review.** The review recommended keeping the framework, the particle

@@ -24,7 +24,12 @@ from vivarium import Component
 from vivarium.framework.engine import Builder
 from vivarium.framework.event import Event
 
-from vivarium_eye_vessels.components.vasculature import RetinalVasculature
+from vivarium_eye_vessels.components.vasculature import (
+    RetinalVasculature,
+    named_values,
+    switch,
+    whole_number,
+)
 from vivarium_eye_vessels.retina import ARTERY, VEIN, VESSEL_TYPES
 
 try:
@@ -285,24 +290,6 @@ def _lines_of(phrases: tuple[str, ...], font: pygame.font.Font, width: int) -> l
     return lines
 
 
-def _whole_number(value: Any, name: str, lowest: int, highest: int | None = None) -> int:
-    try:
-        number = float(value)
-    except (TypeError, ValueError):
-        number = float("nan")
-    in_range = number >= lowest and (highest is None or number <= highest)
-    if isinstance(value, bool) or not (number.is_integer() and in_range):
-        limits = f"at least {lowest}" if highest is None else f"from {lowest} to {highest}"
-        raise ValueError(f"{name} must be a whole number {limits}, got {value!r}.")
-    return int(number)
-
-
-def _switch(value: Any, name: str) -> bool:
-    if not isinstance(value, bool):
-        raise ValueError(f"{name} must be true or false, got {value!r}.")
-    return value
-
-
 def _pixel_size(value: Any, name: str) -> tuple[int, int]:
     try:
         width, height = value
@@ -310,29 +297,18 @@ def _pixel_size(value: Any, name: str) -> tuple[int, int]:
         raise ValueError(
             f"{name} must be [width, height] in pixels, got {value!r}."
         ) from None
-    return _whole_number(width, name, 1), _whole_number(height, name, 1)
+    return whole_number(width, name, 1), whole_number(height, name, 1)
 
 
 def _color(value: Any, name: str) -> tuple[int, int, int]:
     try:
-        red, green, blue = (_whole_number(channel, name, 0, 255) for channel in value)
+        red, green, blue = (whole_number(channel, name, 0, 255) for channel in value)
     except (TypeError, ValueError):
         raise ValueError(
             f"{name} must be [red, green, blue] with whole numbers from 0 to 255, "
             f"got {value!r}."
         ) from None
     return red, green, blue
-
-
-def _named_values(value: Any, defaults: dict[str, Any], section: str) -> dict[str, Any]:
-    """A configured section as a dict, refusing names that the component does not have."""
-    unknown = sorted(set(value) - set(defaults)) if isinstance(value, dict) else None
-    if unknown is None or unknown:
-        raise ValueError(
-            f"{section} takes values for {sorted(defaults)}, got "
-            f"{unknown if unknown else value!r}."
-        )
-    return value
 
 
 class VesselVisualizer(Component):
@@ -445,22 +421,22 @@ class VesselVisualizer(Component):
 
     def setup(self, builder: Builder) -> None:
         defaults = self.CONFIGURATION_DEFAULTS[self.name]
-        settings = _named_values(self.configuration.to_dict(), defaults, self.name)
+        settings = named_values(self.configuration.to_dict(), defaults, self.name)
         named = f"{self.name}.{{}}".format
-        self.open_window = _switch(settings["open_window"], named("open_window"))
+        self.open_window = switch(settings["open_window"], named("open_window"))
         self.window_size = _pixel_size(settings["window_size"], named("window_size"))
-        self.draw_interval = _whole_number(
+        self.draw_interval = whole_number(
             settings["draw_interval"], named("draw_interval"), 1
         )
-        self.supersampling = _whole_number(
+        self.supersampling = whole_number(
             settings["supersampling"], named("supersampling"), 1, MAX_SUPERSAMPLING
         )
-        self.hold_at_end = _switch(settings["hold_at_end"], named("hold_at_end"))
-        shown = _named_values(settings["show"], SHOWN_BY_DEFAULT, named("show"))
+        self.hold_at_end = switch(settings["hold_at_end"], named("hold_at_end"))
+        shown = named_values(settings["show"], SHOWN_BY_DEFAULT, named("show"))
         self.show = {
-            layer: _switch(value, named(f"show.{layer}")) for layer, value in shown.items()
+            layer: switch(value, named(f"show.{layer}")) for layer, value in shown.items()
         }
-        colors = _named_values(settings["colors"], DEFAULT_COLORS, named("colors"))
+        colors = named_values(settings["colors"], DEFAULT_COLORS, named("colors"))
         self.colors = {
             color: _color(value, named(f"colors.{color}")) for color, value in colors.items()
         }

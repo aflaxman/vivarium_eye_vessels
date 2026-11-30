@@ -24,8 +24,8 @@ What :func:`render` does:
    fovea is, never the frame centre; mirrored when that eye's disc is on the left (7 of
    the 15); under that image's field of view. The landmarks of the 15 photographs are
    packaged (``data/hrf_frames.json``), so nothing is downloaded: the field of view is
-   the dataset's own mask when it is cached and its analytic form otherwise
-   (:func:`native_fov`).
+   the analytic form of the dataset's own mask, a circle cut by the frame with its
+   orientation tab (:func:`native_fov`), the same on every machine.
 2. **Labeller.** The network is drawn at the native resolution of the photograph the way
    the expert of that photograph drew (``PARAMS``, and the hand of each labeller in
    :func:`frame_info`): which stretches of a vessel are seen, how wide the stroke is,
@@ -55,13 +55,15 @@ caliber of their own (3.74-5.15 px at the free ends of the twigs of the 15 masks
 used a wider brush for twigs and one had no fine brush; every artery/vein label hands
 its trunks over to their colour at its own distance from the disc, and four use no
 green at crossings. One network therefore looks different from frame to frame, as real
-eyes do from mask to mask. At working resolution the vessel area of a network of the
-growth engine has a standard deviation of 0.4-0.5 % of the field of view over the 15
-frames (the default eye covers 9.3-10.8 %), and a drawing falls into 37-491 pieces per
-megapixel of field, with 1-42 isolated pixels; the 15 real masks cover 8.9-12.2 %
-(1.0 %) and fall into 32-562 pieces, with 0-43 isolated pixels. Eyes differ by more
-than frames do: every eye has calibers of its own, and eight eyes of the default model
-cover 8.3-14.5 % of the field in their 120 drawings.
+eyes do from mask to mask. Eight eyes of the default model (seeds 123456, 11, 202, 909,
+4242, 15, 103 and 8675309) were each drawn in the 15 frames, with the labeller seed 100
+plus the number of the frame from 0. At working resolution the vessel area of one of
+them has a standard deviation of 0.4-0.5 % of the field of view over the frames (the
+default eye covers 9.3-10.8 %), and a drawing falls into 37-491 pieces per megapixel of
+field, with 1-42 isolated pixels; the 15 real masks cover 8.9-12.2 % (1.0 %) and fall
+into 32-562 pieces, with 0-43 isolated pixels. Eyes differ by more than frames do:
+every eye has calibers of its own, and the eight eyes cover 8.3-14.5 % of the field in
+their 120 drawings.
 A statistic of a model is to be taken over several frames.
 :func:`pooled_labeller_params` draws a frame with the labeller pooled over the masks of
 its kind instead.
@@ -75,12 +77,12 @@ is that intersection, the pixels a picture shows green. A picture that is to be 
 beside a real artery/vein label is made from the label images (:func:`label_display`).
 
 **The third colour.** The artery/vein labels of the HRF eyes (Hemelings et al. 2019)
-are painted in red, blue and green. Green is 1.1-5.6 % of the vessel pixels in the
-labels 01-04 and 5.2-11.1 % in 05-15: the trunk on the optic disc (1.0-4.8 %), patches
-where an artery and a vein cross (0.9-3.1 %, in the labels 05-15 only), stretches where
-the two lie on each other and thin twigs that leave such a patch (0.15-3.5 %), and whole
-twigs (0-1.8 %). The labeller modelled here follows four rules, each measured on those
-labels (``PARAMS``):
+are painted in red, blue and green. At the resolution of the photographs, green is
+1.1-5.6 % of the vessel pixels in the labels 01-04 and 5.2-11.1 % in 05-15: the trunk
+on the optic disc (1.0-4.8 %), patches where an artery and a vein cross (0.9-3.1 %, in
+the labels 05-15 only), stretches where the two lie on each other and thin twigs that
+leave such a patch (0.15-3.5 %), and whole twigs (0-1.8 %). The labeller modelled here
+follows four rules, each measured on those labels (``PARAMS``):
 
 - a trunk is unassigned on the disc, out to a hand-over distance that differs from
   vessel to vessel and from labeller to labeller;
@@ -132,11 +134,16 @@ drawing can restore its last stretch. Its roots where the central artery and vei
 emerge on the disc: the rule of the cup acts around every root. A network must not
 break, hide or dot its vessels to look like a mask: the dashes of thin vessels in
 working masks are made by the majority vote acting on strokes 3-4.5 px wide. At native
-resolution a real label is a few pieces (3-17 components per eye), of which the largest
-holds 92 % of the label in the mean, and half of it in two eyes whose upper and lower
-trees do not meet on the disc.
+resolution a real label is a few pieces (2-14 of 19 px or more per eye, besides specks of
+fewer pixels, up to 26 in a hand-painted mask), of which the largest holds 92 % of the
+label in the mean, and half of it in two eyes whose upper and lower trees do not meet on
+the disc.
 
-**Known limits.**
+**Known limits.** What this list says of drawings of networks of the growth engine was
+measured on three eyes (seeds 4099, 6007 and 271829) grown with ``eye_caliber_sd`` 0.07,
+the default before the spread of the caliber trait was calibrated; the package grows the
+same three eyes with vessels 0.4-1.0 % wider now, and the measurements were not repeated
+on them.
 
 - Labels 11-15 are hand-painted. The model reproduces their raggedness at the scales
   that survive the reduction (a wobble over 4 px and a slower one over 6 px), but real
@@ -167,8 +174,10 @@ trees do not meet on the disc.
   4.5 thin twigs per eye that end on the disc, the drawings 2.0: a network has no such
   vessels.
 - The artery/vein labeller never mistypes a vessel. Measured like the real labels
-  05-15, its labels of networks of the growth engine are green in 6.0 % of their vessel
-  pixels (5.0-7.3 %) against 7.3 % (5.2-11.1 %): more on the disc (4.0 % against
+  05-15, at the resolution of the photographs, its labels of networks of the growth
+  engine are green in 6.0 % of their vessel pixels (5.0-7.3 %) against 7.3 %
+  (5.2-11.1 %; at working resolution 6.1 % (4.4-8.1 %) of more drawings against 7.2 %
+  (5.2-11.0 %)): more on the disc (4.0 % against
   3.3 %), less at crossings (1.9 % against 3.3 %), and few of the long thin green twigs
   of real labels. 1.5-2 disc radii from the disc centre, 3 % of the thin vessels are
   green and connected to the green of the disc against 17 %, and further out none
@@ -469,9 +478,12 @@ PARAMS: dict[str, Parameter] = {
     # for the labels under 6 px wide of the 15 masks. Drawings of test networks that
     # are only cut at the field mask read 1.83, 1.28, 1.12, 1.02; with this rule 0.53,
     # 0.50, 0.68, 0.80 and 1.01 (the values were set by reading drawings back: a share
-    # of 0.62 and 45 px gave 0.65, 0.61, 0.78, 0.87). Networks of the growth engine
-    # read 1.38, 0.76, 0.90, 1.02 and 1.01 without the rule and 0.54, 0.43, 0.59, 0.93
-    # and 0.99 with it. The caliber at which twigs end does not rise towards the rim
+    # of 0.62 and 45 px gave 0.65, 0.61, 0.78, 0.87). Three eyes of the growth engine
+    # (seeds 4099, 6007 and 271829 with eye_caliber_sd 0.07) read 1.38, 0.76, 0.90,
+    # 1.02 and 1.01 without the rule and 0.62, 0.44, 0.60, 0.93 and 0.99 with it. The
+    # first of these bands read 0.54 while a vessel that is not let go was still cut
+    # at the round stop, as it was when the values were set; it is drawn as far as
+    # the field reaches now. The caliber at which twigs end does not rise towards the rim
     # (relative to the median of the photograph 1.04, 0.94, 1.00, 0.97, 1.01, 1.01,
     # 1.02 in bands of field radius bounded by 0, 0.3, 0.45, 0.6, 0.7, 0.8, 0.9 and 1;
     # 2314 free ends), so the visibility threshold is the same over the field. Where
@@ -482,9 +494,9 @@ PARAMS: dict[str, Parameter] = {
     # The same for the wider vessels (0.09 mm). Evidence: labels at least 6 px wide
     # read 0.32, 0.76, 0.81, 0.89 and 0.98 in those bands; drawings of test networks
     # cut at the field mask 0.83, 1.03, 0.99, 1.00, and with this rule 0.42, 0.66,
-    # 0.81, 0.94 and 0.98; networks of the growth engine 0.73, 0.88, 0.90, 0.94 and
-    # 0.96 without it and 0.35, 0.57, 0.73, 0.89 and 0.96 with it. At the straight cuts
-    # wide labels show no deficit.
+    # 0.81, 0.94 and 0.98; the three eyes of the growth engine 0.73, 0.88, 0.90, 0.94
+    # and 0.96 without it and 0.35, 0.57, 0.73, 0.89 and 0.96 with it. At the straight
+    # cuts wide labels show no deficit.
     "rim_stop_wide": 0.70,
     "rim_margin_wide_px": 18.0,
     # Caliber (31 um) from which a vessel counts as wide there. The width law draws it
@@ -618,7 +630,8 @@ FIELD_TAB_ANGLE_DEG = 37.7
 FIELD_TAB_INSET_PX = 34.6
 FIELD_TAB_RADIUS_PX = 92.4
 
-FIELD_SOURCES = ("auto", "real", "analytic")
+FIELD_SOURCES = ("analytic", "real")
+DEFAULT_FIELD = "analytic"
 
 LABEL_KEYS = ("label_artery", "label_vein", "label_unassigned")  # of a native drawing
 
@@ -898,9 +911,17 @@ def network_landmarks(nodes: pd.DataFrame, frame: str) -> dict[str, float | bool
     """Where the fovea and the optic disc of a simulated eye land in a frame.
 
     The same entries as :func:`frame_landmarks`, read from ``nodes.attrs["anat"]``
-    (``disc``, ``disc_radius`` and ``fovea`` in mm) instead of from the photograph.
+    (``disc``, ``disc_radius`` and ``fovea`` in mm) instead of from the photograph. A
+    table without them is an error: one that was loaded without its description file,
+    for instance.
     """
-    anatomy = nodes.attrs["anat"]
+    anatomy = nodes.attrs.get("anat")
+    if not anatomy or any(name not in anatomy for name in ("disc", "disc_radius", "fovea")):
+        raise ValueError(
+            'The node table has no landmarks (attrs["anat"] with disc, disc_radius and '
+            "fovea): a table that network.save_network wrote has them in the .json file "
+            "beside it."
+        )
     fovea_col, fovea_row = to_working(anatomy["fovea"][0], anatomy["fovea"][1], frame)
     disc_col, disc_row = to_working(anatomy["disc"][0], anatomy["disc"][1], frame)
     diameter = 2.0 * float(anatomy["disc_radius"]) / MM_PER_WORKING_PX
@@ -937,23 +958,11 @@ def analytic_fov(frame: str) -> np.ndarray:
     return field
 
 
-def field_source(source: str = "auto") -> str:
-    """Which field of view ``source`` stands for now: "real" or "analytic".
-
-    "auto" is the dataset's own masks when those of all the frames are cached
-    (:func:`reference_data.fetch_hrf_fov_masks`) and the analytic field otherwise;
-    nothing is downloaded to find out.
-    """
+def field_source(source: str = DEFAULT_FIELD) -> str:
+    """``source`` if it names a field of view, "analytic" or "real"; an error if not."""
     if source not in FIELD_SOURCES:
         raise ValueError(f"The field of view is one of {FIELD_SOURCES}, got {source!r}.")
-    if source != "auto":
-        return source
-    try:
-        cached = {path.name for path in reference_data.fetch_hrf_fov_masks(download=False)}
-    except reference_data.ReferenceDataUnavailable:
-        return "analytic"
-    complete = all(f"{frame}_mask.tif" in cached for frame in frames())
-    return "real" if complete else "analytic"
+    return source
 
 
 @lru_cache(maxsize=4)
@@ -971,12 +980,15 @@ def _native_fov(frame: str, source: str, cache_directory: Path) -> np.ndarray:
     return field
 
 
-def native_fov(frame: str, source: str = "auto") -> np.ndarray:
+def native_fov(frame: str, source: str = DEFAULT_FIELD) -> np.ndarray:
     """The camera's field of view in one photograph at native resolution (read-only).
 
-    ``source`` is "real" (the dataset's mask, which must be cached), "analytic" (from
-    the packaged circle, :func:`analytic_fov`) or "auto" (real when cached, else
-    analytic). The two differ along the rim only, by about 0.03 % of the field.
+    ``source`` is "analytic" (from the packaged circle, :func:`analytic_fov`: the
+    default, which needs no data and is the same on every machine) or "real" (the
+    dataset's own mask, which must be in the cache:
+    :func:`reference_data.fetch_hrf_fov_masks` downloads the 15 of them). The two
+    differ along the rim only, by about 0.03 % of the field. The packaged measurements
+    of the real eyes were made under the analytic field.
     """
     _frame(frame)
     return _native_fov(frame, field_source(source), reference_data.get_cache_dir())
@@ -1001,7 +1013,7 @@ def _field_circle(
     return float(centre_col), centre_row, float(radius)
 
 
-def field_circle(frame: str, source: str = "auto") -> tuple[float, float, float]:
+def field_circle(frame: str, source: str = DEFAULT_FIELD) -> tuple[float, float, float]:
     """Centre (column, row) and radius, in native pixels, of the round stop of the
     camera's field in one photograph, read off its field of view (:func:`native_fov`,
     which ``source`` chooses): the widest chord gives the radius, and the chords along
@@ -1022,13 +1034,13 @@ def _working_fov(frame: str, source: str, cache_directory: Path) -> np.ndarray:
     return field
 
 
-def working_fov(frame: str, source: str = "auto") -> np.ndarray:
+def working_fov(frame: str, source: str = DEFAULT_FIELD) -> np.ndarray:
     """The camera's field of view in one photograph at working resolution (read-only)."""
     _frame(frame)
     return _working_fov(frame, field_source(source), reference_data.get_cache_dir())
 
 
-def common_fov(source: str = "auto") -> np.ndarray:
+def common_fov(source: str = DEFAULT_FIELD) -> np.ndarray:
     """The working pixels inside the field of view of every one of the 15 photographs."""
     common = np.ones(WORKING_SHAPE, dtype=bool)
     for frame in frames():
@@ -1448,7 +1460,9 @@ def _let_go_before_the_rim(
     a drawing cut at the field mask does not do. Every vessel course gets a margin of
     its own before the stop (:func:`field_circle`): none for a share of the courses,
     else exponentially distributed (``rim_stop_thin`` and the parameters after it, for
-    the thin and for the wide stretches of a course).
+    the thin and for the wide stretches of a course). A course without a margin is
+    drawn as far as the field of view reaches, which beyond the round stop is the
+    orientation tab of the camera: expert masks hold vessels there too.
     """
     n = len(stamps.x)
     if max(p["rim_stop_thin"], p["rim_stop_wide"]) <= 0:
@@ -1463,7 +1477,7 @@ def _let_go_before_the_rim(
         np.where(stop_draw < p["rim_stop_thin"], margin_draw * p["rim_margin_thin_px"], 0.0),
     )
     to_edge = radius - np.hypot(stamps.x - centre_col, stamps.y - centre_row)
-    return to_edge < margin
+    return (margin > 0) & (to_edge < margin)
 
 
 def _stroke_wander(
@@ -1807,7 +1821,7 @@ def draw_native(
     frame: str = "01_h",
     seed: int = 0,
     params: dict | None = None,
-    field: str = "auto",
+    field: str = DEFAULT_FIELD,
     labels: bool = True,
 ) -> dict[str, np.ndarray]:
     """The label an expert would have drawn on the photograph ``frame``, at native
@@ -1962,7 +1976,7 @@ def render(
     seed: int = 0,
     params: dict | None = None,
     return_native: bool = False,
-    field: str = "auto",
+    field: str = DEFAULT_FIELD,
     labels: bool = True,
 ) -> dict[str, np.ndarray]:
     """Working-resolution images of a node table as an HRF expert mask would show it.
@@ -2001,7 +2015,7 @@ def rendered_artery_vein(
     frame: str = "01_h",
     seed: int = 0,
     params: dict | None = None,
-    field: str = "auto",
+    field: str = DEFAULT_FIELD,
 ) -> tuple[np.ndarray, np.ndarray]:
     """The artery/vein label of a node table as :func:`real_artery_vein` returns a real
     one: artery and vein at working resolution, an unassigned pixel in both. The

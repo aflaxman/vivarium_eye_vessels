@@ -410,3 +410,33 @@ def test_growth_animation_command(coarse_spec: Path, tmp_path: Path) -> None:
 
     result = runner.invoke(animate.main, [str(coarse_spec), "--steps-per-frame", "0"])
     assert result.exit_code == 2 and "--steps-per-frame" in result.output
+
+
+@pytest.mark.parametrize(
+    "arguments, named",
+    [
+        (["-o", "growth"], "ends in .gif"),
+        (["-o", "growth.png"], "ends in .gif"),
+        (["--fps", "0"], "--fps"),
+        (["--size", "0"], "--size"),
+        (["--view-mm", "0"], "--view-mm"),
+        (["--steps", "-1"], "--steps"),
+        (["--seed", "-1"], "--seed"),
+    ],
+)
+def test_the_animation_refuses_what_it_cannot_draw_before_an_eye_is_grown(
+    arguments: List[str],
+    named: str,
+    coarse_spec: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def grow(*given: Any, **options: Any) -> List[Image.Image]:
+        raise AssertionError("an eye was grown")
+
+    monkeypatch.setattr(animate, "growth_frames", grow)
+    monkeypatch.chdir(tmp_path)
+    result = CliRunner().invoke(animate.main, [str(coarse_spec), *arguments])
+    assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+    assert named in result.output
+    assert not list(tmp_path.iterdir())

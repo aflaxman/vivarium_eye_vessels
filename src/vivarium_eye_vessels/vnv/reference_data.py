@@ -20,7 +20,11 @@ environment variable) and are not committed to this repository.
 
 Every ``fetch_hrf_*`` function returns the cached files when they are there
 and downloads them otherwise. With ``download=False`` it only looks in the
-cache. Data that is neither cached nor obtainable raises
+cache. The vessel masks and the artery/vein labels are fetched by whatever
+shows or measures a real eye. The field-of-view masks are fetched by
+:func:`fetch_hrf_fov_masks` alone: drawings and measurements use the
+analytic field of the packaged frames unless they are asked for the
+dataset's own. Data that is neither cached nor obtainable raises
 :class:`ReferenceDataUnavailable`, a ``FileNotFoundError`` whose message
 says where the files come from and where they belong, so that code which can
 do without the data (figures, tests) has one exception to catch.
@@ -174,7 +178,7 @@ def fetch_hrf_av_labels(download: bool = True) -> list[Path]:
     """Download (if needed) and return the artery/vein labels of the HRF healthy eyes.
 
     Hemelings et al. labeled every vessel pixel of the 45 HRF images as
-    artery or vein (pixels where the two cross in a third class) and
+    artery or vein, or left it in a third class of its own, and
     published the labels as supplementary material to their 2019 paper (see
     the module docstring). The 15 healthy eyes' labels partition the HRF
     healthy masks pixel for pixel -- same images, same vessel pixels -- so
@@ -206,8 +210,10 @@ def hrf_av_label_path(name: str, download: bool = True) -> Path:
 def load_av_label(path: Path) -> tuple[np.ndarray, np.ndarray]:
     """An artery/vein label as two boolean masks, (artery, vein).
 
-    The labels color arteries red, veins blue and the pixels where the two
-    cross green; a crossing pixel belongs to both vessels.
+    The labels color arteries red and veins blue. Green is what the experts
+    left unassigned: the trunks on the optic disc, patches where an artery
+    and a vein cross, and whole twigs. A green pixel is in both masks, which
+    says that its kind is not known, not that it is both.
     """
     with Image.open(path) as image:
         rgb = np.asarray(image.convert("RGB")) > 127

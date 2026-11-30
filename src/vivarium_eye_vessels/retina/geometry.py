@@ -77,7 +77,7 @@ from scipy import sparse
 from scipy.sparse.linalg import splu
 from scipy.spatial import cKDTree
 
-from vivarium_eye_vessels.retina import ARTERY, VEIN, VESSEL_TYPE_NAMES
+from vivarium_eye_vessels.retina import ARTERY, VEIN, VESSEL_TYPE_NAMES, check_lengths
 
 # Tether weight of a node that must not move.
 PINNED = 1e7
@@ -98,6 +98,9 @@ FORK_FADE = 2.5
 NOISE_WAVES = 24
 KEY_SITES = 32
 COUPLE_STREAM = 1
+# Parameters that are lists of any length from one value up; every other list has as
+# many values as its default.
+ANY_LENGTH = ("couple_waves",)
 
 GEOMETRY_PARAMS: dict[str, Any] = dict(
     # --- which channels are vessels -------------------------------------------------------
@@ -221,7 +224,9 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     """``GEOMETRY_PARAMS`` with the entries of ``params`` in place of the defaults.
 
     A name that the geometry does not have is an error: it would otherwise draw the
-    vessels of the defaults without a word.
+    vessels of the defaults without a word. So is a list of another length than its
+    default has, unless it is one of ``ANY_LENGTH``, and one of those without a value:
+    the noise of the couples needs a correlation length.
     """
     unknown = sorted(set(params or {}) - set(GEOMETRY_PARAMS))
     if unknown:
@@ -229,7 +234,15 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
             f"Unknown parameters of the vessel geometry: {unknown}. "
             f"geometry.GEOMETRY_PARAMS has: {sorted(GEOMETRY_PARAMS)}."
         )
-    return {**GEOMETRY_PARAMS, **(params or {})}
+    check_lengths(params or {}, GEOMETRY_PARAMS, ANY_LENGTH, "the vessel geometry")
+    merged = {**GEOMETRY_PARAMS, **(params or {})}
+    for name in ANY_LENGTH:
+        if len(merged[name]) == 0:
+            raise ValueError(
+                f"Parameter {name!r} of the vessel geometry takes one value or more, "
+                f"like {GEOMETRY_PARAMS[name]}; got {merged[name]!r}."
+            )
+    return merged
 
 
 class VascularSystem(Protocol):
@@ -1062,13 +1075,15 @@ def vessel_nodes(state: dict[str, Any], params: dict[str, Any] | None = None) ->
     ``moved`` along their trunks and those ``sent_back``, the largest displacement from
     the plexus (``max_shift_mm``) and the nodes that the removal of crossings touched
     (``uncrossed``); for both, the ties between arteries and veins (``couples``) and
-    those of them between the vessels of a couple (``couples_side_by_side``).
+    those of them between the vessels of a couple (``couples_side_by_side``). They also
+    carry two entries of the state: its ``step`` and, once development is complete,
+    ``shared_edges_left`` (0 before).
     """
     anat = state["anat"]
     g = _of_eye(parameters(params), anat)
     pts = np.asarray(state["pts"], dtype=float)
     stats: dict[str, Any] = {
-        "shared_edges_cut": state.get("shared_edges_cut", 0),
+        "shared_edges_left": state.get("shared_edges_left", 0),
         "step": state.get("step"),
     }
     with np.errstate(all="ignore"):

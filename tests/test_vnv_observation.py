@@ -1031,6 +1031,36 @@ def test_vessels_are_let_go_before_the_round_rim_of_the_field() -> None:
     assert not np.array_equal(margins(thin_px, seed=1) > 3.0, let_go)
 
 
+def test_a_vessel_that_is_not_let_go_is_drawn_into_the_orientation_tab() -> None:
+    """At its upper right the field of view reaches beyond the round stop: the camera
+    has an orientation tab there, and 7 of the 15 expert masks hold vessels in it. A
+    vessel that is let go ends before the stop; the others are drawn as far as the
+    field reaches."""
+    frame = RIGHT_EYE_FRAME
+    col, row, radius = obs.field_circle(frame, "analytic")
+    rows, cols = np.indices(obs.NATIVE_SHAPE)
+    from_the_stop = np.hypot(cols - col, rows - row) - radius
+    beyond_the_stop = from_the_stop > 2.0
+    tab = obs.native_fov(frame, "analytic") & beyond_the_stop
+    assert tab.sum() > 5000 and rows[tab].max() < row and cols[tab].min() > col
+    headings = obs.FIELD_TAB_ANGLE_DEG + np.linspace(-2.0, 2.0, 41)
+    seen = {"vis_sigma": 0.0, "edge_jitter_px": 0.0, "cup_depth": 0.0}
+    for caliber_px in (5.0, 10.0):
+        nodes = spokes(frame, headings, caliber_px, beyond_px=140.0)
+        # a quarter of the thin and three in ten of the wide vessels are not let go
+        usual = label(nodes, frame, **seen)
+        assert (usual & tab).sum() > 200, caliber_px
+        # and nothing is drawn outside the field of view
+        assert not (usual & beyond_the_stop & ~tab).any()
+        # a vessel that is let go ends before the stop, but for half the width of its stroke
+        every_vessel_let_go = label(
+            nodes, frame, **seen, rim_stop_thin=1.0, rim_stop_wide=1.0
+        )
+        assert not (every_vessel_let_go & (from_the_stop > caliber_px / 2.0 + 1.0)).any()
+        none_let_go = label(nodes, frame, **seen, rim_stop_thin=0.0, rim_stop_wide=0.0)
+        assert (none_let_go & tab).sum() > (usual & tab).sum()
+
+
 def test_vessels_are_drawn_up_to_the_straight_cuts_of_the_field() -> None:
     frame = RIGHT_EYE_FRAME
     col, row, radius = obs.field_circle(frame, "analytic")
@@ -1706,14 +1736,19 @@ def test_analytic_field_is_the_real_one_but_for_its_rim(frame: str) -> None:
     real_working = obs.working_fov(frame, "real")
     analytic_working = obs.working_fov(frame, "analytic")
     assert (real_working ^ analytic_working).sum() < 0.0006 * real_working.sum()
-    assert obs.field_source() == "real"
-    assert np.array_equal(obs.working_fov(frame), real_working)
+    # the field of a drawing is the analytic one whatever is in the cache: a picture
+    # must not depend on which files a machine happens to hold
+    assert obs.field_source() == obs.DEFAULT_FIELD == "analytic"
+    assert np.array_equal(obs.working_fov(frame), analytic_working)
     # and the round stop that is read off the two is the same circle within a pixel or so
     real_stop = obs.field_circle(frame, "real")
     analytic_stop = obs.field_circle(frame, "analytic")
     assert np.hypot(real_stop[0] - analytic_stop[0], real_stop[1] - analytic_stop[1]) < 1.2
     assert abs(real_stop[2] - analytic_stop[2]) <= 0.5
-    assert obs.field_circle(frame) == real_stop
+    assert obs.field_circle(frame) == analytic_stop
+    nodes = comb(8.0, n=3)
+    assert np.array_equal(obs.render(nodes, frame)["fov"], analytic_working)
+    assert np.array_equal(obs.render(nodes, frame, field="real")["fov"], real_working)
 
 
 def test_the_round_stop_of_the_field_is_read_off_the_field_of_view() -> None:
@@ -1902,9 +1937,11 @@ def test_a_cache_that_lacks_files_is_not_taken_for_the_data(
     assert found == directory / "02_h_mask.tif"
     with pytest.raises(reference_data.ReferenceDataUnavailable, match="07_h_mask.tif is not"):
         reference_data.hrf_fov_mask_path("07_h", download=False)
-    # the field of view is the analytic one unless the masks of all frames are there
+    # the field of view is the analytic one unless the dataset's own is asked for
     assert obs.field_source() == "analytic"
     assert obs.render(comb(8.0, n=1), "02_h")["fov"].shape == obs.WORKING_SHAPE
+    with pytest.raises(ValueError, match="field of view is one of"):
+        obs.field_source("auto")
     with pytest.raises(reference_data.ReferenceDataUnavailable):
         obs.native_fov("07_h", "real")
     with pytest.raises(ValueError, match="field-of-view mask of 01_h"):

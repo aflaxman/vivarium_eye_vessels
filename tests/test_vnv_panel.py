@@ -18,7 +18,7 @@ import yaml
 from click.testing import CliRunner
 from PIL import Image
 
-from vivarium_eye_vessels.retina import ARTERY, VEIN, network, plexus
+from vivarium_eye_vessels.retina import ARTERY, VEIN, geometry, network, plexus
 from vivarium_eye_vessels.vnv import observation as obs
 from vivarium_eye_vessels.vnv import panel, reference_data, simulation
 
@@ -162,7 +162,7 @@ def without_drawing(monkeypatch: pytest.MonkeyPatch) -> List[Dict[str, Any]]:
         frame: str,
         seed: int,
         params: Any = None,
-        field: str = "auto",
+        field: str = FIELD,
         labels: bool = True,
     ) -> Dict[str, np.ndarray]:
         asked.append({"frame": frame, "seed": seed, "labels": labels})
@@ -339,9 +339,8 @@ def test_real_masks_keep_their_own_frame(tmp_path: Path) -> None:
         av=AV[:1],
         real_bw=["07_h"],
         real_av=["03_h"],
-        field="auto",
     )
-    assert key["field_of_view"] == obs.field_source("auto")
+    assert key["field_of_view"] == FIELD == obs.DEFAULT_FIELD
     common = obs.common_fov()
     real = {
         tile["name"]: code
@@ -417,9 +416,14 @@ def test_real_masks_that_cannot_be_had_leave_nothing_behind(
         write(tmp_path, "no_data", real_av=["03_h"], download=False)
     assert not (tmp_path / "no_data" / "key").exists()
     assert not list((tmp_path / "no_data").rglob("tile_*.png"))
-    # without real masks the panel needs no data at all
-    key = write(tmp_path, "no_data", bw=BW[:1], av=[], field="auto")
+    # without real masks the panel needs no data at all, whatever field it is asked for
+    # by default
+    key = panel.write_panel(
+        tmp_path / "no_data" / "tiles", tmp_path / "no_data" / "key", bw=BW[:1], real_bw=0
+    )
     assert key["field_of_view"] == "analytic" and len(key["tiles"]) == 1
+    with pytest.raises(reference_data.ReferenceDataUnavailable):
+        write(tmp_path, "no_field", bw=BW[:1], av=[], field="real")
 
 
 def test_the_key_is_kept_apart_and_a_used_directory_is_refused(
@@ -455,6 +459,141 @@ def test_a_network_and_a_real_eye_are_in_one_set_only(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="real eyes were asked for"):
         panel.write_panel(tiles, key, bw=BW, av=AV, real_bw=10, real_av=6, field=FIELD)
     assert not tiles.exists() and not key.exists()
+
+
+def grown_network(source: str, seed: int, shape: int | None = None) -> panel.Network:
+    """A toy network that says it was grown from ``seed``, as an eye of a model does;
+    its vessels are those of ``shape`` (default: of the seed)."""
+    nodes = toy_network(seed if shape is None else shape)
+    nodes.attrs["metadata"] = {
+        "seed": seed,
+        "plexus_parameters": {"h": 0.2, "disc": (4.7, 0.5)},
+        "geometry_parameters": {
+            "q_min": 0.07,
+            "couple_spread": 1.0 if source == "A" else 0.8,
+        },
+        "package_version": "1.2.3",
+    }
+    return panel.Network(source, f"seed{seed}", nodes)
+
+
+def test_an_eye_is_shown_once_whatever_it_is_called(tmp_path: Path) -> None:
+    """Two tiles of one seed are a pair that a judge matches: the landmarks and traits
+    of an eye come from its seed, and with the same growth parameters so do its trees.
+    In the third panel of this model 20 of 25 verdicts rested on such pairs."""
+    tiles, key = tmp_path / "tiles", tmp_path / "key"
+    options = dict(real_bw=0, real_av=0, field=FIELD)
+    # two models that share their growth and differ in their geometry, on the same seed
+    pair = [grown_network("A", 5), grown_network("B", 5, shape=6)]
+    with pytest.raises(ValueError, match=r"A/seed5 and B/seed5 are the same eye \(seed 5\)"):
+        panel.write_panel(tiles, key, bw=pair, **options)
+    with pytest.raises(ValueError, match="the same eye"):
+        panel.write_panel(tiles, key, bw=pair[:1], av=pair[1:], **options)
+    # one network under two names, with nothing to say what seed it is of
+    same = [
+        panel.Network("A", "one", toy_network(1)),
+        panel.Network("B", "other", toy_network(1)),
+    ]
+    with pytest.raises(
+        ValueError, match=r"A/one and B/other are the same eye \(the same vessels\)"
+    ):
+        panel.write_panel(tiles, key, bw=same, **options)
+    # two geometries of one growth, from tables that do not say what seed they are of:
+    # the same tissue sites with the same flows, on other courses
+    state = plexus.run(5, COARSE_PLEXUS)
+    courses = [
+        panel.Network(source, "eye", geometry.vessel_nodes(state, {"couple_spread": spread}))
+        for source, spread in (("A", 1.0), ("B", 0.8))
+    ]
+    assert not np.array_equal(courses[0].nodes["x"], courses[1].nodes["x"])
+    with pytest.raises(
+        ValueError, match=r"A/eye and B/eye are the same eye \(the same growth\)"
+    ):
+        panel.write_panel(tiles, key, bw=courses, **options)
+    assert not tiles.exists() and not key.exists()
+
+    # seeds of their own are what a panel wants; a pair has to be asked for
+    apart = panel.write_panel(
+        tiles, key, bw=[grown_network("A", 5), grown_network("B", 6)], **options
+    )
+    assert len(apart["tiles"]) == 2
+    asked_for = panel.write_panel(
+        tmp_path / "pair" / "tiles",
+        tmp_path / "pair" / "key",
+        bw=pair,
+        same_eye_twice=True,
+        **options,
+    )
+    assert len(asked_for["tiles"]) == 2
+
+
+def test_the_key_says_what_was_shown_and_how_it_was_grown(tmp_path: Path) -> None:
+    shown = [grown_network("A", 5), grown_network("A", 6), grown_network("B", 7)]
+    key = write(tmp_path, "recorded", bw=shown, av=AV[:1])
+    assert key["package_version"] == network.package_version()
+    # the parameters once per model, and with every tile its seed and its model
+    assert len(key["models"]) == 2
+    by_name = {(tile["source"], tile["name"]): tile for tile in key["tiles"].values()}
+    for eye in shown:
+        tile = by_name[eye.source, eye.name]
+        assert tile["seed"] == eye.nodes.attrs["metadata"]["seed"]
+        model = key["models"][tile["model"]]
+        assert model["plexus_parameters"] == {"h": 0.2, "disc": [4.7, 0.5]}
+        assert model["geometry_parameters"]["couple_spread"] == (
+            1.0 if eye.source == "A" else 0.8
+        )
+        assert model["package_version"] == "1.2.3"
+    assert by_name["A", "seed5"]["model"] == by_name["A", "seed6"]["model"]
+    assert by_name["A", "seed5"]["model"] != by_name["B", "seed7"]["model"]
+    # a table that does not say how it was grown is recorded as such
+    unknown = by_name[AV[0].source, AV[0].name]
+    assert unknown["seed"] is None and unknown["model"] is None
+    assert json.loads(json.dumps(key)) == panel.load_key(tmp_path / "recorded" / "key")
+
+
+def test_a_real_mask_is_shown_as_it_is(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The tile of a real eye is its mask under the common field, pixel for pixel:
+    checked on a mask that needs no data."""
+    rng = np.random.default_rng(3)
+    mask = rng.random(obs.WORKING_SHAPE) < 0.2
+    artery, vein = mask & (rng.random(mask.shape) < 0.6), mask & (
+        rng.random(mask.shape) < 0.6
+    )
+
+    monkeypatch.setattr(obs, "real_mask", lambda name, download=True: mask)
+    monkeypatch.setattr(obs, "real_artery_vein", lambda name, download=True: (artery, vein))
+    key = write(tmp_path, "real", bw=BW[:1], av=AV[:1], real_bw=["07_h"], real_av=["03_h"])
+    common = obs.common_fov(FIELD)
+    real = {
+        tile["set"]: code for code, tile in key["tiles"].items() if tile["kind"] == panel.REAL
+    }
+    shown = picture(tmp_path / "real", key, real["bw"])[::2, ::2]
+    assert np.array_equal(shown, obs.to_display(mask & common, common))
+    assert np.array_equal(shown == 0, mask & common)
+    shown = picture(tmp_path / "real", key, real["av"])[::2, ::2]
+    assert np.array_equal(shown, obs.av_display(artery & common, vein & common, common))
+
+
+def test_the_code_of_a_tile_says_nothing_of_its_kind(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Tiles are written in the order of their codes. The real tiles are made first:
+    codes handed out in that order would put them first in every listing."""
+    without_drawing(monkeypatch)
+    blank = np.zeros(obs.WORKING_SHAPE, dtype=bool)
+    monkeypatch.setattr(obs, "real_mask", lambda name, download=True: blank)
+    monkeypatch.setattr(obs, "real_artery_vein", lambda name, download=True: (blank, blank))
+    many = networks("model", tuple(range(20, 28)))
+    for seed in (1, 2, 3, 4):
+        key = write(tmp_path, f"codes{seed}", seed=seed, bw=many, av=[], real_bw=8)
+        kinds = [key["tiles"][code]["kind"] for code in panel.tile_codes(key, "bw")]
+        assert sorted(kinds) == [panel.REAL] * 8 + [panel.SIMULATED] * 8
+        around = kinds + kinds[:1]
+        changes = sum(first != second for first, second in zip(around, around[1:]))
+        # in the order of the entries, from any start, the kinds would change twice
+        assert changes > 2, (seed, kinds)
 
 
 # ----------------------------------------------------------------------------
@@ -633,6 +772,16 @@ def test_ratings_are_unblinded_against_the_key() -> None:
     ]
     assert panel.score([], KEY).empty
 
+    # a confidence that was left empty, as a spreadsheet leaves a cell, is none
+    for empty in (None, "", "  "):
+        left_out = [{"judge": "j", "ratings": [rating("A2", 5, "real", confidence=empty)]}]
+        assert np.isnan(panel.unblind(left_out, KEY).loc[0, "confidence"])
+        assert panel.score(left_out, KEY).loc[0, "mean_realism"] == 5.0
+    with pytest.raises(ValueError, match=r"judge 'j', tile 'A2': the confidence is a number"):
+        panel.unblind(
+            [{"judge": "j", "ratings": [rating("A2", 5, "real", confidence="high")]}], KEY
+        )
+
 
 @pytest.mark.parametrize(
     "bad, message",
@@ -755,3 +904,114 @@ def test_command_line_writes_a_panel_and_scores_it(tmp_path: Path) -> None:
     # a second panel does not overwrite the first
     result = runner.invoke(panel.main, arguments)
     assert result.exit_code != 0 and isinstance(result.exception, FileExistsError)
+
+
+def test_the_command_wants_seeds_of_its_own_for_every_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The seeds of a panel are chosen by whoever runs it, and no eye is shown twice:
+    both are settled before an eye is grown."""
+    grown: List[Tuple[str, List[int], str]] = []
+
+    def grow(
+        spec_path: Path, seeds: List[int], source: str | None = None
+    ) -> List[panel.Network]:
+        grown.append((Path(spec_path).name, list(seeds), str(source)))
+        return [grown_network(str(source), seed) for seed in seeds]
+
+    monkeypatch.setattr(panel, "grow_networks", grow)
+    first, second = tmp_path / "a.yaml", tmp_path / "b.yaml"
+    for path in (first, second):
+        path.write_text(simulation.DEFAULT_SPEC.read_text())
+    runner = CliRunner()
+
+    def tiles(name: str, *arguments: str) -> Any:
+        where = [
+            "--tiles-dir",
+            str(tmp_path / name / "tiles"),
+            "--key-dir",
+            str(tmp_path / name / "key"),
+        ]
+        return runner.invoke(
+            panel.main, ["tiles", *arguments, "--real-bw", "0", "--real-av", "0", *where]
+        )
+
+    # no seeds: the command has none of its own
+    result = tiles("none")
+    assert result.exit_code == 2 and "--seeds" in result.output and "nobody" in result.output
+    # one list of seeds for two models would show every eye twice
+    result = tiles("shared", f"A={first}", f"B={second}", "--seeds", "5,6")
+    assert result.exit_code == 2 and "[5, 6] would be shown twice" in result.output
+    # and so would a seed in both sets
+    result = tiles("both_sets", f"A={first}", "--seeds", "5,6", "--av-seeds", "6")
+    assert result.exit_code == 2 and "[6] would be shown twice" in result.output
+    result = tiles(
+        "count", f"A={first}", f"B={second}", "--seeds", "1", "--seeds", "2", "--seeds", "3"
+    )
+    assert result.exit_code == 2 and "once for each of the 2 MODEL_SPECs" in result.output
+    result = tiles("word", f"A={first}", "--seeds", "5,six")
+    assert result.exit_code == 2 and "'six'" in result.output
+    assert grown == [] and not list(tmp_path.rglob("tile_*.png"))
+
+    result = tiles(
+        "apart",
+        f"A={first}",
+        f"B={second}",
+        "--seeds",
+        "5, 6,",
+        "--seeds",
+        "7",
+        "--av-seeds",
+        "8",
+        "--av-seeds",
+        "9",
+    )
+    assert result.exit_code == 0, result.output
+    assert grown == [
+        ("a.yaml", [5, 6], "A"),
+        ("a.yaml", [8], "A"),
+        ("b.yaml", [7], "B"),
+        ("b.yaml", [9], "B"),
+    ]
+    assert "keep it where the judges cannot read it" in result.output
+    key = panel.load_key(tmp_path / "apart" / "key")
+    shown = sorted(
+        (tile["set"], tile["source"], tile["seed"]) for tile in key["tiles"].values()
+    )
+    assert shown == [
+        ("av", "A", 8),
+        ("av", "B", 9),
+        ("bw", "A", 5),
+        ("bw", "A", 6),
+        ("bw", "B", 7),
+    ]
+    # a pair that is wanted has to be asked for
+    grown.clear()
+    result = tiles("pair", f"A={first}", f"B={second}", "--seeds", "5", "--same-eye-twice")
+    assert result.exit_code == 0, result.output
+    assert grown == [("a.yaml", [5], "A"), ("b.yaml", [5], "B")]
+
+
+def test_the_default_key_directory_is_not_beside_the_tiles() -> None:
+    options = {option.name: option.default for option in panel.tiles_command.params}
+    tiles, key = Path(options["tiles_dir"]), Path(options["key_dir"])
+    assert tiles.parent != key.parent and tiles.parent not in key.parents
+
+
+def test_the_command_refuses_a_key_inside_the_tiles_as_it_refuses_the_rest(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With one line that says why, before an eye is grown."""
+
+    def grow(*arguments: Any, **options: Any) -> List[panel.Network]:
+        raise AssertionError("an eye was grown")
+
+    monkeypatch.setattr(panel, "grow_networks", grow)
+    tiles = tmp_path / "tiles"
+    result = CliRunner().invoke(
+        panel.main,
+        ["tiles", "--seeds", "5", "--tiles-dir", str(tiles), "--key-dir", str(tiles / "key")],
+    )
+    assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+    assert "may not be kept inside" in result.output
+    assert not tiles.exists()

@@ -279,13 +279,16 @@ class VesselImage:
     name: str = ""
 
 
-def real_image(frame: str, download: bool = True) -> VesselImage:
-    """The expert mask of one HRF photograph, with its artery and vein labels.
+def real_image(
+    frame: str, download: bool = True, field: str = observation.DEFAULT_FIELD
+) -> VesselImage:
+    """The expert mask of one HRF photograph, with its artery and vein labels, under
+    the field of view ``field`` (:func:`observation.native_fov`).
 
     Raises ``reference_data.ReferenceDataUnavailable`` when the masks or the labels are
     neither cached nor, with ``download``, obtainable.
     """
-    fov = observation.working_fov(frame)
+    fov = observation.working_fov(frame, field)
     artery, vein = observation.real_artery_vein(frame, download=download)
     return VesselImage(
         binary=observation.real_mask(frame, download=download) & fov,
@@ -302,7 +305,7 @@ def rendered_image(
     frame: str = "01_h",
     seed: int = 0,
     params: dict | None = None,
-    field: str = "auto",
+    field: str = observation.DEFAULT_FIELD,
 ) -> VesselImage:
     """A node table drawn as an expert mask of the photograph ``frame`` would show it.
 
@@ -863,9 +866,11 @@ def image_statistics(
             top = max(int(len(widths) * TRUNK_TOP_SHARE), 1)
             values[f"trunk_caliber_um_{low}_{high}dfd"] = float(widths[-top:].mean() * um)
 
-    # voids: tissue outside the macula and the disc that no field edge is nearer to
+    # voids: tissue outside the macula and the disc that no field edge is nearer to.
+    # The frame cuts the field straight at its first and its last row: those cuts are
+    # edges too, which a distance transform sees only in an image with a border.
     clearance = ndimage.distance_transform_edt(~skeleton)
-    to_edge = ndimage.distance_transform_edt(fov)
+    to_edge = ndimage.distance_transform_edt(np.pad(fov, 1))[1:-1, 1:-1]
     tissue = (
         fov
         & (to_edge > clearance)
@@ -913,10 +918,12 @@ def image_statistics(
 @dataclass(frozen=True)
 class Reference:
     """Statistics of real eyes: ``values`` has one row per eye and one column per
-    statistic; ``layout_maps`` holds the layout map of every eye."""
+    statistic; ``layout_maps`` holds the layout map of every eye, and ``field`` names
+    the field of view under which the eyes were measured."""
 
     values: pd.DataFrame
     layout_maps: dict[str, np.ndarray]
+    field: str = observation.DEFAULT_FIELD
 
     @property
     def frames(self) -> list[str]:
@@ -950,6 +957,7 @@ class Reference:
         return Reference(
             values=self.values.drop(index=frame),
             layout_maps={name: m for name, m in self.layout_maps.items() if name != frame},
+            field=self.field,
         )
 
 
@@ -964,7 +972,9 @@ def _packaged_reference() -> Reference:
         )
         for frame, rows in stored["layout_maps"].items()
     }
-    return Reference(values=values[list(STATISTICS)], layout_maps=maps)
+    return Reference(
+        values=values[list(STATISTICS)], layout_maps=maps, field=stored["field_of_view"]
+    )
 
 
 def reference() -> Reference:
@@ -972,27 +982,32 @@ def reference() -> Reference:
     return _packaged_reference()
 
 
-def derive_reference(frames: Sequence[str] | None = None, download: bool = True) -> Reference:
+def derive_reference(
+    frames: Sequence[str] | None = None,
+    download: bool = True,
+    field: str = observation.DEFAULT_FIELD,
+) -> Reference:
     """Measure the real eyes again from the HRF masks and artery/vein labels.
 
     The layout correlation of every eye is taken against the mean map of the others,
     with the maps at the precision at which they are stored, so that the packaged
-    reference gives the same numbers again. Raises
+    reference gives the same numbers again: it was derived under the analytic field of
+    view, the default of ``field``, which is the same on every machine. Raises
     ``reference_data.ReferenceDataUnavailable`` when the data is neither cached nor, with
     ``download``, obtainable.
     """
     frames = list(observation.frames() if frames is None else frames)
-    images = {frame: real_image(frame, download=download) for frame in frames}
+    images = {frame: real_image(frame, download=download, field=field) for frame in frames}
     maps = {
         frame: np.round(layout_map(image), LAYOUT_DECIMALS) for frame, image in images.items()
     }
-    pooled = Reference(values=pd.DataFrame(index=frames), layout_maps=maps)
+    pooled = Reference(values=pd.DataFrame(index=frames), layout_maps=maps, field=field)
     rows = {
         frame: image_statistics(image, layout_reference=pooled.mean_layout_map(without=frame))
         for frame, image in images.items()
     }
     values = pd.DataFrame.from_dict(rows, orient="index")[list(STATISTICS)]
-    return Reference(values=values, layout_maps=maps)
+    return Reference(values=values, layout_maps=maps, field=field)
 
 
 def write_reference(derived: Reference, path: str | Path = REFERENCE_PATH) -> None:
@@ -1005,6 +1020,7 @@ def write_reference(derived: Reference, path: str | Path = REFERENCE_PATH) -> No
             "wide-vessel layout maps. Derived by vivarium_eye_vessels.vnv.structure."
             "derive_reference; the dataset itself is not redistributed here."
         ),
+        "field_of_view": derived.field,
         "layout_grid": {
             "x_dfd": LAYOUT_X_DFD.tolist(),
             "y_dfd": LAYOUT_Y_DFD.tolist(),

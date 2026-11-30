@@ -137,7 +137,9 @@ def artery_share(artery: np.ndarray, vein: np.ndarray) -> float:
     return float(artery.sum() / total) if total else float("nan")
 
 
-def simulated_eye(spec_path: str | Path, seed: int, frame: str, field: str = "auto") -> dict:
+def simulated_eye(
+    spec_path: str | Path, seed: int, frame: str, field: str = observation.DEFAULT_FIELD
+) -> dict:
     """Grow one eye to completion and draw it in the frame of a real photograph.
 
     The seed of the eye also seeds the labeller. Returns what the sheets and their
@@ -145,9 +147,7 @@ def simulated_eye(spec_path: str | Path, seed: int, frame: str, field: str = "au
     that is vessel and, under ``images``, the working images ``all``, ``artery``,
     ``vein`` (each tree by the true kind of its vessels) and ``fov``.
     """
-    sim = simulation.build_vasculature_simulation(spec_path, seed=seed)
-    simulation.run_development(sim)
-    nodes = simulation.get_vessel_nodes(sim)
+    nodes = simulation.grow_eye(spec_path, seed)
     images = observation.render(nodes, frame=frame, seed=seed, field=field, labels=False)
     size = network.summary(nodes)
     return {
@@ -179,7 +179,7 @@ def contact_sheet(
     seeds: Sequence[int],
     frames: Sequence[str],
     output_directory: str | Path,
-    field: str = "auto",
+    field: str = observation.DEFAULT_FIELD,
 ) -> dict:
     """Write the two contact sheets of a model specification and their record.
 
@@ -289,10 +289,15 @@ def contact_sheet(
 def main(model_spec: str | None, seeds: str, frames: str, output_dir: str) -> None:
     """Draw several seeds of MODEL_SPEC (the default model if left out) beside HRF masks."""
     spec_path = Path(model_spec) if model_spec else simulation.DEFAULT_SPEC
-    seed_list = [int(seed) for seed in seeds.split(",")]
-    frame_list = [frame.strip() for frame in frames.split(",")]
+    frame_list = [frame.strip() for frame in frames.split(",") if frame.strip()]
     output = Path(output_dir)
-    record = contact_sheet(spec_path, seed_list, frame_list, output)
+    try:
+        seed_list = simulation.seed_list(seeds)
+        if not seed_list or not frame_list:
+            raise ValueError("A sheet needs at least one seed and one frame.")
+        record = contact_sheet(spec_path, seed_list, frame_list, output)
+    except ValueError as error:
+        raise click.UsageError(str(error)) from None
     written = ", ".join(str(output / name) for name in record["sheets"])
     click.echo(f"Wrote {written} and {output / 'contact_sheet.json'}")
 

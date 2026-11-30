@@ -41,6 +41,9 @@ from vivarium_eye_vessels.vnv import simulation
 COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 assert set(COARSE_PLEXUS) <= set(plexus.PARAMS), "the engine no longer has these parameters"
 SEED = 11
+# an eye of the coarse plexus in which, when development closes, a venous vessel lies in
+# the plexus edge of an arterial vessel and cannot leave it
+SHARED_EDGE_SEED = 204
 # days per step, the step of the default model: the plexus front advances by half the
 # coarse spacing of the sites
 STEP_DAYS = 1
@@ -390,6 +393,29 @@ def test_development_that_the_step_limit_ends_is_reported() -> None:
     assert len(said) == 1 and "max_steps" in said[0]
 
 
+def test_a_vessel_left_in_the_edge_of_the_other_system_is_reported() -> None:
+    """The vein that cannot leave the plexus edge of an artery when development closes
+    stays and goes on draining: the component says so, no perfused element is without
+    flow, and the pressures are those of development, not of the closing step."""
+    sim, vasculature = build(seed=SHARED_EDGE_SEED)
+    said: List[str] = []
+    sink = logger.add(lambda message: said.append(message.record["message"]), level="WARNING")
+    try:
+        simulation.run_development(sim)
+    finally:
+        logger.remove(sink)
+    left = vasculature.state["shared_edges_left"]
+    assert left >= 1, "choose an eye in which a vessel cannot leave"
+    assert len(said) == 1 and "shared_edges_left" in said[0]
+    assert said[0].startswith(f"{left} plexus edge(s) still hold an artery and a vein")
+    assert vasculature.vessel_nodes().attrs["stats"]["shared_edges_left"] == left
+
+    perfused = sim.get_population(ELEMENT_COLUMNS).query("perfused")
+    assert (perfused["flow"] > 0).all()
+    largest = perfused.groupby("vessel_type")["pressure"].max()
+    assert largest[VEIN] < 3 * largest[ARTERY]
+
+
 def test_a_step_of_another_size_is_refused() -> None:
     sim, _ = build()
     sim.step()
@@ -466,6 +492,25 @@ def test_the_simulation_grows_the_eye_of_its_seed(grown: SimpleNamespace) -> Non
     assert other.seed == SEED + 1
     assert other.n_sites != vasculature.n_sites or not np.allclose(
         other.state["pts"], vasculature.state["pts"]
+    )
+
+
+@pytest.mark.parametrize("seed", [2**53 + 1, 10**30, "10000000000000000000000000000001"])
+def test_a_seed_too_large_for_a_floating_point_number_is_that_seed(seed: Any) -> None:
+    """Any whole number from 0 up is a seed, and the simulation grows the eye of the
+    one it was given: not of the nearest number that a double holds, which is another
+    eye."""
+    _, vasculature = build(seed=seed)
+    asked = int(seed)
+    assert int(float(asked)) != asked
+    assert vasculature.seed == asked and type(vasculature.seed) is int
+    engine = plexus.init_state(asked, vasculature.plexus_params)
+    np.testing.assert_array_equal(vasculature.state["pts"], engine["pts"])
+    pd.testing.assert_frame_equal(vasculature.vessel_nodes(), geometry.vessel_nodes(engine))
+    assert vasculature.vessel_nodes().attrs["metadata"]["seed"] == asked
+    rounded = plexus.init_state(int(float(asked)), vasculature.plexus_params)
+    assert rounded["pts"].shape != engine["pts"].shape or not np.array_equal(
+        rounded["pts"], engine["pts"]
     )
 
 
@@ -648,13 +693,113 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
         ),
         ({"plexus_parameters": {"dt": 0.1}}, "time.step_size"),
         ({"plexus_parameters": {"disc": 4.7}}, "must be a list"),
+        (
+            {"plexus_parameters": {"disc": [4.7]}},
+            "'disc' of the growth engine takes 2 values",
+        ),
+        (
+            {"retinal_vasculature": {"geometry": {"twig": [0.485]}}},
+            "'twig' of the vessel geometry takes 2 values",
+        ),
+        (
+            {"retinal_vasculature": {"geometry": {"fork_from": [0.45]}}},
+            "'fork_from' of the vessel geometry takes 2 values",
+        ),
+        (
+            {"retinal_vasculature": {"geometry": {"couple_waves": []}}},
+            "'couple_waves' of the vessel geometry takes one value or more",
+        ),
+        (
+            {"plexus_parameters": {"h": True}},
+            "retinal_vasculature.plexus.h must be a number like 0.2, got True",
+        ),
+        (
+            {"plexus_parameters": {"h": "fine"}},
+            "retinal_vasculature.plexus.h must be a number like 0.2, got 'fine'",
+        ),
+        (
+            {"plexus_parameters": {"h": None}},
+            "retinal_vasculature.plexus.h must be a number like 0.2, got None",
+        ),
+        (
+            {"plexus_parameters": {"sweeps_per_step": 2.5}},
+            "retinal_vasculature.plexus.sweeps_per_step must be a whole number like 3, "
+            "got 2.5",
+        ),
+        (
+            {"plexus_parameters": {"side_branches": [0.5, 1]}},
+            "retinal_vasculature.plexus.side_branches must be a whole number like 0, "
+            "got 0.5",
+        ),
+        (
+            {"retinal_vasculature": {"geometry": {"max_pieces": 2.5}}},
+            "retinal_vasculature.geometry.max_pieces must be a whole number like 6, "
+            "got 2.5",
+        ),
+        (
+            {"retinal_vasculature": {"geometry": {"q_min": False}}},
+            "retinal_vasculature.geometry.q_min must be a number like 0.07, got False",
+        ),
         ({"population": {"population_size": 100}}, "population_size to 0"),
         ({"seed": -7}, "randomness.random_seed.*from 0 up, got -7"),
+        ({"seed": 3.7}, "randomness.random_seed.*from 0 up, got 3.7"),
+        ({"seed": True}, "randomness.random_seed.*from 0 up, got True"),
+        (
+            {"retinal_vasculature": {"geometry_interval": -3}},
+            "retinal_vasculature.geometry_interval must be a whole number at least 0",
+        ),
+        (
+            {"retinal_vasculature": {"geometry_interval": 2.7}},
+            "retinal_vasculature.geometry_interval must be a whole number",
+        ),
+        (
+            {"retinal_vasculature": {"geometry_interval": True}},
+            "retinal_vasculature.geometry_interval must be a whole number",
+        ),
+        (
+            {"retinal_vasculature": {"geometry_intervall": 10}},
+            r"retinal_vasculature takes values for .*got \['geometry_intervall'\]",
+        ),
+        (
+            {"observer": {"snapshot_interval": 2.5}},
+            "vessel_network_observer.snapshot_interval must be a whole number at least 0",
+        ),
+        (
+            {"observer": {"snapshot_intervall": 3}},
+            r"vessel_network_observer takes values for .*got \['snapshot_intervall'\]",
+        ),
+        (
+            {"observer": {"write_volume": "false"}},
+            "vessel_network_observer.write_volume must be true or false, got 'false'",
+        ),
+        (
+            {"observer": {"volume_shape": [20, 0, 4]}},
+            "vessel_network_observer.volume_shape.*three positive voxel counts",
+        ),
+        (
+            {"observer": {"volume_extent": [[-9.0, 9.0], [-9.0, 9.0]]}},
+            "vessel_network_observer.volume_extent.*three .min, max. pairs",
+        ),
     ],
 )
 def test_configuration_mistakes_are_named(settings: Dict[str, Any], message: str) -> None:
+    """Every one of them when the model is set up, before a step is taken."""
     with pytest.raises(ValueError, match=message):
         build(**settings)
+
+
+def test_a_geometry_that_fails_before_the_first_step_ends_the_setup(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The vessels of the nerve head are there to be drawn before the first step: a
+    geometry that cannot draw them is not a step without vessels."""
+
+    def nothing_to_draw(state: dict, params: Optional[dict] = None) -> pd.DataFrame:
+        raise IndexError("no vessel to draw")
+
+    monkeypatch.setattr(geometry, "vessel_nodes", nothing_to_draw)
+    with pytest.raises(IndexError, match="no vessel to draw"):
+        build()
 
 
 def test_the_geometry_is_computed_at_its_interval_and_when_it_is_asked_for(
@@ -697,6 +842,26 @@ def test_the_geometry_is_computed_at_its_interval_and_when_it_is_asked_for(
         sim.get_population(ELEMENT_COLUMNS)["radius"],
         expected_elements(vasculature)["radius"],
     )
+
+
+def test_without_an_interval_the_geometry_is_computed_at_the_start_and_at_the_end(
+    monkeypatch: pytest.MonkeyPatch, grown: SimpleNamespace
+) -> None:
+    computed: List[int] = []
+    compute = geometry.vessel_nodes
+
+    def counted(state: dict, params: Optional[dict] = None) -> pd.DataFrame:
+        computed.append(state["step"])
+        return compute(state, params)
+
+    monkeypatch.setattr(geometry, "vessel_nodes", counted)
+    sim, vasculature = build(retinal_vasculature={"geometry_interval": 0})
+    steps = simulation.run_development(sim)
+    assert computed == [0, steps]
+    monkeypatch.undo()
+    # the eye is the same, and so is what the state table says of it
+    pd.testing.assert_frame_equal(vasculature.vessel_nodes(), grown.final_nodes)
+    pd.testing.assert_frame_equal(sim.get_population(ELEMENT_COLUMNS), grown.final)
 
 
 ############
@@ -885,6 +1050,42 @@ def test_seed_and_overrides_of_the_helper() -> None:
     assert vasculature.state["params"]["disc"] == plexus.PARAMS["disc"]
     with pytest.raises(ValueError, match="RetinalVasculature"):
         simulation.get_vasculature(InteractiveContext(logging_verbosity=0))
+
+
+def test_a_batch_grows_an_eye_without_the_vessels_of_the_way(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, grown: SimpleNamespace
+) -> None:
+    """What evaluates finished eyes does not pay for calibers and courses on the way:
+    the same eye, with the geometry computed before the first step and at the end,
+    whatever interval the specification asks for."""
+    with open(simulation.DEFAULT_SPEC) as f:
+        spec = yaml.safe_load(f)
+    spec["configuration"]["retinal_vasculature"]["plexus"].update(COARSE_PLEXUS)
+    spec["configuration"]["retinal_vasculature"]["geometry_interval"] = 7
+    path = tmp_path / "coarse.yaml"
+    path.write_text(yaml.safe_dump(spec))
+    computed: List[int] = []
+    compute = geometry.vessel_nodes
+
+    def counted(state: dict, params: Optional[dict] = None) -> pd.DataFrame:
+        computed.append(state["step"])
+        return compute(state, params)
+
+    monkeypatch.setattr(geometry, "vessel_nodes", counted)
+    nodes = simulation.grow_eye(path, seed=SEED)
+    assert computed == [0, grown.steps]
+    pd.testing.assert_frame_equal(nodes, grown.final_nodes)
+    assert nodes.attrs["metadata"]["seed"] == SEED
+    assert nodes.attrs["metadata"]["development_complete"]
+
+
+def test_seeds_are_read_from_a_list_as_a_command_is_given_it() -> None:
+    assert simulation.seed_list("101,102") == [101, 102]
+    assert simulation.seed_list(" 7, 8 ,,9,") == [7, 8, 9]
+    assert simulation.seed_list("") == []
+    for wrong in ("1,two", "3.5", "-4", "1;2"):
+        with pytest.raises(ValueError, match="whole number from 0 up"):
+            simulation.seed_list(wrong)
 
 
 def test_the_helper_seeds_a_specification_that_names_no_seed(tmp_path: Path) -> None:

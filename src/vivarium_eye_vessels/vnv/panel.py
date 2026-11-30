@@ -9,13 +9,14 @@ material of such a panel and scores what the judges return::
 
     from vivarium_eye_vessels.vnv import panel
 
-    shown = panel.grow_networks(spec_path, seeds=[5, 808, 1234])
-    coloured = panel.grow_networks(spec_path, seeds=[2718, 31415])
-    key = panel.write_panel("panel/tiles", "panel/key", bw=shown, av=coloured, seed=17)
+    shown = panel.grow_networks(spec_path, seeds=[...])        # eyes nobody has seen
+    coloured = panel.grow_networks(spec_path, seeds=[...])     # and others
+    key = panel.write_panel("panel", "panel_key", bw=shown, av=coloured, seed=17)
     # ... every judge rates the tiles as their instructions say ...
     table = panel.score(panel.load_ratings(["ratings_clinician.json", ...]), key)
 
-or, from the command line, ``vnv_blind_panel tiles`` and ``vnv_blind_panel score``.
+or, from the command line, ``vnv_blind_panel tiles --seeds ... --av-seeds ...`` and
+``vnv_blind_panel score``.
 
 **The tiles.** There are two sets: "bw", black vessels on white, and "av", arteries red
 and veins blue, with green for what an artery/vein label leaves unassigned. What keeps
@@ -43,6 +44,17 @@ the test blind:
   the directory that the judges are given.
 - A network, and a real eye, is in one set only: a judge cannot match a black-and-white
   tile with its coloured version.
+- An eye is shown once. A seed is an eye, with its landmarks, its traits and, where the
+  growth parameters are the same, its trees: two tiles of one seed are a pair that a
+  judge matches, after which their verdicts are no longer two. Two networks of one seed,
+  with the same vessels, or with the same growth behind other courses of the vessels
+  (the same tissue sites carrying the same flows), are therefore refused, whatever they
+  are called and whether or not they say what seed they are of; models that are
+  compared get seeds of their own. The seeds are to be ones that nobody who judges,
+  and nobody who tuned the model, has looked at: the command has no default for them.
+
+The key records what was shown: for every simulated tile its seed, its frame and its
+labeller, and the parameters and the package version with which its network was grown.
 
 **The judges.** Three lenses, each with its own written instructions
 (:func:`judge_instructions`): a retina specialist judges the anatomy, a vascular
@@ -57,6 +69,7 @@ its tiles are rated, and called real, as often as they are.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -68,7 +81,7 @@ import numpy as np
 import pandas as pd
 
 from vivarium_eye_vessels.retina import network as vessel_network
-from vivarium_eye_vessels.vnv import observation, simulation
+from vivarium_eye_vessels.vnv import observation, reference_data, simulation
 
 SETS = ("bw", "av")  # black vessels on white; arteries red, veins blue, unassigned green
 SIMULATED, REAL = "simulated", "real"
@@ -142,13 +155,14 @@ def grow_networks(
     name of the specification file.
     """
     spec_path = Path(spec_path)
-    networks = []
-    for seed in seeds:
-        sim = simulation.build_vasculature_simulation(spec_path, seed=int(seed))
-        simulation.run_development(sim)
-        nodes = simulation.get_vessel_nodes(sim)
-        networks.append(Network(source or spec_path.stem, f"seed{int(seed)}", nodes))
-    return networks
+    return [
+        Network(
+            source or spec_path.stem,
+            f"seed{int(seed)}",
+            simulation.grow_eye(spec_path, int(seed)),
+        )
+        for seed in seeds
+    ]
 
 
 def load_networks(paths: Iterable[str | Path], source: str) -> list[Network]:
@@ -171,9 +185,10 @@ def write_panel(
     real_bw: int | Sequence[str] | None = None,
     real_av: int | Sequence[str] | None = None,
     params: dict | None = None,
-    field: str = "auto",
+    field: str = observation.DEFAULT_FIELD,
     scale: int = 2,
     download: bool = True,
+    same_eye_twice: bool = False,
 ) -> dict[str, Any]:
     """Write the tiles of a blind panel, the judges' instructions and the answer key.
 
@@ -185,7 +200,9 @@ def write_panel(
     in a set without simulated networks. ``seed`` fixes everything that is random: the
     real eyes, the frame and the labeller of every simulated network, and the code
     names. ``params`` and ``field`` go to :func:`observation.render`; ``scale`` enlarges
-    every working pixel of a tile.
+    every working pixel of a tile. Two networks of one seed, with the same vessels or
+    with the same growth are refused unless ``same_eye_twice`` says that the panel is
+    meant to show pairs.
 
     The tiles go to ``tiles_directory/bw`` and ``tiles_directory/av`` as
     ``tile_<code>.png`` and the instructions to
@@ -197,7 +214,7 @@ def write_panel(
     tiles_directory, key_directory = Path(tiles_directory), Path(key_directory)
     _check_directories(tiles_directory, key_directory)
     simulated = {"bw": list(bw), "av": list(av)}
-    _check_networks(simulated)
+    _check_networks(simulated, same_eye_twice)
     rng = np.random.default_rng(seed)
     wanted = {"bw": real_bw, "av": real_av}
     for set_name in SETS:
@@ -212,6 +229,7 @@ def write_panel(
 
     # the real masks first: when they cannot be had, nothing has been drawn in vain
     entries = []
+    models: list[dict[str, Any]] = []
     for set_name in SETS:
         for name in real[set_name]:
             if set_name == "bw":
@@ -240,6 +258,7 @@ def write_panel(
                 "name": network.name,
                 "frame": frame,
                 "labeller_seed": labeller_seed,
+                **_grown_with(network.nodes, models),
             }
             entries.append((entry, _picture(set_name, images, common)))
 
@@ -255,6 +274,8 @@ def write_panel(
         "field_of_view": field,
         "um_per_native_px": observation.UM_PER_NATIVE_PX,
         "observation_parameters": observation.resolve_params(params),
+        "package_version": vessel_network.package_version(),
+        "models": models,
         "tiles": {code: tiles[code][0] for code in sorted(tiles)},
     }
     codes_of = {name: tile_codes(key, name) for name in SETS}
@@ -295,7 +316,9 @@ def _check_directories(tiles_directory: Path, key_directory: Path) -> None:
         )
 
 
-def _check_networks(simulated: Mapping[str, Sequence[Network]]) -> None:
+def _check_networks(
+    simulated: Mapping[str, Sequence[Network]], same_eye_twice: bool = False
+) -> None:
     shown = [{(network.source, network.name) for network in simulated[name]} for name in SETS]
     for name, distinct in zip(SETS, shown):
         if len(distinct) < len(simulated[name]):
@@ -305,6 +328,62 @@ def _check_networks(simulated: Mapping[str, Sequence[Network]]) -> None:
             f"A network may be in one set only, or a judge could match the two tiles: "
             f"{sorted(shown[0] & shown[1])} are in both."
         )
+    if same_eye_twice:
+        return
+    seen: dict[str, str] = {}
+    for network in (network for name in SETS for network in simulated[name]):
+        label = f"{network.source}/{network.name}"
+        for eye in _eye_of(network.nodes):
+            if eye in seen:
+                raise ValueError(
+                    f"{seen[eye]} and {label} are the same eye ({eye.split(':')[0]}): "
+                    "a judge matches two tiles of one eye, and their verdicts are no "
+                    "longer two. Give every model seeds of its own."
+                )
+            seen[eye] = label
+
+
+def _eye_of(nodes: pd.DataFrame) -> list[str]:
+    """What makes two node tables the same eye to a judge: the seed they were grown
+    from, which fixes the landmarks and the traits of an eye whatever the model, the
+    vessels themselves, and the growth behind them. Two geometries of one growth
+    draw the same tree on other courses: where a table has the tissue sites and the
+    flows of its nodes, those say what was grown, whether or not it names its seed."""
+    seed = (nodes.attrs.get("metadata") or {}).get("seed")
+    vessels = hashlib.sha256()
+    for column in ("x", "y", "vtype", "parent"):
+        vessels.update(np.ascontiguousarray(nodes[column].to_numpy()).tobytes())
+    eye = [f"the same vessels:{vessels.hexdigest()}"]
+    if {"site", "flow"} <= set(nodes.columns) and (nodes["site"] >= 0).any():
+        at_sites = nodes[nodes["site"] >= 0].sort_values(["vtype", "site"])
+        growth = hashlib.sha256()
+        for column, kind in (("vtype", np.int64), ("site", np.int64), ("flow", np.float64)):
+            growth.update(np.ascontiguousarray(at_sites[column].to_numpy(kind)).tobytes())
+        eye.append(f"the same growth:{growth.hexdigest()}")
+    return eye if seed is None else [f"seed {seed}:", *eye]
+
+
+def _grown_with(nodes: pd.DataFrame, models: list[dict[str, Any]]) -> dict[str, Any]:
+    """The seed of a network and the number of its model in ``models``, to which the
+    parameters and the package version it was grown with are added if they are not
+    there yet. Both are None for a table that does not say."""
+    metadata = nodes.attrs.get("metadata") or {}
+    model = {
+        name: metadata[name]
+        for name in ("plexus_parameters", "geometry_parameters", "package_version")
+        if name in metadata
+    }
+    if not model:
+        return {"seed": metadata.get("seed"), "model": None}
+    model = json.loads(json.dumps(model, default=_plain))
+    if model not in models:
+        models.append(model)
+    return {"seed": metadata.get("seed"), "model": models.index(model)}
+
+
+def _plain(value: Any) -> Any:
+    """A numpy value in its JSON form."""
+    return value.tolist() if isinstance(value, (np.ndarray, np.generic)) else str(value)
 
 
 def _real_eyes(
@@ -522,7 +601,7 @@ def unblind(reports: Sequence[Mapping[str, Any]], key: Mapping[str, Any]) -> pd.
                     "code": code,
                     "realism": realism,
                     "verdict": verdict,
-                    "confidence": float(rating.get("confidence", np.nan)),
+                    "confidence": _confidence(rating.get("confidence"), where),
                     "tells": str(rating.get("tells", "")),
                     "kind": tile["kind"],
                     "source": tile["source"],
@@ -544,6 +623,17 @@ def unblind(reports: Sequence[Mapping[str, Any]], key: Mapping[str, Any]) -> pd.
         "correct",
     ]
     return pd.DataFrame(rows, columns=columns)
+
+
+def _confidence(given: Any, where: str) -> float:
+    """The confidence of a rating as a number; one that was not given, or left empty,
+    is not a number."""
+    if given is None or (isinstance(given, str) and not given.strip()):
+        return float("nan")
+    try:
+        return float(given)
+    except (TypeError, ValueError):
+        raise ValueError(f"{where}: the confidence is a number, got {given!r}.") from None
 
 
 def score(reports: Sequence[Mapping[str, Any]], key: Mapping[str, Any]) -> pd.DataFrame:
@@ -610,15 +700,28 @@ def _labelled(argument: str) -> tuple[str, Path]:
     return Path(argument).name.split(".")[0], Path(argument)
 
 
-def _seeds(text: str) -> list[int]:
-    return [int(seed) for seed in text.split(",") if seed.strip()]
-
-
 def _node_tables(path: Path) -> list[Path]:
     """A node table file, or the node tables of a directory."""
     if path.is_dir():
         return sorted(path.glob("*.parquet")) + sorted(path.glob("*.csv*"))
     return [path]
+
+
+def _seeds_of_each(given: tuple[str, ...], n_specs: int, option: str) -> list[list[int]]:
+    """The seeds of every specification from an option that is given once for all of
+    them or once for each, in their order."""
+    if len(given) not in (0, 1, n_specs):
+        raise click.UsageError(
+            f"{option} is given once, or once for each of the {n_specs} MODEL_SPECs in "
+            f"their order; it was given {len(given)} times."
+        )
+    try:
+        lists = [simulation.seed_list(text) for text in given]
+    except ValueError as error:
+        raise click.UsageError(f"{option}: {error}") from None
+    if len(lists) == 1:
+        return lists * n_specs
+    return lists or [[] for _ in range(n_specs)]
 
 
 @click.group()
@@ -630,15 +733,17 @@ def main() -> None:
 @click.argument("model_specs", nargs=-1)
 @click.option(
     "--seeds",
-    default="5,808,1234",
-    show_default=True,
-    help="Seeds of the eyes that every MODEL_SPEC shows in black and white.",
+    multiple=True,
+    metavar="SEED,SEED,...",
+    help="Seeds of the eyes that a MODEL_SPEC shows in black and white: once for each "
+    "MODEL_SPEC, in their order. Use seeds that nobody who judges has looked at.",
 )
 @click.option(
     "--av-seeds",
-    default="2718,31415",
-    show_default=True,
-    help="Seeds of the eyes that every MODEL_SPEC shows with arteries and veins coloured.",
+    multiple=True,
+    metavar="SEED,SEED,...",
+    help="Seeds of the eyes that a MODEL_SPEC shows with arteries and veins coloured, "
+    "given like --seeds. A seed is an eye and is shown once.",
 )
 @click.option(
     "--networks",
@@ -655,17 +760,23 @@ def main() -> None:
 @click.option(
     "--real-bw",
     default=None,
-    type=int,
+    type=click.IntRange(min=0),
     help=f"Real masks shown.  [default: {DEFAULT_REAL_TILES['bw']} beside simulated tiles]",
 )
 @click.option(
     "--real-av",
     default=None,
-    type=int,
+    type=click.IntRange(min=0),
     help="Real artery/vein labels shown.  "
     f"[default: {DEFAULT_REAL_TILES['av']} beside simulated tiles]",
 )
 @click.option("--panel-seed", default=0, show_default=True, help="Fixes all that is random.")
+@click.option(
+    "--same-eye-twice",
+    is_flag=True,
+    help="Allow two networks of one seed, of the same vessels or of the same growth: judges "
+    "match such tiles, so their verdicts on them are not independent.",
+)
 @click.option(
     "--tiles-dir",
     default="blind_panel/tiles",
@@ -675,20 +786,21 @@ def main() -> None:
 )
 @click.option(
     "--key-dir",
-    default="blind_panel/key",
+    default="blind_panel_key",
     show_default=True,
     type=click.Path(file_okay=False),
-    help="Where the answer key is kept, apart from the tiles.",
+    help="Where the answer key is kept: somewhere the judges cannot read.",
 )
 def tiles_command(
     model_specs: tuple[str, ...],
-    seeds: str,
-    av_seeds: str,
+    seeds: tuple[str, ...],
+    av_seeds: tuple[str, ...],
     networks: tuple[str, ...],
     av_networks: tuple[str, ...],
     real_bw: int | None,
     real_av: int | None,
     panel_seed: int,
+    same_eye_twice: bool,
     tiles_dir: str,
     key_dir: str,
 ) -> None:
@@ -696,15 +808,47 @@ def tiles_command(
 
     Each MODEL_SPEC is a model specification, optionally as LABEL=PATH to name the model
     in the scores; without any, and without --networks, the default model is shown.
+    The eyes that a specification shows are named by --seeds and --av-seeds.
     """
     if not model_specs and not networks and not av_networks:
         model_specs = (str(simulation.DEFAULT_SPEC),)
+    specs = [_labelled(argument) for argument in model_specs]
+    seeds_of = {
+        "bw": _seeds_of_each(seeds, len(specs), "--seeds"),
+        "av": _seeds_of_each(av_seeds, len(specs), "--av-seeds"),
+    }
+    # everything that can be refused is refused before an eye is grown
+    grown = [seed for name in SETS for of_spec in seeds_of[name] for seed in of_spec]
+    if specs and not grown:
+        raise click.UsageError(
+            "Give the seeds of the eyes to show with --seeds and --av-seeds: seeds that "
+            "nobody who judges, and nobody who tuned the model, has looked at."
+        )
+    twice = sorted({seed for seed in grown if grown.count(seed) > 1})
+    if twice and not same_eye_twice:
+        raise click.UsageError(
+            f"The seeds {twice} would be shown twice. A seed is an eye, and a judge "
+            "matches two tiles of one eye: give every MODEL_SPEC, and each of the two "
+            "sets, seeds of its own (--seeds and --av-seeds once per MODEL_SPEC)."
+        )
+    try:
+        _check_directories(Path(tiles_dir), Path(key_dir))
+    except ValueError as error:
+        raise click.UsageError(str(error)) from None
+    if real_bw or (real_bw is None and (networks or any(seeds_of["bw"]))):
+        reference_data.fetch_hrf_masks()
+    if real_av or (real_av is None and (av_networks or any(seeds_of["av"]))):
+        reference_data.fetch_hrf_av_labels()
+
     shown: dict[str, list[Network]] = {"bw": [], "av": []}
-    for argument in model_specs:
-        label, path = _labelled(argument)
-        for set_name, set_seeds in (("bw", _seeds(seeds)), ("av", _seeds(av_seeds))):
-            click.echo(f"Growing {len(set_seeds)} eyes of {label} for the {set_name} set ...")
-            shown[set_name] += grow_networks(path, set_seeds, label)
+    for number, (label, path) in enumerate(specs):
+        for set_name in SETS:
+            set_seeds = seeds_of[set_name][number]
+            if set_seeds:
+                click.echo(
+                    f"Growing {len(set_seeds)} eyes of {label} for the {set_name} set ..."
+                )
+                shown[set_name] += grow_networks(path, set_seeds, label)
     for set_name, arguments in (("bw", networks), ("av", av_networks)):
         for argument in arguments:
             label, path = _labelled(argument)
@@ -717,12 +861,16 @@ def tiles_command(
         seed=panel_seed,
         real_bw=real_bw,
         real_av=real_av,
+        same_eye_twice=same_eye_twice,
     )
     counts = ", ".join(f"{len(tile_codes(key, name))} {name}" for name in SETS)
     click.echo(
         f"Wrote {counts} tiles and the instructions of {len(LENSES)} judges to {tiles_dir}"
     )
-    click.echo(f"Wrote the answer key to {Path(key_dir) / KEY_FILE_NAME}")
+    click.echo(
+        f"Wrote the answer key to {Path(key_dir) / KEY_FILE_NAME}: keep it where the "
+        "judges cannot read it."
+    )
 
 
 @main.command("score")

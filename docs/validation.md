@@ -7,19 +7,22 @@ to repeat them. The model itself is described in [model.md](model.md).
 every seed tried (30 of 30), with the gross plan of a healthy posterior pole: disc and fovea in
 place, two temporal arcades, a vessel-free centre, alternating arterioles and venules, trunk
 calibers as in real eyes in the mean, and eyes that differ from each other, in the median of
-what was measured, 0.8 to 0.9 times as much as real eyes do. Of 49 anatomical quantities, 33
+what was measured, about 0.9 times as much as real eyes do. Of 49 anatomical quantities, 32
 lie within one tolerance of their target (for most, the standard deviation between real eyes)
-and 4 lie more than two away, three of them about junctions and one about the macula; of 31
-image statistics, all have their mean inside the range of the 15 real eyes, but a single
-simulated eye falls outside that range on more of them than a real eye does (6.2 against 3.7
-in the eight eyes of the report, 3.8 in thirty). In the last of four blind panels the engine of
-this package was rated 5.7 out of 10 for realism against 7.7 for expert masks of real eyes, and
-one of its 24 ratings said "real": the only such verdict among the 258 ratings of simulated
-images in the four panels, given by one judge of three, and not a sign that the eyes pass for
-real. That panel judged the eyes as they were before the spread of their calibers was
-calibrated (section 3.7), which are the same eyes with calibers that differ more from eye to
-eye; the calibrated spread has not been judged by a panel. The judges were AI vision models,
-not ophthalmologists or trained graders; no human has graded these images.
+and 4 lie more than two away, three of them about junctions and one about the macula, in the
+mean of the eight seeds of the report (33 and 4 with thirty seeds, the eight among them); of
+31 image statistics, all have their mean inside the range of the 15 real eyes with these
+seeds, one of them only just, so that other seeds put one or two means outside; and a single
+simulated eye falls outside that range on more statistics than a real eye does with the eight
+seeds of the report, a wide draw of the caliber trait (6.1 against 3.7), and on as many with
+thirty (3.6). In the last of four blind panels the engine of this package was rated 5.7 out of
+10 for realism against 7.7 for expert masks of real eyes, and one of its 24 ratings said
+"real": the only such verdict among the 258 ratings of simulated images in the four panels,
+given by one judge of three, and not a sign that the eyes pass for real. That panel judged the
+eyes as they were before the spread of their calibers was calibrated (section 3.7), which are
+the same eyes with calibers that differ more from eye to eye; the calibrated spread has not
+been judged by a panel. The judges were AI vision models, not ophthalmologists or trained
+graders; no human has graded these images.
 
 Contents: [1. The reference data](#1-the-reference-data) ·
 [2. The observation model](#2-the-observation-model) ·
@@ -54,8 +57,10 @@ vessels. What follows from that is the subject of section 2; three facts matter 
   at all.
 - Statistics and figures use the masks reduced by 4 to 876 x 584 pixels with a majority vote
   (the "working" image, 20.8 um per pixel). The dashes of thin vessels seen at that resolution
-  are made by the reduction: at the resolution of the photograph a label is nearly one piece (3
-  to 17 connected components per eye).
+  are made by the reduction: at the resolution of the photograph a label is a few pieces (2 to
+  14 of 19 pixels or more per eye, 120 in the 15 masks, besides specks of fewer pixels, of
+  which a hand-painted mask has up to 26), and the largest piece holds 92 % of the label in
+  the mean.
 
 **Scale.** One pixel of a photograph is taken as 5.2 um on the retina, uncertain by 5 %
 (`observation.UM_PER_NATIVE_PX`). Three derivations agree on 5.1 to 5.3 um: a 60 degree field
@@ -76,10 +81,10 @@ sub-dataset. The validation code of the earlier model assumed a 45 degree field,
 working pixel where this package has 20.8
 ([comprehensive_review.md](comprehensive_review.md), findings measurement-4 and 5).
 
-**What is packaged.** The data is not redistributed. The vessel masks, the field-of-view masks
-and the artery/vein labels of the 15 eyes are downloaded on first use (about 30 MB) and cached
-under `~/.cache/vivarium_eye_vessels` (or `$VEV_DATA_DIR`); the package never reads the
-photographs themselves. Packaged are three files of measurements made once on the data
+**What is packaged.** The data is not redistributed. The vessel masks and the artery/vein
+labels of the 15 eyes are downloaded on first use (about 30 MB) and cached under
+`~/.cache/vivarium_eye_vessels` (or `$VEV_DATA_DIR`); the package never reads the photographs
+themselves. Packaged are three files of measurements made once on the data
 (`src/vivarium_eye_vessels/vnv/data/`):
 
 - `hrf_frames.json`: for each photograph the fovea and the optic disc (centre and diameters,
@@ -89,8 +94,19 @@ photographs themselves. Packaged are three files of measurements made once on th
 - `hrf_structure_reference.json`: 31 image statistics of each eye and its map of wide vessels.
 
 A model can therefore be drawn and evaluated without downloading anything. The data is needed
-to show real masks beside simulated eyes, to make a blind panel, and to derive the three files
-again (section 6.4), which gives the packaged values exactly.
+to show real masks beside simulated eyes, to make a blind panel, and to derive the two files of
+measurements again (section 6.4), which gives the packaged values exactly.
+
+**The field of view.** The camera's field is the same in all 15 photographs: a circle cut by
+the frame above and below, with a small orientation tab beyond the circle at the upper right.
+The package takes it in that analytic form (`observation.native_fov`), for real masks and for
+drawings alike, and the packaged measurements of the real eyes were made in it. It differs from
+the masks of the field that come with the dataset in 2,063 to 2,775 of the 6.9 million pixels
+of a field (0.03 to 0.04 %), along the rim. Until this was settled, a field was the dataset's
+mask where it was cached and the analytic form elsewhere, so that the same command gave
+numbers that differed in the last digits from one machine to another. The dataset's masks are
+used only where a field is asked for as `"real"`, and they have to be in the cache then:
+`reference_data.fetch_hrf_fov_masks()` downloads them (1.6 MB).
 
 **Limits of the reference.** Fifteen eyes, and probably fewer people: the times recorded in the
 photographs pair right and left eyes minutes apart, which suggests eight persons (an inference;
@@ -137,7 +153,7 @@ photographs, and returns the mask that the expert of that photograph would have 
 
 1. **Frame.** The network is placed in the frame of the photograph: its fovea where that
    image's fovea is (never at the centre of the frame), mirrored when that eye's disc is on the
-   left, under that image's field of view.
+   left, under the camera's field of view (section 1).
 2. **Labeller.** The network is drawn at the resolution of the photograph the way the expert of
    that photograph drew: which stretches of a vessel are seen, how wide the stroke is, where it
    lies and how ragged its edge is (2.3).
@@ -182,24 +198,24 @@ comment); values in um are at 5.2 um per pixel.
 
 **Fifteen labellers.** The masks were not drawn alike, and a network is drawn as the labeller of
 its frame drew: with that labeller's visibility threshold, usual and finest brush and
-raggedness. One network therefore looks different from frame to frame, as real eyes do from
-mask to mask. Over the 15 frames the vessel share of the field of one simulated eye has a
-standard deviation of 0.4 to 0.5 % (the default eye covers 9.3 to 10.8 %), and drawings of the
-model fall into 37 to 491 pieces per megapixel of field; the 15 real masks cover 8.9 to 12.2 %
-(standard deviation 1.0 %) and fall into 32 to 562 pieces. The labellers thus account for about
-0.4 of the spread of vessel area between the real masks; the rest is the eyes'. A statistic of a
-model has to be taken over several frames. `observation.pooled_labeller_params(frame)` returns
-the parameters with which a frame is drawn by the labeller pooled over the masks of its kind,
-without the two rules below: that is how the model drew before it had a labeller for every
-photograph, and with these parameters the vessel area of a network has a standard deviation
-of 0.13 to 0.17 % over the frames.
+raggedness. One network therefore looks different from frame to frame, as real eyes do from mask
+to mask. Over the 15 frames the vessel share of the field of one simulated eye has a standard
+deviation of 0.4 to 0.5 % (the default eye covers 9.3 to 10.8 %), and drawings of the model fall
+into 37 to 491 pieces per megapixel of field (eight eyes in all 15 frames, named in 2.5); the 15
+real masks cover 8.9 to 12.2 % (standard deviation 1.0 %) and fall into 32 to 562 pieces. The
+labellers thus account for about 0.4 of the spread of vessel area between the real masks; the
+rest is the eyes'. A statistic of a model has to be taken over several frames.
+`observation.pooled_labeller_params(frame)` returns the parameters with which a frame is drawn
+by the labeller pooled over the masks of its kind, without the two rules below: that is how the
+model drew before it had a labeller for every photograph, and with these parameters the vessel
+area of a network has a standard deviation of 0.13 to 0.17 % over the frames.
 
 **Two places.** Two rules of the vessel mask read where a vessel lies.
 
 | Rule | Parameter and value | Measurement behind it |
 |---|---|---|
 | *The nerve head.* The central vessels come up through the cup of the optic disc, and what descends to them over its wall is hidden from the camera. A share of the vessel courses, which differs from eye to eye, is not drawn closer to the place where the central vessels emerge than a distance of its own. Trunks then end bluntly on the disc and the trees may fall apart there, as they do in real masks. The place is taken to be the roots of the two trees | share of courses lost: drawn per eye from a beta distribution of mean 0.40 and standard deviation 0.23 (`CUP_LOST_BETA`); distance: `cup_depth` 0.55 cup radii in the median, with a spread `cup_sigma` of 0.55 in its logarithm; cup radius from the node table, else 0.55 ± 0.055 disc radii | Of the trunks at least 7 px wide that a mask shows on a circle of 0.6 disc radii about the vessel origin published with the dataset, 0.385 end bluntly inside the circle: 0.40 in the mean of the eyes, none in two eyes, with a standard deviation between eyes of 0.29, of which 0.19 is the scatter of seven trunks. The 42 blunt ends lie 0.30 disc radii from the origin in the median (quartiles 0.17 and 0.40). On the photographs the pale pit of the disc has an equivalent radius of 0.55 disc radii (sd 0.055; 0.46 to 0.67) and its centre lies 0.27 disc radii temporal of the disc centre; 0.10 of the pit is label, against 0.35 of the rest of the disc |
-| *The rim of the field.* Towards the round stop of the camera a photograph is dark, and most vessels are let go a little before it. Where the frame cuts the field straight, the rule does not act | vessels thinner than 31 um: `rim_stop_thin` 0.75 of the courses, at a margin before the rim of 55 px (0.29 mm) in the mean; wider ones: `rim_stop_wide` 0.70, at 18 px (0.09 mm) | The length of label centreline per area in bands 0 to 10, 10 to 20, 20 to 40, 40 to 80 and 80 to 160 px inside the round boundary, relative to 80 to 320 px inside: 0.43, 0.58, 0.70, 0.76 and 0.97 for labels under 6 px wide and 0.32, 0.76, 0.81, 0.89 and 0.98 for wider ones. The values were set by reading drawings back. The caliber at which twigs end does not rise towards the rim (0.94 to 1.04 of the photograph's median in seven bands of field radius; 2,314 free ends): the visibility threshold itself is the same over the field |
+| *The rim of the field.* Towards the round stop of the camera a photograph is dark, and most vessels are let go a little before it. A vessel that is not let go is drawn as far as the field reaches, which at the upper right is the orientation tab beyond the stop: 7 of the 15 masks hold vessels there. Where the frame cuts the field straight, the rule does not act | vessels thinner than 31 um: `rim_stop_thin` 0.75 of the courses, at a margin before the rim of 55 px (0.29 mm) in the mean; wider ones: `rim_stop_wide` 0.70, at 18 px (0.09 mm) | The length of label centreline per area in bands 0 to 10, 10 to 20, 20 to 40, 40 to 80 and 80 to 160 px inside the round boundary, relative to 80 to 320 px inside: 0.43, 0.58, 0.70, 0.76 and 0.97 for labels under 6 px wide and 0.32, 0.76, 0.81, 0.89 and 0.98 for wider ones. The values were set by reading drawings back. The caliber at which twigs end does not rise towards the rim (0.94 to 1.04 of the photograph's median in seven bands of field radius; 2,314 free ends): the visibility threshold itself is the same over the field |
 
 With a visibility threshold of zero (`d50_px`) every vessel is drawn, at the nerve head and at
 the rim too, and no stroke wanders: these are the parameters with which a tracing of a real
@@ -208,12 +224,14 @@ label is drawn again (2.5).
 ### 2.4 The artery/vein labeller
 
 The artery/vein labels are painted in three colours. Green, "unassigned", is 1.1 to 5.6 % of the
-vessel pixels in labels 01 to 04 and 5.2 to 11.1 % in labels 05 to 15. It is not where an artery
-lies on a vein: it is the trunk on the optic disc (1.0 to 4.8 %), generous patches where an
-artery and a vein cross (0.9 to 3.1 %, in labels 05 to 15 only), stretches where the two lie on
-each other and thin twigs that leave such a patch, and whole twigs. A simulated tile that showed
-green only at exact overlaps (1.1 to 1.6 % of its vessel pixels) was recognised by that alone in
-panel 2. The labeller follows four rules:
+vessel pixels in labels 01 to 04 and 5.2 to 11.1 % in labels 05 to 15, at the resolution of the
+photographs (the reduction to the working image moves these shares by about a tenth of a percent
+of the vessel pixels at most). It is not where an artery lies on a vein: it is the trunk on the
+optic disc (1.0 to 4.8 %), generous patches where an artery and a vein cross (0.9 to 3.1 %, in
+labels 05 to 15 only), stretches where the two lie on each other and thin twigs that leave such
+a patch, and whole twigs. A simulated tile that showed green only at exact overlaps (1.1 to
+1.6 % of its vessel pixels) was recognised by that alone in panel 2. The labeller follows four
+rules:
 
 | Rule | Parameter and value | Measurement behind it |
 |---|---|---|
@@ -259,42 +277,49 @@ ends that the model draws with the pooled threshold of 4.34 px have a true calib
 (real labels 4.60 px) and a drawn width of 4.20 px (4.24 px), and 20 % of them are under 3.5 px
 wide (14 %).
 
-**The rules read back on eyes of the growth engine.** Three eyes of the engine (seeds 4099,
-6007 and 271829) were drawn in the frames of the photographs (9 to 45 drawings, depending on
-the measurement) and measured by the code that measured the real masks and labels. They are
-three of the eyes of the fourth panel, grown with the caliber spread of that time
-(`eye_caliber_sd` 0.07; section 3.7); the package now grows the same three eyes with vessels
-0.4 to 1.0 % wider, and the measurements were not repeated on them.
+**The rules read back on eyes of the growth engine.** Three eyes of the engine (seeds 4099, 6007
+and 271829) were drawn in the frames of the photographs (9 to 45 drawings, depending on the
+measurement) and measured by the code that measured the real masks and labels. They are three of
+the eyes of the fourth panel, grown with the caliber spread of that time (`eye_caliber_sd` 0.07;
+section 3.7); the package now grows the same three eyes with vessels 0.4 to 1.0 % wider, and the
+measurements were not repeated on them. The two rows of the rim were measured again on the same
+three eyes after the rule of the rim was corrected (a vessel that is not let go had been cut at
+the round stop): the first three bands of thin labels read 0.54, 0.43 and 0.59 before, and the
+row of wide labels did not move. Like the rest of the table they are read under the dataset's
+masks of the field; under the analytic field (section 1) the drawings read 0.61, 0.44, 0.59 and
+0.92 in the row of thin labels and 0.35, 0.58, 0.74 and 0.89 in that of wide ones.
 
 | What | Real masks and labels | Drawings | Drawings without the rule |
 |---|---|---|---|
 | Blunt ends of trunks on the disc, per eye | 4.3 (sd 3.1) | 2.3 (sd 2.1) | 0.2 |
 | Share of the area within half a disc radius of the disc centre that is label | 0.235 ± 0.129 | 0.373 ± 0.054 | 0.426 |
 | Share of the label in its largest piece, at the resolution of the photograph | 0.923 (0.50 at least) | 0.976 (0.51 at least) | 0.998 |
-| Thin labels in bands 0 to 10, 10 to 20, 20 to 40 and 40 to 80 px inside the rim, relative to further in | 0.43, 0.58, 0.70, 0.76 | 0.54, 0.43, 0.59, 0.93 | 1.38, 0.76, 0.90, 1.02 |
+| Thin labels in bands 0 to 10, 10 to 20, 20 to 40 and 40 to 80 px inside the rim, relative to further in | 0.43, 0.58, 0.70, 0.76 | 0.62, 0.44, 0.60, 0.93 | 1.38, 0.76, 0.90, 1.02 |
 | Wide labels in the same bands | 0.32, 0.76, 0.81, 0.89 | 0.35, 0.57, 0.73, 0.89 | 0.73, 0.88, 0.90, 0.94 |
 | Isolated pixels per working image | 11.5 (0 to 43) | 14.1 (0 to 34) | |
 | Pieces per megapixel of field | 278 (32 to 562) | 252 (32 to 417) | |
-| Green share of an artery/vein label, frames of 05 to 15 | 7.2 % (5.2 to 11.0) | 6.1 % (4.4 to 8.1) | |
+| Green share of an artery/vein label at working resolution, frames of 05 to 15 | 7.2 % (5.2 to 11.0) | 6.1 % (4.4 to 8.1) | |
 | The same, frames of 01 to 04 | 2.8 % (1.1 to 5.7) | 2.3 % (0.1 to 3.9) | |
 | Green crossing patches per label, frames of 05 to 15 | 30.1 | 38.8 | |
 | Length over width of a crossing patch, median and quartiles | 1.73 (1.43 to 2.18) | 1.69 (1.55 to 1.91) | 1.31 (1.18 to 1.45) with the patch painted by the brush |
 | Distance at which trunks are handed over to their colour, disc radii, median of a label | 0.94 (sd 0.12) | 1.06 (sd 0.10) | |
 
-Eight further eyes of the default model, drawn in all 15 frames, agree where they overlap: the
-green share is 6.0 % in the frames of 05 to 15 (4.2 to 7.9 %) and 1.9 % in those of 01 to 04
-(0.0 to 3.8 %), with 37 to 491 pieces per megapixel and 1 to 42 isolated pixels. Single
-drawings therefore fall below the range of the real labels in green.
+Eight further eyes of the default model as it is packaged, drawn in all 15 frames, agree where
+they overlap: the green share is 6.0 % in the frames of 05 to 15 (4.2 to 7.9 %) and 1.9 % in
+those of 01 to 04 (0.0 to 3.8 %), with 37 to 491 pieces per megapixel and 1 to 42 isolated
+pixels. Single drawings therefore fall below the range of the real labels in green. The eight
+are seeds 123456, 11, 202, 909, 4242, 15, 103 and 8675309, each drawn in frame number k (from
+0) with the labeller seed 100 + k.
 
-**Against the version before.** With `observation.pooled_labeller_params(frame)` the module
-gives, bit for bit, the pictures of the version that drew before every photograph had its own
-labeller (60 drawings of four eyes in all 15 frames). Against that version the present defaults
-change 7 to 17 % of the vessel pixels in the frames of masks 01 to 10 and 2 to 3 % in those of
-11 to 15.
+**Against the version before.** With `observation.pooled_labeller_params(frame)` and under the
+dataset's masks of the field (`field="real"`; section 1) the module gives, bit for bit, the
+pictures of the version that drew before every photograph had its own labeller (60 drawings of
+four eyes in all 15 frames). Against that version the present defaults change 7 to 17 % of the
+vessel pixels in the frames of masks 01 to 10 and 2 to 3 % in those of 11 to 15.
 
 The measurements of this section and the evidence columns of 2.3 and 2.4 were made with scripts
 that were written while the model was built and are not part of the package. The package's own
-tests (`tests/test_vnv_observation.py`, 65 tests) check each rule on vessels built by hand, the
+tests (`tests/test_vnv_observation.py`, 66 tests) check each rule on vessels built by hand, the
 reduction against whole-number block sums, and, where the HRF data is cached, that real labels
 hold the green shares quoted above.
 
@@ -321,8 +346,9 @@ calibers that they had there.
   real masks, and 2.3 blunt ends of trunks against 4.3. The real masks also hold 4.5 thin twigs
   per eye that end on the disc, the drawings 2.0: a network has no such vessels.
 - The rule of the rim thins thin labels too much 10 to 40 px inside the rim and too little 40
-  to 80 px inside it. Where the frame cuts the field straight, real thin labels thin out a
-  little over the last 40 px, which is not modelled.
+  to 80 px inside it and in the last 10 px (0.62 of their density further in, against 0.43).
+  Where the frame cuts the field straight, real thin labels thin out a little over the last
+  40 px, which is not modelled.
 - The artery/vein labeller never mistypes a vessel. Its green is more on the disc than in real
   labels (4.0 % of the vessel pixels against 3.3 %) and less at crossings (1.9 % against 3.3 %),
   and it makes few of the long thin green twigs of real labels: 1.5 to 2 disc radii from the
@@ -371,8 +397,62 @@ labelled are counted (down to the visibility threshold of the labeller pooled ov
 classes by their label width, not their true caliber; strokes that would overlap count as one.
 The scorecard does not go through a drawing, so the rules of the nerve head and of the rim of
 the field (section 2.3) do not act on it. Each measurement exists for a label image and for a
-node table, and both feed one summary. `tests/test_vnv_anatomy.py` (76 tests) draws synthetic
-trees as labels and requires the two sides to agree.
+node table, and both feed one summary.
+
+Four things about the label side decide numbers, and three of them were wrong in earlier
+versions of the targets:
+
+- *The width of a labelled vessel* is the area of its stroke over its length, along a stretch
+  of 2.5 widths each way about the place (`anatomy.stroke_width`). Twice the distance
+  transform at the place, which was used first, reads a stroke on a lattice of values (5.66, 6,
+  6.32 px and so on), so that a brush of exactly 6 or 10 px lay on the limit of a caliber class
+  and was never counted above it, and at a junction it reads the blob and no vessel. It is
+  still the reading where a run reaches nothing but a piece of centreline that is too short
+  to read a stroke on, as between two junctions close together: 27 of the 2,253 runs that are
+  read on the 15 labels, five of them wider than 10 px. Were such a piece held to be no wider
+  than the vessels it joins, one entry of the 15 label cards would move (the arcade vein of
+  mask 03 at 1.5 DFD, from 107 to 105 um).
+- *A run of label on a curve can lie on more than one vessel*: where a branch leaves its vessel
+  along the circle, and where the curve passes through a junction. The run is one crossing, as
+  one blob of a label is, and as wide as the widest vessel whose centreline it reaches
+  (`anatomy.curve_crossings`); a run on one vessel is read as before. The stroke under the
+  middle of the run, which was read until the targets were derived a third time, was that of the
+  branch in two real eyes: in mask 04 a tributary of 17.8 px lies along the circle for 180 px
+  and was read where the vein that it joins is 30.5 px wide, and in mask 09 a twig of 4.1 px on
+  a vein of 14.1 px. Of the 820 crossings of the two trees that are read on the 15 labels, 17
+  read differently for it, 11 of them by less than 3 px, and 14 entries of the label cards in
+  ten quantities; the central venular equivalent of mask 04 is 227 um where it read 198. The two
+  sides still differ where a branch lies along a curve and crosses it further on: on a label it
+  is one crossing with its vessel, on a network a crossing of its own where the two strokes do
+  not overlap there.
+- *The third colour.* What the artery/vein label leaves unassigned is in the image of either
+  tree, and was first counted as an artery and as a vein. Now a crossing on unassigned label is
+  a vessel of the tree whose colour joins the piece (an artery and a vein that cross in a patch
+  are a vessel each, no wider than its stroke beside the patch; a piece that one vessel alone
+  joins, on one side of the curve, is that vessel and keeps its width), and half a vessel of
+  either kind where the label does not say, as on a twig that is unassigned over its length;
+  such a half is neither the widest vessel of a tree nor part of its central equivalent or of
+  the alternation. A label cannot say more than that: a vessel of one colour that ends on an
+  unassigned piece is taken to go on under it, as a vein does that lies on an artery for a
+  stretch, and is counted so also where it only touches a piece of the other tree. The arcade
+  veins are read on vessels that the label calls veins, and the spacing of arteries and veins
+  from the centreline that the label calls artery: an unassigned stretch lay at no distance
+  from "the nearest vein", itself (7.5 % of the artery centreline in the mean of the 15
+  labels). The nearest vein of an artery may still be unassigned label, as the vein of a
+  crossing patch is; with assigned veins alone the spacing of the real eyes would read 0.082
+  instead of 0.080 DFD.
+- *The field of a network grows with the eye.* A label is read in the field of its
+  photograph, 17.0 mm across. A network is read in the mean field of the photographs in
+  disc-fovea distances (`anatomy.standard_field`), 1.79 of its own disc-fovea distance in
+  radius where the real eyes have 1.62 to 1.99: for the eight eyes of the report that is 8.0 to
+  9.5 mm against the camera's 8.5 mm. Counts and lengths of an eye with a long disc-fovea
+  distance are those of a larger piece of retina than a photograph shows, and quantities per
+  area or length move by a few tenths of a tolerance. A field in mm would tie the scorecard to
+  the image scale, which is uncertain by 5 %.
+
+`tests/test_vnv_anatomy.py` (95 tests) draws synthetic trees as labels, with vessels beside
+the limits of the classes, vessels that are left unassigned among them and twigs that leave a
+trunk at the circle, and requires the two sides to agree.
 
 **Where sources disagreed**, the choice is recorded with the target (`Target.choice`). The ones
 that changed a number are in section 5.
@@ -402,20 +482,24 @@ If images that are not retinas pass, the statistics see nothing that matters. `s
 names five controls and the statistics that must put each clearly outside the range of real
 eyes; the tests require at least three real standard deviations beyond the range, and require a
 real eye held out of the reference to stay within 1.5 on the same statistics. Measured with the
-package (controls built on seed 11 drawn in the frame of 07_h):
+package (controls built on seed 11 drawn in the frame of 07_h, the random ones with the
+generator of the tests, `numpy.random.default_rng(2)`; another generator moves the values of
+the chords and of the sticks, the void heterogeneity of the chords for instance between 3.6
+and 4.8 in twelve generators, in every one of which both controls are rejected by each of
+their statistics, by 3.2 real standard deviations at least):
 
 | Control | Statistic that must reject it | Value in the control | Real range | Beyond the range by |
 |---|---|---|---|---|
 | Random straight chords at the centreline density of a real eye | share of terminal branches | 0.12 | 0.41 to 0.48 | 14 sd |
 | | enclosed loops per DFD^2 | 17.5 | 3.2 to 6.9 | 11 sd |
-| | void heterogeneity | 4.28 | 2.64 to 2.96 | 14 sd |
+| | void heterogeneity | 4.13 | 2.60 to 2.98 | 10 sd |
 | | correlation with the real layout of wide vessels | -0.02 | 0.55 to 0.87 | 6 sd |
-| A square lattice at the same density | share of terminal branches | 0.14 | 0.41 to 0.48 | 13 sd |
+| A square lattice at the same density | share of terminal branches | 0.15 | 0.41 to 0.48 | 13 sd |
 | | enclosed loops per DFD^2 | 16.3 | 3.2 to 6.9 | 9 sd |
 | | 99th percentile of caliber, um | 59 | 150 to 172 | 10 sd |
 | | layout correlation | 0.00 | 0.55 to 0.87 | 6 sd |
-| Random sticks with the density and the caliber mix of a real eye | share of terminal branches | 0.61 | 0.41 to 0.48 | 6 sd |
-| | layout correlation | 0.02 | 0.55 to 0.87 | 6 sd |
+| Random sticks with the density and the caliber mix of a real eye | share of terminal branches | 0.60 | 0.41 to 0.48 | 6 sd |
+| | layout correlation | -0.13 | 0.55 to 0.87 | 7 sd |
 | A realistic image with a trunk drawn through the fovea | fovea to nearest vessel, DFD | 0.002 | 0.088 to 0.167 | 4.5 sd |
 | | fovea to nearest wide vessel, DFD | 0.002 | 0.277 to 0.536 | 3.8 sd |
 | A network whose vessels are dashed | free ends per DFD | 28.9 | 2.9 to 8.4 | 13 sd |
@@ -429,9 +513,12 @@ of 18 between real eyes.
 
 ### 3.4 Robustness of the default model
 
-Thirty seeds of the default model (15, 123456, the seeds of the figures and of the report, 0,
-2^31 - 1, 2^32 - 1 and others) were grown to completion through Vivarium and again through
-`retina.network.generate`:
+Thirty seeds of the default model were grown to completion through Vivarium and again through
+`retina.network.generate`: 15, 123456, 11, 202, 909, 4242, 101 to 108, 0, 41, 42, 97, 2718,
+4096, 31415, 65536, 271828, 999983, 20261128, 2^31 - 1, 2^32 - 1, 500, 777 and 8675309. They
+are `report.THIRTY_SEEDS`, in this order, which decides the frame and the labeller of each
+drawing; `vnv_report --seeds thirty` evaluates them. The eight seeds of the report are among
+them, so the thirty are a larger sample and not a second one.
 
 - 30 of 30 completed, without an exception, a logged warning or a numerical warning, in 206 to
   252 steps of one day each (mean 229; the specification runs to day 320), every one ended by
@@ -439,11 +526,14 @@ Thirty seeds of the default model (15, 123456, the seeds of the figures and of t
 - every network passed the integrity checks: every tissue site entered and attached in both
   systems, one root per system, every parent present and of the node's type, no cycle, radius
   positive, no vessel wider than its parent, within an eye one radius for a given flow and
-  type, no segment of zero length, no venous channel in the plexus edge of an arteriole, and no
-  crossing of two arteries or of two veins;
+  type, no segment of zero length, no venous vessel left in the plexus edge of an arterial
+  vessel (`shared_edges_left` 0; about one default eye in a hundred keeps one such edge on its
+  nerve head, [model.md](model.md), section 4.7), and no crossing of two arteries or of two
+  veins;
 - every one is exactly the eye that `generate(seed)` grows for that seed;
-- 60,318 to 61,939 nodes and 3,372 to 3,447 mm of vessel per eye, 7.3 to 9.6 um wide at the
-  thinnest and 145 to 221 um at the widest;
+- 60,300 to 61,900 nodes and 3,372 to 3,447 mm of vessel per eye, 7.3 to 9.6 um wide at the
+  thinnest and 145 to 221 um at the widest (the number of nodes of an eye can differ by a
+  few between numerical environments; [model.md](model.md), section 5.4);
 - for six seeds (0, 15, 40, 107, 123456 and 2^32 - 1) the vessel table was also computed and
   checked at every step of development, 1,362 steps in all, without a failure.
 
@@ -467,7 +557,7 @@ Three things are plainly wrong in single eyes:
 
 - **Sparse and heavy eyes.** The vessel share of the field in the 30 drawings is 8.5 to 13.6 %
   (mean 10.8 %), and 5 of the 30 lie outside the range of the 15 real masks (8.9 to 12.2 %):
-  two below it (seeds 103 and 106) and three above (107, 8675309 and, by 0.03 % of the field,
+  two below it (seeds 103 and 106) and three above (107, 8675309 and, by 0.04 % of the field,
   42). In the sparsest drawing (106 in the frame of 03_h) the macula looks bare; the heaviest
   (107 and 8675309) are bolder than any real mask. With the caliber spread that the package
   had before its calibration the same 30 drawings covered 8.2 to 14.1 %, and 7 lay outside the
@@ -488,18 +578,20 @@ Robustness was established at the default parameters only.
 ### 3.5 Results: anatomy
 
 `vnv_report` with its defaults: seeds 101 to 108 of the default model. Of the 49 quantities, the
-mean of **33 lies within one tolerance** of its target, of **12 between one and two** and of
-**4 beyond two**. With the 30 networks of section 3.4 the counts are the same, 33, 12 and 4.
+mean of **32 lies within one tolerance** of its target, of **13 between one and two** and of
+**4 beyond two**. With the 30 networks of section 3.4, which include these eight, the counts
+are 33, 12 and 4. The four beyond two tolerances are the same with both; three others change
+class between eight and thirty eyes (below).
 
 What the model reproduces: the position of disc and fovea; the number of arteries at the disc
-in all, over 31 um and over 78 um, and of veins in all and over 78 um; the widest artery and
-the widest vein; central retinal equivalents of 162 and 237 um against 163 and 242, and their
-ratio (0.69 against 0.675); the position of the arcade veins at 0.25, 0.5 and 1.0 DFD from the
-disc and their calibers at all four stations; the distance from the fovea to the nearest
-labelled vessel and to the nearest wider than 40 um; nothing wider than 40 um across the raphe
-in any of the eight eyes; arteries half of the labelled length; the spacing of arteries and
-veins; the number of artery-vein crossings (48.0 against 44.4); no crossing within a system
-and no visible connection between the systems.
+in all and in every caliber class, and of veins over 78 um; the widest artery and the widest
+vein; central retinal equivalents of 162 and 237 um against 162 and 241, and their ratio
+(0.69 against 0.67); the position of the arcade veins at 0.25, 0.5 and 1.0 DFD from the disc
+and their calibers at all four stations; the distance from the fovea to the nearest labelled
+vessel and to the nearest wider than 40 um; nothing wider than 40 um across the raphe in any
+of the eight eyes; arteries half of the labelled length; the spacing of arteries and veins
+(0.080 DFD against 0.080); the number of artery-vein crossings (48.0 against 44.4); no
+crossing within a system and no visible connection between the systems.
 
 What it misses, most first:
 
@@ -514,10 +606,12 @@ What it misses, most first:
 - **The macula.** Vessels wider than 60 um keep 0.48 DFD from the fovea against 0.35, the
   fourth quantity more than two tolerances off (in 4 of the 8 eyes). Over 30 seeds it is
   0.51 DFD (in 20 of 30 eyes).
-- **The disc.** 10.4 veins wider than 31 um and 8.0 wider than 52 um cross a circle round it,
-  against 8.5 and 6.2, and 7.6 arteries wider than 52 um against 6.3. Arteries and veins
-  alternate round the disc more strictly than in the real labels (0.92 of neighbours are of
-  the other type, against 0.78); at 0.99 tolerances that is counted as within one.
+- **The disc.** Too many veins cross a circle round it: 12.5 against 10.4 in all, 10.4 wider
+  than 31 um against 8.4 and 8.0 wider than 52 um against 6.4. Arteries and veins alternate
+  round the disc more strictly than in the real labels (0.92 of neighbours are of the other
+  type, against 0.77: 1.29 tolerances with eight eyes and 1.12 with thirty; in 3 of the 8
+  eyes and in 7 of the 30 every neighbour is of the other type, which is more than two
+  tolerances from the real mean and is so in one of the 15 real eyes).
 - **Too much labelled vessel** in the mean: 10.8 against 9.4 DFD per DFD^2 of centreline, with
   single eyes from 9.2 to 12.3.
 - **Courses.** Wide vessels are too straight (arc over chord 1.004 against 1.011) and thin ones
@@ -533,38 +627,38 @@ networks of section 3.4. `se` is the standard error of the mean of eight eyes.
 | `disc_fovea_distance_mm` | mm | 4.76 ± 0.34 | literature | 4.741 ± 0.25 | 4.9 ± 0.083 | 4.479 to 5.285 | +0.41 | 0 of 8 | +0.09 |
 | `fovea_below_disc_deg` | degrees | 7.76 ± 3.63 | literature | 8.484 ± 2.2 | 5.432 ± 1.6 | -0.2559 to 11.82 | -0.64 | 2 of 8 | -0.57 |
 | `disc_fovea_over_disc_diameter` | ratio | 2.65 ± 0.3 | literature | 2.554 ± 0.27 | 2.626 ± 0.051 | 2.402 to 2.81 | -0.08 | 0 of 8 | +0.09 |
-| `disc_circle_arteries_all` | count | 11.67 ± 1.8 | HRF labels | 11.67 ± 1.8 | 12.5 ± 0.42 | 11 to 14 | +0.46 | 0 of 8 | +0.13 |
-| `disc_circle_arteries_gt31um` | count | 9 ± 1.25 | HRF labels | 9 ± 1.3 | 10.12 ± 0.4 | 8 to 12 | +0.90 | 1 of 8 | +0.80 |
-| `disc_circle_arteries_gt52um` | count | 6.267 ± 1.33 | HRF labels | 6.267 ± 1.3 | 7.625 ± 0.32 | 6 to 9 | +1.02 | 1 of 8 | +1.07 |
-| `disc_circle_arteries_gt78um` | count | 4.333 ± 1.23 | HRF labels | 4.333 ± 1.2 | 3.625 ± 0.46 | 2 to 5 | -0.57 | 0 of 8 | -0.76 |
-| `disc_circle_veins_all` | count | 11 ± 2.14 | HRF labels | 11 ± 2.1 | 12.5 ± 0.46 | 11 to 14 | +0.70 | 0 of 8 | +0.58 |
-| `disc_circle_veins_gt31um` | count | 8.467 ± 1.13 | HRF labels | 8.467 ± 1.1 | 10.38 ± 0.42 | 8 to 12 | +1.70 | 4 of 8 | +1.66 |
-| `disc_circle_veins_gt52um` | count | 6.2 ± 1.21 | HRF labels | 6.2 ± 1.2 | 8 ± 0.42 | 6 to 10 | +1.49 | 2 of 8 | +1.44 |
-| `disc_circle_veins_gt78um` | count | 4.6 ± 0.986 | HRF labels | 4.6 ± 0.99 | 4.75 ± 0.56 | 2 to 7 | +0.15 | 2 of 8 | +0.51 |
-| `widest_artery_um` | um | 121.8 ± 23.4 | HRF labels | 121.8 ± 23 | 121.1 ± 3.9 | 105.1 to 133.6 | -0.03 | 0 of 8 | -0.07 |
-| `widest_vein_um` | um | 155.4 ± 16.8 | HRF labels | 155.4 ± 15 | 148.2 ± 5.4 | 125.9 to 178.5 | -0.43 | 0 of 8 | -0.34 |
-| `crae_um` | um | 163.2 ± 18.7 | HRF labels | 163.2 ± 17 | 162.2 ± 4.6 | 145.9 to 178.7 | -0.06 | 0 of 8 | -0.13 |
-| `crve_um` | um | 241.9 ± 24.9 | HRF labels | 241.9 ± 22 | 236.8 ± 9.1 | 200 to 283.1 | -0.21 | 0 of 8 | -0.26 |
-| `avr` | ratio | 0.6753 ± 0.0448 | HRF labels | 0.6753 ± 0.045 | 0.6883 ± 0.019 | 0.621 to 0.7583 | +0.29 | 0 of 8 | +0.23 |
-| `disc_circle_alternation` | share | 0.7783 ± 0.139 | HRF labels | 0.7783 ± 0.14 | 0.9161 ± 0.029 | 0.8 to 1 | +0.99 | 0 of 8 | +0.85 |
+| `disc_circle_arteries_all` | count | 11.23 ± 1.55 | HRF labels | 11.23 ± 1.5 | 12.5 ± 0.42 | 11 to 14 | +0.82 | 0 of 8 | +0.43 |
+| `disc_circle_arteries_gt31um` | count | 9.233 ± 1.18 | HRF labels | 9.233 ± 1.2 | 10.12 ± 0.4 | 8 to 12 | +0.76 | 1 of 8 | +0.65 |
+| `disc_circle_arteries_gt52um` | count | 6.8 ± 1.52 | HRF labels | 6.8 ± 1.5 | 7.625 ± 0.32 | 6 to 9 | +0.54 | 0 of 8 | +0.59 |
+| `disc_circle_arteries_gt78um` | count | 4.4 ± 1.18 | HRF labels | 4.4 ± 1.2 | 3.625 ± 0.46 | 2 to 5 | -0.65 | 2 of 8 | -0.85 |
+| `disc_circle_veins_all` | count | 10.43 ± 1.97 | HRF labels | 10.43 ± 2 | 12.5 ± 0.46 | 11 to 14 | +1.05 | 0 of 8 | +0.91 |
+| `disc_circle_veins_gt31um` | count | 8.367 ± 1.11 | HRF labels | 8.367 ± 1.1 | 10.38 ± 0.42 | 8 to 12 | +1.81 | 4 of 8 | +1.77 |
+| `disc_circle_veins_gt52um` | count | 6.4 ± 1.35 | HRF labels | 6.4 ± 1.4 | 8 ± 0.42 | 6 to 10 | +1.18 | 1 of 8 | +1.13 |
+| `disc_circle_veins_gt78um` | count | 4.533 ± 0.915 | HRF labels | 4.533 ± 0.92 | 4.75 ± 0.56 | 2 to 7 | +0.24 | 2 of 8 | +0.62 |
+| `widest_artery_um` | um | 118.5 ± 17.1 | HRF labels | 118.5 ± 16 | 121.1 ± 3.9 | 105.1 to 133.6 | +0.15 | 0 of 8 | +0.10 |
+| `widest_vein_um` | um | 154.1 ± 19.8 | HRF labels | 154.1 ± 18 | 148.2 ± 5.4 | 125.9 to 178.5 | -0.30 | 0 of 8 | -0.23 |
+| `crae_um` | um | 161.6 ± 16.9 | HRF labels | 161.6 ± 15 | 162.2 ± 4.6 | 145.9 to 178.7 | +0.03 | 0 of 8 | -0.04 |
+| `crve_um` | um | 241.2 ± 25 | HRF labels | 241.2 ± 22 | 236.8 ± 9.1 | 200 to 283.1 | -0.17 | 0 of 8 | -0.22 |
+| `avr` | ratio | 0.6713 ± 0.0408 | HRF labels | 0.6713 ± 0.041 | 0.6883 ± 0.019 | 0.621 to 0.7583 | +0.42 | 1 of 8 | +0.35 |
+| `disc_circle_alternation` | share | 0.765 ± 0.117 | HRF labels | 0.765 ± 0.12 | 0.9161 ± 0.029 | 0.8 to 1 | +1.29 | 3 of 8 | +1.12 |
 | `superior_vein_offset_dfd_at_0.25` | DFD | 0.6061 ± 0.173 | HRF labels | 0.6061 ± 0.17 | 0.473 ± 0.051 | 0.3197 to 0.6928 | -0.77 | 0 of 8 | -0.47 |
 | `inferior_vein_offset_dfd_at_0.25` | DFD | 0.6142 ± 0.204 | HRF labels | 0.6142 ± 0.2 | 0.4165 ± 0.056 | 0.2697 to 0.7761 | -0.97 | 0 of 8 | -0.47 |
-| `superior_vein_offset_dfd_at_0.5` | DFD | 0.7805 ± 0.174 | HRF labels | 0.7805 ± 0.17 | 0.6863 ± 0.043 | 0.574 to 0.9338 | -0.54 | 0 of 8 | -0.15 |
-| `inferior_vein_offset_dfd_at_0.5` | DFD | 0.7424 ± 0.183 | HRF labels | 0.7424 ± 0.18 | 0.6884 ± 0.046 | 0.5633 to 0.9592 | -0.29 | 0 of 8 | +0.16 |
-| `superior_vein_offset_dfd_at_1.0` | DFD | 0.9541 ± 0.162 | HRF labels | 0.9541 ± 0.16 | 0.9061 ± 0.057 | 0.6806 to 1.103 | -0.30 | 0 of 8 | +0.03 |
-| `inferior_vein_offset_dfd_at_1.0` | DFD | 0.8097 ± 0.17 | HRF labels | 0.8097 ± 0.17 | 0.8305 ± 0.056 | 0.6447 to 1.032 | +0.12 | 0 of 8 | +0.49 |
-| `arcade_vein_caliber_um_at_0.25` | um | 136.2 ± 13.7 | HRF labels | 136.2 ± 12 | 143.1 ± 5.7 | 125.5 to 176.6 | +0.50 | 1 of 8 | +0.50 |
-| `arcade_vein_caliber_um_at_0.5` | um | 124.6 ± 17 | HRF labels | 124.6 ± 16 | 132.7 ± 4.3 | 112.5 to 151.4 | +0.48 | 0 of 8 | +0.58 |
-| `arcade_vein_caliber_um_at_1.0` | um | 115.5 ± 16 | HRF labels | 115.5 ± 15 | 116 ± 4.2 | 102.7 to 138 | +0.03 | 0 of 8 | +0.00 |
-| `arcade_vein_caliber_um_at_1.5` | um | 100.6 ± 10.4 | HRF labels | 100.6 ± 9.1 | 102.4 ± 4.1 | 82.51 to 120.4 | +0.18 | 0 of 8 | -0.04 |
+| `superior_vein_offset_dfd_at_0.5` | DFD | 0.7653 ± 0.17 | HRF labels | 0.7653 ± 0.17 | 0.6863 ± 0.043 | 0.574 to 0.9338 | -0.46 | 0 of 8 | -0.07 |
+| `inferior_vein_offset_dfd_at_0.5` | DFD | 0.7373 ± 0.182 | HRF labels | 0.7373 ± 0.18 | 0.6884 ± 0.046 | 0.5633 to 0.9592 | -0.27 | 0 of 8 | +0.19 |
+| `superior_vein_offset_dfd_at_1.0` | DFD | 0.9618 ± 0.171 | HRF labels | 0.9618 ± 0.17 | 0.9061 ± 0.057 | 0.6806 to 1.103 | -0.32 | 0 of 8 | -0.01 |
+| `inferior_vein_offset_dfd_at_1.0` | DFD | 0.8518 ± 0.178 | HRF labels | 0.8518 ± 0.18 | 0.8305 ± 0.056 | 0.6447 to 1.032 | -0.12 | 0 of 8 | +0.24 |
+| `arcade_vein_caliber_um_at_0.25` | um | 132.8 ± 14.4 | HRF labels | 132.8 ± 13 | 143.1 ± 5.7 | 125.5 to 176.6 | +0.72 | 1 of 8 | +0.72 |
+| `arcade_vein_caliber_um_at_0.5` | um | 125.5 ± 15 | HRF labels | 125.5 ± 14 | 132.7 ± 4.3 | 112.5 to 151.4 | +0.49 | 0 of 8 | +0.60 |
+| `arcade_vein_caliber_um_at_1.0` | um | 111.3 ± 14.3 | HRF labels | 111.3 ± 13 | 116 ± 4.2 | 102.7 to 138 | +0.32 | 0 of 8 | +0.30 |
+| `arcade_vein_caliber_um_at_1.5` | um | 101.1 ± 11.7 | HRF labels | 101.1 ± 11 | 102.4 ± 4.1 | 82.51 to 120.4 | +0.11 | 0 of 8 | -0.08 |
 | `fovea_to_vessel_dfd` | DFD | 0.1045 ± 0.0199 | HRF labels | 0.1045 ± 0.02 | 0.1073 ± 0.0063 | 0.08272 to 0.1397 | +0.14 | 0 of 8 | -0.05 |
 | `fovea_to_vessel_gt40um_dfd` | DFD | 0.2295 ± 0.0425 | HRF labels | 0.2295 ± 0.042 | 0.2507 ± 0.022 | 0.1712 to 0.3822 | +0.50 | 1 of 8 | +0.96 |
 | `fovea_to_vessel_gt60um_dfd` | DFD | 0.3461 ± 0.0658 | HRF labels | 0.3461 ± 0.066 | 0.4814 ± 0.049 | 0.221 to 0.6672 | +2.06 | 4 of 8 | +2.55 |
-| `raphe_crossings_gt40um` | count | 0 ± 1 | HRF labels (at most) | 0.06667 ± 0.26 | 0 ± 0 | 0 to 0 | +0.00 | 0 of 8 | +0.13 |
+| `raphe_crossings_gt40um` | count | 0 ± 1 | HRF labels (at most) | 0 ± 0 | 0 ± 0 | 0 to 0 | +0.00 | 0 of 8 | +0.13 |
 | `raphe_crossings_all` | count | 2.4 ± 1.45 | HRF labels | 2.4 ± 1.5 | 3.75 ± 0.31 | 3 to 5 | +0.93 | 0 of 8 | +1.03 |
-| `centreline_density_per_dfd` | DFD per DFD^2 | 9.432 ± 0.842 | HRF labels | 9.432 ± 0.84 | 10.78 ± 0.37 | 9.153 to 12.34 | +1.60 | 4 of 8 | +1.56 |
+| `centreline_density_per_dfd` | DFD per DFD^2 | 9.431 ± 0.842 | HRF labels | 9.431 ± 0.84 | 10.78 ± 0.37 | 9.153 to 12.34 | +1.60 | 4 of 8 | +1.56 |
 | `artery_share_of_length` | share | 0.4957 ± 0.0159 | HRF labels | 0.4957 ± 0.016 | 0.5046 ± 0.0055 | 0.4815 to 0.5225 | +0.56 | 0 of 8 | +0.30 |
-| `artery_to_vein_spacing_dfd` | DFD | 0.0748 ± 0.00982 | HRF labels | 0.0748 ± 0.0098 | 0.08022 ± 0.0031 | 0.06497 to 0.09299 | +0.55 | 0 of 8 | +0.27 |
+| `artery_to_vein_spacing_dfd` | DFD | 0.07952 ± 0.00829 | HRF labels | 0.07952 ± 0.0083 | 0.08022 ± 0.0031 | 0.06497 to 0.09299 | +0.08 | 0 of 8 | -0.25 |
 | `artery_vein_crossings` | count | 44.4 ± 8.31 | HRF labels | 44.4 ± 8.3 | 48 ± 3.9 | 31 to 63 | +0.43 | 2 of 8 | +0.74 |
 | `same_type_crossings` | count | 0 ± 1 | anatomy | not measured | 0 ± 0 | 0 to 0 | +0.00 | 0 of 8 | +0.00 |
 | `visible_anastomoses` | count | 0 ± 0.5 | anatomy | not measured | 0 ± 0 | 0 to 0 | +0.00 | 0 of 8 | +0.00 |
@@ -581,91 +675,100 @@ networks of section 3.4. `se` is the standard error of the mean of eight eyes.
 | `arc_over_chord_thin` | ratio | 1.028 ± 0.00651 | HRF labels | 1.028 ± 0.0065 | 1.035 ± 0.0015 | 1.029 to 1.042 | +1.05 | 1 of 8 | +0.90 |
 
 Four entries of the card have no target: crossings of the image horizontal temporal to the fovea
-by vessels over 40 um (0.5 per eye, 0 to 2; HRF 0.5 ± 0.8) and by all labelled vessels (7.4;
+by vessels over 40 um (0.5 per eye, 0 to 2; HRF 0.4 ± 0.8) and by all labelled vessels (7.4;
 HRF 4.6 ± 2.1), the number of junctions measured (220 per eye; HRF 129 ± 21) and the labelled
 length in the field (452 mm, 391 to 516).
 
 The eight eyes are a small sample for quantities that now vary between eyes as much as they do
 between real eyes: the standard error of the mean is 9 um for the central retinal venular
-equivalent and 0.05 DFD for the distance from the fovea to vessels over 60 um, and between 8
-and 30 seeds two quantities change class (the tortuosity of thin vessels and the labelled
-vessels across the raphe). The eight seeds also happen to be a wide draw of the caliber trait:
-the logarithms of their caliber factors have a standard deviation of 0.079, where the trait
-has 0.053 in the population and the 30 seeds have 0.058. Read the last column beside the mean
-of eight.
+equivalent and 0.05 DFD for the distance from the fovea to vessels over 60 um, and between 8 and
+30 seeds three quantities change class (the number of veins at the disc and the tortuosity of
+thin vessels come within one tolerance, the labelled vessels across the raphe go beyond it). The
+eight seeds also happen to be a wide draw of the caliber trait: the logarithms of their caliber
+factors have a standard deviation of 0.079, where the trait has 0.053 in the population and the
+30 seeds have 0.058; the summary of a report now says how wide a draw its eyes are. Read the
+last column beside the mean of eight.
 
 ### 3.6 Results: image statistics
 
 The same eight eyes, each drawn in the frame of a different photograph (01, 08, 15, 07, 14, 06,
 13 and 05) by that photograph's labeller, so the spread between eyes includes the frames and
 their labellers. The mean of **all 31 statistics lies inside the range of the 15 real eyes**,
-with 8 seeds and with 30. Void heterogeneity (the 95th percentile over the median of the
-distance from tissue to the nearest centreline), the one statistic that was outside with the
-engine before this one, is 2.92 against 2.64 to 2.96.
+with these 8 seeds and with the 30. That is a property of these eyes and not of any eight or
+thirty: the mean distance from the fovea to the nearest wide vessel sits at the edge of the
+real range (next paragraph). The 22 of the thirty that are not seeds of the report have it at
+0.546 DFD, beyond the real maximum of 0.536 (30 of 31 means inside; 32, 13 and 4 quantities of
+the anatomy scorecard within one tolerance, between one and two, and beyond two). Seeds 1 to
+8, a narrow draw of the caliber trait (factors of 1.00 to 1.06), put two means outside the
+real range, that distance (0.538) and the junctions per centreline length (4.31 against a
+real maximum of 4.30), and have 33, 10 and 6 quantities in the three classes of the anatomy
+scorecard.
 
-Inside the range, but more than one real standard deviation from the real mean: the distance
+Inside the range, but one real standard deviation or more from the real mean: the distance
 from the fovea to the nearest wide vessel (0.47 against 0.36 ± 0.07 DFD; 6 of 8 single eyes
 outside the real range), centreline density (10.0 against 8.9 ± 0.8), the caliber of the trunks
 1.5 to 2.1 DFD from the disc (115 against 124 ± 7 um), junctions per centreline length (4.2
-against 3.8 ± 0.4), void heterogeneity, the median void and the number of loops. With 30 seeds
-the first of these is the largest deviation of either scorecard: wide vessels keep 0.53 DFD
-from the fovea, 2.3 real standard deviations above the real mean and just inside the real
-maximum of 0.536, and 18 of 30 single eyes are outside the real range. Of the other six only
-void heterogeneity is then more than one real standard deviation from the real mean.
+against 3.8 ± 0.4), the number of loops and the median void. With 30 seeds the first of these
+is the largest deviation among the image statistics and the only one of more than one real
+standard deviation: wide vessels keep 0.53 DFD from the fovea, 2.3 real standard deviations
+above the real mean and just inside the real maximum of 0.536, and 18 of 30 single eyes are
+outside the real range. Void heterogeneity (the 95th percentile over the median of the
+distance from tissue to the nearest centreline) is 2.90 against 2.60 to 2.98 in the real
+eyes.
 
-That the means are inside the range is a statement about means. A single simulated eye has 6.2
-statistics outside the real range on average (0 to 14; 3.8 and 0 to 11 over 30 seeds). A real
-eye held out of the reference has 3.7 (0 to 10). One of the eight eyes (106, with 14) has more
-statistics outside than any real eye has, and one of the 30 (8675309, with 11). The eyes with
-most outside are those at the ends of the model's caliber trait: thin ones are low in vessel
-area and trunk calibers and high in voids, wide ones the reverse. Seed 106 is an eye of thin
-calibers that the report draws in the frame of 06_h, one of the two frames whose labeller has
-the lowest threshold: thin trunks and much thin vessel at once, which no real mask shows.
-Before the spread of the trait was calibrated a single eye had 6.6 and 4.3 statistics outside
-(section 3.7).
+That the means are inside the range is a statement about means. A single simulated eye has 6.1
+statistics outside the real range on average (0 to 13; 3.6 and 0 to 10 over 30 seeds; 4.1 with
+seeds 1 to 8). A real eye held out of the reference has 3.7 (0 to 10). One of the eight eyes
+(106, with 13) has more statistics outside than any real eye has; of the 30, two have as many as
+the real eye with most (106 and 8675309, with 10). The eyes with most outside are those at the
+ends of the model's caliber trait: thin ones are low in vessel area and trunk calibers and high
+in voids, wide ones the reverse. Seed 106 is an eye of thin calibers that the report draws in
+the frame of 06_h, one of the two frames whose labeller has the lowest threshold: thin trunks
+and much thin vessel at once, which no real mask shows. Before the spread of the trait was
+calibrated a single eye had 6.5 and 4.3 statistics outside (section 3.7).
 
 `z` is the mean of the eight eyes minus the real mean, in real standard deviations.
 
 | Statistic | Group | Unit | 15 real eyes, mean ± sd | Real range | Model, mean ± se | Model, range | z | Mean in real range | Eyes outside | z, 30 seeds | Eyes outside, 30 seeds |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `vessel_area_share` | density | share of field | 0.1068 ± 0.01 | 0.08906 to 0.1215 | 0.1099 ± 0.0043 | 0.08706 to 0.1279 | +0.30 | yes | 2 of 8 | +0.10 | 5 of 30 |
-| `centreline_density_per_dfd` | density | DFD per DFD^2 | 8.939 ± 0.76 | 7.268 to 10.33 | 10.03 ± 0.48 | 7.418 to 11.66 | +1.43 | yes | 4 of 8 | +0.69 | 6 of 30 |
-| `mean_caliber_um` | caliber | um | 56.64 ± 4.2 | 48.23 to 63.54 | 54 ± 1.8 | 46.65 to 60.53 | -0.63 | yes | 1 of 8 | -0.45 | 1 of 30 |
+| `vessel_area_share` | density | share of field | 0.1067 ± 0.01 | 0.08905 to 0.1215 | 0.1099 ± 0.0043 | 0.08706 to 0.1279 | +0.30 | yes | 2 of 8 | +0.10 | 5 of 30 |
+| `centreline_density_per_dfd` | density | DFD per DFD^2 | 8.939 ± 0.76 | 7.268 to 10.33 | 10.03 ± 0.48 | 7.418 to 11.66 | +1.43 | yes | 4 of 8 | +0.70 | 6 of 30 |
+| `mean_caliber_um` | caliber | um | 56.64 ± 4.2 | 48.23 to 63.54 | 54.01 ± 1.8 | 46.66 to 60.54 | -0.63 | yes | 1 of 8 | -0.46 | 1 of 30 |
 | `caliber_p50_um` | caliber | um | 47.34 ± 8.4 | 41.6 to 58.83 | 45.91 ± 2.8 | 41.6 to 58.83 | -0.17 | yes | 0 of 8 | -0.14 | 0 of 30 |
 | `caliber_p90_um` | caliber | um | 109.9 ± 13 | 93.02 to 124.8 | 106.2 ± 5.1 | 93.02 to 124.8 | -0.30 | yes | 0 of 8 | -0.46 | 0 of 30 |
-| `caliber_p99_um` | caliber | um | 158 ± 8.9 | 150 to 171.5 | 152.9 ± 4.6 | 131.6 to 176.5 | -0.57 | yes | 2 of 8 | -0.14 | 4 of 30 |
-| `one_pixel_share` | caliber | share of centreline | 0.5246 ± 0.051 | 0.446 to 0.6256 | 0.5383 ± 0.022 | 0.4276 to 0.6096 | +0.27 | yes | 1 of 8 | +0.02 | 1 of 30 |
-| `wide_share` | caliber | share of centreline | 0.1923 ± 0.033 | 0.1283 to 0.2628 | 0.1616 ± 0.014 | 0.1024 to 0.2306 | -0.93 | yes | 1 of 8 | -0.91 | 3 of 30 |
-| `components_per_dfd2` | drawing | per DFD^2 | 14.57 ± 7.7 | 1.501 to 28.68 | 14.64 ± 1.9 | 7.169 to 22.54 | +0.01 | yes | 0 of 8 | -0.25 | 0 of 30 |
-| `small_component_share` | drawing | share of vessel pixels | 0.02129 ± 0.012 | 0.001809 to 0.04465 | 0.02018 ± 0.003 | 0.009049 to 0.03538 | -0.09 | yes | 0 of 8 | -0.31 | 1 of 30 |
-| `free_ends_per_dfd` | topology | per DFD | 5.402 ± 1.6 | 2.856 to 8.384 | 5.512 ± 0.31 | 4.503 to 6.809 | +0.07 | yes | 0 of 8 | -0.23 | 2 of 30 |
-| `junctions_per_dfd` | topology | per DFD | 3.762 ± 0.36 | 3.001 to 4.295 | 4.214 ± 0.25 | 2.917 to 5.138 | +1.27 | yes | 5 of 8 | +0.72 | 9 of 30 |
-| `terminal_branch_share` | topology | share of branches | 0.4429 ± 0.021 | 0.4103 to 0.478 | 0.4468 ± 0.0079 | 0.4039 to 0.4764 | +0.19 | yes | 1 of 8 | -0.15 | 1 of 30 |
-| `loops_per_dfd2` | topology | per DFD^2 | 4.754 ± 0.99 | 3.225 to 6.94 | 5.763 ± 0.72 | 2.822 to 9.159 | +1.02 | yes | 3 of 8 | +0.72 | 7 of 30 |
+| `caliber_p99_um` | caliber | um | 158 ± 8.9 | 150 to 171.5 | 152.9 ± 4.6 | 131.6 to 176.5 | -0.57 | yes | 2 of 8 | -0.15 | 4 of 30 |
+| `one_pixel_share` | caliber | share of centreline | 0.5246 ± 0.051 | 0.446 to 0.6256 | 0.5382 ± 0.022 | 0.4278 to 0.6093 | +0.27 | yes | 1 of 8 | +0.02 | 1 of 30 |
+| `wide_share` | caliber | share of centreline | 0.1923 ± 0.033 | 0.1283 to 0.2628 | 0.1616 ± 0.014 | 0.1024 to 0.2306 | -0.93 | yes | 1 of 8 | -0.92 | 3 of 30 |
+| `components_per_dfd2` | drawing | per DFD^2 | 14.57 ± 7.7 | 1.501 to 28.68 | 14.64 ± 1.9 | 7.169 to 22.53 | +0.01 | yes | 0 of 8 | -0.25 | 0 of 30 |
+| `small_component_share` | drawing | share of vessel pixels | 0.02129 ± 0.012 | 0.001809 to 0.04465 | 0.02017 ± 0.003 | 0.009049 to 0.03537 | -0.09 | yes | 0 of 8 | -0.31 | 0 of 30 |
+| `free_ends_per_dfd` | topology | per DFD | 5.401 ± 1.6 | 2.868 to 8.384 | 5.513 ± 0.31 | 4.503 to 6.821 | +0.07 | yes | 0 of 8 | -0.23 | 2 of 30 |
+| `junctions_per_dfd` | topology | per DFD | 3.762 ± 0.36 | 3.001 to 4.295 | 4.212 ± 0.25 | 2.917 to 5.138 | +1.26 | yes | 5 of 8 | +0.71 | 8 of 30 |
+| `terminal_branch_share` | topology | share of branches | 0.4429 ± 0.021 | 0.4103 to 0.478 | 0.4468 ± 0.0079 | 0.4039 to 0.4764 | +0.19 | yes | 1 of 8 | -0.16 | 1 of 30 |
+| `loops_per_dfd2` | topology | per DFD^2 | 4.754 ± 0.99 | 3.225 to 6.939 | 5.763 ± 0.72 | 2.822 to 9.158 | +1.02 | yes | 3 of 8 | +0.72 | 7 of 30 |
 | `single_tree_cycles_per_junction` | topology | per junction | 0.01047 ± 0.014 | 0 to 0.04545 | 0.001805 ± 0.00095 | 0 to 0.007042 | -0.63 | yes | 0 of 8 | -0.61 | 0 of 30 |
 | `fovea_to_vessel_dfd` | layout | DFD | 0.1098 ± 0.019 | 0.08753 to 0.1672 | 0.1139 ± 0.0097 | 0.07774 to 0.1645 | +0.22 | yes | 2 of 8 | +0.30 | 3 of 30 |
 | `fovea_to_wide_vessel_dfd` | layout | DFD | 0.3619 ± 0.072 | 0.2767 to 0.5355 | 0.4729 ± 0.059 | 0.2281 to 0.6771 | +1.54 | yes | 6 of 8 | +2.34 | 18 of 30 |
 | `papillomacular_wide_per_dfd` | layout | DFD per DFD^2 | 0.1512 ± 0.27 | 0 to 0.948 | 0.01743 ± 0.013 | 0 to 0.09966 | -0.50 | yes | 0 of 8 | -0.52 | 0 of 30 |
 | `wide_vertical_share_at_disc` | layout | share | 0.8396 ± 0.074 | 0.6701 to 0.9639 | 0.8798 ± 0.03 | 0.7223 to 0.9888 | +0.54 | yes | 1 of 8 | +0.58 | 3 of 30 |
-| `layout_correlation` | layout | correlation | 0.7522 ± 0.091 | 0.5493 to 0.8731 | 0.7683 ± 0.014 | 0.702 to 0.8225 | +0.18 | yes | 0 of 8 | +0.15 | 0 of 30 |
+| `layout_correlation` | layout | correlation | 0.7522 ± 0.09 | 0.5493 to 0.8731 | 0.7681 ± 0.014 | 0.702 to 0.8224 | +0.18 | yes | 0 of 8 | +0.15 | 0 of 30 |
 | `trunk_caliber_um_0.2_0.5dfd` | layout | um | 164.9 ± 12 | 141.2 to 180.3 | 163.6 ± 6.2 | 140.3 to 190.6 | -0.11 | yes | 3 of 8 | +0.03 | 7 of 30 |
 | `trunk_caliber_um_0.5_1.0dfd` | layout | um | 149.3 ± 11 | 135.5 to 179.1 | 143.2 ± 3.9 | 127.1 to 163.6 | -0.54 | yes | 2 of 8 | -0.47 | 6 of 30 |
-| `trunk_caliber_um_1.0_1.5dfd` | layout | um | 135.1 ± 7.7 | 124 to 150.9 | 133 ± 3.5 | 121.1 to 154.4 | -0.29 | yes | 2 of 8 | -0.38 | 3 of 30 |
+| `trunk_caliber_um_1.0_1.5dfd` | layout | um | 135.1 ± 7.7 | 124 to 151 | 133 ± 3.5 | 121.1 to 154.4 | -0.29 | yes | 2 of 8 | -0.38 | 3 of 30 |
 | `trunk_caliber_um_1.5_2.1dfd` | layout | um | 124.3 ± 7 | 111.5 to 135.9 | 114.6 ± 4.3 | 96.04 to 126.1 | -1.39 | yes | 3 of 8 | -0.94 | 8 of 30 |
-| `void_median_dfd` | voids | DFD | 0.02789 ± 0.0025 | 0.02389 to 0.03383 | 0.02506 ± 0.0014 | 0.02119 to 0.03346 | -1.11 | yes | 4 of 8 | -0.49 | 8 of 30 |
-| `void_p95_dfd` | voids | DFD | 0.07814 ± 0.0078 | 0.06714 to 0.0934 | 0.07316 ± 0.004 | 0.0616 to 0.09689 | -0.64 | yes | 4 of 8 | -0.12 | 6 of 30 |
-| `void_max_dfd` | voids | DFD | 0.164 ± 0.026 | 0.1186 to 0.2067 | 0.159 ± 0.012 | 0.1224 to 0.2339 | -0.20 | yes | 1 of 8 | -0.49 | 2 of 30 |
-| `void_heterogeneity` | voids | ratio | 2.801 ± 0.096 | 2.639 to 2.959 | 2.921 ± 0.014 | 2.854 to 2.973 | +1.25 | yes | 2 of 8 | +1.06 | 7 of 30 |
+| `void_median_dfd` | voids | DFD | 0.0271 ± 0.0023 | 0.02262 to 0.03204 | 0.0248 ± 0.0014 | 0.02007 to 0.0332 | -1.00 | yes | 4 of 8 | -0.39 | 7 of 30 |
+| `void_p95_dfd` | voids | DFD | 0.07569 ± 0.0066 | 0.06595 to 0.08885 | 0.07165 ± 0.0037 | 0.0611 to 0.09327 | -0.62 | yes | 4 of 8 | +0.02 | 9 of 30 |
+| `void_max_dfd` | voids | DFD | 0.1446 ± 0.016 | 0.1138 to 0.1686 | 0.142 ± 0.0082 | 0.1211 to 0.1765 | -0.16 | yes | 1 of 8 | -0.07 | 3 of 30 |
+| `void_heterogeneity` | voids | ratio | 2.795 ± 0.12 | 2.6 to 2.984 | 2.897 ± 0.029 | 2.792 to 3.045 | +0.88 | yes | 1 of 8 | +0.86 | 1 of 30 |
 | `wide_turning_deg` | course | degrees | 11.75 ± 2.6 | 8.231 to 17.04 | 10.77 ± 0.41 | 8.614 to 12.35 | -0.38 | yes | 0 of 8 | -0.47 | 2 of 30 |
-| `branch_tortuosity_median` | course | ratio | 1.017 ± 0.0041 | 1.011 to 1.026 | 1.017 ± 0.00082 | 1.014 to 1.021 | +0.14 | yes | 0 of 8 | +0.04 | 0 of 30 |
-| `hairpin_share` | course | share of branches | 0.002626 ± 0.0027 | 0 to 0.009009 | 0.0008499 ± 0.00042 | 0 to 0.002445 | -0.65 | yes | 0 of 8 | -0.59 | 0 of 30 |
+| `branch_tortuosity_median` | course | ratio | 1.017 ± 0.0041 | 1.011 to 1.026 | 1.017 ± 0.00082 | 1.014 to 1.021 | +0.14 | yes | 0 of 8 | +0.05 | 0 of 30 |
+| `hairpin_share` | course | share of branches | 0.002626 ± 0.0027 | 0 to 0.009009 | 0.0008499 ± 0.00042 | 0 to 0.002445 | -0.65 | yes | 0 of 8 | -0.56 | 0 of 30 |
 
 ### 3.7 The spread between eyes
 
 With the engine that the package held before this one, the simulated eyes were more alike than
 real eyes: every eye had the same thinnest vessel, the central retinal equivalents varied by
-3 um between seeds where they vary by 17 and 22 um between real eyes, and a sheet of several
-seeds showed one eye in variations. Every eye now has traits of its own
+2 to 3 um between seeds where they vary by 15 and 22 um between real eyes, and a sheet of
+several seeds showed one eye in variations. Every eye now has traits of its own
 ([model.md](model.md), section 4.1). The standard deviation between the 30 simulated eyes of
 section 3.4, as a fraction of that between the 15 real eyes, with the engine before this one
 in brackets:
@@ -676,23 +779,26 @@ in brackets:
 | Asymmetry of junctions, parents 52 to 78 um; over 78 um | 0.19 [0.14]; 0.29 [0.28] |
 | Arc over chord of wide vessels | 0.27 [0.13] |
 | Angle at which side branches leave; by which they bend their trunk | 0.36 [0.32]; 0.41 [0.34] |
-| Widest artery; widest vein | 0.34 [0.16]; 0.94 [0.42] |
+| Widest artery; widest vein | 0.48 [0.22]; 0.77 [0.34] |
 | Angle between daughters | 0.57 [0.56] |
-| Central retinal arteriolar and venular equivalents; their ratio | 0.58 [0.14]; 0.99 [0.13]; 0.94 [0.22] |
-| Calibers of the arcade veins at four stations | 0.64 to 1.14 [0.29 to 0.82] |
-| Number of trunks at the disc, by class | 0.69 to 1.54 [0.62 to 1.35] |
-| Position of the arcade veins | 0.78 to 1.05 [0.80 to 1.07] |
-| Spacing of arteries and veins | 0.83 [0.35] |
+| Central retinal arteriolar and venular equivalents; their ratio | 0.66 [0.16]; 0.99 [0.13]; 1.03 [0.25] |
+| Calibers of the arcade veins at four stations | 0.73 to 0.99 [0.34 to 0.71] |
+| Number of trunks at the disc, by class | 0.60 to 1.66 [0.55 to 1.42] |
+| Position of the arcade veins | 0.78 to 1.06 [0.80 to 1.02] |
+| Spacing of arteries and veins | 0.98 [0.41] |
 | Unbranched runs | 1.04 [0.60] |
 | Labelled centreline density | 0.99 [0.55] |
 | Artery-vein crossings | 1.24 [0.77] |
 | Distance from the fovea to vessels over 60 um; over 40 um | 1.45 [1.23]; 1.60 [0.86] |
 
-The median over the 42 quantities that are measured on the labels is 0.84 [0.61]; over the eight
-eyes of the report it is 0.81 [0.57]. Between the 30 seeds the central retinal arteriolar
-equivalent has a standard deviation of 10 um (real 17), the venular one of 22 um (22) and their
-ratio of 0.042 (0.045), and the thinnest vessel of an eye is 7.3 to 9.6 um wide. Over the 31
-image statistics of the 30 drawings the median ratio is 0.92 [0.70].
+The median over the 41 quantities that are measured on the labels and differ between the real
+eyes is 0.86 [0.60]; over the eight eyes of the report it is 0.88 [0.61]. Between the 30 seeds
+the central retinal arteriolar equivalent has a standard deviation of 10 um (real 15), the
+venular one of 22 um (22) and their ratio of 0.042 (0.041), and the thinnest vessel of an eye
+is 7.3 to 9.6 um wide. Over the 31 image statistics of the 30 drawings the median ratio is
+0.95. Drawn in the same way, the eyes of the engine before give 0.94: between drawings the
+labellers of the frames make most of that spread. When one labeller pooled over the masks
+drew every frame, as the package did then (section 2.3), they gave 0.70.
 
 **Junctions are still alike.** What is read at junctions (the area ratio, the asymmetry of the
 daughters, the angles of side branches and of daughters) varies a tenth to three fifths as much
@@ -709,7 +815,7 @@ large population of twigs across the threshold, so an eye of thin calibers was d
 one of wide calibers heavy: the 30 drawings covered 8.2 to 14.1 % of the field, 7 of them
 outside the 8.9 to 12.2 % of the real masks, their vessel area varied 1.4 times as much as
 between the real masks, and a single eye lay outside the real range on 4.3 of the 31
-statistics (6.6 in the eight eyes of the report).
+statistics (6.5 in the eight eyes of the report).
 
 A drawing differs from another for two reasons, the eye and the labeller of its frame, and the
 labellers alone give 0.4 of the real standard deviation of vessel area (section 2.3). The
@@ -725,15 +831,33 @@ flows and landmarks are the same.
 |---|---|---|
 | Vessel area (real 10.7 ± 1.0 % of the field; mean of the drawings 10.8 % in both columns) | 1.14 | 0.95 |
 | Drawings whose vessel area is outside the range of the real masks | 9 of 60 | 7 of 60 |
-| Central retinal arteriolar equivalent, read on the drawing as on a real label | 0.77 | 0.62 |
-| Central retinal venular equivalent | 1.05 | 0.91 |
-| Ratio of the two equivalents | 1.00 | 0.92 |
-| Widest artery; widest vein at the disc | 0.60; 1.16 | 0.47; 1.17 |
+| Central retinal arteriolar equivalent, read on the drawing as on a real label | 0.79 | 0.64 |
+| Central retinal venular equivalent | 0.93 | 0.80 |
+| Ratio of the two equivalents | 0.94 | 1.00 |
+| Widest artery; widest vein at the disc | 0.63; 0.78 | 0.53; 0.71 |
 | Caliber of the trunks in the four annuli of the image statistics, from the disc outwards | 1.53, 1.00, 1.25, 1.47 | 1.43, 0.92, 1.07, 1.36 |
-| Centreline density | 1.70 | 1.62 |
+| Centreline density | 1.70 | 1.61 |
 | Junctions per centreline length | 1.68 | 1.56 |
 | Loops | 2.25 | 2.12 |
 | Distance from the fovea to the nearest vessel | 1.58 | 1.53 |
+
+The table is as the package reads the 60 drawings now. When the spread was calibrated, the
+widths of labels were read by the distance transform and unassigned label was counted in both
+trees, on the drawings and on the real labels alike (section 3.1 says what was wrong with that).
+Read so, the venular equivalent of the drawings varied 1.05 times as much as that of the real
+labels at 0.07 and 0.91 times at 0.055, the arteriolar one 0.77 and 0.62 times, their ratio 1.00
+and 0.92 times and the widest vein 1.16 and 1.17 times. A second reading took the stroke under
+the middle of a run, and with it a branch for its vessel in two of the real eyes (section 3.1):
+it had the venular equivalent of the drawings at 0.84 and 0.71 of the real spread and the ratio
+at 0.76 and 0.78, because the real spread of both was too wide by one misread eye. In what is
+read at the disc, the present reading differs from it in three real eyes (masks 04, 08 and 09)
+and in 34 of the 240 drawings of the two sets. The rows that are read on the working image, the
+vessel area on which the spread was calibrated among them, are within 0.01 of what they were
+then: the field of view in its analytic form and the corrected rule of the rim do not move them.
+Of what follows, the second set as `vnv_report` pairs eyes and frames was measured again in the
+same way, at 0.10 without the reading of labels. What is said of all 900 pairings, of the window
+of spreads, of a spread of 0 and of eyes without the traits of the macula is as it was measured
+for the calibration.
 
 In this set the thin eyes happened to fall on labellers with low thresholds a little more often
 than chance would have it (the caliber factors correlate with the thresholds of their frames
@@ -750,30 +874,33 @@ of the two sets; 0.055 is a choice within that window, and the real standard dev
 rests on 15 eyes.
 
 The change is one default. A seed is the same eye as before, tree, flows, landmarks and every
-other trait, with each lumen diameter multiplied by one number. Because the paths depend on
-the calibers, the courses move with that: 99 % of the nodes of an eye by less than 0.015 mm,
-single ones by up to 0.3 mm (60 eyes). With `eye_caliber_sd` 0.07 the package grows the eyes
-that the fourth panel saw. The spread of the vein trait (`eye_vein_to_artery_sd` 0.06) was
-left as it was: the ratio of the two equivalents varies 0.92 to 1.10 times as much between the
-drawings of the two sets as between the real labels, and a quarter as much on networks
-without the trait.
+other trait, with each lumen diameter multiplied by one number. Because the paths depend on the
+calibers, the courses move with that: 99 % of the nodes of an eye by less than 0.015 mm, single
+ones by up to 0.3 mm (60 eyes). With `eye_caliber_sd` 0.07 the package grows the eyes that the
+fourth panel saw. The spread of the vein trait (`eye_vein_to_artery_sd` 0.06) was left as it
+was: the ratio of the two equivalents varies 1.00 and 1.10 times as much between the drawings of
+the two sets as between the real labels, and a third as much on networks without the trait.
 
 What the calibration left, and a spread cannot mend:
 
-- **The trunks now differ less than real trunks.** Within one frame the vessel area of a
-  drawing goes as the caliber factor to the power 1.3 to 1.6: the widths give 1.0 and the twigs
-  that cross the threshold the rest. Among the 15 real eyes it goes as the level of their
-  trunk calibers to the power 0.91 ± 0.16. One factor on every diameter therefore cannot give
-  the real spread of vessel area and of trunk calibers at once. At 0.055 the venular trunks
-  have about the real spread (the venular equivalent of the drawings 0.9 of it in both sets,
-  the widest vein 1.0 to 1.2) and the arteriolar trunks about half of it (the arteriolar
-  equivalent 0.62 in both sets, the widest artery 0.47 and 0.48; on the networks of the 30
-  eyes 0.58 and 0.34). At 0.10 the arteriolar equivalent of the drawings has the real spread
-  (0.99), and the vessel area varies 1.5 times as much as between the real masks, with 20 of
-  60 drawings outside their range. A factor that acts on trunks more than on twigs, or on
-  arteries apart from veins, would be a rule of the engine; it has none. As the image
-  statistics read them, the calibers of the trunks next to the disc still vary 1.4 times as
-  much as in the real masks, and 1.2 times with no caliber trait at all; those beyond 1.5 DFD
+- **The arteriolar trunks now differ less than real ones.** Within one frame the vessel area
+  of a drawing goes as the caliber factor to the power 1.3 to 1.6: the widths give 1.0 and the
+  twigs that cross the threshold the rest. Among the 15 real eyes it goes as the level of
+  their trunk calibers to the power 1.01 ± 0.15. One factor on every diameter therefore cannot
+  give the real spread of vessel area and of trunk calibers at once. At 0.055, read on the
+  drawings of the two sets, the arteriolar equivalent varies 0.64 and 0.65 times as much as
+  between the real labels and the widest artery 0.53 and 0.61 times; the venular equivalent
+  varies 0.80 and 0.85 times as much and the widest vein 0.71 and 0.74 times. The veins are
+  nearer to the real spread because their calibers carry the vein trait as well. On the
+  networks of the 30 eyes the equivalents vary 0.66 and 0.99 times as much and the widest
+  vessels 0.48 and 0.77 times. At 0.07 the arteriolar equivalent of the drawings had 0.79 and
+  0.81 of the real spread and the venular one 0.93 and 0.96. At 0.10 the arteriolar equivalent
+  of the networks of the second set has the real spread (1.04 times it; the venular one 1.15
+  times), and the vessel area of their drawings varies 1.5 times as much as between the real
+  masks, with 20 of 60 drawings outside their range. A factor that acts on trunks more than
+  on twigs, or on arteries apart from veins, would be a rule of the engine; it has none. As the
+  image statistics read them, the calibers of the trunks next to the disc still vary 1.4 times
+  as much as in the real masks, and 1.2 times with no caliber trait at all; those beyond 1.5 DFD
   from the disc vary 1.3 to 1.4 times as much.
 - **Sparse and heavy drawings are rarer, not gone.** The 30 drawings of section 3.4 now cover
   8.5 to 13.6 % of the field, with 5 outside the real range, and their vessel area varies 1.2
@@ -818,44 +945,56 @@ What the calibration left, and a spread cannot mend:
 The engine of this package is a refinement of the one that the package held before it;
 section 4.7 says what was changed and why. Both were evaluated on the same seeds, the
 refinement twice: as the fourth panel saw it, with the caliber spread of 0.07, and as it is
-packaged, with the calibrated spread of 0.055 (section 3.7).
+packaged, with the calibrated spread of 0.055 (section 3.7). The table gives all three as the
+scorecards and the observation model read them now: the node tables of the two earlier states
+were kept, and were drawn and measured again. The engine before had first been drawn by the
+observation model of its time, in which one labeller pooled over the masks drew every frame
+(section 2.3); read so, and with the targets as they were then, it had 34 / 11 / 4 and
+36 / 9 / 4 quantities in the three classes, 30 of 31 means inside the real range, and 2.9 and
+3.0 statistics outside the real range per eye.
 
 | | Engine before | The refinement as panel 4 saw it | Engine of this package |
 |---|---|---|---|
-| Anatomy, 8 seeds: quantities within one tolerance / one to two / beyond two | 34 / 11 / 4 | 32 / 14 / 3 | 33 / 12 / 4 |
-| The same, 30 seeds | 36 / 9 / 4 | 32 / 13 / 4 | 33 / 12 / 4 |
-| Image statistics with their mean inside the real range, 8 seeds | 30 of 31 | 31 of 31 | 31 of 31 |
-| Statistics outside the real range per eye, 8 seeds (a real eye held out: 3.7) | 2.9 (1 to 4) | 6.6 (0 to 13) | 6.2 (0 to 14) |
-| The same, 30 seeds | 3.0 (0 to 6) | 4.3 (0 to 12) | 3.8 (0 to 11) |
-| Spread between 30 eyes over the real spread, median: network quantities; image statistics | 0.61; 0.70 | 0.87; 0.95 | 0.84; 0.92 |
+| Anatomy, 8 seeds: quantities within one tolerance / one to two / beyond two | 33 / 12 / 4 | 31 / 15 / 3 | 32 / 13 / 4 |
+| The same, 30 seeds | 34 / 11 / 4 | 32 / 13 / 4 | 33 / 12 / 4 |
+| Image statistics with their mean inside the real range, 8 seeds; 30 seeds | 29 of 31; 30 of 31 | 31 of 31; 31 of 31 | 31 of 31; 31 of 31 |
+| Statistics outside the real range per eye, 8 seeds (a real eye held out: 3.7) | 4.0 (2 to 6) | 6.5 (0 to 13) | 6.1 (0 to 13) |
+| The same, 30 seeds | 3.8 (1 to 8) | 4.3 (0 to 13) | 3.6 (0 to 10) |
+| Spread between 30 eyes over the real spread, median: network quantities; image statistics | 0.60; 0.94 | 0.92; 0.96 | 0.86; 0.95 |
 
 Closer to its target now (deviation of the mean of eight eyes in tolerances, before and now):
-artery-vein crossings (+1.70, +0.43: 58.5 and 48.0 against 44.4), the distance from the fovea to
-vessels over 40 um (+1.15, +0.50) and to the nearest labelled vessel (+0.60, +0.14), unbranched
-runs (-2.13, -1.84), the asymmetry of junctions with parents of 52 to 78 um (-1.98, -1.77), the
-superior arcade vein next to the disc (-1.04, -0.77) and the widest vein (-0.65, -0.43); and
-void heterogeneity, the image statistic that was outside the real range (3.01, 2.92, against
-2.80 ± 0.10).
+artery-vein crossings (+1.70, +0.43: 58.5 and 48.0 against 44.4), the spacing of arteries and
+veins (-1.29, +0.08), the distance from the fovea to vessels over 40 um (+1.15, +0.50) and to
+the nearest labelled vessel (+0.60, +0.14), unbranched runs (-2.13, -1.84), the asymmetry of
+junctions with parents of 52 to 78 um (-1.98, -1.77) and the superior arcade vein next to the
+disc (-1.04, -0.77); and the two image statistics whose mean was outside the real range: void
+heterogeneity (3.07, 2.90, against 2.80 ± 0.12 and a real maximum of 2.98; with 30 seeds
+3.08, 2.89) and, with eight seeds, the junctions per centreline length (4.39, 4.21, against
+a real maximum of 4.30).
 
-Further from its target now: the number of veins wider than 31 and than 52 um at the disc
-(+0.25, +1.70 and +0.46, +1.49) and of arteries (-0.40, +0.90 and +0.27, +1.02), the alternation
-of arteries and veins round the disc (+0.33, +0.99), the distance from the fovea to vessels over
-60 um (+1.37, +2.06; with 30 seeds +1.17, +2.55), labelled vessels across the raphe (+0.50,
-+0.93), the tortuosity of thin vessels (+0.25, +1.05), the angle between daughters (-2.60,
--3.04) and the two angles of side branches (-1.35, -1.56 and -1.30, -1.53). The junction
-exponents and the asymmetry at the largest junctions did not move.
+Further from its target now: the number of veins at the disc, in all and wider than 31 and
+than 52 um (+0.54, +1.05; +0.35, +1.81; +0.26, +1.18), the alternation of arteries and veins
+round the disc (+0.51, +1.29), the ratio of the two central equivalents (-0.01, +0.42), the
+distance from the fovea to vessels over 60 um (+1.37, +2.06; with 30 seeds +1.17, +2.55),
+labelled vessels across the raphe (+0.50, +0.93), the tortuosity of thin vessels (+0.25,
++1.05), the angle between daughters (-2.60, -3.04) and the two angles of side branches
+(-1.35, -1.56 and -1.30, -1.53). The junction exponents and the asymmetry at the largest
+junctions hardly moved.
 
-By these diagnostics the refinement is not an improvement: fewer quantities lie within one
-tolerance of their target, and a single eye falls outside the range of real eyes on more image
-statistics than it did, with the eight seeds of the report on more than a real eye does. The
-calibration of the caliber spread took back a small part of both (the last two columns). What
-the refinement bought is eyes that differ from each other, in the median of what was measured,
-0.8 to 0.9 times as much as real eyes do, where they had differed 0.6 to 0.7 times as much, and
-0.7 points of realism over its base in the fourth panel (section 4.8), which saw it with the
-wider spread. The two readings do not conflict. The scorecard counts what was built into it:
-the faults that the refinement was aimed at, a bar of trunk across the disc, rails, and one eye
-in variations, are not among its 49 quantities, while the new nerve head, which the judges
-still fault first, costs it four counts of trunks at the disc.
+By these diagnostics the refinement is neither an improvement nor a step back. As many
+quantities lie within one tolerance of their target as before, give or take one, and the means
+of two image statistics came inside the real range. A single eye falls outside the range of
+real eyes on more image statistics with the eight seeds of the report (6.1 against 4.0; a real
+eye held out, 3.7), which are a wide draw of a trait that the engine before did not have, and
+on about as many with thirty (3.6 against 3.8); the calibration of the caliber spread took
+back what the trait had cost here (the last two columns). What the refinement bought is eyes
+that differ from each other: in the median of what is read on the networks, 0.86 times as
+much as real eyes do, where they had differed 0.60 times as much. It also bought 0.7 points of
+realism over its base in the fourth panel (section 4.8), which saw it with the wider spread.
+The two readings do not conflict. The scorecard counts what was built into it: the faults that
+the refinement was aimed at, a bar of trunk across the disc, rails, and one eye in variations,
+are not among its 49 quantities, while the new nerve head, which the judges still fault first,
+costs it three counts of veins at the disc and the alternation round it.
 
 ## 4. The blind panels
 
@@ -1183,13 +1322,13 @@ the scorecards.
 Three families, every simulated eye shown once: the engine of this package on eight seeds, and
 on five seeds each the two best families of panel 3. 33 tiles (20 bw, 13 av), among them all 15
 real eyes, and 99 ratings. All simulated eyes were drawn through the observation model as
-packaged (section 6.3 has the one difference, the image scale). Before the panel, the twig
-anchor of the caliber law and the spread of couples were set again for each family, on drawings
-of four other eyes through that observation model ([model.md](model.md), sections 5.2 and
-5.6). The eight eyes of the engine of this package were grown with the spread of the caliber
-trait that it had then (`eye_caliber_sd` 0.07). The package has 0.055 since (section 3.7): it
-grows the same eight eyes, with caliber factors of 0.91 to 0.98 where the panel saw them with
-0.89 to 0.98.
+packaged but for the four differences that section 6.3 lists (the image scale, parameters since
+rounded to pixels, the field of view and the rule of the rim). Before the panel, the twig anchor
+of the caliber law and the spread of couples were set again for each family, on drawings of four
+other eyes through that observation model ([model.md](model.md), sections 5.2 and 5.6). The
+eight eyes of the engine of this package were grown with the spread of the caliber trait that it
+had then (`eye_caliber_sd` 0.07). The package has 0.055 since (section 3.7): it grows the same
+eight eyes, with caliber factors of 0.91 to 0.98 where the panel saw them with 0.89 to 0.98.
 
 | Source | Growth model | Path model | Tiles, bw + av | Mean realism, bw | Mean realism, av | Ratings that said "real" |
 |---|---|---|---|---|---|---|
@@ -1281,12 +1420,14 @@ from simulated by them.
    as a sign of a simulation, on the real label 01_h too, which the retina specialist called
    simulated partly on that ground.
 
-One thing has been changed in the package in response to panel 4: the spread of the caliber
-trait was narrowed from 0.07 to 0.055 (item 5; section 3.7). The code of the engine is the code
-that was judged, and with `eye_caliber_sd` 0.07 it grows the eyes that were judged. The eyes
-that it grows by default have calibers nearer to the average eye and have not been before a
-panel: the scores of this section are not theirs. The list above remains the list of the open
-problems, item 5 included.
+Two things have been changed in the engine since panel 4. In response to it, the spread of
+the caliber trait was narrowed from 0.07 to 0.055 (item 5; section 3.7). And the closing step
+of development no longer cuts off a vein that cannot leave the plexus edge of an artery
+([model.md](model.md), section 4.7); no eye of the panel had such a vein. With
+`eye_caliber_sd` 0.07 the engine grows the eyes that were judged. The eyes that it grows by
+default have calibers nearer to the average eye and have not been before a panel: the scores
+of this section are not theirs. The list above remains the list of the open problems, item 5
+included.
 
 ## 5. The lesson about scorecards
 
@@ -1309,7 +1450,7 @@ anatomical targets, and some of them were wrong as defined. Two did damage:
   a statistic of the largest void, not of the macula. From the fovea itself the nearest such
   vessel is 0.23 DFD, about 1.1 mm.
 - *"No vessel crosses the horizontal meridian temporal to the fovea."* Real masks average 4.6
-  crossings of that line between 0.3 and 1.0 DFD from the fovea, 0.5 of them by vessels wider
+  crossings of that line between 0.3 and 1.0 DFD from the fovea, 0.4 of them by vessels wider
   than 40 um. The raphe is not the horizontal of the image (it makes 170 ± 4 degrees with the
   line to the disc; Huang et al. 2014), and what real eyes lack is larger vessels crossing it.
 
@@ -1361,24 +1502,51 @@ real masks, and two of the eight eyes of this engine in panel 4 were the sparses
 panel. A number can be right, in its mean and in its spread, for the quantity it was set on
 and wrong for one that nobody measured.
 
-The repair is in the package, and it is of the kind that this section warns about. The spread
-of the caliber trait was narrowed until the vessel area of drawings varies as it does between
-real masks (section 3.7): one parameter fitted to one quantity of a scorecard. It was fitted
-on eyes that are not those of the scorecards and confirmed on a second set, and its price was
-measured with it: the trunks, which the first setting had nearer to the real spread, now vary
-less than real trunks, the arteriolar ones 0.6 times as much (0.8 times before). What is not
-known is how the calibrated eyes look to a judge. The panel that named the sparse eyes has not
-seen them.
+**A fourth case: one definition in name only.** The rule that a target is measured on the
+labels as on the network was held by tests on synthetic trees, and the trees of the tests had
+what a network has: every vessel an artery or a vein, and no caliber within a pixel of the
+limit of a class. Real labels have a third colour and brushes of exactly 6 and 10 px. On them
+the first version of the corrected scorecard counted an unassigned vessel as an artery and as
+a vein, read the width of a vessel on a lattice that never put such a brush above its limit,
+and took the blob of a crossing or of a junction for one wide vessel (section 3.1). Two dozen
+targets about the disc, the arcades and the raphe were off, by up to 0.6 tolerances (6.3
+arteries wider than 52 um where the labels show 6.8; a widest artery of 122 ± 23 um where
+they show 118 ± 16; a spacing of arteries and veins of 0.075 DFD where it is 0.080). None of
+it changed which quantities are far off. None of it was seen by a test until the test trees
+were given what the labels have.
+
+The second version was wrong in its turn, and again where its tests had no example. It read
+the stroke under the middle of a run of label on the circle, and where a branch leaves its
+vessel along the circle that is the branch. Two real eyes have such a place. One of them
+(mask 04) lost 29 um of its venular equivalent and became the outlier of the 15 in the ratio
+of the two equivalents, which made the real eyes seem to differ in that ratio by 0.055 where
+they differ by 0.041, and in the venular equivalent by 25 um where they differ by 22. The
+conclusion about the trunks of the calibrated eyes moved each time: by the first reading the
+venular trunks had kept the spread of real ones, by the second they had 0.7 of it like the
+arteriolar trunks, and by the present one they have 0.80 to 0.85 of it on drawings and the
+arteriolar trunks two thirds (section 3.7). The fault was found by looking at the crossings
+on the labels themselves, not by a test. A test of two sides against each other only covers
+what its examples contain, and the labels have to be looked at.
+
+The repair of the third case is in the package, and it is of the kind that this section warns
+about. The spread of the caliber trait was narrowed until the vessel area of drawings varies
+as it does between real masks (section 3.7): one parameter fitted to one quantity of a
+scorecard. It was fitted on eyes that are not those of the scorecards and confirmed on a second
+set, and its price was measured with it: the arteriolar trunks, which the first setting had
+nearer to the real spread, now vary about two thirds as much as real ones (0.8 times before),
+and the venular trunks 0.80 to 0.85 times as much (0.93 to 0.96). What is not known is how
+the calibrated eyes look to a judge. The panel that named the sparse eyes has not seen them.
 
 ## 6. How to repeat each step
 
-Install the package with its development extras (`pip install -e .[dev]`). Every command takes
-a model specification as an optional argument and uses the default model without one. Times are
-for a four-core machine shared with other jobs.
+Install the package with its development extras (`pip install -e ".[dev]"`). Every command
+takes a model specification as an optional argument and uses the default model without one.
+Times are for a four-core machine shared with other jobs.
 
 ### 6.1 Scorecards
 
-    vnv_report                                    # seeds 101 to 108 of the default model, about 2 minutes
+    vnv_report                                    # seeds 101 to 108 of the default model, a minute and a half
+    vnv_report --seeds thirty --output-dir out/thirty   # the thirty seeds of section 3.4
     vnv_report MODEL_SPEC --seeds 1,2,3,4,5,6,7,8 --output-dir out/report
     vnv_report --network a.parquet --network b.parquet --output-dir out/eyes
 
@@ -1411,21 +1579,26 @@ change of the pictures.
 ### 6.3 A blind panel, with human graders
 
     vnv_blind_panel tiles --seeds 21,22,23 --av-seeds 24,25 --panel-seed 1 \
-        --tiles-dir panel/tiles --key-dir panel/key
-    vnv_blind_panel score ratings_*.json --key panel/key -o panel/scores.json
+        --tiles-dir panel/tiles --key-dir panel_key
+    vnv_blind_panel score ratings_*.json --key panel_key -o panel_scores.json
 
-`tiles` grows the eyes (about 12 s each), draws them through the observation model, adds 8 expert
-masks to the bw set and 5 expert labels to the av set (the HRF data is fetched on first use) and
-writes:
+`tiles` grows the eyes (about 8 s each), draws them through the observation model, adds 8 expert
+masks to the bw set and 5 expert labels to the av set (the HRF data is fetched on first use,
+before any eye is grown) and writes:
 
 - `panel/tiles/bw/tile_<code>.png` and `panel/tiles/av/tile_<code>.png`: what a grader is given;
 - `panel/tiles/instructions_clinician.md`, `..._morphologist.md`, `..._forensic.md`: the three
   briefs with the rating scale and the form of the answer;
-- `panel/key/key.json`: which tile is what. It must stay away from the graders; the tool refuses
-  to write it inside the tiles directory.
+- `panel_key/key.json`: which tile is what, with the seed and the model of every simulated
+  tile, the parameters of every model and the version of the package. It must stay away from
+  the graders. The tool refuses to write it inside the tiles directory, and its default place
+  (`blind_panel_key/`) is not inside `blind_panel/`, where the tiles go by default: a directory
+  that is handed to graders whole does not hold the key.
 
-Several specifications can be compared in one panel (`LABEL=PATH` names each in the scores), and
-saved node tables can be shown with `--networks LABEL=PATH` and `--av-networks LABEL=PATH`.
+The command has no default seeds: it stops with a message when a specification is given none.
+Several specifications can be compared in one panel (`LABEL=PATH` names each in the scores);
+`--seeds` and `--av-seeds` are then given once for each specification, in their order. Saved
+node tables can be shown with `--networks LABEL=PATH` and `--av-networks LABEL=PATH`.
 
 `score` reads one JSON file per grader:
 
@@ -1442,13 +1615,16 @@ For a panel with people:
   optometrists, trained graders. Three or more, working alone. Give each the tiles directory
   and one instruction file, or one instruction of your own with the same scale; a spreadsheet
   with the columns of the example above converts to the JSON file.
-- **Seeds.** Use seeds that nobody has looked at, and say so in the record. The defaults of
-  `--seeds` and `--av-seeds` are the seeds of panel 2: give your own.
-- **Every eye once.** Show every simulated eye in one tile only. The tool refuses a network in
-  both sets, but it grows every specification on the same seeds: when two specifications share
-  their growth parameters and differ only in the geometry, give them different seeds (grow and
-  save the networks yourself and pass them with `--networks`), or the same tree appears twice,
-  which is the flaw of panel 3.
+- **Seeds.** Use seeds that nobody has looked at, and say so in the record. The seeds of the
+  figures, of the report and of the earlier panels (section 4) have been looked at.
+- **Every eye once.** Show every simulated eye in one tile only. A seed fixes the landmarks and
+  the traits of an eye whatever the model, and two specifications that share their growth
+  parameters grow the same tree from it, which was the flaw of panel 3. The tool therefore
+  refuses two networks of one seed, two with the same vessels and two of the same growth (the
+  same trees and flows under other parameters of the geometry), in one panel or across its
+  two sets: give every specification seeds of its own. `--same-eye-twice` lifts the refusal
+  for a comparison that wants the same eye under two models; judges match such tiles, so
+  their verdicts on them are not independent.
 - **All real eyes.** `--real-bw 9 --real-av 6` shows all 15 real eyes, as panel 4 did.
 - **Say what the judges of panels 3 and 4 were told**: that the real masks come from more than
   one labelling hand, that the simulated tiles imitate both and, when every eye is shown once,
@@ -1463,36 +1639,53 @@ For a panel with people:
 - **The eyes of panel 4.** To show the eyes that the fourth panel saw, set
   `retinal_vasculature.plexus.eye_caliber_sd` to 0.07 in the specification. A panel of the
   default model judges the calibrated spread, which no panel has judged yet.
-- **Keep** the tiles, the key, the ratings and the instructions together afterwards. The four
-  panels reported here were not kept in the repository.
+- **Keep** the tiles, the key, the ratings and the instructions afterwards, and bring them
+  together only when the grading is done. The four panels reported here were not kept in the
+  repository.
 
-The tiles of panel 4 were drawn by the observation model as it is packaged, at an image scale of
-5.3 um per pixel and with parameters that the package has since rounded to pixels. Given that
-scale and those values, the packaged code draws the same pictures pixel for pixel (225 drawings
-compared), and the packaged engine grows the eyes of that panel when it is given the caliber
-spread of that time, `eye_caliber_sd` 0.07 (compared for three of its eight seeds). At the
-shipped scale of 5.2 um per pixel the package draws every length 1.9 % longer in pixels and
-another realisation of the labeller's noise: 98 % of its vessel pixels then lie within two
-working pixels of the panel's picture enlarged by that factor. With the shipped caliber spread
-of 0.055 the vessels of the eight eyes are, besides, 0.4 to 2.6 % wider. The tiles of panel 3
-were drawn by the observation model before its last refinement, which the package draws with
-`observation.pooled_labeller_params(frame)`, and those of panel 2 by an earlier version still
-(section 4.6 says what was added after it); the engines of panels 1 to 3 are not in the
-package. No panel can be reproduced to the pixel with the package as shipped.
+The tiles of panel 4 were drawn by the observation model as it is packaged, with four
+differences: an image scale of 5.3 um per pixel, parameters that the package has since rounded
+to pixels, the dataset's own masks of the field (`field="real"`; section 1), and the rule of the
+rim as it was then, which cut a vessel that was not let go at the round stop of the field, so
+that no drawing had a vessel in the orientation tab (section 2.3). Given that scale, those
+values, that field and that rule, the packaged code draws the same pictures pixel for pixel (225
+drawings compared, in every one of their images). With the rule as it is now and all else as
+then, 135 of the 225 drawings gain pixels and none loses one: 1 to 1,733 pixels of the
+photograph (11 in the median of the drawings of that panel's eyes), three quarters of them
+beyond the round stop and the rest within 7 pixels inside it. At working resolution that is 0 to
+104 pixels of a drawing with some 44,000 vessel pixels, and none in 133 of the 225. The packaged
+engine grows the eyes of that panel when it is given the caliber spread of that time,
+`eye_caliber_sd` 0.07 (compared for three of its eight seeds; the correction of the closing step
+of development, [model.md](model.md), section 4.7, changes the vessels of no eye in which no
+vein had been cut, and none of the eight had; where that step moves a vein out of a shared
+edge it now leaves the venous pressures of the rules of development in the state, which
+happened in none of the eight). At the shipped scale of 5.2 um per pixel the package draws every
+length 1.9 % longer in pixels and another realisation of the labeller's noise: 98 % of its
+vessel pixels then lie within two working pixels of the panel's picture enlarged by that factor.
+With the shipped caliber spread of 0.055 the vessels of the eight eyes are, besides, 0.4 to
+2.6 % wider. The tiles of panel 3 were drawn by the observation model before its last
+refinement, which the package draws with `observation.pooled_labeller_params(frame)`, and those
+of panel 2 by an earlier version still (section 4.6 says what was added after it); the engines
+of panels 1 to 3 are not in the package. No panel can be reproduced to the pixel with the
+package as shipped.
 
 ### 6.4 The reference measurements
 
-With the HRF data cached (any command that shows real masks fetches it):
+With the expert masks and labels of the HRF eyes cached (any command that shows real masks
+fetches them):
 
     from vivarium_eye_vessels.vnv import anatomy, structure
 
     structure.derive_reference()      # the 31 statistics and layout maps of the 15 eyes; 21 s
-    anatomy.measure_hrf_labels()      # the label measurements behind the anatomy targets; about 3 minutes
+    anatomy.measure_hrf_labels()      # the label measurements behind the anatomy targets; about 3.5 minutes
 
-Both reproduce the packaged files exactly; `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 472) that need the data are skipped
-where it is not cached, as on the continuous integration of the repository. Where it is cached,
-they compare three of the 15 eyes with the packaged values.
+Both reproduce the packaged files exactly, on any machine: they take the field of view in its
+analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
+`anatomy.write_hrf_reference` store them. The 17 tests (of 550) that need the data are
+skipped where it is not cached, as on the continuous integration of the repository. Fourteen
+need the masks and labels and, where these are cached, compare three of the 15 eyes with the
+packaged values. Three compare the analytic field with the dataset's own masks of the field,
+which no command fetches (`reference_data.fetch_hrf_fov_masks()` does).
 
 ## 7. References
 

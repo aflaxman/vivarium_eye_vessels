@@ -9,6 +9,7 @@ writes the resulting vessel network to files.
 
 from __future__ import annotations
 
+from numbers import Integral
 from pathlib import Path
 from typing import Any
 
@@ -70,7 +71,9 @@ def engine_parameters(
 
     A list where the default is a tuple becomes a tuple again, at every level of nesting,
     and numbers take the type of the default they replace. Unknown names are an error:
-    the engine would ignore them without a word.
+    the engine would ignore them without a word. So is a value of another kind than
+    its default: a fraction where the engine counts, and true, false or text where it
+    takes a number.
     """
     unknown = sorted(set(configured) - set(defaults))
     if unknown:
@@ -86,7 +89,7 @@ def engine_parameters(
 
 
 def _like_default(value: Any, default: Any, name: str) -> Any:
-    if value is None or default is None:
+    if default is None:
         return value
     if isinstance(default, dict):
         return {key: _like_default(value[key], default.get(key), name) for key in value}
@@ -106,12 +109,71 @@ def _like_default(value: Any, default: Any, name: str) -> Any:
             _like_default(item, pattern, name) for item, pattern in zip(value, patterns)
         )
     if isinstance(default, bool):
-        return bool(value)
-    if isinstance(default, int):
-        number = float(value)
-        return int(number) if number.is_integer() else number
-    if isinstance(default, float):
+        return switch(value, f"retinal_vasculature.{name}")
+    if not isinstance(default, (int, float)):
+        return value
+    number = _as_whole(value) if isinstance(default, int) else _as_number(value)
+    if number is None:
+        kind = "a whole number" if isinstance(default, int) else "a number"
+        raise ValueError(
+            f"retinal_vasculature.{name} must be {kind} like {default!r}, got {value!r}."
+        )
+    return number
+
+
+def _as_whole(value: Any) -> int | None:
+    """The whole number that a configured value is, or None if it is not one.
+
+    A whole number is taken as it is, however large; only a value of another kind goes
+    through a floating-point number, which holds whole numbers up to 2^53.
+    """
+    if isinstance(value, (bool, np.bool_)):
+        return None
+    if isinstance(value, Integral):
+        return int(value)
+    if isinstance(value, str):
+        try:
+            return int(value)
+        except ValueError:
+            pass
+    number = _as_number(value)
+    return int(number) if number is not None and number.is_integer() else None
+
+
+def _as_number(value: Any) -> float | None:
+    """The number that a configured value is, or None if it is not one."""
+    if isinstance(value, (bool, np.bool_)):
+        return None
+    try:
         return float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def whole_number(value: Any, name: str, lowest: int, highest: int | None = None) -> int:
+    """A configured whole number within its limits, or an error that names it."""
+    number = _as_whole(value)
+    if number is None or number < lowest or (highest is not None and number > highest):
+        limits = f"at least {lowest}" if highest is None else f"from {lowest} to {highest}"
+        raise ValueError(f"{name} must be a whole number {limits}, got {value!r}.")
+    return number
+
+
+def switch(value: Any, name: str) -> bool:
+    """A configured true or false, or an error that names it."""
+    if not isinstance(value, bool):
+        raise ValueError(f"{name} must be true or false, got {value!r}.")
+    return value
+
+
+def named_values(value: Any, defaults: dict[str, Any], section: str) -> dict[str, Any]:
+    """A configured section as a dict, refusing names that the component does not have."""
+    unknown = sorted(set(value) - set(defaults)) if isinstance(value, dict) else None
+    if unknown is None or unknown:
+        raise ValueError(
+            f"{section} takes values for {sorted(defaults)}, got "
+            f"{unknown if unknown else value!r}."
+        )
     return value
 
 
@@ -199,12 +261,16 @@ class RetinalVasculature(Component):
     hold every parameter of the growth engine and of the vessel geometry, with the
     engine's defaults (``plexus.PARAMS`` without the step, ``geometry.GEOMETRY_PARAMS``).
     ``geometry_interval`` is the number of steps between two computations of the vessel
-    geometry while the eye develops. On the grown network of the default model the
-    geometry costs as much as some 30 steps of development, so it is not computed at
-    every step: ``radius`` and the vessels that a viewer shows are those of the last
-    computation, and :meth:`vessel_nodes` computes the table of the present step when
-    it is asked for it. The geometry of the eye before its first step and that of the
-    finished network are always computed.
+    geometry while the eye develops, a whole number; with 0 it is not computed on the
+    way. On the grown network of the default model the geometry costs as much as some
+    30 steps of development, so it is not computed at every step: ``radius`` and the
+    vessels that a viewer shows are those of the last computation, and
+    :meth:`vessel_nodes` computes the table of the present step when it is asked for
+    it. The geometry of the eye before its first step and that of the finished network
+    are always computed. What the engine could not use is refused when the component
+    is set up, with a message that names the entry: a name that the section does not
+    have, a list of the wrong length, a value that is not a number, and a fraction for
+    a parameter that the engine counts with or for one of the intervals.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -239,17 +305,21 @@ class RetinalVasculature(Component):
                 "RetinalVasculature creates its own simulants, two vessel elements per "
                 "tissue site of the plexus: set population.population_size to 0."
             )
-        config = self.configuration
-        self.seed = int(builder.configuration.randomness.random_seed)
-        if self.seed < 0:
+        settings = named_values(
+            self.configuration.to_dict(), self.CONFIGURATION_DEFAULTS[self.name], self.name
+        )
+        seed = builder.configuration.randomness.random_seed
+        try:
+            self.seed = whole_number(seed, "randomness.random_seed", 0)
+        except ValueError:
             raise ValueError(
                 "randomness.random_seed is the seed of the eye and must be a whole "
-                f"number from 0 up, got {self.seed}."
-            )
+                f"number from 0 up, got {seed!r}."
+            ) from None
         self._step_size = builder.time.step_size()()
         self.step_days = _in_days(self._step_size)
 
-        configured = config.plexus.to_dict()
+        configured = settings["plexus"]
         if STEP_PARAMETER in configured:
             raise ValueError(
                 f"retinal_vasculature.plexus.{STEP_PARAMETER} cannot be set: the front "
@@ -263,9 +333,12 @@ class RetinalVasculature(Component):
             self.plexus_params[FRONT_SPEED_PARAMETER] * self.step_days
         )
         self.geometry_params = engine_parameters(
-            config.geometry.to_dict(), geometry.GEOMETRY_PARAMS, "geometry"
+            settings["geometry"], geometry.GEOMETRY_PARAMS, "geometry"
         )
-        self.geometry_interval = max(int(config.geometry_interval), 1)
+        geometry.parameters(self.geometry_params)
+        self.geometry_interval = whole_number(
+            settings["geometry_interval"], f"{self.name}.geometry_interval", 0
+        )
 
         self.state = plexus.init_state(self.seed, self.plexus_params)
         self.n_sites = len(self.state["pts"])
@@ -323,11 +396,12 @@ class RetinalVasculature(Component):
         returns it (mm), with the provenance of the network in ``attrs["metadata"]``.
         The table of a step is computed once, when it is first asked for. Before the
         first step it holds the vessels of the nerve head, and while the eye develops
-        it is empty at a step for which the geometry cannot build a table.
+        it is empty at a later step for which the geometry cannot build a table.
 
         With ``latest`` the table is the one that was computed last, which costs
-        nothing: while the eye develops it may be up to ``geometry_interval`` - 1 steps
-        old, and its ``attrs["metadata"]["step"]`` says of which step it is.
+        nothing. While the eye develops it may be up to ``geometry_interval`` - 1 steps
+        old, and with an interval of 0 it is the table of step 0 until development is
+        complete; its ``attrs["metadata"]["step"]`` says of which step it is.
         """
         present = self._nodes_step == self.state["step"]
         if self._nodes is None or not (present or latest):
@@ -390,7 +464,8 @@ class RetinalVasculature(Component):
             )
         still_growing = plexus.step(self.state)
         self._record_arrivals()
-        if not still_growing or self.state["step"] % self.geometry_interval == 0:
+        interval = self.geometry_interval
+        if not still_growing or (interval and self.state["step"] % interval == 0):
             self._radius = self._element_radius(self.vessel_nodes())
         self._publish()
         if not still_growing:
@@ -401,6 +476,15 @@ class RetinalVasculature(Component):
                 f"{size['length_mm']:.0f} mm of vessels. The network stays as it is "
                 "from here on."
             )
+            left_shared = int(self.state.get("shared_edges_left", 0))
+            if left_shared:
+                self.logger.warning(
+                    f"{left_shared} plexus edge(s) still hold an artery and a vein of "
+                    "the network: the vein could not leave the edge when development "
+                    "closed, so the two run along it together, as a rule for a fraction "
+                    "of a millimetre on the nerve head (geometry_stats.shared_edges_left "
+                    "in the description of the network)."
+                )
             if self.state["step"] >= self.plexus_params[STEP_LIMIT_PARAMETER]:
                 self.logger.warning(
                     "Development was ended by retinal_vasculature.plexus."
@@ -457,9 +541,10 @@ class RetinalVasculature(Component):
             nodes = geometry.vessel_nodes(self.state, self.geometry_params)
         except Exception as error:
             # A step of development that the geometry cannot draw is a step without
-            # vessels and no reason to end the run. When development is over, a failure
-            # is a failure.
-            if self.development_complete:
+            # vessels and no reason to end the run. Before the first step, when the
+            # vessels of the nerve head are there to be drawn, and when development is
+            # over, a failure is a failure.
+            if self.development_complete or self.state["step"] == 0:
                 raise
             self.logger.warning(
                 f"No vessel table at step {self.state['step']} "
@@ -538,7 +623,10 @@ class VesselNetworkObserver(Component):
     #################
 
     def setup(self, builder: Builder) -> None:
-        config = self.configuration
+        settings = named_values(
+            self.configuration.to_dict(), self.CONFIGURATION_DEFAULTS[self.name], self.name
+        )
+        named = f"{self.name}.{{}}".format
         vasculatures = builder.components.get_components_by_type(RetinalVasculature)
         if len(vasculatures) != 1:
             raise ValueError(
@@ -546,16 +634,24 @@ class VesselNetworkObserver(Component):
                 f"found {len(vasculatures)}."
             )
         self.vasculature = vasculatures[0]
-        directory = config.output_directory or builder.configuration.get(
+        directory = settings["output_directory"] or builder.configuration.get(
             "output_data", {}
         ).get("results_directory")
         self.output_directory = Path(directory) if directory else None
-        self.snapshot_interval = int(config.snapshot_interval)
-        self.write_volume = bool(config.write_volume)
-        self.volume_shape = tuple(int(n) for n in config.volume_shape)
-        self.volume_extent = tuple(
-            (float(low), float(high)) for low, high in config.volume_extent
+        self.snapshot_interval = whole_number(
+            settings["snapshot_interval"], named("snapshot_interval"), 0
         )
+        self.write_volume = switch(settings["write_volume"], named("write_volume"))
+        try:
+            shape, extent = network.volume_block(
+                settings["volume_shape"], settings["volume_extent"]
+            )
+        except ValueError as error:
+            raise ValueError(
+                f"{named('volume_shape')} and {named('volume_extent')}: {error}"
+            ) from None
+        self.volume_shape = shape
+        self.volume_extent = tuple((float(low), float(high)) for low, high in extent)
         self.written: list[Path] = []
         self._last_snapshot = 0
         if self.output_directory is None:

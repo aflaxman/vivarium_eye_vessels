@@ -36,6 +36,21 @@ it, through the observation model's own functions:
   of the photographs (6, 10 and 15 px), converted through the one image scale.
 - Vessels of one type whose strokes would overlap where they cross a circle are one
   crossing, as they are one blob in a label.
+- The width of a vessel in a label is the area of its stroke over its length along a
+  stretch of its centreline (:func:`stroke_width`). Twice the distance transform at
+  the place reads a stroke on a lattice of values and the blob of a junction as a wide
+  vessel; a brush of exactly 6 or 10 px, on the limit of a class, was then never above
+  it. Where a curve lies on several vessels at once (a vessel and a branch that leaves
+  it along the curve, a junction) the crossing is as wide as the widest of them, as
+  it is for a network (:func:`curve_crossings`).
+- A network has arteries and veins; an artery/vein label has a third colour for what
+  its experts left unassigned, which is in the image of either tree. Where a vessel
+  that is counted lies on it, it is a vessel of the tree whose colour it joins, and
+  half a vessel of either kind where the label does not say (:func:`tree_crossings`):
+  an artery and a vein that cross in a patch are a vessel each, a twig that is
+  unassigned over its length is half an artery and half a vein, and it is neither the
+  widest vessel nor part of an equivalent or of the alternation. Unassigned
+  centreline is no artery where the length and the spacing of the arteries are read.
 - Each measurement exists twice, once for a label image and once for a node table, and
   both feed the same summary. Junctions and unbranched runs go further: label skeleton
   and node table are both reduced to the same graph of runs and junctions
@@ -60,18 +75,18 @@ target; the ones that changed a number:
   the disc fits over a stretch of three widths. That gives 0.23 DFD (1.09 mm).
 - *Vessels crossing the raphe.* A target of no vessel crossing the horizontal meridian
   temporal to the fovea is wrong as defined: real masks average 4.6 crossings of the
-  image horizontal between 0.3 and 1.0 DFD from the fovea, and 0.5 by vessels wider
+  image horizontal between 0.3 and 1.0 DFD from the fovea, and 0.4 by vessels wider
   than 40 um. The raphe is not the image horizontal (it makes 170 +/- 4 degrees with
   the line to the disc; Huang et al. 2014), and what real eyes lack is larger vessels
   crossing it. The quantity is the number of crossings of the least-crossed ray from
   the fovea among raphe-fovea-disc angles of 160-180 degrees, which is measured the
-  same way on labels and on networks; no vessel wider than 40 um crosses it in 14 of
+  same way on labels and on networks; no vessel wider than 40 um crosses it in any of
   the 15 eyes.
 - *Calibers of the trunks.* The cohort means of the central retinal equivalents (MESA:
-  144 and 214 um) are 12 % below the HRF labels read with the same formula (163 and
-  242 um). MESA is an older population (45-84 years, with hypertension and diabetes)
+  144 and 214 um) are 11 % below the HRF labels read with the same formula (162 and
+  241 um). MESA is an older population (45-84 years, with hypertension and diabetes)
   in nominal micrometres; the HRF values are used because they are measured exactly
-  as the network is. The ratio of the two equivalents is the same in both (0.67-0.68).
+  as the network is. The ratio of the two equivalents is the same in both (0.67).
 - *Junction exponent of veins.* A target of 2.2-2.8 mixed the exponent of flow against
   diameter across trunks (2.84; a different quantity) with a mask reading dominated by
   noise. The one measurement at junctions gives 1.95-2.1 for parents of 50-100 um (Luo
@@ -140,6 +155,24 @@ MIN_TORTUOSITY_CHORD_PX = 80.0
 MIN_LOOP_PX = 370  # 0.01 mm^2
 CROSSING_MERGE_PX = 40.0  # crossings closer than this are one, as one blob of a label
 MASK_SPECK_PX = 60
+# The width of a stroke at a place is its area over its length along a stretch of its
+# centreline: this many widths each way, and no less than this many pixels. On straight
+# strokes of 6 to 28 px the reading is then within 0.1 px of the width in the mean, with
+# a standard deviation of 0.05 to 0.13 px; a stretch of 1.5 widths each way gave 0.07 to
+# 0.18 px.
+STROKE_STRETCH_WIDTHS = 2.5
+STROKE_STRETCH_PX = 8.0
+# A crossing is unassigned when more than this share of its run on the curve is in the
+# third colour of the artery/vein label (green). The green piece is then looked at
+# within so many widths of the crossing, and no less than so many pixels: the tree whose
+# own colour touches the piece there (with at least UNASSIGNED_TOUCH_PX pixels) has the
+# vessel, and the width of the vessel is read up to UNASSIGNED_STUB_PX away from the
+# piece.
+UNASSIGNED_RUN_SHARE = 0.25
+UNASSIGNED_REACH_WIDTHS = 4.0
+UNASSIGNED_REACH_PX = 40.0
+UNASSIGNED_TOUCH_PX = 4
+UNASSIGNED_STUB_PX = 24
 
 FOVEA_CLEARANCE_UM = (40.0, 60.0)
 RAPHE_WIDE_UM = 40.0
@@ -224,7 +257,19 @@ def frame_field(frame: str) -> Field:
 
 @lru_cache(maxsize=1)
 def standard_field() -> Field:
-    """The mean field of view of the 15 HRF photographs, in which a network is read."""
+    """The mean field of view of the 15 HRF photographs, in which a network is read.
+
+    The mean is taken in the disc-fovea distance of each photograph, and the field of
+    a network is that many of its own disc-fovea distances: it grows with the eye,
+    where a camera's field is 17.0 mm across in every eye. The real eyes were read in
+    fields of 1.62 to 1.99 of their own disc-fovea distance in radius and a network
+    is read in 1.79, which for the eight eyes of the report is 8.0 to 9.5 mm against
+    the camera's 8.5 mm. Counts and lengths of an eye with a long disc-fovea distance
+    are therefore those of a larger piece of retina than any photograph shows (seed
+    108, 5.29 mm: 49 crossings of arteries and veins against 43 in the mean field in
+    mm); quantities per area or per length move less. A field in mm would tie every
+    quantity to the image scale, which is uncertain by 5 %.
+    """
     fields = [frame_field(frame) for frame in observation.frames()]
     return Field(
         centre=(
@@ -891,19 +936,35 @@ def network_runs(network: Network) -> tuple[list[Run], list[Junction]]:
 # summaries shared by labels and networks
 # ----------------------------------------------------------------------------
 def disc_circle_summary(
-    widths_um: Mapping[int, np.ndarray], angles: Mapping[int, np.ndarray]
+    widths_um: Mapping[int, np.ndarray],
+    angles: Mapping[int, np.ndarray],
+    shares: Mapping[int, np.ndarray] | None = None,
 ) -> dict[str, float]:
     """What crosses the circle around the disc: ``widths_um`` and ``angles`` hold, per
-    vessel type, the label width of every crossing and its angle around the disc."""
+    vessel type, the label width of every crossing and its angle around the disc.
+
+    ``shares`` says how much of a vessel each crossing is (default: one). A vessel
+    that an artery/vein label leaves unassigned is half an artery and half a vein: it
+    counts a half in each tree, and it is neither the widest vessel of a tree nor part
+    of its central equivalent or of the alternation of its trunks.
+    """
     summary: dict[str, float] = {}
     equivalent = {}
+    whole = {}
     for vessel_type, name in TREE_NAMES.items():
         widths = np.asarray(widths_um[vessel_type], dtype=float)
-        summary[f"disc_circle_{name}_all"] = float(len(widths))
+        share = (
+            np.ones(len(widths))
+            if shares is None
+            else np.asarray(shares[vessel_type], dtype=float)
+        )
+        whole[vessel_type] = share >= 1.0
+        summary[f"disc_circle_{name}_all"] = float(share.sum())
         for limit in WIDTH_CLASSES_PX:
             summary[f"disc_circle_{name}_{class_name(limit)}"] = float(
-                (widths > limit * UM_PER_PX).sum()
+                share[widths > limit * UM_PER_PX].sum()
             )
+        widths = widths[whole[vessel_type]]
         widest = "artery" if vessel_type == ARTERY else "vein"
         summary[f"widest_{widest}_um"] = float(widths.max()) if len(widths) else float("nan")
         equivalent[vessel_type] = knudtson_equivalent(widths, vessel_type)
@@ -915,8 +976,10 @@ def disc_circle_summary(
     around = sorted(
         (float(angle), vessel_type)
         for vessel_type in TREE_NAMES
-        for width, angle in zip(widths_um[vessel_type], angles[vessel_type])
-        if width > trunk
+        for width, angle, counted in zip(
+            widths_um[vessel_type], angles[vessel_type], whole[vessel_type]
+        )
+        if counted and width > trunk
     )
     types = [vessel_type for _, vessel_type in around]
     summary["disc_circle_alternation"] = (
@@ -1100,7 +1163,8 @@ def anatomy_card(nodes: pd.DataFrame, field: Field | None = None) -> dict[str, f
     """Every quantity of the scorecard for one node table.
 
     ``field`` is the camera's field of view in the frame of the eye (default: the mean
-    field of the HRF photographs). A quantity that the network does not allow to be
+    field of the HRF photographs in disc-fovea distances, :func:`standard_field`,
+    which scales with the eye). A quantity that the network does not allow to be
     measured (no vein at a station, too few junctions in a class) is NaN.
     """
     network = read_network(nodes, field)
@@ -1254,11 +1318,15 @@ class Labels:
         )
 
 
-def hrf_labels(frame: str, download: bool = True) -> Labels:
+def hrf_labels(
+    frame: str, download: bool = True, field: str = observation.DEFAULT_FIELD
+) -> Labels:
     """The expert labels of one HRF photograph with its packaged landmarks.
 
-    Pixels that the artery/vein label marks as both (crossings, vessels on the disc and
-    stretches left undetermined) are in both trees. Raises
+    What the artery/vein label leaves unassigned (its third colour: the trunks on the
+    disc, patches where an artery and a vein cross, whole twigs) is in both trees;
+    :func:`label_card` says how such a vessel is counted. ``field`` is the field of
+    view (:func:`observation.native_fov`). Raises
     ``reference_data.ReferenceDataUnavailable`` when the masks or labels are neither
     cached nor, with ``download``, obtainable.
     """
@@ -1268,7 +1336,7 @@ def hrf_labels(frame: str, download: bool = True) -> Labels:
         path.name[: len(frame)]: path
         for path in reference_data.fetch_hrf_av_labels(download=download)
     }
-    fov = observation.native_fov(frame)
+    fov = observation.native_fov(frame, field)
     artery, vein = reference_data.load_av_label(labels[frame])
     return Labels(
         vessel=(reference_data.load_mask(masks[frame]) > 127) & fov,
@@ -1288,26 +1356,190 @@ def _sample(image: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     return image[rows, cols]
 
 
+@dataclass(frozen=True)
+class TreeLabel:
+    """A label image ready to be measured.
+
+    ``mask`` is the image, ``distance`` its distance transform and ``skeleton`` its
+    centreline inside the field of view, which ``graph`` holds as junctions and ordered
+    chains. ``area`` gives, for every centreline pixel, the number of label pixels that
+    are nearer to it than to any other, and ``chain`` and ``place`` say on which chain
+    of the graph a centreline pixel lies (-1 for the pixels of a junction) and where
+    along it.
+    """
+
+    mask: np.ndarray
+    distance: np.ndarray
+    skeleton: np.ndarray
+    graph: structure.SkeletonGraph
+    area: np.ndarray
+    chain: np.ndarray
+    place: np.ndarray
+
+
+def measurable(mask: np.ndarray, fov: np.ndarray) -> TreeLabel:
+    """A label image with its centreline and what it takes to read stroke widths."""
+    distance = ndimage.distance_transform_edt(mask)
+    skeleton = structure.thin(mask) & fov
+    graph = structure.skeleton_graph(mask, skeleton, 2.0 * distance)
+    nearest_row, nearest_col = ndimage.distance_transform_edt(
+        ~skeleton, return_distances=False, return_indices=True
+    )
+    owner = (nearest_row * mask.shape[1] + nearest_col)[mask]
+    chain = np.full(mask.shape, -1, dtype=np.int32)
+    place = np.zeros(mask.shape, dtype=np.int32)
+    for number, branch in enumerate(graph.branches):
+        chain[branch.coords[:, 0], branch.coords[:, 1]] = number
+        place[branch.coords[:, 0], branch.coords[:, 1]] = np.arange(len(branch.coords))
+    return TreeLabel(
+        mask=mask,
+        distance=distance,
+        skeleton=skeleton,
+        graph=graph,
+        area=np.bincount(owner, minlength=mask.size).reshape(mask.shape),
+        chain=chain,
+        place=place,
+    )
+
+
+def stroke_width(tree: TreeLabel, row: int, col: int, estimate: float) -> float:
+    """Width in pixels of the stroke at a centreline pixel: its area over its length.
+
+    Every label pixel belongs to the centreline pixel nearest to it. The pixels of a
+    stretch of the chain about the given one are summed and divided by the length of
+    the stretch: ``STROKE_STRETCH_WIDTHS`` widths each way, without the stretch of one
+    width at each end of the chain, where the blob of a junction or the cap of the
+    stroke is. ``estimate`` is the width that says how far that is, twice the distance
+    transform at the place. It is also the answer where the chain has no such stretch
+    of three pixels or more: twice the distance transform reads a stroke on a lattice
+    (5.66, 6, 6.32 px ...), which puts a brush of exactly 6 or 10 px on the limit of a
+    class and never above it.
+    """
+    width = _stretch_width(tree, row, col, estimate)
+    return estimate if width is None else width
+
+
+def _stretch_width(tree: TreeLabel, row: int, col: int, estimate: float) -> float | None:
+    """The area of a stroke over its length about a centreline pixel
+    (:func:`stroke_width`), or None where the chain has no stretch to read: at the
+    pixel of a junction, and on a chain that is not longer than the blobs or caps at
+    its two ends."""
+    number = int(tree.chain[row, col])
+    if number < 0:
+        return None
+    coords = tree.graph.branches[number].coords
+    smooth = structure.smooth_chain(coords)
+    arc = np.r_[0.0, np.cumsum(np.hypot(*np.diff(smooth, axis=0).T))]
+    here = arc[int(tree.place[row, col])]
+    reach = max(STROKE_STRETCH_WIDTHS * estimate, STROKE_STRETCH_PX)
+    stretch = np.flatnonzero(
+        (np.abs(arc - here) <= reach) & (arc > estimate) & (arc < arc[-1] - estimate)
+    )
+    if len(stretch) < 3:
+        return None
+    # every pixel of the chain stands for one step along it
+    length = (arc[stretch[-1]] - arc[stretch[0]]) * len(stretch) / (len(stretch) - 1)
+    return float(tree.area[coords[stretch, 0], coords[stretch, 1]].sum() / length)
+
+
+def _widest_vessel(
+    tree: TreeLabel, reached: Sequence[tuple[int, int]], estimate: float
+) -> float:
+    """Width in pixels of the widest vessel among those whose centreline a run of a
+    curve reaches: ``reached`` holds the centreline pixels, the one nearest the middle
+    of the run first.
+
+    A run on one chain is read at that pixel (:func:`stroke_width`), also where the
+    chain is too short to read a stroke on: the answer is then twice the distance
+    transform, as it was. A run that reaches several chains, or a junction, lies on
+    several vessels: a vessel and a branch that leaves it along the curve, or the
+    vessels that meet at the junction. Each is read where the run reaches it, a
+    vessel at a reached junction at its end there, and the run is as wide as the
+    widest of them, as vessels of a network whose strokes overlap on the curve are
+    one crossing as wide as the wider. Among them a chain without a stretch to read
+    (a short piece of a vessel between two junctions, a spur in the blob of one) is
+    as wide as twice the distance transform at the place says, and no wider than the
+    widest vessel that it joins.
+    """
+    graph = tree.graph
+    places: dict[int, tuple[int, int]] = {}
+    junctions: set[int] = set()
+    for row, col in reached:
+        number = int(tree.chain[row, col])
+        if number >= 0:
+            places.setdefault(number, (row, col))
+        elif graph.node_labels[row, col] > 0:
+            junctions.add(int(graph.node_labels[row, col]) - 1)
+    if len(places) == 1 and not junctions:
+        return stroke_width(tree, *reached[0], estimate)
+    for node in sorted(junctions):
+        for number, place, _ in _meeting_at(tree, node, estimate):
+            places.setdefault(number, place)
+    widths = []
+    for number, (row, col) in places.items():
+        width = _stretch_width(tree, row, col, estimate)
+        if width is None:
+            joined = [
+                other_width
+                for node in graph.branches[number].ends
+                if node >= 0
+                for other, _, other_width in _meeting_at(tree, node, estimate)
+                if other != number and other_width is not None
+            ]
+            width = min(2.0 * float(tree.distance[row, col]), max(joined, default=np.inf))
+        widths.append(width)
+    return max(widths, default=estimate)
+
+
+def _meeting_at(
+    tree: TreeLabel, junction: int, estimate: float
+) -> list[tuple[int, tuple[int, int], float | None]]:
+    """The chains that meet at a junction of a label's centreline: the number of each,
+    its pixel next to the junction and the width of its stroke read from there (None
+    where it has no stretch to read)."""
+    meeting = []
+    for number, end in tree.graph.incident[junction]:
+        row, col = tree.graph.branches[number].coords[-1 if end else 0]
+        place = (int(row), int(col))
+        meeting.append((number, place, _stretch_width(tree, *place, estimate)))
+    return meeting
+
+
+@dataclass(frozen=True)
+class Crossing:
+    """A vessel of a label image where a sampled curve crosses it: the index of the
+    middle point of the crossing on the curve, the width of the stroke in pixels, the
+    pixels of the curve that lie on the stroke (rows, columns) and the centreline pixel
+    that the curve reaches nearest to the middle of the crossing."""
+
+    middle: int
+    width: float
+    rows: np.ndarray
+    cols: np.ndarray
+    axis: tuple[int, int]
+
+
 def curve_crossings(
-    mask: np.ndarray,
-    distance: np.ndarray,
-    centreline: np.ndarray,
+    tree: TreeLabel,
     fov: np.ndarray,
     x: np.ndarray,
     y: np.ndarray,
     closed: bool = False,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> list[Crossing]:
     """Vessels of a label image that a sampled curve crosses.
 
     ``x`` and ``y`` are the pixel coordinates of points along the curve, half a pixel
-    apart; ``distance`` is the distance transform of ``mask`` and ``centreline`` its
-    skeleton. A crossing is a run of points on the label, inside the field of view,
-    that reaches the centreline of the vessel: a curve that only grazes the edge of a
-    stroke does not cross the vessel. Returns the index of the middle point of every
-    crossing and its width: twice the largest distance transform along the run, which
-    is the width of the stroke whatever the angle at which it is crossed. A ``closed``
-    curve is read as a ring, so that no crossing is split at its seam.
+    apart. A crossing is a run of points on the label, inside the field of view, that
+    reaches the centreline of the vessel: a curve that only grazes the edge of a
+    stroke does not cross the vessel. Its width is that of the stroke where the curve
+    reaches the centreline (:func:`stroke_width`), whatever the angle at which it is
+    crossed. A run is one crossing also where it lies on several vessels, as one blob
+    of a label is: a vessel with a branch that leaves it along the curve, or a
+    junction. It is then as wide as the widest of them (:func:`_widest_vessel`), not
+    as wide as the one that happens to lie under its middle. A ``closed`` curve is
+    read as a ring, so that no crossing is split at its seam.
     """
+    mask, centreline = tree.mask, tree.skeleton
     inside = (x >= 0) & (x < mask.shape[1]) & (y >= 0) & (y < mask.shape[0])
     inside &= _sample(fov, x, y)
     on_label = _sample(mask, x, y) & inside
@@ -1316,23 +1548,188 @@ def curve_crossings(
     on_label = on_label[order]
     edges = np.diff(np.r_[False, on_label, False].astype(np.int8))
     begins, ends = np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)
-    depth = _sample(distance, x[order], y[order])
-    # a sampled curve can slip between two diagonal pixels of a centreline, so a point
-    # is on the centreline when one of the nine pixels around it is
-    on_axis = np.zeros(len(order), dtype=bool)
-    for d_row in (-1.0, 0.0, 1.0):
-        for d_col in (-1.0, 0.0, 1.0):
-            on_axis |= _sample(centreline, x[order] + d_col, y[order] + d_row)
-    reached = [bool(on_axis[a:b].any()) for a, b in zip(begins, ends)]
-    middles = np.array(
-        [order[(a + b) // 2] for (a, b), hit in zip(zip(begins, ends), reached) if hit],
-        dtype=int,
+    rows = np.clip(np.rint(y[order]).astype(int), 0, mask.shape[0] - 1)
+    cols = np.clip(np.rint(x[order]).astype(int), 0, mask.shape[1] - 1)
+    depth = tree.distance[rows, cols]
+    crossings = []
+    for begin, end in zip(begins, ends):
+        # a sampled curve can slip between two diagonal pixels of a centreline, so a
+        # point is on the centreline when one of the nine pixels around it is
+        middle = (begin + end) // 2
+        nearest = sorted(range(begin, end), key=lambda point: abs(point - middle))
+        on_axis = (
+            next(
+                (
+                    (row, col)
+                    for row, col in _around(rows[point], cols[point], mask.shape)
+                    if centreline[row, col]
+                ),
+                None,
+            )
+            for point in nearest
+        )
+        reached = [pixel for pixel in on_axis if pixel is not None]
+        if not reached:
+            continue
+        estimate = 2.0 * float(depth[begin:end].max())
+        crossings.append(
+            Crossing(
+                middle=int(order[middle]),
+                width=_widest_vessel(tree, reached, estimate),
+                rows=rows[begin:end],
+                cols=cols[begin:end],
+                axis=reached[0],
+            )
+        )
+    return crossings
+
+
+def _around(row: int, col: int, shape: tuple[int, int]) -> list[tuple[int, int]]:
+    """A pixel and its eight neighbours inside an image, the pixel itself first and
+    the neighbours across an edge before those across a corner."""
+    offsets = sorted(
+        ((d_row, d_col) for d_row in (-1, 0, 1) for d_col in (-1, 0, 1)),
+        key=lambda offset: abs(offset[0]) + abs(offset[1]),
     )
-    widths = np.array(
-        [2.0 * depth[a:b].max() for (a, b), hit in zip(zip(begins, ends), reached) if hit],
-        dtype=float,
+    return [
+        (int(row + d_row), int(col + d_col))
+        for d_row, d_col in offsets
+        if 0 <= row + d_row < shape[0] and 0 <= col + d_col < shape[1]
+    ]
+
+
+def tree_crossings(
+    labels: Labels,
+    trees: Mapping[int, TreeLabel],
+    vessel_type: int,
+    x: np.ndarray,
+    y: np.ndarray,
+    closed: bool = False,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Vessels of one tree that a sampled curve crosses in an artery/vein label: the
+    indices of their middle points on the curve, their widths in pixels and how much
+    of a vessel of this tree each of them is.
+
+    What the label leaves unassigned is in the image of either tree, so both see a
+    crossing on it. Where more than ``UNASSIGNED_RUN_SHARE`` of the run of a crossing
+    on the curve is unassigned, the green piece it lies on is followed for
+    ``UNASSIGNED_REACH_WIDTHS`` widths:
+
+    - Where strokes of the tree's own colour touch the piece, the vessel is one of the
+      tree: an artery and a vein that cross in a patch are a vessel each. Where the
+      piece is shared, its width is that of the widest such stroke, read beside the
+      piece, if the piece itself is wider: a patch is as wide as the two vessels that
+      cross in it, and a stretch on which an artery lies on a vein as wide as the
+      wider. The piece is shared where the other colour touches it too, or where the
+      tree's own colour touches it on both sides of the curve, as a vessel does that
+      passes through a patch. Otherwise the piece is the vessel itself, which is
+      handed over to its colour further on or has a branch of that colour, and keeps
+      its own width.
+    - Where only the other colour touches it, the vessel is not one of this tree and
+      is left out.
+    - Where neither does, as on a twig that is unassigned over its length, the kind of
+      the vessel is not known: it is half a vessel of either tree.
+
+    The label cannot say more than that. A vessel of the tree's colour that ends on a
+    piece is taken to go on under it, as a vein does that lies on an artery for a
+    stretch; one that only touches a piece of the other tree there is counted with it.
+    """
+    tree = trees[vessel_type]
+    unassigned = labels.artery & labels.vein
+    own = (labels.artery if vessel_type == ARTERY else labels.vein) & ~unassigned
+    other = (labels.vein if vessel_type == ARTERY else labels.artery) & ~unassigned
+    middles, widths, shares = [], [], []
+    for crossing in curve_crossings(tree, labels.fov, x, y, closed):
+        width, share = crossing.width, 1.0
+        if unassigned[crossing.rows, crossing.cols].mean() > UNASSIGNED_RUN_SHARE:
+            estimate = 2.0 * float(tree.distance[crossing.rows, crossing.cols].max())
+            reach = int(np.ceil(max(UNASSIGNED_REACH_WIDTHS * estimate, UNASSIGNED_REACH_PX)))
+            margin = reach + UNASSIGNED_STUB_PX
+            row, col = crossing.axis
+            top, left = max(row - margin, 0), max(col - margin, 0)
+            window = (slice(top, row + margin + 1), slice(left, col + margin + 1))
+            near = (
+                np.hypot(
+                    *np.indices(unassigned[window].shape)
+                    - np.array([row - top, col - left])[:, None, None]
+                )
+                <= reach
+            )
+            pieces, _ = ndimage.label(
+                unassigned[window] & near, structure=structure.EIGHT_CONNECTED
+            )
+            # a run that lies along a vessel can be longer than the window
+            run_rows, run_cols = crossing.rows - top, crossing.cols - left
+            in_window = (
+                (run_rows >= 0)
+                & (run_rows < pieces.shape[0])
+                & (run_cols >= 0)
+                & (run_cols < pieces.shape[1])
+            )
+            on_curve = pieces[run_rows[in_window], run_cols[in_window]]
+            piece = np.isin(pieces, np.unique(on_curve[on_curve > 0]))
+            beside = ndimage.binary_dilation(
+                piece, structure=structure.EIGHT_CONNECTED, iterations=2
+            )
+            joined = beside & own[window]
+            shared = int((beside & other[window]).sum()) >= UNASSIGNED_TOUCH_PX
+            if int(joined.sum()) >= UNASSIGNED_TOUCH_PX:
+                rows_joined, cols_joined = np.nonzero(joined)
+                if shared or _on_both_sides(x, y, rows_joined + top, cols_joined + left):
+                    stubs = _stub_widths(tree, piece, own[window], (top, left))
+                    width = min(width, max(stubs)) if stubs else width
+            elif shared:
+                continue
+            else:
+                share = 0.5
+        middles.append(crossing.middle)
+        widths.append(width)
+        shares.append(share)
+    return (
+        np.array(middles, dtype=int),
+        np.array(widths, dtype=float),
+        np.array(shares, dtype=float),
     )
-    return middles, widths
+
+
+def _on_both_sides(x: np.ndarray, y: np.ndarray, rows: np.ndarray, cols: np.ndarray) -> bool:
+    """Whether pixels lie on both sides of a sampled curve, at least
+    ``UNASSIGNED_TOUCH_PX`` of them on each: the side of a pixel is read at the point
+    of the curve nearest to it."""
+    _, nearest = cKDTree(np.column_stack([x, y])).query(np.column_stack([cols, rows]))
+    before, after = np.maximum(nearest - 1, 0), np.minimum(nearest + 1, len(x) - 1)
+    to_the_left = (x[after] - x[before]) * (rows - y[nearest]) - (y[after] - y[before]) * (
+        cols - x[nearest]
+    )
+    return (
+        min(int((to_the_left > 0).sum()), int((to_the_left < 0).sum())) >= UNASSIGNED_TOUCH_PX
+    )
+
+
+def _stub_widths(
+    tree: TreeLabel, piece: np.ndarray, own: np.ndarray, corner: tuple[int, int]
+) -> list[float]:
+    """Widths in pixels of the strokes of a tree's own colour that touch an unassigned
+    piece, each read where its centreline is furthest from the piece within
+    ``UNASSIGNED_STUB_PX``. ``piece`` and ``own`` are windows of the label whose first
+    pixel is ``corner`` in the image."""
+    away = ndimage.distance_transform_edt(~piece)
+    stubs, n_stubs = ndimage.label(
+        own & (away <= UNASSIGNED_STUB_PX), structure=structure.EIGHT_CONNECTED
+    )
+    rows, cols = np.nonzero(stubs)
+    in_image = (rows + corner[0], cols + corner[1])
+    on_chain = tree.skeleton[in_image] & (tree.chain[in_image] >= 0)
+    rows, cols = rows[on_chain], cols[on_chain]
+    widths = []
+    for stub in np.unique(stubs[(away <= 2.5) & (stubs > 0)]):
+        of_stub = np.flatnonzero(stubs[rows, cols] == stub)
+        if len(of_stub) == 0:
+            continue
+        furthest = of_stub[np.argmax(away[rows[of_stub], cols[of_stub]])]
+        row, col = int(rows[furthest] + corner[0]), int(cols[furthest] + corner[1])
+        widths.append(stroke_width(tree, row, col, 2.0 * float(tree.distance[row, col])))
+    return widths
 
 
 def _wider_than(mask: np.ndarray, distance: np.ndarray, width_px: float) -> np.ndarray:
@@ -1340,6 +1737,9 @@ def _wider_than(mask: np.ndarray, distance: np.ndarray, width_px: float) -> np.n
 
     An inscribed disc of that diameter fits there, over a stretch at least three widths
     long: where two thinner strokes meet such a disc fits too, but only on the spot.
+    The disc is that of the distance transform, so a stroke within about half a pixel
+    of ``width_px`` falls on either side: the limits in use (7.7 and 11.5 px) are not
+    brush sizes, and the reading of a stroke is not moved to one side of them.
     """
     core = distance >= width_px / 2.0
     pieces, n_pieces = ndimage.label(core, structure=np.ones((3, 3), dtype=bool))
@@ -1397,28 +1797,14 @@ def _without_specks(mask: np.ndarray) -> np.ndarray:
     return (sizes >= MASK_SPECK_PX)[pieces]
 
 
-@dataclass(frozen=True)
-class TreeLabel:
-    """The label of one tree, ready to be measured: the image without the specks and
-    pinholes of a hand-drawn label (each would add a piece or a loop), its distance
-    transform and its skeleton inside the field of view."""
-
-    mask: np.ndarray
-    distance: np.ndarray
-    skeleton: np.ndarray
-
-
 def tree_labels(labels: Labels) -> dict[int, TreeLabel]:
-    """The artery label and the vein label of a photograph, cleaned and thinned."""
-    trees = {}
-    for vessel_type, mask in ((ARTERY, labels.artery), (VEIN, labels.vein)):
-        mask = _without_specks(~_without_specks(~mask))
-        trees[vessel_type] = TreeLabel(
-            mask=mask,
-            distance=ndimage.distance_transform_edt(mask),
-            skeleton=structure.thin(mask) & labels.fov,
-        )
-    return trees
+    """The artery label and the vein label of a photograph, cleaned and thinned: each
+    without the specks and pinholes of a hand-drawn label, which would add a piece or
+    a loop each."""
+    return {
+        vessel_type: measurable(_without_specks(~_without_specks(~mask)), labels.fov)
+        for vessel_type, mask in ((ARTERY, labels.artery), (VEIN, labels.vein))
+    }
 
 
 def label_runs(
@@ -1439,12 +1825,7 @@ def label_runs(
     offset = 0
     for vessel_type in (ARTERY, VEIN):
         tree = trees[vessel_type]
-        graph = structure.skeleton_graph(tree.mask, tree.skeleton, 2.0 * tree.distance)
-        nearest_row, nearest_col = ndimage.distance_transform_edt(
-            ~graph.skeleton, return_distances=False, return_indices=True
-        )
-        owner = (nearest_row * tree.mask.shape[1] + nearest_col)[tree.mask]
-        owned = np.bincount(owner, minlength=tree.mask.size).reshape(tree.mask.shape)
+        graph, owned = tree.graph, tree.area
         for node, centre in enumerate(graph.node_centres):
             positions[offset + node] = labels.to_eye(centre[1], centre[0])
         for branch in graph.branches:
@@ -1481,7 +1862,9 @@ def label_card(labels: Labels) -> dict[str, float]:
 
     The definitions are those of :func:`anatomy_card`, with the label in the place of
     the network: widths are label widths by construction, and what is counted is what
-    was drawn.
+    was drawn. A vessel of a network is an artery or a vein; one that the label leaves
+    unassigned is counted as :func:`tree_crossings` says, and is no artery where the
+    length and the spacing of the arteries are read.
     """
     um = labels.mm_per_px * 1000.0
     dfd = labels.dfd_px
@@ -1489,8 +1872,8 @@ def label_card(labels: Labels) -> dict[str, float]:
     disc = np.array(labels.disc, dtype=float)
     side = labels.side
     trees = tree_labels(labels)
-    vessel_distance = ndimage.distance_transform_edt(labels.vessel)
-    vessel_skeleton = structure.thin(labels.vessel)
+    everything = measurable(labels.vessel, np.ones_like(labels.fov))
+    vessel_distance, vessel_skeleton = everything.distance, everything.skeleton
     card: dict[str, float] = {
         "disc_fovea_distance_mm": dfd * labels.mm_per_px,
         "fovea_below_disc_deg": float(
@@ -1503,20 +1886,14 @@ def label_card(labels: Labels) -> dict[str, float]:
     radius = DISC_CIRCLE_DFD * dfd
     around = np.linspace(0.0, 2.0 * np.pi, int(4.0 * np.pi * radius), endpoint=False)
     circle_x, circle_y = disc[0] + radius * np.cos(around), disc[1] + radius * np.sin(around)
-    widths, angles = {}, {}
-    for vessel_type, tree in trees.items():
-        middles, crossed = curve_crossings(
-            tree.mask,
-            tree.distance,
-            tree.skeleton,
-            labels.fov,
-            circle_x,
-            circle_y,
-            closed=True,
+    widths, angles, shares = {}, {}, {}
+    for vessel_type in trees:
+        middles, crossed, shares[vessel_type] = tree_crossings(
+            labels, trees, vessel_type, circle_x, circle_y, closed=True
         )
         widths[vessel_type] = crossed * um
         angles[vessel_type] = np.degrees(around[middles])
-    card.update(disc_circle_summary(widths, angles))
+    card.update(disc_circle_summary(widths, angles, shares))
 
     # arcades: lines across the disc-fovea axis
     axis = (fovea - disc) / dfd
@@ -1527,15 +1904,16 @@ def label_card(labels: Labels) -> dict[str, float]:
     offsets, calibers = {}, {}
     for station in STATION_CALIBERS_DFD:
         origin = disc + station * dfd * axis
-        middles, crossed = curve_crossings(
-            trees[VEIN].mask,
-            trees[VEIN].distance,
-            trees[VEIN].skeleton,
-            labels.fov,
+        middles, crossed, share = tree_crossings(
+            labels,
+            trees,
+            VEIN,
             origin[0] + along * superior[0],
             origin[1] + along * superior[1],
         )
-        offsets[station], calibers[station] = along[middles] / dfd, crossed * um
+        veins = share >= 1.0  # an arcade is a vein, not a vessel of unknown kind
+        offsets[station] = along[middles[veins]] / dfd
+        calibers[station] = crossed[veins] * um
     card.update(station_summary(offsets, calibers))
 
     # macula and raphe
@@ -1546,24 +1924,17 @@ def label_card(labels: Labels) -> dict[str, float]:
     rays = []
     for angle in RAPHE_ANGLES_DEG:
         heading = to_disc + np.radians(angle)
-        _, crossed = curve_crossings(
-            labels.vessel,
-            vessel_distance,
-            vessel_skeleton,
+        crossed = curve_crossings(
+            everything,
             labels.fov,
             fovea[0] + span * side * np.cos(heading),
             fovea[1] - span * np.sin(heading),
         )
-        rays.append(crossed * um)
-    _, crossed = curve_crossings(
-        labels.vessel,
-        vessel_distance,
-        vessel_skeleton,
-        labels.fov,
-        fovea[0] - side * span,
-        np.full(len(span), fovea[1]),
+        rays.append(np.array([crossing.width for crossing in crossed]) * um)
+    crossed = curve_crossings(
+        everything, labels.fov, fovea[0] - side * span, np.full(len(span), fovea[1])
     )
-    card.update(raphe_summary(rays, crossed * um))
+    card.update(raphe_summary(rays, np.array([crossing.width for crossing in crossed]) * um))
 
     # the two trees
     rows, cols = np.indices(labels.vessel.shape)
@@ -1577,7 +1948,9 @@ def label_card(labels: Labels) -> dict[str, float]:
     card["artery_share_of_length"] = (
         on_artery / (on_artery + on_vein) if on_artery + on_vein else float("nan")
     )
-    artery_skeleton = trees[ARTERY].skeleton & region
+    # the centreline that the label gives to an artery: an unassigned stretch is in the
+    # vein label too and would lie at no distance from it
+    artery_skeleton = trees[ARTERY].skeleton & region & ~labels.vein
     to_vein = ndimage.distance_transform_edt(~trees[VEIN].mask)
     card["artery_to_vein_spacing_dfd"] = (
         float(np.median(to_vein[artery_skeleton])) / dfd
@@ -1626,13 +1999,20 @@ def _enclosed_loops(labels: Labels, region: np.ndarray) -> int:
 
 
 def measure_hrf_labels(
-    frames: Sequence[str] | None = None, download: bool = True
+    frames: Sequence[str] | None = None,
+    download: bool = True,
+    field: str = observation.DEFAULT_FIELD,
 ) -> pd.DataFrame:
     """:func:`label_card` of the HRF photographs: one row per eye, one column per
-    quantity. Raises ``reference_data.ReferenceDataUnavailable`` without the data."""
+    quantity, with the field of view under which they were read in
+    ``attrs["field_of_view"]``. The packaged measurements were made under the analytic
+    field, the default, which is the same on every machine. Raises
+    ``reference_data.ReferenceDataUnavailable`` without the data."""
     frames = list(observation.frames() if frames is None else frames)
-    cards = {frame: label_card(hrf_labels(frame, download)) for frame in frames}
-    return pd.DataFrame.from_dict(cards, orient="index")
+    cards = {frame: label_card(hrf_labels(frame, download, field)) for frame in frames}
+    measured = pd.DataFrame.from_dict(cards, orient="index")
+    measured.attrs["field_of_view"] = field
+    return measured
 
 
 def write_hrf_reference(measured: pd.DataFrame, path: str | Path = REFERENCE_PATH) -> None:
@@ -1648,6 +2028,7 @@ def write_hrf_reference(measured: pd.DataFrame, path: str | Path = REFERENCE_PAT
         ),
         "units": "as in vivarium_eye_vessels.vnv.anatomy.targets(): dfd is the disc-fovea "
         f"distance of the eye itself; um at {UM_PER_PX} um per pixel",
+        "field_of_view": measured.attrs.get("field_of_view", observation.DEFAULT_FIELD),
         "frames": list(measured.index),
         "values": {
             name: [None if np.isnan(value) else float(value) for value in column]
@@ -1661,10 +2042,13 @@ def write_hrf_reference(measured: pd.DataFrame, path: str | Path = REFERENCE_PAT
 
 @lru_cache(maxsize=1)
 def hrf_reference() -> pd.DataFrame:
-    """The packaged label measurements of the 15 real eyes (rows) by quantity."""
+    """The packaged label measurements of the 15 real eyes (rows) by quantity, with
+    the field of view under which they were made in ``attrs["field_of_view"]``."""
     with open(REFERENCE_PATH) as f:
         stored = json.load(f)
-    return pd.DataFrame(stored["values"], index=stored["frames"], dtype=float)
+    measured = pd.DataFrame(stored["values"], index=stored["frames"], dtype=float)
+    measured.attrs["field_of_view"] = stored["field_of_view"]
+    return measured
 
 
 # ----------------------------------------------------------------------------
@@ -1760,8 +2144,15 @@ def targets() -> dict[str, Target]:
     circle_choice = (
         "Earlier counts used circles of fixed pixel radius or of one disc diameter, and "
         "widths read one pixel narrower; a radius in DFD needs no scale and no disc "
-        "outline, and the width of a crossing is twice the largest distance transform "
-        "along it, which is unbiased for a stroke crossed at any angle."
+        "outline. The width of a crossing is that of its stroke, the area of the stroke "
+        "over its length along a stretch of its centreline, whatever the angle at which "
+        "it is crossed; where the circle lies on several vessels at once it is that of "
+        "the widest. Twice the largest distance transform along the crossing, which was "
+        "read first, never put a brush of exactly 6 or 10 px above the limit of its "
+        "class and took the blob of a junction for one wide vessel. A vessel that the "
+        "artery/vein label leaves unassigned is a vessel of the tree whose colour joins "
+        "it, and half an artery and half a vein where the label does not say; it was "
+        "first counted as both."
     )
     table: dict[str, Target] = {
         "disc_fovea_distance_mm": Target(
@@ -1937,9 +2328,11 @@ def targets() -> dict[str, Target]:
         "DFD",
         "median distance from the centreline of labelled arteries to the edge of the "
         "nearest labelled vein, outside the disc zone",
-        "Pixels that the labels mark as both artery and vein are in both trees, as a "
-        "crossing puts both vessels of a network in one place; the disc, where most of "
-        "those pixels lie, is left out.",
+        "Centreline that the labels leave unassigned (marked as artery and as vein) is "
+        "no artery here: it is in the vein label too and would lie at no distance from "
+        "the nearest vein, itself, which is how it was first read. Unassigned label is "
+        "still a vein that an artery can be near, as the vein of a crossing patch is. "
+        "The disc, where most unassigned pixels lie, is left out.",
     )
     table["artery_vein_crossings"] = _measured(
         "artery_vein_crossings",

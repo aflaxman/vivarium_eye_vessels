@@ -25,13 +25,13 @@ configuration:
         random_seed: 123456               # one seed, one eye
     time:
         start: {year: 2025, month: 1, day: 1}   # day 0 of development
-        end: {year: 2025, month: 11, day: 17}   # day 320, well after development completes, between day 205 and day 260 (the log says when)
+        end: {year: 2025, month: 11, day: 17}   # day 320, well after development completes: about day 230, day 193 to 266 in 220 eyes (the log says when)
         step_size: 1                      # days per step: 0.2 mm of front advance, the step the engine is calibrated for
     population:
         population_size: 0                # RetinalVasculature creates its vessel elements itself
 
     retinal_vasculature:
-        geometry_interval: 30             # steps between two computations of calibers and courses while the eye develops (costly)
+        geometry_interval: 30             # steps between two computations of calibers and courses while the eye develops (costly); 0: only before the first step and at the end
         plexus:
             h: 0.20                       # mm between tissue sites in the imaged region (the resolution)
             h_macula: 0.118               # mm between tissue sites at the centre of the macula, the mean over eyes: the demand of the macula

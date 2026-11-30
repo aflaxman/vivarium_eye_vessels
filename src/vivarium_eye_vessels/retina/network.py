@@ -229,12 +229,7 @@ def to_volume(
     where voxels are much smaller than the vessels; they are handled in batches, so
     that fine volumes cost time rather than memory.
     """
-    shape = tuple(int(n) for n in shape)
-    bounds = np.asarray(extent, dtype=float)
-    if len(shape) != 3 or min(shape) < 1:
-        raise ValueError(f"shape must be three positive voxel counts, got {shape}.")
-    if bounds.shape != (3, 2) or (bounds[:, 1] <= bounds[:, 0]).any():
-        raise ValueError(f"extent must be three (min, max) pairs in mm, got {extent}.")
+    shape, bounds = volume_block(shape, extent)
     if samples_per_voxel <= 0:
         raise ValueError("samples_per_voxel must be positive.")
     voxel = (bounds[:, 1] - bounds[:, 0]) / np.array(shape)
@@ -270,6 +265,27 @@ def to_volume(
             filled[occupied] += lumen / voxel.prod()
         np.minimum(filled, 1.0, out=filled)
     return volume
+
+
+def volume_block(
+    shape: Sequence[int], extent: Sequence[Sequence[float]]
+) -> tuple[tuple[int, int, int], np.ndarray]:
+    """The voxel counts and the bounds of a volume in mm as :func:`to_volume` takes
+    them, or an error that says what is wrong with them."""
+    try:
+        counts = np.asarray(shape, dtype=float)
+    except (TypeError, ValueError):
+        counts = np.empty(0)
+    if counts.shape != (3,) or not ((counts >= 1) & (counts == np.floor(counts))).all():
+        raise ValueError(f"shape must be three positive voxel counts, got {shape}.")
+    try:
+        bounds = np.asarray(extent, dtype=float)
+    except (TypeError, ValueError):
+        bounds = np.empty(0)
+    if bounds.shape != (3, 2) or not (bounds[:, 1] > bounds[:, 0]).all():
+        raise ValueError(f"extent must be three (min, max) pairs in mm, got {extent}.")
+    nx, ny, nz = (int(count) for count in counts)
+    return (nx, ny, nz), bounds
 
 
 def _lumen_samples(
@@ -409,6 +425,8 @@ def save_network(
         "geometry_stats": nodes.attrs.get("stats"),
         "summary": summary(nodes),
     }
+    # a table that was loaded carries the name of the file it was read from
+    description["table"] = table_path.name
     with open(description_path, "w") as f:
         json.dump(_jsonable(description), f, indent=2)
     return table_path, description_path

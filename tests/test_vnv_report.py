@@ -308,6 +308,90 @@ def test_the_command_evaluates_saved_networks(
     assert (output / "summary.md").read_text().startswith("# Evaluation of 2 node tables")
 
 
+def test_the_command_refuses_what_it_cannot_evaluate_before_it_grows_an_eye(
+    networks: Dict[str, pd.DataFrame], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def grown(*arguments: object, **options: object) -> pd.DataFrame:
+        raise AssertionError("an eye was grown")
+
+    monkeypatch.setattr(simulation, "grow_eye", grown)
+    runner = CliRunner()
+    output = ["--output-dir", str(tmp_path / "out")]
+    result = runner.invoke(report.main, ["--seeds", "101,102", "--frames", "99_h", *output])
+    assert result.exit_code == 2 and "Unknown frame '99_h'" in result.output
+    result = runner.invoke(report.main, ["--seeds", "101,x", *output])
+    assert result.exit_code == 2 and "'x'" in result.output
+    with pytest.raises(ValueError, match="Unknown frame"):
+        report.evaluate(tmp_path / "out", seeds=[101], frames=["99_h"])
+
+    # two tables of one name would be evaluated as one network
+    tables = []
+    for run in ("run_a", "run_b"):
+        (tmp_path / run).mkdir()
+        tables.append(str(tmp_path / run / "eye.parquet"))
+        vessel_network.save_network(networks["six"], tables[-1])
+    result = runner.invoke(
+        report.main, ["--network", tables[0], "--network", tables[1], *output]
+    )
+    assert result.exit_code == 2 and "Two node tables are called eye" in result.output
+    # a table that has lost its description has no landmarks to be read by
+    (tmp_path / "run_b" / "eye.json").unlink()
+    result = runner.invoke(report.main, ["--network", tables[1], *output])
+    assert result.exit_code == 2
+    assert "has no landmarks" in result.output and "eye.json" in result.output
+    assert not (tmp_path / "out").exists()
+    with pytest.raises(ValueError, match="no landmarks"):
+        structure.rendered_image(vessel_network.load_network(tables[1]), "03_h")
+
+
+def test_the_command_takes_seeds_by_list_or_by_name(
+    evaluation: report.Evaluation, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked = []
+
+    def evaluate(output_directory: str, **options: object) -> report.Evaluation:
+        asked.append(options)
+        return evaluation
+
+    monkeypatch.setattr(report, "evaluate", evaluate)
+    runner = CliRunner()
+    assert runner.invoke(report.main, ["--seeds", "101, 102,"]).exit_code == 0
+    assert asked[-1]["seeds"] == [101, 102]
+    assert runner.invoke(report.main, ["--seeds", "thirty"]).exit_code == 0
+    assert tuple(asked[-1]["seeds"]) == report.THIRTY_SEEDS
+    # thirty different eyes, the eight of the default among them
+    assert len(set(report.THIRTY_SEEDS)) == len(report.THIRTY_SEEDS) == 30
+    assert set(report.DEFAULT_SEEDS) < set(report.THIRTY_SEEDS)
+
+
+def test_the_summary_says_how_wide_a_draw_of_calibers_was_evaluated(
+    networks: Dict[str, pd.DataFrame],
+) -> None:
+    """Eight eyes are a draw of the caliber trait: the report sets the spread of theirs
+    beside that of the eyes of the model."""
+    assert report.caliber_draw(networks) is None  # eyes built by hand carry no trait
+    eyes = {}
+    for (name, nodes), factor in zip(networks.items(), (0.9, 1.0, 1.1)):
+        eyes[name] = nodes.copy()
+        eyes[name].attrs = {
+            "anat": {**nodes.attrs["anat"], "eye": {"caliber": factor}},
+            "metadata": {"plexus_parameters": {"eye_caliber_sd": 0.055}},
+        }
+    draw = report.caliber_draw(eyes)
+    assert (draw["smallest"], draw["largest"]) == (0.9, 1.1)
+    assert draw["sd_log"] == pytest.approx(np.std(np.log([0.9, 1.0, 1.1]), ddof=1))
+    # the variates of the trait are normal ones cut off at two standard deviations
+    cut_off = np.clip(np.random.default_rng(0).normal(size=2_000_000), -2.0, 2.0).std()
+    assert draw["model_sd_log"] == pytest.approx(0.055 * cut_off, rel=2e-3)
+    assert draw["ratio"] == pytest.approx(draw["sd_log"] / draw["model_sd_log"])
+    assert draw["ratio"] > 1.5
+    assert report.caliber_draw({"one": eyes["six"]}) is None
+
+    text = report.summary_markdown(report.measure(eyes, model="three eyes with a trait"))
+    assert "caliber trait of these eyes: factors of 0.900 to 1.100" in text
+    assert f"{draw['ratio']:.1f} times that of the eyes of the model" in text
+
+
 def test_the_command_explains_itself() -> None:
     result = CliRunner().invoke(report.main, ["--help"])
 

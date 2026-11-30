@@ -12,11 +12,11 @@ turned into a voxel volume or drawn the way an expert labels the vessels of a fu
    :alt: Four simulated eyes above the expert vessel masks of four real eyes
    :width: 100%
 
-Top row: four simulated eyes (seeds 11, 202, 909 and 4242), each drawn as an expert would label
-it on a fundus photograph. Bottom row: the expert vessel masks of four real eyes from the HRF
-database, whose frame, side and labelling hand the drawings above them borrow. A simulated eye
-is not a copy of the eye below it. ``docs/vnv/contact_sheet_av.png`` shows the same eyes with
-arteries in red and veins in blue.
+Top row: four simulated eyes (seeds 11, 202, 909 and 4242, which are among the eyes on which the
+model was developed), each drawn as an expert would label it on a fundus photograph. Bottom row:
+the expert vessel masks of four real eyes from the HRF database, whose frame, side and labelling
+hand the drawings above them borrow. A simulated eye is not a copy of the eye below it.
+``docs/vnv/contact_sheet_av.png`` shows the same eyes with arteries in red and veins in blue.
 
 .. image:: docs/vnv/growth.gif
    :alt: The default eye developing from day 0 to day 231
@@ -32,8 +32,9 @@ photograph. On day 0 the eye has the vessels of its nerve head and nothing else.
 Installation
 ------------
 
-The package needs Python 3.11 or newer and installs with ``pip``. It uses no data artifact and
-no large files; nothing has to be downloaded to run the model. With ``conda`` (for example
+The package needs one of the Python versions listed below (``pip`` refuses to install it on
+another) and installs with ``pip``. It uses no data artifact and no large files; nothing has to
+be downloaded to run the model. With ``conda`` (for example
 `Miniforge <https://github.com/conda-forge/miniforge>`_), or with any other way of making a
 Python environment::
 
@@ -41,14 +42,16 @@ Python environment::
   :~$ conda activate vivarium_eye_vessels
   (vivarium_eye_vessels) :~$ git clone https://github.com/ihmeuw/vivarium_eye_vessels.git
   (vivarium_eye_vessels) :~$ cd vivarium_eye_vessels
-  (vivarium_eye_vessels) :~$ pip install -e .[dev]
+  (vivarium_eye_vessels) :~$ pip install -e ".[dev]"
 
 Supported Python versions: 3.11, 3.12, 3.13
 
-``-e`` installs the package in place, so that changes to the code and to the model specification
-take effect at once. ``[dev]`` adds what the tests and the formatting checks need (pytest, black
-and isort); ``pip install -e .`` is enough to run the model. ``requirements.txt`` holds the same
-line as the last command.
+The clone has to hold this model: if the repository named above has not been brought up to date
+with it, clone the repository in which you are reading this file. ``-e`` installs the package
+in place, so that changes to the code and to the model specification take effect at once.
+``[dev]`` adds what the tests and the formatting checks need (pytest, black and isort);
+``pip install -e .`` is enough to run the model. ``requirements.txt`` holds the same
+requirement.
 
 Running the simulation
 ----------------------
@@ -90,12 +93,14 @@ command above (``~/vivarium_results/...`` without ``-o``):
   (0 and -1 throughout: the model has one layer and no anastomoses).
 - ``results/vessel_network_seed123456.json``: the description of that table: the seed, the step
   and the day of development, whether development was complete, every parameter of the model,
-  the package version, the units, the landmarks of this eye (optic disc, optic cup and fovea)
-  and its traits (how wide its vessels and its veins are, the size of its avascular zone, the
-  demand of its macula), and a summary of the network (3,414 mm of vessel in two trees for this
-  seed).
-- ``simulation.log`` and ``metadata.yaml``, written by Vivarium, and one level up
-  ``model_specification.yaml``, the complete specification as it was run.
+  the version of the installed package (which is that of the code only if the package was
+  installed again after the last pull or change), the units, the landmarks of this eye (optic
+  disc, optic cup and fovea) and its traits (how wide its vessels and its veins are, the size
+  of its avascular zone, the demand of its macula), and a summary of the network (3,414 mm of
+  vessel in two trees for this seed).
+- ``simulation.log`` and ``metadata.yaml``, written by Vivarium, and, in the directory given
+  with ``-o`` (here ``results/``), ``model_specification.yaml``, the complete specification as
+  it was run.
 
 Two options of the specification add files: ``vessel_network_observer.write_volume: true`` writes
 ``vessel_volume_seed<seed>.npz``, the lumen of arteries and veins as a voxel volume, and
@@ -138,10 +143,12 @@ Copy ``model_spec.yaml``, change it and run the copy. Its parameters are comment
 - **The anatomy and the rules of growth**: the section ``retinal_vasculature.plexus``. The
   specification lists the spacing of the tissue sites (``h``, 0.20 mm; ``h_macula``, 0.118 mm
   in the mean of eyes), the speed of the plexus front (``front_speed_mm_per_day``) and the mean
-  position of the optic disc (``disc``). Any other of the 124 parameters of the growth engine
-  can be added there, for example ``faz_radius`` (the radius of the avascular zone round the
-  fovea in the median eye, 0.42 mm) or ``eye_caliber_sd`` (how much the caliber of all vessels
-  differs from eye to eye; with 0 every eye has the calibers of the average eye).
+  position of the optic disc (``disc``). Any other parameter of the growth engine can be added
+  there (it has 124; one of them, ``dt``, follows from the time step and cannot be set), for
+  example ``faz_radius`` (the radius of the avascular zone round the fovea in the median eye,
+  0.42 mm) or ``eye_caliber_sd`` (how much the caliber of all vessels differs from eye to eye;
+  with 0 here and for ``eye_vein_to_artery_sd``, which does the same for the veins alone, every
+  eye has the calibers of the average eye).
 - **Calibers and courses of the vessels**: the section ``retinal_vasculature.geometry``, with 42
   parameters, for example ``twig`` (flow and lumen diameter of the thinnest vessel that a fundus
   photograph shows) and ``q_min`` (the thinnest channel that is output as a vessel).
@@ -166,14 +173,16 @@ specification as an optional argument and uses the shipped one without it::
   (vivarium_eye_vessels) :~$ vnv_report                # two scorecards for eight seeds, in vnv_report/
   (vivarium_eye_vessels) :~$ vnv_contact_sheet         # the figure at the top of this page, in docs/vnv/
   (vivarium_eye_vessels) :~$ vnv_growth_gif            # the animation at the top of this page, in docs/vnv/
-  (vivarium_eye_vessels) :~$ vnv_blind_panel tiles     # shuffled tiles of real and simulated eyes for graders
-  (vivarium_eye_vessels) :~$ vnv_blind_panel score ratings_*.json --key blind_panel/key
+  (vivarium_eye_vessels) :~$ vnv_blind_panel tiles --seeds 21,22,23 --av-seeds 24,25   # tiles for graders
+  (vivarium_eye_vessels) :~$ vnv_blind_panel score ratings_*.json --key blind_panel_key
 
 ``vnv_report`` needs nothing but the package: the measurements of the real eyes are packaged.
 The commands that show real masks download the expert masks and labels of the HRF eyes on first
 use (about 30 MB, cached under ``~/.cache/vivarium_eye_vessels``). ``vnv_contact_sheet`` and
 ``vnv_growth_gif`` overwrite the figures in ``docs/vnv/`` when they are run from the root of the
-repository, so that a change to the model shows as a change of the pictures. What each step
+repository, so that a change to the model shows as a change of the pictures. A blind panel
+takes seeds that nobody has looked at, which is why ``vnv_blind_panel tiles`` has no default
+seeds, and writes its answer key to ``blind_panel_key/``, apart from the tiles. What each step
 measures, what it found and how to run a blind panel with human graders is in
 `docs/validation.md <docs/validation.md>`__.
 
@@ -182,13 +191,19 @@ How realistic is it?
 
 The simulated eyes have the plan of a healthy posterior pole (optic disc and fovea in place, two
 temporal arcades round a vessel-free centre, alternating arterioles and venules, trunk calibers
-that are right in the mean and differ from eye to eye, those of the veins as much as in real
-eyes and those of the arteries 0.6 times as much) and, drawn the way an expert labels a
-photograph, they agree with 15 real eyes on most of what was measured: in the mean of eight
-simulated eyes, 33 of 49 anatomical quantities lie within one tolerance of their target and 4
-lie more than two tolerances away, and all 31 image statistics lie inside the range of the real
-eyes, although a single simulated eye falls outside that range in 6.2 of them (3.8 in a sample
-of thirty eyes) where a single real eye does in 3.7.
+that are right in the mean and differ from eye to eye, those of the arterioles about two
+thirds as much as in real eyes and those of the venules four fifths as much or more) and,
+drawn the way an expert labels a photograph, they agree with 15 real eyes on most of what was
+measured. With the eight seeds of the report (101 to 108), 32 of 49 anatomical
+quantities lie within one tolerance of their target in the mean and 4 lie more than two
+tolerances away (33 and 4 with thirty seeds, the eight among them), and the mean of every one
+of the 31 image statistics lies inside the range of the real eyes. These counts depend on the
+eyes that are drawn: one statistic, the distance from the fovea to the nearest wide vessel,
+sits at the edge of the real range, and another eight seeds (1 to 8) give 33 quantities within
+one tolerance, 6 beyond two and 29 of 31 statistics. A single simulated eye falls outside the
+real range in 6.1 of the 31 statistics with the eight seeds of the report, which happen to be
+a wide draw of the caliber trait, and in 3.6 with thirty eyes, where a single real eye does in
+3.7.
 
 They do not pass for real: in the latest of four blind panels the model of this package was
 rated 5.8 out of 10 for realism on black-and-white tiles and 5.7 on artery/vein tiles against
@@ -203,13 +218,16 @@ the fovea, a sunburst of twigs round the macula, vessels drawn as strokes of con
 arteries and veins that run as rails, and eyes at the thin end of the caliber trait that were
 drawn too sparse.
 
-One thing was changed after that panel. How much the caliber of the vessels differs from eye
-to eye (``eye_caliber_sd``) was narrowed from 0.07 to 0.055, the value at which the amount of
-vessel in a drawing differs between simulated eyes as it does between the real masks. A seed
-is the same eye as before, with calibers nearer to those of the average eye; sparse and heavy
-drawings are rarer and still occur. The panel judged the eyes before this change, and the eyes
-as they are now have not been judged by a panel. The evidence, with every number that was
-missed, is in `docs/validation.md <docs/validation.md>`__.
+Two things were changed in the model after that panel. How much the caliber of the vessels
+differs from eye to eye (``eye_caliber_sd``) was narrowed from 0.07 to 0.055, the value at
+which the amount of vessel in a drawing differs between simulated eyes as it does between the
+real masks. A seed is the same eye as before, with calibers nearer to those of the average
+eye; sparse and heavy drawings are rarer and still occur. The panel judged the eyes with the
+wider spread, and the eyes as they are now have not been judged by a panel. And the last step
+of development no longer cuts off a vein that cannot leave the plexus edge of an artery, which
+had cost about one eye in a hundred a part of its venous tree; none of the eyes of the panel
+was such an eye, and every other eye has the vessels that it had. The evidence, with every
+number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
 Documentation
 -------------
@@ -248,10 +266,12 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, 5 to 6 minutes
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 7 minutes
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
-The tests need no display and no downloaded data. The 17 tests that need the expert masks and
-labels of the HRF eyes are skipped until these are in the cache, which any command that shows
-real masks fills.
+The tests need no display and no downloaded data. The 17 tests that need the HRF data are
+skipped until it is in the cache: 14 need the expert masks and labels, which any command that
+shows real masks fetches, and 3 compare the analytic field of view with the dataset's own
+masks of the field, which no command fetches
+(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does).

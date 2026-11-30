@@ -81,8 +81,9 @@ systems therefore overlap on the meridian instead of leaving a vessel-free strip
 it.
 
 **The end** (:func:`_finish`). Development is complete when no tissue is left to enter
-and remodelling has gone on for a while after the last site was reached. A venous
-channel that would then lie in the same plexus edge as an arteriole leaves it.
+and remodelling has gone on for a while after the last site was reached. A venous vessel
+that then lies in the same plexus edge as an arterial vessel leaves it if it can; one
+that cannot stays, and the state counts it.
 
     state = init_state(seed)          # the eye, its tissue and the vessels of its nerve head
     while step(state):                # one developmental time step per call
@@ -107,7 +108,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import Delaunay, cKDTree
 
-from vivarium_eye_vessels.retina import ARTERY, VEIN
+from vivarium_eye_vessels.retina import ARTERY, VEIN, check_lengths
 
 OTHER = {ARTERY: VEIN, VEIN: ARTERY}
 
@@ -154,10 +155,13 @@ ATTACH_ROUNDS = 4
 # Steps after which a late field or a core whose rim the plexus cannot complete is
 # opened all the same, once nothing else is left to grow.
 PATIENCE_STEPS = 20
-# Closing development: rounds in which venous channels leave the plexus edges they share
-# with arterioles, and the resistance that drives them out.
+# Closing development: rounds in which venous vessels leave the plexus edges they share
+# with arterial vessels, and the resistance that drives them out.
 UNSHARING_ROUNDS = 12
 UNSHARING_PENALTY = 1e4
+# Parameters that are lists of any length, none included; every other list has as many
+# values as its default.
+ANY_LENGTH = ("carry_levels",)
 
 PARAMS: dict[str, Any] = dict(
     # --- the tissue sites ---------------------------------------------------------------
@@ -487,13 +491,14 @@ PARAMS: dict[str, Any] = dict(
     # its power 1.5. With 0.055 the vessel area differs between drawings of 60 eyes by
     # the 15 labellers as it does between the masks (standard deviation 1.0 % of the
     # field in both); with 0.07 it differed 1.2 times as much. The trunks then differ
-    # less than real ones: the central retinal venular equivalent of the drawings 0.9
-    # times and the arteriolar 0.6 times as much as between the real labels
+    # less than real ones: the central retinal arteriolar equivalent of the drawings
+    # about two thirds as much as between the real labels (0.64 and 0.65 in two sets
+    # of 60) and the venular one 0.80 and 0.85 times as much
     eye_caliber_sd=0.055,
     # relative: the same for the factor on the lumen diameters of its veins. With 0.06
-    # the ratio of the two equivalents differs between those drawings 0.9 times as much
-    # as between the real labels; without this trait the networks have a quarter of the
-    # real spread
+    # the ratio of the two equivalents differs between drawings as much as between the
+    # real labels (1.00 and 1.10 times in two sets of 60 drawings); without this trait
+    # the networks have a third of the real spread
     eye_vein_to_artery_sd=0.06,
 )
 
@@ -502,7 +507,8 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     """``PARAMS`` with the entries of ``params`` in place of the defaults.
 
     A name that the engine does not have is an error: it would otherwise grow the eye
-    of the defaults without a word.
+    of the defaults without a word. So is a list of another length than its default
+    has, unless it is one of ``ANY_LENGTH``.
     """
     unknown = sorted(set(params or {}) - set(PARAMS))
     if unknown:
@@ -510,6 +516,7 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
             f"Unknown parameters of the growth engine: {unknown}. "
             f"plexus.PARAMS has: {sorted(PARAMS)}."
         )
+    check_lengths(params or {}, PARAMS, ANY_LENGTH, "the growth engine")
     return {**PARAMS, **(params or {})}
 
 
@@ -1394,7 +1401,13 @@ def _couple_lanes(
 
 
 def shared_sites(trees: dict[int, Tree], p: dict[str, Any]) -> np.ndarray:
-    """Plexus sites whose venous vessel edge is also an arterial vessel edge."""
+    """Plexus sites whose venous vessel edge is also an arterial vessel edge.
+
+    A vessel is here, as in :func:`_avoidance`, a channel that carries at least
+    ``q_vessel``. The node table draws channels from the smaller ``q_min`` of the
+    geometry on, so a thinner vessel of the table may lie in the same plexus edge as a
+    vessel of the other system.
+    """
     artery, vein = trees[ARTERY], trees[VEIN]
     n = len(artery.par)
     rows = np.arange(n)
@@ -1752,8 +1765,8 @@ def init_state(seed: int, params: dict[str, Any] | None = None) -> dict[str, Any
         which the last site was entered.
 
     Development adds ``core_open_time``, the front advance at which the core opened,
-    and at its end ``shared_edges_cut``, the number of venous channels that could not
-    leave the plexus edge of an arteriole.
+    and at its end ``shared_edges_left`` (:func:`_finish`), which the package docstring
+    describes.
     """
     if seed < 0:
         raise ValueError(f"The seed of an eye is a whole number from 0 up, got {seed}.")
@@ -1946,7 +1959,7 @@ def step(state: dict[str, Any]) -> bool:
                 _remodel(tree, mesh, pen, p, rng, plastic)
                 _update(tree, mesh, pen, p)
             levels = p["carry_levels"]
-            if levels:
+            if len(levels):
                 _remodel(
                     tree, mesh, pen, p, rng, plastic, levels[state["step"] % len(levels)]
                 )
@@ -1959,33 +1972,39 @@ def step(state: dict[str, Any]) -> bool:
 
 
 def _finish(state: dict[str, Any]) -> None:
-    """The two systems may not occupy the same plexus edge: sites whose venous edge
-    runs along an arterial vessel leave it, whatever their age; where one survives,
-    the venous flow below it stays capillary."""
+    """Closing development: venous vessels leave the plexus edges of arterial vessels.
+
+    A vessel is a channel that carries at least ``q_vessel`` (:func:`shared_sites`).
+    The venous sites whose channel lies in the edge of an arterial vessel select again,
+    whatever their age, under a resistance that drives them out of it, for a few
+    rounds. One that cannot leave stays where it is, with everything it drains: a
+    prescribed vessel of the nerve head never moves, and a site may have no other
+    neighbour at a lower pressure. ``state["shared_edges_left"]`` is the number of
+    edges that are left so.
+    """
     p, mesh, trees, rng = state["params"], state["mesh"], state["trees"], state["rng"]
-    vein = trees[VEIN]
+    artery, vein = trees[ARTERY], trees[VEIN]
+    nbr = mesh["nbr"]
+    unshared = False
     for _ in range(UNSHARING_ROUNDS):
         shared = shared_sites(trees, p)
         if len(shared) == 0:
             break
-        pen = _avoidance(
-            trees[ARTERY].flow, mesh["nbr"], p, UNSHARING_PENALTY, state["relief"]
-        )
+        pen = _avoidance(artery.flow, nbr, p, UNSHARING_PENALTY, state["relief"])
         _update(vein, mesh, pen, p)
         only = np.zeros(len(vein.par), bool)
         only[shared] = True
         only &= ~vein.fixed
         _remodel(vein, mesh, pen, dict(p, p_switch=1.0), rng, only)
         _update(vein, mesh, pen, p)
-    shared = shared_sites(trees, p)
-    state["shared_edges_cut"] = int(len(shared))
-    if len(shared):
-        cut = np.zeros(len(vein.par), bool)
-        cut[shared] = True
-        for site in np.argsort(vein.pressure):  # parents come before children
-            if vein.par[site] >= 0 and cut[vein.par[site]]:
-                cut[site] = True
-        vein.flow = np.where(cut, 0.0, vein.flow)
+        unshared = True
+    state["shared_edges_left"] = int(len(shared_sites(trees, p)))
+    if unshared:
+        # the venous pressures are those under the resistance of the rounds: back to
+        # the pressures that the rules of development give
+        pen = _avoidance(artery.flow, nbr, p, p["beta_share"], state["relief"])
+        pen = pen * _couple_lanes(artery.flow, vein.flow, nbr, p, state["couple"])
+        _update(vein, mesh, pen, p)
 
 
 def run(

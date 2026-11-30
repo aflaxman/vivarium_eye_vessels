@@ -34,8 +34,8 @@ from PIL import Image
 from vivarium_eye_vessels.retina import ARTERY, network
 from vivarium_eye_vessels.vnv import observation, simulation
 
-ARTERY_COLOR = "#e34948"  # categorical slot 8
-VEIN_COLOR = "#2a78d6"  # categorical slot 1
+ARTERY_COLOR = "#e34948"
+VEIN_COLOR = "#2a78d6"
 INK = "#333333"
 MUTED = "#767676"
 TISSUE_COLOR = "#d9d9d9"  # tissue that the plexus has not reached yet
@@ -176,7 +176,10 @@ def growth_frames(
     """Frames of a model specification: the eye before the first step, then every
     ``steps_per_frame`` steps and when development is complete (or ``max_steps`` are
     taken)."""
-    sim = simulation.build_vasculature_simulation(spec_path, seed=seed)
+    # the vessels of a frame are computed when the frame asks for them, and at no other step
+    sim = simulation.build_vasculature_simulation(
+        spec_path, seed=seed, overrides=simulation.FINISHED_EYE_ONLY
+    )
     vasculature = simulation.get_vasculature(sim)
 
     def frame() -> Image.Image:
@@ -234,7 +237,7 @@ def write_gif(frames: list[Image.Image], path: str | Path, fps: int = 12) -> Non
 @click.option(
     "--steps",
     default=None,
-    type=int,
+    type=click.IntRange(min=0),
     help="Simulation steps.  [default: until development is complete]",
 )
 @click.option(
@@ -244,18 +247,31 @@ def write_gif(frames: list[Image.Image], path: str | Path, fps: int = 12) -> Non
     type=click.IntRange(min=1),
     help="Time steps per GIF frame.",
 )
-@click.option("--fps", default=12, show_default=True, help="GIF frames per second.")
-@click.option("--size", default=640, show_default=True, help="Frame size in pixels.")
+@click.option(
+    "--fps",
+    default=12,
+    show_default=True,
+    type=click.IntRange(min=1, max=100),
+    help="GIF frames per second.",
+)
+@click.option(
+    "--size",
+    default=640,
+    show_default=True,
+    type=click.IntRange(min=64),
+    help="Frame size in pixels.",
+)
 @click.option(
     "--seed",
     default=None,
-    type=int,
+    type=click.IntRange(min=0),
     help="Random seed of the eye.  [default: that of MODEL_SPEC]",
 )
 @click.option(
     "--view-mm",
     default=DEFAULT_VIEW_MM,
     show_default=True,
+    type=click.FloatRange(min=0.0, min_open=True),
     help="Half the side of the view in mm.",
 )
 def main(
@@ -269,6 +285,10 @@ def main(
     view_mm: float,
 ) -> None:
     """Animate vessel formation for MODEL_SPEC (the default model if left out) as a GIF."""
+    if Path(output).suffix.lower() != ".gif":
+        raise click.UsageError(
+            f"The animation is a GIF: give a name that ends in .gif, not {output}."
+        )
     spec_path = Path(model_spec) if model_spec else simulation.DEFAULT_SPEC
     frames = growth_frames(spec_path, seed, steps_per_frame, steps, size, view_mm)
     write_gif(frames, output, fps)

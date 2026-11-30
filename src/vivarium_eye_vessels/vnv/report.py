@@ -2,6 +2,7 @@
 
     vnv_report                                   # the default model, eight seeds
     vnv_report MODEL_SPEC --seeds 101,102,103,104,105,106,107,108 --output-dir out/run
+    vnv_report --seeds thirty --output-dir out/thirty      # the thirty of the documents
     vnv_report --network eye_a.parquet --network eye_b.parquet --output-dir out/eyes
 
 or, from Python::
@@ -17,7 +18,8 @@ the anatomy scorecard (:mod:`~vivarium_eye_vessels.vnv.anatomy`), drawn through 
 observation model in the frame of a different real photograph and measured as an image
 (:mod:`~vivarium_eye_vessels.vnv.structure`). The directory that is written holds:
 
-- ``summary.md``: what was evaluated and what stands out;
+- ``summary.md``: what was evaluated, how the eyes that were drawn compare with the
+  eyes of the model in their caliber trait, and what stands out;
 - ``anatomy_summary.csv``: per quantity, the mean over the networks and its standard
   error against target and tolerance, with the source of the target;
 - ``structure_summary.csv``: per statistic, the mean over the networks and its standard
@@ -40,12 +42,16 @@ until its table is clean has been fitted to the table.
 Standard deviations use ddof = 1 throughout; the standard error of a mean over n
 networks is the standard deviation over the square root of n. The default is eight
 seeds: the mean of fewer does not separate a defect of the model from the luck of a
-seed.
+seed. Eight eyes are still a draw: the default seeds happen to differ in caliber
+1.5 times as much as eyes of the model do, so their drawings differ more in their
+amount of vessel, and the summary says how wide the draw of an evaluation is.
+``THIRTY_SEEDS`` are the seeds of the larger evaluation in ``docs/validation.md``.
 """
 
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -55,6 +61,7 @@ import numpy as np
 import pandas as pd
 
 from vivarium_eye_vessels.retina import network as vessel_network
+from vivarium_eye_vessels.retina import plexus
 from vivarium_eye_vessels.vnv import (
     anatomy,
     contact_sheet,
@@ -65,6 +72,16 @@ from vivarium_eye_vessels.vnv import (
 )
 
 DEFAULT_SEEDS = (101, 102, 103, 104, 105, 106, 107, 108)
+# The thirty seeds of the larger evaluation in docs/validation.md, in the order in which
+# they were evaluated (the order gives every eye its frame and its labeller); the eight
+# defaults are among them. `vnv_report --seeds thirty` evaluates them.
+THIRTY_SEEDS = (
+    *(15, 123456, 11, 202, 909, 4242),
+    *DEFAULT_SEEDS,
+    *(0, 41, 42, 97, 2718, 4096, 31415, 65536, 271828, 999983, 20261128),
+    *(2147483647, 4294967295, 500, 777, 8675309),
+)
+NAMED_SEEDS = {"thirty": THIRTY_SEEDS}
 MIN_NETWORKS = 8  # fewer are evaluated, and the summary says so
 # Networks take the 15 photographs in steps of seven, which mixes right and left eyes
 # and the two kinds of labeller among the first few.
@@ -133,12 +150,7 @@ def grow(
 ) -> dict[str, pd.DataFrame]:
     """One eye per seed, grown to completion with a model specification: node tables
     by name ("seed101")."""
-    networks = {}
-    for seed in seeds:
-        sim = simulation.build_vasculature_simulation(spec_path, seed=int(seed))
-        simulation.run_development(sim)
-        networks[f"seed{int(seed)}"] = simulation.get_vessel_nodes(sim)
-    return networks
+    return {f"seed{int(seed)}": simulation.grow_eye(spec_path, int(seed)) for seed in seeds}
 
 
 def frames_for(count: int) -> list[str]:
@@ -161,6 +173,42 @@ def held_out_counts() -> list[int]:
         )
         for frame in real.frames
     ]
+
+
+def caliber_draw(networks: Mapping[str, pd.DataFrame]) -> dict[str, float] | None:
+    """How wide a draw of the caliber trait a set of networks is.
+
+    The trait of an eye is a factor on every lumen diameter
+    (``attrs["anat"]["eye"]["caliber"]``). Returned are the smallest and the largest
+    factor, the standard deviation of their logarithms (``sd_log``), that of the eyes
+    of the model (``model_sd_log``: ``eye_caliber_sd`` of the parameters the networks
+    were grown with, times the standard deviation of a normal variate cut off at
+    ``plexus.VARIATION_LIMIT``) and the ratio of the two. None for fewer than two
+    networks, and for networks that do not carry their trait or their parameters.
+    """
+    factors, spreads = [], set()
+    for nodes in networks.values():
+        eye = (nodes.attrs.get("anat") or {}).get("eye") or {}
+        grown = (nodes.attrs.get("metadata") or {}).get("plexus_parameters") or {}
+        if "caliber" not in eye or "eye_caliber_sd" not in grown:
+            return None
+        factors.append(float(eye["caliber"]))
+        spreads.add(float(grown["eye_caliber_sd"]))
+    if len(factors) < 2 or len(spreads) != 1:
+        return None
+    limit = plexus.VARIATION_LIMIT
+    tail = 0.5 * math.erfc(limit / math.sqrt(2.0))
+    density = math.exp(-0.5 * limit**2) / math.sqrt(2.0 * math.pi)
+    cut_off_sd = math.sqrt(1.0 - 2.0 * limit * density - 2.0 * tail + 2.0 * limit**2 * tail)
+    model = spreads.pop() * cut_off_sd
+    drawn = float(np.std(np.log(factors), ddof=1))
+    return {
+        "smallest": min(factors),
+        "largest": max(factors),
+        "sd_log": drawn,
+        "model_sd_log": model,
+        "ratio": drawn / model if model > 0 else float("nan"),
+    }
 
 
 # ----------------------------------------------------------------------------
@@ -315,6 +363,17 @@ def summary_markdown(evaluation: Evaluation) -> str:
         "anatomy fixes are in disc-fovea distances (DFD)",
         f"- package version: {vessel_network.package_version()}",
     ]
+    draw = caliber_draw(evaluation.networks)
+    if draw is not None:
+        lines.append(
+            f"- caliber trait of these eyes: factors of {draw['smallest']:.3f} to "
+            f"{draw['largest']:.3f} on every lumen diameter. The standard deviation of "
+            f"their logarithms is {draw['sd_log']:.3f}, {draw['ratio']:.1f} times that of "
+            f"the eyes of the model ({draw['model_sd_log']:.3f}); the vessel area of a "
+            "drawing goes as about the power 1.5 of the factor, so a wide draw shows "
+            "more spread between drawings, and more statistics outside the range of "
+            "real eyes, than the model has, and a narrow one less"
+        )
     if counts["networks"] < MIN_NETWORKS:
         lines.append(
             f"- fewer than {MIN_NETWORKS} networks: the means below do not separate a "
@@ -444,8 +503,9 @@ def write_report(evaluation: Evaluation, output_directory: str | Path) -> Path:
         "um_per_native_px": observation.UM_PER_NATIVE_PX,
         "scale_relative_uncertainty": observation.SCALE_RELATIVE_UNCERTAINTY,
         "observation_parameters": observation.resolve_params(),
-        "field_of_view": observation.field_source(),
+        "field_of_view": observation.DEFAULT_FIELD,
         "package_version": vessel_network.package_version(),
+        "caliber_draw": caliber_draw(evaluation.networks),
         "counts": evaluation.counts(),
         "caveat": CAVEAT,
     }
@@ -467,8 +527,10 @@ def evaluate(
 
     Grows one eye per seed with the specification, or takes ``networks`` (node tables
     by name) instead; measures them (:func:`measure`) and writes ``output_directory``
-    (:func:`write_report`).
+    (:func:`write_report`). An unknown frame is refused before an eye is grown.
     """
+    for frame in frames or ():
+        observation.frame_info(frame)
     if networks is None:
         networks = grow(spec_path, seeds)
         model = f"{Path(spec_path).name}, seeds {', '.join(str(int(seed)) for seed in seeds)}"
@@ -488,7 +550,8 @@ def evaluate(
     "--seeds",
     default=",".join(str(seed) for seed in DEFAULT_SEEDS),
     show_default=True,
-    help="Comma-separated seeds, one eye each.",
+    help='Comma-separated seeds, one eye each, or "thirty" for the thirty seeds of the '
+    "larger evaluation in docs/validation.md.",
 )
 @click.option(
     "--network",
@@ -519,19 +582,21 @@ def main(
     realism, and no single score is to be optimised.
     """
     frame_list = [frame.strip() for frame in frames.split(",")] if frames else None
-    if network_paths:
-        networks = {
-            Path(path).name.split(".")[0]: vessel_network.load_network(path)
-            for path in network_paths
-        }
-        evaluation = evaluate(output_dir, networks=networks, frames=frame_list)
-    else:
-        evaluation = evaluate(
-            output_dir,
-            spec_path=model_spec or simulation.DEFAULT_SPEC,
-            seeds=[int(seed) for seed in seeds.split(",")],
-            frames=frame_list,
-        )
+    try:
+        if network_paths:
+            evaluation = evaluate(
+                output_dir, networks=_named_tables(network_paths), frames=frame_list
+            )
+        else:
+            named = NAMED_SEEDS.get(seeds.strip().lower())
+            evaluation = evaluate(
+                output_dir,
+                spec_path=model_spec or simulation.DEFAULT_SPEC,
+                seeds=simulation.seed_list(seeds) if named is None else named,
+                frames=frame_list,
+            )
+    except ValueError as error:
+        raise click.UsageError(str(error)) from None
     counts = evaluation.counts()
     click.echo(
         f"{counts['networks']} networks: {counts['anatomy_beyond_one_tolerance']} of "
@@ -540,6 +605,27 @@ def main(
         f"{counts['statistics']} image statistics outside the range of real eyes. "
         f"Wrote {Path(output_dir) / 'summary.md'}"
     )
+
+
+def _named_tables(paths: Sequence[str]) -> dict[str, pd.DataFrame]:
+    """Node tables by the name of their file. Two files of one name, and a table that
+    has lost its description, are refused: the first would be evaluated as one
+    network, and the second has no landmarks to be read by."""
+    networks: dict[str, pd.DataFrame] = {}
+    for path in paths:
+        name = Path(path).name.split(".")[0]
+        if name in networks:
+            raise ValueError(
+                f"Two node tables are called {name}: a network is named after its file, "
+                "so give the files different names."
+            )
+        networks[name] = vessel_network.load_network(path)
+        if not networks[name].attrs.get("anat"):
+            raise ValueError(
+                f"{path} has no landmarks: the description that save_network writes "
+                f"beside a table ({name}.json) is missing."
+            )
+    return networks
 
 
 if __name__ == "__main__":

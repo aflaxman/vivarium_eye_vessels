@@ -28,7 +28,10 @@ panel rather than to a score:
 
 ``data/`` holds what was measured once on the 15 healthy HRF eyes: the frame of every
 photograph and the hand of its labellers, the anatomy targets and the image statistics.
-A model is therefore drawn and evaluated without downloading anything; the reference
-data is fetched only to show real masks beside simulated eyes and to derive those
-measurements again.
+A model is therefore drawn and evaluated without downloading anything; the vessel masks
+and the artery/vein labels are fetched only to show real eyes beside simulated ones and
+to derive those measurements again. The field of view of a photograph is the analytic
+form of the dataset's mask, which the packaged frames give; the dataset's own masks are
+used only where they are asked for, and are fetched by
+``reference_data.fetch_hrf_fov_masks``.
 """

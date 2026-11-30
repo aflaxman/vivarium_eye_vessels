@@ -131,7 +131,7 @@ scorecard, misses included, is in validation.md.
 | Central retinal artery | 163 ± 17 um in 24 healthy young men, computed from flow and velocity (Dorner et al. 2002) | the artery law continued beyond its trunk anchor | 159 um for the whole arterial flow of an eye of average caliber; the widest arterial segment that is drawn, on the nerve head, is 130 um in the default eye |
 | Vessels near the disc | measurable arteries 39 to 134 um, veins 64 to 177 um (Riva et al. 1985); HRF labels: widest artery 118 ± 16 um, widest vein 154 ± 18 um | the same anchors and traits | 121 and 148 um |
 | Temporal arcades | HRF labels: the arcade vein passes 0.96 ± 0.17 DFD above and 0.85 ± 0.18 DFD below the disc-fovea axis at the fovea | grown: the plexus goes round a prescribed late field | 0.91 and 0.83 DFD |
-| Nasal vessels | run out from the disc nearly radially, without an arcade. HRF labels: vessels nasal of the disc lie 18.7 ± 5.1 degrees off the radius from the disc ([4.9](#49-what-the-rules-of-the-nerve-head-the-template-and-the-demand-were-set-against)) | a template: nasal of the disc a channel along the radius conducts better than one across it (`fibre_gain`); the vessels are grown | 15.2 ± 2.1 degrees on drawings of six eyes (4.9); not in the scorecard |
+| Nasal vessels | run out from the disc nearly radially, without an arcade. HRF labels: vessels nasal of the disc lie 18.7 ± 5.1 degrees off the radius from the disc ([4.9](#49-what-the-rules-of-the-nerve-head-the-template-and-the-demand-were-set-against)) | a template: nasal of the disc a channel along the radius conducts better than one across it (`fibre_gain`); the vessels are grown | 15.2 ± 2.1 degrees on drawings of six eyes (4.9); not in the scorecard. Their trunks are a fifth to a quarter thinner than real ones ([section 10](#10-known-differences-from-real-eyes), item 11) |
 | Temporal raphe | the raphe makes 170.3 ± 3.6 degrees with the line from the fovea to the disc (Huang et al. 2014); HRF labels: no vessel wider than 40 um crosses it in any of the 15 eyes | prescribed: a watershed line per system, displaced from the horizontal meridian; grown: what crosses it | a vessel over 40 um crosses it in none of the 8 eyes and in 4 of 30; 3.8 labelled vessels cross it in all (HRF 2.4 ± 1.5) |
 | Arteries and veins | HRF labels: arteries are 0.50 ± 0.02 of the labelled length; around the disc 0.77 ± 0.12 of neighbouring trunks are of the other type | grown: both systems drain the same tissue and avoid each other | 0.50; 0.92 |
 | No artery crosses an artery, no vein a vein | anatomy | by construction: the mesh is planar and a system uses an edge at most once | 0 same-type crossings in every eye |
@@ -148,8 +148,10 @@ Four remarks on this table.
   for every eye before it had traits; that had been set so that the nearest vessel which a
   fundus label shows lies where it does in the HRF masks (now 0.107 DFD against 0.105 ± 0.020),
   not to the size of the zone of angiography.
-- Trunk calibers are right because the caliber law is anchored on them, and the junction
-  exponents are wrong for the same reason: one power law per system cannot meet both.
+- The calibers of the widest trunks at the disc are right because the caliber law is anchored
+  on them, and the junction exponents are wrong for the same reason: one power law per system
+  cannot meet both. The trunks of the nasal side are not right: they are a fifth to a quarter
+  thinner than real ones ([section 10](#10-known-differences-from-real-eyes), item 11).
 - The cup of the model is a region of a flat disc: the larger planned vessels go round it, and
   the model of the labeller loses vessels in it (validation.md, section 2.3). The nerve head of
   the model has no depth.
@@ -1037,8 +1039,10 @@ human has graded these images (validation.md, section 4.2). In the fourth panel 
 of drawings of this model said "simulated". That panel saw the eyes as they were before the
 spread of their calibers was calibrated (5.2): the same eyes, with calibers that differ more
 from eye to eye. No panel has judged the eyes as they are now. Items 1 to 6 are what the judges
-of that panel named, most damaging first; the others come from the scorecards and, items 8
-and 9, from counts on the node tables.
+of that panel named, most damaging first; items 7 and 10 come from the scorecards and items 8
+and 9 from counts on the node tables. Item 11 was named by no judge and puts no quantity of a
+scorecard outside its tolerance or its range: it was read on the node tables and on the labels
+of the real eyes, across a line that the scorecard does not have (validation.md, section 3.6).
 
 1. **The optic disc.** All trunks of a system meet in one point as straight spokes, a star of
    14 to 20 rays on a drawing, or two of them leave it as one smooth bar. Real discs show a
@@ -1100,6 +1104,20 @@ and 9, from counts on the node tables.
 10. **Wide vessels are smoother than real labels** at the 0.1 mm scale (arc over chord 1.004
     against 1.011). Part of the difference is the sideways wander of a hand-drawn stroke in the
     real labels, which is not a property of a vessel.
+11. **Thin trunks nasal of the disc.** As many labelled vessels run to the nasal side as in a
+    real eye, but they are nearly alike in caliber where about three of a real eye's are trunks.
+    Across a line 0.3 DFD nasal of the disc centre, at right angles to the disc-fovea axis and
+    within 0.65 DFD of it, the widest artery is 73 ± 6 um in the node tables of the 30 eyes of
+    the evaluation against 96 ± 12 um in the labels of the 15 real eyes, the widest vein
+    85 ± 9 um against 113 ± 16 um, and 1.0 vessels are wider than 83 um against 3.0; on other
+    lines there the widest artery and vein are a fifth to a quarter thinner than real ones. The
+    model of the labeller does not make the difference, and no scorecard shows it:
+    `layout_correlation` is inside the real range although the map of wide vessels behind it
+    holds, on drawings, 0.28 of the real density there. In the model these trunks widen with the
+    demand of the peripheral retina, and its retina is a disc of 804 mm^2 where a real one has
+    1,204 ± 184 mm^2 (Panda-Jonas et al. 1994): with that area, and the trunks at the disc held
+    at their calibers, the same seeds have 81 and 93 um, a third and a quarter of the way. What
+    gathers the nasal flow of a real eye into trunks was not found (validation.md, section 3.6).
 
 Taken over the eight seeds of the report (101 to 108), and over thirty seeds that include them,
 the mean of every one of the 31 image statistics lies inside the range of the 15 real eyes.
@@ -1166,6 +1184,7 @@ Only sources whose statements were checked against the publication or its abstra
 - Lavia C et al. 2019. Retina 39:247-58. doi:10.1097/IAE.0000000000002413
 - Leung H et al. 2003. Invest Ophthalmol Vis Sci 44:2900-4. doi:10.1167/iovs.02-1114
 - Luo T et al. 2017. Invest Ophthalmol Vis Sci 58:2685-94. doi:10.1167/iovs.17-21653
+- Panda-Jonas S et al. 1994. Ophthalmology 101:519-23. doi:10.1016/s0161-6420(94)31305-4
 - Provis JM et al. 1997. Exp Eye Res 65:555-68. doi:10.1006/exer.1997.0365
 - Provis JM. 2001. Prog Retin Eye Res 20:799-821. doi:10.1016/s1350-9462(01)00012-x
 - Provis JM, Hendrickson AE. 2008. Arch Ophthalmol 126:507-11. doi:10.1001/archopht.126.4.507

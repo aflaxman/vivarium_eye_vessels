@@ -191,10 +191,10 @@ How realistic is it?
 
 The simulated eyes have the plan of a healthy posterior pole (optic disc and fovea in place, two
 temporal arcades round a vessel-free centre, alternating arterioles and venules, trunk calibers
-that are right in the mean and differ from eye to eye, those of the arterioles about two
-thirds as much as in real eyes and those of the venules four fifths as much or more) and,
-drawn the way an expert labels a photograph, they agree with 15 real eyes on most of what was
-measured. With the eight seeds of the report (101 to 108), 32 of 49 anatomical
+that are right in the mean, the nasal trunks excepted, and differ from eye to eye, those of the
+arterioles about two thirds as much as in real eyes and those of the venules four fifths as much
+or more) and, drawn the way an expert labels a photograph, they agree with 15 real eyes on most
+of what was measured. With the eight seeds of the report (101 to 108), 32 of 49 anatomical
 quantities lie within one tolerance of their target in the mean and 4 lie more than two
 tolerances away (32 and 4 with thirty seeds, the eight among them), and the mean of every one
 of the 31 image statistics lies inside the range of the real eyes. These counts depend on the

@@ -135,6 +135,14 @@
      and on 3.6 with thirty; a real eye held out on 3.7. The two
      earlier states of the model were evaluated again in the same way
      (section 3.8)
+   - **A difference that no scorecard shows** (``docs/model.md``,
+     section 10; ``docs/validation.md``, section 3.6). The trunks that
+     run nasally from the disc are a fifth to a quarter thinner than in
+     the real labels: across a line 0.3 DFD nasal of the disc centre the
+     widest artery is 73 um against 96 um and the widest vein 85 um
+     against 113 um, in the node tables of the thirty eyes and in the
+     labels of the 15 real eyes. No quantity of a scorecard is outside
+     its tolerance or its range for it. The model is not changed
    - **Not changed.** Whether an edge of exactly 0.2 mm is cut into
      four or five pieces still hangs on the last binary digit of its
      length, so the number of nodes of an eye can differ by a few

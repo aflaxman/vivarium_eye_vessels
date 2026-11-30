@@ -6,7 +6,8 @@ to repeat them. The model itself is described in [model.md](model.md).
 **The result in five sentences.** The default model grows a complete, valid pair of trees on
 every seed tried (30 of 30), with the gross plan of a healthy posterior pole: disc and fovea in
 place, two temporal arcades, a vessel-free centre, alternating arterioles and venules, trunk
-calibers as in real eyes in the mean, and eyes that differ from each other, in the median of
+calibers as in real eyes in the mean, the nasal trunks excepted, which are a fifth to a quarter
+too thin (section 3.6), and eyes that differ from each other, in the median of
 what was measured, about 0.9 times as much as real eyes do. Of 49 anatomical quantities, 32
 lie within one tolerance of their target (for most, the standard deviation between real eyes)
 and 4 lie more than two away, three of them about junctions and one about the macula, in the
@@ -850,6 +851,115 @@ calibrated a single eye had 6.5 and 4.3 statistics outside (section 3.7).
 | `branch_tortuosity_median` | course | ratio | 1.017 ± 0.0041 | 1.011 to 1.026 | 1.017 ± 0.00082 | 1.014 to 1.021 | +0.14 | yes | 0 of 8 | +0.05 | 0 of 30 |
 | `hairpin_share` | course | share of branches | 0.002626 ± 0.0027 | 0 to 0.009009 | 0.0008499 ± 0.00042 | 0 to 0.002445 | -0.65 | yes | 0 of 8 | -0.56 | 0 of 30 |
 
+**What neither scorecard shows: the trunks nasal of the disc.** `layout_correlation` is inside
+the real range (0.77 ± 0.05 in the 30 drawings of section 3.4 against 0.75 ± 0.09), and the map
+that it is computed from still differs from the map of the real eyes by region. The map holds
+the label into which a square of 4 working pixels fits (`structure.LAYOUT_OPENING_PX`): a vessel
+at least 83 um wide where it runs along the rows or the columns of the image, and up to 118 um
+wide where it runs obliquely. In its three columns nasal of the disc, 0.3 to 0.5 DFD nasal of
+the disc centre, the 30 drawings hold 1.4 ± 1.3 % of the imaged area and the 15 real masks
+5.0 ± 1.9 %: 0.28 of the real density, and 23 of the 30 drawings hold less than any real mask.
+At its temporal end, from 1.3 DFD temporal of the fovea, the drawings hold 0.26 of the real
+density, and between the two ends 0.96. A correlation over the whole map does not show that:
+over the 30 eyes the statistic does not go with what the map holds nasally (r = -0.11). The
+ratio is that of a threshold. Of all label, the nasal columns of the drawings hold 0.93 of what
+those of the real masks hold; of label into which a square of 3 pixels fits (62 um), 0.87; of
+label into which one of 5 fits (104 um), 0.12. The vessels are there, and thinner.
+
+The calibers were read where no drawing comes in: on the 30 node tables with the functions by
+which the anatomy scorecard reads a network (labelled vessels, label widths, strokes of one type
+that overlap as one: `anatomy.line_crossings`, `anatomy.overlapping_as_one`), and on the labels
+of the 15 real eyes with the one by which it reads a label (`anatomy.tree_crossings`; section
+3.1), across a line that is not one of its stations. The line lies 0.3 DFD nasal of the disc
+centre, at right angles to the disc-fovea axis, and is read to 0.65 DFD on either side of the
+axis; every one of the 15 photographs images that stretch. Calibers in um carry the 5 % of the
+image scale; the ratios of the fifth row do not.
+
+| Across that line, per eye | 30 node tables | Labels of the 15 real eyes |
+|---|---|---|
+| Labelled vessels | 10.1 ± 1.9 | 10.1 ± 1.3 |
+| of them wider than 52 um; than 83 um; than 104 um | 6.8; 1.0; 0.03 | 5.7; 3.0; 1.6 |
+| Widest artery, um | 73 ± 6 (64 to 84) | 96 ± 12 (74 to 112) |
+| Widest vein, um | 85 ± 9 (68 to 105) | 113 ± 16 (78 to 146) |
+| Widest artery; widest vein, over the widest of its kind that the eye has on the scorecard's circle round the disc | 0.61 ± 0.04; 0.57 ± 0.04 | 0.81 ± 0.08; 0.74 ± 0.11 |
+| Vessels wider than 83 um that cross within 0.15 DFD of the axis; further from it | 0.3; 0.7 | 0.3; 2.7 |
+
+As many labelled vessels run to the nasal side as in a real eye, and they are nearly alike in
+caliber where about three of a real eye's are trunks. Twelve of the 15 real eyes have a nasal
+artery wider than that of any of the 30 simulated eyes, and eleven a wider vein. The real trunks
+cross the line more than 0.15 DFD above or below the axis; nearer to it the node tables and the
+labels have as many wide vessels. On eight lines 0.2 to 0.6 DFD nasal of the disc centre the
+widest artery of the node tables is 0.74 to 0.82 of that of the labels and the widest vein 0.74
+to 0.83, 0.78 in the mean of the eight for both, as the functions read the two sides; the line
+of the table is among those on which they differ most, and the rim of the field cuts the lines
+beyond it in one to four of the photographs.
+
+Three things about these readings. First, in two labels the functions read the patch in which an
+artery and a vein cross where the line crosses a vessel beside it: the widest artery of mask 12
+reads 139 um where the artery is 96 um wide, and the widest vein of mask 06 reads 123 um where
+the vein is 105 um wide. The table has the two as they are beside the patch (in mask 12 another
+artery, of 104 um, is then the widest on the line); as the functions read them, the real eyes
+have 98 ± 16 and 114 ± 16 um. Second, the 30 eyes drawn as artery/vein labels by the observation
+model, each in the frame that the report gives it, and read as the real labels are, have 73 ± 6
+and 86 ± 9 um, 0.1 ± 1.4 and 1.3 ± 2.8 um from their node tables: neither the drawing nor the
+reading of a label makes the difference. Third, the anatomy scorecard holds a trace of it inside
+a tolerance. Of the arteries wider than 78 um that cross the circle round the disc, 3.4 against
+4.4 with thirty seeds (section 3.5), 1.0 against 2.2 cross it on the nasal side of the disc
+centre and 2.4 against 2.2 on the temporal side; of the veins wider than 78 um, 2.5 against 2.6
+and 2.6 against 1.9.
+
+Nor does the model of the labeller make the difference in the map. With the rule of the rim or
+the rule of the cup switched off, with the labeller pooled over the masks, and with every vessel
+drawn whatever its caliber, the 30 drawings hold 1.4 to 1.7 % in the nasal columns; each eye
+drawn in each of the 15 frames, 1.3 to 2.0 % in the mean of a frame; and with the lumen of every
+vessel beyond 0.2 DFD nasal of the disc centre made a fifth wider in the node tables, the same
+drawings hold 4.6 %, 0.92 of what the real masks hold.
+
+At the temporal end of the map the calibers differ less than the map does. Across a line 1.3 DFD
+temporal of the fovea, read to 0.8 DFD on either side of the axis, the widest artery is
+67 ± 6 um against 73 ± 19 and the widest vein 74 ± 9 um against 83 ± 23, and 10.7 labelled
+vessels cross against 7.9, 0.2 of them wider than 83 um against 0.8: more vessels, and fewer
+just above the width that the map counts. That end was not examined further.
+
+**Where the thin nasal trunks come from, as far as it was followed.** A caliber of the model is
+a function of the flow of the vessel, and the flow is the demand of the tissue beyond it
+([model.md](model.md), section 5.2). The same 30 seeds were grown again with settings changed
+and read on the same line; these runs are not part of the package. A setting of the growth makes
+every seed another eye: seed by seed, the difference between such a run and the default one has
+a standard error of about 1 um for the artery and 1.5 um for the vein.
+
+| Setting | Widest nasal artery; vein, um |
+|---|---|
+| The default model | 73; 85 |
+| No template of directions nasal of the disc (`fibre_gain` 0) | 74; 86 |
+| The plexus held back more strongly and further out on the nasal side of the disc (`polar_bias_nasal` 0.85, `polar_reach_nasal` 5 mm) | 73; 85 |
+| No planned twigs to the nasal rim (`nasal_twigs` (0, 0)) | 74; 85 |
+| Nasal main branches that cross the rim 20 degrees from the pole instead of 42 (`exit_nasal` (20, 10)) | 74; 85 |
+| One vessel of each system to each pole, its division grown (`division_apart` 0, `division_fork` 0) | 73; 86 |
+| No fall of demand nasal of the disc (`nasal_fall` (2.2, 4.6, 0)) | 75; 88 |
+| Full demand in the far periphery and no fall towards it (`periphery_demand` 1); `artery_trunk` (228.8, 113), `vein_trunk` (286, 150) | 80; 93 |
+| A retina of the real area (`retina_radius` 19.6 mm); `artery_trunk` (222, 113), `vein_trunk` (277.5, 150) | 81; 93 |
+| The real area and no fall of demand at all (the three settings above); `artery_trunk` (345.1, 113), `vein_trunk` (431.4, 150) | 88; 105 |
+| Labels of the 15 real eyes | 96; 113 |
+
+Of what was tried, only the demand of the retina beyond them moves the nasal trunks. The retina
+of the model is a disc of 804 mm^2, and a real one has 1,204 ± 184 mm^2 (46 donor eyes;
+Panda-Jonas et al. 1994). With a disc of 1,207 mm^2 an eye asks for 792 mm^2 instead of 570.
+With the flows of the two trunk anchors of the caliber law raised by the same factor, so that
+the trunks at the disc keep their calibers, its widest nasal artery and vein are 81 and 93 um:
+about a third and a quarter of the way to the real ones. With no fall of demand as well, towards
+the periphery or nasal of the disc (1,230 mm^2), they are 88 and 105 um. A part of both is the
+caliber law and not the flow: raising the trunk anchors alone makes the law flatter (exponents
+of 3.90 and 3.43 in the first run and of 4.18 and 3.66 in the second, where the shipped law has
+3.69 and 3.25), and with every anchor raised alike, which keeps the exponents, the two runs have
+80 and 90 um and 85 and 101 um. The second run is no repair. It has 6.7 veins wider than 78 um
+at the disc, where the first run has 6.0, the default eyes have 5.1 and the labels 4.5; on the
+nasal line 3.8 vessels wider than 83 um and 0.9 wider than 104 um, where the labels have 3.0 and
+1.6; and a demand without the two falls, which were fitted to the vessel density of the labels
+(model.md, sections 4.2 and 4.9). Whether real nasal trunks are wide because the retina beyond
+them is large was not examined, and what gathers the nasal flow of a real eye into about three
+trunks, where the model shares it out among vessels of like caliber, was not found.
+
 ### 3.7 The spread between eyes
 
 With the engine that the package held before this one, the simulated eyes were more alike than
@@ -1655,6 +1765,10 @@ the model from the luck of a seed.
 From Python: `vnv.anatomy.anatomy_card(nodes)` and `anatomy.scorecard(card)` for one eye;
 `vnv.structure.rendered_image(nodes, frame, seed)`, `structure.image_statistics(image)` and
 `structure.z_table(values)`; `anatomy.targets()` lists every target with its source and choice.
+A line that is not a station of the scorecard, as the one of section 3.6, is read with
+`anatomy.read_network`, `anatomy.line_crossings` and `anatomy.overlapping_as_one` on a node
+table and with `anatomy.hrf_labels`, `anatomy.tree_labels` and `anatomy.tree_crossings` on the
+labels of a photograph.
 
 ### 6.2 Pictures
 
@@ -1802,5 +1916,6 @@ Only sources whose statements were checked against the publication or its abstra
 - Jonas RA et al. 2015a. PLoS One 10(9):e0138701. doi:10.1371/journal.pone.0138701
 - Jonas RA et al. 2015b. PLoS One 10(11):e0141771. doi:10.1371/journal.pone.0141771
 - Luo T et al. 2017. Invest Ophthalmol Vis Sci 58:2685-94. doi:10.1167/iovs.17-21653
+- Panda-Jonas S et al. 1994. Ophthalmology 101:519-23. doi:10.1016/s0161-6420(94)31305-4
 - Riva CE et al. 1985. Invest Ophthalmol Vis Sci 26:1124-32.
 - Stanton AV et al. 1995. J Hypertens 13:1724-8.

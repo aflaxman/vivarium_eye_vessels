@@ -1,0 +1,151 @@
+"""What setup.py declares must match what the package needs and provides.
+
+An install that lacks a dependency or a data file, or that registers a console script
+whose module cannot be imported, fails only for the person who reaches that code path;
+these tests fail for everyone instead.
+"""
+
+import ast
+import importlib
+import re
+import runpy
+import sys
+from fnmatch import fnmatch
+from pathlib import Path
+from typing import Dict, Iterable, List, Set
+
+import pytest
+from click.testing import CliRunner
+
+import vivarium_eye_vessels
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+PACKAGE = Path(vivarium_eye_vessels.__file__).parent
+# The package as the repository holds it, which an installed copy is built from.
+SOURCE = REPOSITORY / "src" / "vivarium_eye_vessels"
+
+# setup.py calls setup() only when run as a script: this reads its constants.
+SETUP = runpy.run_path(str(REPOSITORY / "setup.py"), run_name="setup_constants")
+
+# Import names that differ from the name of the distribution providing them.
+DISTRIBUTION_OF = {"PIL": "pillow", "skimage": "scikit-image", "yaml": "pyyaml"}
+
+# Directories of the package whose files are read at run time and are not Python modules.
+DATA_DIRECTORIES = ["model_specifications", "vnv/data"]
+
+
+def normalized(distribution: str) -> str:
+    return distribution.lower().replace("_", "-")
+
+
+def distribution_names(requirements: Iterable[str]) -> Set[str]:
+    """Requirement strings such as 'vivarium>=4.1.0' reduced to distribution names."""
+    return {
+        normalized(re.split(r"[\s<>=!~\[;]", requirement, maxsplit=1)[0])
+        for requirement in requirements
+    }
+
+
+def third_party_imports(source_file: Path) -> Set[str]:
+    """Distributions a module imports, at any nesting level."""
+    modules: Set[str] = set()
+    for node in ast.walk(ast.parse(source_file.read_text())):
+        if isinstance(node, ast.Import):
+            modules.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            modules.add(node.module.split(".")[0])
+    modules -= set(sys.stdlib_module_names) | {"vivarium_eye_vessels"}
+    return {normalized(DISTRIBUTION_OF.get(module, module)) for module in modules}
+
+
+def data_files(directory: str) -> List[Path]:
+    """The files of a directory of the package source, at any depth, that are not Python's."""
+    return sorted(
+        path
+        for path in (SOURCE / directory).rglob("*")
+        if path.is_file() and path.suffix not in (".py", ".pyc")
+    )
+
+
+def in_source_distribution(path: Path) -> bool:
+    """Whether MANIFEST.in puts a file of the repository into the sdist."""
+    relative = path.relative_to(REPOSITORY).as_posix()
+    included = False
+    for line in (REPOSITORY / "MANIFEST.in").read_text().splitlines():
+        command, *arguments = line.split("#")[0].split() or [""]
+        if command == "include":
+            included |= any(fnmatch(relative, pattern) for pattern in arguments)
+        elif command == "recursive-include":
+            within = relative.startswith(f"{arguments[0]}/")
+            included |= within and any(fnmatch(path.name, name) for name in arguments[1:])
+        elif command == "prune":
+            included &= not relative.startswith(f"{arguments[0]}/")
+        elif command == "global-exclude":
+            included &= not any(fnmatch(path.name, name) for name in arguments)
+        elif command:
+            raise NotImplementedError(f"MANIFEST.in command this test cannot follow: {line}")
+    return included
+
+
+def in_wheel(path: Path) -> bool:
+    """Whether setup.py lists a file of the package source as data of the package that
+    holds it."""
+    package = ".".join(path.parent.relative_to(SOURCE.parent).parts)
+    return any(fnmatch(path.name, name) for name in SETUP["PACKAGE_DATA"].get(package, []))
+
+
+def test_every_import_is_a_declared_dependency() -> None:
+    declared = distribution_names(SETUP["INSTALL_REQUIREMENTS"])
+    undeclared: Dict[str, List[str]] = {}
+    for source_file in sorted(PACKAGE.rglob("*.py")):
+        missing = third_party_imports(source_file) - declared
+        if missing:
+            undeclared[source_file.relative_to(PACKAGE).as_posix()] = sorted(missing)
+
+    assert not undeclared, (
+        f"imports that setup.py does not declare: {undeclared}. "
+        "Add them to INSTALL_REQUIREMENTS."
+    )
+
+
+@pytest.mark.parametrize("directory", DATA_DIRECTORIES)
+def test_every_data_file_is_packaged(directory: str) -> None:
+    files = {path.relative_to(SOURCE).as_posix(): path for path in data_files(directory)}
+    assert files, f"{directory} holds no data file"
+    left_out = {
+        name: [
+            where
+            for where, packaged in (("sdist", in_source_distribution), ("wheel", in_wheel))
+            if not packaged(path)
+        ]
+        for name, path in files.items()
+    }
+    left_out = {name: where for name, where in left_out.items() if where}
+    assert not left_out, (
+        f"data files that are not packaged: {left_out}. The sdist takes what MANIFEST.in "
+        "includes, the wheel what PACKAGE_DATA in setup.py lists."
+    )
+    # the package under test, which may be an installed copy, has them too
+    absent = [name for name in files if not (PACKAGE / name).is_file()]
+    assert not absent, f"data files that the package under test lacks: {absent}"
+
+
+def test_the_checks_tell_a_packaged_file_from_one_that_is_not() -> None:
+    assert in_source_distribution(REPOSITORY / "python_versions.json")
+    assert in_source_distribution(SOURCE / "vnv" / "data" / "new_reference.json")
+    assert not in_source_distribution(SOURCE / "vnv" / "data" / "measurements.npz")
+    assert not in_source_distribution(REPOSITORY / "docs" / "vnv" / "contact_sheet.json")
+    assert in_wheel(SOURCE / "vnv" / "data" / "new_reference.json")
+    assert not in_wheel(SOURCE / "vnv" / "data" / "measurements.npz")
+    assert not in_wheel(SOURCE / "vnv" / "new_reference.json")
+
+
+@pytest.mark.parametrize("script", sorted(SETUP["CONSOLE_SCRIPTS"]))
+def test_console_script_starts(script: str) -> None:
+    module_name, _, attribute = SETUP["CONSOLE_SCRIPTS"][script].partition(":")
+    command = getattr(importlib.import_module(module_name), attribute)
+
+    result = CliRunner().invoke(command, ["--help"])
+
+    assert result.exit_code == 0, result.output
+    assert "Usage:" in result.output

@@ -1,11 +1,16 @@
 *.csv.bz2
 *.npz
 
-# Calibration sweep outputs (scripts/sweep)
-sweep_out/
+# What vnv_report and vnv_blind_panel write where they are run unless told otherwise
+vnv_report/
+blind_panel/
+blind_panel_key/
 
-# Registration-gated OCTA data (extract under the cache directory instead)
-ROSE.zip
+# The results directory of the README's `simulate run ... -o results`
+/results/
+
+# Pictures saved from the viewer (key S) in a run without a results directory
+retina_seed*_step*.png
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

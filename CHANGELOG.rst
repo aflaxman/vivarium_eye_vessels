@@ -1,3 +1,410 @@
+**Unreleased**
+
+ - Corrections to the model and to its validation: the end of
+   development no longer cuts veins, the real eyes are measured as the
+   networks are, and a command gives the same numbers on every machine
+
+   - **The end of development** (``retina/plexus.py``). A venous vessel
+     that still shared a plexus edge with an arterial vessel when
+     development ended was cut back to capillary level with everything
+     it drained. In about one default eye in a hundred (11 of 1,000
+     seeds screened; seed 30086 is one) the edge lies on the nerve
+     head, where a planned vessel cannot leave it: the eye lost 10 to
+     48 % of its venous tree, in most cases a temporal arcade, and
+     nothing said so. Now and then it is a thin vessel elsewhere, and
+     the eye lost a twig (one of the 120 eyes of the calibration). Such
+     a vessel now stays where it is. ``shared_edges_left`` in the state
+     and in the description counts the edges (``shared_edges_cut`` is
+     gone) and the simulation warns when it is not 0. Where the closing
+     step moves a vein out of such an edge, the venous pressure of the
+     state is the one of the rules of development again; it had been
+     left as the resistance of that step made it. The vessels of every
+     eye in which no vein had been cut are unchanged to the last digit,
+     trees, flows and node table: the 30 eyes of the evaluation, the
+     eyes of the figures and the eight eyes of the fourth panel among
+     them. Of the state of such an eye only that venous pressure
+     differs, and only where the step moved a vein: in one of the
+     thirty (seed 103) and in none of the panel. In all else the engine
+     is still the judged prototype in every number for such eyes (five
+     comparison runs, no difference)
+   - **Targets from the real labels** (``vnv/anatomy.py``). Four things
+     were measured on the labels otherwise than on a network. A vessel
+     that the artery/vein label leaves unassigned was counted as an
+     artery and as a vein; it is now a vessel of the tree whose colour
+     it joins, and half of each where the label does not say. The width
+     of a labelled vessel was twice the distance transform, a lattice of
+     values that never put a brush of exactly 6 or 10 px above the limit
+     of its class; it is now the area of the stroke over its length, and
+     where a circle or a station lies on more than one vessel (a branch
+     that leaves its vessel along the curve, a junction) the width of
+     the widest of them. A vessel was counted once for every run of a
+     curve on it, and so twice where a pixel of background splits the
+     run on a thin vein that is crossed at a shallow angle; runs on one
+     pass of a vessel that are no more than 2 px apart are now one
+     crossing. And the spacing of arteries and veins counted unassigned
+     centreline as artery, at no distance from itself. Two dozen targets
+     moved, by up to 0.6 tolerances: 11.2 arteries and 10.2 veins at the
+     disc (11.7 and 11.0), 6.8 arteries wider than 52 um (6.3), widest
+     artery and vein 118 +/- 16 and 154 +/- 18 um (122 +/- 23 and
+     155 +/- 15), central equivalents 162 and 241 um (163 and 242),
+     spacing 0.080 DFD (0.075), and no vessel wider than 40 um across
+     the raphe in any real eye (one in one eye). The tests now draw
+     unassigned vessels, vessels beside every class limit, twigs that
+     leave a trunk at the circle and thin vessels that cross it at a
+     shallow angle. What the reading still cannot tell is listed with
+     it (``docs/validation.md``, section 3.1)
+   - **The calibration of the caliber spread, read again**
+     (``docs/validation.md``, section 3.7). The drawings of its two
+     sets of 60 eyes were measured again with these corrections. The
+     vessel area, on which ``eye_caliber_sd`` was calibrated, reads as
+     it did: 0.95 and 0.97 times the spread of the real masks at 0.055,
+     1.14 times in both sets at 0.07. The trunks read otherwise. The
+     central arteriolar equivalent of the drawings differs 0.64 and
+     0.65 times as much as that of the real labels and the venular one
+     0.80 and 0.85 times, where the first reading had the venular
+     trunks at 0.9 of the real spread and the arteriolar ones at 0.6;
+     their ratio differs 1.00 and 1.10 times as much (0.92 and 1.10 by
+     the first reading)
+   - **One field of view** (``vnv/observation.py``). The field was the
+     dataset's mask where that happened to be cached and its analytic
+     form elsewhere, so the same command gave other last digits on
+     another machine and the tests of the packaged references failed on
+     a cache without field masks. The analytic field is the one
+     default; the dataset's masks are used on request
+     (``field="real"``). Both reference files were derived again under
+     it and say so (``field_of_view``)
+   - **Voids** (``vnv/structure.py``). The distance from tissue to the
+     edge of the field did not see the straight cuts of the frame, so
+     the largest bare patch of 12 of the 15 real eyes was the strip
+     beside a cut. With the cuts as edges the real eyes have a largest
+     void of 0.145 +/- 0.016 DFD (0.164 +/- 0.026) and a void
+     heterogeneity of 2.80 +/- 0.12 (2.80 +/- 0.10; range 2.60 to
+     2.98), and the model is outside that range in 1 of 30 eyes (7)
+   - **The rim of the field** (``vnv/observation.py``). A vessel that
+     is not let go before the rim was still cut at the round stop, so
+     no drawing had a vessel in the orientation tab of the camera, where
+     7 of the 15 masks have one. It is drawn as far as the field
+     reaches. Of the eight drawings of the default report two gain a
+     vessel there (26 and 34 working pixels) and six gain 0 to 2 pixels;
+     with the rule as it was and the dataset's masks of the field, the
+     package still draws the pictures of the fourth panel pixel for
+     pixel
+   - **Blind panels** (``vnv/panel.py``). The tool refuses two networks
+     of one seed, with the same vessels or of the same growth (the flaw
+     of the third panel) unless ``--same-eye-twice`` is given. One
+     growth is known under any geometry, by its tissue sites and their
+     flows or by the flow at the roots of its two trees, also from saved
+     tables that do not name their seed; seeds are given for every
+     specification and have no default (the old defaults were the seeds
+     of the second panel); the key goes to ``blind_panel_key/``, away
+     from the tiles, and records the seed and the model of every tile
+     and the version of the package
+   - **Report** (``vnv/report.py``). ``--seeds thirty`` evaluates the
+     thirty seeds of ``docs/validation.md``, which were listed nowhere.
+     The summary says how wide a draw of the caliber trait its eyes
+     are: the default seeds 101 to 108 are a very wide one (1.5 times
+     the spread of the model). Two tables of one name, a table without
+     landmarks and an unknown frame are refused before an eye is grown
+   - **Specifications** (``components/vasculature.py``). A seed that is
+     not a whole number, an interval that is not one, a switch that is
+     neither true nor false, a value of the engine of another kind than
+     its default (a switch or a word for a number, a fraction for a
+     count), a list of the wrong length, an empty
+     ``geometry.couple_waves`` and a voxel block without voxels are
+     refused at setup, with the name of the entry, instead of being
+     rounded or failing during the run. A seed is the number that is
+     written when it is written in digits, up to the 4,300 digits that
+     Python converts between text and numbers; with a point or an
+     exponent (``1e30``) a seed of 2^53 or more is refused, where
+     the eye of the nearest floating-point number was grown, and so is a
+     seed too long for the names of its result files (229 digits), where
+     the run failed when it wrote them; ``geometry_interval`` 0 computes
+     the geometry at the start and at the end only, which the validation
+     commands now use when they grow eyes (``vnv_report`` takes a minute
+     and a half for eight eyes, about two before); a geometry that fails
+     before the first step ends the setup; ``retina.network.to_volume``
+     refuses a block without voxels, and a table saved under another
+     name names itself
+   - **Where the model stands** (``docs/validation.md``). With the
+     eight seeds of the report, 32 of 49 anatomical quantities within
+     one tolerance of their target and 4 beyond two (32 and 4 with
+     thirty seeds, the eight among them); the mean of all 31 image
+     statistics inside the range of the real eyes, one of them only
+     just: seeds 1 to 8 put two means outside it. A single simulated
+     eye lies outside that range on 6.1 statistics with the eight seeds
+     and on 3.6 with thirty; a real eye held out on 3.7. The two
+     earlier states of the model were evaluated again in the same way
+     (section 3.8)
+   - **A difference that no scorecard shows** (``docs/model.md``,
+     section 10; ``docs/validation.md``, section 3.6). The trunks that
+     run nasally from the disc are a fifth to a quarter thinner than in
+     the real labels: across a line 0.3 DFD nasal of the disc centre the
+     widest artery is 73 um against 96 um and the widest vein 85 um
+     against 113 um, in the node tables of the thirty eyes and in the
+     labels of the 15 real eyes. No quantity of a scorecard is outside
+     its tolerance or its range for it. The model is not changed
+   - **Not changed.** Whether an edge of exactly 0.2 mm is cut into
+     four or five pieces still hangs on the last binary digit of its
+     length, so the number of nodes of an eye can differ by a few
+     between numerical environments (by up to nine of some 60,000 in
+     two eyes whose lengths were rounded otherwise in the last binary
+     digit); a tolerance would have changed the tables of the judged
+     engine. The documents say so and no longer quote the node count
+     of a finished eye to the unit
+   - **Tests.** 575 tests (472 before). The definitions of the image
+     statistics and of the label measurements are pinned on pictures
+     built by hand, so they hold without the downloaded data
+   - **Documentation.** ``README.rst``, ``docs/model.md``,
+     ``docs/validation.md`` and ``CLAUDE.md`` are corrected where they
+     quoted these numbers: the headline counts name their seeds, ranges
+     over eyes are given as the ranges of 30 seeds, the Python versions
+     are those of the package metadata, and the judges of the panels
+     are named as AI vision models wherever panels are described; the
+     figures in ``docs/vnv/`` are drawn again
+
+ - The spread of vessel calibers between eyes is calibrated on drawings:
+   ``eye_caliber_sd`` is 0.055 (0.07 before)
+
+   - **Why.** The caliber of an eye is one factor on every lumen
+     diameter. Its spread between eyes had been set to the spread of
+     trunk calibers between real eyes. The fourth blind panel and the
+     scorecards then showed what the same factor does to the twigs at a
+     labeller's visibility threshold: thin eyes were drawn sparse and
+     wide eyes heavy. Two of the eight eyes of the panel were its
+     sparsest tiles, and the vessel area of 30 drawings was 8.2 to
+     14.1 % of the field, with 7 outside the 8.9 to 12.2 % of the 15
+     real masks, and varied 1.4 times as much as between the masks
+   - **What changed.** One default of ``retina/plexus.py``. With 0.055
+     the vessel area differs between drawings of simulated eyes as it
+     does between the real masks: 0.95 and 0.97 times as much in two
+     sets of 60 eyes that are not the eyes of the scorecards (1.14 in
+     both with 0.07). Of the drawings of 60 eyes by all 15 labellers,
+     14 % lie
+     outside the range of the masks (21 % with 0.07), where 2 of the 15
+     real eyes lie outside the range of the other 14. The spreads of
+     the other traits are unchanged. A seed is the same eye as before,
+     tree, flows and landmarks, with every lumen diameter multiplied by
+     one number; with ``eye_caliber_sd`` 0.07 it is exactly the eye
+     that the fourth panel saw
+   - **What it costs and what remains.** Trunk calibers now differ less
+     between eyes than real ones do: read on drawings as labels were
+     read then (the entry above corrects the reading and these
+     numbers), the venular equivalent 0.9 times and the arteriolar 0.6
+     times as much as between the real labels (1.05 and 0.77 before).
+     One factor on every diameter cannot give the real spread of vessel
+     area and of trunk calibers at once. Sparse and heavy drawings are
+     rarer, not gone: the 30 drawings cover 8.5 to 13.6 % of the field,
+     5 of them outside the real range, and the two sparse eyes of the
+     panel, drawn again, cover 8.5 and 8.2 % (8.2 and 7.9 % before; the
+     real minimum is 8.9 %). What a label shows of the tree (centreline
+     density, junctions, loops) still varies 1.6 to 2.0 times as much
+     as between real masks, which the spread of a trait does not mend
+   - **Where the model stood** with the scorecards as they were then
+     (the entry above corrects them), for seeds 101 to 108: 33 of 49
+     anatomical quantities within one tolerance of their target and 4
+     beyond two (32 and 3 with the spread of 0.07); all 31 image
+     statistics inside the range of the real eyes in the mean of eight
+     eyes, while a single simulated eye lay outside that range on 6.2
+     of them (6.6), and on 3.8 in a sample of thirty (4.3), where a
+     real eye held out lies outside on 3.7
+   - **Not judged.** The fourth blind panel saw the eyes with the spread
+     of 0.07. The calibrated spread has not been judged by a panel
+   - **Tests.** The test of the caliber traits also holds that their
+     spreads change nothing else about an eye. 472 tests, as before
+   - **Documentation.** ``docs/model.md``, ``docs/validation.md``,
+     ``README.rst`` and ``CLAUDE.md`` describe the calibrated model; the
+     figures in ``docs/vnv/`` are drawn from it
+
+ - The plexus model of the next entry is refined before its release:
+   every eye has traits of its own, the nerve head has a cup and a plan
+   of its own, and every photograph has its labeller
+
+   - **Why.** The third blind panel named what gave the first version of
+     the model away (``docs/validation.md``, section 4.7): one trunk
+     across the optic disc and the same disc in every eye, arteries and
+     veins as parallel rails, a nasal side of forking trees, and eyes
+     that differed from each other less than real eyes do. This is the
+     answer to that list, and the fourth panel judged it
+   - **Growth** (``retina/plexus.py``, 124 parameters, 87 before). A seed
+     now gives an eye a cup of its nerve head, beside which the central
+     artery and vein surface, and a plan of 25 to 35 vessels on the
+     nerve head that differs from eye to eye; which of them become
+     trunks is decided by flow. An eye has traits of its own: how wide
+     its vessels are, how wide its veins are for its arteries, the size
+     and outline of its avascular zone, the demand of its macula and how
+     far its trunks run as couples. The demand of the tissue is graded
+     (the nerve head has one, and it falls towards the periphery and
+     nasal of the disc), and a template of directions lets vessels run
+     radially out of the disc and towards the fovea. The vessels of the
+     nerve head carry flow from day 0
+   - **Vessel geometry** (``retina/geometry.py``, 42 parameters, 29
+     before). Calibers are multiplied by the two caliber traits of the
+     eye; forks of comparable daughters are opened; the gap between an
+     artery and a vein that run side by side varies along their course;
+     on the nerve head every trunk is a course of its own from where
+     its central vessel surfaces
+   - **Engine interface.** ``state["anat"]`` and the ``attrs["anat"]`` of
+     every node table gain ``cup_radius`` and ``eye``, the traits of the
+     eye as plain numbers, which ``save_network`` writes to the
+     description file. A parameter name that the engine does not have
+     and a negative seed now raise ``ValueError`` in ``plexus.init_state``,
+     ``geometry.vessel_nodes`` and ``network.generate`` too, not only in
+     a model specification. New: ``plexus.parameters``,
+     ``geometry.parameters`` and ``geometry.landmarks``
+   - **Components.** The plexus front advances 0.2 mm per day (0.225
+     before), so the time step of ``model_spec.yaml`` is one day and its
+     end day 320 (8/9 day and day 280 before); the default eye is
+     complete on day 231. ``RetinalVasculature`` computes the vessel
+     geometry at setup, so ``radius`` is defined before the first step,
+     and then every 30 steps (20 before);
+     ``vessel_nodes(latest=True)`` returns the table that was computed
+     last
+   - **Model of the labeller** (``vnv/observation.py``). A network is
+     drawn as the labeller of its frame drew: each of the 15 photographs
+     has its own visibility threshold (19 to 27 um), brushes and
+     raggedness, measured on its mask. Vessels are lost in the cup of the
+     nerve head and let go before the rim of the field, as in the real
+     masks; the green patch at a crossing has the shape of the overlap;
+     the stroke of a wide vessel wanders about the vessel by a pixel.
+     New: ``pooled_labeller_params`` and ``field_circle``
+   - **Where the model stood** as the fourth panel judged it, with the
+     caliber spread of 0.07 (the entry above has the numbers after the
+     calibration). 32 of 49 anatomical quantities within one tolerance
+     of their target and 3 beyond two (34 and 4 before); all 31 image
+     statistics inside the range of the real eyes in the mean of eight
+     eyes (30 before), while a single simulated eye lay outside that
+     range on 6.6 of them and a real eye held out on 3.7. The spread of
+     a quantity between simulated eyes was 0.87 of its spread between
+     real eyes in the median (0.61 before). By the scorecards the
+     refinement is not an improvement; what it bought is eyes that
+     differ about as much as real eyes do and 0.7 points of realism
+     over its base in the fourth panel
+   - **The fourth blind panel.** Every simulated eye was shown once and
+     all 15 real eyes were shown. Realism out of 10, black-and-white /
+     artery-vein tiles: expert masks of real eyes 7.3 / 8.4, this model
+     as it then was, with the caliber spread of 0.07, 5.8 / 5.7, the
+     growth model of the second panel with the path model of the third
+     5.6 / 6.0, level with it, and the first version of this model
+     5.0 / 5.0. One of the 24 ratings of this model said
+     "real" (one judge, one artery/vein tile): the first such rating in
+     four panels and the only one among 258, not a sign that the eyes
+     pass for real. 14 of 45 ratings of real masks said "simulated"
+     (third panel: none), so the judges separated real from simulated
+     less well than before, in part because the repeated trees of the
+     third panel had helped them; one judge still separated all 33 tiles
+     correctly. The judges were AI vision models, not clinicians
+   - **What still gives it away**, most damaging first: the optic disc
+     (trunks that meet in one point as a star of straight spokes, where
+     real trunks form a knot beside a hollow cup); a vessel that seems
+     to link the superior and the inferior system temporal to the fovea,
+     new with this version; a sunburst of twigs round the macula;
+     vessels drawn as strokes of constant width; eyes at the thin end of
+     the caliber trait that are too sparse, new with this version; and
+     arteries and veins as rails in some eyes. Nothing but the spread
+     of the caliber trait (the entry above) was changed in response to
+     the fourth panel
+   - **Tests.** 472 tests (447 before)
+   - **Documentation.** ``docs/model.md``, ``docs/validation.md``,
+     ``README.rst`` and ``CLAUDE.md`` describe this version, with the
+     calibration of the entry above
+
+ - The particle model is replaced by a model of a capillary plexus that
+   flow remodels into an arteriole tree and a venule tree
+
+   - **Why.** A review of the model of v0.33.0
+     (``docs/comprehensive_review.md``, 107 findings) found the texture of
+     its images close to a retina and its anatomy wrong: trunks looped,
+     arteries crossed arteries, a first-order vein ran through the macula
+     and calibers were unrelated to the tissue a vessel fed. The 33-term
+     score that the model was tuned against could not see any of this:
+     on its 19 image terms a real eye scored 26.4 +/- 20.2 leave-one-out
+     and the model's own seed 31.9. The review concluded that the growth
+     core had to be replaced, not tuned further
+   - **Where the old model is.** In the history of the repository. The
+     last revision that holds it complete is commit ``091564c``, the state
+     that the entry v0.33.0 below describes; every entry below this one
+     is about that model
+   - **The model** (``vivarium_eye_vessels.retina``, which does not need
+     Vivarium). ``plexus.py``: the retina is a planar mesh of about 11,900
+     tissue sites. A capillary plexus spreads over it from prescribed
+     vessels on the optic nerve head and goes round the macula before it
+     enters it. Each vascular system is a tree through the plexus in which
+     a channel conducts the better the more flow it carries, so the flow
+     sorts itself into trunks, branches and twigs. Arteries and veins
+     avoid each other, run as couples next to the disc and keep to a
+     watershed of their own temporal to the fovea. ``geometry.py``: which
+     channels are vessels, calibers as a function of flow, junctions
+     placed where wall tensions balance, paths as elastic rods.
+     ``network.py``: ``generate(seed)``, vessel segments, voxel volumes
+     (``to_volume``) and files. One seed is one eye of about 61,000 vessel
+     nodes and 3.4 m of vessel, grown in about 7 s (``docs/model.md``)
+   - **Not carried over.** The model has one layer of vessels. The
+     intermediate and deep capillary plexus, the capillary bed as vessels
+     and the Poiseuille flow solve of the old model have no counterpart
+   - **Components.** ``vasculature.RetinalVasculature`` (two vessel
+     elements per tissue site, one step of the engine per time step),
+     ``vasculature.VesselNetworkObserver`` (the network as parquet with a
+     JSON description, optionally a voxel volume and snapshots) and
+     ``vessel_visualizer.VesselVisualizer`` (a window on the developing
+     retina, which switches itself off where there is no display).
+     ``model_spec.yaml`` is now the specification of this model: a time
+     step of one day, 320 days, ``population_size`` 0. ``simulate run``
+     of it works with and without a display and takes about 12 s
+   - **Validation.** New in ``vivarium_eye_vessels.vnv``: a model of the
+     camera and the labeller, which draws a network as an expert would
+     have labelled it in the frame of an HRF photograph, artery/vein
+     labels included (``observation.py``); an anatomy scorecard of 49
+     quantities whose targets are measured on the HRF labels by the
+     definition used on the network (``anatomy.py``); 31 image statistics
+     with five negative controls that must fail (``structure.py``); and
+     the measurements of the 15 real eyes as package data. The image
+     scale is 5.2 um per pixel of an HRF photograph, a 60 degree field
+     (the old harness assumed 45 degrees). There is no composite score any
+     more. Realism is judged by blind panels, of which four were run;
+     the two entries above say where the model stands. The judges of the
+     panels were AI vision models, not clinicians
+   - **Commands.** New: ``vnv_report`` (the two scorecards for several
+     seeds) and ``vnv_blind_panel`` (``tiles`` writes shuffled tiles of
+     real and simulated eyes and their answer key, ``score`` scores the
+     ratings). ``vnv_contact_sheet`` and ``vnv_growth_gif`` draw the new
+     model and take the model specification as an optional argument.
+     Removed: ``vnv_compare``, ``vnv_calibrate`` and ``make_artifacts``
+   - **Removed with the old model.** The components ``particles.py``,
+     ``boundaries.py``, ``flow.py``, ``plexus.py``, ``visualizer.py`` and
+     ``observers.py``; the specifications ``basic_particles.yaml``,
+     ``particles_only.yaml``, ``path_freezer_demo.yaml``, ``splits.yaml``
+     and ``branches/scenarios.yaml``; ``vnv/metrics.py``,
+     ``vnv/compare.py`` and ``vnv/calibrate.py``, with the readers of the
+     ROSE data; ``scripts/sweep/``; 23 test files;
+     ``docs/realism_roadmap.md``, ``docs/poiseuille_flow.md``,
+     ``docs/vnv/metrics.json`` and the figures ``comparison.png``,
+     ``macula.png``, ``plexus.png`` and ``artery_vein.png``; and the
+     template scaffolding that the simulation never used (``constants/``,
+     ``data/``, ``tools/``, ``utilities.py``)
+   - **Packaging.** ``python_requires`` is set (``>=3.11,<3.14``, from
+     ``python_versions.json``); pillow and pyarrow are declared and
+     loguru is no longer a direct requirement; the extras are ``test``,
+     ``lint`` and ``dev`` (``cluster`` and ``data`` are gone), with black
+     and isort pinned; the model specification and the JSON reference
+     data are package data; the build asks for setuptools 64 and
+     setuptools_scm 8 in ``pyproject.toml`` and gives version 0.0.0 where
+     there is no git metadata
+   - **CI.** ``build.yml`` runs the formatting checks and the tests on
+     every supported Python and, in a second job, builds the wheel,
+     installs it without extras and runs the documented ``simulate run``
+     of the shipped specification. The steps that looked for upstream
+     branches of other repositories are gone
+   - **Tests.** 472 tests in 12 files replace the 132 of v0.33.0. They
+     build the shipped specification as written, check the invariants of
+     the two trees and need neither a display nor downloaded data
+   - **Python.** 3.11 to 3.13, now enforced by the package metadata
+     (v0.1.0 checked the interpreter in ``setup.py`` only, so its wheel
+     carried no limit); all three are tested
+   - **Documentation.** ``README.rst`` and ``CLAUDE.md`` are rewritten for
+     this model; ``docs/model.md`` and ``docs/validation.md`` are new;
+     ``docs/comprehensive_review.md`` ends with what became of each of
+     its findings
+
 **v0.33.0 - 09/08/26**
 
  - Artery/vein balance, from the labels of the same eyes
@@ -444,7 +851,7 @@
      the optic disc estimated from the image itself as the point the wide
      vessels' tangent lines converge on (``metrics.disc_center``; on the
      disc in all 15 HRF masks, within ~40 px of the true disc on the
-     simulation): ``arcade_radial_alignment``, the mean |cos| between a
+     simulation): ``arcade_radial_alignment``, the mean ``|cos|`` between a
      wide vessel's tangent and the direction from the disc (HRF 0.81 +/-
      0.03); ``arcade_reach_px``, the mean distance of wide skeleton from
      the disc (247 +/- 14 px); ``thick_share``, the share of skeleton
@@ -761,7 +1168,7 @@
      rather than how fast the spring pulls an off-plane start onto it
      (the in-plane split axis removed the incidental z kicks that had
      been doing that job). In the shipped spec the intermediate and deep
-     plexuses stratify better after the fixes (median |z error| 0.022 ->
+     plexuses stratify better after the fixes (median ``|z error|`` 0.022 ->
      0.014 and 0.038 -> 0.034), the superficial slightly worse (0.011 ->
      0.013)
 
@@ -1264,7 +1671,7 @@
      anastomosis bridge, artery/vein roots as fixed-pressure terminals, a
      per-node tissue leak) via one sparse Kirchhoff solve per
      ``remodel_interval``
-   - Wall shear |Q|/r^3 drives remodeling: low-shear *terminal* segments
+   - Wall shear ``|Q|/r^3`` drives remodeling: low-shear *terminal* segments
      (degree-1 graph ends, so the network is never cut mid-branch) are
      pruned and recycled into the free particle pool, stamping the
      previously unused ``unfreeze_time`` column; every caliber drifts by

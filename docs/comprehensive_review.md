@@ -847,7 +847,7 @@ Four findings stand in a new form. The layout at the disc (03): the calibers of 
 with real labels and every eye now has a cup and a plan of its own, but the trunks meet in one
 point as a star of straight spokes or leave it as a smooth bar, where real trunks form an
 irregular knot beside a hollow cup; it is still the first thing the judges name, and veins wider
-than 31 and 52 um at the disc are now too many (10.4 and 8.0 against 8.3 and 6.3). Branching
+than 31 and 52 um at the disc are now too many (10.4 and 8.0 against 8.4 and 6.4). Branching
 (05): vessels still branch too often (unbranched runs of 0.114 against 0.138 DFD); how evenly
 tissue is covered is now inside the range of the real eyes in the mean and in all but 1 of 30
 eyes. Arteries and veins (07): they alternate and leave the disc together, the gap between the

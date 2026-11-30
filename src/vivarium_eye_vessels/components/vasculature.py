@@ -43,6 +43,11 @@ STEP_PARAMETER = "dt"
 FRONT_SPEED_PARAMETER = "front_speed_mm_per_day"
 SITE_SPACING_PARAMETER = "h"
 STEP_LIMIT_PARAMETER = "max_steps"
+# A floating-point number holds every whole number below this, and not every one from
+# here on.
+EXACT_FLOAT_LIMIT = 2**53
+# Characters of a file name that the file systems in common use hold.
+LONGEST_FILE_NAME = 255
 
 
 def configuration_defaults_of(parameters: dict[str, Any]) -> dict[str, Any]:
@@ -115,8 +120,10 @@ def _like_default(value: Any, default: Any, name: str) -> Any:
     number = _as_whole(value) if isinstance(default, int) else _as_number(value)
     if number is None:
         kind = "a whole number" if isinstance(default, int) else "a number"
+        hint = _in_digits(value) if isinstance(default, int) else ""
         raise ValueError(
             f"retinal_vasculature.{name} must be {kind} like {default!r}, got {value!r}."
+            f"{hint}"
         )
     return number
 
@@ -124,8 +131,12 @@ def _like_default(value: Any, default: Any, name: str) -> Any:
 def _as_whole(value: Any) -> int | None:
     """The whole number that a configured value is, or None if it is not one.
 
-    A whole number is taken as it is, however large; only a value of another kind goes
-    through a floating-point number, which holds whole numbers up to 2^53.
+    A whole number is taken as it is, however large, and so is text that is a row of
+    digits, as far as Python converts it: 4,300 digits unless the interpreter is set
+    otherwise. A value of another kind (a number with a point or an exponent, as a
+    number or as text) goes through a floating-point number, which holds every whole
+    number below 2^53: from there on it does not say which whole number was written,
+    and the value is none.
     """
     if isinstance(value, (bool, np.bool_)):
         return None
@@ -137,7 +148,22 @@ def _as_whole(value: Any) -> int | None:
         except ValueError:
             pass
     number = _as_number(value)
-    return int(number) if number is not None and number.is_integer() else None
+    if number is None or not number.is_integer() or abs(number) >= EXACT_FLOAT_LIMIT:
+        return None
+    return int(number)
+
+
+def _in_digits(value: Any) -> str:
+    """What to add where a whole number is refused because it came by way of a
+    floating-point number that does not hold it exactly; nothing for any other value."""
+    number = None if _as_whole(value) is not None else _as_number(value)
+    if number is None or not number.is_integer():
+        return ""
+    return (
+        " Write a number of this size in digits: from 2^53 on, a floating-point number, "
+        "which is what a point or an exponent makes of it, does not hold every whole "
+        "number."
+    )
 
 
 def _as_number(value: Any) -> float | None:
@@ -155,7 +181,9 @@ def whole_number(value: Any, name: str, lowest: int, highest: int | None = None)
     number = _as_whole(value)
     if number is None or number < lowest or (highest is not None and number > highest):
         limits = f"at least {lowest}" if highest is None else f"from {lowest} to {highest}"
-        raise ValueError(f"{name} must be a whole number {limits}, got {value!r}.")
+        raise ValueError(
+            f"{name} must be a whole number {limits}, got {value!r}.{_in_digits(value)}"
+        )
     return number
 
 
@@ -235,7 +263,11 @@ class RetinalVasculature(Component):
     **Randomness.** The engine is seeded with ``randomness.random_seed``, a whole
     number from 0 up: a model specification and a seed define one eye, the same one
     that :func:`vivarium_eye_vessels.retina.network.generate` grows for that seed and
-    those parameters.
+    those parameters. A seed is that seed when it is written in digits, up to the
+    number of digits that Python converts between text and numbers (4,300 unless the
+    interpreter is set otherwise; Python itself refuses a longer number). With a
+    point or an exponent (``1e30``) it comes as a floating-point number, which from
+    2^53 on does not say which whole number was meant: such a seed is refused.
 
     **The eye.** ``state["anat"]`` holds the landmarks of the eye that the seed has
     made: the centre and the radius of the optic disc, the fovea, and ``cup_radius``,
@@ -314,7 +346,7 @@ class RetinalVasculature(Component):
         except ValueError:
             raise ValueError(
                 "randomness.random_seed is the seed of the eye and must be a whole "
-                f"number from 0 up, got {seed!r}."
+                f"number from 0 up, got {seed!r}.{_in_digits(seed)}"
             ) from None
         self._step_size = builder.time.step_size()()
         self.step_days = _in_days(self._step_size)
@@ -606,6 +638,11 @@ class VesselNetworkObserver(Component):
     that ``simulate run`` provides. With neither, as in an interactive simulation that
     configures no directory, nothing is written. Under an ``InteractiveContext`` the
     final files are written by ``sim.finalize()``.
+
+    The files are named by the seed. A seed so long that one of these names would have
+    more than ``LONGEST_FILE_NAME`` characters, which file systems do not hold, is
+    refused when the model is set up, before a step is taken: a seed can have 228
+    digits, and 219 where the growing network is written too.
     """
 
     CONFIGURATION_DEFAULTS = {
@@ -660,9 +697,33 @@ class VesselNetworkObserver(Component):
                 "nor a results directory): the vessel network will not be written."
             )
 
+    @property
+    def post_setup_priority(self) -> int:
+        # first among the listeners: before a viewer opens its window
+        return 0
+
     ########################
     # Event-driven methods #
     ########################
+
+    def on_post_setup(self, event: Event) -> None:
+        """Refuses a seed whose result files could not be named, before the first step
+        and not when the eye has been grown."""
+        if self.output_directory is None:
+            return
+        name = f"{self._stem('network')}.parquet"
+        if self.snapshot_interval > 0:
+            last_step = self.vasculature.plexus_params[STEP_LIMIT_PARAMETER]
+            name = f"{self._stem('network')}_step{last_step:04d}.parquet"
+        if len(name) > LONGEST_FILE_NAME:
+            digits = len(str(self.vasculature.seed))
+            raise ValueError(
+                f"randomness.random_seed has {digits} digits, and the result files are "
+                f"named by the seed: {name[:24]}...{name[-16:]} would have {len(name)} "
+                f"characters, where a file system holds names of {LONGEST_FILE_NAME}. "
+                f"With these settings a seed has "
+                f"{digits - (len(name) - LONGEST_FILE_NAME)} digits at most."
+            )
 
     def on_collect_metrics(self, event: Event) -> None:
         step = int(self.vasculature.state["step"])

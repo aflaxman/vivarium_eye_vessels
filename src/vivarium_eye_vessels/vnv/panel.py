@@ -47,11 +47,12 @@ the test blind:
 - An eye is shown once. A seed is an eye, with its landmarks, its traits and, where the
   growth parameters are the same, its trees: two tiles of one seed are a pair that a
   judge matches, after which their verdicts are no longer two. Two networks of one seed,
-  with the same vessels, or with the same growth behind other courses of the vessels
-  (the same tissue sites carrying the same flows), are therefore refused, whatever they
-  are called and whether or not they say what seed they are of; models that are
-  compared get seeds of their own. The seeds are to be ones that nobody who judges,
-  and nobody who tuned the model, has looked at: the command has no default for them.
+  with the same vessels, or with the same growth behind other courses and calibers of
+  the vessels (the same tissue sites carrying the same flows, or the same flow at the
+  roots of the two systems), are therefore refused, whatever they are called and
+  whether or not they say what seed they are of; models that are compared get seeds
+  of their own. The seeds are to be ones that nobody who judges, and nobody who tuned
+  the model, has looked at: the command has no default for them.
 
 The key records what was shown: for every simulated tile its seed, its frame and its
 labeller, and the parameters and the package version with which its network was grown.
@@ -347,8 +348,11 @@ def _eye_of(nodes: pd.DataFrame) -> list[str]:
     """What makes two node tables the same eye to a judge: the seed they were grown
     from, which fixes the landmarks and the traits of an eye whatever the model, the
     vessels themselves, and the growth behind them. Two geometries of one growth
-    draw the same tree on other courses: where a table has the tissue sites and the
-    flows of its nodes, those say what was grown, whether or not it names its seed."""
+    draw the same trees on other courses, and with other calibers they draw other
+    vessels of them: where a table has the flows of its nodes, the tissue sites with
+    their flows and the flows at the roots of the two systems say what was grown,
+    whether or not the table names its seed. The flow at a root is the demand of all
+    the tissue of the eye, which no parameter of the geometry changes."""
     seed = (nodes.attrs.get("metadata") or {}).get("seed")
     vessels = hashlib.sha256()
     for column in ("x", "y", "vtype", "parent"):
@@ -360,6 +364,12 @@ def _eye_of(nodes: pd.DataFrame) -> list[str]:
         for column, kind in (("vtype", np.int64), ("site", np.int64), ("flow", np.float64)):
             growth.update(np.ascontiguousarray(at_sites[column].to_numpy(kind)).tobytes())
         eye.append(f"the same growth:{growth.hexdigest()}")
+    if "flow" in nodes.columns:
+        roots = nodes[nodes["parent"] < 0]
+        flows = roots["flow"].to_numpy(np.float64)
+        if len(flows) and bool(np.all(np.isfinite(flows) & (flows > 0.0))):
+            at_roots = sorted(zip(roots["vtype"].tolist(), flows.tolist()))
+            eye.append(f"the same growth:roots {at_roots}")
     return eye if seed is None else [f"seed {seed}:", *eye]
 
 
@@ -853,6 +863,10 @@ def tiles_command(
         for argument in arguments:
             label, path = _labelled(argument)
             shown[set_name] += load_networks(_node_tables(path), label)
+    try:
+        _check_networks(shown, same_eye_twice)
+    except ValueError as error:
+        raise click.UsageError(str(error)) from None
     key = write_panel(
         tiles_dir,
         key_dir,

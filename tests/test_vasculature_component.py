@@ -22,6 +22,8 @@ from vivarium import InteractiveContext
 from vivarium_eye_vessels.components.vasculature import (
     ELEMENT_COLUMNS,
     ELEMENT_DTYPES,
+    EXACT_FLOAT_LIMIT,
+    LONGEST_FILE_NAME,
     RetinalVasculature,
     VesselNetworkObserver,
     configuration_defaults_of,
@@ -514,6 +516,42 @@ def test_a_seed_too_large_for_a_floating_point_number_is_that_seed(seed: Any) ->
     )
 
 
+def test_a_seed_that_a_floating_point_number_holds_may_come_as_one() -> None:
+    """A whole number below 2^53 is the same number with a point or an exponent, as a
+    number or as text; from 2^53 on only digits say which seed is meant
+    (``test_configuration_mistakes_are_named`` has the refusals)."""
+    assert EXACT_FLOAT_LIMIT == 2**53
+    for written, seed in (
+        (7.0, 7),
+        ("5e2", 500),
+        (float(2**53 - 1), 2**53 - 1),
+        (str(2**53), 2**53),
+    ):
+        _, vasculature = build(seed=written)
+        assert vasculature.seed == seed and type(vasculature.seed) is int
+
+
+def test_a_seed_is_as_long_as_the_names_of_its_files_may_be(tmp_path: Path) -> None:
+    """The result files are named by the seed. The longest seed whose files a file
+    system can hold is set up, without the growing network and with it, and a longer
+    one where nothing is written
+    (``test_configuration_mistakes_are_named`` has the refusals)."""
+    directory = tmp_path / "results"
+    _, vasculature = build(seed=10**227, observer={"output_directory": str(directory)})
+    assert len(f"vessel_network_seed{vasculature.seed}.parquet") == LONGEST_FILE_NAME == 255
+    _, vasculature = build(
+        seed=10**218,
+        observer={"output_directory": str(directory), "snapshot_interval": SNAPSHOT_INTERVAL},
+    )
+    last_step = vasculature.plexus_params["max_steps"]
+    longest = f"vessel_network_seed{vasculature.seed}_step{last_step:04d}.parquet"
+    assert len(longest) == LONGEST_FILE_NAME
+    for observer in (None, {}):
+        _, vasculature = build(seed=10**400, observer=observer)
+        assert vasculature.seed == 10**400
+    assert not directory.exists()
+
+
 #################
 # Configuration #
 #################
@@ -744,6 +782,39 @@ def test_overrides_reach_the_engine_in_its_own_form() -> None:
         ({"seed": -7}, "randomness.random_seed.*from 0 up, got -7"),
         ({"seed": 3.7}, "randomness.random_seed.*from 0 up, got 3.7"),
         ({"seed": True}, "randomness.random_seed.*from 0 up, got True"),
+        ({"seed": 1e30}, r"randomness.random_seed.*from 0 up, got 1e\+30\. .*in digits"),
+        ({"seed": "1e30"}, "randomness.random_seed.*from 0 up, got '1e30'.*in digits"),
+        (
+            {"seed": "1.0e+30"},
+            r"randomness.random_seed.*from 0 up, got '1.0e\+30'.*in digits",
+        ),
+        (
+            {"seed": str(10**30) + ".0"},
+            "randomness.random_seed.*from 0 up, got '1000000000000000000000000000000.0'"
+            ".*in digits",
+        ),
+        (
+            {"seed": float(2**53)},
+            "randomness.random_seed.*from 0 up, got 9007199254740992.0.*in digits",
+        ),
+        (
+            {"seed": 10**228, "observer": {"output_directory": "results"}},
+            "randomness.random_seed has 229 digits.*would have 256 characters.*a seed "
+            "has 228 digits at most",
+        ),
+        (
+            {
+                "seed": 10**219,
+                "observer": {"output_directory": "results", "snapshot_interval": 30},
+            },
+            "randomness.random_seed has 220 digits.*would have 256 characters.*a seed "
+            "has 219 digits at most",
+        ),
+        (
+            {"plexus_parameters": {**COARSE_PLEXUS, "max_steps": 1e30}},
+            "retinal_vasculature.plexus.max_steps must be a whole number like 420, "
+            r"got 1e\+30\. .*in digits",
+        ),
         (
             {"retinal_vasculature": {"geometry_interval": -3}},
             "retinal_vasculature.geometry_interval must be a whole number at least 0",

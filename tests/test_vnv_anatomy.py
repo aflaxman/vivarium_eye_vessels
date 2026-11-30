@@ -1241,6 +1241,189 @@ def test_a_vessel_with_a_branch_along_the_circle_is_read_at_the_vessel() -> None
         assert from_label[name] == pytest.approx(plain[name], abs=tolerance), name
 
 
+def run_lengths(on_label: np.ndarray) -> List[int]:
+    """The lengths of the runs of points that lie on a label, in their order."""
+    edges = np.diff(np.r_[False, on_label, False].astype(int))
+    return (np.flatnonzero(edges == -1) - np.flatnonzero(edges == 1)).tolist()
+
+
+@pytest.mark.parametrize(
+    "heading, slope", [(45.0, 20.0), (105.0, 10.0), (225.0, 10.0), (285.0, 15.0)]
+)
+def test_a_thin_vessel_crossed_at_a_shallow_angle_is_one_vessel(
+    heading: float, slope: float
+) -> None:
+    """A circle that meets a thin stroke at a shallow angle leaves the label for a
+    pixel at its ragged edge and comes back to it. The two runs are one vessel, as the
+    twig is one crossing on the network."""
+    tree = trunks(ALTERNATING, [110.0, 150.0, 90.0, 120.0, 70.0, 100.0])
+    crossing = polar(DISC, heading, CIRCLE)
+    course = heading + 90.0 + slope
+    tree.vessel(
+        polar(crossing, course + 180.0, 0.5), [polar(crossing, course, 0.5)], TWIG, VEIN
+    )
+    from_network = card_of(tree)
+    labels = tree.drawn(**CANVAS)
+    from_label = circle_of(labels)
+
+    # the circle is on the vein label in more runs than vessels cross it
+    _, x, y = circle_points(labels)
+    on_label = labels.vein[np.rint(y).astype(int), np.rint(x).astype(int)]
+    assert int((on_label & ~np.roll(on_label, 1)).sum()) > 4
+    assert from_network["disc_circle_veins_all"] == 4
+    for size in ("all", "gt31um", "gt52um", "gt78um"):
+        name = f"disc_circle_veins_{size}"
+        assert from_label[name] == from_network[name], name
+
+
+def test_runs_that_a_pixel_or_two_of_background_split_are_one_crossing() -> None:
+    """A curve along the edge of a stroke leaves the label at every notch of the edge.
+    Runs on one vessel that are no further apart than ``SPLIT_RUN_PX`` are one
+    crossing; runs further apart, and runs on two vessels however close, are not."""
+    rows, cols = np.indices((200, 300))
+    field = np.ones((200, 300), dtype=bool)
+    stroke = np.abs(rows - 100) <= 1
+    x = np.arange(50.0, 250.0, 0.5)
+    y = np.full_like(x, 101.4)  # the lower edge of the stroke
+
+    def notched(narrow_px: int) -> Tuple[anatomy.TreeLabel, List[int], List[int]]:
+        """The stroke with a notch of ``narrow_px`` and one of 20 px in its edge, and
+        the runs of the curve on it and off it, in points."""
+        notches = (rows == 101) & (
+            ((cols >= 100) & (cols < 100 + narrow_px)) | ((cols >= 180) & (cols < 200))
+        )
+        mask = stroke & ~notches
+        label = anatomy.measurable(mask, field)
+        assert len(label.graph.branches) == 1  # the notches do not divide the centreline
+        on_label = mask[np.rint(y).astype(int), np.rint(x).astype(int)]
+        return label, run_lengths(on_label), run_lengths(~on_label)
+
+    points_apart = int(anatomy.SPLIT_RUN_PX / 0.5)
+    label, (first, second, third), gaps = notched(2)
+    assert gaps == [points_apart, 40]
+    crossed = anatomy.curve_crossings(label, field, x, y)
+    assert [len(crossing.rows) for crossing in crossed] == [first + second, third]
+    # the crossing is where its longer run is
+    start = first + gaps[0]
+    assert second > first and start <= crossed[0].middle < start + second
+    # read as a ring, the last run goes on in the first: one vessel all the way round
+    ring = anatomy.curve_crossings(label, field, x, y, closed=True)
+    assert [len(crossing.rows) for crossing in ring] == [first + second + third]
+
+    label, (first, second, third), gaps = notched(3)
+    assert gaps[0] > points_apart
+    crossed = anatomy.curve_crossings(label, field, x, y)
+    assert [len(crossing.rows) for crossing in crossed] == [first, second, third]
+    ring = anatomy.curve_crossings(label, field, x, y, closed=True)
+    assert sorted(len(crossing.rows) for crossing in ring) == sorted([second, third + first])
+
+    # two vessels with two pixels of background between them
+    side_by_side = (np.abs(cols - 100) <= 1) | (np.abs(cols - 105) <= 1)
+    label = anatomy.measurable(side_by_side, field)
+    across = np.arange(80.0, 130.0, 0.5)
+    level = np.full_like(across, 50.0)
+    on_label = side_by_side[np.rint(level).astype(int), np.rint(across).astype(int)]
+    assert run_lengths(~on_label)[1] == points_apart
+    assert len(anatomy.curve_crossings(label, field, across, level)) == 2
+
+
+def test_runs_that_are_one_crossing_are_as_wide_as_the_widest_of_them() -> None:
+    """A curve along a twig, split by a notch in its edge, goes on into the trunk that
+    the twig joins. The crossing is as wide as the trunk, which the shorter run
+    reaches, and lies where the longer run is, on the twig."""
+    rows, cols = np.indices((200, 300))
+    field = np.ones((200, 300), dtype=bool)
+    trunk = np.abs(rows - 100) <= 10
+    twig = (np.abs(cols - 150) <= 1) & (rows > 20) & (rows < 100)
+    notch = (cols == 151) & (rows >= 70) & (rows < 72)
+    mask = (trunk | twig) & ~notch
+    label = anatomy.measurable(mask, field)
+    y = np.arange(5.0, 195.0, 0.5)
+    x = np.full_like(y, 151.4)  # the right edge of the twig
+    on_twig, into_trunk = run_lengths(mask[np.rint(y).astype(int), np.rint(x).astype(int)])
+    assert on_twig > into_trunk
+
+    crossed = anatomy.curve_crossings(label, field, x, y)
+    assert [len(crossing.rows) for crossing in crossed] == [on_twig + into_trunk]
+    assert crossed[0].width == pytest.approx(21.0, abs=0.3)
+    assert crossed[0].axis[0] < 70 and 2.0 * label.distance[crossed[0].axis] < 5.0
+
+
+def test_a_vessel_that_turns_back_beside_itself_crosses_the_curve_twice() -> None:
+    """A vessel that crosses a curve, turns back and crosses it again beside itself has
+    two runs on the curve that reach one chain of its centreline, no further apart than
+    the two parts of a split run. They are two crossings, as the two passes are on a
+    network: the chain between them goes round the turn."""
+    tree = trunks(ALTERNATING, [110.0, 150.0, 90.0, 120.0, 70.0, 100.0])
+    heading = 110.0
+    crossing = polar(DISC, heading, CIRCLE)
+    outwards, sideways = polar([0.0, 0.0], heading, MM), polar([0.0, 0.0], heading + 90.0, MM)
+    corners = [
+        crossing + 60.0 * along * outwards + 3.2 * across * sideways
+        for along, across in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+    ]
+    tree.vessel(corners[0], corners[1:], TWIG, VEIN)
+    from_network = card_of(tree)
+    labels = tree.drawn(**CANVAS)
+    from_label = circle_of(labels)
+
+    assert from_network["disc_circle_veins_all"] == 5
+    assert from_label["disc_circle_veins_all"] == 5
+    # the two limbs are a pixel or two apart on the circle and lie on one chain
+    vein = anatomy.tree_labels(labels)[VEIN]
+    _, x, y = circle_points(labels)
+    on_label = vein.mask[np.rint(y).astype(int), np.rint(x).astype(int)]
+    assert 0 < min(run_lengths(~on_label)) <= anatomy.SPLIT_RUN_PX / 0.5
+    crossed = anatomy.curve_crossings(vein, labels.fov, x, y, closed=True)
+    assert len({int(vein.chain[crossing.axis]) for crossing in crossed}) == len(crossed) - 1
+
+    # two limbs of 3 px with 2 px of background between them and the turn 5 px beyond a line
+    turn, field = a_turn()
+    assert len(turn.graph.branches) == 1
+    across = np.arange(80.0, 130.0, 0.5)
+    level = np.full_like(across, 50.0)
+    on_label = turn.mask[np.rint(level).astype(int), np.rint(across).astype(int)]
+    assert run_lengths(~on_label)[1] == anatomy.SPLIT_RUN_PX / 0.5
+    assert len(anatomy.curve_crossings(turn, field, across, level)) == 2
+
+
+def a_turn() -> Tuple[anatomy.TreeLabel, np.ndarray]:
+    """A stroke of 3 px that comes up column 100, turns at row 45 and goes back down
+    column 105, with the field that it is read in."""
+    rows, cols = np.indices((200, 300))
+    limbs = ((np.abs(cols - 100) <= 1) | (np.abs(cols - 105) <= 1)) & (rows >= 45)
+    turn = (np.abs(rows - 45) <= 1) & (cols >= 99) & (cols <= 106)
+    field = np.ones((200, 300), dtype=bool)
+    return anatomy.measurable(limbs | turn, field), field
+
+
+def test_runs_on_one_pass_have_a_chain_between_them_that_is_no_longer_than_straight() -> None:
+    """Two runs lie on one pass of a vessel where the chain between the places at which
+    they reach it is no longer than these are apart, to ``SPLIT_RUN_PX``. The way round
+    a corner is longer than straight by less than that between places 5 px from the
+    corner and by more between places 6 px from it."""
+    rows, cols = np.indices((200, 300))
+    corner = ((np.abs(rows - 100) <= 1) & (cols <= 151)) | (
+        (np.abs(cols - 150) <= 1) & (rows >= 99)
+    )
+    bend = anatomy.measurable(corner, np.ones((200, 300), dtype=bool))
+    assert len(bend.graph.branches) == 1
+    for from_corner, one_pass in ((5, True), (6, False)):
+        first, second = (100, 150 - from_corner), (100 + from_corner, 150)
+        round_the_corner = abs(int(bend.place[first]) - int(bend.place[second]))
+        longer = round_the_corner - float(np.hypot(from_corner, from_corner))
+        assert (longer <= anatomy.SPLIT_RUN_PX) == one_pass
+        assert anatomy._on_one_pass(bend, [first], [second]) == one_pass
+
+    # of the places that two runs reach, the two nearest each other along the chain count
+    assert anatomy._on_one_pass(bend, [(100, 140), (100, 145)], [(105, 150), (110, 150)])
+    assert not anatomy._on_one_pass(bend, [(100, 140)], [(105, 150), (110, 150)])
+    # and how far apart these two are: here 10 px down one limb, not 5 px across to the other
+    turn, _ = a_turn()
+    assert anatomy._on_one_pass(turn, [(100, 100)], [(100, 105), (110, 100)])
+    assert not anatomy._on_one_pass(turn, [(100, 100)], [(100, 105)])
+
+
 def test_a_piece_of_a_trunk_between_two_branches_is_as_wide_as_the_trunk() -> None:
     """Where twigs leave a trunk on either side of the circle, the piece of trunk that
     the circle crosses is shorter than the blobs of its two junctions. It is read by
@@ -1290,15 +1473,141 @@ def test_a_short_piece_in_a_blob_is_no_wider_than_the_vessels_that_it_joins() ->
         assert crossed[0].width == pytest.approx(11.0, abs=0.3)
 
 
-def test_an_unassigned_trunk_with_a_branch_of_one_colour_keeps_its_width() -> None:
-    """An unassigned trunk from which a red twig leaves is an artery, as its twig says,
-    and as wide as the trunk: the twig is no stroke beside a patch."""
+def test_a_trunk_with_twigs_close_together_is_read_beyond_its_short_pieces() -> None:
+    """Twigs that leave a trunk less than two of its widths apart cut its centreline
+    into pieces that are all too short to read a stroke on. The piece that the circle
+    crosses joins nothing but twigs and other such pieces: it is as wide as the trunk
+    is beyond them, and not as wide as a twig."""
+    tree = trunks(ALTERNATING, [110.0, 150.0, 90.0, 120.0, 70.0, 100.0])
+    heading = heading_of(1)
+    # five twigs 45 px apart on alternate sides, the middle one at the circle; those
+    # inside the circle run inwards and those outside outwards
+    for number in range(-2, 3):
+        foot = polar(DISC, heading, CIRCLE + number * 45.0 * MM)
+        turn = (70.0 if number >= 0 else 110.0) * (1.0 if number % 2 == 0 else -1.0)
+        tree.vessel(foot, [polar(foot, heading + turn, 0.8)], TWIG, VEIN)
+    from_network = card_of(tree)
+    labels = tree.drawn(**CANVAS)
+    from_label = circle_of(labels)
+
+    vein = anatomy.tree_labels(labels)[VEIN]
+    between_junctions = sorted(
+        len(branch.coords) for branch in vein.graph.branches if min(branch.ends) >= 0
+    )
+    blobs = 2.0 * 150.0 / UM  # a width of the trunk at each end of a piece
+    assert len(between_junctions) == 5
+    assert between_junctions[3] < blobs < between_junctions[4]
+
+    assert from_network["widest_vein_um"] == pytest.approx(150.0)
+    for size in ("all", "gt31um", "gt52um", "gt78um"):
+        name = f"disc_circle_veins_{size}"
+        assert from_label[name] == from_network[name] == 3, name
+    assert from_label["widest_vein_um"] == pytest.approx(150.0, abs=BESIDE_A_JUNCTION_UM)
+
+
+@pytest.mark.parametrize("goes_on", ["left", "right"])
+def test_a_trunk_is_read_beyond_close_twigs_on_whichever_side_it_goes_on(
+    goes_on: str,
+) -> None:
+    """Five twigs leave a trunk of 21 px 35 px apart, and on one side of them the trunk
+    ends at once. A curve along the middle twig crosses the trunk where its pieces
+    cannot be read: it is as wide as the trunk is where it goes on, two pieces away."""
+    rows, cols = np.indices((240, 400))
+    field = np.ones((240, 400), dtype=bool)
+    trunk = (np.abs(rows - 120) <= 10) & (
+        (cols <= 295) if goes_on == "left" else (cols >= 105)
+    )
+    twigs = np.zeros_like(trunk)
+    for number, column in enumerate((130, 165, 200, 235, 270)):
+        beside = (
+            (rows > 30) & (rows < 120) if number % 2 == 0 else (rows > 120) & (rows < 210)
+        )
+        twigs |= (np.abs(cols - column) <= 1) & beside
+    label = anatomy.measurable(trunk | twigs, field)
+    # along the trunk: a stump, four pieces between twigs and the piece that can be read
+    along_the_trunk = sorted(
+        len(branch.coords)
+        for branch in label.graph.branches
+        if np.ptp(branch.coords[:, 1]) > 5
+    )
+    assert len(along_the_trunk) == 6 and along_the_trunk[4] < 2 * 21 < along_the_trunk[5]
+
+    y = np.arange(5.0, 235.0, 0.5)
+    crossed = anatomy.curve_crossings(label, field, np.full_like(y, 200.0), y)
+    assert len(crossed) == 1
+    assert crossed[0].width == pytest.approx(21.0, abs=0.3)
+
+
+def test_a_piece_that_meets_nothing_readable_is_not_held_to_what_lies_beyond() -> None:
+    """Two stubs leave a trunk of 25 px that is 15 px wide from a little beyond the
+    second of them. A curve along the first stub crosses the trunk on pieces that
+    cannot be read and that meet nothing there that can. The crossing is as wide as
+    the trunk is at the place, and not as wide as the thinner trunk that can be read
+    two pieces further on."""
+    rows, cols = np.indices((240, 400))
+    field = np.ones((240, 400), dtype=bool)
+    wide = (np.abs(rows - 120) <= 12) & (cols >= 110) & (cols <= 215)
+    thin = (np.abs(rows - 120) <= 7) & (cols > 215)
+    beside = (rows >= 86) & (rows < 120)
+    stubs = ((np.abs(cols - 150) <= 1) | (np.abs(cols - 200) <= 1)) & beside
+    label = anatomy.measurable(wide | thin | stubs, field)
+    # two stubs, a stump, the piece between the stubs and the piece that can be read
+    lengths = sorted(len(branch.coords) for branch in label.graph.branches)
+    assert len(lengths) == 5 and lengths[3] < 2 * 25 < lengths[4]
+
+    y = np.arange(5.0, 235.0, 0.5)
+    further_on = anatomy.curve_crossings(label, field, np.full_like(y, 300.0), y)
+    assert [crossing.width for crossing in further_on] == [pytest.approx(15.0)]
+    crossed = anatomy.curve_crossings(label, field, np.full_like(y, 150.0), y)
+    assert len(crossed) == 1
+    # twice the distance transform reads a stroke of 25 px as 26
+    assert crossed[0].width == pytest.approx(26.0)
+
+
+def test_a_trunk_that_a_run_reaches_at_a_junction_only_is_read_there() -> None:
+    """A curve along a twig that passes through a trunk reaches the centreline of the
+    twig and the pixels of the junction, and no pixel of the trunk's own centreline,
+    which leaves the junction to either side. The trunk is one of the vessels that
+    meet there, and the crossing is as wide as the trunk."""
+    rows, cols = np.indices((200, 300))
+    field = np.ones((200, 300), dtype=bool)
+    trunk = np.abs(rows - 100) <= 10
+    twig = (np.abs(cols - 150) <= 1) & (rows > 20) & (rows < 180)
+    label = anatomy.measurable(trunk | twig, field)
+    assert label.graph.n_nodes == 1 and (label.graph.node_labels > 0).sum() > 1
+    y = np.arange(5.0, 195.0, 0.5)
+    on_the_curve = label.chain[:, 149:152]
+    along_the_trunk = [
+        number
+        for number, branch in enumerate(label.graph.branches)
+        if np.ptp(branch.coords[:, 1]) > 50
+    ]
+    assert len(along_the_trunk) == 2 and not np.isin(on_the_curve, along_the_trunk).any()
+
+    crossed = anatomy.curve_crossings(label, field, np.full_like(y, 150.0), y)
+    assert len(crossed) == 1
+    assert crossed[0].width == pytest.approx(21.0, abs=0.3)
+
+
+@pytest.mark.parametrize(
+    "twigs",
+    [((40.0, 60.0, 1.2),), ((40.0, 60.0, 1.2), (-45.0, -120.0, 0.5))],
+    ids=["one twig", "a twig on either side of the circle"],
+)
+def test_an_unassigned_trunk_with_a_branch_of_one_colour_keeps_its_width(
+    twigs: Sequence[Tuple[float, float, float]],
+) -> None:
+    """An unassigned trunk from which red twigs leave is an artery, as its twigs say,
+    and as wide as the trunk: a twig is no stroke beside a patch, on whichever side of
+    the circle it leaves. Each of ``twigs`` leaves so many pixels beyond the circle,
+    at such an angle to the trunk, and is so many mm long."""
     calibers = [110.0, 140.0, 90.0, 120.0, 70.0, 100.0]
     tree = trunks(ALTERNATING, calibers)
     heading = 47.0
     tree.vessel(DISC, [polar(DISC, heading, 3.0)], 160.0, ARTERY)
-    foot = polar(DISC, heading, CIRCLE + 40 * MM)
-    tree.vessel(foot, [polar(foot, heading + 60.0, 1.2)], TWIG, ARTERY)
+    for beyond, turn, length in twigs:
+        foot = polar(DISC, heading, CIRCLE + beyond * MM)
+        tree.vessel(foot, [polar(foot, heading + turn, length)], TWIG, ARTERY)
     from_network = card_of(tree)
     labels = tree.drawn(**CANVAS, unassigned=[len(ALTERNATING)])
     assert (labels.artery & labels.vein).sum() > 1000

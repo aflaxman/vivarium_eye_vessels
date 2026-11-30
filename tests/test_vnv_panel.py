@@ -477,7 +477,21 @@ def grown_network(source: str, seed: int, shape: int | None = None) -> panel.Net
     return panel.Network(source, f"seed{seed}", nodes)
 
 
-def test_an_eye_is_shown_once_whatever_it_is_called(tmp_path: Path) -> None:
+@pytest.fixture(scope="module")
+def coarse_growth() -> Dict[str, Any]:
+    """The grown state of one coarse eye, of which several geometries are drawn."""
+    return plexus.run(5, COARSE_PLEXUS)
+
+
+def other_caliber_anchor() -> Tuple[float, float]:
+    """The anchor of the caliber law at the thinnest visible twig, 6.5 um wider."""
+    flow, caliber = geometry.GEOMETRY_PARAMS["twig"]
+    return (flow, caliber + 6.5)
+
+
+def test_an_eye_is_shown_once_whatever_it_is_called(
+    tmp_path: Path, coarse_growth: Dict[str, Any]
+) -> None:
     """Two tiles of one seed are a pair that a judge matches: the landmarks and traits
     of an eye come from its seed, and with the same growth parameters so do its trees.
     In the third panel of this model 20 of 25 verdicts rested on such pairs."""
@@ -500,7 +514,7 @@ def test_an_eye_is_shown_once_whatever_it_is_called(tmp_path: Path) -> None:
         panel.write_panel(tiles, key, bw=same, **options)
     # two geometries of one growth, from tables that do not say what seed they are of:
     # the same tissue sites with the same flows, on other courses
-    state = plexus.run(5, COARSE_PLEXUS)
+    state = coarse_growth
     courses = [
         panel.Network(source, "eye", geometry.vessel_nodes(state, {"couple_spread": spread}))
         for source, spread in (("A", 1.0), ("B", 0.8))
@@ -510,7 +524,37 @@ def test_an_eye_is_shown_once_whatever_it_is_called(tmp_path: Path) -> None:
         ValueError, match=r"A/eye and B/eye are the same eye \(the same growth\)"
     ):
         panel.write_panel(tiles, key, bw=courses, **options)
+    # and two caliber laws of one growth, which draw other vessels of it and give its
+    # site nodes other flows: the roots of both carry the demand of the same tissue
+    calibers = [
+        panel.Network(source, "eye", geometry.vessel_nodes(state, {"twig": anchor}))
+        for source, anchor in (
+            ("A", geometry.GEOMETRY_PARAMS["twig"]),
+            ("B", other_caliber_anchor()),
+        )
+    ]
+    assert len(calibers[0].nodes) != len(calibers[1].nodes)
+    at_sites = [
+        shown.nodes.query("site >= 0").sort_values(["vtype", "site"])["flow"].to_numpy()
+        for shown in calibers
+    ]
+    assert not np.array_equal(*at_sites)
+    with pytest.raises(
+        ValueError, match=r"A/eye and B/eye are the same eye \(the same growth\)"
+    ):
+        panel.write_panel(tiles, key, bw=calibers, **options)
+    with pytest.raises(ValueError, match="the same eye"):
+        panel.write_panel(tiles, key, bw=calibers[:1], av=calibers[1:], **options)
     assert not tiles.exists() and not key.exists()
+    # another eye is another growth: its tissue asks its roots for another flow
+    another = geometry.vessel_nodes(plexus.run(6, COARSE_PLEXUS))
+    two_eyes = panel.write_panel(
+        tmp_path / "two" / "tiles",
+        tmp_path / "two" / "key",
+        bw=[calibers[0], panel.Network("C", "eye", another)],
+        **options,
+    )
+    assert len(two_eyes["tiles"]) == 2
 
     # seeds of their own are what a panel wants; a pair has to be asked for
     apart = panel.write_panel(
@@ -1015,3 +1059,30 @@ def test_the_command_refuses_a_key_inside_the_tiles_as_it_refuses_the_rest(
     assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
     assert "may not be kept inside" in result.output
     assert not tiles.exists()
+
+
+def test_the_command_refuses_saved_tables_of_one_eye_as_it_refuses_the_rest(
+    tmp_path: Path, coarse_growth: Dict[str, Any]
+) -> None:
+    """Node tables that say nothing of their seed are known for one eye when they have
+    been read: the command answers with one line then too, and draws nothing."""
+    anchors = {"first": geometry.GEOMETRY_PARAMS["twig"], "second": other_caliber_anchor()}
+    for name, anchor in anchors.items():
+        nodes = geometry.vessel_nodes(coarse_growth, {"twig": anchor})
+        assert "metadata" not in nodes.attrs
+        (tmp_path / name).mkdir()
+        network.save_network(nodes, tmp_path / name / "eye.parquet")
+    tiles = tmp_path / "tiles"
+    arguments = ["tiles", "--real-bw", "0", "--tiles-dir", str(tiles)]
+    arguments += ["--key-dir", str(tmp_path / "key")]
+    for label, name in (("X", "first"), ("Y", "second")):
+        arguments += ["--networks", f"{label}={tmp_path / name}"]
+    result = CliRunner().invoke(panel.main, arguments)
+    assert result.exit_code == 2 and isinstance(result.exception, SystemExit)
+    assert "X/eye and Y/eye are the same eye (the same growth)" in result.output
+    assert not tiles.exists() and not (tmp_path / "key").exists()
+
+    # a pair that is wanted has to be asked for
+    result = CliRunner().invoke(panel.main, arguments + ["--same-eye-twice"])
+    assert result.exit_code == 0, result.output
+    assert len(list(tiles.glob("bw/tile_*.png"))) == 2

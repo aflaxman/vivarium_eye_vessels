@@ -930,8 +930,17 @@ switch that is neither true nor false, a value of the engine that is not of the 
 default (a switch or a word where a number belongs, a fraction where a count does), a list of
 the wrong length and a voxel block without voxels are refused there with a message that names
 the entry, before anything is grown. A whole number may be written as such, as a number with
-nothing after the point or as text; a seed is taken exactly, however large it is. A geometry
-that fails before the first step ends the setup with its own error.
+nothing after the point or as text. A seed is taken exactly when it is written in digits, up
+to the 4,300 digits that Python converts between text and numbers unless it is set otherwise.
+A longer number is refused by Python itself, with its own message, when the specification is
+read or the model set up, and a longer text by the component, as no whole number. With a
+point or an exponent (`1e30`, `1.0e+30`) a seed goes by way of a
+floating-point number, which from 2^53 on does not hold every whole number: such a seed is
+refused with a message that says to write it in digits, where otherwise the eye of the nearest
+number that a double holds would be grown without a word. The result files are named by the
+seed, and file systems hold names of 255 characters: where files are written, a seed of 229
+digits or more (220 with `snapshot_interval`) is refused at setup too, and not when the eye
+has been grown. A geometry that fails before the first step ends the setup with its own error.
 
 ## 8. Outputs
 
@@ -1129,7 +1138,7 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (550 tests) about 7 minutes.
+minutes, the test suite (575 tests) about 8 minutes.
 
 ## 12. References
 

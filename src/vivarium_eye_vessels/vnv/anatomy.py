@@ -42,7 +42,8 @@ it, through the observation model's own functions:
   vessel; a brush of exactly 6 or 10 px, on the limit of a class, was then never above
   it. Where a curve lies on several vessels at once (a vessel and a branch that leaves
   it along the curve, a junction) the crossing is as wide as the widest of them, as
-  it is for a network (:func:`curve_crossings`).
+  it is for a network, and where a pixel or two of background split its run on one
+  vessel, that is one crossing (:func:`curve_crossings`).
 - A network has arteries and veins; an artery/vein label has a third colour for what
   its experts left unassigned, which is in the image of either tree. Where a vessel
   that is counted lies on it, it is a vessel of the tree whose colour it joins, and
@@ -162,6 +163,12 @@ MASK_SPECK_PX = 60
 # 0.18 px.
 STROKE_STRETCH_WIDTHS = 2.5
 STROKE_STRETCH_PX = 8.0
+# Runs of a curve that reach the same chain of a centreline and are no further apart on
+# the curve than this are one crossing: a curve that meets a thin stroke at a shallow
+# angle leaves the label for a pixel at its edge and has still crossed one vessel. The
+# chain between the two runs may be longer than straight by as much and no more: beyond
+# that the vessel has turned and crosses the curve a second time.
+SPLIT_RUN_PX = 2.0
 # A crossing is unassigned when more than this share of its run on the curve is in the
 # third colour of the artery/vein label (green). The green piece is then looked at
 # within so many widths of the crossing, and no less than so many pixels: the tree whose
@@ -1459,7 +1466,7 @@ def _widest_vessel(
     one crossing as wide as the wider. Among them a chain without a stretch to read
     (a short piece of a vessel between two junctions, a spur in the blob of one) is
     as wide as twice the distance transform at the place says, and no wider than the
-    widest vessel that it joins.
+    widest vessel that it joins (:func:`_joined_widths`).
     """
     graph = tree.graph
     places: dict[int, tuple[int, int]] = {}
@@ -1479,16 +1486,40 @@ def _widest_vessel(
     for number, (row, col) in places.items():
         width = _stretch_width(tree, row, col, estimate)
         if width is None:
-            joined = [
-                other_width
-                for node in graph.branches[number].ends
-                if node >= 0
-                for other, _, other_width in _meeting_at(tree, node, estimate)
-                if other != number and other_width is not None
-            ]
+            joined = _joined_widths(tree, number, estimate)
             width = min(2.0 * float(tree.distance[row, col]), max(joined, default=np.inf))
         widths.append(width)
     return max(widths, default=estimate)
+
+
+def _joined_widths(tree: TreeLabel, number: int, estimate: float) -> list[float]:
+    """Widths in pixels of the vessels that a chain without a stretch to read joins.
+
+    They are the chains that meet it at its two ends and can be read. Where it meets
+    one, the chains beyond those that cannot be read either count too, on to the
+    first that can: a trunk from which twigs leave close together is read beyond its
+    short pieces so, and not held to the twigs. Looking further only adds to what a
+    chain joins. One that meets nothing readable at its own ends joins nothing: what
+    can be read further off may be its own vessel grown thinner.
+    """
+    widths: list[float] = []
+    seen, ahead = {number}, [number]
+    while ahead:
+        piece = ahead.pop()
+        for node in tree.graph.branches[piece].ends:
+            if node < 0:
+                continue
+            for other, _, width in _meeting_at(tree, node, estimate):
+                if other in seen:
+                    continue
+                seen.add(other)
+                if width is None:
+                    ahead.append(other)
+                else:
+                    widths.append(width)
+        if piece == number and not widths:
+            break
+    return widths
 
 
 def _meeting_at(
@@ -1536,8 +1567,21 @@ def curve_crossings(
     crossed. A run is one crossing also where it lies on several vessels, as one blob
     of a label is: a vessel with a branch that leaves it along the curve, or a
     junction. It is then as wide as the widest of them (:func:`_widest_vessel`), not
-    as wide as the one that happens to lie under its middle. A ``closed`` curve is
-    read as a ring, so that no crossing is split at its seam.
+    as wide as the one that happens to lie under its middle. Runs that follow each
+    other on the curve within ``SPLIT_RUN_PX`` and reach the same chain of the
+    centreline on one pass of the vessel (:func:`_on_one_pass`) are one crossing too,
+    as wide as the widest of them and at the place of the longest: a vessel is not
+    counted once more for every pixel of background that splits the run on it. Two
+    passes are two crossings however close, as they are on a network: a vessel that
+    turns back and crosses the curve again beside itself. Runs further apart are
+    crossings of their own, also on one chain: a vessel that comes back across the
+    curve, and one that lies along it with the curve on the edge of its stroke. A
+    ``closed`` curve is read as a ring, so that no crossing is split at its seam.
+
+    A turn is known by the way round it. A vessel that turns within a few pixels of
+    the curve, or bends by a right angle or less where the curve cuts the inside of
+    the bend, has hardly more chain between its two runs than these are apart, and
+    is still one crossing where a network has two.
     """
     mask, centreline = tree.mask, tree.skeleton
     inside = (x >= 0) & (x < mask.shape[1]) & (y >= 0) & (y < mask.shape[0])
@@ -1551,7 +1595,9 @@ def curve_crossings(
     rows = np.clip(np.rint(y[order]).astype(int), 0, mask.shape[0] - 1)
     cols = np.clip(np.rint(x[order]).astype(int), 0, mask.shape[1] - 1)
     depth = tree.distance[rows, cols]
-    crossings = []
+    runs: list[Crossing] = []
+    spans: list[tuple[int, int]] = []
+    chains: list[dict[int, list[tuple[int, int]]]] = []
     for begin, end in zip(begins, ends):
         # a sampled curve can slip between two diagonal pixels of a centreline, so a
         # point is on the centreline when one of the nine pixels around it is
@@ -1572,7 +1618,7 @@ def curve_crossings(
         if not reached:
             continue
         estimate = 2.0 * float(depth[begin:end].max())
-        crossings.append(
+        runs.append(
             Crossing(
                 middle=int(order[middle]),
                 width=_widest_vessel(tree, reached, estimate),
@@ -1581,7 +1627,68 @@ def curve_crossings(
                 axis=reached[0],
             )
         )
-    return crossings
+        spans.append((int(begin), int(end)))
+        on_chain: dict[int, list[tuple[int, int]]] = {}
+        for pixel in reached:
+            on_chain.setdefault(int(tree.chain[pixel]), []).append(pixel)
+        on_chain.pop(-1, None)
+        chains.append(on_chain)
+
+    step = float(np.hypot(x[1] - x[0], y[1] - y[0])) if len(x) > 1 else 0.0
+    apart = round(SPLIT_RUN_PX / step) if step > 0 else 0
+
+    def on_one_vessel(first: int, second: int) -> bool:
+        """Whether two runs that follow each other on the curve are one crossing."""
+        gap = (spans[second][0] - spans[first][1]) % len(x)
+        return gap <= apart and any(
+            _on_one_pass(tree, chains[first][chain], chains[second][chain])
+            for chain in chains[first].keys() & chains[second].keys()
+        )
+
+    crossings: list[list[int]] = []
+    for number in range(len(runs)):
+        if crossings and on_one_vessel(number - 1, number):
+            crossings[-1].append(number)
+        else:
+            crossings.append([number])
+    if closed and len(crossings) > 1 and on_one_vessel(len(runs) - 1, 0):
+        crossings[0] = crossings.pop() + crossings[0]
+    return [_as_one([runs[number] for number in crossing]) for crossing in crossings]
+
+
+def _on_one_pass(
+    tree: TreeLabel, first: Sequence[tuple[int, int]], second: Sequence[tuple[int, int]]
+) -> bool:
+    """Whether two runs of a curve reach a chain of a centreline on one pass of its
+    vessel: ``first`` and ``second`` hold the pixels of the chain that each reaches.
+
+    On one pass the chain goes straight from the one run to the other: of the pixels
+    that the two reach, the two nearest each other along the chain have no more of it
+    between them than they are apart in the image, to ``SPLIT_RUN_PX``. Where a vessel
+    turns back and crosses the curve again beside itself, the chain between the two
+    runs goes round the turn. The chain is measured in its pixels, which the skeleton
+    of a hand-drawn stroke makes up to a pixel more than straight on one pass.
+    """
+    here, there = np.array(first), np.array(second)
+    between = np.abs(
+        tree.place[here[:, 0], here[:, 1]][:, None] - tree.place[there[:, 0], there[:, 1]]
+    )
+    one, other = np.unravel_index(np.argmin(between), between.shape)
+    apart = float(np.hypot(*(here[one] - there[other])))
+    return bool(between[one, other] <= apart + SPLIT_RUN_PX)
+
+
+def _as_one(runs: Sequence[Crossing]) -> Crossing:
+    """Runs of a curve on one vessel as the one crossing that they are: as wide as the
+    widest of them, at the place of the longest."""
+    longest = max(runs, key=lambda run: len(run.rows))
+    return Crossing(
+        middle=longest.middle,
+        width=max(run.width for run in runs),
+        rows=np.concatenate([run.rows for run in runs]),
+        cols=np.concatenate([run.cols for run in runs]),
+        axis=longest.axis,
+    )
 
 
 def _around(row: int, col: int, shape: tuple[int, int]) -> list[tuple[int, int]]:
@@ -1617,14 +1724,13 @@ def tree_crossings(
 
     - Where strokes of the tree's own colour touch the piece, the vessel is one of the
       tree: an artery and a vein that cross in a patch are a vessel each. Where the
-      piece is shared, its width is that of the widest such stroke, read beside the
-      piece, if the piece itself is wider: a patch is as wide as the two vessels that
-      cross in it, and a stretch on which an artery lies on a vein as wide as the
-      wider. The piece is shared where the other colour touches it too, or where the
-      tree's own colour touches it on both sides of the curve, as a vessel does that
-      passes through a patch. Otherwise the piece is the vessel itself, which is
-      handed over to its colour further on or has a branch of that colour, and keeps
-      its own width.
+      other colour touches the piece too, the piece is shared, and its width is that
+      of the widest stroke of the tree's own colour, read beside the piece, if the
+      piece itself is wider: a patch is as wide as the two vessels that cross in it,
+      and a stretch on which an artery lies on a vein as wide as the wider. A piece
+      that the tree's own colour alone touches is the vessel itself, which is handed
+      over to its colour further on or has branches of that colour, on whichever
+      sides of the curve, and keeps its own width.
     - Where only the other colour touches it, the vessel is not one of this tree and
       is left out.
     - Where neither does, as on a twig that is unassigned over its length, the kind of
@@ -1633,6 +1739,9 @@ def tree_crossings(
     The label cannot say more than that. A vessel of the tree's colour that ends on a
     piece is taken to go on under it, as a vein does that lies on an artery for a
     stretch; one that only touches a piece of the other tree there is counted with it.
+    And a vessel of the tree's colour that passes through an unassigned vessel which
+    nothing of the other colour touches is not told from two branches of that vessel:
+    the crossing is as wide as the piece.
     """
     tree = trees[vessel_type]
     unassigned = labels.artery & labels.vein
@@ -1671,16 +1780,14 @@ def tree_crossings(
             beside = ndimage.binary_dilation(
                 piece, structure=structure.EIGHT_CONNECTED, iterations=2
             )
-            joined = beside & own[window]
+            joined = int((beside & own[window]).sum()) >= UNASSIGNED_TOUCH_PX
             shared = int((beside & other[window]).sum()) >= UNASSIGNED_TOUCH_PX
-            if int(joined.sum()) >= UNASSIGNED_TOUCH_PX:
-                rows_joined, cols_joined = np.nonzero(joined)
-                if shared or _on_both_sides(x, y, rows_joined + top, cols_joined + left):
-                    stubs = _stub_widths(tree, piece, own[window], (top, left))
-                    width = min(width, max(stubs)) if stubs else width
+            if joined and shared:
+                stubs = _stub_widths(tree, piece, own[window], (top, left))
+                width = min(width, max(stubs)) if stubs else width
             elif shared:
                 continue
-            else:
+            elif not joined:
                 share = 0.5
         middles.append(crossing.middle)
         widths.append(width)
@@ -1689,20 +1796,6 @@ def tree_crossings(
         np.array(middles, dtype=int),
         np.array(widths, dtype=float),
         np.array(shares, dtype=float),
-    )
-
-
-def _on_both_sides(x: np.ndarray, y: np.ndarray, rows: np.ndarray, cols: np.ndarray) -> bool:
-    """Whether pixels lie on both sides of a sampled curve, at least
-    ``UNASSIGNED_TOUCH_PX`` of them on each: the side of a pixel is read at the point
-    of the curve nearest to it."""
-    _, nearest = cKDTree(np.column_stack([x, y])).query(np.column_stack([cols, rows]))
-    before, after = np.maximum(nearest - 1, 0), np.minimum(nearest + 1, len(x) - 1)
-    to_the_left = (x[after] - x[before]) * (rows - y[nearest]) - (y[after] - y[before]) * (
-        cols - x[nearest]
-    )
-    return (
-        min(int((to_the_left > 0).sum()), int((to_the_left < 0).sum())) >= UNASSIGNED_TOUCH_PX
     )
 
 
@@ -2152,7 +2245,9 @@ def targets() -> dict[str, Target]:
         "class and took the blob of a junction for one wide vessel. A vessel that the "
         "artery/vein label leaves unassigned is a vessel of the tree whose colour joins "
         "it, and half an artery and half a vein where the label does not say; it was "
-        "first counted as both."
+        "first counted as both. Runs of the circle on one vessel that are no more than "
+        f"{SPLIT_RUN_PX:g} px apart are one crossing; a thin vessel that the circle "
+        "meets at a shallow angle was first counted once for each."
     )
     table: dict[str, Target] = {
         "disc_fovea_distance_mm": Target(

@@ -27,26 +27,32 @@
      thirty (seed 103) and in none of the panel. In all else the engine
      is still the judged prototype in every number for such eyes (five
      comparison runs, no difference)
-   - **Targets from the real labels** (``vnv/anatomy.py``). Three things
+   - **Targets from the real labels** (``vnv/anatomy.py``). Four things
      were measured on the labels otherwise than on a network. A vessel
      that the artery/vein label leaves unassigned was counted as an
      artery and as a vein; it is now a vessel of the tree whose colour
      it joins, and half of each where the label does not say. The width
      of a labelled vessel was twice the distance transform, a lattice of
      values that never put a brush of exactly 6 or 10 px above the limit
-     of its class; it is now the area of the stroke over its length,
-     and where a circle or a station lies on more than one vessel (a
-     branch that leaves its vessel along the curve, a junction) the
-     width of the widest of them. And the spacing of arteries and veins
-     counted unassigned centreline as artery, at no distance from
-     itself. Two dozen targets moved, by up to 0.6 tolerances: 11.2
-     arteries and 10.4 veins at the disc (11.7 and 11.0), 6.8 arteries
-     wider than 52 um (6.3), widest artery and vein 118 +/- 16 and
-     154 +/- 18 um (122 +/- 23 and 155 +/- 15), central equivalents 162
-     and 241 um (163 and 242), spacing 0.080 DFD (0.075), and no vessel
-     wider than 40 um across the raphe in any real eye (one in one eye).
-     The tests now draw unassigned vessels, vessels beside every class
-     limit and twigs that leave a trunk at the circle
+     of its class; it is now the area of the stroke over its length, and
+     where a circle or a station lies on more than one vessel (a branch
+     that leaves its vessel along the curve, a junction) the width of
+     the widest of them. A vessel was counted once for every run of a
+     curve on it, and so twice where a pixel of background splits the
+     run on a thin vein that is crossed at a shallow angle; runs on one
+     pass of a vessel that are no more than 2 px apart are now one
+     crossing. And the spacing of arteries and veins counted unassigned
+     centreline as artery, at no distance from itself. Two dozen targets
+     moved, by up to 0.6 tolerances: 11.2 arteries and 10.2 veins at the
+     disc (11.7 and 11.0), 6.8 arteries wider than 52 um (6.3), widest
+     artery and vein 118 +/- 16 and 154 +/- 18 um (122 +/- 23 and
+     155 +/- 15), central equivalents 162 and 241 um (163 and 242),
+     spacing 0.080 DFD (0.075), and no vessel wider than 40 um across
+     the raphe in any real eye (one in one eye). The tests now draw
+     unassigned vessels, vessels beside every class limit, twigs that
+     leave a trunk at the circle and thin vessels that cross it at a
+     shallow angle. What the reading still cannot tell is listed with
+     it (``docs/validation.md``, section 3.1)
    - **The calibration of the caliber spread, read again**
      (``docs/validation.md``, section 3.7). The drawings of its two
      sets of 60 eyes were measured again with these corrections. The
@@ -85,11 +91,14 @@
      pixel
    - **Blind panels** (``vnv/panel.py``). The tool refuses two networks
      of one seed, with the same vessels or of the same growth (the flaw
-     of the third panel) unless ``--same-eye-twice`` is given; seeds are
-     given for every specification and have no default (the old
-     defaults were the seeds of the second panel); the key goes to
-     ``blind_panel_key/``, away from the tiles, and records the seed
-     and the model of every tile and the version of the package
+     of the third panel) unless ``--same-eye-twice`` is given. One
+     growth is known under any geometry, by its tissue sites and their
+     flows or by the flow at the roots of its two trees, also from saved
+     tables that do not name their seed; seeds are given for every
+     specification and have no default (the old defaults were the seeds
+     of the second panel); the key goes to ``blind_panel_key/``, away
+     from the tiles, and records the seed and the model of every tile
+     and the version of the package
    - **Report** (``vnv/report.py``). ``--seeds thirty`` evaluates the
      thirty seeds of ``docs/validation.md``, which were listed nowhere.
      The summary says how wide a draw of the caliber trait its eyes
@@ -103,16 +112,22 @@
      count), a list of the wrong length, an empty
      ``geometry.couple_waves`` and a voxel block without voxels are
      refused at setup, with the name of the entry, instead of being
-     rounded or failing during the run; ``geometry_interval`` 0 computes
-     the geometry at the start and at the end only, which the
-     validation commands now use when they grow eyes (``vnv_report``
-     takes a minute and a half for eight eyes, about two before); a
-     geometry that fails before the first step ends the setup;
-     ``retina.network.to_volume`` refuses a block without voxels, and a
-     table saved under another name names itself
+     rounded or failing during the run. A seed is the number that is
+     written when it is written in digits, up to the 4,300 digits that
+     Python converts between text and numbers; with a point or an
+     exponent (``1e30``) a seed of 2^53 or more is refused, where
+     the eye of the nearest floating-point number was grown, and so is a
+     seed too long for the names of its result files (229 digits), where
+     the run failed when it wrote them; ``geometry_interval`` 0 computes
+     the geometry at the start and at the end only, which the validation
+     commands now use when they grow eyes (``vnv_report`` takes a minute
+     and a half for eight eyes, about two before); a geometry that fails
+     before the first step ends the setup; ``retina.network.to_volume``
+     refuses a block without voxels, and a table saved under another
+     name names itself
    - **Where the model stands** (``docs/validation.md``). With the
      eight seeds of the report, 32 of 49 anatomical quantities within
-     one tolerance of their target and 4 beyond two (33 and 4 with
+     one tolerance of their target and 4 beyond two (32 and 4 with
      thirty seeds, the eight among them); the mean of all 31 image
      statistics inside the range of the real eyes, one of them only
      just: seeds 1 to 8 put two means outside it. A single simulated
@@ -128,7 +143,7 @@
      digit); a tolerance would have changed the tables of the judged
      engine. The documents say so and no longer quote the node count
      of a finished eye to the unit
-   - **Tests.** 550 tests (472 before). The definitions of the image
+   - **Tests.** 575 tests (472 before). The definitions of the image
      statistics and of the label measurements are pinned on pictures
      built by hand, so they hold without the downloaded data
    - **Documentation.** ``README.rst``, ``docs/model.md``,

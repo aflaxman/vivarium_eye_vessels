@@ -135,11 +135,11 @@ Changing the eye
 
 Copy ``model_spec.yaml``, change it and run the copy. Its parameters are commented line by line.
 
-- **Another eye**: ``randomness.random_seed``, a whole number from 0 up. One seed is one eye,
-  and the same seed is always the same eye. A seed varies the position and the size of the optic
-  disc, its cup and the plan of the vessels on it, the size and outline of the avascular zone,
-  the demand of the macula, how wide the vessels of the eye are and how wide its veins are for
-  its arteries, the extent of the macular region and the mesh of the tissue.
+- **Another eye**: ``randomness.random_seed``, a whole number from 0 up, written in digits. One
+  seed is one eye, and the same seed is always the same eye. A seed varies the position and the
+  size of the optic disc, its cup and the plan of the vessels on it, the size and outline of the
+  avascular zone, the demand of the macula, how wide the vessels of the eye are and how wide its
+  veins are for its arteries, the extent of the macular region and the mesh of the tissue.
 - **The anatomy and the rules of growth**: the section ``retinal_vasculature.plexus``. The
   specification lists the spacing of the tissue sites (``h``, 0.20 mm; ``h_macula``, 0.118 mm
   in the mean of eyes), the speed of the plexus front (``front_speed_mm_per_day``) and the mean
@@ -196,7 +196,7 @@ thirds as much as in real eyes and those of the venules four fifths as much or m
 drawn the way an expert labels a photograph, they agree with 15 real eyes on most of what was
 measured. With the eight seeds of the report (101 to 108), 32 of 49 anatomical
 quantities lie within one tolerance of their target in the mean and 4 lie more than two
-tolerances away (33 and 4 with thirty seeds, the eight among them), and the mean of every one
+tolerances away (32 and 4 with thirty seeds, the eight among them), and the mean of every one
 of the 31 image statistics lies inside the range of the real eyes. These counts depend on the
 eyes that are drawn: one statistic, the distance from the fovea to the nearest wide vessel,
 sits at the edge of the real range, and another eight seeds (1 to 8) give 33 quantities within
@@ -266,7 +266,7 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 7 minutes
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 8 minutes
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 

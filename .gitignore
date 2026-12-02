@@ -12,6 +12,14 @@ blind_panel_key/
 # Pictures saved from the viewer (key S) in a run without a results directory
 retina_seed*_step*.png
 
+# The ROSE and ROSE-O datasets are released on request for academic research use only and
+# must never be committed (CLAUDE.md, Data Use Rules). A safety net, not the rule.
+ROSE*.zip
+ROSE/
+ROSE-1/
+ROSE-2/
+ROSE-O/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

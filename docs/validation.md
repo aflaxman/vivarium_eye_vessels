@@ -116,6 +116,27 @@ range of the 15 real eyes" is therefore a small-sample range: a real eye held ou
 reference falls outside the range of the other 14 on 3.7 of the 31 image statistics on average
 (0 to 10).
 
+**Data whose terms restrict it: ROSE.** The ROSE dataset (Ma et al. 2021) and ROSE-O (Hao et
+al. 2022) hold en face OCT angiograms of the macula with expert labels of vessels, of the
+avascular zone and of junctions. They are not public in the way the HRF
+data is. Their authors release them on request: the files of the record at Zenodo
+(doi:10.5281/zenodo.12775880) are restricted, the record names the licence CC BY 4.0, and the
+pages of the dataset say "This dataset is released for academic research use only." Where
+these differ, this project follows the stricter statement. The use that access was asked for
+is a calibration target for simulated vascular data that train machine-learning methods, and
+ROSE is used for that and for nothing else: measurement, calibration, and tests of methods
+that were trained on simulated images. Four rules follow, and they have no exception.
+
+- No ROSE image or label goes into this repository, into the package, into a dataset made with
+  the package, or into anything public, as a file or as part of a figure.
+- Numbers measured on ROSE (statistics, calibrated parameters, the scores of a test) may be
+  published, with a citation of the dataset.
+- Network weights trained or fine-tuned on ROSE are not distributed.
+- Commercial use, by anyone, needs the permission of the dataset's authors.
+
+The package does not download ROSE. Whoever wants to repeat a step that uses it asks the
+authors for the data and puts it into the cache directory.
+
 ## 2. The observation model
 
 `src/vivarium_eye_vessels/vnv/observation.py` models how a camera and an expert labeller turn
@@ -1994,12 +2015,20 @@ Only sources whose statements were checked against the publication or its abstra
 - Hemelings R, Elen B, Stalmans I, Van Keer K, De Boever P, Blaschko MB. 2019. Artery-vein
   segmentation in fundus images using a fully convolutional network. Comput Med Imaging Graph
   76:101636. doi:10.1016/j.compmedimag.2019.05.004
+- Hao J, Shen T, Zhu X, Liu Y, Behera A, Zhang D, Chen B, Liu J, Zhang J, Zhao Y. 2022. Retinal
+  structure detection in OCTA image via voting-based multitask learning. IEEE Trans Med Imaging
+  41:3969-80. doi:10.1109/TMI.2022.3202183. The ROSE-O dataset:
+  https://imed.nimte.ac.cn/ROSE-O.html
 - Huang G, Gast TJ, Burns SA. 2014. Invest Ophthalmol Vis Sci 55:5952-61.
   doi:10.1167/iovs.14-14893
 - Jonas JB, Gusek GC, Naumann GO. 1988. Invest Ophthalmol Vis Sci 29:1151-8.
 - Jonas RA et al. 2015a. PLoS One 10(9):e0138701. doi:10.1371/journal.pone.0138701
 - Jonas RA et al. 2015b. PLoS One 10(11):e0141771. doi:10.1371/journal.pone.0141771
 - Luo T et al. 2017. Invest Ophthalmol Vis Sci 58:2685-94. doi:10.1167/iovs.17-21653
+- Ma Y, Hao H, Xie J, Fu H, Zhang J, Yang J, Wang Z, Liu J, Zheng Y, Zhao Y. 2021. ROSE: a
+  retinal OCT-angiography vessel segmentation dataset and new model. IEEE Trans Med Imaging
+  40:928-39. doi:10.1109/TMI.2020.3042802. The ROSE dataset:
+  https://imed.nimte.ac.cn/dataofrose.html and doi:10.5281/zenodo.12775880
 - Panda-Jonas S et al. 1994. Ophthalmology 101:519-23. doi:10.1016/s0161-6420(94)31305-4
 - Riva CE et al. 1985. Invest Ophthalmol Vis Sci 26:1124-32.
 - Stanton AV et al. 1995. J Hypertens 13:1724-8.

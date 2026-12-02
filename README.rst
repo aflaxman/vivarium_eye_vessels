@@ -229,6 +229,27 @@ had cost about one eye in a hundred a part of its venous tree; none of the eyes 
 was such an eye, and every other eye has the vessels that it had. The evidence, with every
 number that was missed, is in `docs/validation.md <docs/validation.md>`__.
 
+Data of real eyes and their terms
+---------------------------------
+
+Two sources of real data are used with this package, and their terms differ.
+
+- **HRF** (fundus photographs with expert vessel labels) is public. The commands that show real
+  masks download the labels on first use; the package itself holds only numbers measured on
+  them.
+- **ROSE** and **ROSE-O** (OCT angiograms of the central retina with expert labels; Ma et al.
+  2021, Hao et al. 2022; https://doi.org/10.5281/zenodo.12775880) are released by their authors
+  on request, "for academic research use only". With this package they may serve as a
+  calibration target for simulated vascular data and as a test of methods that were trained on
+  simulated images, by someone who has asked the authors for them. The rules of this project
+  for them have no exception:
+
+  - no ROSE image or label goes into this repository, into the package, into a dataset made
+    with it, or into anything public, as a file or as part of a figure;
+  - numbers measured on ROSE may be published, with a citation of the dataset;
+  - network weights trained or fine-tuned on ROSE are not distributed;
+  - commercial use, by anyone, needs the permission of the dataset's authors.
+
 Documentation
 -------------
 

@@ -1,5 +1,19 @@
 **Unreleased**
 
+ - The terms of the ROSE datasets are written down
+
+   - **Data use** (``README.rst``, ``CLAUDE.md``, ``docs/validation.md``
+     section 1). The ROSE and ROSE-O datasets of OCT angiograms are
+     released by their authors on request, for academic research use
+     only. They may serve as a calibration target for simulated
+     vascular data and as a test of methods that were trained on
+     simulated images. No ROSE image or label goes into the
+     repository, the package, a dataset made with the package or
+     anything public; numbers measured on ROSE may be published with a
+     citation of the dataset; network weights trained on ROSE are not
+     distributed; commercial use needs the permission of the dataset's
+     authors. ``.gitignore`` names the archives and their directories
+
  - Corrections to the model and to its validation: the end of
    development no longer cuts veins, the real eyes are measured as the
    networks are, and a command gives the same numbers on every machine

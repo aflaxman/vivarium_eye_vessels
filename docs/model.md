@@ -179,12 +179,13 @@ N below.
 - **Foveal core**: an ellipse about the fovea with semi-axes `core_axes` = (1.5, 1.15) mm
   (± 16 %), its centre off the fovea with standard deviations `core_offset` = (0.20, 0.15) mm
   and its edge ragged (`core_roughness` = 0.25 of its radius).
-- **Foveal avascular zone** (`_avascular_zone`, `_faz_outline`): a closed outline about the
-  fovea. Its radius is `faz_radius` x exp(0.12 N) = 0.33 to 0.53 mm. It is elongated by up to
+- **Foveal avascular zone** (`_avascular_zone`, `avascular_zone_radius`): a closed outline about
+  the fovea. Its radius is `faz_radius` x exp(0.12 N) = 0.33 to 0.53 mm. It is elongated by up to
   15 % (`faz_oval`, the amplitude of a second harmonic, uniform between 0 and 0.15) along an
   axis that lies near the horizontal meridian in 60 % of eyes (standard deviation 17 degrees)
   and anywhere in the others, and it has a third and a fourth harmonic of 2 to 7 % each
-  (`faz_lobes`).
+  (`faz_lobes`). `avascular_zone_radius(state["anat"], theta)` gives the radius of the outline
+  in any direction, for code outside the engine.
 - **Poles.** The plexus leaves the disc fastest in a sector above and a sector below it, each
   leaning `pole_lean` = 14 ± 8 degrees to the temporal side.
 - **Traits of the individual eye.** Besides the size of its avascular zone an eye has four
@@ -199,9 +200,11 @@ N below.
   travel with every node table.
 - **Cup and central vessels** (`_cup_and_roots`). The cup is a circle of radius `cup_rel` =
   0.55 ± 0.055 disc radii (kept within 0.46 to 0.67) whose centre lies 0.27 ± 0.08 disc radii
-  temporal of the disc centre (`cup_offset`). The central vessels surface just outside its nasal
-  edge: 0.11 ± 0.07 disc radii beyond it (`hub_margin`), in a direction within about 10 degrees
-  of nasal as seen from the centre of the cup. The central artery and the central vein come up
+  temporal of the disc centre (`cup_offset`); the centre is `state["anat"]["cup_center"]`.
+  Nothing keeps the circle on the disc: in 2.8 % of eyes (seeds 0 to 2,999) it reaches beyond
+  the rim, by 0.085 mm at most. The central vessels surface just outside its nasal edge:
+  0.11 ± 0.07 disc radii beyond it (`hub_margin`), in a direction within about 10 degrees of
+  nasal as seen from the centre of the cup. The central artery and the central vein come up
   `root_sep` = 0.16 mm apart, either to any side of the other.
 - **Nerve-head plan** (`_nerve_head_plan`). Angles are about the disc centre. At either pole of
   the disc the two systems share a temporal exit, 14 ± 9 degrees from the pole towards the
@@ -989,6 +992,41 @@ one layer, only a few z slices in the middle hold vessels.
 `retina.network.segments(nodes)` gives one row per segment with both ends, length and radius;
 `summary(nodes)` the counts and lengths quoted here.
 
+**A dataset of graphs and masks** (`vessel_dataset OUT --seeds 2001-2012`, or
+`retina.dataset.write_dataset`): finished eyes in a form for testing image-analysis algorithms,
+one directory per seed. An eye has its graph as tables in millimetres and micrometres
+(`nodes.csv`, `segments.csv`), the outline of its planned avascular zone, a point per degree,
+the node table and the description above (`native/`), and for each field of view a directory of
+eight images. The fields are squares: 3 mm at 5 um per pixel and 6 mm at 10 um about the fovea,
+4.5 mm at 7.5 um about the centre of the optic disc, and 12 mm at 10 um about the point
+(2.4, 0) mm, a field that holds fovea and disc. `eyes.csv` has a row per eye (landmarks, traits,
+size of the network), `windows.csv` a row per eye and field (the share of pixels that are
+vessel, the length of the vessels whose middle lies in the field, how many pixels of the planned
+zone a vessel enters), and the dataset carries a README, whose numbers are computed from the
+run, and a data dictionary of every file and column. The layout is format version 1.
+
+| Image | Values |
+|---|---|
+| `vessels.png`, `arteries.png`, `veins.png` | 0 or 255 |
+| `artery_vein_labels.png` | 1 artery, 2 vein, 3 both |
+| `centrelines.png` | the same codes, one pixel wide |
+| `diameter_tenth_um.png` | 16 bit: lumen diameter of the widest vessel that touches the pixel, in tenths of a um |
+| `avascular_zone.png` | 255 inside the planned zone |
+| `disc_and_cup.png` | 1 on the disc, 2 in the cup |
+
+Row 0 of an image is the superior edge of its field and column 0 the edge of smallest x. The
+masks are computed from the node table by one rule and with no graphics library. The lumen of a
+segment is all that lies within its radius of the straight line between its two nodes. A pixel
+is vessel when the centres of at least 8 of its 4 x 4 sub-pixels lie in a lumen, or when it is
+a pixel of a centreline: one that holds a node, or the one in which a segment crosses the middle
+of a column (of a row, if it runs more along y than along x). A centreline is thus a chain of
+pixels, one pixel wide, each of which the vessel passes through, and a vessel thinner than a
+pixel is drawn about one pixel wide. Arteries and veins are drawn separately, so a pixel can be
+both; a vessel that leaves a field is cut at its edge. The cup is drawn where its circle lies on
+the disc (4.1). These masks are the geometry of the network: they are not what a labeller draws
+of a photograph, which is `vnv.observation` ([validation.md](validation.md), section 2), and
+not an image. The README of a dataset says what else they are not.
+
 ## 9. What is not modelled
 
 - **Depth.** One layer at z = 0. There is no intermediate or deep capillary plexus, no radial
@@ -1027,7 +1065,9 @@ one layer, only a few z slices in the middle hold vessels.
 - **The far periphery.** Beyond the imaged ellipse the tissue is coarse (0.6 mm) and the vessels
   there are schematic; there is no ora serrata and no avascular rim.
 - **A photograph.** The package produces vessel networks, and through its validation harness the
-  mask an expert would have drawn of one; it does not synthesise a fundus image.
+  mask an expert would have drawn of one; it does not synthesise a fundus image. The masks of a
+  dataset ([section 8](#8-outputs)) are the network at the resolution of a field of view, clean
+  and binary: no image of an angiography or of any other device is simulated.
 - **A calibrated clock.** See section 3.
 
 ## 10. Known differences from real eyes
@@ -1144,6 +1184,7 @@ Measured on a four-core machine shared with other jobs, one process at a time.
 | `simulate run` of the default specification without a display | about 12 s |
 | The same with the viewer drawing to memory (`SDL_VIDEODRIVER=dummy`) | 16 to 19 s |
 | `to_volume` at the default shape | 0.6 s |
+| `vessel_dataset`, one eye in four fields with its pictures | 9 s (twelve eyes in 109 s), 11 MB |
 
 Where a default run goes: building the eye 0.65 s, 231 engine steps 5.2 s, nine geometry
 computations about 30 % of the run, the viewer's 117 pictures 3.6 to 4.0 s. With
@@ -1156,7 +1197,7 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (575 tests) about 8 minutes.
+minutes, the test suite (649 tests) about 8 minutes.
 
 ## 12. References
 

@@ -230,6 +230,42 @@ def test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head(seed: int)
     assert between[0] > disc[0], "the vessels surface nasal of the centre of the disc"
     assert anatomy["eye"]["vessel_origin_nasal_rel"] > 0
     assert anatomy["eye"]["cup_rel"] == pytest.approx(cup_radius / disc_radius)
+    # the centre of the cup lies on the disc, temporal of its centre, and the vessels
+    # come up nasal of it, not in the middle of the pit
+    cup = anatomy["cup_center"]
+    assert cup.shape == (2,) and cup[0] < disc[0]
+    assert np.hypot(*(cup - disc)) < 0.5 * disc_radius
+    assert between[0] > cup[0] and np.hypot(*(between - cup)) > 0.5 * cup_radius
+
+
+@pytest.mark.parametrize("seed", [SEED, 5, 12])
+def test_no_tissue_lies_in_the_planned_avascular_zone(seed: int) -> None:
+    """The outline that the engine gives to code outside it is the one it builds the
+    eye with: no tissue site lies inside it, the tissue begins at it, and it is the
+    zone of the eye's traits, a little elongated and lobed."""
+    state = plexus.init_state(seed, COARSE_PLEXUS)
+    anatomy, sites = state["anat"], state["pts"]
+    from_fovea = np.hypot(sites[:, 0], sites[:, 1])
+    outline = plexus.avascular_zone_radius(anatomy, np.arctan2(sites[:, 1], sites[:, 0]))
+    assert (from_fovea >= outline).all()
+    assert (from_fovea < 1.5 * outline).sum() >= 5
+
+    around = np.deg2rad(np.arange(360.0))
+    radius = plexus.avascular_zone_radius(anatomy, around)
+    eye = anatomy["eye"]
+    assert radius.shape == (360,) and (radius > 0).all()
+    assert radius.mean() == pytest.approx(eye["faz_radius"])
+    assert radius.max() > radius.min()
+    # its second harmonic is the elongation of the eye, whatever its direction
+    second = np.hypot(
+        (radius * np.cos(2 * around)).mean(), (radius * np.sin(2 * around)).mean()
+    )
+    assert 2 * second == pytest.approx(eye["faz_oval"] * eye["faz_radius"])
+    # one direction is a number, and a full turn on is the same direction
+    assert float(plexus.avascular_zone_radius(anatomy, 0.3)) == pytest.approx(
+        float(plexus.avascular_zone_radius(anatomy, 0.3 + 2 * np.pi))
+    )
+    assert plexus.avascular_zone_radius(anatomy, 0.0) == pytest.approx(radius[0])
 
 
 def test_flow_is_the_demand_of_the_perfused_sites(stages: List[Stage]) -> None:

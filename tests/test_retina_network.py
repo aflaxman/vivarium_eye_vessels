@@ -7,7 +7,9 @@ whatever engine grew it.
 """
 
 import json
+from importlib import metadata as importlib_metadata
 from pathlib import Path
+from typing import Any, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -326,6 +328,84 @@ def test_generated_eye_carries_its_provenance(coarse_eye: pd.DataFrame) -> None:
     assert metadata["plexus_parameters"] == {**plexus.PARAMS, **COARSE_PLEXUS}
     assert metadata["geometry_parameters"] == geometry.GEOMETRY_PARAMS
     assert metadata["package_version"] == network.package_version()
+
+
+class Installation:
+    """What the installation of a package records of it: its version, and the files
+    that it put in place, each at a path."""
+
+    def __init__(self, version: str, files: Optional[List[Path]]) -> None:
+        self.version = version
+        self._files = files
+
+    @property
+    def files(self) -> Optional[List[importlib_metadata.PackagePath]]:
+        if self._files is None:
+            return None
+        return [importlib_metadata.PackagePath(*path.parts[-3:]) for path in self._files]
+
+    def locate_file(self, path: Any) -> Path:
+        (located,) = [file for file in self._files if file.parts[-3:] == Path(path).parts]
+        return located
+
+
+def test_a_version_is_that_of_the_running_code_only_where_it_runs_as_installed(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The version that an installation records says which code is running where the
+    running module is one of the files that the installation put in place, and
+    nowhere else: not where the package is installed in place, not where another copy
+    of its source is run, and not where it is not installed."""
+    here = Path(network.__file__)
+    elsewhere = tmp_path / "site-packages" / "vivarium_eye_vessels" / "retina" / "network.py"
+    in_place = tmp_path / "site-packages" / "__editable__.vivarium_eye_vessels-1.2.dev3.pth"
+    record = tmp_path / "site-packages" / "vivarium_eye_vessels-1.2.dev3.dist-info" / "RECORD"
+
+    def installed(installation: Optional[Installation]) -> None:
+        def distribution(name: str) -> Installation:
+            assert name == "vivarium_eye_vessels"
+            if installation is None:
+                raise importlib_metadata.PackageNotFoundError(name)
+            return installation
+
+        monkeypatch.setattr(network.importlib_metadata, "distribution", distribution)
+        monkeypatch.setattr(
+            network.importlib_metadata, "version", lambda name: distribution(name).version
+        )
+
+    installed(Installation("1.2.dev3+g0123abc", [record, here, here.with_name("plexus.py")]))
+    assert network.package_version() == "1.2.dev3+g0123abc" and network.runs_as_installed()
+    # installed in place: the installation holds a pointer to the source, not the modules
+    installed(Installation("1.2.dev3+g0123abc", [record, in_place]))
+    assert network.package_version() == "1.2.dev3+g0123abc"
+    assert not network.runs_as_installed()
+    # another copy of the source is run than the one that was installed
+    installed(Installation("1.2.dev3+g0123abc", [record, elsewhere]))
+    assert not network.runs_as_installed()
+    # an installation that does not say which files are its own
+    installed(Installation("1.2.dev3", None))
+    assert network.package_version() == "1.2.dev3" and not network.runs_as_installed()
+    # not installed at all: no version
+    installed(None)
+    assert network.package_version() == network.NO_VERSION == "unknown"
+    assert not network.runs_as_installed()
+
+
+def test_the_package_under_test_knows_how_it_is_installed() -> None:
+    """Here, whatever "here" is: installed, installed in place or run from its source."""
+    try:
+        installation = importlib_metadata.distribution("vivarium_eye_vessels")
+    except importlib_metadata.PackageNotFoundError:
+        assert network.package_version() == network.NO_VERSION
+        assert not network.runs_as_installed()
+        return
+    assert network.package_version() == installation.version
+    own = [
+        Path(installation.locate_file(file)).resolve()
+        for file in installation.files or []
+        if file.name == "network.py"
+    ]
+    assert network.runs_as_installed() == (Path(network.__file__).resolve() in own)
 
 
 def test_generation_refuses_what_the_engine_does_not_know() -> None:

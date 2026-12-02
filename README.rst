@@ -144,12 +144,14 @@ artery/vein labels, and masks drawn from that graph in square fields of view::
 The fields are 3 x 3 mm and 6 x 6 mm about the fovea, 4.5 x 4.5 mm about the optic disc and
 12 x 12 mm of the posterior pole, at 5 to 10 um per pixel. Each has eight images: vessels,
 arteries, veins, artery/vein labels, centrelines, the lumen diameter at every vessel pixel, the
-planned avascular zone, and disc and cup. The directory must not exist yet or be empty; an eye
-takes about 9 seconds and 11 MB. The masks are computed from the graph by one rule (a pixel is
-vessel when at least half of it is lumen or a centreline runs through it), and they are
-geometry: one layer of arterioles and venules without capillaries, healthy eyes, no image of
-any device. The ``README.md`` that every dataset carries says so, with the numbers of its run,
-and its ``DATA_DICTIONARY.md`` describes every file and column. From Python:
+planned avascular zone, and disc and cup. The directory must not exist yet or be empty, and it
+has to take files: the command finds that out before it grows the first eye. An eye takes about
+9 seconds and 12 MB. The masks are computed from the graph by one rule (a pixel is vessel when
+at least half of it is lumen or a centreline runs through it), and they are geometry: one layer
+of arterioles and venules without capillaries, healthy eyes, no image of any device. The
+``README.md`` that every dataset carries says so, with the numbers of its run, and its
+``DATA_DICTIONARY.md`` describes every file and column. The images are computed from the node
+table at full precision; the positions in the tables are rounded to 10 nm. From Python:
 ``vivarium_eye_vessels.retina.dataset.write_dataset("eyes", "2001-2012")``.
 
 Changing the eye

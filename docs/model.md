@@ -6,8 +6,9 @@ what is left out and what a run costs. How its realism was tested, and how far i
 real eye, is in [validation.md](validation.md).
 
 The description follows the code in `src/vivarium_eye_vessels/retina/` (`plexus.py`: growth;
-`geometry.py`: calibers and vessel paths; `network.py`: tables, files and volumes) and in
-`src/vivarium_eye_vessels/components/` (the Vivarium components). Names in `code font` are
+`geometry.py`: calibers and vessel paths; `network.py`: tables, files and volumes;
+`dataset.py`: datasets of graphs and masks) and in `src/vivarium_eye_vessels/components/` (the
+Vivarium components). Names in `code font` are
 functions and parameters of that code. Lengths are in millimetres, calibers in micrometres
 (written um) and times in days of development. Numbers about "the default model" are for the
 shipped specification `model_spec.yaml`; where a range over seeds is given, the seeds are named.
@@ -978,7 +979,9 @@ radius, fovea, cup radius) and its nine traits, what the geometry did (feet move
 displacement, ties between arteries and veins, nodes touched by the removal of crossings, and
 `shared_edges_left` of 4.7) and a summary of the network. The version is the one that `pip`
 recorded when the package was installed: after a pull or a change to the code of an editable
-installation it names the old commit until the package is installed again.
+installation it names the old commit until the package is installed again
+(`network.runs_as_installed()` says whether the code that runs is the code that was installed;
+the README of a dataset names the version only as far as that goes, and without the commit).
 `retina.network.load_network` restores the description to the table's `attrs`: all of it under
 `"metadata"`, the landmarks and traits under `"anat"` and the report of the geometry under
 `"stats"`, where a freshly generated table has them.
@@ -1003,13 +1006,15 @@ eight images. The fields are squares: 3 mm at 5 um per pixel and 6 mm at 10 um a
 size of the network), `windows.csv` a row per eye and field (the share of pixels that are
 vessel, the length of the vessels whose middle lies in the field, how many pixels of the planned
 zone a vessel enters), and the dataset carries a README, whose numbers are computed from the
-run, and a data dictionary of every file and column. The layout is format version 1.
+run, and a data dictionary of every file and column. The layout is format version 1. Every eye
+of a dataset is a finished eye: one whose development the step limit ended (`max_steps`,
+section 4.7) is refused, although its description would call it complete.
 
 | Image | Values |
 |---|---|
 | `vessels.png`, `arteries.png`, `veins.png` | 0 or 255 |
 | `artery_vein_labels.png` | 1 artery, 2 vein, 3 both |
-| `centrelines.png` | the same codes, one pixel wide |
+| `centrelines.png` | the same codes, one pixel wide, with a corner pixel at some nodes |
 | `diameter_tenth_um.png` | 16 bit: lumen diameter of the widest vessel that touches the pixel, in tenths of a um |
 | `avascular_zone.png` | 255 inside the planned zone |
 | `disc_and_cup.png` | 1 on the disc, 2 in the cup |
@@ -1017,15 +1022,29 @@ run, and a data dictionary of every file and column. The layout is format versio
 Row 0 of an image is the superior edge of its field and column 0 the edge of smallest x. The
 masks are computed from the node table by one rule and with no graphics library. The lumen of a
 segment is all that lies within its radius of the straight line between its two nodes. A pixel
-is vessel when the centres of at least 8 of its 4 x 4 sub-pixels lie in a lumen, or when it is
-a pixel of a centreline: one that holds a node, or the one in which a segment crosses the middle
+is vessel when the centres of at least 8 of its 4 x 4 sub-pixels lie in a lumen, or when it is a
+pixel of a centreline: one that holds a node, or the one in which a segment crosses the middle
 of a column (of a row, if it runs more along y than along x). A centreline is thus a chain of
 pixels, one pixel wide, each of which the vessel passes through, and a vessel thinner than a
-pixel is drawn about one pixel wide. Arteries and veins are drawn separately, so a pixel can be
-both; a vessel that leaves a field is cut at its edge. The cup is drawn where its circle lies on
-the disc (4.1). These masks are the geometry of the network: they are not what a labeller draws
-of a photograph, which is `vnv.observation` ([validation.md](validation.md), section 2), and
-not an image. The README of a dataset says what else they are not.
+pixel is drawn about one pixel wide. Every pixel of the rule is kept, so the chain has a corner
+pixel at some nodes and a few per cent more pixels than a thinned skeleton (1.8 to 3.9 % in the
+fields of seeds 2001 and 2005). Arteries and veins are drawn separately, so a pixel can be both;
+a vessel that leaves a field is cut at its edge. The cup is drawn where its circle lies on the
+disc (4.1). The images are computed from the node table at its full precision, in a field about
+its centre at full precision. The tables hold rounded numbers, 5 decimals and 3 for the lumen
+diameters of the graph, and `windows.csv` the centre of a field among them: the rule applied to
+the tables gives the images but for a few pixels at the edges of vessels (7 to 29 label pixels
+of a field in seed 2009), and the diameter image differs by one unit from ten times the rounded
+diameter in about 1 % of the vessel pixels. On a processor with other instructions the numerical
+library computes some functions of the vessel geometry differently in their last digit. Of
+twelve eyes grown with AVX-512, with AVX2 and with SSE4.2, the tissue sites, the trees and their
+flows were the same to the last bit in every one; the coordinates and radii of the node table
+differed in their last digits in every one, and in one eye (seed 4 of a coarse plexus) the path
+of a vein had a node more with AVX-512 and three nodes lay up to 0.1 um elsewhere. A dataset is
+therefore the same files on the same kind of processor; on another kind its eyes have the same
+trees and differ in this way. These masks are the geometry of the network: they are not what a
+labeller draws of a photograph, which is `vnv.observation` ([validation.md](validation.md),
+section 2), and not an image. The README of a dataset says what else they are not.
 
 ## 9. What is not modelled
 
@@ -1184,7 +1203,7 @@ Measured on a four-core machine shared with other jobs, one process at a time.
 | `simulate run` of the default specification without a display | about 12 s |
 | The same with the viewer drawing to memory (`SDL_VIDEODRIVER=dummy`) | 16 to 19 s |
 | `to_volume` at the default shape | 0.6 s |
-| `vessel_dataset`, one eye in four fields with its pictures | 9 s (twelve eyes in 109 s), 11 MB |
+| `vessel_dataset`, one eye in four fields with its pictures | 9 s (twelve eyes in 109 s), 12 MB |
 
 Where a default run goes: building the eye 0.65 s, 231 engine steps 5.2 s, nine geometry
 computations about 30 % of the run, the viewer's 117 pictures 3.6 to 4.0 s. With
@@ -1197,7 +1216,7 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (649 tests) about 8 minutes.
+minutes, the test suite (681 tests) about 8 minutes.
 
 ## 12. References
 

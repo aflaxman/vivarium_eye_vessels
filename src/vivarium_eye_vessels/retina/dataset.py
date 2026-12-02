@@ -31,7 +31,10 @@ engine and no simulation framework.
 ``DATA_DICTIONARY.md`` and ``data_dictionary.csv``. :func:`check_dictionary` compares it
 with the files of a dataset, and :func:`write_dataset` does not finish a dataset in
 which a table has a column, or a directory a file, that the dictionary does not
-describe, or the reverse.
+describe, or the reverse. That holds for the files that it wrote: a file that something
+else puts into the directory in the meantime is named in a note and stops nothing. Every
+eye of a dataset is a finished eye; one whose development the step limit of the growth
+engine ended is refused (:func:`unfinished`).
 
 **How a field is drawn** (:func:`rasterise`). Row 0 of an image is the superior edge of
 its field and column 0 the edge of smallest x (:func:`pixel_centres`). The lumen of a
@@ -44,7 +47,10 @@ middle of each column, or of each row if it runs more along y than along x. Arte
 and veins are drawn separately, so a pixel may be both. The diameter of a vessel pixel
 is that of the widest lumen that holds one of its sub-pixel centres or whose centreline
 passes through it. All of this is computed, not drawn with a graphics library, and a
-vessel that leaves a field is cut at its edge.
+vessel that leaves a field is cut at its edge. The images are computed from the node
+table at full precision, in a field about its centre at full precision; the tables hold
+rounded numbers (``TABLE_DECIMALS``, ``DIAMETER_DECIMALS``), ``windows.csv`` the centre
+of a field among them.
 
 The masks are the geometry of the network and nothing else: no image of a device is
 simulated, and the network has one layer of arterioles and venules without capillaries.
@@ -54,8 +60,10 @@ numbers of its run.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import operator
+import tempfile
 import textwrap
 import time
 from collections.abc import Mapping, Sequence
@@ -81,6 +89,10 @@ from vivarium_eye_vessels.retina import (
 FORMAT_VERSION = 1
 # A pixel is divided into this many sub-pixels each way to find how much of it is lumen.
 SUPERSAMPLE = 4
+# Decimals of the numbers in the tables: 10 nm for a position or a length in mm, and a
+# thousandth of a micrometre for a lumen diameter.
+TABLE_DECIMALS = 5
+DIAMETER_DECIMALS = 3
 DEFAULT_SEEDS = "2001-2012"
 # The directory of an eye is named eye_<seed>, and file systems hold names of 255
 # characters.
@@ -104,7 +116,8 @@ OVERVIEW_PIXELS, OVERVIEW_EYES, OVERVIEW_COLUMNS = 560, 24, 4
 
 
 class DatasetError(RuntimeError):
-    """A dataset whose files and data dictionary do not describe each other."""
+    """A dataset that is not what its documents say: its files and its data dictionary
+    do not describe each other, or one of its eyes is not a finished eye."""
 
 
 @dataclass(frozen=True)
@@ -272,17 +285,58 @@ def field_list(fields: str | Sequence[str] | None = None) -> list[str]:
 
 def unused_directory(output_directory: str | Path) -> Path:
     """``output_directory`` as a path, if a dataset can be written there: it does not
-    exist yet or it is an empty directory. Anything else is refused, so that a dataset
-    never holds files of another."""
+    exist yet or it is an empty directory. Anything else is refused with a message that
+    names what is there, so that a dataset never holds files of another. A file whose
+    name begins with a dot, which a file manager may have left, is a file."""
     directory = Path(output_directory)
-    if directory.exists() and not directory.is_dir():
-        raise ValueError(f"The output directory {directory} is a file.")
-    if directory.is_dir() and any(directory.iterdir()):
+    try:
+        if directory.is_symlink() and not directory.exists():
+            raise ValueError(
+                f"The output directory {directory} is a link to a place that does not "
+                "exist."
+            )
+        if directory.exists() and not directory.is_dir():
+            raise ValueError(f"The output directory {directory} is a file.")
+        held = sorted(path.name for path in directory.iterdir()) if directory.is_dir() else []
+    except OSError as error:
+        raise ValueError(_cannot_be_used(directory, error)) from None
+    if held:
         raise ValueError(
-            f"The output directory {directory} is not empty. A dataset is written to a "
-            "directory that does not exist yet or holds nothing."
+            f"The output directory {directory} is not empty: it holds {_listed(held)}. A "
+            "dataset is written to a directory that does not exist yet or holds nothing."
         )
     return directory
+
+
+def prepared_directory(output_directory: str | Path) -> Path:
+    """The directory of a new dataset, made and ready to be written to.
+
+    ``output_directory`` has to be unused (:func:`unused_directory`). A directory that
+    cannot be made, or that takes no file, is refused with the reason that the
+    operating system gives: so it is known before an eye is grown and not after.
+    """
+    directory = unused_directory(output_directory)
+    new = not directory.exists()
+    try:
+        directory.mkdir(parents=True, exist_ok=True)
+        # a file without a name, which is gone when it is closed
+        with tempfile.TemporaryFile(dir=directory):
+            pass
+    except OSError as error:
+        if new:
+            with contextlib.suppress(OSError):
+                directory.rmdir()
+        raise ValueError(_cannot_be_used(directory, error)) from None
+    return directory
+
+
+def _cannot_be_used(directory: Path, error: OSError) -> str:
+    """What to say of an output directory that the operating system refuses: its
+    reason and, where it names one, the parent at which it stopped."""
+    reason = error.strerror or str(error)
+    stopped_at = error.filename if isinstance(error.filename, str) else ""
+    above = f" ({stopped_at})" if stopped_at and Path(stopped_at) in directory.parents else ""
+    return f"The output directory {directory} cannot be made or written to: {reason}{above}."
 
 
 # ----------------------------------------------------------------------------
@@ -548,11 +602,11 @@ def node_table(nodes: pd.DataFrame) -> pd.DataFrame:
         {
             "node": nodes.index.to_numpy(),
             "parent": nodes["parent"].to_numpy(),
-            "x_mm": nodes["x"].round(5).to_numpy(),
-            "y_mm": nodes["y"].round(5).to_numpy(),
-            "diameter_um": (2000.0 * nodes["radius"]).round(3).to_numpy(),
+            "x_mm": nodes["x"].round(TABLE_DECIMALS).to_numpy(),
+            "y_mm": nodes["y"].round(TABLE_DECIMALS).to_numpy(),
+            "diameter_um": (2000.0 * nodes["radius"]).round(DIAMETER_DECIMALS).to_numpy(),
             "vessel_type": nodes["vtype"].to_numpy(),
-            "flow_mm2": nodes["flow"].round(5).to_numpy(),
+            "flow_mm2": nodes["flow"].round(TABLE_DECIMALS).to_numpy(),
             "site": nodes["site"].to_numpy(),
         }
     )
@@ -564,14 +618,14 @@ def segment_table(segments: pd.DataFrame) -> pd.DataFrame:
         {
             "node": segments["node"],
             "parent": segments["parent"],
-            "x0_mm": segments["x0"].round(5),
-            "y0_mm": segments["y0"].round(5),
-            "x1_mm": segments["x1"].round(5),
-            "y1_mm": segments["y1"].round(5),
-            "length_mm": segments["length"].round(5),
-            "diameter_um": (2000.0 * segments["radius"]).round(3),
+            "x0_mm": segments["x0"].round(TABLE_DECIMALS),
+            "y0_mm": segments["y0"].round(TABLE_DECIMALS),
+            "x1_mm": segments["x1"].round(TABLE_DECIMALS),
+            "y1_mm": segments["y1"].round(TABLE_DECIMALS),
+            "length_mm": segments["length"].round(TABLE_DECIMALS),
+            "diameter_um": (2000.0 * segments["radius"]).round(DIAMETER_DECIMALS),
             "vessel_type": segments["vtype"],
-            "flow_mm2": segments["flow"].round(5),
+            "flow_mm2": segments["flow"].round(TABLE_DECIMALS),
         }
     )
 
@@ -585,9 +639,9 @@ def zone_outline(anatomy: Mapping[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(
         {
             "angle_deg": np.arange(OUTLINE_DIRECTIONS),
-            "radius_mm": radius.round(5),
-            "x_mm": (fovea[0] + radius * np.cos(theta)).round(5),
-            "y_mm": (fovea[1] + radius * np.sin(theta)).round(5),
+            "radius_mm": radius.round(TABLE_DECIMALS),
+            "x_mm": (fovea[0] + radius * np.cos(theta)).round(TABLE_DECIMALS),
+            "y_mm": (fovea[1] + radius * np.sin(theta)).round(TABLE_DECIMALS),
         }
     )
 
@@ -636,7 +690,7 @@ def eye_summary(state: Mapping[str, Any], nodes: pd.DataFrame) -> dict[str, Any]
         "min_diameter_um": float(diameter.min()),
         "max_artery_diameter_um": float(diameter[of_artery].max()),
         "max_vein_diameter_um": float(diameter[~of_artery].max()),
-        "shared_edges_left": int(nodes.attrs["stats"].get("shared_edges_left", 0)),
+        "shared_edges_left": int(nodes.attrs["stats"]["shared_edges_left"]),
     }
 
 
@@ -725,8 +779,9 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "development_complete",
                 "boolean",
                 "",
-                "True: the network is that of the finished eye. Every eye of a dataset "
-                "is grown to the end of its development.",
+                "True in every row: the network is that of the finished eye. An eye whose "
+                "development the step limit of the growth engine ended is not written to "
+                "a dataset.",
             ),
             Column(
                 "developmental_time_days",
@@ -776,8 +831,11 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "avascular_zone_oval",
                 "number",
                 "fraction",
-                "Elongation of the outline: its radius is larger by this fraction along "
-                "its long axis and smaller by it across.",
+                "Elongation of the zone: the amplitude of the second harmonic of its "
+                "outline, as a fraction of the mean radius. The outline also has a third "
+                "and a fourth harmonic, so its radius along the long axis is not larger "
+                "by exactly this fraction; avascular_zone_outline.csv has the radius in "
+                "every direction.",
             ),
             Column(
                 "caliber_factor",
@@ -862,8 +920,15 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "",
                 "Name of the field of view and of its directory under masks/.",
             ),
-            Column("centre_x_mm", "number", "mm", "x of the centre of the field."),
-            Column("centre_y_mm", "number", "mm", "y of the centre of the field."),
+            Column(
+                "centre_x_mm",
+                "number",
+                "mm",
+                "x of the centre of the field, rounded as every number of this table is. "
+                "A field about the optic disc is drawn about the centre of the disc at "
+                "full precision, which native/vessel_network.json holds (anatomy, disc).",
+            ),
+            Column("centre_y_mm", "number", "mm", "y of the centre of the field, likewise."),
             Column("side_mm", "number", "mm", "Side of the square field."),
             Column("pixels", "integer", "count", "Pixels per side of its images."),
             Column("pixel_um", "number", "um", "Side of one pixel."),
@@ -940,7 +1005,8 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "um",
                 "Lumen diameter of the segment from the parent to this node; for a root, "
                 "the diameter that its flow gives. Within an eye it is a function of "
-                "flow and vessel type alone.",
+                "flow and vessel type alone: exactly so in the node table under native/, "
+                "and here as far as the rounding of the two columns allows.",
             ),
             Column("vessel_type", "integer", "code", "1 artery, 2 vein."),
             Column(
@@ -1017,13 +1083,16 @@ IMAGES: dict[str, tuple[str, str]] = {
         "Centrelines one pixel wide, with the codes of artery_vein_labels.png: the "
         "pixels that hold the nodes of the graph and, between two nodes, the pixel in "
         "which the segment crosses the middle of each column (of each row, if it runs "
-        "more along y). A subset of the vessel pixels.",
+        "more along y). A subset of the vessel pixels. Every pixel of this rule is kept, "
+        "so the line has a corner pixel at some nodes and more pixels than a thinned "
+        "skeleton.",
     ),
     "diameter_tenth_um.png": (
         "16 bit",
         "Lumen diameter of the widest vessel that touches the pixel, in tenths of a "
         "micrometre (divide by 10); 0 on background. Non-zero exactly where vessels.png "
-        "is vessel.",
+        "is vessel. Computed from the lumen radius at full precision, so that it can "
+        "differ by one unit from ten times a rounded diameter_um of the tables.",
     ),
     "avascular_zone.png": (
         "8 bit",
@@ -1052,8 +1121,10 @@ def other_files(previews: bool = True) -> dict[str, str]:
         "it: columns node, x, y, z (mm; z is 0), parent, radius (mm), vtype, layer (0), "
         "link (-1), flow, site.",
         f"{EYE}/native/vessel_network.json": "Its description: the seed, every "
-        "parameter of the model, the landmarks and traits of the eye, what the "
-        "geometry step did, and the version of the package as it was installed.",
+        "parameter of the model, the landmarks and traits of the eye at full "
+        "precision, what the geometry step did, and the version of the package that its "
+        f"installation records ({network.NO_VERSION} where it was run without one; where "
+        "it was installed in place, the code may be newer than that version).",
     }
     if previews:
         files["overview.png"] = (
@@ -1107,8 +1178,11 @@ def dictionary_markdown(previews: bool = True) -> str:
             f"Simulated retinal vessels, format version {FORMAT_VERSION} of the dataset. "
             "Lengths are in millimetres on a flat retina and diameters in micrometres; "
             "the fovea is the origin, the optic disc lies at positive x and positive y "
-            "is superior. `README.md` says how the data were made and what they do not "
-            "represent."
+            f"is superior. The numbers of the tables are rounded to {TABLE_DECIMALS} "
+            "decimals, the lumen diameters of `nodes.csv` and `segments.csv` to "
+            f"{DIAMETER_DECIMALS}; the images are computed from the node table at full "
+            "precision (`native/`). `README.md` says how the data were made and what "
+            "they do not represent."
         ),
         "",
     ]
@@ -1141,7 +1215,9 @@ def dictionary_markdown(previews: bool = True) -> str:
     return "\n".join(lines) + "\n"
 
 
-def check_dictionary(directory: str | Path, awaited: Sequence[str] = ()) -> None:
+def check_dictionary(
+    directory: str | Path, awaited: Sequence[str] = (), written: Sequence[str] | None = None
+) -> list[str]:
     """Refuse a dataset whose files and data dictionary do not describe each other.
 
     The eyes and the fields are those of ``eyes.csv`` and ``windows.csv``. Every table
@@ -1150,10 +1226,17 @@ def check_dictionary(directory: str | Path, awaited: Sequence[str] = ()) -> None
     :func:`other_files`, with its pictures or without, and no file besides. Files that
     are ``awaited`` are still to be written. A :class:`DatasetError` names what does
     not fit.
+
+    ``written`` are the files that the caller wrote, by their places under the
+    directory, if it knows them. Then it is these that have to be described. A file
+    that something else put into the directory in the meantime (a file manager that
+    showed it, say) is not the caller's: it is not held against the dataset, and the
+    places of such files are returned, in order. Without ``written`` every file under
+    the directory is taken for one of the dataset, and nothing is returned.
     """
     root = Path(directory)
-    found = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
-    found |= set(awaited)
+    there = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
+    found = (there if written is None else there & set(written)) | set(awaited)
     eyes = _named_in(root, "eyes.csv", "eye_id")
     fields = _named_in(root, "windows.csv", "window")
 
@@ -1198,6 +1281,7 @@ def check_dictionary(directory: str | Path, awaited: Sequence[str] = ()) -> None
             + "; ".join(problems)
             + "."
         )
+    return sorted(there - found)
 
 
 def _named_in(root: Path, table: str, column: str) -> list[str]:
@@ -1239,9 +1323,69 @@ def _span(values: pd.Series, digits: int) -> str:
     return low if low == high else f"{low} to {high}"
 
 
+def _listed(names: Sequence[str], limit: int = 3) -> str:
+    """The first names of a list, in quotes, and how many more there are."""
+    shown = ", ".join(repr(name) for name in names[:limit])
+    return shown + (f" and {len(names) - limit} more" if len(names) > limit else "")
+
+
 def _plain(value: Any) -> Any:
-    """A parameter value as plain numbers and lists."""
-    return value.tolist() if isinstance(value, np.ndarray) else value
+    """A parameter value in plain numbers, lists and tuples, so that what ``repr``
+    writes of it can be run where there is no NumPy."""
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, (list, tuple)):
+        return type(value)(_plain(item) for item in value)
+    if isinstance(value, Mapping):
+        return {key: _plain(item) for key, item in value.items()}
+    return value
+
+
+def _made_with() -> tuple[str, str]:
+    """Two statements of a README: which package wrote the dataset, and what writes
+    the same files again.
+
+    The version is named as far as it is known to be that of the code that ran
+    (:func:`network.runs_as_installed`), and without its local part, which holds a
+    commit in a build between two releases.
+    """
+    recorded = network.package_version()
+    public = recorded.split("+")[0]
+    package = "the Python package `vivarium_eye_vessels`"
+    in_full = (
+        ""
+        if public == recorded
+        else " `native/vessel_network.json` of every eye has the version in full."
+    )
+    same_code = (
+        "With the same code of the package and the same versions of the libraries it uses"
+    )
+    if recorded == network.NO_VERSION:
+        made = (
+            f"Made with {package}, which was run from its source without an "
+            "installation and so names no version."
+        )
+        again = same_code
+    elif network.runs_as_installed():
+        made = f"Made with {package}, version `{public}`.{in_full}"
+        again = "With the same versions of the package and of the libraries it uses"
+    else:
+        made = (
+            f"Made with {package}. Its installation records version `{public}`, but "
+            "the package was installed in place or run from another copy of its source, "
+            f"so the code that wrote this dataset may be newer than that version.{in_full}"
+        )
+        again = same_code
+    again += (
+        ", this makes the same files again on a processor of the same kind. On a "
+        "processor with other instructions the numerical library computes some functions "
+        "differently in their last digit: the numbers under `native/` then differ in "
+        "their last digits, the path of a vessel may be given a node more or less, and a "
+        "number of a table or a pixel of an image may differ where it follows from that."
+    )
+    return made, again
 
 
 def _how_it_was_made(
@@ -1270,8 +1414,7 @@ def _how_it_was_made(
     call.append(f"    fields={list(fields)!r}, previews={previews!r},")
     for name, given in (("params", params), ("geometry_params", geometry_params)):
         if given:
-            plain = {key: _plain(value) for key, value in given.items()}
-            call.append(f"    {name}={plain!r},")
+            call.append(f"    {name}={_plain(given)!r},")
     return [
         *_wrapped(
             f"Seeds: {seed_text(seeds)}. Parameters of the model: not all are its "
@@ -1304,11 +1447,12 @@ def _zone_entered(windows: pd.DataFrame) -> str:
             f"{start}, {int(entered.iloc[0]):,} of the {int(zone.iloc[0]):,} pixels of the "
             "zone are also vessel (`windows.csv` has the counts for every field)."
         )
+    smallest, largest = f"{int(zone.min()):,}", f"{int(zone.max()):,}"
+    size = smallest if smallest == largest else f"{smallest} to {largest}"
     return (
-        f"{start}, where the zone of an eye has {int(zone.min()):,} to "
-        f"{int(zone.max()):,} pixels, {entered.mean():.1f} of them are also vessel in the "
-        f"mean of the eyes and {int(entered.max()):,} at most (`windows.csv` has the "
-        "counts for every eye and field)."
+        f"{start}, where the zone of an eye has {size} pixels, {entered.mean():.1f} of "
+        f"them are also vessel in the mean of the eyes and {int(entered.max()):,} at most "
+        "(`windows.csv` has the counts for every eye and field)."
     )
 
 
@@ -1325,7 +1469,7 @@ def readme_markdown(
     seeds = [int(seed) for seed in eyes["seed"]]
     fields = list(dict.fromkeys(windows["window"]))
     count = len(eyes)
-    version = network.package_version()
+    made_with, same_again = _made_with()
     first_eye, first_field = eyes["eye_id"].iloc[0], fields[0]
     half = -(-(SUPERSAMPLE**2) // 2)
     these = "this eye" if count == 1 else "these eyes"
@@ -1334,24 +1478,19 @@ def readme_markdown(
     lines += _wrapped(
         f"{_counted(count, 'simulated healthy eye')}, in format version {FORMAT_VERSION} "
         "of the dataset. For each eye: the vessel network as a graph with exact calibers "
-        "and artery/vein labels, and ground-truth masks drawn from that graph in "
+        "and artery/vein labels, and ground-truth masks computed from that graph in "
         f"{_counted(len(fields), 'field')} of view. Everything is exact by construction: "
         "no human labelled anything."
     )
     lines.append("")
     lines += _wrapped(
-        "Made with the Python package `vivarium_eye_vessels`, version "
-        f"`{version}` as it was installed. "
-        "`DATA_DICTIONARY.md` describes every file and column; `data_dictionary.csv` "
-        "holds the same in a table."
+        f"{made_with} `DATA_DICTIONARY.md` describes every file and column; "
+        "`data_dictionary.csv` holds the same in a table."
     )
     lines.append("")
     lines += _how_it_was_made(seeds, fields, previews, params, geometry_params)
     lines.append("")
-    lines += _wrapped(
-        "With the same versions of the package and of the libraries it uses, this "
-        "makes the same files again."
-    )
+    lines += _wrapped(same_again)
 
     lines += ["", "## What is in it", ""]
     tree = [
@@ -1400,21 +1539,30 @@ def readme_markdown(
         f"positive x (its centre at {_span(eyes['disc_x_mm'], 2)} mm in {these}) and "
         "positive y is superior: a right eye as a fundus photograph shows it. In an "
         "image, row 0 is the superior edge and column 0 the edge of smallest x, so the "
-        "disc is on the right. Mirror x for a left eye."
+        "disc is on the right. Mirror x for a left eye. The centre of the pixel in a "
+        "row and a column of an image lies at"
     )
     lines += [
         "",
         "    x_mm = centre_x_mm - side_mm / 2 + (column + 0.5) * pixel_um / 1000",
         "    y_mm = centre_y_mm + side_mm / 2 - (row + 0.5) * pixel_um / 1000",
         "",
-        "## What it is good for",
-        "",
     ]
     lines += _wrapped(
-        "Testing algorithms whose answer can be checked against the graph: vessel "
-        "segmentation, artery/vein classification, centreline extraction, caliber "
-        "measurement, tortuosity, branching and fractal measures, vessel density in a "
-        "field, area and shape of the avascular zone, location of fovea and disc."
+        "with `centre_x_mm`, `centre_y_mm`, `side_mm` and `pixel_um` of the field in "
+        "`windows.csv`."
+    )
+
+    lines += ["", "## What it is good for", ""]
+    lines += _wrapped(
+        "Testing algorithms whose answer can be checked against the graph: artery/vein "
+        "classification, centreline extraction, caliber measurement, tortuosity, "
+        "branching and fractal measures, vessel density in a field, location of fovea "
+        "and disc. For vessel segmentation the masks are the truth of an image that the "
+        "user of the data has to make from them: the dataset holds no image to segment. "
+        "The planned avascular zone is a reference region (mask, outline and area) and "
+        "not an answer to be found: it cannot be recovered from the masks, whose "
+        "vessel-free region about the fovea is much larger (limit 4 below)."
     )
 
     lines += ["", "## What it is not", "", "Read this before using it for training.", ""]
@@ -1442,9 +1590,9 @@ def readme_markdown(
         "ophthalmologists or trained graders. In the repository of the package, "
         "`docs/validation.md` has the evidence and `docs/model.md`, section 10, lists "
         "the known differences from real eyes.",
-        f"**{_counted(count, 'eye')} {'is' if count == 1 else 'are'} an example**, not a "
-        "training set. Any number can be made: one seed is one eye, and the command "
-        "takes any seeds.",
+        "**The number of eyes is a choice.** This dataset holds "
+        f"{_counted(count, 'eye')}. Any number can be made: one seed is one eye, and the "
+        "command takes any seeds.",
     ]
     for number, limit in enumerate(limits, start=1):
         lines += _wrapped(limit, f"{number}. ", "   ")
@@ -1460,12 +1608,33 @@ def readme_markdown(
         "pixel in which it crosses the middle of each column, or of each row if it runs "
         "more along y than along x. A vessel thinner than a pixel is therefore drawn "
         "about one pixel wide, and its area in the mask is larger than its true area; "
-        "`diameter_tenth_um.png` and the graph give the true diameter. Arteries and "
-        "veins are drawn separately: where they cross, or lie side by side within a "
-        "pixel, the pixel carries both labels. `diameter_tenth_um.png` holds, for every "
-        "vessel pixel, the diameter of the widest lumen that holds one of its sub-pixel "
-        "centres or whose centreline passes through it. A vessel that leaves a field is "
-        "cut at its edge."
+        "`diameter_tenth_um.png` and the graph give the true diameter. Every pixel of "
+        "the rule is kept, so a centreline has a corner pixel at some nodes and more "
+        "pixels than a thinned skeleton. Arteries and veins are drawn separately: where "
+        "they cross, or lie side by side within a pixel, the pixel carries both labels. "
+        "`diameter_tenth_um.png` holds, for every vessel pixel, the diameter of the "
+        "widest lumen that holds one of its sub-pixel centres or whose centreline passes "
+        "through it. A vessel that leaves a field is cut at its edge."
+    )
+    lines.append("")
+    lines += _wrapped(
+        "The images are computed from the node table at its full precision "
+        "(`native/vessel_network.parquet`), in a field about its centre at full "
+        f"precision. The tables hold rounded numbers: {TABLE_DECIMALS} decimals, and "
+        f"{DIAMETER_DECIMALS} for the lumen diameters of `nodes.csv` and `segments.csv`. "
+        "The rule applied to the tables therefore gives the images but for a few pixels "
+        "at the edges of vessels, and ten times a diameter of the tables can differ "
+        "from the diameter image by one unit. `native/vessel_network.json` has the "
+        "landmarks of the eye at full precision."
+    )
+    lines.append("")
+    lines += _wrapped(
+        "An example dataset that was passed on before the command `vessel_dataset` "
+        "existed, which holds a directory `code/` with the script that made it, has the "
+        f"same layout and is also format version {FORMAT_VERSION}, but its images of the "
+        "vessels are not these: they were drawn with the line routines of an image "
+        "library, which put the centrelines towards row 0 and column 0 of where the "
+        "vessels run and made the width of a lumen depend on its direction."
     )
 
     lines += [
@@ -1514,6 +1683,51 @@ def read_image(path: str | Path) -> np.ndarray:
         return np.array(image)
 
 
+class _Files:
+    """The files that a run writes under the directory of a dataset. Every path is asked
+    for here, so that the run knows afterwards which of the files there are its own."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self.written: list[str] = []
+
+    def path(self, *parts: str) -> Path:
+        """Where a file is about to be written; the directory for it is made."""
+        path = self.root.joinpath(*parts)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.written.append(path.relative_to(self.root).as_posix())
+        return path
+
+
+def unfinished(state: Mapping[str, Any]) -> str:
+    """Why the eye of a growth state is no finished eye; nothing if it is one.
+
+    An eye is finished when its development is complete and was not ended by the step
+    limit of the growth engine (``max_steps``), which stops development whatever its
+    state. The engine calls that complete as well, but the retina may then not be
+    vascularised.
+    """
+    if not state["done"]:
+        return f"its development is not complete at step {state['step']}"
+    limit = state["params"]["max_steps"]
+    if state["step"] >= limit:
+        return (
+            f"its development was ended by the step limit of the growth engine (max_steps "
+            f"= {limit}) on day {state['time_days']:g}, which may be before its retina was "
+            "vascularised"
+        )
+    return ""
+
+
+def _require_finished(eye_id: str, state: Mapping[str, Any]) -> None:
+    reason = unfinished(state)
+    if reason:
+        raise DatasetError(
+            f"{eye_id} is not a finished eye: {reason}. A dataset holds finished eyes: "
+            "leave the seed out, or give the growth engine more steps."
+        )
+
+
 def write_eye(
     eye_directory: str | Path,
     state: Mapping[str, Any],
@@ -1526,34 +1740,50 @@ def write_eye(
     ``state`` is the growth state of the eye and ``nodes`` its node table with the
     provenance of :func:`network.vessel_network`. Returned are the row of the eye for
     ``eyes.csv`` and its rows for ``windows.csv``, one per field, all of them without
-    the name and the seed of the eye.
+    the name and the seed of the eye. An eye that is not finished (:func:`unfinished`)
+    is refused with a :class:`DatasetError` before anything is written.
     """
     directory = Path(eye_directory)
-    names = field_list(fields)
+    files = _Files(directory.parent)
+    return _write_eye(files, directory.name, state, nodes, field_list(fields), previews)
+
+
+def _write_eye(
+    files: _Files,
+    eye_id: str,
+    state: Mapping[str, Any],
+    nodes: pd.DataFrame,
+    names: Sequence[str],
+    previews: bool,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """:func:`write_eye` for the eye ``eye_id`` of the dataset of ``files``, in the
+    fields ``names``."""
+    _require_finished(eye_id, state)
     anatomy = state["anat"]
-    (directory / "native").mkdir(parents=True, exist_ok=True)
-    network.save_network(nodes, directory / "native" / "vessel_network.parquet")
+    native = files.path(eye_id, "native", "vessel_network.parquet")
+    _, description = network.save_network(nodes, native)
+    files.path(eye_id, "native", description.name)
     segments = network.segments(nodes)
-    _write_table(node_table(nodes), directory / "nodes.csv")
-    _write_table(segment_table(segments), directory / "segments.csv")
-    _write_table(zone_outline(anatomy), directory / "avascular_zone_outline.csv")
+    _write_table(node_table(nodes), files.path(eye_id, "nodes.csv"))
+    _write_table(segment_table(segments), files.path(eye_id, "segments.csv"))
+    _write_table(zone_outline(anatomy), files.path(eye_id, "avascular_zone_outline.csv"))
 
     summaries, pictures = [], []
     for name in names:
         field = FIELDS[name]
+        # about the centre at full precision; windows.csv has it rounded
         centre = field.centre_in(anatomy)
         images = field_images(segments, anatomy, centre, field.side_mm, field.pixels)
-        field_directory = directory / "masks" / name
-        field_directory.mkdir(parents=True, exist_ok=True)
         for file_name, image in images.items():
-            _write_image(image, field_directory / file_name)
+            _write_image(image, files.path(eye_id, "masks", name, file_name))
         summaries.append(
             {"window": name, **field_summary(images, segments, centre, field.side_mm)}
         )
         if previews:
-            pictures.append((f"{directory.name}  {name}", field_preview(images)))
+            pictures.append((f"{eye_id}  {name}", field_preview(images)))
     if previews:
-        _write_image(preview_sheet(pictures, len(pictures)), directory / "preview.png")
+        sheet = preview_sheet(pictures, len(pictures))
+        _write_image(sheet, files.path(eye_id, "preview.png"))
     return eye_summary(state, nodes), summaries
 
 
@@ -1583,33 +1813,40 @@ def write_dataset(
 
     ``seeds`` and ``fields`` are read by :func:`seed_list` and :func:`field_list`:
     ``"2001-2004,2010"`` or a sequence of whole numbers, and names of ``FIELDS`` (all
-    of them if None). The directory must not exist yet or be empty. ``previews`` adds
-    the colour pictures, ``preview.png`` of every eye and ``overview.png``. ``params``
-    and ``geometry_params`` override parameters of the growth engine and of the vessel
+    of them if None). The eyes are written in the order of ``seeds``. The directory
+    must not exist yet or be empty. ``previews`` adds the colour pictures,
+    ``preview.png`` of every eye and ``overview.png``. ``params`` and
+    ``geometry_params`` override parameters of the growth engine and of the vessel
     geometry, as in :func:`network.generate`; the README of the dataset then says so.
 
     What is wrong with the arguments is a ``ValueError``, raised before anything is
-    grown or written. A dataset that does not fit its data dictionary
-    (:func:`check_dictionary`) is a :class:`DatasetError`, and its README is not
-    written. Returned are the tables ``eyes`` and ``windows`` as they were written.
-    The same arguments give the same files.
+    grown or written; a directory that cannot be made or written to is among it
+    (:func:`prepared_directory`). A dataset that would not be what its documents say
+    is a :class:`DatasetError`, and its README is not written: an eye whose
+    development the step limit of the growth engine ended (:func:`unfinished`), which
+    is refused when it has been grown and before anything of it is written, and files
+    that do not fit the data dictionary (:func:`check_dictionary`). A file that
+    something else puts into the directory in the meantime does not stop the dataset;
+    it is named in a note on the error stream when the dataset is finished.
+
+    Returned are the tables ``eyes`` and ``windows`` as they were written. The same
+    arguments give the same files.
     """
     numbers, names = seed_list(seeds), field_list(fields)
     params, geometry_params = dict(params or {}), dict(geometry_params or {})
     plexus.parameters(params)
     geometry.parameters(geometry_params)
-    directory = unused_directory(output_directory)
-    directory.mkdir(parents=True, exist_ok=True)
+    directory = prepared_directory(output_directory)
+    files = _Files(directory)
 
     eye_rows, window_rows = [], []
     for seed in numbers:
         start = time.time()
         named = {"eye_id": f"eye_{seed}", "seed": seed}
         state = plexus.run(seed, params)
+        _require_finished(named["eye_id"], state)
         nodes = network.vessel_network(state, seed, geometry_params)
-        of_eye, of_fields = write_eye(
-            directory / named["eye_id"], state, nodes, names, previews
-        )
+        of_eye, of_fields = _write_eye(files, named["eye_id"], state, nodes, names, previews)
         eye_rows.append({**named, **of_eye})
         window_rows += [{**named, **of_field} for of_field in of_fields]
         click.echo(
@@ -1618,24 +1855,31 @@ def write_dataset(
             f"({time.time() - start:.0f} s)"
         )
 
-    eyes, windows = pd.DataFrame(eye_rows).round(5), pd.DataFrame(window_rows).round(5)
-    _write_table(eyes, directory / "eyes.csv")
-    _write_table(windows, directory / "windows.csv")
+    eyes = pd.DataFrame(eye_rows).round(TABLE_DECIMALS)
+    windows = pd.DataFrame(window_rows).round(TABLE_DECIMALS)
+    _write_table(eyes, files.path("eyes.csv"))
+    _write_table(windows, files.path("windows.csv"))
     definitions = {
         name: [FIELDS[name].centre, FIELDS[name].side_mm, FIELDS[name].pixels]
         for name in names
     }
-    _write_text(directory / "windows.json", json.dumps(definitions, indent=2) + "\n")
+    _write_text(files.path("windows.json"), json.dumps(definitions, indent=2) + "\n")
     if previews:
         widest = max(names, key=lambda name: FIELDS[name].side_mm)
         shown = list(eyes["eye_id"])[:OVERVIEW_EYES]
-        _write_image(overview(directory, shown, widest), directory / "overview.png")
-    _write_text(directory / "DATA_DICTIONARY.md", dictionary_markdown(previews))
-    _write_table(dictionary_rows(previews), directory / "data_dictionary.csv")
+        _write_image(overview(directory, shown, widest), files.path("overview.png"))
+    _write_text(files.path("DATA_DICTIONARY.md"), dictionary_markdown(previews))
+    _write_table(dictionary_rows(previews), files.path("data_dictionary.csv"))
     # the README is written last: a dataset that does not fit its dictionary has none
-    check_dictionary(directory, awaited=["README.md"])
+    not_ours = check_dictionary(directory, awaited=["README.md"], written=files.written)
     readme = readme_markdown(eyes, windows, previews, params, geometry_params)
-    _write_text(directory / "README.md", readme)
+    _write_text(files.path("README.md"), readme)
+    if not_ours:
+        click.echo(
+            f"Note: {directory} also holds {_listed(not_ours)}, which the dataset did not "
+            "write and its data dictionary does not describe.",
+            err=True,
+        )
     return {"eyes": eyes, "windows": windows}
 
 
@@ -1669,7 +1913,7 @@ def main(output_directory: Path, seeds: str, fields: str, no_previews: bool) -> 
     empty."""
     try:
         numbers, names = seed_list(seeds), field_list(fields)
-        unused_directory(output_directory)
+        prepared_directory(output_directory)
     except ValueError as error:
         raise click.UsageError(str(error)) from None
     try:

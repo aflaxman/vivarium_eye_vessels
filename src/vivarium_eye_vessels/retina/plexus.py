@@ -1282,9 +1282,17 @@ def site_demand(state: dict[str, Any]) -> np.ndarray:
     reached is the sum of the demands of that site and of all sites that are perfused
     through it.
 
-    The array is a copy: changing it changes nothing about the eye.
+    The array is a copy: changing it changes nothing about the eye. What is no growth
+    state, such as the anatomy of an eye or a node table, raises ``ValueError``.
     """
-    return state["mesh"]["weight"].copy()
+    try:
+        demand = state["mesh"]["weight"]
+    except (KeyError, IndexError, TypeError):
+        raise ValueError(
+            "site_demand takes a growth state, as init_state and run give it; got "
+            f"{type(state).__name__} without the tissue of an eye."
+        ) from None
+    return demand.copy()
 
 
 def _mesh_path(

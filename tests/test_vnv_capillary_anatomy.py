@@ -6,13 +6,15 @@ rings and circles about the fovea; straight vessels with capillaries at known di
 rungs whose speeds Poiseuille's law gives; and small graphs in which the blood can be
 followed with a pencil. ``Sketch`` writes them out by the rules of the exchange format,
 and the format accepts them. What a measurement should give is computed here from the
-geometry that was drawn, never by the function that is tested.
+geometry that was drawn, never by the function that is tested. The last test measures
+three networks that generators of capillary beds made, where they are cached.
 
 Every test runs with numpy raising where it would otherwise warn, as it does in a
 simulation.
 """
 
 import dataclasses
+import json
 import math
 from pathlib import Path
 from typing import Any, Iterator, Sequence
@@ -62,6 +64,136 @@ EVERY_TARGET = (
     + [f"I{k}" for k in range(1, 5)]
     + ["J1", "K1"]
 )
+
+# The 53 targets once more: the value, the tolerance for the mean of eight eyes, the
+# source that is named, and what the value is. Who changes a target changes it here too.
+ROSE_O = "ROSE-O: Ma 2021, Hao 2022, doi:10.5281/zenodo.12775880"
+CROSSINGS_MARKED = "17.2 with a standard deviation of 8.4, marked on 39 images"
+THE_TARGETS = {
+    "A1": (
+        "21.0, 26.9, 23.6 and 21.7 mm per mm^2",
+        "within 12 % each",
+        "Chan 2012",
+        "measured",
+    ),
+    "A2": (
+        "21.0, 26.9, 23.6 and 21.7 mm per mm^2",
+        "within 12 % each",
+        "Chan 2012",
+        "measured",
+    ),
+    "A3": ("4,940, 3,954, 5,424 and 6,867 um^2", "within 25 % each", "Chan 2012", "measured"),
+    "A4": ("1", "at least 0.85 for beds 1 to 3 and at least 0.60 for bed 0", "", "required"),
+    "A5": ("6.5 and 0.9 um", "within 0.4 and within 0.3 um", "", "unsourced"),
+    "A6": (
+        "three vessels meet at a junction; between 40 um (every projected loop closed) and 230 um (vessels chosen for tracking)",
+        "at most 0.10; the length is reported",
+        "",
+        "unsourced",
+    ),
+    "A7": (
+        "1.31 with a standard deviation of 0.40, on vessels chosen for tracking",
+        "at least 1.10",
+        "",
+        "unsourced",
+    ),
+    "B1": ("30.3 to 34.0 mm per mm^2", "28 to 37 mm per mm^2", "Tam 2010", "measured"),
+    "B2": ("0.78", "within 0.08", "Rosen 2019", "measured"),
+    "B3": (
+        "35 and 46 mm per mm^2, in one focal plane",
+        "within 20 %",
+        "Pinhas 2014",
+        "measured",
+    ),
+    "C1": ("67, 115 and 157 um", "within 12 um", "Lavia 2020", "measured"),
+    "C2": ("48 and 42 um", "within 8 um", "", "unsourced"),
+    "C3": ("about 6.0 and 8.2 mm", "within 0.8 mm", "", "unsourced"),
+    "C4": ("30 to 42 um", "inside that range", "Yu 2015", "measured"),
+    "C5": ("0", "at most 1 %", "", "required"),
+    "C6": ("present", "more than 5 mm per mm^2", "", "required"),
+    "C7": (
+        "1; present (the deep bed has 0.83 of its plateau at 8 mm)",
+        "at least 0.99; present",
+        "Lavia 2020",
+        "measured",
+    ),
+    "D1": (
+        "0.278 mm^2 with a standard deviation of 0.101",
+        "mean within 0.025 mm^2; standard deviation 0.08 to 0.12",
+        "Linderman 2018",
+        "measured",
+    ),
+    "D2": (
+        "1.13 to 1.19; 1.19 with a standard deviation of 0.12; 47.6 degrees",
+        "1.10 to 1.22; 1.12 to 1.24; 40 to 56 degrees",
+        "",
+        "unsourced",
+    ),
+    "D3": ("0", "at most 3 um", "", "required"),
+    "D4": (
+        "68 and 66 um, with a standard deviation of 9",
+        "mean 62 to 72 um",
+        "Chui 2014",
+        "measured",
+    ),
+    "D5": (
+        "515, 522 and 740 um, in 10 eyes",
+        "within 120 um; weighs lightly",
+        "Bonnin 2024",
+        "measured",
+    ),
+    "D6": ("yes", "every eye", "", "required"),
+    "E1": ("0", "0", "", "required"),
+    "E2": ("79 : 21 : 0", "within 7 points", "An 2020", "measured"),
+    "E3": ("0 where there is an intermediate bed", "at most 1 %", "", "required"),
+    "E4": (
+        "3.5 to 4.3 per mm^2; 18.8 um with a standard deviation of 4.0",
+        "3 to 5 per mm^2; 15 to 21 um",
+        "",
+        "unsourced",
+    ),
+    "E5": ("35 to 39 %", "28 to 46 %", "", "unsourced"),
+    "E6": ("9 to 11.6; 10 to 11", "7 to 13", "", "unsourced"),
+    "F1": ("0", "0", "", "required"),
+    "F2": ("1", "0.9 to 1.1", "", "required"),
+    "F3": ("19.9 pL/s; 1.18 to 1.49 mm/s", "within 25 %; 1.0 to 1.6 mm/s", "", "unsourced"),
+    "F4": (
+        "0.50 with a standard deviation of 0.056",
+        "at most 0.90 for beds 1 and 2 and at most 0.95 for bed 3",
+        "Bedggood and Metha 2012",
+        "measured",
+    ),
+    "F5": ("about 2 % of capillaries are without red cells", "at most 6 %", "", "unsourced"),
+    "F6": ("0.7", "within 0.15", "Hwang 2023", "measured"),
+    "F7": (
+        "of the order of 5 to 15 mmHg; not measured in man",
+        "reported, with the highest pressure of a node",
+        "",
+        "unsourced",
+    ),
+    "F8": ("0", "at most 1 %", "", "required"),
+    "F9": (
+        "about 1; not measured, but the ring is no dimmer than the bed in images",
+        "at least 0.6",
+        "",
+        "unsourced",
+    ),
+    "G1": (CROSSINGS_MARKED, "10 to 28", ROSE_O, "measured"),
+    "G2": (CROSSINGS_MARKED, "10 to 28", ROSE_O, "measured"),
+    "G3": ("9 pairs; 7 on angiograms", "reported", "", "unsourced"),
+    "G4": ("0", "0", "", "required"),
+    "H1": ("0", "0", "", "required"),
+    "H2": ("0", "0", "", "required"),
+    "H3": ("0", "at most 0.5 %", "", "required"),
+    "H4": ("0", "0", "", "required"),
+    "H5": ("near 1", "at least 0.95", "", "required"),
+    "I1": ("near 0", "at most 0.10", "", "required"),
+    "I2": ("36 to 39 um a side; none", "25 to 45 um; at most 8 um", "Tang 2021", "measured"),
+    "I3": ("0", "at most 5 um", "", "required"),
+    "I4": ("0", "at most 5 um", "", "required"),
+    "J1": ("0; 0; 0", "0; 0; at most 0.1 %", "", "required"),
+    "K1": ("1", "at least 0.95 for each rule", "", "required"),
+}
 
 Point = tuple[float, float, float]
 
@@ -476,6 +608,31 @@ def test_every_target_is_listed_with_the_functions_that_measure_it() -> None:
         assert "doi:10.5281/zenodo.12775880" in ca.TARGETS[name].source
 
 
+def test_every_target_has_the_value_the_tolerance_and_the_source_that_were_set() -> None:
+    assert list(ca.TARGETS) == list(THE_TARGETS)
+    for name, (value, tolerance, source, kind) in THE_TARGETS.items():
+        target = ca.TARGETS[name]
+        assert (target.value, target.tolerance) == (value, tolerance), name
+        assert (target.source, target.kind) == (source, kind), name
+    # what a value is: measured where the target says, of real eyes without a source that
+    # is named, or what a network must have, which is no measurement of an eye
+    assert ca.TARGET_KINDS == (ca.MEASURED, ca.UNSOURCED, ca.REQUIRED)
+    kinds = [target.kind for target in ca.TARGETS.values()]
+    assert [kinds.count(kind) for kind in ca.TARGET_KINDS] == [18, 14, 21]
+    for name, target in ca.TARGETS.items():
+        assert (target.kind == ca.MEASURED) == bool(target.source), name
+    # five are conditions of one design of the beds, and none of them is a measurement
+    of_one_design = [name for name, target in ca.TARGETS.items() if target.first_design]
+    assert of_one_design == ["A4", "A6", "D6", "H3", "H4"]
+    assert all(ca.TARGETS[name].kind != ca.MEASURED for name in of_one_design)
+    # a target says what its function measures: F6 the beds above the deep one together,
+    # F7 the pressures of the trees
+    assert "the labels 0 to 2" in ca.TARGETS["F6"].quantity
+    assert "pressure of the drawn trees" in ca.TARGETS["F7"].quantity
+    for name, target in ca.TARGETS.items():
+        assert '" "' not in target.quantity and "  " not in target.quantity, name
+
+
 def test_the_roles_are_those_of_the_format() -> None:
     assert (ca.KEPT, ca.PATHWAY_VESSEL) == (KEPT, PATHWAY_VESSEL)
     assert ca.FEEDING_ARTERIOLE == FEEDING and ca.DIVING_ARTERIOLE == DIVING
@@ -504,7 +661,7 @@ def test_a_network_is_read_from_its_four_parts_and_from_its_files(tmp_path: Path
     nodes, segments = sketch.tables()
     meta, grid = sketch.meta(), sketch.layers()
     net = ca.network(nodes, segments, meta, grid)
-    assert (net.nodes, net.pieces) == (len(nodes), len(segments)) == (9, 8)
+    assert (net.node_count, net.piece_count) == (len(nodes), len(segments)) == (9, 8)
     for column in interchange.NODE_COLUMNS:
         assert np.array_equal(getattr(net, column), nodes[column].to_numpy(), equal_nan=True)
     for column in interchange.SEGMENT_COLUMNS:
@@ -525,10 +682,75 @@ def test_a_network_is_read_from_its_four_parts_and_from_its_files(tmp_path: Path
     shifted = segments.assign(a=renamed.index[segments["a"]], b=renamed.index[segments["b"]])
     again = ca.network(renamed, shifted, meta)
     assert np.array_equal(again.a, net.a) and np.array_equal(again.b, net.b)
-    with pytest.raises(ValueError, match="end at the nodes of its node table"):
+    with pytest.raises(ValueError, match="end at the nodes of the network"):
         ca.network(nodes.iloc[:-1], segments, meta)
     with pytest.raises(ValueError, match="an id of its own"):
         ca.network(nodes.set_axis([0] * len(nodes)), segments, meta)
+
+
+def test_what_is_no_network_is_refused_in_words() -> None:
+    sketch = a_small_network()
+    nodes, segments = sketch.tables()
+    meta, grid = sketch.meta(), sketch.layers()
+    with pytest.raises(
+        ValueError,
+        match=r"The nodes of a network have the columns .*; these lack "
+        r"\['pressure', 'tree_node'\]\. A network is made of its nodes, its segments, its "
+        "description and its layer grid, in this order",
+    ):
+        ca.network(nodes.drop(columns=["pressure", "tree_node"]), segments, meta, grid)
+    with pytest.raises(
+        ValueError, match=r"The segments of a network have the columns .*lack \['bed'\]"
+    ):
+        ca.network(nodes, segments.drop(columns="bed"), meta, grid)
+    # the parts in another order
+    with pytest.raises(ValueError, match="The nodes of a network have the columns"):
+        ca.network(segments, nodes, meta, grid)
+    with pytest.raises(ValueError, match="The nodes of a network have the columns"):
+        ca.network(meta, nodes, segments, grid)  # type: ignore[arg-type]
+
+    # a measurement is taken on a Network, not on one of its tables
+    net = ca.network(nodes, segments, meta, grid)
+    asked = [
+        ca.bed_lengths,
+        ca.junctions,
+        ca.capillary_shapes,
+        ca.terminal_ring,
+        ca.flow_balance,
+        ca.pressures,
+        ca.bare_tips,
+        ca.places_far,
+        lambda table: ca.loops(table, np.ones(len(segments), dtype=bool)),
+        lambda table: ca.compare_fields(table, net),
+        lambda table: ca.compare_fields(net, table),
+    ]
+    for measure in asked:
+        for table in (nodes, segments, meta, None):
+            with pytest.raises(
+                ValueError, match="A measurement is taken on a Network, as network.*; got"
+            ):
+                measure(table)
+    # a surface that the layer file does not have, and a place that its grid does not hold
+    with pytest.raises(
+        ValueError, match=r"The layer grid of the network has no surface 'z_nothing'; it has"
+    ):
+        ca.beyond_the_inner_retina(net, surface="z_nothing")
+    with pytest.raises(ValueError, match="has no surface 'x'"):
+        ca.beyond_the_inner_retina(net, surface="x")
+    at = np.array([0.0, 0.2])
+    with pytest.raises(
+        ValueError,
+        match=r"The surface z_nfl_gcl is asked for at 1 places outside the layer grid of the "
+        r"network, which reaches from x = -0.15 to 0.15 and from y = -0.15 to 0.15 mm",
+    ):
+        ca.depth_layer(net, at, np.zeros(2), np.full(2, 0.05))
+    assert ca.depth_layer(net, at - 0.05, np.zeros(2), np.full(2, 0.05)).tolist() == [1, 1]
+    # what the maker of a network could not place is a list of the places
+    counted = dataclasses.replace(net, meta=dict(net.meta, flow={"places_far": 3}))
+    with pytest.raises(
+        ValueError, match="'places_far' of the flow of a description is the list"
+    ):
+        ca.places_far(counted)
 
 
 def test_a_network_knows_its_pieces_and_its_field() -> None:
@@ -659,8 +881,16 @@ def test_the_layers_in_depth_hold_the_beds_that_were_drawn_in_them(
     at = np.zeros(6)
     depths = np.array([0.010, 0.050, 0.100, 0.140, 0.170, 0.200])
     assert ca.depth_layer(net, at, at, depths).tolist() == [0, 1, 2, 3, 3, 4]
+    # a layer ends at its border: with the nerve fibre layer at 30 um, half way into the
+    # inner plexiform layer at 93.5 um, half way into the inner nuclear layer at 131 um,
+    # and with the outer plexiform layer at 175 um
+    at = np.zeros(8)
+    either_side = np.array([0.0299, 0.0301, 0.0934, 0.0936, 0.1309, 0.1311, 0.1749, 0.1751])
+    assert ca.depth_layer(net, at, at, either_side).tolist() == [0, 1, 1, 2, 2, 3, 3, 4]
     with pytest.raises(ValueError, match="z_nfl_gcl of the layer grid"):
-        ca.depth_layer_lengths(ca.network(*a_small_network().tables(), Sketch().meta()))
+        ca.depth_layer_lengths(
+            ca.network(*a_small_network().tables(), Sketch().meta()), (0.0, 0.0), 0.2
+        )
 
 
 def whole_hexagons(centre: tuple[float, float], side: float) -> int:
@@ -683,7 +913,7 @@ def test_the_loops_of_a_honeycomb_are_its_hexagons(
 ) -> None:
     net, _ = comb
     centre, side = (0.0, 0.0), 0.64
-    every = np.ones(net.pieces, dtype=bool)
+    every = np.ones(net.piece_count, dtype=bool)
     between = ca.loops(net, every, centre, side)
     count = whole_hexagons(centre, side)
     assert between["loops"] == count > 50
@@ -709,6 +939,100 @@ def test_the_loops_of_a_honeycomb_are_its_hexagons(
     nothing = ca.bed_loops(net, DEEP, centre, side)["between_centrelines"]
     assert nothing["loops"] == 0 and math.isnan(nothing["mean_um2"])
     assert nothing["share_enclosed"] == 0 and nothing["closedness"] == 0
+
+
+def test_a_gap_between_two_lines_is_no_loop() -> None:
+    # two squares of capillaries: 8.7 um a side, 76 um^2, and 11 um a side, 121 um^2
+    sketch = Sketch(side=0.2, margin=0.05)
+    depth = BED_DEPTH[SUPERFICIAL]
+    for (x, y), side in (((-0.05, 0.0), 0.0087), ((0.03, 0.0), 0.011)):
+        corners = [(x, y), (x + side, y), (x + side, y + side), (x, y + side), (x, y)]
+        sketch.vessel([(px, py, depth) for px, py in corners])
+    net = sketch.network()
+    found = ca.loops(net, np.ones(net.piece_count, dtype=bool), (0.0, 0.0), 0.2)
+    # a loop is counted from 100 um^2; the smaller square is enclosed and is none
+    assert found["loops"] == 1
+    assert found["mean_um2"] == found["median_um2"] == pytest.approx(121.0, rel=0.03)
+    assert found["share_enclosed"] == pytest.approx((121.0 + 75.69) / 0.04e6, rel=0.03)
+
+
+def test_a_loop_is_closed_by_the_vessels_of_the_window() -> None:
+    d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
+    # three sides of a square of capillaries hang on a drawn artery, which is the fourth:
+    # the drawn vessels close loops of the superficial bed, whose label they carry
+    sketch = Sketch(side=0.6, margin=0.1)
+    sketch.drawn(
+        [(-0.2, 0.05, d), (-0.05, 0.05, d), (0.05, 0.05, d), (0.2, 0.05, d)], ARTERY, 0.010
+    )
+    sketch.vessel(
+        [(-0.05, 0.05, d), (-0.05, -0.05, bed), (0.05, -0.05, bed), (0.05, 0.05, d)]
+    )
+    net = sketch.network()
+    of_the_bed = ca.bed_loops(net, SUPERFICIAL, (0.0, 0.0), 0.5)
+    assert of_the_bed["between_centrelines"]["loops"] == 1
+    assert of_the_bed["between_centrelines"]["mean_um2"] == pytest.approx(1e4, rel=0.01)
+    # from wall to wall the loop is narrower by two capillaries of 7 um, and lower by the
+    # radius of the artery and that of a capillary
+    assert of_the_bed["wall_to_wall"]["loops"] == 1
+    assert of_the_bed["wall_to_wall"]["mean_um2"] == pytest.approx(93.0 * 86.5, rel=0.01)
+    assert ca.loops(net, net.made, (0.0, 0.0), 0.5)["loops"] == 0
+    assert ca.bed_loops(net, INTERMEDIATE, (0.0, 0.0), 0.5)["wall_to_wall"]["loops"] == 0
+
+    # a wide vein whose axis runs 15 um outside a window reaches into it with its lumen. It
+    # is no vessel of the window and closes nothing there
+    sketch = Sketch(side=0.8, margin=0.1)
+    sketch.vessel(
+        [(-0.05, 0.19, bed), (-0.05, 0.1, bed), (0.05, 0.1, bed), (0.05, 0.19, bed)]
+    )
+    sketch.drawn([(-0.3, 0.215, d), (0.3, 0.215, d)], VEIN, 0.030)
+    # and a capillary that passes a corner of the window outside it
+    sketch.vessel([(0.19, 0.25, bed), (0.25, 0.19, bed)])
+    net = sketch.network()
+    every = np.ones(net.piece_count, dtype=bool)
+    beside = ca.loops(net, every, (0.0, 0.0), 0.4, wall_to_wall=True)
+    assert beside["loops"] == 0 and beside["share_enclosed"] == 0
+    # in a window that holds its axis, the vein closes the loop with its wall
+    with_the_vein = ca.loops(net, every, (0.0, 0.0), 0.5, wall_to_wall=True)
+    assert with_the_vein["loops"] == 1
+    assert with_the_vein["mean_um2"] == pytest.approx(93.0 * 81.5, rel=0.01)
+    # a piece of which a part lies in the window is one of its vessels, however little
+    parts = ca._with_a_part_in(net, every, (0.0, 0.0), 0.4)
+    assert parts.sum() == 3 and not parts[net.drawn].any()
+    assert ca._with_a_part_in(net, every, (0.0, 0.0), 0.5).all()
+    assert not ca._with_a_part_in(net, net.drawn, (0.0, 0.0), 0.5)[net.made].any()
+
+
+def test_a_capillary_that_climbs_counts_by_its_length_in_space() -> None:
+    sketch = Sketch(side=0.4, margin=0.05)
+    sketch.vessel([(-0.05, 0.0, 0.06), (0.05, 0.0, 0.06)], radius=0.003)
+    # 30 um on the projection and 40 um down: 50 um of capillary
+    sketch.vessel([(0.0, 0.05, 0.06), (0.03, 0.05, 0.10)], radius=0.004)
+    lumen = ca.capillary_lumen(sketch.network(), (0.0, 0.0), 0.4)
+    assert lumen.loc[-1, "mean_um"] == pytest.approx((100 * 6.0 + 50 * 8.0) / 150)
+    assert lumen.loc[-1, "sd_um"] == pytest.approx(math.sqrt(8 / 9))
+    assert lumen.loc[SUPERFICIAL].tolist() == lumen.loc[-1].tolist()
+
+
+def test_a_capillary_whose_ends_all_but_meet_has_no_length_over_its_chord() -> None:
+    sketch = Sketch(side=0.4, margin=0.05)
+    depth = BED_DEPTH[SUPERFICIAL]
+    sketch.vessel([(-0.1, 0.0, depth), (0.0, 0.0, depth)])
+    # a hairpin of 100 um whose ends lie 3 um apart: over a chord of 5 um or less, the
+    # length of a vessel says nothing about how it winds
+    sketch.vessel([(0.05, 0.0, depth), (0.1, 0.0015, depth), (0.05, 0.003, depth)])
+    shapes = ca.capillary_shapes(sketch.network())
+    hairpin = 2000 * math.hypot(0.05, 0.0015)
+    assert shapes["vessels"] == 2
+    assert shapes["length_um"] == pytest.approx((100.0 + hairpin) / 2)
+    assert shapes["length_over_chord"] == pytest.approx(1.0)
+    # with a chord of 6 um it counts
+    sketch = Sketch(side=0.4, margin=0.05)
+    sketch.vessel([(-0.1, 0.0, depth), (0.0, 0.0, depth)])
+    sketch.vessel([(0.05, 0.0, depth), (0.1, 0.003, depth), (0.05, 0.006, depth)])
+    wider = ca.capillary_shapes(sketch.network())
+    assert wider["length_over_chord"] == pytest.approx(
+        (1.0 + 2 * math.hypot(0.05, 0.003) / 0.006) / 2
+    )
 
 
 def test_a_mesh_of_blind_ends_encloses_nothing() -> None:
@@ -747,7 +1071,7 @@ def test_a_line_on_a_picture_is_as_wide_as_asked_and_closes_at_every_angle() -> 
     sketch.vessel([(-0.1, 0.0, 0.06), (0.1, 0.0, 0.06)])
     sketch.drawn([(-0.3, 0.22, 0.03), (0.3, 0.22, 0.03)], VEIN, 0.030)
     net = sketch.network()
-    every, box = np.ones(net.pieces, dtype=bool), (-0.2, -0.2, 0.2, 0.2)
+    every, box = np.ones(net.piece_count, dtype=bool), (-0.2, -0.2, 0.2, 0.2)
     lumens = ca._picture(net, every, box, 0.001, lumens=True)
     assert lumens.shape == (400, 400)
     assert lumens[-10:].all() and not lumens[-11].any()
@@ -969,7 +1293,16 @@ def test_the_beds_are_found_at_their_depths_with_and_without_their_labels(
     assert ca.highest_peaks(peaks, 2) == [67.5, 157.5]
     assert ca.highest_peaks(peaks[1:]) == [67.5, 115.5, 157.5]
     assert ca.highest_peaks(peaks[:2]) is None
-    assert ca.depth_profile_peaks(net, (5.0, 5.0), side) == []
+    # a patch without a vessel has no maxima
+    bare = Sketch(side=0.8, margin=0.1)
+    bare.drawn([(-0.3, 0.3, 0.03), (0.3, 0.3, 0.03)], ARTERY, 0.02)
+    assert ca.depth_profile_peaks(bare.network(), (0.0, 0.0), side) == []
+    # the drawn vessels are not in the profile: a wide artery across the patch is no bed
+    crossed = Sketch(side=0.8, margin=0.1)
+    honeycomb(crossed, EDGE, 0.49, SUPERFICIAL)
+    crossed.drawn([(-0.45, 0.01, 0.030), (0.45, 0.01, 0.030)], ARTERY, 0.020)
+    of_the_bed = ca.depth_profile_peaks(crossed.network(), (0.0, 0.0), side)
+    assert [peak["depth_um"] for peak in of_the_bed] == [67.5]
 
     # a bed of which the patch holds next to nothing has no depth
     few = ca.bed_depths(a_small_network().network(), (0.0, 0.0), 0.2)
@@ -997,6 +1330,26 @@ def test_of_two_maxima_that_an_instrument_cannot_tell_apart_the_higher_stays() -
     # blurred less, a maximum is as narrow as its sheet
     sharp = ca.depth_profile_peaks(net, (0.0, 0.0), 0.3, blur_um=1.0, apart_um=1.0)
     assert [peak["depth_um"] for peak in sharp] == [67.5, 75.5, 157.5]
+
+    # asked without a blur, the profile is blurred to 6.3 um, full width at half maximum:
+    # two sheets 4 um apart are one maximum, 2 exp(-2 / sigma^2) times as high as a sheet
+    # of the same length that lies alone
+    sketch = Sketch(side=0.6, margin=0.1)
+    for depth in (0.0653, 0.0693, 0.1573):
+        honeycomb(sketch, 0.040, 0.39, SUPERFICIAL, depth=depth)
+    net = sketch.network()
+
+    def alone(blur_um: float) -> float:
+        return 1 / (2 * math.exp(-2 / (blur_um / 2.355) ** 2))
+
+    doublet, single = ca.depth_profile_peaks(net, (0.0, 0.0), 0.3)
+    assert (doublet["depth_um"], single["depth_um"]) == (67.5, 157.5)
+    assert doublet["height"] == 1.0 and single["height"] == pytest.approx(
+        alone(6.3), rel=1e-6
+    )
+    narrower = ca.depth_profile_peaks(net, (0.0, 0.0), 0.3, blur_um=5.0)
+    assert narrower[1]["height"] == pytest.approx(alone(5.0), rel=1e-6)
+    assert alone(6.3) == pytest.approx(0.661, abs=5e-4) and alone(5.0) > 0.77
 
 
 def test_a_bed_lies_in_the_slab_that_the_rule_of_a_device_gives_its_depth(
@@ -1044,6 +1397,21 @@ def test_a_bed_lies_in_the_slab_that_the_rule_of_a_device_gives_its_depth(
     moved = ca.slab_shares(sketch.network(deeper), DEEP, ring=(0.0, 3.0))
     assert moved.loc["Optovue", "deep"] == pytest.approx(at_190, abs=0.02)
 
+    # a bed 65 um below the border of the inner plexiform and the inner nuclear layer lies
+    # in the deep slab of all three: that of Topcon ends 70.2 um below that border
+    sketch = Sketch(side=0.6, margin=0.1)
+    honeycomb(sketch, 0.05, 0.39, DEEP, depth=0.177)
+    assert (ca.slab_shares(sketch.network(), DEEP, ring=(0.0, 3.0))["deep"] == 1.0).all()
+    # Zeiss cuts at seven tenths of the way down from the inner surface, wherever that
+    # lies: 147 um deep here, and 138 um where the surface lies 30 um above depth 0
+    sketch = Sketch(side=0.6, margin=0.1)
+    honeycomb(sketch, 0.05, 0.39, DEEP, depth=0.142)
+    flat = ca.slab_shares(sketch.network(), DEEP, ring=(0.0, 3.0))
+    assert flat.loc["Zeiss", "superficial"] == 1.0
+    lifted = dict(FLAT_LAYERS, z_ilm=-0.030)
+    raised = ca.slab_shares(sketch.network(lifted), DEEP, ring=(0.0, 3.0))
+    assert raised.loc["Zeiss", "deep"] == 1.0 and raised.loc["Optovue", "deep"] == 1.0
+
 
 def test_a_vessel_out_of_the_inner_retina_is_found_by_its_wall() -> None:
     sketch = Sketch(side=1.0, margin=0.1)
@@ -1090,10 +1458,11 @@ def about_the_fovea(
     radius: float = 0.3,
     leave_open: int = 0,
     flow: float = math.nan,
+    side: float = 2.4,
 ) -> Sketch:
     """A terminal ring about the fovea, an ellipse or a circle, and the outline that
     its network declares: the polygon through its nodes."""
-    sketch = Sketch(side=2.4, margin=0.1)
+    sketch = Sketch(side=side, margin=0.1)
     corners = circle(
         sketch, radius, role=RING, axes=axes, turned=turned, leave_open=leave_open, flow=flow
     )
@@ -1215,6 +1584,15 @@ def test_every_bed_has_a_zone_of_its_own() -> None:
     )
     assert alone.loc[[INTERMEDIATE, DEEP], "largest_circle_um"].isna().all()
     assert alone["gap_um"].tolist() == [0.0, 20.0, 20.0]
+
+    # the bed of the nerve fibre layer counts with the superficial bed: a circle of it
+    # inside the ring is the edge of the superficial zone
+    sketch = about_the_fovea()
+    circle(sketch, 0.2, bed=NFL_BED, role=RADIAL)
+    with_the_bed_above = ca.bed_zones(sketch.network())
+    assert with_the_bed_above.loc[SUPERFICIAL, "largest_circle_um"] == pytest.approx(
+        400 - 1.5, abs=3.0
+    )
 
 
 def round_ring(ring_flow: float = math.nan, plateau_flow: float = math.nan) -> Sketch:
@@ -1349,6 +1727,18 @@ def test_the_terminal_ring_is_one_closed_chain_or_it_is_said_what_it_lacks() -> 
     branched = ca.terminal_ring(sketch.network())
     assert (branched["closed"], branched["parts"]) == (False, 1)
     assert (branched["open_ends"], branched["branches"]) == (1, 1)
+    # two closed rings are no ring
+    sketch = about_the_fovea(axes=None)
+    circle(sketch, 0.2, role=RING)
+    two = ca.terminal_ring(sketch.network())
+    assert (two["closed"], two["parts"]) == (False, 2)
+    assert (two["open_ends"], two["branches"]) == (0, 0)
+    # nor is a ring with a bridge of its own role across it, which has no open end
+    sketch = about_the_fovea(axes=None)
+    sketch.vessel([(0.3, 0.0, 0.0673), (-0.3, 0.0, 0.0673)], role=RING, bed=SUPERFICIAL)
+    bridged = ca.terminal_ring(sketch.network())
+    assert (bridged["closed"], bridged["parts"]) == (False, 1)
+    assert (bridged["open_ends"], bridged["branches"]) == (0, 2)
 
     assert ca.terminal_ring(a_small_network().network()) == {
         "pieces": 0,
@@ -1478,8 +1868,13 @@ def test_a_bed_is_counted_in_rings_of_distance_from_the_fovea() -> None:
     assert ca.plateau_lengths(net, ring=(2.0, 3.0))[INTERMEDIATE] == pytest.approx(
         50.0, rel=0.01
     )
-    # the quarter below the fovea holds a strip of the field and no more
-    assert ca.plateau_lengths(net, quadrant=(-1, -1))[INTERMEDIATE] < 5.0
+    # of the quarter below the fovea the network holds a strip and no more
+    with pytest.raises(
+        ValueError,
+        match=r"quarter of the ring from 1 to 2.5 mm about the fovea towards \(-1, -1\) "
+        "does not lie in what the network holds",
+    ):
+        ca.plateau_lengths(net, quadrant=(-1, -1))
 
     middles = (table["from_mm"] + table["to_mm"]) / 2
     share = table["bed_2"] / plateau[INTERMEDIATE]
@@ -1564,6 +1959,16 @@ def test_the_bed_of_the_nerve_fibre_layer_is_measured_about_the_disc() -> None:
     assert ca.nerve_fibre_bed(away.network())["on_the_head"] is None
 
 
+def test_capillaries_of_any_bed_count_on_the_nerve_head() -> None:
+    # sixteen capillaries of the superficial bed, each 1 mm long, on the disc
+    sketch = Sketch(centre=DISC, side=2.0, margin=0.1)
+    lines(sketch, 0.05, SUPERFICIAL, (4.0, 0.0, 5.0, 0.8))
+    found = ca.nerve_fibre_bed(sketch.network())
+    assert found["on_the_head"] == pytest.approx(16.0 / (math.pi * DISC_RADIUS**2), rel=5e-3)
+    assert found["length_mm"] == 0 and math.isnan(found["below_the_layer"])
+    assert set(found["spacing_um"].values()) == {None}
+
+
 # ----------------------------------------------------------------------------
 # blood followed through a network
 # ----------------------------------------------------------------------------
@@ -1602,7 +2007,7 @@ def diamond() -> Sketch:
 def test_blood_is_followed_along_the_flow_and_mixed_where_it_meets() -> None:
     net = diamond().network()
     d = ca._direct(net)
-    assert len(d.in_circuit) == 0 and len(d.piece) == net.pieces
+    assert len(d.in_circuit) == 0 and len(d.piece) == net.piece_count
     assert np.allclose(d.q, np.abs(net.flow[d.piece]))
     # every edge runs from its upstream node to its downstream node
     start, joined, end = (
@@ -1648,7 +2053,7 @@ def test_blood_that_enters_from_outside_is_mixed_in() -> None:
     assert entering[end] == 0 and entering[node_at(net, 0.1, 0.0)] == 0
     marked = net.bed == INTERMEDIATE
     assert ca._passed(net, d, marked, None, entering)[end] == pytest.approx(0.25)
-    came_in_at_three = np.zeros(net.nodes)
+    came_in_at_three = np.zeros(net.node_count)
     came_in_at_three[three] = 1.0
     carried = ca._propagate(net, d, np.zeros(3), np.ones(3), entering, came_in_at_three)
     assert carried[end] == pytest.approx(0.75)
@@ -1822,6 +2227,20 @@ def test_a_pathway_is_named_by_the_first_bed_that_its_blood_meets() -> None:
     assert none["pathways"] == 0 and math.isnan(none["superficial"])
 
 
+def test_the_first_bed_of_a_pathway_is_the_nearest_by_the_length_of_the_way() -> None:
+    sketch = Sketch(side=1.0, margin=0.1)
+    d = ON_TOP
+    sketch.drawn([(-0.2, 0.0, d), (0.0, 0.0, d), (0.2, 0.0, d)], ARTERY, 0.02)
+    fork = (0.0, 0.01, 0.05)
+    sketch.vessel([(0.0, 0.0, d), fork], role=DIVING)
+    # 35 um to the superficial bed in three pieces, 120 um to the intermediate bed in one
+    sketch.vessel([fork, junction_of(sketch, 0.03, 0.01, SUPERFICIAL)], role=DIVING, pieces=3)
+    sketch.vessel([fork, junction_of(sketch, 0.0, 0.11, INTERMEDIATE)], role=DIVING)
+    found = ca.first_beds(sketch.network())
+    assert found["counts"] == {"superficial": 1, "intermediate": 0, "deep": 0, "nowhere": 0}
+    assert (found["pathways"], found["connections"]) == (1, 1)
+
+
 def deep_bed(of_the_last_capillary: float = 4 * Q) -> Sketch:
     """A deep bed of two capillaries in a row: a diving arteriole brings three parts of
     blood to the first, a capillary from the intermediate bed one part to the second."""
@@ -1906,6 +2325,17 @@ def test_collecting_venules_are_counted_where_blood_leaves_the_deep_bed() -> Non
     assert inner["per_mm2"] == pytest.approx(1 / (math.pi * 0.25))
     none = ca.collecting_venules(a_small_network().network())
     assert none["feet"] == 0 and none["labelled"] == 0 and math.isnan(none["lumen_um"])
+    # asked without a least lumen, a vein of 10 um or more is one: 11 um, and not 9
+    sketch = Sketch(side=3.0, margin=0.1)
+    drained(1.0, 0.0, 11.0)
+    drained(0.0, 1.0, 9.0)
+    assert ca.collecting_venules(sketch.network())["feet"] == 1
+    # a field that does not hold the ring cannot say how many there are per area of it
+    sketch = Sketch(centre=(1.0, 0.0), side=0.6, margin=0.1)
+    drained(1.0, 0.0, 18.0)
+    beside = ca.collecting_venules(sketch.network())
+    assert beside["feet"] == 1 and beside["lumen_um"] == pytest.approx(18.0)
+    assert math.isnan(beside["per_mm2"]) and math.isnan(none["per_mm2"])
 
 
 def test_pathways_are_the_thin_parts_that_leave_a_wide_vessel() -> None:
@@ -1984,6 +2414,14 @@ def test_pathways_are_the_thin_parts_that_leave_a_wide_vessel() -> None:
     # in a ring about the fovea that holds the lower artery, its thin part counts
     inner = ca.pathways(sketch.network(), ring=(0.2, 0.5))
     assert inner["feeding"]["pathways"] == 1 and inner["feeding"]["attached"] == 1
+    # a vessel of exactly the threshold is not thinner than it
+    sketch = Sketch(side=3.0, margin=0.1)
+    sketch.drawn([(x, 1.0, d) for x in (-0.2, 0.0, 0.2)], ARTERY, 0.015)
+    sketch.drawn([(0.0, 1.0, d), (0.0, 1.1, d)], ARTERY, 0.010, role=PATHWAY_VESSEL)
+    net = sketch.network()
+    assert net.diameter_um.min() == 20.0
+    assert ca.pathways(net)["feeding"]["pathways"] == 0
+    assert ca.pathways(net, threshold_um=20.5)["feeding"]["pathways"] == 1
 
 
 # ----------------------------------------------------------------------------
@@ -2060,6 +2498,81 @@ def test_blood_is_kept_at_every_node_or_the_node_is_counted() -> None:
     lost = ca.flow_balance(supplied(first_capillary=1.2).network())
     assert lost["out_of_balance"] == 2
     assert lost["largest"] == pytest.approx(0.3 / ((2 + 1.2 + 0.5) / 2))
+
+
+def test_blood_is_kept_where_a_vessel_ends_and_only_in_the_field() -> None:
+    d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
+    # a capillary that carries blood into a blind end: the blood appears at one of its ends
+    # and is lost at the other
+    sketch = supplied()
+    sketch.vessel([(0.3, 0.0, bed), (0.35, 0.0, bed)], flow=Q)
+    blind = ca.flow_balance(sketch.network())
+    assert (blind["nodes"], blind["out_of_balance"], blind["largest"]) == (10, 2, 2.0)
+    # the tip of an artery that carries blood on which nothing hangs loses it; the node of
+    # the node table without a parent, where the blood of the artery enters, is not looked at
+    sketch = supplied()
+    sketch.drawn([(-0.3, 0.4, d), (0.0, 0.4, d)], ARTERY, 0.01, flow=2 * Q)
+    tip = ca.flow_balance(sketch.network())
+    assert (tip["nodes"], tip["out_of_balance"], tip["largest"]) == (9, 1, 2.0)
+    # a tip without flow and one that is not solved are no loss
+    for flow in (0.0, math.nan):
+        sketch = supplied()
+        sketch.drawn([(-0.3, 0.4, d), (0.0, 0.4, d)], ARTERY, 0.01, flow=flow)
+        still = ca.flow_balance(sketch.network())
+        assert (still["nodes"], still["out_of_balance"]) == (8, 0)
+
+    # in the margin nothing is looked at: a node there may have lost a piece to the cut
+    sketch = supplied()
+    sketch.vessel([(0.52, 0.0, bed), (0.55, 0.0, bed)], flow=2 * Q)
+    sketch.vessel([(0.55, 0.0, bed), (0.58, 0.0, bed)], flow=Q)
+    in_the_margin = ca.flow_balance(sketch.network())
+    assert (in_the_margin["nodes"], in_the_margin["out_of_balance"]) == (8, 0)
+
+    # asked without a tolerance, a billionth of the throughput is looked for
+    barely = supplied(first_capillary=1.5 * (1 + 2e-7)).network()
+    found = ca.flow_balance(barely)
+    assert found["out_of_balance"] == 2 and found["largest"] == pytest.approx(
+        1.5e-7, rel=1e-3
+    )
+    assert same(found, ca.flow_balance(barely, tolerance=1e-9))
+    assert ca.flow_balance(barely, tolerance=1e-6)["out_of_balance"] == 0
+
+
+def test_the_speeds_of_a_bed_are_held_against_its_own_mean() -> None:
+    radius = 0.0035
+    lumen = math.pi * radius**2
+    sketch = Sketch(side=2.4, margin=0.1)
+
+    def rungs(y: float, speeds: Sequence[float], bed: int, role: int = CAPILLARY) -> None:
+        """Capillaries of 50 um side by side at a height, each with its speed in mm/s."""
+        for number, speed in enumerate(speeds):
+            x = -0.2 + 0.1 * number
+            ends = [(x, y, BED_DEPTH[bed]), (x + 0.05, y, BED_DEPTH[bed])]
+            sketch.vessel(ends, role=role, bed=bed, radius=radius, flow=speed * lumen)
+
+    # a slow bed, 0.5 mm from the fovea: none of its capillaries is slow for it
+    rungs(0.5, (0.04, 0.05, 0.06), SUPERFICIAL)
+    # a fast bed 1 mm from the fovea, with one capillary under a tenth of its mean speed
+    rungs(1.0, (10.0, 10.0, 10.0, 0.5), DEEP)
+    # two capillaries of the bed of the nerve fibre layer, with a speed of their own
+    rungs(-0.5, (0.2, 0.2), NFL_BED, role=RADIAL)
+    net = sketch.network()
+    found = ca.capillary_flow(net)
+    beds = found["beds"]
+    assert beds["vessels"].tolist() == [2, 3, 0, 4]
+    assert beds.loc[SUPERFICIAL, "speed_mm_s"] == pytest.approx(0.05)
+    assert beds.loc[SUPERFICIAL, "slow_share"] == 0.0
+    assert beds.loc[DEEP, "speed_mm_s"] == pytest.approx(7.625)
+    assert beds.loc[DEEP, "slow_share"] == pytest.approx(0.25)
+    assert beds.loc[NFL_BED, "slow_share"] == 0.0
+    # the deep bed against the beds above it together, vessel for vessel: the labels 0 to 2
+    above = np.mean([0.04, 0.05, 0.06, 0.2, 0.2])
+    assert found["deep_over_upper"] == pytest.approx(7.625 / above)
+    # near the fovea is within 0.75 mm of it, where flow was measured in living eyes
+    assert found["near_the_fovea"]["vessels"] == 5
+    assert found["near_the_fovea"]["speed_mm_s"] == pytest.approx(above)
+    assert same(found["near_the_fovea"], ca.capillary_flow(net, 0.75)["near_the_fovea"])
+    assert ca.capillary_flow(net, about_the_fovea=1.5)["near_the_fovea"]["vessels"] == 9
 
 
 def test_the_veins_are_delivered_the_blood_that_they_are_labelled_with() -> None:
@@ -2302,11 +2815,35 @@ def test_an_artery_and_a_vein_cross_where_their_centrelines_do() -> None:
 
     through = ca.overlapping_lumens(net)
     assert through == {"pairs": 5.0, "overlapping": 1.0, "deepest_um": pytest.approx(35.0)}
-    assert ca.overlapping_lumens(a_small_network().network()) == {
-        "pairs": 0.0,
-        "overlapping": 0.0,
-        "deepest_um": 0.0,
-    }
+    none = ca.overlapping_lumens(a_small_network().network())
+    assert none == {"pairs": 0.0, "overlapping": 0.0, "deepest_um": 0.0}
+    # where lumens cross and stay apart, the deepest overlap is 0 and not -0
+    apart = dataclasses.replace(net, depth=np.where(net.depth == 0.020, 0.2, net.depth))
+    clear = ca.overlapping_lumens(apart)
+    assert (clear["pairs"], clear["overlapping"]) == (5, 0)
+    assert str(clear["deepest_um"]) == str(none["deepest_um"]) == "0.0"
+
+
+def test_a_crossing_is_shown_by_its_widest_pair_and_stands_apart_from_the_next() -> None:
+    sketch = Sketch(side=1.0, margin=0.1)
+    sketch.drawn([(-0.45, 0.0, 0.030), (0.45, 0.0, 0.030)], ARTERY, 0.020)
+    # two veins 8 um apart cross the artery in one crossing, which is that of the wider
+    sketch.drawn([(-0.2, -0.3, 0.080), (-0.2, 0.3, 0.080)], VEIN, 0.005)
+    sketch.drawn([(-0.192, -0.3, 0.095), (-0.192, 0.3, 0.095)], VEIN, 0.015)
+    # two veins 50 um apart cross it in two
+    sketch.drawn([(0.2, -0.3, 0.080), (0.2, 0.3, 0.080)], VEIN, 0.010)
+    sketch.drawn([(0.25, -0.3, 0.080), (0.25, 0.3, 0.080)], VEIN, 0.010)
+    net = sketch.network()
+    found = ca.artery_vein_crossings(net)
+    assert found["pairs"].tolist() == [2, 1, 1]
+    assert found["x"].tolist() == pytest.approx([-0.192, 0.2, 0.25])
+    assert found["vein_um"].tolist() == pytest.approx([30.0, 20.0, 20.0])
+    assert found["thinner_um"].tolist() == pytest.approx([30.0, 20.0, 20.0])
+    assert found["gap_um"].tolist() == pytest.approx([30.0, 20.0, 20.0])
+    # intersections are one crossing within 15 um of each other
+    assert same(found, ca.artery_vein_crossings(net, together=0.015))
+    assert len(ca.artery_vein_crossings(net, together=0.005)) == 4
+    assert ca.artery_vein_crossings(net, together=0.06)["pairs"].tolist() == [2, 2]
 
 
 def test_the_vessels_across_a_circle_about_the_fovea_are_counted_by_kind() -> None:
@@ -2333,6 +2870,12 @@ def test_the_vessels_across_a_circle_about_the_fovea_are_counted_by_kind() -> No
     # the winding artery begins on the circle of 1 mm, which it therefore does not cross
     assert ca.circle_crossings(net, radius=1.0) == {"arteries": 5.0, "veins": 4.0}
     assert ca.circle_crossings(net, radius=1.35) == {"arteries": 6.0, "veins": 4.0}
+    # a vessel of exactly the least lumen counts: the vein of 16 um
+    sixteen = float(net.diameter_um[(net.kind == VEIN) & (net.diameter_um < 17)].max())
+    assert sixteen == pytest.approx(16.0)
+    assert ca.circle_crossings(net, least_lumen_um=sixteen) == {"arteries": 7.0, "veins": 3.0}
+    above = float(np.nextafter(sixteen, 20.0))
+    assert ca.circle_crossings(net, least_lumen_um=above) == {"arteries": 7.0, "veins": 2.0}
 
 
 # ----------------------------------------------------------------------------
@@ -2504,6 +3047,27 @@ def test_the_bed_beside_a_vessel_begins_where_its_capillaries_begin() -> None:
     )
     assert (nothing["vessel_mm"] == 0).all() and nothing["plateau"].isna().all()
 
+    # the plateau is taken from 90 um: of a bed that begins 97 um from the wall it holds
+    # every capillary, and the 90 um before it are missing
+    sketch = Sketch(centre=(3.0, 3.0), side=1.5, margin=0.1)
+    beside(0.0, ARTERY, 0.020, KEPT, 97.0)
+    late = ca.free_zone(sketch.network()).loc["kept arteries of 30 to 45 um"]
+    assert late["plateau"] == pytest.approx(100.0, rel=0.02)
+    assert late["within_20um"] == 0.0 and late["half_plateau_um"] == 95.0
+    assert late["missing_um"] == pytest.approx(90.0, abs=1.5)
+
+    # asked without circles to leave out, 0.7 mm about the fovea are not looked at: of an
+    # artery of 2.4 mm through the fovea, 1.0 mm
+    through = Sketch(side=2.4, margin=0.1)
+    through.drawn([(-1.25, 0.0, ON_TOP), (1.25, 0.0, ON_TOP)], ARTERY, 0.020)
+    net = through.network()
+    looked_at = ca.free_zone(net).loc["kept arteries of 30 to 45 um", "vessel_mm"]
+    assert looked_at == pytest.approx(1.0, abs=0.004)
+    everywhere = ca.free_zone(net, leave_out=())
+    assert everywhere.loc["kept arteries of 30 to 45 um", "vessel_mm"] == pytest.approx(
+        2.4, abs=0.004
+    )
+
 
 # ----------------------------------------------------------------------------
 # two fields of one eye
@@ -2574,6 +3138,18 @@ def test_a_smaller_field_of_an_eye_is_a_part_of_a_larger_one() -> None:
     )
     assert stricter["flow_off"] == 5
 
+    # a piece whose end lies 10 nm from where the larger network has it is another piece
+    moved = larger()
+    node = moved.pieces[inside[100]][0]
+    place = moved.places[node]
+    at_the_node = sum(
+        any(small.places[end] == place for end in piece[:2]) for piece in small.pieces
+    )
+    moved.places[node] = (place[0] + 1e-5, place[1], place[2])
+    off = ca.compare_fields(small.network(), moved.network())
+    assert off["without"] == at_the_node >= 2
+    assert off["another_lumen"] == 0 and off["another_label"] == 0
+
     # a field that reaches beyond the larger one is compared as far as the larger one holds it
     across = whole.cut_out((0.5, 0.0), 0.4, 0.05)
     held = sum(
@@ -2642,3 +3218,387 @@ def test_asked_without_a_window_a_measurement_looks_where_its_source_measured() 
         0.03 < slabs.loc["Topcon", "superficial"] == slabs.loc["Zeiss", "superficial"] < 0.2
     )
     assert ca.slab_shares(net, DEEP, (1.3, 3.0)).loc["Topcon", "superficial"] == 0
+
+
+# ----------------------------------------------------------------------------
+# what a network holds
+# ----------------------------------------------------------------------------
+def test_a_place_that_a_network_does_not_hold_is_refused_by_name(
+    comb: tuple[ca.Network, list[tuple[Point, Point]]],
+) -> None:
+    net, edges = comb
+    assert net.margin == 0.1
+    assert net.held() == pytest.approx((-0.5, -0.5, 0.5, 0.5))
+    assert net.held(with_margin=False) == pytest.approx((-0.4, -0.4, 0.4, 0.4))
+    assert net.holds((-0.5, -0.5, 0.5, 0.5)) and not net.holds((-0.5, -0.5, 0.5, 0.501))
+    assert net.holds((-0.4, -0.4, 0.4, 0.4), with_margin=False)
+    assert not net.holds((-0.41, -0.4, 0.4, 0.4), with_margin=False)
+
+    # the windows of the sources lie 2 mm nasal and 1 mm temporal of the fovea, where
+    # this field of 0.8 mm at the fovea has nothing: that is no bed of length 0
+    field = (
+        r"its field of 0.8 mm at \(0, 0\) with its margin of 0.1 mm, x from -0.5 to 0.5 and "
+        r"y from -0.5 to 0.5 mm\. No vessel is measured where a network has none to show\."
+    )
+    nasal = r"The window of 1 mm at \(2, 0\) does not lie in what the network holds: " + field
+    for measure in (
+        ca.bed_lengths,
+        ca.depth_layer_lengths,
+        ca.capillary_lumen,
+        lambda network: ca.loops(network, network.made),
+        lambda network: ca.bed_loops(network, SUPERFICIAL),
+    ):
+        with pytest.raises(ValueError, match=nasal):
+            measure(net)
+    temporal = r"The window of 0.3 mm at \(-1, 0\) does not lie in what the network holds"
+    for measure in (ca.depth_profile_peaks, ca.bed_depths):
+        with pytest.raises(ValueError, match=temporal):
+            measure(net)
+    # a window that lies half outside is refused as well, and one that fills field and
+    # margin is measured
+    with pytest.raises(ValueError, match=r"The window of 0.6 mm at \(0.3, 0\) does not lie"):
+        ca.bed_lengths(net, (0.3, 0.0), 0.6)
+    whole = ca.bed_lengths(net, (0.0, 0.0), 1.0)
+    assert whole.loc[SUPERFICIAL, "vessels"] == pytest.approx(
+        length_in_square(edges, (0.0, 0.0), 1.0), rel=2e-3
+    )
+    # rings and circles about the fovea: lengths as far as field and margin, counts of
+    # nodes as far as the field
+    with pytest.raises(
+        ValueError, match="The ring of up to 800 um about the fovea does not lie in what"
+    ):
+        ca.lengths_about_the_fovea(net)
+    assert len(ca.lengths_about_the_fovea(net, rings_um=((300, 400), (400, 500)))) == 2
+    with pytest.raises(
+        ValueError,
+        match=r"The quarter of the ring from 1 to 2.5 mm about the fovea towards \(-1, \+1\) "
+        "does not lie in what the network holds",
+    ):
+        ca.plateau_lengths(net)
+    in_the_field = (
+        r"its field of 0.8 mm at \(0, 0\), x from -0.4 to 0.4 and y from -0.4 to 0.4"
+    )
+    with pytest.raises(
+        ValueError,
+        match="The ring from 0.5 to 1.4 mm about the fovea does not lie in what the network "
+        "holds: " + in_the_field,
+    ):
+        ca.pathways(net)
+    with pytest.raises(
+        ValueError,
+        match="The circle of 1.2 mm about the fovea does not lie in what the network holds: "
+        + in_the_field,
+    ):
+        ca.circle_crossings(net)
+    with pytest.raises(ValueError, match="The circle of 0.41 mm about the fovea"):
+        ca.circle_crossings(net, radius=0.41)
+    assert ca.circle_crossings(net, radius=0.4) == {"arteries": 0.0, "veins": 0.0}
+    assert ca.pathways(net, ring=(0.1, 0.4))["feeding"]["pathways"] == 0
+    # of an answer with several entries, the one of a ring that is not held is no number
+    assert math.isnan(ca.collecting_venules(net)["per_mm2"])
+    assert ca.collecting_venules(net, ring=(0.1, 0.4))["per_mm2"] == 0.0
+
+
+def test_a_zone_is_looked_for_where_a_network_holds_the_fovea() -> None:
+    away = Sketch(centre=(2.0, 0.0), side=1.0, margin=0.1)
+    honeycomb(away, EDGE, 0.58, SUPERFICIAL)
+    net = away.network()
+    assert ca.bed_lengths(net).loc[SUPERFICIAL, "vessels"] > 25
+    for measure in (
+        ca.avascular_zone,
+        ca.bed_zones,
+        ca.lengths_about_the_zone,
+        ca.ring_speed,
+    ):
+        with pytest.raises(
+            ValueError,
+            match=r"The fovea, with 0.1 mm about it, does not lie in what the network holds: "
+            r"its field of 1 mm at \(2, 0\), x from 1.5 to 2.5 and y from -0.5 to 0.5 mm",
+        ):
+            measure(net)
+    # the zone that such a network declares has its area, and nothing to hold it against
+    diamond_about_the_fovea = [[0.3, 0.0], [0.0, 0.3], [-0.3, 0.0], [0.0, -0.3]]
+    declaring = dataclasses.replace(
+        net, meta=dict(net.meta, avascular_zone={"outline_mm": diamond_about_the_fovea})
+    )
+    declared = ca.declared_zone(declaring)
+    assert declared["declared"] and declared["area_mm2"] == pytest.approx(0.18)
+    assert declared["measured_over_declared"] is None and declared["deepest_inside_um"] == 0
+
+    # a field at the fovea that is smaller than the 2 mm in which a zone is looked for: a
+    # ring that is closed has its zone there, and of one that is open it is said how far
+    # the network reaches
+    zone = ca.avascular_zone(about_the_fovea(axes=None, side=1.0).network())
+    assert zone["closed"] and zone["area_mm2"] == pytest.approx(
+        math.pi * (0.3 - LINE) ** 2, rel=0.005
+    )
+    opened = about_the_fovea(axes=None, side=1.0, leave_open=40)
+    assert ca.avascular_zone(opened.network()) == {
+        "closed": False,
+        "why": "the vessels about the fovea leave an opening in what the network holds, x "
+        "from -0.6 to 0.6 and y from -0.6 to 0.6 mm, which is less than the 2 mm about the "
+        "fovea in which a zone is looked for",
+    }
+
+
+def test_a_bed_label_and_a_choice_of_pieces_are_those_of_the_network(
+    comb: tuple[ca.Network, list[tuple[Point, Point]]],
+) -> None:
+    net, _ = comb
+    labels = (
+        "The bed labels of a network are 0 .nerve fibre layer., 1 .superficial., 2 "
+        ".intermediate., 3 .deep. and 4 .between beds.; got "
+    )
+    for bed in (5, -1, 1.0, True, "deep", None):
+        for measure in (
+            lambda label: ca.bed_loops(net, label, (0.0, 0.0), 0.6),
+            lambda label: ca.bed_cover(net, label),
+            lambda label: ca.slab_shares(net, label),
+            lambda label: ca.largest_part(net, label),
+        ):
+            with pytest.raises(ValueError, match=labels):
+                measure(bed)
+    assert ca.bed_cover(net, np.int8(SUPERFICIAL)) == 1.0
+    assert ca.largest_part(net, CONNECTING)["parts"] == 0
+
+    every = np.ones(net.piece_count, dtype=bool)
+    chosen = (
+        f"Pieces are chosen with one truth value for each of the {net.piece_count} pieces "
+        "of the network; got an array of the type "
+    )
+    for pieces in (every[:-1], every.astype(int), np.flatnonzero(every), [True, False], 1):
+        for measure in (
+            lambda choice: ca.loops(net, choice, (0.0, 0.0), 0.6),
+            lambda choice: ca.avascular_zone(net, choice),
+            lambda choice: ca.vessels_between_junctions(net, choice),
+            lambda choice: ca.artery_vein_crossings(net, choice),
+            lambda choice: ca.circle_crossings(net, 0.3, choice),
+        ):
+            with pytest.raises(ValueError, match=chosen):
+                measure(pieces)
+    # the truth values may come as a list
+    assert same(
+        ca.loops(net, every.tolist(), (0.0, 0.0), 0.6), ca.loops(net, every, (0.0, 0.0), 0.6)
+    )
+
+
+def test_a_long_piece_is_measured_wherever_its_parts_lie() -> None:
+    # one piece of 1.2 mm whose middle lies 0.85 mm from the window that it ends in
+    sketch = Sketch(centre=(0.5, 0.0), side=2.0, margin=0.1)
+    sketch.vessel([(0.25, 0.0, BED_DEPTH[DEEP]), (1.45, 0.0, BED_DEPTH[DEEP])], bed=DEEP)
+    net = sketch.network()
+    assert ca.bed_lengths(net, (0.0, 0.0), 0.6).loc[DEEP, "vessels"] == pytest.approx(
+        0.05 / 0.36, rel=1e-6
+    )
+    assert ca.capillary_lumen(net, (0.0, 0.0), 0.6).loc[DEEP, "mean_um"] == pytest.approx(7.0)
+    assert ca.bed_depths(net, (0.0, 0.0), 0.6).loc[DEEP, "capillaries"] == pytest.approx(
+        0.05 / 0.36, rel=1e-6
+    )
+    peaks = ca.depth_profile_peaks(net, (0.0, 0.0), 0.6)
+    assert [peak["depth_um"] for peak in peaks] == [157.5]
+    assert ca.lengths_about_the_fovea(net, rings_um=((200, 300),)).loc[
+        "200-300", "bed_3"
+    ] == pytest.approx(0.05 / (math.pi * 0.05), rel=1e-6)
+
+
+# ----------------------------------------------------------------------------
+# networks that a model made
+# ----------------------------------------------------------------------------
+# Three earlier generators of capillary beds, none of them in this package, each made
+# the network of the field of 6 mm at the fovea of eye 2001. The numbers below were
+# measured on those networks by an earlier implementation of the definitions of this
+# module, and are given as it reported them, to four significant digits. The networks are
+# no part of the package (63 MB): the test reads them from the cache directory of the
+# reference data and is skipped where they are not.
+EARLIER_FIELD = "fovea6_2001"
+# beds 0 to 3 in the window of 1 mm at 2 mm nasal: capillary length per area, the mean
+# lumen of the capillaries, and count, mean area and enclosed share of the loops of the
+# vessels of the bed that are not drawn, between centrelines and from wall to wall
+EARLIER_BEDS = {
+    "mesh": [
+        (10.99, 6.959, (22, 9155.0, 0.2015), (22, 7596.0, 0.1671)),
+        (22.93, 6.743, (126, 3737.0, 0.471), (119, 3132.0, 0.373)),
+        (18.09, 6.755, (55, 13156.7, 0.7236), (55, 11505.2, 0.6328)),
+        (19.63, 6.445, (63, 10473.0, 0.6598), (63, 9062.0, 0.5709)),
+    ],
+    "units": [
+        (19.28, 5.842, (18, 3472.0, 0.06265), (16, 4721.0, 0.07566)),
+        (21.08, 6.117, (89, 4609.0, 0.4103), (88, 3770.0, 0.3318)),
+        (22.19, 6.283, (88, 7713.0, 0.6789), (88, 6590.0, 0.58)),
+        (20.8, 6.188, (73, 8522.0, 0.6224), (69, 7796.0, 0.5381)),
+    ],
+    "growth": [
+        (21.22, 6.638, (41, 3791.0, 0.1556), (35, 3469.0, 0.1215)),
+        (22.51, 6.747, (85, 6640.0, 0.5646), (83, 5675.0, 0.4711)),
+        (20.51, 7.01, (70, 9728.0, 0.681), (70, 8386.0, 0.5871)),
+        (18.3, 7.11, (65, 11075.5, 0.72), (61, 10343.1, 0.6311)),
+    ],
+}
+# the same window: the drawn vessels per area, and the loops of all vessels with the label
+# of the superficial bed, the drawn ones among them, between centrelines and from wall to
+# wall; the avascular zone: its area, its axis ratio, the largest circle in it and its
+# acircularity followed at 10 um; junctions per area and the share with four vessels or
+# more; ties on veins and those that give blood, ties on arteries and those that take it;
+# the pressures of the trees where blood leaves the arteries and enters the veins; pairs of
+# a drawn artery and a drawn vein that cross, and those whose lumens run through each other
+EARLIER_REST = {
+    "mesh": {
+        "drawn": 7.479,
+        "with_the_drawn": ((180, 3193.0, 0.5752), (151, 2878.0, 0.4352)),
+        "zone": (0.2503, 1.36, 489.2, 1.228),
+        "junctions": (700.5, 0.08236),
+        "ties": (787, 6, 919, 26),
+        "pressures": (47.25, 21.42),
+        "lumens": (228, 104, 78.57),
+    },
+    "units": {
+        "drawn": 7.481,
+        "with_the_drawn": ((142, 4193.0, 0.5958), (125, 3520.0, 0.4401)),
+        "zone": (0.2697, 1.159, 472.8, 1.201),
+        "junctions": (404.0, 0.5219),
+        "ties": (1184, 41, 860, 46),
+        "pressures": (20.09, 2.347),
+        "lumens": (228, 0, 0.0),
+    },
+    "growth": {
+        "drawn": 7.479,
+        "with_the_drawn": ((164, 4440.0, 0.7294), (146, 3671.0, 0.5366)),
+        "zone": (0.3099, 1.136, 527.0, 1.153),
+        "junctions": (648.2, 0.2373),
+        "ties": (826, 8, 664, 0),
+        "pressures": (52.03, 22.85),
+        "lumens": (228, 33, 26.39),
+    },
+}
+
+
+def an_earlier_network(design: str) -> ca.Network:
+    """The network of one earlier generator, or a skip where it is not cached. Its files
+    are those of a first draft of the format: a piece of the role 0 is a drawn vessel;
+    of the others a capillary is one with a lumen under 10 um, whatever its label, and
+    a vessel between two junctions has to be found."""
+    from scipy import sparse
+    from scipy.sparse import csgraph
+
+    from vivarium_eye_vessels.vnv import reference_data
+
+    directory = reference_data.get_cache_dir() / "capillary_networks" / design
+    paths = [
+        directory / f"{EARLIER_FIELD}{ending}"
+        for ending in ("_nodes.parquet", "_segments.parquet", ".json")
+    ]
+    for path in paths:
+        if not path.is_file():
+            pytest.skip(f"not cached: {path}")
+    nodes, segments = pd.read_parquet(paths[0]), pd.read_parquet(paths[1])
+    meta = json.loads(paths[2].read_text(encoding="utf-8"))
+    ids = pd.Index(nodes.index)
+    a, b = ids.get_indexer(segments["a"].to_numpy()), ids.get_indexer(
+        segments["b"].to_numpy()
+    )
+    radius = segments["radius"].to_numpy(float)
+    kind = segments["kind"].to_numpy(np.int8)
+    drawn = segments["role"].to_numpy() == KEPT
+    role = np.full(len(segments), INTERMEDIATE_VENULE, dtype=np.int8)
+    role[kind == ARTERY] = FEEDING
+    role[kind == VEIN] = POSTCAPILLARY
+    role[2000.0 * radius < 10.0] = CAPILLARY
+    role[drawn] = KEPT
+    # two made pieces are one vessel where they meet alone and off the drawn vessels
+    degree = np.bincount(np.concatenate([a, b]), minlength=len(nodes))
+    on_drawn = np.bincount(np.concatenate([a[drawn], b[drawn]]), minlength=len(nodes)) > 0
+    made = np.flatnonzero(~drawn)
+    ends = np.concatenate([a[made], b[made]])
+    piece = np.concatenate([np.arange(len(made)), np.arange(len(made))])
+    through = (degree[ends] == 2) & ~on_drawn[ends]
+    piece = piece[through][np.argsort(ends[through], kind="stable")]
+    joined = sparse.coo_matrix(
+        (np.ones(len(piece) // 2, np.int8), (piece[0::2], piece[1::2])),
+        shape=(len(made), len(made)),
+    )
+    strand = np.full(len(segments), -1, dtype=np.int64)
+    strand[made] = csgraph.connected_components(joined, directed=False)[1]
+    if "tree_node" in nodes:
+        rows = nodes["tree_node"].to_numpy(np.int64)
+    else:
+        rows = np.where(on_drawn, np.arange(len(nodes)), -1)
+    return ca.Network(
+        x=nodes["x"].to_numpy(float),
+        y=nodes["y"].to_numpy(float),
+        depth=nodes["depth"].to_numpy(float),
+        pressure=nodes["pressure"].to_numpy(float),
+        tree_node=rows,
+        a=a,
+        b=b,
+        radius=radius,
+        kind=kind,
+        bed=segments["bed"].to_numpy(np.int8),
+        role=role,
+        flow=segments["flow"].to_numpy(float),
+        speed=segments["speed"].to_numpy(float),
+        strand=strand,
+        pathway=np.full(len(segments), -1, dtype=np.int64),
+        tree_segment=np.where(drawn, 0, -1).astype(np.int64),
+        meta=meta,
+    )
+
+
+@pytest.mark.parametrize("design", list(EARLIER_BEDS))
+def test_a_network_that_a_model_made_is_measured_as_it_was_before(design: str) -> None:
+    net = an_earlier_network(design)
+
+    def as_reported(value: float) -> Any:
+        """A number that was reported to four significant digits."""
+        return pytest.approx(value, rel=6e-4, abs=1e-12)
+
+    def reported(found: dict[str, float], loops: tuple[int, float, float]) -> None:
+        count, mean, share = loops
+        assert found["loops"] == count
+        assert found["mean_um2"] == as_reported(mean)
+        assert found["share_enclosed"] == as_reported(share)
+
+    assert (net.centre, net.side) == ((0.0, 0.0), 6.0)
+    lengths, lumens = ca.bed_lengths(net), ca.capillary_lumen(net)
+    for bed, (capillaries, lumen, between, wall_to_wall) in enumerate(EARLIER_BEDS[design]):
+        assert lengths.loc[bed, "capillaries"] == as_reported(capillaries), bed
+        assert lumens.loc[bed, "mean_um"] == as_reported(lumen), bed
+        of_the_bed = (net.bed == bed) & net.made
+        reported(ca.loops(net, of_the_bed), between)
+        # of the lumens only those of the window are drawn: with every lumen that reaches
+        # into it, bed 3 of the first network has 64 loops here, not 63
+        reported(ca.loops(net, of_the_bed, wall_to_wall=True), wall_to_wall)
+    rest = EARLIER_REST[design]
+    drawn = lengths.loc[SUPERFICIAL, ["kept_vessels", "pathway_vessels"]].sum()
+    assert drawn == as_reported(rest["drawn"])
+    with_the_drawn = ca.bed_loops(net, SUPERFICIAL)
+    reported(with_the_drawn["between_centrelines"], rest["with_the_drawn"][0])
+    reported(with_the_drawn["wall_to_wall"], rest["with_the_drawn"][1])
+
+    zone = ca.avascular_zone(net)
+    measures = ("area_mm2", "axis_ratio", "largest_circle_um", "acircularity_10um")
+    assert zone["closed"]
+    assert [zone[name] for name in measures] == [as_reported(value) for value in rest["zone"]]
+
+    junctions = ca.junctions(net)
+    assert (junctions["per_mm2"], junctions["four_or_more"]) == tuple(
+        as_reported(value) for value in rest["junctions"]
+    )
+    ties = ca.ties_against_the_flow(net)
+    assert (
+        ties["on_veins"],
+        ties["veins_giving"],
+        ties["on_arteries"],
+        ties["arteries_taking"],
+    ) == rest["ties"]
+    pressures = ca.pressures(net)
+    assert (pressures["arterial"], pressures["venous"]) == tuple(
+        as_reported(value) for value in rest["pressures"]
+    )
+    through = ca.overlapping_lumens(net)
+    assert (through["pairs"], through["overlapping"]) == rest["lumens"][:2]
+    if rest["lumens"][1]:
+        assert through["deepest_um"] == as_reported(rest["lumens"][2])
+    else:
+        assert (
+            through["deepest_um"] == 0.0 and math.copysign(1.0, through["deepest_um"]) == 1.0
+        )

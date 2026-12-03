@@ -72,7 +72,7 @@ BEDS_OF_ROLE = {
     7: {4},
     8: {3},
     9: {0, 1, 2, 3},
-    10: {0, 1, 2, 3},
+    10: {1},
     11: {0},
     12: {4},
 }
@@ -1016,6 +1016,16 @@ def a_drawn_vessel_outside_the_superficial_bed(net: Network) -> None:
     net.segments.loc[net.segment(role=1), "bed"] = 0
 
 
+@breaks(r"has the role 10 \(terminal ring\) and the bed 2; the bed of that role is 1\.")
+def a_terminal_ring_outside_the_superficial_bed(net: Network) -> None:
+    net.segments.loc[net.segment(role=10), "bed"] = 2
+
+
+@breaks(r"has the role 11 \(radial capillary of the nerve fibre layer\) and the bed 1; ")
+def a_radial_capillary_outside_the_bed_of_the_nerve_fibre_layer(net: Network) -> None:
+    net.segments.loc[net.segment(role=11), "bed"] = 1
+
+
 breaking(
     "an_infinite_flow",
     "Segment 4 has the flow inf; a flow is a finite number, or NaN where it is not solved",
@@ -1358,6 +1368,11 @@ def a_grid_from_superior_to_inferior(net: Network) -> None:
 @breaks(r"'y' of the layer grid has steps from 0.0\d* to 0.0\d*; the grid has a step of 0.02")
 def a_grid_with_a_gap(net: Network) -> None:
     net.layer_grid["y"][8:] += 0.02
+
+
+@breaks(r"'x' of the layer grid has steps from 0.0199998\d* to 0.0200001\d*; the grid has")
+def a_grid_with_a_point_a_tenth_of_a_nanometre_off(net: Network) -> None:
+    net.layer_grid["x"][5] += 1e-7
 
 
 @breaks("'x' of the layer grid has steps from nan to nan")
@@ -1921,6 +1936,29 @@ def test_a_prefix_is_the_beginning_of_the_names_of_the_files(
     )
 
 
+def test_a_directory_is_no_prefix(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Given a directory, a save would put four files beside it under its name."""
+    net = hand_made()
+    (tmp_path / "out").mkdir()
+    refusal = "is a directory: a network needs the beginning of the names of its files, like"
+    for directory in (tmp_path / "out", str(tmp_path / "out"), str(tmp_path / "out") + "/"):
+        with pytest.raises(ValueError, match=f"out/?' {refusal} '.*out/eye11_fovea'"):
+            interchange.save(directory, *net.parts())
+        with pytest.raises(ValueError, match=refusal):
+            interchange.load(directory)
+    # also one that is not there yet, when it is named as a directory
+    with pytest.raises(ValueError, match=f"new/' {refusal}"):
+        interchange.save(str(tmp_path / "new") + os.sep, *net.parts())
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(ValueError, match=f"'out' {refusal} 'out/eye11_fovea'"):
+        interchange.save("out", *net.parts())
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["out"]
+    assert list((tmp_path / "out").iterdir()) == []
+    # in the directory a network is saved as anywhere
+    interchange.save(tmp_path / "out" / "eye", *net.parts())
+    assert_same_table(net.nodes, interchange.load("out/eye")[0])
+
+
 def test_a_network_is_saved_with_its_layer_grid(tmp_path: Path) -> None:
     net = hand_made()
     net.layer_grid = None
@@ -1986,12 +2024,84 @@ def test_files_that_break_a_rule_are_not_read(tmp_path: Path) -> None:
 
 def test_a_file_that_is_missing_is_named(tmp_path: Path) -> None:
     net = hand_made()
+    four_names = "eye_nodes.parquet, eye_segments.parquet, eye_layers.npz, eye.json"
     for part in ("nodes", "segments", "layers", "description"):
         prefix = tmp_path / part / "eye"
         interchange.save(prefix, *net.parts())
         files_of(prefix)[part].unlink()
-        with pytest.raises(FileNotFoundError, match=files_of(prefix)[part].name):
+        with pytest.raises(
+            FileNotFoundError,
+            match=f"{files_of(prefix)[part].name} is not there. A network is four files "
+            f"whose names begin alike; for the prefix '.*eye' they are {four_names}",
+        ):
             interchange.load(prefix)
+    # the name of one of the files in the place of the prefix: the names that were
+    # looked for say what was asked
+    interchange.save(tmp_path / "eye", *net.parts())
+    with pytest.raises(FileNotFoundError, match="eye.json_nodes.parquet is not there.*eye"):
+        interchange.load(tmp_path / "eye.json")
+    with pytest.raises(
+        FileNotFoundError, match="they are nothing_nodes.parquet, nothing_seg"
+    ):
+        interchange.load(tmp_path / "nothing")
+
+
+@pytest.mark.parametrize(
+    "part, what",
+    [
+        ("description", "description"),
+        ("nodes", "nodes"),
+        ("segments", "segments"),
+        ("layers", "layer file"),
+    ],
+)
+def test_a_file_that_is_damaged_is_named(tmp_path: Path, part: str, what: str) -> None:
+    """A save that was interrupted leaves a file of no bytes or a file cut short. Each
+    is refused as the file of a network that it cannot be read as, by its name, and not
+    in the words of whatever library tried to read it."""
+    net = hand_made()
+    prefix = tmp_path / "eye"
+    interchange.save(prefix, *net.parts())
+    damaged = files_of(prefix)[part]
+    whole = damaged.read_bytes()
+    refusal = f"{re.escape(damaged.name)} cannot be read as the {what} of a network: \\S"
+    for content in (b"", whole[: len(whole) // 2], whole[:7], b"not a file of a network"):
+        damaged.write_bytes(content)
+        with pytest.raises(ValueError, match=refusal):
+            interchange.load(prefix)
+    damaged.write_bytes(whole)
+    assert_same_table(net.segments, interchange.load(prefix)[1])
+
+
+def test_nothing_that_a_layer_file_holds_is_run(tmp_path: Path) -> None:
+    """A file comes from whoever wrote it. An array of objects in a layer file is a
+    pickle, and to unpickle is to run what the writer of the file chose: such a file is
+    refused, and nothing of it has been run."""
+    net = hand_made()
+    prefix = tmp_path / "eye"
+    interchange.save(prefix, *net.parts())
+    run = tmp_path / "this_was_run"
+
+    class Trap:
+        def __reduce__(self) -> Tuple[Any, Tuple[str, str]]:
+            return open, (str(run), "w")
+
+    trapped = dict(net.layer_grid, z_bm=np.array([Trap()], dtype=object))
+    np.savez(files_of(prefix)["layers"], **trapped)
+    assert not run.exists()
+    # the trap works: read as numpy reads when it is told to trust a file, it is sprung
+    with np.load(files_of(prefix)["layers"], allow_pickle=True) as trusted:
+        trusted["z_bm"][0].close()
+    assert run.exists()
+    run.unlink()
+
+    with pytest.raises(
+        ValueError,
+        match="eye_layers.npz cannot be read as the layer file of a network: 'z_bm' in "
+        "it is not an array of numbers",
+    ):
+        interchange.load(prefix)
+    assert not run.exists()
 
 
 def test_tables_that_pandas_and_numpy_wrote_are_read(tmp_path: Path) -> None:

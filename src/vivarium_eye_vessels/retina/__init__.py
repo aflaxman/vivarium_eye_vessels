@@ -39,10 +39,11 @@ writes a network.
   (``waves``, ``noise``). It makes no random generator, so what is built on it leaves
   the eye of a seed as it is.
 - :mod:`~vivarium_eye_vessels.retina.layers` gives the retina of an eye its depth:
-  ``Layers(seed, anat, engine_params, params)`` has the thickness of every layer and the
-  depth of every boundary at any place, the outline of the avascular zone of the
-  capillaries, where each of the four capillary beds is, how much of it there is and how
-  deep it lies, and the depth of a drawn vessel. Its parameters are ``LAYER_PARAMS``.
+  ``Layers.of_seed(seed)`` and ``Layers.of_state(state)`` have the thickness of every
+  layer and the depth of every boundary at any place, the outline of the avascular zone
+  of the capillaries, where each of the four capillary beds is, how much of it there is
+  and how deep it lies, and the depth of a drawn vessel. Its parameters are
+  ``LAYER_PARAMS``.
 - :mod:`~vivarium_eye_vessels.retina.hemo` is blood: its viscosity in a living vessel
   (``relative_viscosity``), the conductance of a piece of vessel (``conductance``), sums
   along a tree (``path_sum``) and the pressures of a network in which inflows and
@@ -115,11 +116,40 @@ as plain numbers and lists) and, under ``"stats"``, what the geometry reports ab
 own work, for each system under its name.
 """
 
-from typing import Any
+import functools
+from collections.abc import Callable
+from typing import Any, ParamSpec, TypeVar
+
+import numpy as np
 
 ARTERY, VEIN = 1, 2
 VESSEL_TYPES = (ARTERY, VEIN)
 VESSEL_TYPE_NAMES: dict[int, str] = {ARTERY: "artery", VEIN: "vein"}
+
+_Arguments = ParamSpec("_Arguments")
+_Result = TypeVar("_Result")
+
+
+def whatever_numpy_reports(
+    function: Callable[_Arguments, _Result],
+) -> Callable[_Arguments, _Result]:
+    """The function, computing the same however numpy has been told to report an
+    exponential that is too small for a number, a division by zero or a number that is
+    none.
+
+    A simulation has numpy raise on all of them: Vivarium sets that for the whole
+    process when it is imported. In the closed forms of the layers such an exponential
+    means zero, and in a measurement a quantity that cannot be measured is a NaN. What
+    a decorated function refuses, it refuses itself, in words.
+    """
+
+    @functools.wraps(function)
+    def computed(*args: _Arguments.args, **kwargs: _Arguments.kwargs) -> _Result:
+        """What the function gives while numpy reports nothing."""
+        with np.errstate(all="ignore"):
+            return function(*args, **kwargs)
+
+    return computed
 
 
 def check_lengths(

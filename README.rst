@@ -205,7 +205,8 @@ dataset and no command reads so far:
 - ``retina.interchange``: the files of a network, the three-dimensional vessels of one field of
   one eye, with the rules that make a network of them;
 - ``vnv.capillary_anatomy``: measurements on such a network, with the value that each of 53
-  quantities has in real eyes.
+  quantities has in real eyes or that any network must have; 18 of them name the source of
+  their value.
 
 The layers of an eye do not need the eye to be grown:
 
@@ -213,10 +214,10 @@ The layers of an eye do not need the eye to be grown:
 
    import numpy as np
 
-   from vivarium_eye_vessels.retina import layers, plexus
+   from vivarium_eye_vessels.retina import layers
 
    seed = 123456
-   model = layers.Layers(seed, plexus.eye_anatomy(seed), plexus.parameters())
+   model = layers.Layers.of_seed(seed)                  # or layers.Layers.of_state(state)
    x, y = np.array([-1.0, 2.0]), np.array([0.0, 0.0])   # mm: 1 mm temporal, 2 mm nasal of the fovea
    model.thickness(x, y)["gcl"]        # ganglion cell layer: 0.050 and 0.041 mm
    model.boundaries(x, y)["z_bm"]      # Bruch's membrane, the whole retina: 0.335 and 0.318 mm
@@ -353,7 +354,7 @@ Development
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 13 minutes
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 15 minutes
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 
@@ -361,4 +362,6 @@ The tests need no display and no downloaded data. The 17 tests that need the HRF
 skipped until it is in the cache: 14 need the expert masks and labels, which any command that
 shows real masks fetches, and 3 compare the analytic field of view with the dataset's own
 masks of the field, which no command fetches
-(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does).
+(``vivarium_eye_vessels.vnv.reference_data.fetch_hrf_fov_masks()`` does). Three more tests hold
+the measurements on a network to networks that earlier generators of capillary beds made;
+these are not distributed, and the tests are skipped without them.

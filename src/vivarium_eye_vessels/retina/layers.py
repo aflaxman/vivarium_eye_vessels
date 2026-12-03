@@ -7,20 +7,27 @@ avascular zone of the capillaries, and for each of the four capillary beds where
 how much of it there is and how deep it lies. A drawn arteriole or venule gets the depth
 at which a vessel of its calibre runs.
 
-    anatomy = plexus.eye_anatomy(seed)                   # or state["anat"] of a grown eye
-    model = Layers(seed, anatomy, plexus.parameters())   # or state["params"]
+    model = Layers.of_seed(seed)                         # or Layers.of_state(state)
     model.thickness(x, y)["gcl"]                         # mm, ganglion cell layer
     model.boundaries(x, y)["z_inl_opl"]                  # mm below the ILM
     model.zone_outline()                                 # the avascular zone, (2880, 2)
     model.bed_depth(3, x, y)                             # mm, the deep bed
 
-Every function is a closed form of the place and of the eye: nothing depends on a field
+Every answer is a function of the place and of the eye alone: nothing depends on a field
 of view, nothing is kept on a grid, and two calls give the same number for the same
-place. The eye is the eye of the growth engine: its landmarks and the zone that its
-vessels keep free come from its anatomy, which is read and never changed. What the layers
-add to it are eighteen traits (``TRAITS``), each a hash of the seed
+place. Thicknesses, depths and lengths are closed forms; the lines about the fovea at
+which the zone and the beds end are found by halving an interval, which makes
+:meth:`Layers.bed_present` slower near the fovea than anything else here. The eye is the
+eye of the growth engine: its landmarks and the zone that its vessels keep free come
+from its anatomy, which is read and never changed. What the layers add to it are
+eighteen traits (``TRAITS``), each a hash of the seed
 (:mod:`~vivarium_eye_vessels.retina.tissue`): no number is drawn from the generator of the
 engine, so the vessels of a seed are what they were.
+
+**No edge.** The model answers at every place, also far outside the retina of the eye:
+30 mm from the fovea it still has layers and beds. Where the retina of an eye ends is
+known to the growth engine alone (its parameters ``retina_radius`` and ``fine_axes``),
+and whoever asks for the layers of a field has to hold the field against them.
 
 **The layers.** From the inside: nerve fibre layer (``nfl``), ganglion cell layer
 (``gcl``), inner plexiform (``ipl``), inner nuclear (``inl``) and outer plexiform layer
@@ -43,13 +50,21 @@ varies a little from place to place, which gives the outline its wobble
 layer (radial capillaries in up to three sheets), 1 the superficial, 2 the intermediate
 and 3 the deep bed. Three things are said of a bed at a place and are kept apart. Whether
 it is there (:meth:`Layers.bed_present`): the superficial, the intermediate and the deep
-bed end at a closed line about the fovea and at the nerve head, and nowhere else; the bed
-of the nerve fibre layer also ends where that layer is too thin for it. How much of it
-there is (:meth:`Layers.bed_length`): a length of vessel per area that has a value at
-every place, also where the bed is not, so that whatever borders a bed knows how dense
-the bed beside it is. And how deep it lies (:meth:`Layers.bed_depth`). On the slope of
-the pit the superficial and the intermediate bed converge on one sheet in the middle of
-the inner nuclear layer, and every bed fills in from its inner edge outwards.
+bed end at a closed line about the fovea and at the nerve head, and at no other line
+that the thickness of the retina draws; the bed of the nerve fibre layer also ends where
+that layer is too thin for it. How much of it there is (:meth:`Layers.bed_length`): a
+length of vessel per area that has a value at every place, also where the bed is not, so
+that whatever borders a bed knows how dense the bed beside it is. And how deep it lies
+(:meth:`Layers.bed_depth`). On the slope of the pit the superficial and the intermediate
+bed converge on one sheet in the middle of the inner nuclear layer, and every bed fills
+in from its inner edge outwards.
+
+The lengths are what a generator of beds is asked for. No generator is in the package,
+and three things here were written for one design of the beds and stand only until a
+generator is: the plateaus ``length_svp``, ``length_icp`` and ``length_dcp``, which
+allow for what that design made of them; the square root by which a bed fills in near
+its inner edge, the rule of a mesh of cells; and the traits ``ring_phase`` and
+``lattice_angle``, which nothing reads.
 
 Places are in mm in the frame of the engine (fovea at the origin, disc at positive x, +y
 superior). Thicknesses and depths are returned in mm; the parameters and the traits are
@@ -66,16 +81,21 @@ two eyes of a person.
 
 from __future__ import annotations
 
-import functools
 import math
 import operator
-from collections.abc import Callable
-from numbers import Real
-from typing import Any, ParamSpec, TypeVar
+from numbers import Integral, Real
+from typing import Any, Self
 
 import numpy as np
 
-from vivarium_eye_vessels.retina import ARTERY, VEIN, check_lengths, plexus, tissue
+from vivarium_eye_vessels.retina import (
+    ARTERY,
+    VEIN,
+    check_lengths,
+    plexus,
+    tissue,
+    whatever_numpy_reports,
+)
 
 # The layers whose thickness the model gives, from the inside.
 LAYER_NAMES = ("nfl", "gcl", "ipl", "inl", "opl", "outer")
@@ -98,7 +118,10 @@ BOUNDARIES = (
     "z_bm",
 )
 # The traits that the layer model gives an eye, in the order of their numbers in the
-# stream of traits. The number of a trait never changes; a new trait is added at the end.
+# stream of traits. A new trait is added at the end, and the number of a trait that is
+# read does not change: the layers of every eye follow from the first thirteen. The last
+# two, ring_phase and lattice_angle, were named for one design of the capillary beds;
+# nothing reads them, and they stand only until a generator of beds is in the package.
 TRAITS = (
     "pit_width",
     "t_crit",
@@ -134,6 +157,8 @@ _HALVINGS = 34
 # The zone that the engine planned is described by its radius in directions this far
 # apart, degrees.
 _DESCRIBED_EVERY = 15.0
+# mm: no vessel of a retina has a lumen of a wider radius; one beyond it is not in mm
+_WIDEST_RADIUS = 0.2
 
 LAYER_PARAMS: dict[str, Any] = dict(
     # --- ganglion cell, inner plexiform, inner nuclear and outer plexiform layer ----------
@@ -186,7 +211,8 @@ LAYER_PARAMS: dict[str, Any] = dict(
     nfl_disc_floor=0.85,
     # --- outer retina ---------------------------------------------------------------------
     # um: from the outer border of the outer plexiform layer to Bruch's membrane, on the
-    # rim of the pit and far out
+    # rim of the pit and far out. What it is at the centre of the pit is the first number
+    # of outer_centre, the trait of an average eye, and stands there alone.
     outer=(150.0, 128.0),
     # mm: how far the excess of the centre reaches (in units of the size of the pit),
     # and the distance over which the outer retina falls to its far value
@@ -194,10 +220,11 @@ LAYER_PARAMS: dict[str, Any] = dict(
     # exponent of the fall of that excess with distance from the fovea
     outer_power=1.6,
     # (um, um, mm): from the external limiting membrane to Bruch's membrane far from the
-    # fovea, how much more it is at the fovea, and over what distance (Najeeb 2022: his
-    # total less the sum of his layers is 89 um in the centre, 82 in the inner and 77 in
-    # the outer ring)
-    elm_to_bm=(80.0, 9.0, 0.5),
+    # fovea, how much more it is at the fovea, and over what distance. Fitted to Najeeb
+    # 2022: the total of the source less the sum of its layers is 89.2 um in the mean of
+    # the central sector, 81.6 in the inner and 77.4 in the outer ring, and these three
+    # numbers give 89.4, 81.7 and 77.2.
+    elm_to_bm=(77.0, 14.0, 1.0),
     # relative: the border of Henle's fibres and the outer nuclear layer lies this share
     # of the way from the outer plexiform layer to the external limiting membrane
     # (assumed)
@@ -261,8 +288,12 @@ LAYER_PARAMS: dict[str, Any] = dict(
     ring_wobble=(0.09, 0.10, 0.40),
     # --- how much of each bed -------------------------------------------------------------
     # mm of vessel per mm^2: the bed of the nerve fibre layer where that layer is thick,
-    # and the plateau of the superficial, intermediate and deep bed (Chan 2012 at 2 mm
-    # nasal). They are what a generator of beds is asked for, not what it makes.
+    # and the plateau of the superficial, intermediate and deep bed. They are what a
+    # generator of beds is asked for, not what it makes, and not what was measured: the
+    # measured lengths at 2 mm nasal are 21.0, 26.9, 23.6 and 21.7 (Chan 2012). The
+    # values here are those with which one design of the beds made about those lengths,
+    # and they are to be calibrated on that measurement when a generator is in the
+    # package.
     length_nfl=30.0,
     length_svp=28.0,
     length_icp=26.0,
@@ -276,10 +307,12 @@ LAYER_PARAMS: dict[str, Any] = dict(
     icp_axes=(7.9, 10.0, 8.5, 7.0),
     # its length per area is exp(-(e / first) ** second) of the elliptical radius e
     icp_fade=(0.685, 2.2),
-    # per bed: the share of its cells that exist at its inner edge, the um of inner
-    # retina over which it becomes complete, and the um of inner retina beyond the
-    # critical thickness at which that begins; for the intermediate and the deep bed
-    # the third number is also where the inner edge lies (Tam 2010, Rosen 2019)
+    # per bed: the share of it that exists at its inner edge, the um of inner retina
+    # over which it becomes complete, and the um of inner retina beyond the critical
+    # thickness at which that begins; for the intermediate and the deep bed the third
+    # number is also where the inner edge lies (Tam 2010, Rosen 2019). The share is
+    # counted in the cells of a mesh, of which the length goes as the square root: the
+    # rule of the one design of the beds for which these numbers were set.
     rise_svp=(0.15, 45.0, 0.0),
     rise_icp=(0.4, 40.0, 20.0),
     rise_dcp=(0.4, 40.0, 32.0),
@@ -297,8 +330,9 @@ LAYER_PARAMS: dict[str, Any] = dict(
     rpc_rise=24.0,
     # um: thickness from which the layer holds a second and a third sheet of them
     rpc_sheets=(62.0, 125.0),
-    # um of thickness over which the sheets move to their new levels where one is added
-    rpc_sheet_blend=10.0,
+    # um of thickness over which the sheets move to their new levels where one is added:
+    # wide enough for no sheet to move by more than 2 um per um of the layer
+    rpc_sheet_blend=20.0,
     # share of the layer at which a sheet lies: one sheet alone; the two of two; the
     # three of three
     rpc_levels=(0.62, 0.38, 0.78, 0.27, 0.55, 0.83),
@@ -347,24 +381,6 @@ LAYER_PARAMS: dict[str, Any] = dict(
     large_from_disc=0.3,
 )
 
-_Arguments = ParamSpec("_Arguments")
-_Result = TypeVar("_Result")
-
-
-def _whatever_numpy_reports(
-    function: Callable[_Arguments, _Result],
-) -> Callable[_Arguments, _Result]:
-    """The function, computed the same however numpy is set to report an exponential
-    that is too small for a number: Vivarium makes numpy raise there, and the closed
-    forms of the layers mean zero."""
-
-    @functools.wraps(function)
-    def computed(*args: _Arguments.args, **kwargs: _Arguments.kwargs) -> _Result:
-        with np.errstate(all="ignore"):
-            return function(*args, **kwargs)
-
-    return computed
-
 
 def _number(value: Any, name: str, default: Any) -> float:
     """A value of a parameter as a number, or an error that names the parameter."""
@@ -388,9 +404,10 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     A name that the layer model does not have is an error: it would otherwise make the
     retina of the defaults without a word. So is a value of another kind than its
     default (text, true or false, a list for a number, a number that is not finite) and
-    a list of another length than its default has. Every value comes back as a number
-    or as a tuple of numbers, whatever kind of whole number, list or array it was given
-    as.
+    a list of another length than its default has. Two values are held to what they
+    mean: the distances of ``svp_fall`` and ``dcp_fall`` ascend, and ``zone_cap`` is
+    above 0. Every value comes back as a number or as a tuple of numbers, whatever kind
+    of whole number, list or array it was given as.
     """
     given = dict(params or {})
     unknown = sorted(set(given) - set(LAYER_PARAMS))
@@ -407,6 +424,20 @@ def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
             merged[name] = tuple(_number(entry, name, default) for entry in value)
         else:
             merged[name] = _number(value, name, default)
+    for name in _FALL.values():
+        distances = merged[name][: len(merged[name]) // 2]
+        if any(later <= sooner for sooner, later in zip(distances, distances[1:])):
+            raise ValueError(
+                f"Parameter {name!r} of the layer model takes its distances from the "
+                f"fovea first and in ascending order, like {LAYER_PARAMS[name]}; got "
+                f"{merged[name]}."
+            )
+    if not merged["zone_cap"] > 0.0:
+        raise ValueError(
+            "Parameter 'zone_cap' of the layer model takes a share above 0 of the zone "
+            f"that the engine planned, like {LAYER_PARAMS['zone_cap']}; got "
+            f"{merged['zone_cap']}."
+        )
     return merged
 
 
@@ -426,7 +457,8 @@ def _ramp(value: np.ndarray | float, start: float, span: float) -> np.ndarray:
 
 def _bed(bed: int) -> int:
     """The number of a bed, or an error that says which numbers there are."""
-    if isinstance(bed, (bool, np.bool_)) or bed not in _BEDS:
+    whole = isinstance(bed, Integral) and not isinstance(bed, (bool, np.bool_))
+    if not whole or bed not in _BEDS:
         raise ValueError(
             "The beds are numbered 0 (nerve fibre layer), 1 (superficial), 2 "
             f"(intermediate) and 3 (deep); got {bed!r}."
@@ -438,7 +470,8 @@ def _sheet(bed: int, sheet: int) -> int:
     """The number of a sheet of a bed, or an error: only the bed of the nerve fibre
     layer has more than one."""
     sheets = _SHEETS if bed == 0 else _SHEETS[:1]
-    if isinstance(sheet, (bool, np.bool_)) or sheet not in sheets:
+    whole = isinstance(sheet, Integral) and not isinstance(sheet, (bool, np.bool_))
+    if not whole or sheet not in sheets:
         raise ValueError(
             "The bed of the nerve fibre layer has the sheets 0, 1 and 2 and every other "
             f"bed the sheet 0; got sheet {sheet!r} of bed {bed}."
@@ -501,13 +534,19 @@ class Layers:
     """The layers of the retina of one eye and the place of its capillary beds.
 
     ``seed`` is the seed of the eye and ``anat`` its anatomy: ``state["anat"]`` of a
-    grown eye, or ``plexus.eye_anatomy(seed, overrides)`` of one that is not grown,
-    which is the same. ``engine_params`` are the parameters of the engine that made it
-    (``state["params"]``, or ``plexus.parameters(overrides)``); the model reads
-    ``faz_radius`` and ``faz_radius_sd`` of them, the size of the zone of an average
-    eye and its spread. ``params`` are overrides of ``LAYER_PARAMS``, refused as
-    :func:`parameters` refuses them; the attribute ``params`` holds every parameter in
-    force.
+    grown eye, or ``plexus.eye_anatomy(seed, engine_overrides)`` of one that is not
+    grown, which is the same. ``engine_params`` are the parameters of the engine that
+    made it (``state["params"]``, or ``plexus.parameters(engine_overrides)``); the
+    model reads ``faz_radius`` and ``faz_radius_sd`` of them, the size of the zone of
+    an average eye and its spread. ``params`` are overrides of ``LAYER_PARAMS``,
+    refused as :func:`parameters` refuses them; the attribute ``params`` holds every
+    parameter in force.
+
+    The three belong to one eye, and :meth:`of_seed` and :meth:`of_state` put them
+    together. An anatomy that is not the one of the seed with these parameters of the
+    engine is refused: the traits would be those of one eye and the landmarks those of
+    another. ``any_anatomy`` takes an anatomy as it is given, for an eye that was
+    changed by hand.
 
     ``traits`` holds the traits of the eye by their names (``TRAITS``): ``pit_width``
     (a factor on the radial scale of the pit), ``t_crit`` (um, the inner retina at the
@@ -521,7 +560,8 @@ class Layers:
     (radians, 0 to pi / 2). The layers read the first eight and the densities; the
     others are kept here for whoever builds the beds and solves their flow.
 
-    Places ``x`` and ``y`` are numbers or arrays that broadcast together, in mm. A
+    Places ``x`` and ``y`` are numbers or arrays that broadcast together, in mm; they
+    are not held against the edge of the retina, which the model does not know. A
     change to the retina that no parameter expresses, such as a region without the
     capillaries of one bed, is made with a subclass that overrides
     :meth:`bed_present` or :meth:`bed_length`.
@@ -533,6 +573,8 @@ class Layers:
         anat: dict[str, Any],
         engine_params: dict[str, Any],
         params: dict[str, Any] | None = None,
+        *,
+        any_anatomy: bool = False,
     ) -> None:
         self.seed = operator.index(seed)
         key = tissue.seed_key(self.seed)
@@ -546,13 +588,20 @@ class Layers:
             self._disc_radius = float(anat["disc_radius"])
             plexus.avascular_zone_radius(anat, 0.0)
             self.traits = _eye_traits(key, anat, self._engine, self.params)
-        except KeyError as missing:
+        except (KeyError, IndexError, TypeError) as missing:
+            lacking = (
+                f"the entry {missing} is not there"
+                if isinstance(missing, KeyError)
+                else f"what was given is neither ({missing})"
+            )
             raise ValueError(
                 "The layers of an eye are made of its anatomy (state['anat'] or "
-                "plexus.eye_anatomy(seed, params), not the landmarks that a node table "
-                "carries) and of the parameters of its engine (state['params'] or "
-                f"plexus.parameters(params)); the entry {missing} is not there."
+                "plexus.eye_anatomy(seed, engine_overrides), not the landmarks that a "
+                "node table carries) and of the parameters of its engine "
+                f"(state['params'] or plexus.parameters(engine_overrides)); {lacking}."
             ) from None
+        if not any_anatomy:
+            self._refuse_another_eye(engine_params)
         self._depth_noise = {
             bed: tissue.waves(
                 key, tissue.STREAMS[f"depth_noise_{bed}"], self.params["depth_noise"]
@@ -562,6 +611,59 @@ class Layers:
         self._ring_noise = tissue.waves(
             key, tissue.STREAMS["ring_noise"], self.params["ring_wobble"][1:]
         )
+
+    @classmethod
+    def of_seed(
+        cls,
+        seed: int,
+        engine_overrides: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+    ) -> Self:
+        """The layers of the eye of a seed, which need not be grown: of its anatomy as
+        the engine draws it with ``engine_overrides`` in place of its defaults, and
+        with ``params`` in place of the defaults of the layer model."""
+        engine = plexus.parameters(engine_overrides)
+        return cls(seed, plexus.eye_anatomy(seed, engine), engine, params)
+
+    @classmethod
+    def of_state(cls, state: dict[str, Any], params: dict[str, Any] | None = None) -> Self:
+        """The layers of the eye of a growth state, at any step of its development,
+        with ``params`` in place of the defaults of the layer model."""
+        try:
+            seed, anat, engine = state["seed"], state["anat"], state["params"]
+        except (KeyError, IndexError, TypeError):
+            raise ValueError(
+                "Layers.of_state takes a growth state, as plexus.init_state and "
+                f"plexus.run give it; got {type(state).__name__} without the seed, the "
+                "anatomy and the parameters of an eye."
+            ) from None
+        return cls(seed, anat, engine, params)
+
+    def _refuse_another_eye(self, engine_params: dict[str, Any]) -> None:
+        """Raise ``ValueError`` unless the anatomy is the one that the engine draws for
+        the seed with these parameters, in everything that the layers read of it."""
+        own = plexus.eye_anatomy(self.seed, engine_params)
+        directions = np.deg2rad(np.arange(0.0, 360.0, _DESCRIBED_EVERY))
+        read = {
+            "disc": lambda anat: np.array(anat["disc"], dtype=float).ravel()[:2],
+            "disc_radius": lambda anat: float(anat["disc_radius"]),
+            "planned zone": lambda anat: plexus.avascular_zone_radius(anat, directions),
+            "trait faz_radius": lambda anat: float(anat["eye"]["faz_radius"]),
+            "trait caliber": lambda anat: float(anat["eye"]["caliber"]),
+        }
+        other = [
+            name
+            for name, entry in read.items()
+            if not np.array_equal(entry(own), entry(self.anat))
+        ]
+        if other:
+            raise ValueError(
+                f"This anatomy is not that of seed {self.seed} with these parameters of "
+                f"the engine: its {', '.join(other)} differ. The layers of an eye are "
+                "made of the seed, the anatomy and the engine parameters of one eye; "
+                "Layers.of_seed(seed, engine_overrides) and Layers.of_state(state) put "
+                "them together, and any_anatomy=True takes an anatomy as it is given."
+            )
 
     # ------------------------------------------------------------------ the layers
     def _pit_scale(self, theta: np.ndarray, r: np.ndarray) -> np.ndarray:
@@ -663,7 +765,7 @@ class Layers:
         layers = self._thickness(x, y)
         return self._boundaries(x, y, layers)["z_opl_onl"]
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def thickness(
         self, x: np.ndarray | float, y: np.ndarray | float
     ) -> dict[str, np.ndarray]:
@@ -673,7 +775,7 @@ class Layers:
         layers = self._thickness(*_places(x, y))
         return {name: layers[name] for name in LAYER_NAMES}
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def boundaries(
         self, x: np.ndarray | float, y: np.ndarray | float
     ) -> dict[str, np.ndarray]:
@@ -685,20 +787,22 @@ class Layers:
         x, y = _places(x, y)
         return self._boundaries(x, y, self._thickness(x, y))
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def inner(self, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
         """Thickness of the inner retina at places, mm: from the inner limiting
         membrane to the outer border of the outer plexiform layer."""
         return self._inner(*_places(x, y))
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def fibre_axis(self, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
-        """Direction of the nerve fibres at places, radians from +x towards +y.
+        """Direction of the nerve fibres at places, radians from +x towards +y, from 0
+        to below pi.
 
         The fibres run along the field lines of a source at the disc and a sink far
         along the temporal raphe, pushed round the fovea; nasal of the disc they leave
-        it radially. A fibre is followed both ways, so the direction is an axis: it is
-        the same with pi added.
+        it radially. A fibre is followed both ways, so the direction is an axis, the
+        same with pi added, and it is given modulo pi: a fibre along the horizontal
+        has an angle near 0 or near pi.
         """
         p = self.params
         x, y = _places(x, y)
@@ -711,7 +815,9 @@ class Layers:
         sink = 1.0 - _ramp(x, self._disc[0] - temporal, temporal + nasal)
         ex = px / from_disc - sink * qx / from_raphe - p["fibre_fovea"] * x / from_fovea
         ey = py / from_disc - sink * qy / from_raphe - p["fibre_fovea"] * y / from_fovea
-        return np.arctan2(ey, ex)
+        axis = np.mod(np.arctan2(ey, ex), np.pi)
+        # a direction a hair below 0 comes out of the division as pi itself
+        return np.where(axis >= np.pi, 0.0, axis)
 
     # ------------------------------------------------------------------ the avascular zone
     def _contour(
@@ -756,11 +862,18 @@ class Layers:
             if extra_um is None:
                 line = self._outline_radius(theta)
             else:
-                line = self.zone_radius(theta, extra_um)
+                line = self._line(theta, extra_um)
             beyond[near] = r[near] > line
         return beyond
 
-    @_whatever_numpy_reports
+    def _line(self, theta: np.ndarray, extra_um: float) -> np.ndarray:
+        """Radius (mm) of the line on which the inner retina is ``extra_um`` thicker
+        than the critical thickness of the eye, as far as it is looked for: the contour
+        of the zone and any line inside it within the cap, a line outside it not."""
+        target = self.traits["t_crit"] + float(extra_um)
+        return self._contour(theta, target, capped=extra_um <= 0.0)
+
+    @whatever_numpy_reports
     def zone_radius(self, theta: np.ndarray | float, extra_um: float = 0.0) -> np.ndarray:
         """Radius (mm) of a closed line about the fovea in the directions ``theta``
         (radians from +x towards +y): the line on which the inner retina is
@@ -770,12 +883,23 @@ class Layers:
         capillaries. That contour, and any line inside it, never leaves the share
         ``zone_cap`` of the zone that the vessels of the engine keep free; the lines
         outside it, at which the intermediate and the deep bed begin, are not held.
+
+        The line is looked for within 1.2 mm of the fovea. Where there is none the
+        radius is NaN: in an eye whose inner retina is thicker than that at the fovea
+        itself, and, for a line that is not held, in a direction in which the retina
+        does not reach that thickness within 1.2 mm.
         """
         theta = np.asarray(theta, dtype=float)
-        target = self.traits["t_crit"] + float(extra_um)
-        return self._contour(theta, target, capped=extra_um <= 0.0)
+        target = _UM * (self.traits["t_crit"] + float(extra_um))
+        radius = self._line(theta, extra_um)
+        at_the_fovea = self._inner(np.zeros(()), np.zeros(()))
+        none = np.broadcast_to(at_the_fovea >= target, theta.shape)
+        if extra_um > 0.0:
+            end = _ZONE_SEARCH
+            none = none | (self._inner(end * np.cos(theta), end * np.sin(theta)) < target)
+        return np.where(none, np.nan, radius)
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def zone_outline(self, count: int = 2880) -> np.ndarray:
         """The outline of the avascular zone of the capillaries: ``count`` points (count,
         2) of a closed line in mm, in equal steps of direction about the fovea from +x
@@ -785,9 +909,16 @@ class Layers:
         less than that of the eye, by a noise fixed in the tissue; the outline lies
         where the inner retina has that thickness, within the same cap. The terminal
         ring of capillaries is laid on this line, moved where a drawn vessel reaches
-        inside it, which this model does not know.
+        inside it, which this model does not know. A closed line has three points or
+        more.
         """
-        theta = 2.0 * np.pi * np.arange(operator.index(count)) / count
+        count = operator.index(count)
+        if count < 3:
+            raise ValueError(
+                "The outline of the zone is a closed line of three points or more, got "
+                f"{count}."
+            )
+        theta = 2.0 * np.pi * np.arange(count) / count
         radius = self._outline_radius(theta)
         return np.column_stack([radius * np.cos(theta), radius * np.sin(theta)])
 
@@ -805,7 +936,7 @@ class Layers:
         share = least + (1.0 - least) * _ramp(beyond_um, 0.0, span)
         return share + (1.0 - share) * self._far_from_fovea(r)
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def bed_present(
         self, bed: int, x: np.ndarray | float, y: np.ndarray | float, sheet: int = 0
     ) -> np.ndarray:
@@ -813,7 +944,8 @@ class Layers:
 
         The superficial, the intermediate and the deep bed end at a closed line about
         the fovea and at the nerve head, and nowhere else; how thick the retina is at a
-        place far from both is never asked. The superficial bed (1) lies outside the
+        place far from both is never asked, and neither is whether the place lies on
+        the retina of the eye at all. The superficial bed (1) lies outside the
         outline of the avascular zone, the intermediate (2) and the deep bed (3) outside
         the lines on which the inner retina is thicker than at the edge of the zone by
         the third number of ``rise_icp`` and of ``rise_dcp``, and all three outside
@@ -833,7 +965,7 @@ class Layers:
         extra_um = None if bed == 1 else p[_RISE[bed]][2]
         return (disc_radii > p["disc_edge"]) & self._beyond(x, y, extra_um)
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def bed_length(
         self, bed: int, x: np.ndarray | float, y: np.ndarray | float
     ) -> np.ndarray:
@@ -843,10 +975,15 @@ class Layers:
         is what the bed would have, so that an empty place beside a bed knows how dense
         its neighbour is. For the superficial, intermediate and deep bed it is the
         plateau of the bed (``length_svp``, ``length_icp``, ``length_dcp``), times its
-        fall towards the periphery, times the square root of the share of its cells
-        that exist near its inner edge. For the bed of the nerve fibre layer it is the
+        fall towards the periphery, times the square root of the share of the bed that
+        exists near its inner edge. For the bed of the nerve fibre layer it is the
         length of all its sheets together, which follows the thickness of the layer.
         Each is multiplied by the traits ``density`` and ``density_bed_`` of the eye.
+
+        The square root is the rule of a mesh of cells, in which the length goes as
+        the root of the number of cells per area; the share (``rise_svp``,
+        ``rise_icp``, ``rise_dcp``) is counted in cells. A generator of another kind
+        has to take the share for what it means in its own beds.
         """
         bed, p, traits = _bed(bed), self.params, self.traits
         x, y = _places(x, y)
@@ -888,7 +1025,7 @@ class Layers:
         held = np.minimum(np.maximum(level * nfl, roof), nfl - floor)
         return np.maximum(held, 0.0)
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def bed_depth(
         self, bed: int, x: np.ndarray | float, y: np.ndarray | float, sheet: int = 0
     ) -> np.ndarray:
@@ -936,7 +1073,7 @@ class Layers:
         apart = np.maximum(_ramp(beyond_um, *p["icp_blend"]), far)
         return (1.0 - apart) * (one_sheet - _UM * p["one_offset"]) + apart * own
 
-    @_whatever_numpy_reports
+    @whatever_numpy_reports
     def vessel_depth(
         self,
         x: np.ndarray | float,
@@ -953,7 +1090,8 @@ class Layers:
         nerve fibre layer under the inner limiting membrane. On the nerve head every
         vessel rides, and a thin one sinks to its border over a short distance outside
         the edge of the disc. No vessel has less than ``cover`` of tissue over its
-        wall.
+        wall. A radius that is no length from 0 to 0.2 mm is refused: a lumen in um
+        would come back as a depth of millimetres.
         """
         p = self.params
         x, y, radius, vtype = np.broadcast_arrays(
@@ -966,6 +1104,12 @@ class Layers:
             raise ValueError(
                 f"A drawn vessel is an artery ({ARTERY}) or a vein ({VEIN}); got the "
                 f"types {np.unique(vtype).tolist()}."
+            )
+        impossible = ~((radius >= 0.0) & (radius <= _WIDEST_RADIUS))
+        if impossible.any():
+            raise ValueError(
+                "The radius of a drawn vessel is a length in mm, from 0 to "
+                f"{_WIDEST_RADIUS}; got {float(radius[impossible].ravel()[0])}."
             )
         nfl = self._thickness(x, y)["nfl"]
         above, below = p["boundary_offset"]

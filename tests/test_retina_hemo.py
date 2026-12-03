@@ -11,6 +11,7 @@ the balance of what arrives and what leaves at every node.
 import ast
 import math
 import re
+import warnings
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -257,6 +258,74 @@ def test_a_piece_without_length_has_a_finite_conductance() -> None:
 
 def test_a_mmhg_in_pascal() -> None:
     assert hemo.MMHG == pytest.approx(101325 / 760, rel=1e-5)
+
+
+@pytest.mark.parametrize("report", ["ignore", "warn", "raise"])
+def test_what_blood_cannot_have_is_refused_by_name(report: str) -> None:
+    """A haematocrit in percent, a lumen below nothing, a length in the wrong direction
+    and plasma without viscosity are refused in words, with the vessel that has them,
+    whatever numpy has been told to do about numbers that are none."""
+    share = "from 0 to below 1"
+    with np.errstate(all=report):
+        for haematocrit in (45.0, 1.0, 1.5, -0.2, float("nan"), float("inf")):
+            with pytest.raises(
+                ValueError, match=f"The haematocrit is {haematocrit}; .*{share}"
+            ):
+                hemo.relative_viscosity(6.5, haematocrit)
+            with pytest.raises(
+                ValueError, match=f"The haematocrit is {haematocrit}; .*{share}"
+            ):
+                hemo.conductance(0.00325, 0.2, haematocrit)
+        with pytest.raises(ValueError, match=r"The haematocrit of vessel 2 is 36\.0; "):
+            hemo.relative_viscosity(np.full(4, 6.5), np.array([0.42, 0.36, 36.0, 42.0]))
+        for diameter in (-6.0, float("nan"), float("inf")):
+            with pytest.raises(
+                ValueError, match=f"The diameter of the lumen is {diameter}; .*um from 0 up"
+            ):
+                hemo.relative_viscosity(diameter, 0.45)
+        with pytest.raises(ValueError, match=r"diameter of the lumen of vessel 1 is -8\.0; "):
+            hemo.relative_viscosity(np.array([6.0, -8.0, -9.0]), 0.45)
+        with pytest.raises(ValueError, match=r"The radius of the lumen is -0\.003; a radius"):
+            hemo.conductance(-0.003, 0.1, 0.45)
+        with pytest.raises(ValueError, match=r"The length is -0\.1; a length is a number"):
+            hemo.conductance(0.003, -0.1, 0.45)
+        with pytest.raises(ValueError, match="The radius of the lumen of vessel 2 is nan; "):
+            hemo.conductance(np.array([0.003, 0.004, np.nan]), np.full(3, 0.1), 0.45)
+        with pytest.raises(ValueError, match="The length of vessel 0 is inf; a length"):
+            hemo.conductance(np.full(2, 0.003), np.array([np.inf, 0.1]), 0.45)
+        for plasma in (0.0, -1.0, float("nan"), float("inf"), np.array([1.2e-3, 1.2e-3])):
+            with pytest.raises(ValueError, match="viscosity of plasma is .*above 0, like"):
+                hemo.conductance(0.003, 0.1, 0.45, plasma=plasma)
+        # what is at the edge of what can be is taken: blood without cells, a vessel
+        # without a lumen, a piece without length
+        assert hemo.relative_viscosity(6.0, 0.0) == pytest.approx((6.0 / 4.9) ** 2)
+        assert hemo.conductance(0.0, 0.1, 0.45) == 0.0
+        assert hemo.conductance(0.003, 0.0, 0.0) > 0.0
+        assert np.isfinite(hemo.relative_viscosity(0.0, 0.999999))
+
+
+def test_blood_is_as_viscous_however_numpy_reports_errors() -> None:
+    """The law holds an exponential that is too small for a number in wide vessels and
+    a quotient of two differences that vanish near 8 um; neither is a matter of how
+    numpy has been set."""
+    diameter = np.r_[np.geomspace(0.5, 1e5, 400), 8.0518, 8.05178]
+    haematocrit = np.linspace(0.0, 0.95, len(diameter))
+    radius, length = diameter / 2000.0, np.linspace(0.0, 2.0, len(diameter))
+    with np.errstate(all="ignore"):
+        viscosity = hemo.relative_viscosity(diameter, haematocrit)
+        conductance = hemo.conductance(radius, length, haematocrit)
+    assert np.isfinite(viscosity).all() and np.isfinite(conductance).all()
+    for report in ("warn", "raise"):
+        with np.errstate(all=report), warnings.catch_warnings():
+            warnings.simplefilter("error")
+            before = np.geterr()
+            np.testing.assert_array_equal(
+                hemo.relative_viscosity(diameter, haematocrit), viscosity
+            )
+            np.testing.assert_array_equal(
+                hemo.conductance(radius, length, haematocrit), conductance
+            )
+            assert np.geterr() == before
 
 
 ################

@@ -34,11 +34,18 @@
      ``trait``; jittered lattices (``lattice``, ``square_lattice``)
      whose points come back from every box that holds them, to the last
      digit; and smooth noise (``waves``, ``noise``). ``STREAMS`` numbers
-     the uses: 47 names, of which the layer model uses five and nothing
-     the others
-   - **The layers of the retina** (``retina/layers.py``). ``Layers(seed,
-     anat, engine_params, params)`` gives the retina of one eye its
-     depth, in a millisecond and without growing the eye: the thickness
+     the uses: 47 names, of which the layer model reads five. The other
+     42 are the uses of one design of the beds: nothing reads them, and
+     they stand only until a generator of beds is in the package. A
+     stream that ``STREAMS`` does not have is refused unless
+     ``any_stream=True`` says that it is meant
+   - **The layers of the retina** (``retina/layers.py``).
+     ``Layers.of_seed(seed)`` gives the retina of one eye its depth, in
+     two milliseconds and without growing the eye, and
+     ``Layers.of_state(state)`` that of a growth state; ``Layers(seed,
+     anat, engine_params, params)`` takes the three things that make an
+     eye one by one and refuses an anatomy that is not that of the seed.
+     A model has the thickness
      of six layers and the depth of ten surfaces at any place, a foveal
      pit that is as wide and as oval as the zone which the engine
      planned, the direction of the nerve fibres, the outline of the
@@ -51,19 +58,27 @@
      sector of the two rings of the ETDRS grid and for each of the five
      inner layers (Najeeb et al. 2022; 1.5 um in the root mean square).
      In the central sector the model is thicker than the source: 85 um
-     of inner retina against 73. The outline of the avascular zone has
+     of inner retina against 73. From the external limiting membrane to
+     Bruch's membrane it has 89.4, 81.7 and 77.2 um in the central
+     sector and the two rings, where the source gives 89.2, 81.6 and
+     77.4. The outline of the avascular zone has
      0.270 +/- 0.102 mm^2 in 300 eyes, where 350 real eyes have 0.278
      +/- 0.101 (Linderman et al. 2018), and 0.46 of the area of the zone
      that the engine plans, in the mean. What the model is asked for is
-     not a bed, and its limits are in ``docs/model.md``, section 12.2
+     not a bed, and its limits are in ``docs/model.md``, section 12.2:
+     among them that it has no edge and answers far outside the retina
+     as well, and that the plateaus of the beds, two traits and the rule
+     by which a bed fills in near its inner edge were set for one design
+     of the beds
    - **Blood** (``retina/hemo.py``). The viscosity of blood in a living
      microvessel by the in vivo law of Pries et al. (1994)
      (``relative_viscosity``), the conductance of a piece of vessel by
      Poiseuille's law (``conductance``), sums along a tree
      (``path_sum``) and the pressures of a network in which inflows and
      pressures are given, by one sparse direct solve (``solve``; 0.9 s
-     for a mesh of 87,025 junctions). Nothing of the model calls it: the
-     flow of an eye is still tissue supplied
+     for a mesh of 87,025 junctions). What blood cannot have (a lumen
+     below 0, a haematocrit of 42 for 0.42) is refused by name. Nothing
+     of the model calls it: the flow of an eye is still tissue supplied
    - **The network of a field** (``retina/interchange.py``). The
      exchange format, version 1, of the three-dimensional vessels of one
      field of one eye: nodes and segments as parquet tables, the
@@ -73,24 +88,34 @@
      it, what is saved comes back bit for bit, and the same network
      gives the same bytes. A piece is in the files when its middle lies
      in field and margin, so a small field holds what a larger one holds
-     there. This version is not that of a dataset
-     (``dataset.FORMAT_VERSION``). Nothing writes a network yet
+     there. A file that is missing or cannot be read is named, and
+     nothing that a file holds is run. This version is not that of a
+     dataset (``dataset.FORMAT_VERSION``). Nothing writes a network yet:
+     the roles and the keys of the description are those of one design
+     of the beds and may change until a generator has written its first
+     network
    - **Measurements on a network** (``vnv/capillary_anatomy.py``).
      ``TARGETS`` lists 53 quantities with the value that each has in
-     real eyes and the functions that measure it on a network: how much
+     real eyes or that any network must have (18 name the source of
+     their value, and ``kind`` says which of three kinds a value is) and
+     the functions that measure it on a network: how much
      of each bed there is and how it is meshed, the beds about the fovea
      and in depth, the avascular zone, how the beds hang on the drawn
      vessels, flow, crossings, the capillary-free zone, and what cannot
      be. They are diagnostics, and there is no sum of them. One value
      was measured on the ROSE-O images and stands with the citation of
-     the dataset. No network of the model exists to measure: the tests
-     hold every function to networks drawn by hand, and
-     ``docs/validation.md``, section 3.9, has no table of results
+     the dataset. A place that a network does not hold, such as a
+     window outside its field, is refused by name and not answered with
+     0. No network of the model exists to measure: the tests hold every
+     function to networks drawn by hand, three of them hold the
+     functions to networks that earlier generators of beds made, which
+     are not distributed, and ``docs/validation.md``, section 3.9, has
+     no table of results
    - **Documents.** ``docs/model.md``, section 12, describes the base,
      what it was measured against and what it waits for;
      ``docs/validation.md``, section 3.9, the measurements
-   - **Tests.** 1321 tests (682 before), about 13 minutes. The eyes
-     that the new tests grow have a coarse plexus
+   - **Tests.** 1362 tests (682 before), about 15 minutes.
+     The eyes that the new tests grow have a coarse plexus
 
  - A command writes eyes as a dataset for testing image-analysis
    algorithms: ``vessel_dataset``

@@ -15,18 +15,22 @@ would become another random number, and a row number of a table, which another o
 the rows would change.
 
     key = seed_key(seed)                                   # the eye
-    u = hash01(key, STREAMS["crossing"], cell_i, cell_j)   # one number per cell, in [0, 1)
-    points, i, j = lattice(key, STREAMS["cells_1"], 0.023, (-1.0, 1.0, -1.0, 1.0), 0.45)
-    field = waves(key, STREAMS["warp_x"], (0.06, 0.25))
+    stream = STREAMS["ring_noise"]                         # one use, by its name
+    u = hash01(key, stream, cell_i, cell_j)                # one number per cell, in [0, 1)
+    points, i, j = lattice(key, stream, 0.05, (-1.0, 1.0, -1.0, 1.0), 0.3)
+    field = waves(key, stream, (0.10, 0.40))
     value = noise(points, field)                           # smooth, of unit variance
 
 Lengths are mm and coordinates are those of the growth engine: the fovea at the origin.
+What a function cannot use it refuses in a sentence: a stream that ``STREAMS`` does not
+have, a box that is inside out, a noise of no waves.
 """
 
 from __future__ import annotations
 
 import math
 import operator
+from numbers import Real
 
 import numpy as np
 from scipy.special import ndtri
@@ -39,7 +43,14 @@ _PER_SHEET = ("rpc_cells", "rpc_keep", "rpc_priority")
 # One stream per use, never reused, numbered from 0 in this order. The uses of one bed (1
 # superficial, 2 intermediate, 3 deep) and of one sheet of the bed of the nerve fibre layer
 # (0, 1, 2) follow each other and carry its number in their name. A new use gets a new
-# name at the end, so that no number ever changes.
+# name at the end.
+#
+# Five streams are read, all by the layer model: traits, ring_noise and depth_noise_1 to
+# depth_noise_3. The layers of every eye follow from their numbers, which therefore stay
+# as they are. The other 42 are the uses of one design of the capillary beds, of which
+# the package holds nothing. They stand until a generator of beds is in the package:
+# until a network has been made with one of them, its name and its number may give way
+# to those of the uses that the generator has.
 STREAMS: dict[str, int] = {
     name: number
     for number, name in enumerate(
@@ -112,7 +123,34 @@ def _unsigned(key: np.ndarray) -> np.ndarray:
     return whole.astype(np.int64, copy=False).view(np.uint64)
 
 
-def hash_u64(key: np.uint64, stream: int, *keys: np.ndarray) -> np.ndarray:
+def _stream(stream: int, any_stream: bool) -> int:
+    """The number of a stream, or an error that says what a stream is."""
+    try:
+        number = operator.index(stream)
+    except TypeError:
+        raise TypeError(
+            "The stream of a hash is a number of tissue.STREAMS, like "
+            f'STREAMS["ring_noise"]; got {stream!r}.'
+        ) from None
+    if number < 0:
+        raise ValueError(f"The stream of a hash is a whole number from 0 up, got {number}.")
+    last = len(STREAMS) - 1
+    if number > last and not any_stream:
+        raise ValueError(
+            f"The stream of a hash is a number of tissue.STREAMS, 0 to {last}, one for "
+            f"every use; got {number}. A new use takes a new name at the end of STREAMS, "
+            "so that no two uses share their numbers."
+        )
+    if number >= 2**64:
+        raise ValueError(
+            f"The stream of a hash is a whole number of at most 64 bits, got {number}."
+        )
+    return number
+
+
+def hash_u64(
+    key: np.uint64, stream: int, *keys: np.ndarray, any_stream: bool = False
+) -> np.ndarray:
     """One unsigned 64-bit number per entry of the whole-number arrays ``keys``.
 
     ``key`` is the eye (:func:`seed_key`), ``stream`` the use (a number of ``STREAMS``)
@@ -121,15 +159,17 @@ def hash_u64(key: np.uint64, stream: int, *keys: np.ndarray) -> np.ndarray:
     the draw is the last key. The result depends on the order of the keys and is the
     same on every machine: h = mix(key xor mix(stream)), then h = mix(h xor mix(k)) for
     every key k, mix being the finaliser of splitmix64.
+
+    A stream that ``STREAMS`` does not have is refused: two uses that took such a number
+    each for itself would share every random number without a word. ``any_stream``
+    takes any whole number of 64 bits for one, for a hash that is no use of the tissue.
     """
     if not isinstance(key, np.uint64):
         raise TypeError(
             "The key of an eye is the 64-bit number that seed_key makes of its seed, "
             f"got {key!r}."
         )
-    stream = operator.index(stream)
-    if stream < 0:
-        raise ValueError(f"The stream of a hash is a whole number from 0 up, got {stream}.")
+    stream = _stream(stream, any_stream)
     # the arithmetic is modulo 2^64 by intent, also where numpy is set to raise
     with np.errstate(over="ignore"):
         h = _mix(key ^ _mix(np.uint64(stream)))
@@ -138,16 +178,22 @@ def hash_u64(key: np.uint64, stream: int, *keys: np.ndarray) -> np.ndarray:
     return h
 
 
-def hash01(key: np.uint64, stream: int, *keys: np.ndarray) -> np.ndarray:
+def hash01(
+    key: np.uint64, stream: int, *keys: np.ndarray, any_stream: bool = False
+) -> np.ndarray:
     """Uniform numbers in [0, 1), one per entry of ``keys``: the upper 53 bits of
     :func:`hash_u64` as multiples of 2^-53."""
-    return (hash_u64(key, stream, *keys) >> np.uint64(11)).astype(np.float64) / 2.0**53
+    hashes = hash_u64(key, stream, *keys, any_stream=any_stream)
+    return (hashes >> np.uint64(11)).astype(np.float64) / 2.0**53
 
 
-def hash_normal(key: np.uint64, stream: int, *keys: np.ndarray) -> np.ndarray:
+def hash_normal(
+    key: np.uint64, stream: int, *keys: np.ndarray, any_stream: bool = False
+) -> np.ndarray:
     """Standard normal numbers, one per entry of ``keys``: the normal quantile of one
     hash each, which lies within 8.3 of zero."""
-    return ndtri(np.clip(hash01(key, stream, *keys), 2.0**-53, 1.0 - 2.0**-53))
+    uniform = hash01(key, stream, *keys, any_stream=any_stream)
+    return ndtri(np.clip(uniform, 2.0**-53, 1.0 - 2.0**-53))
 
 
 def trait(key: np.uint64, index: int) -> float:
@@ -155,9 +201,27 @@ def trait(key: np.uint64, index: int) -> float:
     normal number of ``index`` in the stream ``traits``, cut off at two standard
     deviations as the growth engine cuts its own.
 
-    The index of a trait never changes, and a new trait takes a new index.
+    A new trait takes a new index, and the index of a trait that is read stays as it is:
+    what is made of it would otherwise be another eye.
     """
     return float(np.clip(hash_normal(key, STREAMS["traits"], index), -2.0, 2.0))
+
+
+def _box(box: Box) -> Box:
+    """The four numbers of a box, or an error that says what a box is."""
+    try:
+        numbers = all(isinstance(value, Real) for value in box)
+        x0, x1, y0, y1 = (float(value) if numbers else math.nan for value in box)
+    except (TypeError, ValueError):
+        ordered = False
+    else:
+        ordered = all(map(math.isfinite, (x0, x1, y0, y1))) and x0 <= x1 and y0 <= y1
+    if not ordered:
+        raise ValueError(
+            "A box is x0, x1, y0, y1 in mm: four finite numbers with x0 <= x1 and "
+            f"y0 <= y1; got {box!r}."
+        )
+    return x0, x1, y0, y1
 
 
 def _cells(
@@ -201,11 +265,13 @@ def lattice(
     The place of cell (i, j) is ``spacing`` times (i + (j mod 2) / 2, j sqrt(3) / 2), and
     its point lies up to ``jitter`` spacings from it. A point belongs to its cell: where
     it lies is a hash of the two indices. So the same points come back, to the last
-    digit and in the same order, from every box that holds them.
+    digit and in the same order, from every box that holds them. A box without width or
+    height holds none; one that is inside out, or has a bound that is no number, is
+    refused.
     """
     if not spacing > 0.0:
         raise ValueError(f"The spacing of a lattice is a length above 0 mm, got {spacing}.")
-    x0, x1, y0, y1 = box
+    x0, x1, y0, y1 = _box(box)
     row = spacing * np.sqrt(3.0) / 2.0
     i, j = _cells((x0 / spacing, x1 / spacing), (y0 / row, y1 / row), jitter)
     dx, dy = _displacement(key, stream, i, j, jitter * spacing)
@@ -227,7 +293,9 @@ def square_lattice(
     """
     if not pitch > 0.0:
         raise ValueError(f"The pitch of a lattice is a length above 0 mm, got {pitch}.")
-    x0, x1, y0, y1 = box
+    if not math.isfinite(angle):
+        raise ValueError(f"The angle of a lattice is a number of radians, got {angle}.")
+    x0, x1, y0, y1 = _box(box)
     cosine, sine = math.cos(angle), math.sin(angle)
     corner_x, corner_y = np.array([x0, x0, x1, x1]), np.array([y0, y1, y0, y1])
     along = (corner_x * cosine + corner_y * sine) / pitch
@@ -250,11 +318,20 @@ def waves(
     Every wave has a direction and a phase that are uniform in 0 to 2 pi and a
     wavelength between the two ``lengths`` (mm) that is uniform in its logarithm; the
     three are hashes of the number of the wave. A noise of several components takes one
-    stream for each.
+    stream for each. ``count`` is the number of waves, one or more.
     """
-    shortest, longest = (float(length) for length in lengths)
-    if not (shortest > 0.0 and longest > 0.0):
-        raise ValueError(f"The wavelengths of a noise are lengths above 0 mm, got {lengths}.")
+    try:
+        shortest, longest = (float(length) for length in lengths)
+    except (TypeError, ValueError):
+        shortest = longest = math.nan
+    if not (0.0 < shortest < math.inf and 0.0 < longest < math.inf):
+        raise ValueError(
+            "The wavelengths of a noise are two lengths above 0 mm, between which its "
+            f"waves lie; got {lengths!r}."
+        )
+    count = operator.index(count)
+    if count < 1:
+        raise ValueError(f"A noise is the sum of one wave or more, got {count} waves.")
     number = np.arange(count, dtype=np.int64)
     direction = (2.0 * np.pi * hash01(key, stream, number, np.int64(1))).tolist()
     phase = 2.0 * np.pi * hash01(key, stream, number, np.int64(2))
@@ -275,6 +352,13 @@ def noise(xy: np.ndarray, field: tuple[np.ndarray, np.ndarray]) -> np.ndarray:
     """
     vectors, phase = field
     xy = np.asarray(xy, dtype=float)
+    if xy.ndim == 0 or xy.shape[-1] != 2:
+        raise ValueError(
+            "The places of a noise are x and y along the last axis of an array, as in "
+            f"the shape (n, 2); got the shape {xy.shape}."
+        )
+    if len(phase) == 0:
+        raise ValueError("A noise is the sum of one wave or more; this field has none.")
     x, y = xy[..., 0], xy[..., 1]
     total = np.zeros(x.shape)
     for (per_x, per_y), shift in zip(vectors, phase):

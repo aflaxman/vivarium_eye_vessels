@@ -515,6 +515,24 @@ def test_the_trees_carry_what_the_sites_they_have_reached_ask_for(growth: Growth
     np.testing.assert_array_equal(plexus.site_demand(not_grown), demand)
 
 
+def test_the_demand_is_asked_of_a_growth_state_and_of_nothing_else(growth: Growth) -> None:
+    """The anatomy of an eye, its node table and its landmarks are not its tissue."""
+    state = growth.state
+    refusal = "site_demand takes a growth state, as init_state and run give it; got {}"
+    for no_state, kind in (
+        ({}, "dict"),
+        (state["anat"], "dict"),
+        (plexus.eye_anatomy(SEED), "dict"),
+        (None, "NoneType"),
+        (state["pts"], "ndarray"),
+        ([state], "list"),
+        (SEED, "int"),
+    ):
+        with pytest.raises(ValueError, match=refusal.format(kind)):
+            plexus.site_demand(no_state)
+    assert plexus.site_demand(state).shape == (len(state["pts"]),)
+
+
 def test_what_a_site_asks_for_does_not_depend_on_its_vessels(
     grown_eyes: Dict[int, GrownEye],
 ) -> None:

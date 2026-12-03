@@ -7,8 +7,9 @@ graph what anatomy and physiology have measured in the human retina: how much ca
 a bed has and how large its loops are, how the beds thin out towards the fovea and where
 they lie in depth, how they hang on the arterioles and venules, how fast the blood runs
 in them, and whether anything in the network is impossible, a capillary inside the lumen
-of a vessel or a junction that loses blood. ``TARGETS`` lists the quantities with the
-value that each has in real eyes, its source and the function that measures it.
+of a vessel or a junction that loses blood. ``TARGETS`` lists the quantities, each with
+the value that it has in real eyes or that any network must have, its source where it
+names one, and the function that measures it.
 
     net = load("out/eye2001_fovea3mm")           # or network(nodes, segments, meta, grid)
     bed_lengths(net)                             # mm of vessel per mm^2, by bed
@@ -27,6 +28,16 @@ label, so the arterioles and venules that run inside the deep bed count with it.
 *vessel between junctions* is all the pieces of one ``strand``. The *field* is the square
 of ``meta["field"]`` without its margin; what a function counts, it counts in the field
 unless it says otherwise, because a node in the margin may have lost a piece to the cut.
+
+**What a network holds.** A network ends where its field and its margin end, and a
+measurement is of a place: a window, a ring or a circle about the fovea, the fovea
+itself. A place that the network does not hold is refused with ``ValueError``, by the
+name of the place and of the field: no vessel there is not a bed of length 0. A length
+is taken where the network holds every vessel, in field and margin; nodes are counted
+in the field. Where one entry of a larger answer is of such a place and the rest is
+not, that entry is NaN. A bed label that the format does not have, a choice of pieces
+that is not one truth value for each piece, and what is no :class:`Network` (a table,
+say) are refused as well.
 
 **Lengths.** A length per area is the projected length of the centrelines inside a
 region over the area of the region. It is taken exactly: every piece is cut into parts
@@ -51,8 +62,9 @@ import functools
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import cached_property
+from numbers import Integral
 from pathlib import Path
-from typing import Any, ParamSpec, TypeVar
+from typing import Any, Concatenate, ParamSpec, TypeVar
 
 import numpy as np
 import pandas as pd
@@ -62,7 +74,12 @@ from scipy.sparse import csgraph
 from scipy.spatial import cKDTree
 from skimage import measure as contours
 
-from vivarium_eye_vessels.retina import ARTERY, VEIN, interchange
+from vivarium_eye_vessels.retina import (
+    ARTERY,
+    VEIN,
+    interchange,
+    whatever_numpy_reports,
+)
 
 # The roles of the exchange format by what this module asks of them.
 KEPT, PATHWAY_VESSEL = interchange.TREE_ROLES
@@ -141,23 +158,11 @@ _FREE_ZONE_GRID = 0.004
 # um: classes of lumen of the drawn vessels in whose lumens made vessels are looked for
 _HOST_CLASSES = ((0, 15), (15, 25), (25, 40), (40, 70), (70, 120), (120, 400))
 
-_Asked = ParamSpec("_Asked")
-_Measured = TypeVar("_Measured")
+# mm: a place lies in what a network holds when it does to the nanometre
+_NM = 1e-6
 
-
-def _whatever_numpy_reports(
-    measure: Callable[_Asked, _Measured],
-) -> Callable[_Asked, _Measured]:
-    """The function, measuring the same whatever numpy has been told to do about a
-    division by zero or a number that is none: a simulation has numpy raise on them,
-    and here a quantity that cannot be measured is a NaN."""
-
-    @functools.wraps(measure)
-    def measured(*args: _Asked.args, **kwargs: _Asked.kwargs) -> _Measured:
-        with np.errstate(all="ignore"):
-            return measure(*args, **kwargs)
-
-    return measured
+_Arguments = ParamSpec("_Arguments")
+_Result = TypeVar("_Result")
 
 
 @dataclass(frozen=True)
@@ -189,11 +194,13 @@ class Network:
     grid: dict[str, np.ndarray] | None = None
 
     @property
-    def nodes(self) -> int:
+    def node_count(self) -> int:
+        """The number of nodes."""
         return len(self.x)
 
     @property
-    def pieces(self) -> int:
+    def piece_count(self) -> int:
+        """The number of pieces, the rows of the segment table."""
         return len(self.a)
 
     @cached_property
@@ -216,6 +223,7 @@ class Network:
 
     @property
     def diameter_um(self) -> np.ndarray:
+        """The lumen of every piece, um."""
         return 2000.0 * self.radius
 
     @property
@@ -225,6 +233,7 @@ class Network:
 
     @property
     def kept(self) -> np.ndarray:
+        """The pieces of the kept vessels of the node table."""
         return self.role == KEPT
 
     @property
@@ -234,16 +243,43 @@ class Network:
 
     @property
     def capillary(self) -> np.ndarray:
+        """The pieces with the role of a capillary, whatever their lumen."""
         return self.role >= FIRST_CAPILLARY_ROLE
 
     @property
     def centre(self) -> tuple[float, float]:
+        """The centre of the field, mm."""
         centre = self.meta["field"]["centre"]
         return float(centre[0]), float(centre[1])
 
     @property
     def side(self) -> float:
+        """The side of the field, mm."""
         return float(self.meta["field"]["side"])
+
+    @property
+    def margin(self) -> float:
+        """The margin about the field that the network holds as well, mm."""
+        return float(self.meta["field"].get("margin", 0.0))
+
+    def held(self, with_margin: bool = True) -> tuple[float, float, float, float]:
+        """The square that the network holds as x0, y0, x1, y1 (mm): its field with its
+        margin, where it has every piece, or the field alone, where it has every node
+        with all its pieces."""
+        half = self.side / 2 + (self.margin if with_margin else 0.0)
+        cx, cy = self.centre
+        return cx - half, cy - half, cx + half, cy + half
+
+    def holds(self, box: tuple[float, float, float, float], with_margin: bool = True) -> bool:
+        """Whether a box x0, y0, x1, y1 lies in what the network holds, to the
+        nanometre."""
+        x0, y0, x1, y1 = self.held(with_margin)
+        return bool(
+            box[0] >= x0 - _NM
+            and box[1] >= y0 - _NM
+            and box[2] <= x1 + _NM
+            and box[3] <= y1 + _NM
+        )
 
     def in_field(self, x: np.ndarray, y: np.ndarray, inset: float = 0.0) -> np.ndarray:
         """Whether places lie in the field, or ``inset`` mm inside its edge."""
@@ -257,7 +293,7 @@ class Network:
     def degree(self, pieces: np.ndarray | None = None) -> np.ndarray:
         """The number of pieces, or of the chosen pieces, that end at every node."""
         a, b = (self.a, self.b) if pieces is None else (self.a[pieces], self.b[pieces])
-        return np.bincount(np.concatenate([a, b]), minlength=self.nodes)
+        return np.bincount(np.concatenate([a, b]), minlength=self.node_count)
 
     def touched(self, pieces: np.ndarray) -> np.ndarray:
         """Whether one of the chosen pieces ends at each node."""
@@ -271,7 +307,25 @@ def network(
     layer_grid: dict[str, np.ndarray] | None = None,
 ) -> Network:
     """The network of two tables, a description and, for the measurements that read
-    the layers, a layer grid: the four parts of the exchange format."""
+    the layers, a layer grid: the four parts of the exchange format.
+
+    The tables have the columns of the format and may have others; nothing else of the
+    format is asked of them here. A table that lacks a column, and pieces that end at
+    nodes which the network does not have, raise ``ValueError``.
+    """
+    for table, columns, name in (
+        (nodes, interchange.NODE_COLUMNS, "nodes"),
+        (segments, interchange.SEGMENT_COLUMNS, "segments"),
+    ):
+        lacking = [
+            column for column in columns if column not in getattr(table, "columns", ())
+        ]
+        if lacking:
+            raise ValueError(
+                f"The {name} of a network have the columns {list(columns)}; these lack "
+                f"{lacking}. A network is made of its nodes, its segments, its "
+                "description and its layer grid, in this order."
+            )
     ids = pd.Index(nodes.index)
     known = ids.is_unique
     if known:
@@ -280,7 +334,7 @@ def network(
         known = bool((a >= 0).all() and (b >= 0).all())
     if not known:
         raise ValueError(
-            "The pieces of a network end at the nodes of its node table, each of which "
+            "The pieces of a network end at the nodes of the network, each of which "
             "has an id of its own."
         )
     node = {
@@ -305,7 +359,87 @@ def load(prefix: str | Path) -> Network:
 def _in_square(
     x: np.ndarray, y: np.ndarray, centre: tuple[float, float], side: float
 ) -> np.ndarray:
+    """Whether places lie in a square with its border."""
     return (np.abs(x - centre[0]) <= side / 2) & (np.abs(y - centre[1]) <= side / 2)
+
+
+def _measured(net: Any) -> Network:
+    """The network that a measurement was given, or an error for what is none."""
+    if not isinstance(net, Network):
+        raise ValueError(
+            "A measurement is taken on a Network, as network(nodes, segments, meta, "
+            f"layer_grid) and load(prefix) make it; got {type(net).__name__}."
+        )
+    return net
+
+
+def _of_a_network(
+    function: Callable[Concatenate[Network, _Arguments], _Result],
+) -> Callable[Concatenate[Network, _Arguments], _Result]:
+    """A measurement of a network: it refuses in words what is no Network, and computes
+    the same however numpy has been told to report."""
+
+    @functools.wraps(function)
+    def measured(
+        net: Network, *args: _Arguments.args, **kwargs: _Arguments.kwargs
+    ) -> _Result:
+        """What the function measures on a Network; anything else is refused."""
+        return function(_measured(net), *args, **kwargs)
+
+    return whatever_numpy_reports(measured)
+
+
+def _require_held(
+    net: Network, box: tuple[float, float, float, float], place: str, with_margin: bool
+) -> None:
+    """Raise ``ValueError`` unless a box x0, y0, x1, y1 lies in what the network holds:
+    its field with its margin for a length, the field alone for a count of nodes."""
+    if _measured(net).holds(box, with_margin):
+        return
+    x0, y0, x1, y1 = net.held(with_margin)
+    cx, cy = net.centre
+    margin = f" with its margin of {net.margin:g} mm" if with_margin else ""
+    raise ValueError(
+        f"The {place} does not lie in what the network holds: its field of {net.side:g} "
+        f"mm at ({cx:g}, {cy:g}){margin}, x from {x0:g} to {x1:g} and y from {y0:g} to "
+        f"{y1:g} mm. No vessel is measured where a network has none to show."
+    )
+
+
+def _require_window(net: Network, centre: tuple[float, float], side: float) -> None:
+    """Refuse a square window that does not lie in field and margin."""
+    half = side / 2
+    box = (centre[0] - half, centre[1] - half, centre[0] + half, centre[1] + half)
+    place = f"window of {side:g} mm at ({centre[0]:g}, {centre[1]:g})"
+    _require_held(net, box, place, with_margin=True)
+
+
+def _require_circle(net: Network, radius: float, place: str, with_margin: bool) -> None:
+    """Refuse a circle about the fovea that does not lie in what the network holds."""
+    _require_held(net, (-radius, -radius, radius, radius), place, with_margin)
+
+
+def _bed_label(bed: int) -> int:
+    """A bed label of the format, or an error that says which there are."""
+    whole = isinstance(bed, Integral) and not isinstance(bed, (bool, np.bool_))
+    if not whole or bed not in BED_NAMES:
+        raise ValueError(
+            "The bed labels of a network are 0 (nerve fibre layer), 1 (superficial), 2 "
+            f"(intermediate), 3 (deep) and 4 (between beds); got {bed!r}."
+        )
+    return int(bed)
+
+
+def _chosen(net: Network, pieces: np.ndarray) -> np.ndarray:
+    """A choice of pieces as one truth value for every piece, or an error."""
+    chosen = np.asarray(pieces)
+    if chosen.dtype != bool or chosen.shape != (_measured(net).piece_count,):
+        raise ValueError(
+            "Pieces are chosen with one truth value for each of the "
+            f"{net.piece_count} pieces of the network; got an array of the type "
+            f"{chosen.dtype} and the shape {chosen.shape}."
+        )
+    return chosen
 
 
 @dataclass(frozen=True)
@@ -322,7 +456,10 @@ class _Parts:
 
 
 def _parts(net: Network, pieces: np.ndarray | None = None, step: float = _PART) -> _Parts:
-    index = np.arange(net.pieces) if pieces is None else np.flatnonzero(pieces)
+    """The chosen pieces (all, by default) cut into parts of at most ``step`` mm."""
+    index = (
+        np.arange(_measured(net).piece_count) if pieces is None else np.flatnonzero(pieces)
+    )
     xa, ya, za = net.x[net.a[index]], net.y[net.a[index]], net.depth[net.a[index]]
     xb, yb, zb = net.x[net.b[index]], net.y[net.b[index]], net.depth[net.b[index]]
     length, in_space = net.length[index], net.length_in_space[index]
@@ -333,6 +470,7 @@ def _parts(net: Network, pieces: np.ndarray | None = None, step: float = _PART) 
     share = (number + 0.5) / of
 
     def along(start: np.ndarray, end: np.ndarray) -> np.ndarray:
+        """A coordinate of the middle of every part, between the two ends of its piece."""
         return np.repeat(start, count) + share * np.repeat(end - start, count)
 
     return _Parts(
@@ -350,6 +488,32 @@ def _near(net: Network, centre: tuple[float, float], side: float) -> np.ndarray:
     return _in_square(net.middle[:, 0], net.middle[:, 1], centre, side)
 
 
+def _reaching(net: Network, centre: tuple[float, float], side: float) -> np.ndarray:
+    """The pieces that can have a part in a square: those whose two ends span it in x
+    and in y, however long the piece is."""
+    half = side / 2
+    xa, xb = net.x[net.a], net.x[net.b]
+    ya, yb = net.y[net.a], net.y[net.b]
+    return (
+        (np.minimum(xa, xb) <= centre[0] + half)
+        & (np.maximum(xa, xb) >= centre[0] - half)
+        & (np.minimum(ya, yb) <= centre[1] + half)
+        & (np.maximum(ya, yb) >= centre[1] - half)
+    )
+
+
+def _with_a_part_in(
+    net: Network, pieces: np.ndarray, centre: tuple[float, float], side: float
+) -> np.ndarray:
+    """Of the chosen pieces, those of which a part lies in a square: a piece is cut
+    into parts as for a length, and a part lies where its middle does."""
+    parts = _parts(net, pieces & _reaching(net, centre, side))
+    inside = _in_square(parts.x, parts.y, centre, side)
+    found = np.zeros(net.piece_count, dtype=bool)
+    found[parts.piece[inside]] = True
+    return found
+
+
 def _weighted(values: np.ndarray, weights: np.ndarray) -> dict[str, float]:
     """Mean and standard deviation of values that count by their weights."""
     if len(values) == 0 or weights.sum() <= 0:
@@ -360,22 +524,48 @@ def _weighted(values: np.ndarray, weights: np.ndarray) -> dict[str, float]:
 
 
 def _surface(net: Network, name: str) -> Callable[[np.ndarray, np.ndarray], np.ndarray]:
-    """The depth of a surface of the layer file at any place of its grid, mm; not a
-    number outside the grid."""
-    if net.grid is None:
+    """The depth of a surface of the layer file at any place of its grid, mm. A place
+    outside the grid has no depth: asked for one, the function raises ``ValueError``."""
+    if _measured(net).grid is None:
         raise ValueError(
             f"This measurement reads the surface {name} of the layer grid, and the "
             "network was given without one."
         )
+    if name not in net.grid or name in ("x", "y"):
+        raise ValueError(
+            f"The layer grid of the network has no surface {name!r}; it has "
+            f"{[array for array in net.grid if array not in ('x', 'y')]}."
+        )
+    grid_x, grid_y = (np.asarray(net.grid[axis], dtype=float) for axis in "xy")
     table = RegularGridInterpolator(
-        (net.grid["y"], net.grid["x"]),
+        (grid_y, grid_x),
         np.asarray(net.grid[name], dtype=float),
         bounds_error=False,
         fill_value=np.nan,
     )
 
     def at(x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        return table(np.column_stack([np.ravel(y), np.ravel(x)])).reshape(np.shape(x))
+        """The depth of the surface at places of the grid, mm."""
+        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        outside = (
+            (x < grid_x[0] - _NM)
+            | (x > grid_x[-1] + _NM)
+            | (y < grid_y[0] - _NM)
+            | (y > grid_y[-1] + _NM)
+        )
+        if outside.any():
+            raise ValueError(
+                f"The surface {name} is asked for at {int(outside.sum())} places outside "
+                f"the layer grid of the network, which reaches from x = {grid_x[0]:g} to "
+                f"{grid_x[-1]:g} and from y = {grid_y[0]:g} to {grid_y[-1]:g} mm."
+            )
+        places = np.column_stack(
+            [
+                np.clip(np.ravel(y), grid_y[0], grid_y[-1]),
+                np.clip(np.ravel(x), grid_x[0], grid_x[-1]),
+            ]
+        )
+        return table(places).reshape(np.shape(x))
 
     return at
 
@@ -470,7 +660,7 @@ def _enclosed(lines: np.ndarray, pixel: float, to_the_lines: bool) -> np.ndarray
 # ----------------------------------------------------------------------------
 # how much of each bed, and how it is meshed
 # ----------------------------------------------------------------------------
-@_whatever_numpy_reports
+@_of_a_network
 def bed_lengths(
     net: Network, centre: tuple[float, float] = (2.0, 0.0), side: float = 1.0
 ) -> pd.DataFrame:
@@ -483,8 +673,10 @@ def bed_lengths(
     the pieces of the node table, which carry the label of the superficial bed;
     ``in_space`` is the length of ``vessels`` with their steps in depth. The default
     window is 1 mm at 2 mm nasal of the fovea, where the beds were counted (Chan 2012).
+    A window that does not lie in field and margin is refused.
     """
-    parts = _parts(net, _near(net, centre, side + 0.1))
+    _require_window(net, centre, side)
+    parts = _parts(net, _reaching(net, centre, side))
     inside = _in_square(parts.x, parts.y, centre, side)
     piece, length = parts.piece[inside], parts.length[inside]
     bed, role = net.bed[piece], net.role[piece]
@@ -503,10 +695,11 @@ def bed_lengths(
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("bed")
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def depth_layer(net: Network, x: np.ndarray, y: np.ndarray, depth: np.ndarray) -> np.ndarray:
     """The layer in depth (its number in ``DEPTH_LAYERS``) in which points lie, by the
-    surfaces of the layer file of the network."""
+    surfaces of the layer file of the network. A point outside the layer grid lies in
+    no layer and is refused."""
     borders = {name: _surface(net, name)(x, y) for name in interchange.SURFACES[1:6]}
     layer = np.full(np.shape(depth), 4)
     layer[depth <= borders["z_opl_onl"]] = 3
@@ -516,7 +709,7 @@ def depth_layer(net: Network, x: np.ndarray, y: np.ndarray, depth: np.ndarray) -
     return layer
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def depth_layer_lengths(
     net: Network, centre: tuple[float, float] = (2.0, 0.0), side: float = 1.0
 ) -> pd.DataFrame:
@@ -525,8 +718,10 @@ def depth_layer_lengths(
     histology counted the beds. A part of a piece counts in the layer in which its
     middle lies by the layer file. ``vessels`` are the pieces that are not of the node
     table, ``capillaries`` those with the roles of capillaries and ``drawn_vessels``
-    the pieces of the node table."""
-    parts = _parts(net, _near(net, centre, side + 0.1))
+    the pieces of the node table. A window that does not lie in field and margin is
+    refused."""
+    _require_window(net, centre, side)
+    parts = _parts(net, _reaching(net, centre, side))
     inside = _in_square(parts.x, parts.y, centre, side)
     piece, length = parts.piece[inside], parts.length[inside]
     layer = depth_layer(net, parts.x[inside], parts.y[inside], parts.depth[inside])
@@ -544,7 +739,7 @@ def depth_layer_lengths(
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("depth_layer")
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def loops(
     net: Network,
     pieces: np.ndarray,
@@ -563,10 +758,19 @@ def loops(
     window, which loses half a loop along every side: 1 - 2 w / side, w being the
     diameter of a circle of the mean loop area. A mesh that is closed has a closedness
     near 1, a mesh of blind ends one near 0.
+
+    Of the chosen pieces those are drawn of which a part lies in the window. A vessel
+    whose axis runs outside the window closes no loop at its border, however far its
+    lumen reaches in: a loop is enclosed by vessels of the window. A window that does
+    not lie in field and margin is refused, and so is a choice that is not one truth
+    value for every piece.
     """
+    pieces = _chosen(net, pieces)
+    _require_window(net, centre, side)
     half = side / 2
     box = (centre[0] - half, centre[1] - half, centre[0] + half, centre[1] + half)
-    picture = _picture(net, pieces, box, _LOOP_PIXEL, lumens=wall_to_wall)
+    in_the_window = _with_a_part_in(net, pieces, centre, side)
+    picture = _picture(net, in_the_window, box, _LOOP_PIXEL, lumens=wall_to_wall)
     areas = _enclosed(picture, _LOOP_PIXEL, to_the_lines=not wall_to_wall)
     um2 = areas * 1e6
     counted = um2[um2 >= _LEAST_LOOP]
@@ -581,7 +785,7 @@ def loops(
     return measured
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def bed_loops(
     net: Network, bed: int, centre: tuple[float, float] = (2.0, 0.0), side: float = 1.0
 ) -> dict[str, dict[str, float]]:
@@ -590,21 +794,22 @@ def bed_loops(
     ``between_centrelines``, whose closedness says how closed the mesh is
     (:func:`loops`). The vessels are all the pieces with the label, so the drawn
     vessels close loops of the superficial bed."""
-    of_the_bed = net.bed == bed
+    of_the_bed = net.bed == _bed_label(bed)
     return {
         "wall_to_wall": loops(net, of_the_bed, centre, side, wall_to_wall=True),
         "between_centrelines": loops(net, of_the_bed, centre, side),
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def capillary_lumen(
     net: Network, centre: tuple[float, float] = (2.0, 0.0), side: float = 1.0
 ) -> pd.DataFrame:
     """Lumen of the capillaries in a square window, um: the mean and the standard
     deviation over their length in space, for each bed label and, in the row -1, for
-    all of them together."""
-    parts = _parts(net, _near(net, centre, side + 0.1) & net.capillary)
+    all of them together. A window that does not lie in field and margin is refused."""
+    _require_window(net, centre, side)
+    parts = _parts(net, _reaching(net, centre, side) & net.capillary)
     inside = _in_square(parts.x, parts.y, centre, side)
     piece, length = parts.piece[inside], parts.length_in_space[inside]
     lumen, bed = net.diameter_um[piece], net.bed[piece]
@@ -615,7 +820,7 @@ def capillary_lumen(
     return table.rename(columns={"mean": "mean_um", "sd": "sd_um"})
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def junctions(net: Network) -> dict[str, float]:
     """The junctions of the made vessels in the field: nodes off the drawn vessels at
     which three or more pieces meet. ``junctions`` is their number, ``per_mm2`` their
@@ -633,7 +838,7 @@ def junctions(net: Network) -> dict[str, float]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def vessels_between_junctions(net: Network, pieces: np.ndarray | None = None) -> pd.DataFrame:
     """One row per vessel between two junctions, of the chosen pieces (by default all
     that have a ``strand``): the pieces of one strand taken together.
@@ -645,7 +850,9 @@ def vessels_between_junctions(net: Network, pieces: np.ndarray | None = None) ->
     its length; ``x`` and ``y`` are where the middle of its length lies; ``in_field``
     is the share of its length whose pieces have their middle in the field.
     """
-    chosen = net.strand >= 0 if pieces is None else pieces & (net.strand >= 0)
+    chosen = net.strand >= 0
+    if pieces is not None:
+        chosen = chosen & _chosen(net, pieces)
     index = np.flatnonzero(chosen)
     strands, vessel = np.unique(net.strand[index], return_inverse=True)
     count = len(strands)
@@ -653,6 +860,7 @@ def vessels_between_junctions(net: Network, pieces: np.ndarray | None = None) ->
     length = np.bincount(vessel, weights=weight, minlength=count)
 
     def mean(values: np.ndarray) -> np.ndarray:
+        """The mean of a value of the pieces over the length of each vessel."""
         return np.bincount(vessel, weights=weight * values, minlength=count) / length
 
     last = np.zeros(count, dtype=int)
@@ -690,7 +898,7 @@ def vessels_between_junctions(net: Network, pieces: np.ndarray | None = None) ->
     )
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def capillary_shapes(net: Network) -> dict[str, float]:
     """The shape of the capillaries of the beds, each a vessel between two junctions.
 
@@ -726,13 +934,21 @@ def capillary_shapes(net: Network) -> dict[str, float]:
 # ----------------------------------------------------------------------------
 # the avascular zone and the beds about it
 # ----------------------------------------------------------------------------
+def _holds_the_fovea(net: Network) -> bool:
+    """Whether the field of a network holds the foveal centre with the 0.1 mm about it
+    in which the centre of a zone is looked for."""
+    return _measured(net).holds((-0.1, -0.1, 0.1, 0.1), with_margin=False)
+
+
 def _zone_region(
     net: Network, pieces: np.ndarray, gap: float = 0.0
 ) -> tuple[np.ndarray | None, str]:
     """The region free of the chosen pieces that holds the foveal centre, on a picture
     of 2 mm with pixels of 1 um about the fovea, or None with the reason: the centre is
     covered, or the region runs out of the picture because the vessels round it leave
-    an opening. With ``gap`` openings narrower than that many mm are closed first."""
+    an opening. With ``gap`` openings narrower than that many mm are closed first. A
+    network whose field does not hold the fovea is refused."""
+    _require_held(net, (-0.1, -0.1, 0.1, 0.1), "fovea, with 0.1 mm about it,", False)
     box = (-_ZONE_HALF, -_ZONE_HALF, _ZONE_HALF, _ZONE_HALF)
     lines = _picture(net, pieces, box, _ZONE_PIXEL)
     free = ~lines
@@ -752,8 +968,15 @@ def _zone_region(
         return None, "no place within 0.1 mm of the foveal centre is free of vessels"
     region = labels == label
     open_ = region[0].any() or region[-1].any() or region[:, 0].any() or region[:, -1].any()
-    if open_:
+    if open_ and net.holds(box):
         return None, "the vessels about the fovea leave an opening"
+    if open_:
+        x0, y0, x1, y1 = net.held()
+        return None, (
+            "the vessels about the fovea leave an opening in what the network holds, x "
+            f"from {x0:g} to {x1:g} and y from {y0:g} to {y1:g} mm, which is less than "
+            f"the {2 * _ZONE_HALF:g} mm about the fovea in which a zone is looked for"
+        )
     if gap > 0:
         region = ndimage.distance_transform_edt(~region) * _ZONE_PIXEL <= gap / 2
         region &= ~lines
@@ -789,6 +1012,7 @@ def _outline_of(region: np.ndarray, followed_um: float) -> dict[str, float]:
 
 
 def _zone_measures(region: np.ndarray) -> dict[str, float]:
+    """Size, place and shape of a zone on the picture about the fovea."""
     rows, columns = np.nonzero(region)
     x = -_ZONE_HALF + (columns + 0.5) * _ZONE_PIXEL
     y = -_ZONE_HALF + (rows + 0.5) * _ZONE_PIXEL
@@ -809,7 +1033,7 @@ def _zone_measures(region: np.ndarray) -> dict[str, float]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def avascular_zone(
     net: Network, pieces: np.ndarray | None = None, gap: float = 0.0
 ) -> dict[str, Any]:
@@ -818,7 +1042,9 @@ def avascular_zone(
     projected.
 
     ``closed`` says whether there is such a region; if the vessels round the fovea
-    leave an opening wider than ``gap`` mm there is none, and ``why`` says so. Of a
+    leave an opening wider than ``gap`` mm there is none, and ``why`` says so. A
+    network whose field does not hold the fovea has no zone to look for and is refused.
+    Of a
     closed zone: ``area_mm2``; ``effective_diameter_um``, that of the circle of the
     same area; ``axis_ratio`` and ``long_axis_deg`` (from the horizontal, -90 to 90) of
     the ellipse with the same second moments; ``largest_circle_um``, the diameter of
@@ -827,13 +1053,14 @@ def avascular_zone(
     being what an outline on an image with pixels of that size can follow.
     """
     about = _about_the_fovea(net)
-    region, why = _zone_region(net, about if pieces is None else about & pieces, gap)
+    chosen = about if pieces is None else about & _chosen(net, pieces)
+    region, why = _zone_region(net, chosen, gap)
     if region is None:
         return {"closed": False, "why": why}
     return {"closed": True, **_zone_measures(region)}
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def bed_zones(net: Network) -> pd.DataFrame:
     """The zone of each bed label taken alone: one row for the superficial bed (the
     labels 0 and 1, with the drawn vessels), the intermediate and the deep bed, with
@@ -881,7 +1108,7 @@ def _bed_weights(net: Network, parts: _Parts) -> dict[str, np.ndarray]:
     return weights
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def lengths_about_the_zone(
     net: Network,
     bands_um: Sequence[tuple[float, float]] = ((0.0, 45.0), (0.0, 200.0), (400.0, 1000.0)),
@@ -920,15 +1147,17 @@ def lengths_about_the_zone(
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("band_um")
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def lengths_about_the_fovea(
     net: Network, rings_um: Sequence[tuple[float, float]] = ((300.0, 400.0), (400.0, 800.0))
 ) -> pd.DataFrame:
     """Capillary length per area (mm per mm^2) in rings about the foveal centre: one
     row per ring, named like ``300-400``, with the capillaries of each bed label
-    (``bed_0`` to ``bed_3``) and the drawn vessels."""
+    (``bed_0`` to ``bed_3``) and the drawn vessels. Rings that do not lie in field and
+    margin are refused."""
     reach = max(hi for _, hi in rings_um) / 1000.0
-    parts = _parts(net, _near(net, (0.0, 0.0), 2.0 * reach + 0.1))
+    _require_circle(net, reach, f"ring of up to {1000 * reach:g} um about the fovea", True)
+    parts = _parts(net, _reaching(net, (0.0, 0.0), 2.0 * reach))
     weights = _bed_weights(net, parts)
     from_centre = np.hypot(parts.x, parts.y) * 1000.0
     rows = {}
@@ -969,18 +1198,19 @@ def _to_polygon(x: np.ndarray, y: np.ndarray, polygon: np.ndarray) -> np.ndarray
     return nearest
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def declared_zone(net: Network) -> dict[str, Any]:
     """The zone that the network declares, ``meta["avascular_zone"]["outline_mm"]``,
     against its vessels.
 
     ``declared`` is False for a network without an outline. Otherwise: ``area_mm2`` of
     the polygon; ``measured_over_declared``, the area of the zone measured on the
-    graph over it; ``deepest_inside_um``, how far the vessel that reaches farthest into
-    the polygon reaches, the centreline of a made vessel and the wall of a drawn one
-    (0 if none does); and the same for the two apart (``made_inside_um``,
-    ``drawn_wall_inside_um``), with the length of made vessel that lies more than 3 um
-    inside (``made_length_inside_mm``).
+    graph over it (None where none is measured: the vessels leave an opening, or the
+    field does not hold the fovea); ``deepest_inside_um``, how far the vessel that
+    reaches farthest into the polygon reaches, the centreline of a made vessel and the
+    wall of a drawn one (0 if none does); and the same for the two apart
+    (``made_inside_um``, ``drawn_wall_inside_um``), with the length of made vessel that
+    lies more than 3 um inside (``made_length_inside_mm``).
     """
     outline = net.meta.get("avascular_zone", {}).get("outline_mm")
     if outline is None:
@@ -996,7 +1226,7 @@ def declared_zone(net: Network) -> dict[str, Any]:
     drawn = net.role[parts.piece] <= PATHWAY_VESSEL
     made_inside = np.max(inward[~drawn], initial=0.0)
     wall_inside = np.max((inward + net.radius[parts.piece])[drawn], initial=0.0)
-    measured = avascular_zone(net)
+    measured = avascular_zone(net) if _holds_the_fovea(net) else {"closed": False}
     return {
         "declared": True,
         "area_mm2": float(area),
@@ -1010,7 +1240,7 @@ def declared_zone(net: Network) -> dict[str, Any]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def terminal_ring(net: Network) -> dict[str, Any]:
     """The terminal ring of capillaries about the fovea: the pieces of that role.
 
@@ -1029,7 +1259,7 @@ def terminal_ring(net: Network) -> dict[str, Any]:
     on_ring = np.flatnonzero(degree > 0)
     graph = sparse.coo_matrix(
         (np.ones(len(index), np.int8), (net.a[index], net.b[index])),
-        shape=(net.nodes, net.nodes),
+        shape=(net.node_count, net.node_count),
     )
     part = csgraph.connected_components(graph, directed=False)[1]
     parts = len(np.unique(part[on_ring]))
@@ -1050,7 +1280,7 @@ def terminal_ring(net: Network) -> dict[str, Any]:
     }
 
 
-@_whatever_numpy_reports
+@whatever_numpy_reports
 def outline_measures(polygon: np.ndarray) -> dict[str, float]:
     """Area, perimeter and shape of a closed polygon ((n, 2), mm), such as the outline
     that a layer model gives the avascular zone of an eye that is not grown:
@@ -1092,7 +1322,7 @@ def outline_measures(polygon: np.ndarray) -> dict[str, float]:
 # ----------------------------------------------------------------------------
 # depth
 # ----------------------------------------------------------------------------
-@_whatever_numpy_reports
+@_of_a_network
 def depth_profile_peaks(
     net: Network,
     centre: tuple[float, float] = (-1.0, 0.0),
@@ -1108,9 +1338,11 @@ def depth_profile_peaks(
     at half maximum). Of two maxima nearer than ``apart_um`` the lower is dropped, and
     so is one below a twentieth of the highest. Each maximum is given with its
     ``depth_um`` and its ``height`` over that of the highest, in the order of depth.
-    The default patch is 0.3 mm at 1 mm temporal of the fovea (Lavia 2020).
+    The default patch is 0.3 mm at 1 mm temporal of the fovea (Lavia 2020). A patch
+    that does not lie in field and margin is refused.
     """
-    parts = _parts(net, _near(net, centre, side + 0.1) & net.made)
+    _require_window(net, centre, side)
+    parts = _parts(net, _reaching(net, centre, side) & net.made)
     inside = _in_square(parts.x, parts.y, centre, side)
     weight = parts.length_in_space[inside] * net.diameter_um[parts.piece[inside]]
     if not inside.any() or weight.sum() <= 0:
@@ -1131,7 +1363,7 @@ def depth_profile_peaks(
     ]
 
 
-@_whatever_numpy_reports
+@whatever_numpy_reports
 def highest_peaks(peaks: list[dict[str, float]], count: int = 3) -> list[float] | None:
     """The depths (um) of the ``count`` highest of the maxima that
     :func:`depth_profile_peaks` found, in the order of depth; None if it found fewer."""
@@ -1141,7 +1373,7 @@ def highest_peaks(peaks: list[dict[str, float]], count: int = 3) -> list[float] 
     return sorted(peak["depth_um"] for peak in highest)
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def bed_depths(
     net: Network, centre: tuple[float, float] = (-1.0, 0.0), side: float = 0.3
 ) -> pd.DataFrame:
@@ -1150,8 +1382,9 @@ def bed_depths(
     below the inner limiting membrane (``depth_um``) and its standard deviation
     (``sd_um``), both over their length in space. The depth of a bed with less than
     0.5 mm per mm^2 in the patch is NaN. The separation of two beds is the difference
-    of their depths."""
-    parts = _parts(net, _near(net, centre, side + 0.1) & net.capillary)
+    of their depths. A patch that does not lie in field and margin is refused."""
+    _require_window(net, centre, side)
+    parts = _parts(net, _reaching(net, centre, side) & net.capillary)
     inside = _in_square(parts.x, parts.y, centre, side)
     bed = net.bed[parts.piece[inside]]
     depth, length = 1000.0 * parts.depth[inside], parts.length_in_space[inside]
@@ -1173,7 +1406,7 @@ def bed_depths(
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("bed")
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def lengths_by_eccentricity(net: Network, edges: Sequence[float]) -> pd.DataFrame:
     """Capillary length per area (mm per mm^2) of each bed label in rings of distance
     from the fovea, as far as the rings lie in the field: one row per ring with
@@ -1187,7 +1420,7 @@ def lengths_by_eccentricity(net: Network, edges: Sequence[float]) -> pd.DataFram
         np.arange(cy - half + step / 2, cy + half, step),
     )
     of_grid = np.hypot(grid_x, grid_y).ravel()
-    parts = _parts(net, net.pieces_in_field | _near(net, net.centre, net.side + 0.1))
+    parts = _parts(net, _reaching(net, net.centre, net.side))
     weights = _bed_weights(net, parts)
     in_field = net.in_field(parts.x, parts.y)
     of_part = np.hypot(parts.x, parts.y)
@@ -1204,7 +1437,7 @@ def lengths_by_eccentricity(net: Network, edges: Sequence[float]) -> pd.DataFram
     return pd.DataFrame(rows)
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def plateau_lengths(
     net: Network,
     ring: tuple[float, float] = (1.0, 2.5),
@@ -1213,8 +1446,15 @@ def plateau_lengths(
     """Capillary length per area (mm per mm^2) of each bed label in a quarter of a
     ring about the fovea, by default 1 to 2.5 mm temporal and superior: the plateau
     with which a bed farther out on that diagonal is compared. ``quadrant`` gives the
-    signs of x and y."""
-    parts = _parts(net, _near(net, (0.0, 0.0), 2.0 * ring[1] + 0.1))
+    signs of x and y. A quarter that does not lie in field and margin is refused."""
+    far_x, far_y = quadrant[0] * ring[1], quadrant[1] * ring[1]
+    box = (min(0.0, far_x), min(0.0, far_y), max(0.0, far_x), max(0.0, far_y))
+    place = (
+        f"quarter of the ring from {ring[0]:g} to {ring[1]:g} mm about the fovea towards "
+        f"({quadrant[0]:+d}, {quadrant[1]:+d})"
+    )
+    _require_held(net, box, place, with_margin=True)
+    parts = _parts(net, _reaching(net, (0.0, 0.0), 2.0 * ring[1]))
     weights = _bed_weights(net, parts)
     from_centre = np.hypot(parts.x, parts.y)
     chosen = (from_centre >= ring[0]) & (from_centre < ring[1])
@@ -1226,7 +1466,7 @@ def plateau_lengths(
     }
 
 
-@_whatever_numpy_reports
+@whatever_numpy_reports
 def falls_below(
     eccentricity: Sequence[float], share: Sequence[float], level: float
 ) -> float | None:
@@ -1249,7 +1489,7 @@ def falls_below(
     )
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def nerve_fibre_bed(
     net: Network, beyond: Sequence[float] = (0.25, 0.5, 0.75, 1.0)
 ) -> dict[str, Any]:
@@ -1311,11 +1551,12 @@ def nerve_fibre_bed(
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def bed_cover(net: Network, bed: int, within: float = 0.05, cell: float = 0.01) -> float:
     """The share of the field on which a bed is built: of the places of a grid of
     ``cell`` mm over the field, the share with a vessel of that bed label (not of the
     node table) nearer than ``within`` mm in the plane."""
+    bed = _bed_label(bed)
     cx, cy = net.centre
     half = net.side / 2
     grid_x, grid_y = np.meshgrid(
@@ -1331,7 +1572,7 @@ def bed_cover(net: Network, bed: int, within: float = 0.05, cell: float = 0.01) 
     return float(np.isfinite(nearest).mean())
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def slab_shares(
     net: Network, bed: int = interchange.DEEP, ring: tuple[float, float] = (1.0, 3.0)
 ) -> pd.DataFrame:
@@ -1339,7 +1580,9 @@ def slab_shares(
     slabs (``SLAB_RULES``), in a ring about the fovea: one row per device with the
     shares of their length ``above`` its superficial slab, in the ``superficial`` and
     in the ``deep`` slab, and ``below`` the deep slab. The surfaces are those of the
-    layer file. A deep bed belongs in the deep slab of every device."""
+    layer file. A deep bed belongs in the deep slab of every device. The shares are
+    NaN where the field holds nothing of the bed in the ring."""
+    bed = _bed_label(bed)
     parts = _parts(net, net.made & (net.bed == bed) & net.pieces_in_field)
     from_centre = np.hypot(parts.x, parts.y)
     chosen = (from_centre >= ring[0]) & (from_centre < ring[1])
@@ -1350,12 +1593,8 @@ def slab_shares(
         parts.length[chosen],
     )
     total = length.sum()
-    surfaces = {
-        name: _surface(net, name)(x, y)
-        for name in {
-            rule[key][0] for rule in SLAB_RULES.values() for key in ("top", "cut", "bottom")
-        }
-    }
+    read = {rule[key][0] for rule in SLAB_RULES.values() for key in ("top", "cut", "bottom")}
+    surfaces = {name: _surface(net, name)(x, y) for name in sorted(read)}
     rows = {}
     for device, rule in SLAB_RULES.items():
         top, cut, bottom = (
@@ -1400,21 +1639,23 @@ class _Directed:
 
 
 def _direct(net: Network, pieces: np.ndarray | None = None) -> _Directed:
-    use = np.isfinite(net.flow) & (net.flow != 0)
+    """The solved pieces that carry blood, of the chosen ones or of all, as a graph
+    along the flow."""
+    use = np.isfinite(_measured(net).flow) & (net.flow != 0)
     if pieces is not None:
         use &= pieces
     piece = np.flatnonzero(use)
     forward = net.flow[piece] > 0
     tail = np.where(forward, net.a[piece], net.b[piece])
     head = np.where(forward, net.b[piece], net.a[piece])
-    count = np.bincount(head, minlength=net.nodes)
-    leaving = np.bincount(tail, minlength=net.nodes)
+    count = np.bincount(head, minlength=net.node_count)
+    leaving = np.bincount(tail, minlength=net.node_count)
     by_tail = np.argsort(tail, kind="stable")
     first_leaving = np.concatenate([[0], np.cumsum(leaving)])[:-1]
     waiting = count.copy()
     touched = (count + leaving) > 0
     front = np.flatnonzero(touched & (waiting == 0))
-    done = np.zeros(net.nodes, dtype=bool)
+    done = np.zeros(net.node_count, dtype=bool)
     levels = []
     while len(front):
         levels.append(front)
@@ -1454,9 +1695,9 @@ def _propagate(
     tail; blood that enters the graph at a node from outside (``entering`` per node,
     mm^3/s) carries ``carried_in``. The value of a node is the mean of these by flow,
     and 0 where nothing arrives and nothing enters."""
-    value = np.zeros(net.nodes)
-    entering = np.zeros(net.nodes) if entering is None else entering
-    carried_in = np.broadcast_to(np.asarray(carried_in, dtype=float), (net.nodes,))
+    value = np.zeros(net.node_count)
+    entering = np.zeros(net.node_count) if entering is None else entering
+    carried_in = np.broadcast_to(np.asarray(carried_in, dtype=float), (net.node_count,))
     for nodes in d.levels:
         count = d.count[nodes]
         alone = nodes[(count == 0) & (entering[nodes] > 0)]
@@ -1496,8 +1737,8 @@ def _passed(
 def _entering(net: Network, d: _Directed) -> np.ndarray:
     """Per node: the blood that enters the graph there from outside, mm^3/s: what
     leaves the node along its edges beyond what arrives; 0 where more arrives."""
-    leaving = np.bincount(d.tail, weights=d.q, minlength=net.nodes)
-    arriving = np.bincount(d.head, weights=d.q, minlength=net.nodes)
+    leaving = np.bincount(d.tail, weights=d.q, minlength=net.node_count)
+    arriving = np.bincount(d.head, weights=d.q, minlength=net.node_count)
     return np.maximum(leaving - arriving, 0.0)
 
 
@@ -1516,13 +1757,14 @@ class _Connections:
 
 def _drawn_kinds(net: Network) -> np.ndarray:
     """Per node: 0 off the drawn vessels, 1 on an artery, 2 on a vein, 3 on both."""
-    kinds = np.zeros(net.nodes, dtype=int)
+    kinds = np.zeros(net.node_count, dtype=int)
     for kind, bit in ((ARTERY, 1), (VEIN, 2)):
         kinds[net.touched(net.drawn & (net.kind == kind))] |= bit
     return kinds
 
 
 def _connections(net: Network) -> _Connections:
+    """Every end of a made piece on a node of a drawn vessel."""
     kinds = _drawn_kinds(net)
     made = np.flatnonzero(net.made)
     at_a, at_b = kinds[net.a[made]] > 0, kinds[net.b[made]] > 0
@@ -1535,7 +1777,7 @@ def _connections(net: Network) -> _Connections:
 # ----------------------------------------------------------------------------
 # how the beds hang on the drawn vessels
 # ----------------------------------------------------------------------------
-@_whatever_numpy_reports
+@_of_a_network
 def bare_tips(net: Network, reach: float = 0.030) -> dict[str, float]:
     """The tips of the drawn vessels in the field and those of them that are bare.
 
@@ -1547,7 +1789,7 @@ def bare_tips(net: Network, reach: float = 0.030) -> dict[str, float]:
     """
     drawn = net.drawn
     tree_degree = net.degree(drawn)
-    arriving = np.bincount(net.b[drawn], minlength=net.nodes)
+    arriving = np.bincount(net.b[drawn], minlength=net.node_count)
     tip = (net.tree_node >= 0) & (tree_degree == 1) & (arriving == 1)
     tip &= net.in_field(net.x, net.y)
     root = (tree_degree > 0) & net.touched(net.made)
@@ -1571,7 +1813,7 @@ def bare_tips(net: Network, reach: float = 0.030) -> dict[str, float]:
     return counted
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def first_beds(net: Network) -> dict[str, Any]:
     """The first bed that the blood of each arterial pathway meets.
 
@@ -1589,17 +1831,19 @@ def first_beds(net: Network) -> dict[str, Any]:
     on_drawn = net.touched(net.drawn)
     count = len(index)
     # an end on a drawn vessel is a node of its own, so that no way leads through a root
-    a = np.where(on_drawn[net.a[index]], net.nodes + np.arange(count), net.a[index])
-    b = np.where(on_drawn[net.b[index]], net.nodes + count + np.arange(count), net.b[index])
-    size = net.nodes + 2 * count
+    a = np.where(on_drawn[net.a[index]], net.node_count + np.arange(count), net.a[index])
+    b = np.where(
+        on_drawn[net.b[index]], net.node_count + count + np.arange(count), net.b[index]
+    )
+    size = net.node_count + 2 * count
     ways = sparse.coo_matrix((net.length_in_space[index], (a, b)), shape=(size, size)).tocsr()
     of_a_bed = net.made & (net.bed <= interchange.DEEP) & ~np.isin(net.role, ARTERIAL_TIES)
-    bed_at = np.full(net.nodes, 9)
+    bed_at = np.full(net.node_count, 9)
     for end in (net.a, net.b):
         np.minimum.at(bed_at, end[of_a_bed], net.bed[of_a_bed])
     reached = np.zeros(size, dtype=bool)
     reached[np.concatenate([a, b])] = True
-    junction = np.flatnonzero((bed_at <= interchange.DEEP) & reached[: net.nodes])
+    junction = np.flatnonzero((bed_at <= interchange.DEEP) & reached[: net.node_count])
     first = np.full(size, -1)
     if len(junction) and count:
         distance, _, nearest = csgraph.dijkstra(
@@ -1635,7 +1879,7 @@ def first_beds(net: Network) -> dict[str, Any]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def deep_bed_inflow(net: Network) -> dict[str, float]:
     """Where the blood of the deep bed comes from, at the nodes of the field.
 
@@ -1650,9 +1894,9 @@ def deep_bed_inflow(net: Network) -> dict[str, float]:
     d = _direct(net, net.made)
     deep = (net.bed == interchange.DEEP)[d.piece]
     in_field = net.in_field(net.x, net.y)
-    arriving = np.bincount(d.head, weights=d.q, minlength=net.nodes)
-    leaving = np.bincount(d.tail, weights=d.q, minlength=net.nodes)
-    into_deep = np.bincount(d.tail[deep], weights=d.q[deep], minlength=net.nodes)
+    arriving = np.bincount(d.head, weights=d.q, minlength=net.node_count)
+    leaving = np.bincount(d.tail, weights=d.q, minlength=net.node_count)
+    into_deep = np.bincount(d.tail[deep], weights=d.q[deep], minlength=net.node_count)
     # of what an edge brings to a node, the share that goes on into the deep bed
     share = np.where(arriving > 0, into_deep / np.maximum(arriving, 1e-300), 0.0)
     brought = np.where(~deep & in_field[d.head], d.q * share[d.head], 0.0)
@@ -1672,7 +1916,7 @@ def deep_bed_inflow(net: Network) -> dict[str, float]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def collecting_venules(
     net: Network, ring: tuple[float, float] = (0.5, 1.4), least_lumen_um: float = 10.0
 ) -> dict[str, float]:
@@ -1686,14 +1930,15 @@ def collecting_venules(
     ``lumen_um`` and ``lumen_sd_um`` are the lumen of the widest such vein of a foot,
     over the feet of the field. ``labelled`` is the number of nodes of the field at
     which a vessel with the role of a collecting venule meets a vessel of the deep bed:
-    the same number in a network whose roles say what the blood does.
+    the same number in a network whose roles say what the blood does. Where the field
+    does not hold the ring, ``per_mm2`` is NaN.
     """
     d = _direct(net, net.made)
     deep = (net.bed == interchange.DEEP)[d.piece]
-    from_deep = np.bincount(d.head[deep], weights=d.q[deep], minlength=net.nodes)
-    to_others = np.bincount(d.tail[~deep], weights=d.q[~deep], minlength=net.nodes)
+    from_deep = np.bincount(d.head[deep], weights=d.q[deep], minlength=net.node_count)
+    to_others = np.bincount(d.tail[~deep], weights=d.q[~deep], minlength=net.node_count)
     vein = ~deep & (net.kind[d.piece] == VEIN)
-    widest = np.zeros(net.nodes)
+    widest = np.zeros(net.node_count)
     np.maximum.at(widest, d.tail[vein], net.diameter_um[d.piece[vein]])
     foot = (from_deep > 0) & (to_others > 0) & (widest >= least_lumen_um)
     in_field = net.in_field(net.x, net.y)
@@ -1702,16 +1947,21 @@ def collecting_venules(
     lumen = widest[foot & in_field]
     of_the_role = net.touched(net.role == COLLECTING_VENULE)
     of_the_role &= net.touched(net.made & (net.bed == interchange.DEEP))
+    in_the_field = net.holds((-ring[1], -ring[1], ring[1], ring[1]), with_margin=False)
     return {
         "feet": float(len(lumen)),
-        "per_mm2": float(in_ring.sum() / (np.pi * (ring[1] ** 2 - ring[0] ** 2))),
+        "per_mm2": (
+            float(in_ring.sum() / (np.pi * (ring[1] ** 2 - ring[0] ** 2)))
+            if in_the_field
+            else float("nan")
+        ),
         "lumen_um": float(lumen.mean()) if len(lumen) else float("nan"),
         "lumen_sd_um": float(lumen.std()) if len(lumen) else float("nan"),
         "labelled": float((of_the_role & in_field).sum()),
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def pathways(
     net: Network, threshold_um: float = 20.0, ring: tuple[float, float] = (0.5, 1.4)
 ) -> dict[str, dict[str, float]]:
@@ -1725,15 +1975,17 @@ def pathways(
     For the draining ones also ``with_blood_of_the_deep_bed``: of those at which blood
     arrives, the share in which a twentieth or more of it last ran through the deep
     bed. Which bed blood last ran through follows from the flows by mixing at every
-    node.
+    node. A ring that does not lie in the field is refused.
     """
+    place = f"ring from {ring[0]:g} to {ring[1]:g} mm about the fovea"
+    _require_circle(net, ring[1], place, with_margin=False)
     area = np.pi * (ring[1] ** 2 - ring[0] ** 2)
     from_centre = np.hypot(net.x, net.y)
     in_ring = (from_centre >= ring[0]) & (from_centre < ring[1])
     made = net.made
     d = _direct(net, made)
     entering = _entering(net, d)
-    edge_of = np.full(net.pieces, -1)
+    edge_of = np.full(net.piece_count, -1)
     edge_of[d.piece] = np.arange(len(d.piece))
     upper = made & (net.bed <= interchange.SUPERFICIAL)
     middle = made & (net.bed == interchange.INTERMEDIATE)
@@ -1749,15 +2001,15 @@ def pathways(
         # a thin part is cut from the thick vessel that it leaves: each thin piece at a
         # thick node gets a node of its own there, which is the root of its part
         at_a, at_b = on_thick[net.a[index]], on_thick[net.b[index]]
-        own = net.nodes + np.arange(len(index))
+        own = net.node_count + np.arange(len(index))
         a, b = np.where(at_a, own, net.a[index]), np.where(at_b, own, net.b[index])
-        size = net.nodes + len(index)
+        size = net.node_count + len(index)
         graph = sparse.coo_matrix((np.ones(len(index), np.int8), (a, b)), shape=(size, size))
         part = csgraph.connected_components(graph, directed=False)[1]
         root = np.where(at_a, net.a[index], np.where(at_b, net.b[index], -1))
         rooted = (root >= 0) & in_ring[np.maximum(root, 0)]
         parts = part[a][rooted]
-        part_of_node = np.full(net.nodes, -1)
+        part_of_node = np.full(net.node_count, -1)
         part_of_node[net.a[index][~at_a]] = part[a][~at_a]
         part_of_node[net.b[index][~at_b]] = part[b][~at_b]
         mine = (joined.kind == (1 if kind == ARTERY else 2)) & ~on_thick[joined.node]
@@ -1801,30 +2053,35 @@ def pathways(
 # ----------------------------------------------------------------------------
 # flow
 # ----------------------------------------------------------------------------
-@_whatever_numpy_reports
+@_of_a_network
 def flow_balance(
     net: Network, tolerance: float = 1e-9, least_throughput: float = 4e-9
 ) -> dict[str, float]:
     """Whether blood is kept at the nodes of the field.
 
-    Looked at are the nodes at which two or more pieces meet, all of them solved, and
-    which are not on a venous vessel of the node table, whose flows are nominal. Such
-    a node is out of balance when what arrives and what leaves differ by more than
-    ``tolerance`` of its throughput, half the sum of the sizes of its flows. A node
-    whose flows add up to no more than ``least_throughput`` (mm^3/s; 0.004 pL/s) is
-    not looked at: there a difference is the last digit of a solver. Given: ``nodes``
-    looked at, ``out_of_balance`` among them, and the ``largest`` difference over
-    throughput.
+    Looked at are the nodes of the field whose pieces are all solved and which are not
+    on a venous vessel of the node table, whose flows are nominal. Such a node is out
+    of balance when what arrives and what leaves differ by more than ``tolerance`` of
+    its throughput, half the sum of the sizes of its flows. A node at which one piece
+    ends is looked at as any other: blood that runs into a blind end, or out of the tip
+    of an artery on which nothing hangs, is lost there. Two kinds of node are left out:
+    a node of the node table without a parent, the root of a tree, where blood enters
+    the network; and a node whose flows add up to no more than ``least_throughput``
+    (mm^3/s; 0.004 pL/s), where a difference is the last digit of a solver, and which
+    a tip without flow is. Given: ``nodes`` looked at, ``out_of_balance`` among them,
+    and the ``largest`` difference over throughput.
     """
     solved = np.isfinite(net.flow)
-    surplus = np.zeros(net.nodes)
-    through = np.zeros(net.nodes)
+    surplus = np.zeros(net.node_count)
+    through = np.zeros(net.node_count)
     np.add.at(surplus, net.b[solved], net.flow[solved])
     np.add.at(surplus, net.a[solved], -net.flow[solved])
     np.add.at(through, net.b[solved], np.abs(net.flow[solved]))
     np.add.at(through, net.a[solved], np.abs(net.flow[solved]))
     on_vein = net.touched(net.drawn & (net.kind == VEIN))
-    looked_at = net.in_field(net.x, net.y) & (net.degree() >= 2) & ~net.touched(~solved)
+    arriving = np.bincount(net.b[net.drawn], minlength=net.node_count)
+    root = (net.tree_node >= 0) & (arriving == 0)
+    looked_at = net.in_field(net.x, net.y) & ~net.touched(~solved) & ~root
     looked_at &= ~on_vein & (through > least_throughput)
     relative = np.abs(surplus[looked_at]) / (through[looked_at] / 2.0)
     return {
@@ -1834,7 +2091,7 @@ def flow_balance(
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def delivered_over_nominal(net: Network, tile: float = 1.0) -> pd.DataFrame:
     """The blood that the beds deliver to the drawn veins over the blood that the
     veins are labelled with, per square tile of the field.
@@ -1850,7 +2107,7 @@ def delivered_over_nominal(net: Network, tile: float = 1.0) -> pd.DataFrame:
 
     def brought(pieces: np.ndarray) -> np.ndarray:
         """What pieces carry into every node beyond what they carry out of it."""
-        into = np.zeros(net.nodes)
+        into = np.zeros(net.node_count)
         np.add.at(into, net.b[pieces], net.flow[pieces])
         np.add.at(into, net.a[pieces], -net.flow[pieces])
         return into
@@ -1902,7 +2159,7 @@ def _flow_of(vessels: pd.DataFrame, layer: float) -> dict[str, float]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def capillary_flow(net: Network, about_the_fovea: float = 0.75) -> dict[str, Any]:
     """Flow and speed in the capillaries of the field, per vessel between junctions.
 
@@ -1917,7 +2174,8 @@ def capillary_flow(net: Network, about_the_fovea: float = 0.75) -> dict[str, Any
     (``slow_share``). ``near_the_fovea`` gives the same for the vessels of all beds
     with a piece nearer to the fovea than ``about_the_fovea`` mm, where flow was
     measured in living eyes, and ``deep_over_upper`` the mean speed in the deep bed
-    over that in the beds above it together, the labels 0 to 2.
+    over that in the beds above it together, the labels 0 to 2: the mean over the
+    vessels of the three labels, not the mean of their three means.
     """
     solved = net.capillary & net.pieces_in_field & np.isfinite(net.flow)
     solved &= net.bed <= interchange.DEEP
@@ -1943,14 +2201,21 @@ def capillary_flow(net: Network, about_the_fovea: float = 0.75) -> dict[str, Any
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def pressures(net: Network) -> dict[str, float | None]:
-    """The pressure that drives the beds of the field, mmHg: at the nodes where blood
-    leaves the drawn arteries into made vessels (``arterial``) and where it enters the
-    drawn veins from them (``venous``), each the mean by flow; their difference
-    (``drop``); the ``highest`` pressure of any node; and, where the network reports
-    it, the share of arterial roots whose pressure in the tree lies below the one that
-    the beds need (``roots_below``)."""
+    """The pressures of the drawn trees where the beds of the field hang on them,
+    mmHg: at the nodes where blood leaves the drawn arteries into made vessels
+    (``arterial``) and where it enters the drawn veins from them (``venous``), each the
+    mean by flow; their difference (``drop``); the ``highest`` pressure of any node;
+    and, where the network reports it, the share of arterial roots whose pressure in
+    the tree lies below the one that the beds need (``roots_below``).
+
+    By the format a node of a drawn vessel carries the pressure of its tree, and at an
+    arterial root the beds are given a flow, not a pressure. ``arterial`` and ``drop``
+    are therefore what the trees leave between their roots, not what the solve of the
+    beds found: the pressure that the beds need at each arterial root is in the report
+    of the maker of the network, ``meta["flow"]["roots"]``, beside that of the tree.
+    """
     joined = _connections(net)
     known = np.isfinite(net.pressure[joined.node]) & np.isfinite(joined.leaving)
     known &= net.in_field(net.x[joined.node], net.y[joined.node])
@@ -1958,6 +2223,7 @@ def pressures(net: Network) -> dict[str, float | None]:
     draining = known & (joined.kind == 2) & (joined.leaving < 0)
 
     def mean(chosen: np.ndarray) -> float | None:
+        """The pressure at the chosen connections, the mean by their flow."""
         if not chosen.any():
             return None
         weights = np.abs(joined.leaving[chosen])
@@ -1975,7 +2241,7 @@ def pressures(net: Network) -> dict[str, float | None]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def ties_against_the_flow(net: Network) -> dict[str, float]:
     """The made vessels on drawn vessels of the field through which blood runs the
     wrong way: out of a vein into the beds, or out of the beds into an artery.
@@ -2000,7 +2266,7 @@ def ties_against_the_flow(net: Network) -> dict[str, float]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def ring_speed(
     net: Network, plateau_um: tuple[float, float] = (400.0, 1000.0)
 ) -> dict[str, float]:
@@ -2018,7 +2284,7 @@ def ring_speed(
     column = np.floor((net.middle[:, 0] + _ZONE_HALF) / _ZONE_PIXEL).astype(int)
     row = np.floor((net.middle[:, 1] + _ZONE_HALF) / _ZONE_PIXEL).astype(int)
     on_picture = (column >= 0) & (column < size) & (row >= 0) & (row < size)
-    from_outline = np.full(net.pieces, np.inf)
+    from_outline = np.full(net.piece_count, np.inf)
     from_outline[on_picture] = outside[row[on_picture], column[on_picture]]
     plateau = bed & (from_outline > plateau_um[0]) & (from_outline <= plateau_um[1])
     in_ring = _weighted(net.speed[ring], net.length_in_space[ring])["mean"]
@@ -2117,12 +2383,15 @@ class _CrossingPairs:
     y: np.ndarray
 
     def depth_of(self, net: Network, piece: np.ndarray, along: np.ndarray) -> np.ndarray:
+        """The depth of pieces at a share of the way along them, mm."""
         return net.depth[net.a[piece]] + along * (
             net.depth[net.b[piece]] - net.depth[net.a[piece]]
         )
 
 
 def _crossing_pairs(net: Network, pieces: np.ndarray) -> _CrossingPairs:
+    """The pairs of an arterial and a venous piece among the chosen pieces that cross
+    in the field."""
     longest = float(net.length[pieces].max(initial=0.0))
     near = pieces & _near(net, net.centre, net.side + longest + 1e-9)
     arteries = np.flatnonzero(near & (net.kind == ARTERY))
@@ -2148,7 +2417,7 @@ def _crossing_pairs(net: Network, pieces: np.ndarray) -> _CrossingPairs:
     )
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def artery_vein_crossings(
     net: Network, pieces: np.ndarray | None = None, together: float = 0.015
 ) -> pd.DataFrame:
@@ -2168,7 +2437,7 @@ def artery_vein_crossings(
     shows: of the kept vessels, or of all arteries and veins (``np.isin(net.kind, (1,
     2))``) with a ``thinner_um`` of 15 or more.
     """
-    pair = _crossing_pairs(net, net.kept if pieces is None else pieces)
+    pair = _crossing_pairs(net, net.kept if pieces is None else _chosen(net, pieces))
     artery_um, vein_um = net.diameter_um[pair.artery], net.diameter_um[pair.vein]
     thinner = np.minimum(artery_um, vein_um)
     group = _clusters(pair.x, pair.y, together)
@@ -2209,7 +2478,7 @@ def _axis_distance(
     return np.linalg.norm((p1 + d1 * s[:, None]) - (q1 + d2 * t[:, None]), axis=1)
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def overlapping_lumens(net: Network) -> dict[str, float]:
     """Arteries and veins of the node table whose lumens run through each other.
 
@@ -2222,6 +2491,7 @@ def overlapping_lumens(net: Network) -> dict[str, float]:
     pair = _crossing_pairs(net, net.drawn)
 
     def ends(piece: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """The two ends of pieces in space."""
         first, second = net.a[piece], net.b[piece]
         return (
             np.column_stack([net.x[first], net.y[first], net.depth[first]]),
@@ -2233,11 +2503,11 @@ def overlapping_lumens(net: Network) -> dict[str, float]:
     return {
         "pairs": float(len(gap)),
         "overlapping": float((gap < 0).sum()),
-        "deepest_um": float(1000.0 * max(-gap.min(initial=0.0), 0.0)),
+        "deepest_um": float(1000.0 * max(0.0, -gap.min(initial=0.0))),
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def circle_crossings(
     net: Network,
     radius: float = 1.2,
@@ -2248,11 +2518,12 @@ def circle_crossings(
 
     Counted are the chosen pieces (by default the kept vessels) with a lumen of
     ``least_lumen_um`` or more that have one end inside ``radius`` mm and the other on
-    the circle or outside it, by their kind: ``arteries`` and ``veins``. The circle has
-    to lie in what the network holds; a vessel that winds across it is counted every
-    time it crosses.
+    the circle or outside it, by their kind: ``arteries`` and ``veins``. A vessel that
+    winds across the circle is counted every time it crosses. A circle that does not
+    lie in the field is refused.
     """
-    chosen = net.kept if pieces is None else pieces
+    _require_circle(net, radius, f"circle of {radius:g} mm about the fovea", False)
+    chosen = net.kept if pieces is None else _chosen(net, pieces)
     from_a, from_b = np.hypot(net.x[net.a], net.y[net.a]), np.hypot(
         net.x[net.b], net.y[net.b]
     )
@@ -2267,7 +2538,7 @@ def circle_crossings(
 # ----------------------------------------------------------------------------
 # what cannot be
 # ----------------------------------------------------------------------------
-@_whatever_numpy_reports
+@_of_a_network
 def inside_drawn_lumens(net: Network) -> dict[str, float]:
     """Made vessels that run inside the lumen of a drawn vessel, in the field.
 
@@ -2282,10 +2553,10 @@ def inside_drawn_lumens(net: Network) -> dict[str, float]:
     made = np.flatnonzero(net.made)
     ways = sparse.coo_matrix(
         (net.length_in_space[made] + 1e-9, (net.a[made], net.b[made])),
-        shape=(net.nodes, net.nodes),
+        shape=(net.node_count, net.node_count),
     ).tocsr()
     leaves = np.flatnonzero(net.touched(net.drawn) & net.touched(net.made))
-    from_drawn = np.full(net.nodes, np.inf)
+    from_drawn = np.full(net.node_count, np.inf)
     if len(leaves):
         from_drawn = csgraph.dijkstra(
             ways, directed=False, indices=leaves, min_only=True, limit=0.5
@@ -2319,7 +2590,7 @@ def inside_drawn_lumens(net: Network) -> dict[str, float]:
     }
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def beyond_the_inner_retina(net: Network, surface: str = "z_inl_opl") -> dict[str, float]:
     """Vessels of the field that reach out of the inner retina, by the layer file.
 
@@ -2330,7 +2601,7 @@ def beyond_the_inner_retina(net: Network, surface: str = "z_inl_opl") -> dict[st
     worst wall lies (0 where none does). ``lumen_above_mm`` is the length of vessels of
     any kind whose upper wall lies above the inner surface of the retina.
     """
-    parts = _parts(net, net.pieces_in_field | _near(net, net.centre, net.side + 0.1))
+    parts = _parts(net, _reaching(net, net.centre, net.side))
     here = net.in_field(parts.x, parts.y)
     x, y, piece = parts.x[here], parts.y[here], parts.piece[here]
     depth, radius, length = parts.depth[here], net.radius[piece], parts.length_in_space[here]
@@ -2361,7 +2632,7 @@ def _numbers(listed: Any) -> list[float]:
     return []
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def removed_share(net: Network) -> float | None:
     """What the maker of the network took out of its beds, over what the field has.
 
@@ -2373,21 +2644,26 @@ def removed_share(net: Network) -> float | None:
     removed = net.meta.get("removed")
     if not removed:
         return None
-    parts = _parts(net, net.capillary & _near(net, net.centre, net.side + 0.1))
+    parts = _parts(net, net.capillary & _reaching(net, net.centre, net.side))
     in_field = parts.length[net.in_field(parts.x, parts.y)].sum()
     return float(sum(_numbers(removed)) / in_field) if in_field > 0 else float("nan")
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def places_far(net: Network) -> int | None:
     """The number of places of the plan that found no junction of their bed within
     their reach, as the maker of the network lists them under
     ``meta["flow"]["places_far"]``; None for a network that does not say."""
     listed = net.meta.get("flow", {}).get("places_far")
+    if listed is not None and not isinstance(listed, (list, tuple)):
+        raise ValueError(
+            "'places_far' of the flow of a description is the list of the places that "
+            f"found no junction, one entry for each; got {listed!r}."
+        )
     return None if listed is None else len(listed)
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def largest_part(net: Network, bed: int = interchange.SUPERFICIAL) -> dict[str, float]:
     """How much of a bed hangs together.
 
@@ -2397,12 +2673,12 @@ def largest_part(net: Network, bed: int = interchange.SUPERFICIAL) -> dict[str, 
     the bed in the field that belongs to the largest of them. A bed that an artery
     crosses from edge to edge of the field is in two parts there.
     """
-    index = np.flatnonzero(net.capillary & (net.bed == bed))
+    index = np.flatnonzero(net.capillary & (net.bed == _bed_label(bed)))
     if len(index) == 0:
         return {"parts": 0.0, "largest": float("nan")}
     joined = sparse.coo_matrix(
         (np.ones(len(index), np.int8), (net.a[index], net.b[index])),
-        shape=(net.nodes, net.nodes),
+        shape=(net.node_count, net.node_count),
     )
     part = csgraph.connected_components(joined, directed=False)[1][net.a[index]]
     in_field = np.where(net.pieces_in_field[index], net.length[index], 0.0)
@@ -2452,6 +2728,8 @@ def _nearest_wall(
 
 
 def _free_zone_classes(net: Network) -> dict[str, np.ndarray]:
+    """The classes of drawn vessels beside which the capillary-free zone is measured
+    when none are given, each by its name."""
     lumen = net.diameter_um
     artery, vein = net.kept & (net.kind == ARTERY), net.kept & (net.kind == VEIN)
     classes = {
@@ -2463,7 +2741,7 @@ def _free_zone_classes(net: Network) -> dict[str, np.ndarray]:
     return classes
 
 
-@_whatever_numpy_reports
+@_of_a_network
 def free_zone(
     net: Network,
     vessels: dict[str, np.ndarray] | None = None,
@@ -2500,6 +2778,7 @@ def free_zone(
         leave_out = (((0.0, 0.0), 0.7), (head, float(anat["disc_radius"]) + 0.15))
 
     def looked_at(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """Whether places lie in the field and outside the circles that are left out."""
         chosen = net.in_field(x, y)
         for (centre_x, centre_y), radius in leave_out:
             chosen &= np.hypot(x - centre_x, y - centre_y) > radius
@@ -2570,7 +2849,7 @@ def free_zone(
 # ----------------------------------------------------------------------------
 # two fields of one eye
 # ----------------------------------------------------------------------------
-@_whatever_numpy_reports
+@_of_a_network
 def compare_fields(
     small: Network, large: Network, flow_tolerance: float = 0.02
 ) -> dict[str, float]:
@@ -2591,6 +2870,7 @@ def compare_fields(
     """
 
     def ends(net: Network, index: np.ndarray) -> np.ndarray:
+        """The two ends of pieces in space, six numbers each."""
         first, second = net.a[index], net.b[index]
         return np.column_stack(
             [
@@ -2603,7 +2883,7 @@ def compare_fields(
             ]
         )
 
-    held = large.side + 2.0 * float(large.meta["field"]["margin"])
+    held = _measured(large).side + 2.0 * float(large.meta["field"]["margin"])
     inside = _in_square(small.x, small.y, large.centre, held)
     mine = np.flatnonzero(inside[small.a] & inside[small.b])
     reach = small.side + 2.0 * float(small.meta["field"]["margin"]) + 0.1
@@ -2648,19 +2928,40 @@ def compare_fields(
 
 
 # ----------------------------------------------------------------------------
-# what real eyes have
+# what is aimed at
 # ----------------------------------------------------------------------------
+# What the value of a target is: measured in real eyes, in the source that the target
+# names; a measured or an estimated value of real eyes whose source the target does not
+# name; or what any network must or should have, which is no measurement of an eye.
+MEASURED, UNSOURCED, REQUIRED = "measured", "unsourced", "required"
+TARGET_KINDS = (MEASURED, UNSOURCED, REQUIRED)
+
+
 @dataclass(frozen=True)
 class Target:
-    """What one quantity is in real eyes: how it is measured on a network, its value
-    and where that was measured, the tolerance for the mean of eight eyes, and the
-    functions of this module that measure it."""
+    """One quantity with the value that is aimed at: how it is measured on a network,
+    the value, the tolerance for the mean of eight eyes, the source of the value, and
+    the functions of this module that measure it.
+
+    ``kind`` says what the value is. ``MEASURED``: measured in real eyes, in the
+    ``source`` that the target names. ``UNSOURCED``: a measured or an estimated value
+    of real eyes whose source the target does not name. ``REQUIRED``: what any network
+    must or should have, such as a count of 0, a share of 1 or a ring that is closed;
+    it is a condition on a network and no measurement of an eye, and a report must not
+    print it as one.
+
+    ``first_design`` marks a target that is a condition of one design of the capillary
+    beds: of the mesh that its generator makes, or of what its maker reports about its
+    own work. Such a target stands only until a generator of beds is in the package.
+    """
 
     quantity: str
     value: str
     tolerance: str
     source: str
     measured_by: tuple[str, ...]
+    kind: str
+    first_design: bool = False
 
 
 _CHAN_WINDOW = "in a window of 1 mm at 2 mm nasal of the fovea"
@@ -2671,6 +2972,11 @@ _CROSSINGS_MARKED = "17.2 with a standard deviation of 8.4, marked on 39 images"
 # unless a quantity names its field; 3 mm at the fovea is the field of 3 mm at (0, 0) and
 # the temporal field that of 3 mm at (-4.24, 4.24). Beds are named by their labels: 0 the
 # bed of the nerve fibre layer, 1 the superficial, 2 the intermediate and 3 the deep bed.
+# Eighteen targets are measured in the source that they name, fourteen give a value of
+# real eyes without naming where it was measured, and twenty-one state what a network
+# must or should have. Five are conditions of one design of the beds (A4, A6, D6, H3 and
+# H4): a mesh of closed loops and of three-way junctions, a ring that is one chain of its
+# role, and two reports of its maker.
 TARGETS: dict[str, Target] = {
     "A1": Target(
         f"length of the vessels of each bed label per area {_CHAN_WINDOW}: projected "
@@ -2679,6 +2985,7 @@ TARGETS: dict[str, Target] = {
         "within 12 % each",
         "Chan 2012",
         ("bed_lengths",),
+        MEASURED,
     ),
     "A2": Target(
         "the same by depth instead of by label, in the layers of the layer file",
@@ -2686,6 +2993,7 @@ TARGETS: dict[str, Target] = {
         "within 12 % each",
         "Chan 2012",
         ("depth_layer_lengths",),
+        MEASURED,
     ),
     "A3": Target(
         "mean area of the loops that the vessels of a bed label enclose, from wall to "
@@ -2694,6 +3002,7 @@ TARGETS: dict[str, Target] = {
         "within 25 % each",
         "Chan 2012",
         ("bed_loops",),
+        MEASURED,
     ),
     "A4": Target(
         "how closed the mesh of a bed is: the share of the window inside enclosed loops "
@@ -2702,6 +3011,8 @@ TARGETS: dict[str, Target] = {
         "at least 0.85 for beds 1 to 3 and at least 0.60 for bed 0",
         "",
         ("bed_loops",),
+        REQUIRED,
+        first_design=True,
     ),
     "A5": Target(
         "lumen of the capillaries in the same window: mean and standard deviation over "
@@ -2710,6 +3021,7 @@ TARGETS: dict[str, Target] = {
         "within 0.4 and within 0.3 um",
         "",
         ("capillary_lumen",),
+        UNSOURCED,
     ),
     "A6": Target(
         "share of the junctions at which four or more vessels meet; length of a "
@@ -2719,6 +3031,8 @@ TARGETS: dict[str, Target] = {
         "at most 0.10; the length is reported",
         "",
         ("junctions", "capillary_shapes"),
+        UNSOURCED,
+        first_design=True,
     ),
     "A7": Target(
         "length of a capillary between two junctions over the chord between its ends, "
@@ -2727,6 +3041,7 @@ TARGETS: dict[str, Target] = {
         "at least 1.10",
         "",
         ("capillary_shapes",),
+        UNSOURCED,
     ),
     "B1": Target(
         "superficial capillary length per area in a band of 45 um outside the outline "
@@ -2735,6 +3050,7 @@ TARGETS: dict[str, Target] = {
         "28 to 37 mm per mm^2",
         "Tam 2010",
         ("lengths_about_the_zone",),
+        MEASURED,
     ),
     "B2": Target(
         "capillaries of beds 1 and 2 together: the first 200 um outside the outline of "
@@ -2743,6 +3059,7 @@ TARGETS: dict[str, Target] = {
         "within 0.08",
         "Rosen 2019",
         ("lengths_about_the_zone",),
+        MEASURED,
     ),
     "B3": Target(
         "capillaries of beds 1 and 2 together in the rings 300 to 400 um and 400 to 800 "
@@ -2751,6 +3068,7 @@ TARGETS: dict[str, Target] = {
         "within 20 %",
         "Pinhas 2014",
         ("lengths_about_the_fovea",),
+        MEASURED,
     ),
     "C1": Target(
         "depths of the three highest maxima of the depth profile of the made vessels at "
@@ -2759,6 +3077,7 @@ TARGETS: dict[str, Target] = {
         "within 12 um",
         "Lavia 2020",
         ("depth_profile_peaks", "highest_peaks"),
+        MEASURED,
     ),
     "C2": Target(
         "separations of the beds 1, 2 and 3 there, by their labels",
@@ -2766,6 +3085,7 @@ TARGETS: dict[str, Target] = {
         "within 8 um",
         "",
         ("bed_depths",),
+        UNSOURCED,
     ),
     "C3": Target(
         "eccentricity on the temporal-superior diagonal at which the intermediate bed "
@@ -2774,6 +3094,7 @@ TARGETS: dict[str, Target] = {
         "within 0.8 mm",
         "",
         ("lengths_by_eccentricity", "plateau_lengths", "falls_below"),
+        UNSOURCED,
     ),
     "C4": Target(
         "bed 0: spacing of its capillaries across the fibres on circles 0.25 to 1.0 mm "
@@ -2782,6 +3103,7 @@ TARGETS: dict[str, Target] = {
         "inside that range",
         "Yu 2015",
         ("nerve_fibre_bed",),
+        MEASURED,
     ),
     "C5": Target(
         "bed 0: share of its length below the border of the nerve fibre and the "
@@ -2790,6 +3112,7 @@ TARGETS: dict[str, Target] = {
         "at most 1 %",
         "",
         ("nerve_fibre_bed",),
+        REQUIRED,
     ),
     "C6": Target(
         "capillaries on the nerve head",
@@ -2797,6 +3120,7 @@ TARGETS: dict[str, Target] = {
         "more than 5 mm per mm^2",
         "",
         ("nerve_fibre_bed",),
+        REQUIRED,
     ),
     "C7": Target(
         "share of the temporal field on which the deep bed is built, and the "
@@ -2807,6 +3131,7 @@ TARGETS: dict[str, Target] = {
         "at least 0.99; present",
         "Lavia 2020",
         ("bed_cover", "bed_lengths"),
+        MEASURED,
     ),
     "D1": Target(
         "area of the avascular zone over at least 200 eyes that are not grown: the "
@@ -2815,6 +3140,7 @@ TARGETS: dict[str, Target] = {
         "mean within 0.025 mm^2; standard deviation 0.08 to 0.12",
         "Linderman 2018",
         ("outline_measures",),
+        MEASURED,
     ),
     "D2": Target(
         "acircularity of the zone followed at 10 um; its axis ratio; interquartile "
@@ -2823,6 +3149,7 @@ TARGETS: dict[str, Target] = {
         "1.10 to 1.22; 1.12 to 1.24; 40 to 56 degrees",
         "",
         ("avascular_zone",),
+        UNSOURCED,
     ),
     "D3": Target(
         "deepest point of any vessel, drawn or made, inside the outline that the "
@@ -2831,6 +3158,7 @@ TARGETS: dict[str, Target] = {
         "at most 3 um",
         "",
         ("declared_zone",),
+        REQUIRED,
     ),
     "D4": Target(
         "thickness of the inner retina at the innermost capillaries, over eyes",
@@ -2838,6 +3166,7 @@ TARGETS: dict[str, Target] = {
         "mean 62 to 72 um",
         "Chui 2014",
         ("terminal_ring",),
+        MEASURED,
     ),
     "D5": Target(
         "largest circle that fits the zone of each bed label: superficial, "
@@ -2846,6 +3175,7 @@ TARGETS: dict[str, Target] = {
         "within 120 um; weighs lightly",
         "Bonnin 2024",
         ("bed_zones",),
+        MEASURED,
     ),
     "D6": Target(
         "the terminal ring is one closed chain of capillaries",
@@ -2853,6 +3183,8 @@ TARGETS: dict[str, Target] = {
         "every eye",
         "",
         ("terminal_ring",),
+        REQUIRED,
+        first_design=True,
     ),
     "E1": Target(
         "tips of kept and pathway vessels in the field with no root within 30 um",
@@ -2860,6 +3192,7 @@ TARGETS: dict[str, Target] = {
         "0",
         "",
         ("bare_tips",),
+        REQUIRED,
     ),
     "E2": Target(
         "arterial pathways with a tie, by the first bed that their blood meets: "
@@ -2868,6 +3201,7 @@ TARGETS: dict[str, Target] = {
         "within 7 points",
         "An 2020",
         ("first_beds",),
+        MEASURED,
     ),
     "E3": Target(
         "share of the inflow of the deep bed that does not come through a diving "
@@ -2876,6 +3210,7 @@ TARGETS: dict[str, Target] = {
         "at most 1 %",
         "",
         ("deep_bed_inflow",),
+        REQUIRED,
     ),
     "E4": Target(
         "collecting venules of the deep bed per mm^2 of the ring 0.5 to 1.4 mm about "
@@ -2884,6 +3219,7 @@ TARGETS: dict[str, Target] = {
         "3 to 5 per mm^2; 15 to 21 um",
         "",
         ("collecting_venules",),
+        UNSOURCED,
     ),
     "E5": Target(
         "share of the venous pathways that carry blood of the deep bed",
@@ -2891,6 +3227,7 @@ TARGETS: dict[str, Target] = {
         "28 to 46 %",
         "",
         ("pathways",),
+        UNSOURCED,
     ),
     "E6": Target(
         "pathways per mm^2: parts of a tree thinner than 20 um that leave a vessel of "
@@ -2899,6 +3236,7 @@ TARGETS: dict[str, Target] = {
         "7 to 13",
         "",
         ("pathways",),
+        UNSOURCED,
     ),
     "F1": Target(
         "nodes that are not on a venous vessel of the node table and are out of "
@@ -2907,6 +3245,7 @@ TARGETS: dict[str, Target] = {
         "0",
         "",
         ("flow_balance",),
+        REQUIRED,
     ),
     "F2": Target(
         "blood delivered to the veins over the blood that they are labelled with, per "
@@ -2915,6 +3254,7 @@ TARGETS: dict[str, Target] = {
         "0.9 to 1.1",
         "",
         ("delivered_over_nominal",),
+        REQUIRED,
     ),
     "F3": Target(
         "flow of a capillary within 0.75 mm of the fovea, mean over vessels between "
@@ -2923,6 +3263,7 @@ TARGETS: dict[str, Target] = {
         "within 25 %; 1.0 to 1.6 mm/s",
         "",
         ("capillary_flow",),
+        UNSOURCED,
     ),
     "F4": Target(
         "standard deviation over mean of the speed in the capillaries of a bed, per "
@@ -2931,6 +3272,7 @@ TARGETS: dict[str, Target] = {
         "at most 0.90 for beds 1 and 2 and at most 0.95 for bed 3",
         "Bedggood and Metha 2012",
         ("capillary_flow",),
+        MEASURED,
     ),
     "F5": Target(
         "share of the capillary length of a bed that runs slower than a tenth of its "
@@ -2939,21 +3281,26 @@ TARGETS: dict[str, Target] = {
         "at most 6 %",
         "",
         ("capillary_flow",),
+        UNSOURCED,
     ),
     "F6": Target(
-        "speed in bed 3 over that in beds 1 and 2",
+        "mean speed in the capillaries of bed 3 over that in the capillaries of the beds "
+        "above it taken together, the labels 0 to 2",
         "0.7",
         "within 0.15",
         "Hwang 2023",
         ("capillary_flow",),
+        MEASURED,
     ),
     "F7": Target(
-        "pressure from the arterial to the venous roots of the beds, by flow; share of "
-        "arterial roots whose pressure in the tree lies below the solved one",
+        "pressure of the drawn trees at the arterial roots of the beds less that at "
+        "their venous roots, each a mean by flow; share of arterial roots whose "
+        "pressure in the tree lies below the one that the beds were solved with",
         "of the order of 5 to 15 mmHg; not measured in man",
         "reported, with the highest pressure of a node",
         "",
         ("pressures",),
+        UNSOURCED,
     ),
     "F8": Target(
         "ties on veins that give blood to the beds",
@@ -2961,13 +3308,15 @@ TARGETS: dict[str, Target] = {
         "at most 1 %",
         "",
         ("ties_against_the_flow",),
+        REQUIRED,
     ),
     "F9": Target(
-        "mean speed in the terminal ring over that of bed 1 at 400 to 1000 um outside " "it",
+        "mean speed in the terminal ring over that of bed 1 at 400 to 1000 um outside it",
         "about 1; not measured, but the ring is no dimmer than the bed in images",
         "at least 0.6",
         "",
         ("ring_speed",),
+        UNSOURCED,
     ),
     "G1": Target(
         "3 mm at the fovea: crossings of an artery and a vein among the kept vessels",
@@ -2975,6 +3324,7 @@ TARGETS: dict[str, Target] = {
         "10 to 28",
         _ROSE_O,
         ("artery_vein_crossings",),
+        MEASURED,
     ),
     "G2": Target(
         "the same field: crossings of any two vessels of the kinds artery and vein "
@@ -2983,6 +3333,7 @@ TARGETS: dict[str, Target] = {
         "10 to 28",
         _ROSE_O,
         ("artery_vein_crossings",),
+        MEASURED,
     ),
     "G3": Target(
         "kept arterioles and venules across the circle of 1.2 mm about the fovea",
@@ -2990,6 +3341,7 @@ TARGETS: dict[str, Target] = {
         "reported",
         "",
         ("circle_crossings",),
+        UNSOURCED,
     ),
     "G4": Target(
         "pairs of an artery and a vein of the node table whose lumens overlap in space",
@@ -2997,6 +3349,7 @@ TARGETS: dict[str, Target] = {
         "0",
         "",
         ("overlapping_lumens",),
+        REQUIRED,
     ),
     "H1": Target(
         "capillary length inside the lumen of a kept or pathway vessel",
@@ -3004,6 +3357,7 @@ TARGETS: dict[str, Target] = {
         "0",
         "",
         ("inside_drawn_lumens",),
+        REQUIRED,
     ),
     "H2": Target(
         "length of kept and pathway vessels whose wall lies below the border of the "
@@ -3012,6 +3366,7 @@ TARGETS: dict[str, Target] = {
         "0",
         "",
         ("beyond_the_inner_retina",),
+        REQUIRED,
     ),
     "H3": Target(
         "length taken out as small parts and as parts without a way, over the "
@@ -3020,13 +3375,17 @@ TARGETS: dict[str, Target] = {
         "at most 0.5 %",
         "",
         ("removed_share",),
+        REQUIRED,
+        first_design=True,
     ),
     "H4": Target(
-        "places of the plan in field and margin that found no junction within their " "reach",
+        "places of the plan in field and margin that found no junction within their reach",
         "0",
         "0",
         "",
         ("places_far",),
+        REQUIRED,
+        first_design=True,
     ),
     "H5": Target(
         "3 mm at the fovea: share of the length of bed 1 in its largest connected part",
@@ -3034,6 +3393,7 @@ TARGETS: dict[str, Target] = {
         "at least 0.95",
         "",
         ("largest_part",),
+        REQUIRED,
     ),
     "I1": Target(
         "beside kept arteries of 20 to 70 um: superficial capillary length within 20 um "
@@ -3042,6 +3402,7 @@ TARGETS: dict[str, Target] = {
         "at most 0.10",
         "",
         ("free_zone",),
+        REQUIRED,
     ),
     "I2": Target(
         "the same arteries: width of the zone by the length that is missing; spread of "
@@ -3050,6 +3411,7 @@ TARGETS: dict[str, Target] = {
         "25 to 45 um; at most 8 um",
         "Tang 2021",
         ("free_zone",),
+        MEASURED,
     ),
     "I3": Target(
         "beside pathway vessels: distance from the wall at which the density reaches "
@@ -3058,6 +3420,7 @@ TARGETS: dict[str, Target] = {
         "at most 5 um",
         "",
         ("free_zone",),
+        REQUIRED,
     ),
     "I4": Target(
         "beside kept veins under 45 um: the same distance",
@@ -3065,6 +3428,7 @@ TARGETS: dict[str, Target] = {
         "at most 5 um",
         "",
         ("free_zone",),
+        REQUIRED,
     ),
     "J1": Target(
         "two fields of one eye: pieces of the smaller without the same piece in the "
@@ -3074,6 +3438,7 @@ TARGETS: dict[str, Target] = {
         "0; 0; at most 0.1 %",
         "",
         ("compare_fields",),
+        REQUIRED,
     ),
     "K1": Target(
         "between 1 and 3 mm from the fovea: share of the deep bed that lies in the "
@@ -3083,5 +3448,6 @@ TARGETS: dict[str, Target] = {
         "at least 0.95 for each rule",
         "",
         ("slab_shares",),
+        REQUIRED,
     ),
 }

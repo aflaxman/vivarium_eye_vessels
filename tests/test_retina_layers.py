@@ -182,40 +182,40 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
             365.145171958,
         ),
         z_hfl_onl=(
-            69.913885428,
-            138.302770747,
-            230.270399081,
-            214.687104397,
-            121.947637451,
-            362.995207421,
-            382.783949322,
+            69.193885428,
+            136.994227109,
+            229.555629367,
+            215.674793942,
+            123.027637451,
+            364.075207361,
+            383.863949322,
         ),
         z_elm=(
-            162.828883325,
-            215.555345469,
-            279.410538194,
-            254.512604364,
-            152.926808537,
-            395.568525487,
-            414.141775747,
+            160.828883325,
+            211.920502031,
+            277.425066768,
+            257.256186432,
+            155.926808537,
+            398.568525321,
+            417.141775747,
         ),
         z_ez=(
-            190.418883325,
-            242.225538398,
-            304.261638827,
-            279.312604678,
-            177.726808537,
-            420.368525487,
-            438.941775747,
+            189.038883325,
+            239.717496425,
+            302.891663543,
+            281.205676305,
+            179.796808537,
+            422.438525372,
+            441.011775747,
         ),
         z_rpe=(
-            229.578883325,
-            280.08000578,
-            339.534168757,
-            314.512605123,
-            212.926808537,
-            455.568525487,
-            474.141775747,
+            229.078883325,
+            279.17129492,
+            339.0378009,
+            315.198500641,
+            213.676808537,
+            456.318525445,
+            474.891775747,
         ),
         z_bm=(
             251.828883325,
@@ -368,13 +368,13 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
         (0.018, ARTERY): (24.0, 24.0, 24.0, 34.526837029, 24.0, 80.420427781, 89.191326924),
         (0.045, VEIN): (51.0, 51.0, 51.0, 51.0, 51.0, 91.109652479, 99.991326924),
     },
-    # radians
+    # radians, from 0 to below pi
     fibre_axis=(
-        -3.029360932748,
-        -2.939329086198,
-        -3.032660650613,
-        -2.92284169513,
-        -2.671035061199,
+        0.112231720842,
+        0.202263567392,
+        0.108932002977,
+        0.21875095846,
+        0.470557592391,
         2.453112311981,
         0.09395986592,
     ),
@@ -384,7 +384,8 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
 def layers_of(
     seed: int, params: dict[str, Any] | None = None, engine: dict[str, Any] | None = None
 ) -> layers.Layers:
-    """The layers of the eye of a seed that is not grown."""
+    """The layers of the eye of a seed that is not grown, made of the three things that
+    belong to it."""
     return layers.Layers(
         seed, plexus.eye_anatomy(seed, engine), plexus.parameters(engine), params
     )
@@ -446,6 +447,7 @@ def as_grown(steps: int, asked: bool) -> dict:
     for _ in range(steps):
         if asked:
             model = layers.Layers(state["seed"], state["anat"], state["params"])
+            assert layers.Layers.of_state(state).describe() == model.describe()
             x, y = state["pts"][:, 0], state["pts"][:, 1]
             model.thickness(x, y), model.boundaries(x, y), model.inner(x, y)
             model.fibre_axis(x, y), model.zone_radius(np.arange(6.0), 20.0)
@@ -548,8 +550,8 @@ def test_at_the_fovea_itself_the_layers_have_what_the_pit_keeps() -> None:
 def test_the_surfaces_of_the_outer_retina_divide_it_as_the_model_says(
     the_eye: layers.Layers,
 ) -> None:
-    """From the external limiting membrane to Bruch's membrane it is 89 um at the fovea
-    and 80 um far from it; Henle's fibres, the ellipsoid zone and the surface that a
+    """From the external limiting membrane to Bruch's membrane it is 91 um at the fovea
+    and 77 um far from it; Henle's fibres, the ellipsoid zone and the surface that a
     device fits lie at their shares."""
     x, y = places_of(the_eye, 4000)
     surfaces = the_eye.boundaries(x, y)
@@ -557,7 +559,7 @@ def test_the_surfaces_of_the_outer_retina_divide_it_as_the_model_says(
     # far from the fovea the exponential is too small for a number and means zero, also
     # where numpy raises for that, as it does once Vivarium has been imported
     with np.errstate(under="ignore"):
-        elm_to_bruch = UM * (80.0 + 9.0 * np.exp(-((r / 0.5) ** 2)))
+        elm_to_bruch = UM * (77.0 + 14.0 * np.exp(-((r / 1.0) ** 2)))
     np.testing.assert_allclose(surfaces["z_bm"] - surfaces["z_elm"], elm_to_bruch, atol=1e-12)
     nuclear = surfaces["z_elm"] - surfaces["z_opl_onl"]
     np.testing.assert_allclose(
@@ -570,7 +572,11 @@ def test_the_surfaces_of_the_outer_retina_divide_it_as_the_model_says(
         surfaces["z_bm"] - surfaces["z_rpe"], 0.25 * elm_to_bruch, atol=1e-12
     )
     at_the_fovea = the_eye.boundaries(0.0, 0.0)
-    assert at_the_fovea["z_bm"] - at_the_fovea["z_elm"] == pytest.approx(0.089, abs=1e-12)
+    assert at_the_fovea["z_bm"] - at_the_fovea["z_elm"] == pytest.approx(0.091, abs=1e-12)
+    # the three numbers are parameters: with those of another fit the distance is another
+    other = layers_of(SEED, {"elm_to_bm": (80.0, 9.0, 0.5)}).boundaries(0.0, 0.0)
+    assert other["z_bm"] - other["z_elm"] == pytest.approx(0.089, abs=1e-12)
+    assert other["z_bm"] == at_the_fovea["z_bm"]
 
 
 def test_the_surfaces_are_those_of_the_layer_file_of_a_network() -> None:
@@ -580,7 +586,8 @@ def test_the_surfaces_are_those_of_the_layer_file_of_a_network() -> None:
 def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
     """The sector means of forty eyes lie within 4 um of the measured table in every
     sector of the two rings and for every layer, and the distance from the external
-    limiting membrane to Bruch's membrane within 3 um of what the same table gives."""
+    limiting membrane to Bruch's membrane within 3 um of what the same table gives in
+    the central sector and in the two rings."""
     step = 0.05
     line = np.arange(-3.0 + step / 2, 3.0, step)
     x, y = (grid.ravel() for grid in np.meshgrid(line, line))
@@ -593,7 +600,6 @@ def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
     }
     means = {name: np.zeros(len(SECTORS)) for name in MEASURED_IN_YOUNG_EYES}
     elm_to_bruch = dict.fromkeys(ring, 0.0)
-    at_the_fovea = 0.0
     for seed in MEAN_EYE_SEEDS:
         model = layers_of(seed)
         thickness, surfaces = model.thickness(x, y), model.boundaries(x, y)
@@ -601,8 +607,6 @@ def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
             means[name] += [thickness[name][sector == part].mean() / UM for part in SECTORS]
         for part, within in ring.items():
             elm_to_bruch[part] += (surfaces["z_bm"] - surfaces["z_elm"])[within].mean() / UM
-        centre = model.boundaries(0.0, 0.0)
-        at_the_fovea += float(centre["z_bm"] - centre["z_elm"]) / UM
     eyes = len(MEAN_EYE_SEEDS)
     assert eyes == 40
     largest = 0.0
@@ -613,12 +617,11 @@ def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
     # the fit is as close as it was made, not merely inside the bound: 3.7 um
     assert 3.0 < largest < 4.0
 
-    assert elm_to_bruch["inner"] / eyes == pytest.approx(ELM_TO_BRUCH["inner"], abs=3.0)
-    assert elm_to_bruch["outer"] / eyes == pytest.approx(ELM_TO_BRUCH["outer"], abs=3.0)
-    # in the centre the model has the measured distance at the fovea itself, to a quarter
-    # of a um; averaged over the central sector, as the source averages, it is 85.7 um
-    assert at_the_fovea / eyes == pytest.approx(ELM_TO_BRUCH["centre"], abs=0.25)
-    assert elm_to_bruch["centre"] / eyes == pytest.approx(85.7, abs=0.1)
+    # averaged over a sector as the source averages: the three numbers of the model were
+    # fitted to these three means, and each is met to a quarter of a um
+    for part, measured in ELM_TO_BRUCH.items():
+        assert elm_to_bruch[part] / eyes == pytest.approx(measured, abs=3.0), part
+        assert elm_to_bruch[part] / eyes == pytest.approx(measured, abs=0.25), part
 
 
 def test_the_nerve_fibre_layer_is_thickest_in_its_two_bundles(the_eye: layers.Layers) -> None:
@@ -659,6 +662,10 @@ def test_the_nerve_fibres_leave_the_disc_and_pass_round_the_fovea(
     x, y = rng.uniform(-9.0, 12.0, 400), rng.uniform(-8.0, 8.0, 400)
     axis = the_eye.fibre_axis(x, y)
     assert axis.shape == x.shape and np.isfinite(axis).all()
+    # an axis, given modulo pi: fibres to both sides of the horizontal have angles near
+    # 0 and near pi
+    assert (axis >= 0.0).all() and (axis < np.pi).all()
+    assert axis.min() < 0.05 and axis.max() > np.pi - 0.05
     for k in range(0, 400, 7):
         px, py = x[k] - disc[0], y[k] - disc[1]
         qx, qy = x[k] + 8.0, y[k]
@@ -808,7 +815,7 @@ def test_the_zones_of_many_eyes_are_closed_lines_of_a_sensible_size() -> None:
 
 # ------------------------------------------------------------------------- the traits
 def test_the_traits_are_those_of_the_model_in_their_order() -> None:
-    """The number of a trait is its place in this list, and it never changes."""
+    """The number of a trait is its place in this list: a trait that is read keeps it."""
     assert list(layers.TRAITS) == TRAIT_NAMES
     model = layers_of(SEED)
     assert list(model.traits) == TRAIT_NAMES
@@ -1007,8 +1014,38 @@ def test_the_pit_follows_the_zone_of_the_engine_that_made_the_eye() -> None:
         rtol=1e-9,
     )
     # with the median of the defaults in the place of the engine's, the pit is another
-    copied = layers.Layers(SEED, state["anat"], plexus.parameters(COARSE_PLEXUS))
+    copied = layers.Layers(
+        SEED, state["anat"], plexus.parameters(COARSE_PLEXUS), any_anatomy=True
+    )
     assert copied.traits["pit_floor"] < model.traits["pit_floor"] - 5.0
+
+
+def test_the_size_of_a_pit_is_counted_in_the_spread_of_the_engine_that_made_the_eye() -> None:
+    """The floor of the pit and the outer retina at its centre follow the size of the
+    pit in standard deviations of eyes, and the standard deviation of the planned zone
+    is that of the engine which drew it: with a spread of 0.2 in the place of the 0.12
+    of the defaults, the same zone is a smaller departure from the average eye."""
+    engine = {"faz_radius_sd": 0.2}
+    largest = 0.0
+    for seed in (*EYES[:12], 2**63):
+        anatomy = plexus.eye_anatomy(seed, engine)
+        model = layers.Layers(seed, anatomy, plexus.parameters(engine))
+        key = tissue.seed_key(seed)
+        z = [tissue.trait(key, index) for index in range(4)]
+        planned = math.log(anatomy["eye"]["faz_radius"] / 0.42)
+        size = (planned + 0.085 * z[0]) / math.hypot(0.2, 0.085)
+        floor = min(max(8.0 - 8.0 * size + 4.0 * z[2], 0.0), 40.0)
+        assert model.traits["pit_floor"] == pytest.approx(floor, rel=1e-12, abs=1e-12)
+        assert model.traits["outer_centre"] == pytest.approx(
+            222.0 - 9.0 * size + 8.0 * z[3], rel=1e-12
+        )
+        # counted in the spread of the defaults, the pit would have another floor
+        copied = (planned + 0.085 * z[0]) / math.hypot(0.12, 0.085)
+        largest = max(
+            largest, abs(floor - min(max(8.0 - 8.0 * copied + 4.0 * z[2], 0.0), 40.0))
+        )
+        assert model.describe()["engine"] == {"faz_radius": 0.42, "faz_radius_sd": 0.2}
+    assert largest > 2.0
 
 
 def test_making_and_asking_the_layers_leaves_the_eye_as_it_is() -> None:
@@ -1030,7 +1067,13 @@ def test_making_and_asking_the_layers_leaves_the_eye_as_it_is() -> None:
                 getattr(alone["trees"][vessel_type], entry),
             )
     assert (asked["trees"][ARTERY].attached.sum(), asked["step"]) > (50, 19)
-    pd.testing.assert_frame_equal(geometry.vessel_nodes(asked), geometry.vessel_nodes(alone))
+    drawn, left_alone = geometry.vessel_nodes(asked), geometry.vessel_nodes(alone)
+    pd.testing.assert_frame_equal(drawn, left_alone, check_exact=True)
+    for column in drawn.columns:
+        assert (
+            drawn[column].to_numpy().tobytes() == left_alone[column].to_numpy().tobytes()
+        ), column
+    assert len(drawn) > 100
     np.testing.assert_array_equal(asked["pts"], alone["pts"])
     assert repr(asked["anat"]) == repr(anatomy_before)
 
@@ -1096,6 +1139,35 @@ def test_a_list_of_another_length_than_its_default_is_refused(name: str, value: 
         layers.parameters({name: value})
 
 
+def test_a_value_that_means_nothing_is_refused() -> None:
+    """The distances of a table of the fall of a bed ascend, or the table is read as
+    another; and the zone of the capillaries is a share above nothing of the planned
+    one."""
+    ascending = layers.LAYER_PARAMS["svp_fall"]
+    for name in ("svp_fall", "dcp_fall"):
+        for distances in (
+            (0.0, 2.5, 4.0, 10.0, 8.0, 13.0),
+            (13.0, 10.0, 8.0, 4.0, 2.5, 0.0),
+            (0.0, 2.5, 2.5, 8.0, 10.0, 13.0),
+        ):
+            with pytest.raises(
+                ValueError,
+                match=f"Parameter '{name}' of the layer model takes its distances from "
+                "the fovea first and in ascending order",
+            ):
+                layers.parameters({name: (*distances, *ascending[6:])})
+        # the shares themselves may do what they like
+        layers.parameters({name: (*ascending[:6], 1.0, 0.2, 0.9, 0.1, 0.5, 0.5)})
+    for cap in (0.0, -3.0):
+        with pytest.raises(
+            ValueError, match="Parameter 'zone_cap' of the layer model takes a share above 0"
+        ):
+            layers.parameters({"zone_cap": cap})
+        with pytest.raises(ValueError, match="Parameter 'zone_cap' of the layer model takes"):
+            layers_of(SEED, {"zone_cap": cap})
+    assert layers.parameters({"zone_cap": 1e-3})["zone_cap"] == 1e-3
+
+
 def test_parameters_come_back_as_numbers_and_tuples_of_numbers() -> None:
     """Whatever kind of whole number, list or array a value was given as, the model
     holds a float or a tuple of floats, so that equal settings are equal."""
@@ -1141,23 +1213,169 @@ def test_what_is_not_the_anatomy_of_an_eye_is_refused() -> None:
         layers.Layers(-1, anatomy, engine)
     with pytest.raises(TypeError):
         layers.Layers(11.0, anatomy, engine)  # type: ignore[arg-type]
+    # what is no anatomy and no set of parameters at all
+    for nothing in (None, 4.7, [4.7, 0.5]):
+        with pytest.raises(
+            ValueError, match="made of its anatomy.*what was given is neither"
+        ):
+            layers.Layers(SEED, nothing, engine)  # type: ignore[arg-type]
+        with pytest.raises(ValueError, match="parameters of its engine.*is neither"):
+            layers.Layers(SEED, anatomy, nothing)  # type: ignore[arg-type]
+
+
+def test_seed_anatomy_and_engine_belong_to_one_eye(grown: dict) -> None:
+    """The traits follow from the seed and the landmarks from the anatomy: an anatomy
+    of another seed, or of the same seed under another engine, would make the layers of
+    an eye that is none. It is refused unless it is asked for."""
+    anatomy, engine = plexus.eye_anatomy(SEED), plexus.parameters()
+    refusal = (
+        "This anatomy is not that of seed {} with these parameters of the engine: its {}"
+    )
+    with pytest.raises(ValueError, match=refusal.format(SEED + 1, "disc, disc_radius, ")):
+        layers.Layers(SEED + 1, anatomy, engine)
+    with pytest.raises(ValueError, match="Layers.of_seed.*Layers.of_state.*any_anatomy=True"):
+        layers.Layers(SEED + 1, anatomy, engine)
+    wide_zone = plexus.parameters({"faz_radius": 0.5})
+    with pytest.raises(
+        ValueError, match=refusal.format(SEED, "planned zone, trait faz_radius differ")
+    ):
+        layers.Layers(SEED, anatomy, wide_zone)
+    moved = {**anatomy, "disc": anatomy["disc"] + 0.01}
+    with pytest.raises(ValueError, match=refusal.format(SEED, "disc differ")):
+        layers.Layers(SEED, moved, engine)
+    by_hand = {**anatomy, "eye": {**anatomy["eye"], "caliber": 1.2}}
+    with pytest.raises(ValueError, match=refusal.format(SEED, "trait caliber differ")):
+        layers.Layers(SEED, by_hand, engine)
+    # asked for, an anatomy is taken as it is given
+    taken = layers.Layers(SEED, by_hand, engine, any_anatomy=True)
+    own = layers.Layers(SEED, anatomy, engine)
+    assert taken.traits["blood_flow"] == pytest.approx(
+        own.traits["blood_flow"] * (1.2 / anatomy["eye"]["caliber"]) ** 2.8
+    )
+    another = layers.Layers(SEED + 1, anatomy, engine, any_anatomy=True)
+    assert another.traits != own.traits and another.anat is anatomy
+
+    # the two ways of putting an eye together
+    of_seed = layers.Layers.of_seed(SEED)
+    assert of_seed.describe() == own.describe() and type(of_seed) is layers.Layers
+    with_overrides = layers.Layers.of_seed(SEED, {"faz_radius": 0.5}, {"t_crit": (70.0, 0.0)})
+    assert with_overrides.describe()["engine"]["faz_radius"] == 0.5
+    assert with_overrides.traits["t_crit"] == 70.0
+    assert (
+        with_overrides.describe()
+        == layers_of(SEED, {"t_crit": (70.0, 0.0)}, {"faz_radius": 0.5}).describe()
+    )
+    of_state = layers.Layers.of_state(grown)
+    assert of_state.describe() == layers_of(SEED, engine=COARSE_PLEXUS).describe()
+    assert of_state.anat is grown["anat"]
+    assert layers.Layers.of_state(grown, {"zone_cap": 0.9}).params["zone_cap"] == 0.9
+    for no_state in ({}, grown["anat"], None, SEED):
+        with pytest.raises(ValueError, match="Layers.of_state takes a growth state"):
+            layers.Layers.of_state(no_state)  # type: ignore[arg-type]
+    # a state is held to its own seed as the three arguments are
+    with pytest.raises(ValueError, match=refusal.format(SEED + 1, "disc, disc_radius, ")):
+        layers.Layers.of_state({**grown, "seed": SEED + 1})
+    with pytest.raises(ValueError, match="Unknown parameters of the growth engine"):
+        layers.Layers.of_seed(SEED, {"t_crit": (70.0, 0.0)})
+
+    class Changed(layers.Layers):
+        pass
+
+    assert type(Changed.of_seed(SEED)) is Changed and type(Changed.of_state(grown)) is Changed
 
 
 def test_a_bed_or_a_sheet_that_the_retina_does_not_have_is_refused(
     the_eye: layers.Layers,
 ) -> None:
     for ask in (the_eye.bed_present, the_eye.bed_length, the_eye.bed_depth):
-        for bed in (4, -1, 1.5, "1", None, True):
+        for bed in (4, -1, 1.5, 1.0, np.float64(2.0), "1", None, True, [1]):
             with pytest.raises(ValueError, match="The beds are numbered 0"):
                 ask(bed, 1.0, 0.0)
+        assert ask(np.int64(1), 1.0, 0.0).shape == ()
     for ask in (the_eye.bed_present, the_eye.bed_depth):
         with pytest.raises(ValueError, match="sheets 0, 1 and 2.*sheet 3 of bed 0"):
             ask(0, 1.0, 0.0, 3)
         with pytest.raises(ValueError, match="got sheet 1 of bed 2"):
             ask(2, 1.0, 0.0, 1)
+        for sheet in (1.0, True, "0", None):
+            with pytest.raises(ValueError, match=f"got sheet {sheet!r} of bed 0"):
+                ask(0, 1.0, 0.0, sheet)
         assert ask(0, 1.0, 0.0, np.int64(2)).shape == ()
     with pytest.raises(ValueError, match=r"an artery \(1\) or a vein \(2\).*\[1, 3\]"):
         the_eye.vessel_depth(np.zeros(2), 0.0, 0.01, np.array([1, 3]))
+
+
+def test_a_radius_that_is_no_radius_of_a_vessel_is_refused(the_eye: layers.Layers) -> None:
+    """A lumen given in um would come back as a depth of millimetres. The widest radius
+    is the one that the files of a network take."""
+    assert layers._WIDEST_RADIUS == interchange.WIDEST_RADIUS == 0.2
+    refusal = "radius of a drawn vessel is a length in mm, from 0 to 0.2; got {}"
+    for radius in (10.0, 0.21, -0.01, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match=refusal.format(radius)):
+            the_eye.vessel_depth(2.0, 0.0, radius, ARTERY)
+    with pytest.raises(ValueError, match=refusal.format(6.0)):
+        the_eye.vessel_depth(np.zeros(3), 0.0, np.array([0.006, 6.0, 12.0]), VEIN)
+    for radius in (0.0, 0.2):
+        assert the_eye.vessel_depth(2.0, 0.0, radius, VEIN) >= radius + 6 * UM
+
+
+def test_a_line_that_the_retina_does_not_have_has_no_radius(the_eye: layers.Layers) -> None:
+    """A line is looked for within 1.2 mm of the fovea. Where the inner retina never has
+    the thickness that is asked for, the radius is not the end of the search but NaN."""
+    theta = np.deg2rad(np.arange(0.0, 360.0, 30.0))
+    assert np.isfinite(the_eye.zone_radius(theta)).all()
+    assert np.isfinite(the_eye.zone_radius(theta, 32.0)).all()
+    # thicker than the retina is anywhere near the fovea
+    assert the_eye.inner(1.2 * np.cos(theta), 1.2 * np.sin(theta)).max() / UM < 400.0
+    assert np.isnan(the_eye.zone_radius(theta, 400.0)).all()
+    assert (
+        np.isnan(the_eye.zone_radius(0.0, 1e6)) and the_eye.zone_radius(0.0, 1e6).shape == ()
+    )
+    # thinner than the floor of its pit
+    floor = the_eye.traits["pit_floor"]
+    assert 15.0 < floor < the_eye.traits["t_crit"]
+    assert np.isnan(the_eye.zone_radius(theta, floor - the_eye.traits["t_crit"] - 1.0)).all()
+    assert np.isnan(the_eye.zone_radius(theta, -500.0)).all()
+    just_above = the_eye.zone_radius(theta, floor - the_eye.traits["t_crit"] + 0.5)
+    assert np.isfinite(just_above).all() and (just_above < 0.1).all()
+    # in some directions and not in others: a thickness between the least and the
+    # greatest that the retina has 1.2 mm from the fovea
+    at_the_end = the_eye.inner(1.2 * np.cos(theta), 1.2 * np.sin(theta)) / UM
+    between = 0.5 * (at_the_end.min() + at_the_end.max()) - the_eye.traits["t_crit"]
+    radius = the_eye.zone_radius(theta, between)
+    np.testing.assert_array_equal(
+        np.isnan(radius), at_the_end < between + the_eye.traits["t_crit"]
+    )
+    assert np.isnan(radius).any() and np.isfinite(radius).any()
+    # where a bed is does not change with it: beyond 1.2 mm a bed is there, and within
+    # 1.2 mm it is not where its line is not
+    thick = layers_of(SEED, {"rise_dcp": (0.4, 40.0, 400.0)})
+    assert np.isnan(thick.zone_radius(theta, 400.0)).all()
+    assert thick.bed_present(3, 1.3 * np.cos(theta), 1.3 * np.sin(theta)).all()
+    assert not thick.bed_present(3, 1.1 * np.cos(theta), 1.1 * np.sin(theta)).any()
+
+    # an outline is a closed line
+    for count in (0, 1, 2, -5):
+        with pytest.raises(ValueError, match=f"three points or more, got {count}"):
+            the_eye.zone_outline(count)
+    assert the_eye.zone_outline(3).shape == (3, 2)
+
+
+def test_the_layers_do_not_know_where_the_retina_ends(the_eye: layers.Layers) -> None:
+    """The model answers at every place: far outside the retina of the eye it still has
+    layers and beds. Whoever asks for a field has to hold it against the retina that
+    the engine made."""
+    engine = plexus.parameters()
+    assert engine["retina_radius"] < 30.0
+    for x in (30.0, -30.0, 500.0):
+        assert [bool(the_eye.bed_present(bed, x, 0.0)) for bed in range(4)] == [
+            False,
+            True,
+            True,
+            True,
+        ]
+        assert 0.05 < the_eye.inner(x, 0.0) < 0.12
+        assert the_eye.bed_length(3, x, 0.0) > 5.0
 
 
 # ------------------------------------------------------------------------- the beds
@@ -1462,8 +1680,8 @@ def test_the_sheets_of_the_nerve_fibre_layer_keep_their_order_and_their_distance
 
     share = [depth[sheet] / nfl for sheet in range(3)]
     for lo, hi, levels in (
-        (30.0, 55.0, (0.62,)),
-        (70.0, 118.0, (0.38, 0.78)),
+        (30.0, 52.0, (0.62,)),
+        (72.0, 115.0, (0.38, 0.78)),
         (135.0, 600.0, (0.27, 0.55, 0.83)),
     ):
         there = (nfl / UM > lo) & (nfl / UM < hi)
@@ -1490,9 +1708,10 @@ def test_the_sheets_of_the_nerve_fibre_layer_move_without_a_step(
     the_eye: layers.Layers,
 ) -> None:
     """Where the layer gains room for one sheet more, the sheets move to their new
-    levels over 10 um of thickness: the depth of a sheet is continuous in the thickness
-    of the layer and changes by less than 4 um per um of it (3.7 for the second sheet
-    where the third is added). With a blend of nothing it would jump by 15 to 29 um."""
+    levels over 20 um of thickness: the depth of a sheet is continuous in the thickness
+    of the layer and nowhere changes by more than 2 um per um of it (1.5 for the second
+    sheet where the third is added). Over 10 um the second sheet would move by 3.7 um
+    per um, and with a blend of nothing it would jump by 15 to 29 um."""
     thickness = UM * np.arange(0.0, 300.0, 0.01)
 
     def steepest(model: layers.Layers) -> list[float]:
@@ -1502,8 +1721,12 @@ def test_the_sheets_of_the_nerve_fibre_layer_move_without_a_step(
             per_um.append(float(np.abs(np.diff(depth) / np.diff(thickness)).max()))
         return per_um
 
+    assert the_eye.params["rpc_sheet_blend"] == 20.0
     first, second, third = steepest(the_eye)
-    assert 1.5 < first < 2.0 and 3.5 < second < 4.0 and third <= 1.0 + 1e-9
+    assert max(first, second, third) < 2.0
+    assert first <= 1.0 + 1e-9 and 1.4 < second < 1.6 and third <= 1.0 + 1e-9
+    quicker = steepest(layers_of(SEED, {"rpc_sheet_blend": 10.0}))
+    assert 1.5 < quicker[0] < 2.0 and 3.5 < quicker[1] < 4.0
     jumping = steepest(layers_of(SEED, {"rpc_sheet_blend": 0.0}))
     assert min(jumping[:2]) > 1000.0
 
@@ -1517,8 +1740,8 @@ def test_the_sheets_of_the_nerve_fibre_layer_move_without_a_step(
     assert nfl.min() < 57.0 and nfl.max() > 130.0
     for sheet in range(3):
         steps = np.abs(np.diff(the_eye.bed_depth(0, x, y, sheet))) / UM
-        assert steps.max() < 4.0 * np.abs(np.diff(nfl)).max()
-        assert steps.max() < 8.0
+        assert steps.max() < 2.0 * np.abs(np.diff(nfl)).max()
+        assert steps.max() < 4.0
 
 
 def test_a_drawn_vessel_lies_where_one_of_its_calibre_runs(the_eye: layers.Layers) -> None:
@@ -1760,7 +1983,7 @@ def test_the_description_of_a_model_tells_it_from_every_other(the_eye: layers.La
         layers_of(SEED, {"rise_dcp": (0.4, 40.0, 33.0)}),
         layers_of(SEED, engine={"faz_radius": 0.43}),
         layers_of(SEED, engine={"faz_lobes": 0.08}),
-        layers.Layers(SEED, moved, engine),
+        layers.Layers(SEED, moved, engine, any_anatomy=True),
         Changed(SEED, anatomy, engine),
     )
     for other in others:
@@ -1826,7 +2049,15 @@ def test_the_layer_model_stands_on_the_engine_and_the_tissue_alone() -> None:
             assert not any(alias.name.startswith("vivarium") for alias in node.names)
     package = "vivarium_eye_vessels.retina"
     assert imported == {
-        (package, name) for name in ("ARTERY", "VEIN", "check_lengths", "plexus", "tissue")
+        (package, name)
+        for name in (
+            "ARTERY",
+            "VEIN",
+            "check_lengths",
+            "plexus",
+            "tissue",
+            "whatever_numpy_reports",
+        )
     }
     names = {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
     names |= {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
@@ -1839,7 +2070,7 @@ def test_the_layer_model_stands_on_the_engine_and_the_tissue_alone() -> None:
         and isinstance(node.value, ast.Name)
         and node.value.id == "plexus"
     }
-    assert of_the_engine == {"avascular_zone_radius"}
+    assert of_the_engine == {"avascular_zone_radius", "eye_anatomy", "parameters"}
 
     script = (
         "import sys;"

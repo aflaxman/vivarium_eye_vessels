@@ -12,6 +12,7 @@ place elsewhere in an array.
 """
 
 import ast
+import math
 import random
 import warnings
 from pathlib import Path
@@ -321,7 +322,8 @@ def test_a_hash_folds_the_finaliser_over_stream_and_keys() -> None:
             )
         ]
         expected = hash_of_whole_numbers(key, stream, *keys)
-        assert int(tissue.hash_u64(np.uint64(key), stream, *keys)) == expected
+        hashed = tissue.hash_u64(np.uint64(key), stream, *keys, any_stream=True)
+        assert int(hashed) == expected
 
     key = tissue.seed_key(SEED)
     first = numbers.integers(lowest, highest, 300, endpoint=True)
@@ -400,10 +402,55 @@ def test_a_hash_takes_whole_numbers_and_nothing_else(key: np.uint64) -> None:
             tissue.hash_u64(no_key, 0, np.int64(1))
     # and a stream is a whole number from 0 up, whatever version of numpy would make of
     # a negative one
-    with pytest.raises(TypeError):
-        tissue.hash_u64(key, 0.5, np.int64(1))
+    for no_stream in (0.5, "traits", None, [3]):
+        with pytest.raises(TypeError, match="stream of a hash is a number of tissue.STREAMS"):
+            tissue.hash_u64(key, no_stream, np.int64(1))
     with pytest.raises(ValueError, match="stream of a hash.*-1"):
         tissue.hash_u64(key, -1, np.int64(1))
+
+
+def test_a_stream_that_is_not_listed_is_refused_unless_it_is_asked_for(
+    key: np.uint64,
+) -> None:
+    """Two uses that each took a number of their own beyond the list would share every
+    random number without a word, so a use has to be listed first."""
+    last = max(tissue.STREAMS.values())
+    assert last == 46
+    cells = np.arange(5)
+    listed = tissue.hash_u64(key, last, cells)
+    assert [int(h) for h in listed] == [
+        hash_of_whole_numbers(int(key), last, cell) for cell in range(5)
+    ]
+    refusal = "number of tissue.STREAMS, 0 to 46, one for every use; got {}"
+    for stream in (last + 1, 99, 2**32, 2**64, 10**30):
+        for hashed in (tissue.hash_u64, tissue.hash01, tissue.hash_normal):
+            with pytest.raises(ValueError, match=refusal.format(stream)):
+                hashed(key, stream, cells)
+        with pytest.raises(ValueError, match=refusal.format(stream)):
+            tissue.lattice(key, stream, 0.05, (0.0, 1.0, 0.0, 1.0), 0.3)
+        with pytest.raises(ValueError, match=refusal.format(stream)):
+            tissue.square_lattice(key, stream, 0.05, 0.3, (0.0, 1.0, 0.0, 1.0), 0.3)
+        with pytest.raises(ValueError, match=refusal.format(stream)):
+            tissue.waves(key, stream, (0.1, 0.4))
+    # asked for, any whole number of 64 bits is a stream, with the hash of the definition
+    for stream in (last + 1, 99, 2**64 - 1):
+        asked = tissue.hash_u64(key, stream, cells, any_stream=True)
+        assert [int(h) for h in asked] == [
+            hash_of_whole_numbers(int(key), stream, cell) for cell in range(5)
+        ]
+        uniform = tissue.hash01(key, stream, cells, any_stream=True)
+        np.testing.assert_array_equal(
+            uniform, (asked >> np.uint64(11)).astype(float) / 2.0**53
+        )
+        np.testing.assert_array_equal(
+            tissue.hash_normal(key, stream, cells, any_stream=True), ndtri(uniform)
+        )
+    with pytest.raises(ValueError, match="whole number of at most 64 bits"):
+        tissue.hash_u64(key, 2**64, cells, any_stream=True)
+    with pytest.raises(ValueError, match="stream of a hash.*-1"):
+        tissue.hash_u64(key, -1, cells, any_stream=True)
+    # and a listed stream is the same number either way
+    np.testing.assert_array_equal(tissue.hash_u64(key, last, cells, any_stream=True), listed)
 
 
 def test_hashes_do_not_depend_on_how_numpy_reports_errors(key: np.uint64) -> None:
@@ -661,6 +708,40 @@ def test_a_lattice_needs_a_spacing_above_zero_and_a_jitter_from_zero_up(
     # a box that holds nothing has no points
     points, i, j = tissue.lattice(key, 3, 0.023, (1.0, 1.0, 0.0, 1.0), 0.45)
     assert points.shape == (0, 2) and len(i) == len(j) == 0
+    points, i, j = tissue.square_lattice(key, 33, 0.25, 0.6, (0.0, 1.0, 0.5, 0.5), 0.2)
+    assert points.shape == (0, 2) and len(i) == len(j) == 0
+
+
+def test_a_lattice_needs_a_box_of_four_numbers_that_is_not_inside_out(
+    key: np.uint64,
+) -> None:
+    """A box is x0, x1, y0, y1. Inside out it would hold no point without a word, and
+    with a number that is none it has no cells to look through."""
+    no_boxes = (
+        (1.0, -1.0, -1.0, 1.0),
+        (-1.0, 1.0, 1.0, -1.0),
+        (float("nan"), 1.0, -1.0, 1.0),
+        (-1.0, float("inf"), -1.0, 1.0),
+        (-1.0, 1.0, -1.0),
+        (-1.0, 1.0, -1.0, 1.0, 0.0),
+        (-1.0, 1.0, -1.0, "1"),
+        (-1.0, 1.0, -1.0, None),
+        1.0,
+        None,
+    )
+    for box in no_boxes:
+        with pytest.raises(ValueError, match="A box is x0, x1, y0, y1 in mm"):
+            tissue.lattice(key, 3, 0.023, box, 0.45)
+        with pytest.raises(ValueError, match="A box is x0, x1, y0, y1 in mm"):
+            tissue.square_lattice(key, 33, 0.25, 0.6, box, 0.2)
+    for angle in (float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="angle of a lattice is a number of radians"):
+            tissue.square_lattice(key, 33, 0.25, angle, (0.0, 1.0, 0.0, 1.0), 0.2)
+    # a box given as a list or as an array is a box
+    as_tuple = tissue.lattice(key, 3, 0.023, (0.0, 0.2, 0.0, 0.2), 0.45)
+    for box in ([0.0, 0.2, 0.0, 0.2], np.array([0.0, 0.2, 0.0, 0.2])):
+        for one, other in zip(tissue.lattice(key, 3, 0.023, box, 0.45), as_tuple):
+            np.testing.assert_array_equal(one, other)
 
 
 #########
@@ -758,9 +839,31 @@ def test_a_noise_needs_two_wavelengths_above_zero(key: np.uint64) -> None:
     for lengths in ((0.0, 0.25), (0.06, -0.25), (float("nan"), 0.25)):
         with pytest.raises(ValueError, match="wavelengths of a noise"):
             tissue.waves(key, 41, lengths)
-    for lengths in ((0.06,), (0.06, 0.15, 0.25)):
-        with pytest.raises(ValueError):
+    for lengths in ((0.06,), (0.06, 0.15, 0.25), 0.2, None, (0.06, float("inf")), ("a", "b")):
+        with pytest.raises(ValueError, match="wavelengths of a noise are two lengths"):
             tissue.waves(key, 41, lengths)
+
+
+def test_a_noise_needs_a_wave_and_places_of_x_and_y(key: np.uint64) -> None:
+    """A noise of no waves would divide by nothing, and of a place that is not x and y
+    the first two numbers would be taken for it without a word."""
+    for count in (0, -3):
+        with pytest.raises(ValueError, match=f"one wave or more, got {count} waves"):
+            tissue.waves(key, 41, (0.06, 0.25), count=count)
+    with pytest.raises(TypeError):
+        tissue.waves(key, 41, (0.06, 0.25), count=2.5)  # type: ignore[arg-type]
+    one_wave = tissue.waves(key, 41, (0.06, 0.25), count=1)
+    assert one_wave[0].shape == (1, 2) and one_wave[1].shape == (1,)
+    assert abs(float(tissue.noise(np.zeros(2), one_wave))) <= math.sqrt(2.0)
+
+    field = tissue.waves(key, 41, (0.06, 0.25))
+    for places in (np.zeros(3), np.zeros((3, 3)), np.zeros((4, 1)), 0.5, np.zeros((2, 0))):
+        with pytest.raises(ValueError, match="x and y along the last axis"):
+            tissue.noise(places, field)
+    assert tissue.noise(np.zeros((0, 2)), field).shape == (0,)
+    no_waves = (np.zeros((0, 2)), np.zeros(0))
+    with pytest.raises(ValueError, match="this field has none"):
+        tissue.noise(np.zeros((3, 2)), no_waves)
 
 
 #############################

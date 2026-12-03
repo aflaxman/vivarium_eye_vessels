@@ -21,8 +21,9 @@ downward from the inner limiting membrane (ILM) of the layer model at the same (
 arterioles and venules of :mod:`~vivarium_eye_vessels.retina.geometry`.
 
 **Nodes.** The number of a row, from 0, is the id of its node; the table has it as its
-index ``node``. Nodes stand in the order of (x, y, depth) rounded to 1 nm, and every
-node is an end of a piece. ::
+index ``node``, and the file has no column for it. Nodes stand in the order of (x, y,
+depth) rounded to 1 nm, and every node is an end of a piece. A row of the node table is
+one node of the network. ::
 
     x, y       float64  mm
     depth      float64  mm, of the centre of the lumen; negative where a wide vessel in
@@ -59,10 +60,16 @@ is without length and no two nodes are joined twice. ::
 Kind and bed follow from the role, never from the lumen: ``ROLE_KINDS`` and
 ``ROLE_BEDS`` list, role by role, what a piece can have. A piece of the node table
 (roles 0 and 1) is an artery or a vein as its row is, and counts with the superficial
-bed; the pieces of one row have one role, one kind and one pathway. "Capillary" is a
-piece of the roles 9 to 12, whatever its lumen. The speed is that of the blood; red
-cells run faster, in a column inside a layer without cells, and the description says
-by which rule (``flow``).
+bed; the pieces of one row have one role, one kind and one pathway. The terminal
+arterioles and the converging venules of the deep bed (roles 5 and 8) lie in the deep
+bed, the terminal ring (role 10) in the superficial bed and a radial capillary (role 11)
+in the bed of the nerve fibre layer; a capillary of a bed (role 9) has the label of its
+bed. "Capillary" is a piece of the roles 9 to 12, whatever its lumen. The speed is that
+of the blood; red cells run faster, in a column inside a layer without cells, and the
+description says by which rule (``flow``).
+
+A table that is not in mm is refused: no depth lies outside ``DEPTH_RANGE`` (-0.3 to
+1.5 mm) and no lumen has a radius above ``WIDEST_RADIUS`` (0.2 mm).
 
 **Layers.** ``x`` and ``y`` (float64) are the coordinates of a grid with a step of
 20 um that covers field and margin. The eleven arrays of ``SURFACES`` (float32) hold
@@ -73,8 +80,9 @@ layers ``z_nfl_gcl``, ``z_gcl_ipl``, ``z_ipl_inl``, ``z_inl_opl`` and ``z_opl_on
 ``z_hfl_onl`` between Henle's fibres and the outer nuclear layer; the external limiting
 membrane ``z_elm``; the ellipsoid zone ``z_ez``; ``z_rpe``, the surface that a device
 fits to the pigment epithelium; and Bruch's membrane ``z_bm``. No surface lies above
-the one before it. An instrument cuts its slabs between these surfaces; ``bed`` is a
-label, not a slab.
+the one before it: the inner surface is nowhere below the inner limiting membrane of
+the layer model, 0, and no border of a layer above it. An instrument cuts its slabs
+between these surfaces; ``bed`` is a label, not a slab.
 
 **Description.** A dict of what a JSON file holds: dicts with text for keys, lists,
 text, numbers, True, False and None; no number is NaN or infinite. It has the keys of
@@ -83,12 +91,13 @@ text, numbers, True, False and None; no number is NaN or infinite. It has the ke
 ``format_version``
     1.
 ``seed``
-    The seed of the eye.
+    The seed of the eye, a whole number from 0 up.
 ``field``
     ``centre`` (x, y), ``side``, ``margin``, ``built_beyond`` (how far beyond the margin
     the network was built before it was cut) and ``to_fine_edge`` (from the saved square
     to the edge of the finely meshed part of the retina), all mm. The files hold field
-    and margin.
+    and margin. Whether the field lies on the retina of the eye is not checked here:
+    the format knows no eye, and whoever makes a network has to see to it.
 ``anat``, ``traits``
     The landmarks of the eye as the node table carries them (``disc``, ``disc_radius``,
     ``fovea`` and more), and the traits of its layers and capillaries.
@@ -97,7 +106,8 @@ text, numbers, True, False and None; no number is NaN or infinite. It has the ke
 ``avascular_zone``
     ``outline_mm``: the closed polygon through the nodes of the terminal ring, which is
     the label of the zone, or None for a network that was built without touching the
-    ring. ``ring_outline_deg_mm`` and ``smooth_outline_deg_mm``: the outline on which
+    ring; a network that holds a piece of the ring has the polygon.
+    ``ring_outline_deg_mm`` and ``smooth_outline_deg_mm``: the outline on which
     the ring was laid and the smooth contour of the zone, as 180 pairs of a direction
     (0, 2, ... 358 degrees) and a radius. ``moved_by_vessels``: how much of the outline
     the drawn vessels moved, and how far.
@@ -108,20 +118,32 @@ text, numbers, True, False and None; no number is NaN or infinite. It has the ke
     make the network again.
 
 **Files.** A table is written as a parquet file of its columns and nothing else. It has
-no index: the id of a node is the number of its row. A number that is not solved is a
+no index and no column of row numbers: the id of a node is the number of its row, and
+only :func:`load` gives the table its index ``node``. A number that is not solved is a
 NaN in it, not a missing value. The layers are an ``.npz`` archive, as ``numpy.load``
 reads it, and the description is a JSON file. What is read is what pandas reads from
 the two tables, so files that pandas wrote, with its own record of an index, are
-networks as well if their tables are.
+networks as well if their tables are. Nothing that a file holds is run: a layer file
+with anything but arrays of numbers in it is refused.
+
+**What may still change.** No network has been written in this format: nothing in the
+package makes one. The roles, the labels that follow from them and the keys of the
+description are those of one design of the capillary beds and of the vessels that tie
+them to the drawn ones. Until a generator of beds is in the package and has written its
+first network, they may change without a new version number; from then on a change is
+a new version.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import os
 import zipfile
+import zlib
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVar
 
 import numpy as np
 import pandas as pd
@@ -138,8 +160,8 @@ NFL_BED, SUPERFICIAL, INTERMEDIATE, DEEP, CONNECTING = 0, 1, 2, 3, 4
 BEDS = (NFL_BED, SUPERFICIAL, INTERMEDIATE, DEEP)
 
 # Every role with the kinds and the beds that a piece of it can have. A piece of the node
-# table is an artery or a vein as its row is; a capillary of a bed, and of the terminal
-# ring, has the label of the bed in whose plane it lies.
+# table is an artery or a vein as its row is; a capillary of a bed has the label of the
+# bed in whose plane it lies, and the terminal ring is of the superficial bed.
 _ROLE_TABLE: tuple[tuple[str, tuple[int, ...], tuple[int, ...]], ...] = (
     ("kept vessel of the node table", (ARTERY, VEIN), (SUPERFICIAL,)),
     ("pathway vessel of the node table", (ARTERY, VEIN), (SUPERFICIAL,)),
@@ -151,7 +173,7 @@ _ROLE_TABLE: tuple[tuple[str, tuple[int, ...], tuple[int, ...]], ...] = (
     ("collecting venule of the deep bed", (VEIN,), (CONNECTING,)),
     ("converging venule of the deep bed", (VEIN,), (DEEP,)),
     ("capillary of a bed", (CAPILLARY,), BEDS),
-    ("terminal ring", (CAPILLARY,), BEDS),
+    ("terminal ring", (CAPILLARY,), (SUPERFICIAL,)),
     ("radial capillary of the nerve fibre layer", (CAPILLARY,), (NFL_BED,)),
     ("capillary between beds", (CAPILLARY,), (CONNECTING,)),
 )
@@ -254,7 +276,9 @@ def save(
 
     The network is validated first, and nothing is written of one that breaks a rule.
     The directory is made if it is not there. The files hold the tables and nothing
-    else, so the same network gives the same bytes whenever it is written.
+    else, so the same network gives the same bytes whenever it is written. ``prefix``
+    is the beginning of the names of the files, like ``networks/eye11_fovea``; a
+    directory is none.
     """
     paths = _paths(prefix)
     if layer_grid is None:
@@ -277,21 +301,29 @@ def load(
     """Read the four files whose names begin with ``prefix``: nodes, segments, description
     and layer grid, as :func:`save` was given them.
 
-    Files of another format version, and files that are not a network by the rules of
-    :func:`validate`, raise ``ValueError``.
+    Files of another format version, files that are not a network by the rules of
+    :func:`validate` and a file that is damaged or cut short raise ``ValueError`` with
+    the name of the file; a file that is not there raises ``FileNotFoundError`` with
+    the four names that were looked for. Nothing that a file holds is run.
     """
     paths = _paths(prefix)
-    meta = json.loads(paths["description"].read_text(encoding="utf-8"))
+    missing = [path for path in paths.values() if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(
+            f"{missing[0]} is not there. A network is four files whose names begin "
+            f"alike; for the prefix {str(prefix)!r} they are "
+            f"{', '.join(path.name for path in paths.values())}."
+        )
+    meta = _read(paths["description"], "description", _read_description)
     version = meta.get("format_version") if isinstance(meta, dict) else None
     if version != FORMAT_VERSION or isinstance(version, bool):
         raise ValueError(
             f"{paths['description']} does not describe a network of format version "
             f"{FORMAT_VERSION}: its format_version is {version!r}."
         )
-    nodes = pd.read_parquet(paths["nodes"]).rename_axis(NODE_INDEX)
-    segments = pd.read_parquet(paths["segments"])
-    with np.load(paths["layers"], allow_pickle=False) as arrays:
-        layer_grid = {name: arrays[name] for name in arrays.files}
+    nodes = _read(paths["nodes"], "nodes", pd.read_parquet).rename_axis(NODE_INDEX)
+    segments = _read(paths["segments"], "segments", pd.read_parquet)
+    layer_grid = _read(paths["layers"], "layer file", _read_layer_grid)
     try:
         validate(nodes, segments, meta, layer_grid)
     except ValueError as error:
@@ -337,11 +369,16 @@ def validate(
 # ----------------------------------------------------------------------------
 def _paths(prefix: str | Path) -> dict[str, Path]:
     """The four files of the network whose names begin with ``prefix``."""
-    prefix = Path(prefix)
+    given, prefix = str(prefix), Path(prefix)
     if not prefix.name:
         raise ValueError(
-            f"{str(prefix)!r} names no file: a network needs the beginning of the names "
+            f"{given!r} names no file: a network needs the beginning of the names "
             "of its files, like 'networks/eye11_fovea'."
+        )
+    if given.endswith(tuple(filter(None, (os.sep, os.altsep)))) or prefix.is_dir():
+        raise ValueError(
+            f"{given!r} is a directory: a network needs the beginning of the names of "
+            f"its files, like {str(prefix / 'eye11_fovea')!r}."
         )
     return {
         "nodes": prefix.with_name(f"{prefix.name}_nodes.parquet"),
@@ -349,6 +386,44 @@ def _paths(prefix: str | Path) -> dict[str, Path]:
         "layers": prefix.with_name(f"{prefix.name}_layers.npz"),
         "description": prefix.with_name(f"{prefix.name}.json"),
     }
+
+
+_Held = TypeVar("_Held")
+
+
+def _read(path: Path, what: str, read: Callable[[Path], _Held]) -> _Held:
+    """What one file of a network holds, or a ``ValueError`` that names the file and
+    says as what it could not be read: a file that is damaged or cut short, as a save
+    that was interrupted leaves it."""
+    try:
+        return read(path)
+    except (EOFError, OSError, ValueError, zipfile.BadZipFile, zlib.error) as error:
+        reason = str(error).strip() or type(error).__name__
+        raise ValueError(
+            f"{path} cannot be read as the {what} of a network: {reason}"
+        ) from error
+
+
+def _read_description(path: Path) -> Any:
+    """What the JSON file of a description holds."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _read_layer_grid(path: Path) -> dict[str, Any]:
+    """The arrays of a layer file by their names. An array of anything but numbers is
+    refused and not unpickled: reading a network runs nothing that its files hold."""
+    if not zipfile.is_zipfile(path):
+        raise ValueError("it is no .npz archive.")
+    with np.load(path, allow_pickle=False) as arrays:
+        layer_grid = {}
+        for name in arrays.files:
+            try:
+                layer_grid[name] = arrays[name]
+            except ValueError as error:
+                raise ValueError(
+                    f"{name!r} in it is not an array of numbers ({error})."
+                ) from error
+    return layer_grid
 
 
 def _write_table(path: Path, table: pd.DataFrame, columns: dict[str, np.dtype]) -> None:

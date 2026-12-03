@@ -1314,7 +1314,8 @@ is their counterpart for a **network**: the three-dimensional vessels of one fie
 drawn vessels and capillaries, as the exchange format holds them ([model.md](model.md),
 section 12.4). **The package makes no such network yet.** Nothing has been measured with this
 module on an eye of the model, and this section has no table of results. What exists is the
-measurements, their targets and their tests.
+measurements, their targets and their tests, one of which measures three networks that
+earlier generators of capillary beds made.
 
     from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 
@@ -1324,9 +1325,11 @@ measurements, their targets and their tests.
     ca.avascular_zone(net)["area_mm2"]
     ca.capillary_flow(net)["beds"]               # speed and its unevenness, bed by bed
 
-**What is measured.** `TARGETS` lists 53 quantities in eleven groups, each with its value in
-real eyes, a tolerance for the mean of eight eyes, its source and the functions that measure
-it: 43 functions in all, which with three that they share (`loops`, `depth_layer`,
+**What is measured.** `TARGETS` lists 53 quantities in eleven groups, each with the value
+that it has in real eyes or that any network must have, a tolerance for the mean of eight
+eyes, its source where it names one, what kind of value it is (`kind`, below) and the
+functions that measure it: 43 functions in all, which with three that they share (`loops`,
+`depth_layer`,
 `vessels_between_junctions`) and the two that make a `Network` (`network`, `load`) are the
 public functions of the module. They never change a network and do not validate it: a
 network that breaks a rule of the format can be measured too, and part of what is measured
@@ -1339,7 +1342,7 @@ is whether it does.
 | C | 7 | depth and eccentricity: the maxima of the depth profile and the separations of the beds at 1 mm temporal, where the intermediate bed ends, the bed of the nerve fibre layer about the nerve head, the deep bed in the temporal periphery |
 | D | 6 | the avascular zone: its area and its shape, whether a vessel reaches into the zone that a network declares, the inner retina at the innermost capillaries, the zone of each bed, whether the innermost ring of capillaries is one closed chain |
 | E | 6 | how the beds hang on the drawn vessels: bare tips, the first bed that the blood of an arterial pathway meets, where the blood of the deep bed comes from, collecting venules, pathways per area |
-| F | 9 | flow: whether blood is kept at every node, what the beds deliver to the veins, flow and speed in the capillaries and how uneven the speed is, the pressure that drives the beds, ties through which blood runs the wrong way, the speed in the innermost ring |
+| F | 9 | flow: whether blood is kept at every node, what the beds deliver to the veins, flow and speed in the capillaries and how uneven the speed is, the pressures of the drawn trees where the beds hang on them, ties through which blood runs the wrong way, the speed in the innermost ring |
 | G | 4 | the trees: crossings of an artery and a vein in a field of 3 mm at the fovea, vessels across a circle of 1.2 mm about it, lumens of an artery and a vein that run through each other |
 | H | 5 | what cannot be: capillaries inside the lumen of a drawn vessel, drawn vessels below the inner retina, what the maker of a network took out of it, places that found no junction, a bed that does not hang together |
 | I | 4 | the capillary-free zone beside the drawn vessels, by class of vessel |
@@ -1350,35 +1353,76 @@ is whether it does.
 area of the region, taken exactly: every piece is cut into parts of at most 2 um, and a part
 counts where its middle lies. Loops and the avascular zone are found on a picture of the
 projected centrelines (pixels of 0.5 and of 1 um), on which a line is drawn wide enough to
-close. A bed is read twice: by the label that the files give its vessels, and by depth, in
-the slabs in which histology counted the beds (`DEPTH_LAYERS`) and as an instrument finds
-them, as the maxima of the profile along depth blurred to an axial resolution of 6.3 um.
+close. The loops of a window are those of its own vessels: of the chosen pieces those are
+drawn of which a part lies in the window, so a vessel whose axis runs outside it closes no
+loop at its border, however far its lumen reaches in. A bed is read twice: by the label that
+the files give its vessels, and by depth, in the slabs in which histology counted the beds
+(`DEPTH_LAYERS`) and as an instrument finds them, as the maxima of the profile along depth
+blurred to an axial resolution of 6.3 um.
 Where blood is followed through a network (which bed it came through, what share of it
 passed a vessel of some kind), it is mixed at every node in proportion to the flows that
 arrive. What a function counts, it counts in the window that it is given or, where it takes
 none, in the field without its margin, because a node in the margin may have lost a piece to
 the cut.
 
+**What a network holds.** A network ends where its field and its margin end, and a
+measurement is of a place: a window, a ring or a circle about the fovea, the fovea itself.
+A place that the network does not hold is refused with a `ValueError` that names the place
+and the field. No vessel there is not a bed of length 0: the windows of the sources lie 2 mm
+nasal and 1 mm temporal of the fovea, and a field of 3 mm at the fovea does not hold the
+first. A length is taken as far as field and margin, where the network has every piece;
+nodes are counted as far as the field. A zone is looked for where the field holds the
+fovea. Where one entry of a larger answer is of a ring that the field does not hold (the
+collecting venules per area of the parafovea), that entry is NaN. A bed label that the
+format does not have, a choice of pieces that is not one truth value for each piece, and
+what is no `Network` (a table, say) are refused as well.
+
+**Two definitions in full**, because they differ from what their short names say:
+
+- **Blood is kept (F1)** at a node when what arrives and what leaves differ by no more than
+  1e-9 of its throughput, half the sum of the sizes of its flows. Looked at are the nodes
+  of the field whose pieces are all solved, also a node at which one piece ends: blood that
+  runs into a blind end, or out of the tip of an artery on which nothing hangs, is lost
+  there. Left out are the nodes on venous vessels of the node table, whose flows are
+  nominal; a node of the node table without a parent, the root of a tree, where blood
+  enters; and a node whose flows add up to no more than 0.004 pL per second, where a
+  difference is the last digit of a solver.
+- **The pressures (F7)** are those of the drawn trees at the nodes where the beds hang on
+  them. By the format a node of a drawn vessel carries the pressure of its tree, and at an
+  arterial root the beds are given a flow, not a pressure: the difference is what the trees
+  leave between their roots, not what a solve of the beds found. The pressure that the beds
+  need at each arterial root is in the report of the maker, `meta["flow"]["roots"]`.
+
 **What the targets are, and are not.**
 
 - **Sources.** Eighteen of the 53 name the publication or the dataset in which their value was
-  measured, by author and year. Twenty-one state what must or should hold of any network: a
-  count of 0, a share of 1, a ring that is closed. Fourteen give a measured or an estimated
-  value without naming where it was measured.
+  measured, by author and year (`kind` is `"measured"`). Twenty-one state what must or should
+  hold of any network: a count of 0, a share of 1, a ring that is closed (`"required"`); such
+  a value is a condition and no measurement of an eye, and a report must not print it as
+  one. Fourteen give a measured or an estimated value without naming where it was measured
+  (`"unsourced"`).
+- **Five are conditions of one design of the beds** (`first_design`): a mesh of closed loops
+  (A4), junctions of three vessels (A6), a ring that is one chain of its role (D6), and two
+  reports of the maker of a network (H3, H4). They stand until a generator of beds is in
+  the package, which may meet them, change them or leave them out.
 - **One number is from ROSE-O** (section 1): the crossings of an artery and a vein in a field
   of 3 mm at the fovea, 17.2 with a standard deviation of 8.4, marked on 39 images (Ma et al.
   2021; Hao et al. 2022; doi:10.5281/zenodo.12775880). G1 and G2 hold it. No image and no
   label of the dataset is in the package, and a test requires the citation beside the number.
 - **Values and tolerances are text.** No function holds a measurement against its target,
-  and there is no sum of the 53 and none is to be made (section 5).
+  and there is no sum of the 53 and none is to be made (section 5). The test file states
+  the 53 values, tolerances, sources and kinds a second time, so that a slip in one of them
+  fails a test.
 - **The definition on the side of the real eyes is not tested.** For the anatomy scorecard a
   target and its measurement on the network are one definition, held to each other on
   synthetic trees (3.1). Here each function follows the method of its source as its docstring
   says (loops from wall to wall, as histology traced them; a depth profile at the resolution
   of an instrument), and no real measurement is in the package to hold it against.
-- **Where the words of a target and its function differ, the function is what is measured.**
-  F6 speaks of the speed in bed 3 over that in beds 1 and 2; `capillary_flow` gives the speed
-  in the deep bed over that in the beds above it together, the labels 0 to 2.
+- **A target says what its function measures.** F6 is the mean speed in the capillaries of
+  the deep bed over that in the capillaries of the beds above it taken together, the labels
+  0 to 2: a mean over the vessels of the three labels, not the mean of their three means.
+  In a field at the fovea, which has no bed of the nerve fibre layer, that is the speed in
+  bed 3 over that in beds 1 and 2.
 - **Four quantities read what the maker of a network reports about its own work**, under
   keys of the description that the format does not fix: what was taken out of the beds
   (`meta["removed"]`, H3), the places that found no junction (`meta["flow"]["places_far"]`,
@@ -1401,15 +1445,35 @@ axis ratio of 1.16 ± 0.09, and the direction of their long axis has an interqua
 the outline of the layer model, not of a bed: a ring of capillaries that lies on it, and
 gives way where a drawn vessel reaches inside, has yet to be made.
 
-**Tests** (`tests/test_vnv_capillary_anatomy.py`, 52 tests). The networks are drawn by hand:
+**Tests** (`tests/test_vnv_capillary_anatomy.py`, 70 tests). The networks are drawn by hand:
 a honeycomb, whose length per area and whose loops follow from the length of its edges;
 sheets of it at the depths of the beds; rings and circles about the fovea; straight vessels
 with capillaries at known distances; rungs whose speeds Poiseuille's law gives; and small
 graphs in which the blood can be followed with a pencil. They are written out by the rules of
-the exchange format, and the format accepts them. What a measurement should give is computed
-from the geometry that was drawn, never by the function that is tested, and every test runs
-with numpy raising where it would otherwise warn, as it does in a simulation. No test
-measures a network that a model made.
+the exchange format, and the format accepts them, but for a few that break one of its rules
+on purpose. What a measurement should give is computed from the geometry that was drawn,
+never by the function that is tested, and every test runs with numpy raising where it would
+otherwise warn, as it does in a simulation. The rules that a short name does not say are
+each held by a sketch of their own: a threshold, a default, a border that is included or
+not, a vessel that counts or does not.
+
+**Networks that a model made.** One test measures the field of 6 mm at the fovea of eye 2001
+as each of three earlier generators of capillary beds made it (236,000 to 441,000 nodes), and
+holds 54 numbers of each to what an earlier implementation of the same definitions gave, to
+the four digits that it reported: the capillary length and the lumen of each bed in
+the window of 1 mm at 2 mm nasal, count, mean area and enclosed share of its loops between
+centrelines and from wall to wall, the avascular zone, the junctions, the ties through which
+blood runs the wrong way, the pressures at the roots and the lumens of an artery and a vein
+that run through each other. The three generators and their networks are not in the package
+(63 MB), and nothing downloads them: the test reads
+`capillary_networks/<mesh|units|growth>/fovea6_2001{_nodes.parquet,_segments.parquet,.json}`
+from the cache directory of section 1 and is skipped where they are not. The files are those
+of a first draft of the format, which the test reads through a small adapter: a piece of the
+role 0 is a drawn vessel, a vessel that is not drawn and has a lumen under 10 um is a
+capillary, and the vessels between junctions are found. Such a network shows what a
+honeycomb drawn by hand cannot: with every lumen that reaches into the window drawn, the
+deep bed of the first of the three has 64 loops from wall to wall there, and 63 with those
+of the window alone.
 
 ## 4. The blind panels
 
@@ -2107,7 +2171,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 1321) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 1362) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,
@@ -2119,14 +2183,11 @@ The one quantity of section 3.9 that needs no network, over 300 eyes that are no
 
     import numpy as np
 
-    from vivarium_eye_vessels.retina import layers, plexus
+    from vivarium_eye_vessels.retina import layers
     from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 
-    engine = plexus.parameters()
     areas = [
-        ca.outline_measures(
-            layers.Layers(seed, plexus.eye_anatomy(seed), engine).zone_outline()
-        )["area_mm2"]
+        ca.outline_measures(layers.Layers.of_seed(seed).zone_outline())["area_mm2"]
         for seed in range(300)
     ]
     print(np.mean(areas), np.std(areas, ddof=1))    # 0.270 and 0.102 mm^2; half a minute

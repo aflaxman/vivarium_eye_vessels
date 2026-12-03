@@ -291,11 +291,12 @@ def cell_under_beam(
     signal of the cell relative to free flow, the share of the beam that lies over
     lumen, and that share times the looks of the lumen.
 
-    ``sigma_px`` are the sigmas of the beam along the rows and along the columns of the
-    grid, in fine pixels. With o the lumen share and m the same weighted by flow, the
-    signal is m / (B (1 - o) + o), B the overlap constant ``overlap_b``: the law of Su
-    2016 where every vessel has its full flow. The third map over the second is the
-    mean number of looks of the lumen that the beam covers. The maps are 32-bit
+    ``sigma_px`` are the two sigmas of the beam in fine pixels, in the order of the axes
+    of the grid: the first from row to row (along y), the second from column to column
+    (along a row of the grid, x). With o the lumen share and m the same weighted by
+    flow, the signal is m / (B (1 - o) + o), B the overlap constant ``overlap_b``: the
+    law of Su 2016 where every vessel has its full flow. The third map over the second
+    is the mean number of looks of the lumen that the beam covers. The maps are 32-bit
     numbers, and 0 wherever the beam reaches no lumen of the cell.
     """
     shape = cell.cover.shape

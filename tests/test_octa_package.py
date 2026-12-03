@@ -2,14 +2,14 @@
 
 The presets, the surfaces, the raster, the scene, the randomiser, the acquisition and
 the measures of a picture are each tested by themselves. These tests hold what one of
-them hands another:
-the names by which the measures know a device and a slab, the published numbers that two
-modules hold each in its own form, the networks of the bench against what a preset reads
-of a network, the layer file of a saved network against the surfaces, and the geometry.
-For the last a network of the bench is put on the fine grid of every preset, drawn by
-the raster, cut by the slab rule of the preset and read back with the readings of the
-bench, which have to find every vessel where the network has it. The lines and strokes
-of the raster are thinned and measured as the measures read a vessel label.
+them hands another: the names by which the measures know a device and a slab, the
+published numbers that two modules hold each in its own form, the networks of the bench
+against what a preset reads of a network, the layer file of a saved network against the
+surfaces, and the geometry. For the last a network of the bench is put on the fine grid
+of every preset, drawn by the raster, cut by the slab rule of the preset and read back
+with the readings of the bench, which have to find every vessel where the network has
+it. The lines and strokes of the raster are thinned and measured as the measures read a
+vessel label.
 
 The fine grid of a preset is laid out here a second time (``on_the_fine_grid``): four
 fine pixels to an A-scan and eight A-scans beyond the field on every side, column 0 at
@@ -20,10 +20,13 @@ carry the flow response of the bench.
 A picture is made of a scene and of the settings of one scan, by the acquisition, which
 takes both. What the two hand it is held here by its rules (``acquire.beam_um``,
 ``acquire.CELL_KEY``): the beam of a scan is a width for which a scene keeps what was
-computed, a depth cell of a scene gives the key of its random numbers, and the unit of a
-picture follows the speckle of its scan. And what the acquisition hands on: its picture
-of a network of the bench lies where the bench reads it, and the measures take the
-pictures of a shot as they are. None of this loads Vivarium or the growth engine.
+computed, and it ends inside the grid on which the scene has drawn the vessels, also in
+the scan that the randomiser draws furthest out of focus; a depth cell of a scene gives
+the key of its random numbers; the unit of a picture follows the speckle of its scan;
+and the acquisition acts on every setting of a scan or refuses it by its name. And what
+the acquisition hands on: its picture of a network of the bench lies where the bench
+reads it, and the measures take the pictures of a shot as they are. None of this loads
+Vivarium or the growth engine.
 """
 
 import dataclasses
@@ -44,7 +47,14 @@ from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import raster, scene
-from vivarium_eye_vessels.octa.acquire import CELL_KEY, acquire, beam_um
+from vivarium_eye_vessels.octa.acquire import (
+    CELL_KEY,
+    acquire,
+    beam_sigmas_px,
+    beam_um,
+    cells_at_a_scans,
+    speckle_normals,
+)
 from vivarium_eye_vessels.octa.presets import (
     PRESETS,
     Preset,
@@ -54,6 +64,7 @@ from vivarium_eye_vessels.octa.presets import (
     preset,
 )
 from vivarium_eye_vessels.octa.randomise import (
+    PARAMS,
     QUIET,
     STREAMS,
     Acquisition,
@@ -154,20 +165,20 @@ def of_the_field(on_fine_grid: np.ndarray, device: Preset) -> np.ndarray:
     return blocks.mean(axis=(1, 3))
 
 
-def tilted_layer_grid(meta: dict[str, Any]) -> dict[str, np.ndarray]:
+def tilted_layer_grid(meta: dict[str, Any], towards: str = "x") -> dict[str, np.ndarray]:
     """A layer grid over field and margin of a network, as the layer file of the exchange
     format holds it: depths in mm on a grid of 20 um, one value for every y, then for
     every x. The layers have the thicknesses of the flat retina and sink towards positive
-    x under an inner surface that stays where it is."""
+    x, or towards positive y, under an inner surface that stays where it is."""
     half = meta["field"]["side"] / 2 + meta["field"]["margin"]
     steps = math.ceil(round(2 * half / interchange.GRID_STEP, 6))
     grid: dict[str, np.ndarray] = {}
     for axis, centre in zip("xy", meta["field"]["centre"]):
         grid[axis] = centre - half + interchange.GRID_STEP * np.arange(steps + 1)
-    x_of_every_point, _ = np.meshgrid(grid["x"], grid["y"])
+    of_every_point = np.meshgrid(grid["x"], grid["y"])["xy".index(towards)]
     for surface, array in zip(SURFACES, interchange.SURFACES):
         tilt = 0.0 if surface == "ILM" else TILT_UM_PER_MM
-        depth_um = FLAT_UM[surface] + tilt * x_of_every_point
+        depth_um = FLAT_UM[surface] + tilt * of_every_point
         grid[array] = (depth_um / 1000.0).astype(np.float32)
     return grid
 
@@ -730,6 +741,45 @@ def test_a_scan_without_defocus_has_the_beam_that_a_scene_always_keeps() -> None
     assert all(beam_um(device, scan) > device.beam_fwhm_um + 0.5 for scan in defocused)
 
 
+def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
+    """A scene draws the vessels on a grid that reaches eight A-scans beyond the field,
+    and the acquisition lays the beam of a scan over that grid with a filter that ends
+    four sigmas from its centre and finds nothing beyond the grid. Two of the eight
+    A-scans are for the beam: the beam of every preset ends inside them, with its
+    travel. A scan that is out of focus has a wider beam, which needs more room than
+    that. The widest that the randomiser draws still ends inside the grid on every
+    preset: an A-scan at the edge of a field reads all the lumen under its beam, and a
+    vessel that runs through the field is as bright in the first and in the last column
+    of a picture as in the middle."""
+    strongest_um = max(PARAMS["defocus_range_um"][1], PARAMS["defocus_strong_range_um"][1])
+    beyond = scene.FINE_PER_A_SCAN * scene.A_SCANS_BEYOND
+    ends = {}
+    for name, device in PRESETS.items():
+        sharp, blurred = (
+            int(4.0 * max(beam_sigmas_px(device, beam_um(device, scan))) + 0.5)
+            for scan in (QUIET, dataclasses.replace(QUIET, defocus_um=strongest_um))
+        )
+        assert sharp <= 2 * scene.FINE_PER_A_SCAN < blurred <= beyond, name
+        ends[name] = blurred
+
+    # A vessel of a phantom along x, through field and margin, on the preset whose beam
+    # is the widest against its fine pixels. Volume 0 scans fast along x, so that is
+    # the direction in which the beam is the wider one.
+    device = PRESETS["triton_3mm"]
+    assert ends[device.name] == max(ends.values())
+    nodes, segments, meta, _ = om.parallel_vessels([45.0], device.field_mm, 90.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    middle = device.a_scans // 2
+    for defocus_um in (0.0, strongest_um):
+        width_um = beam_um(device, dataclasses.replace(QUIET, defocus_um=defocus_um))
+        under_beam = cells_at_a_scans(made, width_um, 0).lumen.max(axis=0)[middle]
+        assert under_beam.min() > 0.95 and np.ptp(under_beam) < 1e-6, defocus_um
+    # beyond the grid a beam finds nothing: one that is far wider than any that is drawn
+    # reads less at the two edges of the field than in its middle
+    too_wide = cells_at_a_scans(made, 150.0, 0).lumen.max(axis=0)[middle]
+    assert max(too_wide[0], too_wide[-1]) < 0.95 * too_wide[middle]
+
+
 def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:
     """A random field of a scan has a generator of its own, made of the seed of the scan,
     the number of its stream, the number of its volume and an index. For the field of a
@@ -789,6 +839,29 @@ def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:
     # and a volume is the first or the second of a preset
     assert {device.volumes for device in PRESETS.values()} == {1, 2}
 
+    # A speckle that is correlated in depth is made of the series of the cells about a
+    # cell, four sigmas of the correlation to either side, also of cells that no scene
+    # holds. The acquisition takes a correlation over 500 um at most, and over that
+    # depth every such cell has a key as well.
+    deepest_um = 500.0
+    reach = int(4.0 * deepest_um / FWHM_PER_SIGMA / raster.DZ_UM + 0.5)
+    assert reach == 170
+    assert 0 <= highest - scene.MOST_CELLS - reach + CELL_KEY
+    assert lowest + scene.MOST_CELLS + reach + CELL_KEY < min(STREAMS.values())
+    for k in (highest - scene.MOST_CELLS, lowest + scene.MOST_CELLS):
+        series = speckle_normals(seed, "speckle", 1, k, (2, 3), 0.15, deepest_um)
+        assert series.shape == (2, 3) and np.isfinite(series).all()
+    speckle_only = Acquisition(background=0.0, tails=0.0, motion=0.0)
+    for depth_um in (deepest_um, deepest_um + 1.0):
+        correlated = dataclasses.replace(device, speckle_depth_um=depth_um)
+        of_vessel = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), correlated)
+        if depth_um == deepest_um:
+            shot = acquire(of_vessel, seed, speckle_only, [om.SUPERFICIAL])
+            assert shot.images[om.SUPERFICIAL].max() > 100
+        else:
+            with pytest.raises(ValueError, match="'speckle_depth_um' of the preset"):
+                acquire(of_vessel, seed, speckle_only, [om.SUPERFICIAL])
+
 
 def test_the_unit_of_a_picture_follows_the_speckle_of_its_scan() -> None:
     """The level V of a picture is the plateau gain of its acquisition: that of the
@@ -806,6 +879,60 @@ def test_the_unit_of_a_picture_follows_the_speckle_of_its_scan() -> None:
             assert math.isfinite(unit) and (unit > nominal) == (scan.speckle > 1.0)
             # and a scan that is not randomised, at the amount 0, has that of the preset
             assert plateau_gain(device, draw(device, seed, 0.0).speckle) == nominal
+
+
+def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None:
+    """An ``Acquisition`` holds the settings that the randomiser draws, and the
+    acquisition makes the picture of them. A setting that it neither acted on nor
+    refused would give, without a word, a scan that is not the scan that was asked for.
+    So every setting, changed alone, changes a picture or is refused by its name, for a
+    step that the chain does not have. One setting changes nothing by itself: the
+    direction of a tilt, while there is no tilt."""
+    device = small_pattern("plex_3mm")
+    nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    speckle_only = Acquisition(background=0.0, tails=0.0, motion=0.0)
+    changed = {
+        "signal": -0.1,
+        "display_gain": 1.1,
+        "black_shift": 0.05,
+        "speckle": 1.2,
+        "background": 1.0,
+        "defocus_um": 6.0,
+        "tilt": 0.2,
+        "tilt_angle": 1.0,
+        "vignette": 0.1,
+        "floaters": 1,
+        "blinks": 1,
+        "motion": 1.0,
+        "tails": 1.0,
+        "processing": 0.5,
+    }
+    settings = [field.name for field in dataclasses.fields(Acquisition)]
+    assert list(changed) == settings
+
+    as_it_was = acquire(made, 3, speckle_only)
+    acted_on, refused, without_effect = [], [], []
+    for setting in settings:
+        scan = dataclasses.replace(speckle_only, **{setting: changed[setting]})
+        assert getattr(scan, setting) != getattr(speckle_only, setting), setting
+        try:
+            shot = acquire(made, 3, scan)
+        except NotImplementedError as error:
+            assert f"takes {setting} = " in str(error), setting
+            refused.append(setting)
+            continue
+        same = all(
+            np.array_equal(shot.images[slab], picture)
+            for slab, picture in as_it_was.images.items()
+        )
+        (without_effect if same else acted_on).append(setting)
+
+    assert without_effect == ["tilt_angle"]
+    # the beam, the speckle and the display are in the chain whatever else is not
+    in_the_chain = {"display_gain", "black_shift", "speckle", "defocus_um", "processing"}
+    assert in_the_chain <= set(acted_on)
+    assert len(acted_on) + len(refused) == len(settings) - 1
 
 
 # ----------------------------------------------------------------------------
@@ -859,6 +986,63 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
         assert shown[picture == 0.0].max() < 30.0
 
 
+@pytest.mark.parametrize("towards", ["x", "y"])
+def test_the_acquisition_cuts_a_slab_where_the_layer_file_puts_its_surfaces(
+    towards: str,
+) -> None:
+    """The surfaces of a layer file reach the acquisition through the slabs of a scene,
+    A-scan by A-scan. Under layers that sink across the field by 10 um per mm, a thin
+    level vessel 102.5 um deep, whose lumen lies in one depth cell, crosses the bound
+    between the superficial and the deep slab of an AngioVue: it is in the deep picture
+    where the bound lies above the centre of its cell, in the superficial picture where
+    the bound lies below it, and it changes pictures at the A-scan at which the layer
+    file says so. (Were the slabs of a scene turned or mirrored against its A-scans,
+    the vessel would change pictures elsewhere, or nowhere; under flat surfaces that
+    could not be seen.)"""
+    device = small_pattern("angiovue_3mm")
+    along_x = towards == "x"
+    nodes, segments, meta, _ = om.parallel_vessels(
+        [4.0], device.field_mm, 90.0 if along_x else 0.0, depth_um=102.5
+    )
+    surfaces = from_layer_grid(tilted_layer_grid(meta, towards))
+    made = scene.build_scene(nodes, segments, meta, surfaces, device)
+    grid = made.grid
+    assert (grid.k_top + np.flatnonzero(made.occupied)).tolist() == [20]
+
+    shot = acquire(made, 0, QUIET)
+
+    # The bound lies 102 um deep in the middle of the field and 10 um deeper for every
+    # mm towards positive x, or y: below the centre of the cell, at 102.5 um, from 0.05
+    # mm on. Along x that is from column 55 on, along y in the rows up to 44.
+    place_mm = grid.x_mm() if along_x else grid.y_mm()
+    in_superficial = place_mm > 0.05
+    assert np.flatnonzero(in_superficial).tolist() == (
+        list(range(55, 100)) if along_x else list(range(45))
+    )
+    in_deep_slab = made.slabs["deep"].holds(20)
+    expected = ~in_superficial[None, :] if along_x else ~in_superficial[:, None]
+    assert np.array_equal(in_deep_slab, np.broadcast_to(expected, in_deep_slab.shape))
+    # the smoothing of a picture reaches two A-scans beyond the place of the change
+    wholly_above = (
+        ndimage.minimum_filter1d(in_superficial.astype(int), 5, mode="nearest") == 1
+    )
+    wholly_below = (
+        ndimage.maximum_filter1d(in_superficial.astype(int), 5, mode="nearest") == 0
+    )
+    assert (wholly_above.sum(), wholly_below.sum()) == (43, 53)
+
+    def along_the_vessel(slab: str) -> np.ndarray:
+        """The picture of a slab along the vessel: the mean of the two lines of
+        A-scans between which its axis runs."""
+        picture = shot.clean[slab]
+        return picture[49:51].mean(axis=0) if along_x else picture[:, 49:51].mean(axis=1)
+
+    upper, lower, both = (along_the_vessel(slab) for slab in ("superficial", "deep", "all"))
+    assert both.min() > 0.2
+    assert upper[wholly_above].min() > 0.2 and not upper[wholly_below].any()
+    assert lower[wholly_below].min() > 0.2 and not lower[wholly_above].any()
+
+
 def test_the_measures_take_the_pictures_of_a_shot() -> None:
     """The pictures of a shot go to the measures under the names of their slabs, with
     the mask of the preset by its name. The level V that the measures read, the median
@@ -890,9 +1074,9 @@ def test_the_measures_take_the_pictures_of_a_shot() -> None:
 def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> None:
     """The instrument takes a network as tables. A process that has built a scene, drawn
     a scan and made a picture has loaded no Vivarium, no component and nothing of the
-    growth engine:
-    of its package the exchange format alone, whose lists a scene checks a network
-    against. So nothing of the instrument can read or advance the generator of an eye."""
+    growth engine: of its package the exchange format alone, whose lists a scene checks
+    a network against. So nothing of the instrument can read or advance the generator of
+    an eye."""
     directory = Path(octa.__file__).parent
     assert all((directory / f"{module}.py").is_file() for module in OF_A_PICTURE)
     script = "\n".join(
@@ -901,7 +1085,8 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
             "import pandas as pd",
             f"for module in {OF_A_PICTURE!r}:",
             "    importlib.import_module('vivarium_eye_vessels.octa.' + module)",
-            "from vivarium_eye_vessels.octa import acquire, presets, randomise, scene, surfaces",
+            "from vivarium_eye_vessels.octa import acquire, presets, randomise",
+            "from vivarium_eye_vessels.octa import scene, surfaces",
             "device = presets.preset(",
             "    'plex_3mm', field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100",
             ")",

@@ -297,6 +297,13 @@ def test_what_is_no_scene_and_no_acquisition_is_refused(
         Acquisition(sparkle=0.0)  # type: ignore[call-arg]
 
 
+def test_the_settings_of_a_scan_are_those_of_the_randomiser() -> None:
+    """``Acquisition`` and ``QUIET`` can be taken from the module of the acquisition as
+    from the randomiser: they are the same record and the same scan, not copies, so a
+    scan that one module made is a scan to the other."""
+    assert chain.Acquisition is Acquisition and chain.QUIET is QUIET
+
+
 @pytest.mark.parametrize(
     "setting, value",
     [
@@ -593,8 +600,8 @@ def test_under_the_beam_the_axis_of_a_vessel_reads_the_overlap_law(lumen_um: flo
     signal is that share through the law of the overlap."""
     device = small(scan_duty=0.0)
     fine_mm = 0.0025
-    depth_um = 37.5 if lumen_um < 5.0 else 32.5 + lumen_um / 2
-    # the axis on the centres of a row of fine pixels
+    # the top of the lumen 32.5 um deep, the axis on the centres of a row of fine pixels
+    depth_um = 32.5 + lumen_um / 2
     tables = network([vessel((0.0, 0.5 * fine_mm), 0.0, lumen_um, depth_um)])
     made = build_scene(*tables, FLAT, device)
     row = int(made.grid.row(0.5 * fine_mm))
@@ -619,6 +626,28 @@ def test_under_the_beam_the_axis_of_a_vessel_reads_the_overlap_law(lumen_um: flo
     assert signal.dtype == lumen.dtype == looks.dtype == np.float32
     # and far from the vessel there is nothing
     assert not signal[: row - 40].any() and not lumen[row + 40 :].any()
+
+
+def test_the_sigmas_of_a_beam_come_in_the_order_of_the_axes_of_the_grid() -> None:
+    """Of the two sigmas that a cell is given, the first acts from row to row and the
+    second along a row: a thin vessel along x is widened across itself by the first,
+    whatever the second is."""
+    device = small()
+    # the axis on the centres of a row of fine pixels: the lumen is drawn on that row
+    made = build_scene(*network([vessel((0.0, 0.00125), 0.0, 0.5, 32.5)]), FLAT, device)
+    cell = made.cell(6)
+    assert np.flatnonzero(cell.cover.any(axis=1)).tolist() == [int(made.grid.row(0.00125))]
+    middle = made.grid.side_px // 2
+    rows = np.arange(made.grid.side_px) + 0.5
+
+    across = {}
+    for sigma_px in ((1.0, 4.0), (4.0, 1.0)):
+        _, lumen, _ = cell_under_beam(cell, sigma_px, device.overlap_b)
+        down_a_column = lumen[:, middle].astype(np.float64)
+        across[sigma_px] = math.sqrt(variance_across(down_a_column, rows))
+
+    assert across[1.0, 4.0] == pytest.approx(1.0, abs=0.01)
+    assert across[4.0, 1.0] == pytest.approx(4.0, abs=0.02)
 
 
 def test_the_part_of_the_grid_that_is_filtered_changes_nothing(scene_of_eye: Scene) -> None:

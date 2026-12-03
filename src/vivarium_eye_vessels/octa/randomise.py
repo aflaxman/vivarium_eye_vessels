@@ -11,9 +11,10 @@ what a device is, an acquisition how one scan with it went.
     half = draw(PRESETS["angiovue_3mm"], 7, amount=0.5)   # the same scan, half as far off
     QUIET                                                 # the noise-free signal alone
 
-``draw(preset, seed, amount, population, only)`` gives the settings of the scan of a
-seed and leaves the preset as it is, so that what is made once for an eye and a preset,
-its scene (:mod:`~vivarium_eye_vessels.octa.scene`), serves every scan of that eye.
+``draw(preset, seed, amount, population, only, params)`` gives the settings of the scan
+of a seed and leaves the preset as it is, so that what is made once for an eye and a
+preset, its scene (:mod:`~vivarium_eye_vessels.octa.scene`), serves every scan of that
+eye.
 
 **What a seed means.** Every random number of a scan is drawn first, in a fixed order,
 from a generator that the seed alone decides; only then are the numbers used. So the

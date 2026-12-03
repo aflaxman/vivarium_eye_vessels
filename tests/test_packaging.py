@@ -130,6 +130,26 @@ def test_every_data_file_is_packaged(directory: str) -> None:
     assert not absent, f"data files that the package under test lacks: {absent}"
 
 
+def test_every_data_file_lies_in_a_directory_that_is_checked() -> None:
+    """A file of the package that is no Python module lies in one of the data
+    directories, where the test above holds that it is packaged. The subpackages that
+    hold code alone, the OCTA instrument among them, have no such file."""
+    checked = {path for directory in DATA_DIRECTORIES for path in data_files(directory)}
+    elsewhere = sorted(
+        path.relative_to(SOURCE).as_posix()
+        for path in data_files("")
+        if path not in checked
+        and "__pycache__" not in path.parts
+        and not path.name.startswith(".")
+    )
+
+    assert not elsewhere, (
+        f"files of the package that no packaging check sees: {elsewhere}. A directory "
+        "with files that the package reads is named in DATA_DIRECTORIES of this test, in "
+        "PACKAGE_DATA of setup.py and in MANIFEST.in."
+    )
+
+
 def test_the_checks_tell_a_packaged_file_from_one_that_is_not() -> None:
     assert in_source_distribution(REPOSITORY / "python_versions.json")
     assert in_source_distribution(SOURCE / "vnv" / "data" / "new_reference.json")

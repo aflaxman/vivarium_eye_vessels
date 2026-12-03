@@ -38,9 +38,10 @@ that retina. The package has no Vivarium dependency.
 - :mod:`~vivarium_eye_vessels.octa.randomise` holds what differs between two scans with
   one device: the frozen record ``Acquisition`` with the fourteen settings of a scan
   (``Acquisition()`` is the nominal scan, ``QUIET`` the scan that shows the noise-free
-  signal and nothing else), and ``draw(preset, seed, amount, population, only)``, the
-  settings of the scan of a seed for training data. A seed is the same scan at every
-  ``amount`` and for both populations, only weaker or with fewer of its artifacts.
+  signal and nothing else), and ``draw(preset, seed, amount, population, only,
+  params)``, the settings of the scan of a seed for training data. A seed is the same
+  scan at every ``amount`` and for both populations, only weaker or with fewer of its
+  artifacts.
   ``PARAMS`` holds the rates and spreads of the settings and ``EVIDENCE`` where each
   comes from. ``STREAMS`` numbers the streams of random numbers of the whole instrument
   and ``generator(seed, stream, *key)`` gives the generator of one; a seed is a whole
@@ -59,6 +60,14 @@ that retina. The package has no Vivarium dependency.
   ``acquire`` refuses a scan that asks for one of them:
   ``Acquisition(background=0, tails=0, motion=0)`` is the scan with speckle and nothing
   else.
+
+The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
+``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->
+Surfaces``, ``scene.build_scene(nodes, segments, meta, surfaces, preset, centre) ->
+Scene``, ``randomise.draw(preset, seed, amount, population, only, params) ->
+Acquisition`` and ``acquire.acquire(scene, seed, acquisition, slabs) -> Shot``. A seed
+of a scan is a whole number from 0 up, of any size; a negative seed, a fraction, text
+and a truth value raise ``ValueError``.
 
 Lengths are um unless a name says mm or pixels (``_mm``, ``_px``). A place is given in
 mm in the frame of the growth engine: the fovea is the origin, the optic disc lies at

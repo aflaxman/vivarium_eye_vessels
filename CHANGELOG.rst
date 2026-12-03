@@ -1,5 +1,164 @@
 **Unreleased**
 
+ - The first parts of a model of an OCT angiography (OCTA) instrument:
+   device presets, the scene of a network, the core of an acquisition,
+   and the measures of a picture. It is under construction, and no eye
+   of the model has been rendered
+
+   - **What is not there.** The chain of an acquisition has no static
+     noise, no tails of vessels in deeper slabs and no removal of them,
+     no reflectance (signal strength, tilt, vignette, shadows) and no
+     motion; a scan that asks for one of them is refused with
+     ``NotImplementedError``, the nominal scan of a device among them.
+     There are no labels, no fitted preset, no command that writes
+     pictures and no report against real pictures. The instrument takes
+     a network in the exchange format of ``retina/interchange.py``, and
+     nothing in the package makes such a network of an eye: it has run
+     on networks made by hand and on test networks. No component,
+     command or model specification reads the new modules, no output of
+     the model has changed, and the eye of seed 11 that the tests hold
+     is the eye it was
+   - **The measures of a picture** (``vnv/octa_measures.py``).
+     ``measure_picture`` and ``measure_scan`` read an exported en face
+     picture by one code for the export of a device and for a
+     rendering: the plateau V of wide vessels, the vessel mask by one
+     fixed rule with density, skeleton and the avascular zone, the
+     widths, edges and grain of wide vessels, the brightness, width and
+     beading of capillary ridges, texture, the relation of a deeper
+     slab to the superficial one, and the lines that eye motion leaves.
+     ``QUANTITIES`` names the 123 numbers of a scan: 118 of a
+     superficial picture and 111 of a deeper slab. No function is
+     told what kind of picture it reads, none opens a file, and the
+     mask of the icon that an AngioVue stamps into its exports is
+     chosen by whoever calls (``valid_mask``). ``spread``, ``near`` and
+     ``rate_near`` are the one rule by which a rendered number is to be
+     held against the real pictures of a set. With them: the measures
+     of a vessel label, the plateau of wide vessels against their
+     width, the lumen that a network has under a place of a rendering
+     (``LumenLookup``), and a bench: phantoms of straight vessels as
+     networks of the exchange format, the readings of four published
+     bench and comparison studies, and their numbers with tolerances
+     (``BENCH``, B1 to B8). The numbers are diagnostics; no score is
+     made of them
+   - **Presets and surfaces** (``octa/presets.py``,
+     ``octa/surfaces.py``). A device, its scan pattern and its export
+     software are a frozen record of 28 fields, ``Preset``; ``PRESETS``
+     holds six (AngioVue, Triton and PLEX Elite at 3 and at 6 mm) and
+     ``EVIDENCE`` says for every number of every preset where it comes
+     from: published, derived, fitted on real pictures, a start value
+     from an experiment, or assumed. **No preset is fitted.**
+     ``preset(name, **changes)`` gives a preset with fields replaced
+     and refuses, by the name of the entry, what a preset cannot hold.
+     ``looks_gain`` and ``plateau_gain`` give the unit V of a picture
+     (1.741 for ``angiovue_3mm``, 1.893 for ``angiovue_6mm_hd``, 1.479
+     for the other four) and ``overlap_b`` the overlap constant at a
+     sampling step. ``Surfaces`` gives the depth of thirteen surfaces
+     at any place, from the layer file of a network
+     (``from_layer_grid``) or as constants (``flat``), and
+     ``slab_bounds`` the top and the bottom of a slab by the rule of a
+     preset. A preset holds no array and reads no file
+   - **The raster** (``octa/raster.py``). ``occupancy`` draws the
+     straight pieces of a network on a grid, with numpy alone: for
+     every depth cell of 5 um the share of each pixel that lies over
+     lumen, the same weighted by flow, and the looks of the lumen
+     there, one and one more for every 5 um of its height.
+     ``coverage`` is the cover without depth by kind or bed, and
+     ``lines`` and ``strokes`` are what labels will be made of. It is
+     worked out for all pieces of a size at once, and its arithmetic is
+     sums, products, quotients and square roots, which every processor
+     rounds alike
+   - **The scene** (``octa/scene.py``). ``build_scene`` makes, once for
+     a network, its surfaces, a preset and a field, all of a picture
+     that does not depend on a single scan: the A-scans, a fine grid of
+     four fine pixels to an A-scan, depth cells that hold every lumen
+     of the field, the slabs of the preset at every A-scan, and the
+     flow weight of every piece, ``1 - exp(-alpha t v / v_ref)`` with
+     the speed of the red cells. ``check_network`` refuses by the name
+     of the entry a network that the instrument cannot read, and a
+     field that does not lie in its network with a border of 86 to 161
+     um raises, where it would have given a picture of nothing without
+     a word. A scene keeps only the pixels on which something lies and
+     what was computed for the widths of two beams. ``legacy_network``
+     reads test networks of before the exchange format had a version
+     and goes when the capillary model writes networks
+   - **The settings of a scan** (``octa/randomise.py``).
+     ``Acquisition`` is a frozen record of fourteen settings;
+     ``Acquisition()`` is the nominal scan and ``QUIET`` the scan that
+     shows the noise-free signal. ``draw(preset, seed, amount,
+     population, only, params)`` gives the settings of the scan of a
+     seed for training data: every random number is drawn before one
+     is used, so a seed is the same scan at every amount and for both
+     populations, only weaker or with fewer of its artifacts. Its 21
+     rates, spreads and ranges are ``PARAMS``, each with its evidence.
+     ``STREAMS``, ``generator`` and ``checked_seed`` are the streams of
+     random numbers of the whole instrument: a seed is a whole number
+     from 0 up of any size, and 2^64 + 5 is a seed of its own
+   - **The core of an acquisition** (``octa/acquire.py``).
+     ``acquire(scene, seed, acquisition, slabs)`` returns a ``Shot``:
+     the exported picture of every slab, the same before the display
+     curve in units of V, the noise-free signal, and a record of what
+     acted where. Each step is a function that another can take the
+     place of: the beam with its travel along the fast axis and the
+     overlap law ``s = m / (B (1 - o) + o)`` in every depth cell; the
+     reading at the A-scans, which a scene keeps for the width of a
+     beam; the first ``looks_max`` looks of blood that an A-scan sees,
+     counted from the top; speckle as the largest of the looks of a
+     cell, from a generator of that cell; the projection of every
+     slab; the mean of two volumes and a smoothing; the flow gain of a
+     slab; row offsets, local background, black and white, grey levels,
+     resizing and JPEG. A seed fixes every array, and one slab asked
+     for alone is the slab that it is with the others. With speckle
+     alone the scan of a scene of 94,305 pieces at 3 mm takes 6.5 to
+     12.6 s the first time and 0.4 to 0.9 s after, in 0.4 GB, on four
+     cores that other jobs kept busy
+   - **A first check, and a bench.** On a synthetic network of a
+     capillary mesh and three wide vessels, as ``angiovue_3mm`` scans
+     it, the mean of four seeds has capillary ridges at 0.454 V, a
+     beading of 0.168, a grain of wide vessels of 0.113 and widths of
+     18.3 and 63.6 um, each inside a window that a test holds; three
+     test networks of capillary designs pass the same check where they
+     are cached. On phantoms the widening of a vessel by the reading
+     of Mo et al. 2016 is +6.9 um without speckle and +5.9 um with it
+     (published +5.7), the channels of Su et al. 2016 read 0.71, 0.81,
+     0.92 and 0.95 of the widest without the smoothing of a preset
+     (published 0.77, 0.84, 0.93, 0.95), and a vessel whose red cells
+     move at 0.1 mm/s gives 0.54 of its full signal on an AngioVue.
+     Not met: that the widening does not depend on the lumen (-0.14 um
+     per um), the fall of the plateau with the sampling step (0.97 and
+     0.93 against 0.89 and 0.84), the thin channels once a picture is
+     smoothed, and the widening by Otsu's threshold of Yao et al. 2021
+     as a PLEX Elite shows a picture (+2.2 um against +4.7).
+     ``docs/validation.md``, section 7, has the table
+   - **Real pictures.** The numbers of the presets that were fitted on,
+     or read from, real exports carry the citation of their data set in
+     ``EVIDENCE``. Those measured on all 39 scans of ROSE-1 (Ma et al.
+     2021, doi:10.5281/zenodo.12775880), nine of which are its test
+     folder, are marked as start values until they are measured again
+     on its training folder. No picture of a real data set is in the
+     repository, and three tests are safety nets for that: no file is
+     a copy of a file of the cache directory, every picture file is
+     named in a list with what it shows, and no source of the
+     instrument holds a large array of numbers
+   - **Documents.** ``docs/model.md``, section 12, describes the
+     instrument as far as it is built, what it assumes and what a scan
+     costs; ``docs/validation.md``, section 7, the measures, the bench
+     and the tests, and its section 1 the real sets and their terms
+   - **Packaging.** The instrument and its measures add no data file,
+     no console script and no requirement; a wheel and an sdist that
+     were built hold every module of them, and the sdist their tests.
+     ``tests/test_packaging.py`` now also fails for a file of the
+     package that is no Python module and lies outside the data
+     directories that it checks
+   - **Tests.** 2162 tests (1269 before), about 30 minutes; 892 of
+     them are of the instrument and its measures and take 5 minutes,
+     both on four cores that other jobs kept busy. They run with numpy
+     set to raise, as Vivarium sets it for a whole process. Fourteen
+     read test networks from the cache directory and are skipped
+     without them. In a run of all tests two tests of the modules for
+     depth and blood fail, which pass alone and were not touched here:
+     with numpy set to raise an ``exp`` underflows in
+     ``retina/hemo.py`` and in a test of ``retina/layers.py``
+
  - A command writes eyes as a dataset for testing image-analysis
    algorithms: ``vessel_dataset``
 

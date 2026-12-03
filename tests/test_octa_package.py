@@ -1,7 +1,8 @@
 """The parts of the OCTA instrument fit each other.
 
-The presets, the surfaces, the raster, the scene, the randomiser and the measures of a
-picture are each tested by themselves. These tests hold what one of them hands another:
+The presets, the surfaces, the raster, the scene, the randomiser, the acquisition and
+the measures of a picture are each tested by themselves. These tests hold what one of
+them hands another:
 the names by which the measures know a device and a slab, the published numbers that two
 modules hold each in its own form, the networks of the bench against what a preset reads
 of a network, the layer file of a saved network against the surfaces, and the geometry.
@@ -16,14 +17,16 @@ the smallest x and row 0 at the greatest y. The scene of a network of the bench 
 lie on that grid, with the cells that the raster draws there, and its pieces have to
 carry the flow response of the bench.
 
-A picture is made of a scene and of the settings of one scan, by a step that takes both.
-What the two hand that step is held here by its rules, written out a first time
-(``beam_um``, ``CELL_KEY``): the beam of a scan is a width for which a scene keeps what
-was computed, a depth cell of a scene gives the key of its random numbers, and the unit
-of a picture follows the speckle of its scan. None of this loads Vivarium or the growth
-engine.
+A picture is made of a scene and of the settings of one scan, by the acquisition, which
+takes both. What the two hand it is held here by its rules (``acquire.beam_um``,
+``acquire.CELL_KEY``): the beam of a scan is a width for which a scene keeps what was
+computed, a depth cell of a scene gives the key of its random numbers, and the unit of a
+picture follows the speckle of its scan. And what the acquisition hands on: its picture
+of a network of the bench lies where the bench reads it, and the measures take the
+pictures of a shot as they are. None of this loads Vivarium or the growth engine.
 """
 
+import dataclasses
 import math
 import os
 import re
@@ -41,6 +44,7 @@ from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import raster, scene
+from vivarium_eye_vessels.octa.acquire import CELL_KEY, acquire, beam_um
 from vivarium_eye_vessels.octa.presets import (
     PRESETS,
     Preset,
@@ -94,11 +98,8 @@ TILT_UM_PER_MM = 10.0
 LABEL_SIDE = 240
 LABEL_UM = 10.0
 LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
-# The index of a depth cell in the key of its random numbers: the number of the cell,
-# counted from the inner limiting membrane of the layer model, plus this.
-CELL_KEY = 1000
 # The modules that make a picture of a network.
-OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise")
+OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "acquire")
 
 
 @pytest.fixture(autouse=True)
@@ -678,12 +679,6 @@ def test_a_field_of_the_chip_of_the_bench_gives_a_scene() -> None:
 # ----------------------------------------------------------------------------
 # a scan of a scene: what the settings of a scan and a scene hand the acquisition
 # ----------------------------------------------------------------------------
-def beam_um(device: Preset, scan: Acquisition) -> float:
-    """The width of the beam of a scan, um, full width at half maximum: the beam of the
-    preset with the defocus of the scan, added in quadrature."""
-    return math.hypot(device.beam_fwhm_um, scan.defocus_um)
-
-
 def small_pattern(name: str) -> Preset:
     """A preset with a pattern of 100 A-scans a side over 1 mm."""
     return preset(name, field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100)
@@ -700,6 +695,9 @@ def test_a_scan_without_defocus_has_the_beam_that_a_scene_always_keeps() -> None
             assert (
                 float(np.hypot(device.beam_fwhm_um, scan.defocus_um)) == device.beam_fwhm_um
             )
+        # and with a defocus the two widths in quadrature
+        blurred = dataclasses.replace(QUIET, defocus_um=6.0)
+        assert beam_um(device, blurred) == math.hypot(device.beam_fwhm_um, 6.0)
 
     device = PRESETS["triton_6mm"]
     made = scene.build_scene(*om.empty_field(device.field_mm), flat(FLAT_UM), device)
@@ -810,9 +808,89 @@ def test_the_unit_of_a_picture_follows_the_speckle_of_its_scan() -> None:
             assert plateau_gain(device, draw(device, seed, 0.0).speckle) == nominal
 
 
+# ----------------------------------------------------------------------------
+# a picture of the acquisition: where it lies, and what the measures make of it
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str) -> None:
+    """An A-scan reads the cells at its centre, and row 0 of a picture is its superior
+    edge: in the noise-free picture of every preset a vessel of the bench lies under the
+    line that the bench reads along, to a two-hundredth of a pixel, and is about as wide
+    as its lumen. (Read one fine pixel off the centre, a picture lies an eighth of a
+    pixel beside its labels; mirrored or turned, a vessel that is tilted against the
+    grid is smeared over the line.)"""
+    device = PRESETS[name]
+    lumens = [6.5, 45.0]
+    nodes, segments, meta, places = om.parallel_vessels(lumens, device.field_mm, 10.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+
+    shot = acquire(made, 0, QUIET, [om.SUPERFICIAL])
+
+    um = pitch_um(device)
+    picture = shot.clean[om.SUPERFICIAL]
+    assert picture.shape == shot.images[om.SUPERFICIAL].shape == (device.export_pixels,) * 2
+    for place, lumen in zip(places, lumens, strict=True):
+        profiles, across, spacing = om.profiles_across(
+            picture, device.field_mm, *place, 0.5 * lumen + 70.0, 0.5 * device.field_mm
+        )
+        profile = profiles.mean(axis=0)
+        assert spacing == pytest.approx(um)
+        middle = float((profile * across).sum() / profile.sum())
+        assert abs(middle) < 0.005 * um, (lumen, middle)
+        # and beside it the picture shows nothing
+        assert profile[np.abs(across) > 0.5 * lumen + 65.0].max() < 0.01
+    read = om.read_profile(profile, across, lumens[-1], um)
+    # the wide vessel has its full signal where the pixels are small against it, and
+    # under the beam and the smoothing of the preset its width at half height is a
+    # little more than its lumen
+    assert (0.99 if um < 11.0 else 0.9) < read["peak"] < 1.001
+    assert lumens[-1] + 3.0 < read["fwhm_um"] < lumens[-1] + 8.0
+    # the exported picture is the display of that signal: from black to the white of
+    # the preset, or, on a device that sets its white by the brightest hundredth of the
+    # pixels of each picture, to a white that this picture of two vessels reaches
+    shown = shot.images[om.SUPERFICIAL].astype(float)
+    white = shot.record["white"]
+    if device.display.white_percentile is None:
+        assert white == device.display.white
+        assert np.corrcoef(shown.ravel(), picture.ravel())[0, 1] > 0.99
+    else:
+        assert white == pytest.approx(np.percentile(picture, 99.0) * 255.0 / 240.0, rel=1e-6)
+        assert (picture >= white).sum() > 100 and shown[picture >= white].min() > 220.0
+        assert shown[picture == 0.0].max() < 30.0
+
+
+def test_the_measures_take_the_pictures_of_a_shot() -> None:
+    """The pictures of a shot go to the measures under the names of their slabs, with
+    the mask of the preset by its name. The level V that the measures read, the median
+    grey of the cores of the wide vessels, is the unit of the picture: a wide vessel
+    reads one V on average, and the median of its speckle lies a little under that."""
+    device = PRESETS["angiovue_3mm"]
+    lumens = [6.5, 6.5, 45.0, om.PLATEAU_LUMEN_UM, 6.5, 6.5, 55.0, 6.5]
+    nodes, segments, meta, _ = om.parallel_vessels(lumens, device.field_mm, 10.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    um = pitch_um(device)
+    valid = om.valid_mask(device.name, (device.export_pixels, device.export_pixels))
+    in_v = {}
+
+    for scan in (QUIET, Acquisition(background=0.0, tails=0.0, motion=0.0)):
+        shot = acquire(made, 4, scan)
+        pictures = {slab: picture.astype(np.float32) for slab, picture in shot.images.items()}
+        read = om.measure_scan(pictures, um, valid)
+
+        assert list(read) == list(shot.images) == list(device.slabs)
+        assert {read[slab]["V"] for slab in read} == {read[om.SUPERFICIAL]["V"]}
+        in_v[scan.speckle] = read[om.SUPERFICIAL]["V"] / 255.0 * shot.record["white"]
+        # no vessel of the bench lies in the deep slab: its picture is black
+        assert not shot.images["deep"].any() and read["deep"]["grey_p99"] == 0.0
+    # without speckle the plateau is the signal of free flow, to a grey level of 84
+    assert in_v[0.0] == pytest.approx(1.0, abs=0.01)
+    assert 0.94 < in_v[1.0] < 1.0
+
+
 def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> None:
-    """The instrument takes a network as tables. A process that has built a scene and
-    drawn a scan has loaded no Vivarium, no component and nothing of the growth engine:
+    """The instrument takes a network as tables. A process that has built a scene, drawn
+    a scan and made a picture has loaded no Vivarium, no component and nothing of the
+    growth engine:
     of its package the exchange format alone, whose lists a scene checks a network
     against. So nothing of the instrument can read or advance the generator of an eye."""
     directory = Path(octa.__file__).parent
@@ -823,7 +901,7 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
             "import pandas as pd",
             f"for module in {OF_A_PICTURE!r}:",
             "    importlib.import_module('vivarium_eye_vessels.octa.' + module)",
-            "from vivarium_eye_vessels.octa import presets, randomise, scene, surfaces",
+            "from vivarium_eye_vessels.octa import acquire, presets, randomise, scene, surfaces",
             "device = presets.preset(",
             "    'plex_3mm', field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100",
             ")",
@@ -839,6 +917,9 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
             "assert made.cell(8).cover.any() and made.pieces.weight[0] > 0.99",
             "scan = randomise.draw(made.preset, 7, 1.0, 'clinic')",
             "randomise.generator(7, 'speckle', 0, 1008).random(3)",
+            "only_speckle = randomise.Acquisition(background=0.0, tails=0.0, motion=0.0)",
+            "shot = acquire.acquire(made, 7, only_speckle)",
+            "assert shot.images['superficial'].max() > 100",
             "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",
             "print('\\n'.join(loaded))",
         ]

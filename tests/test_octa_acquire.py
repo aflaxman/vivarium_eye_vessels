@@ -1,0 +1,2058 @@
+"""The acquisition of the OCTA instrument: what is refused, what a seed fixes, the beam and
+the overlap law, the flow response, the looks that an A-scan sees, speckle and
+projection, merging, the display, the record of a shot, and the first check of the core.
+
+The networks of these tests are those of the tests of the scene: straight level vessels
+in a field of 1 mm that a small pattern of 100 A-scans a side takes, a little eye with
+two capillary beds, the synthetic network of the first check, and the phantoms of the
+bench. What a step has to give is worked out a second time with code of the tests' own,
+or read against a number that follows from the rule: the error function for the share
+of a beam over a vessel, the expected largest of so many looks, the variance of the
+travel of a beam.
+
+The chain has no static noise, no tails and no motion yet. So every scan of these tests
+has those off: ``CORE`` is the scan with speckle and nothing else, ``QUIET`` the scan
+that shows the noise-free signal.
+
+Nothing is downloaded. The tests that read a network from outside the package look for
+it in the cache directory and are skipped where it is absent.
+"""
+
+import dataclasses
+import hashlib
+import json
+import math
+import os
+import subprocess
+import sys
+import tracemalloc
+import warnings
+from collections.abc import Iterator, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pytest
+from scipy import ndimage
+from scipy.special import erf
+from test_octa_scene import (
+    arrays_of,
+    cached,
+    fingerprint,
+    gate_network,
+    little_eye,
+    network,
+    vessel,
+)
+
+from vivarium_eye_vessels.octa import acquire as chain
+from vivarium_eye_vessels.octa.acquire import (
+    CELL_KEY,
+    Shot,
+    acquire,
+    beam_sigmas_px,
+    beam_um,
+    cell_under_beam,
+    cells_at_a_scans,
+    exported,
+    grey_levels,
+    largest_look,
+    looks_seen,
+    merged,
+    processed,
+    project,
+    speckle_normals,
+    white_of_shot,
+)
+from vivarium_eye_vessels.octa.presets import (
+    PRESETS,
+    Display,
+    Preset,
+    SlabRule,
+    looks_gain,
+    overlap_b,
+    plateau_gain,
+    preset,
+)
+from vivarium_eye_vessels.octa.randomise import QUIET, STREAMS, Acquisition, draw
+from vivarium_eye_vessels.octa.scene import (
+    FLAT_DEPTHS_UM,
+    Scene,
+    build_scene,
+    legacy_network,
+)
+from vivarium_eye_vessels.octa.surfaces import flat
+from vivarium_eye_vessels.vnv import octa_measures as om
+
+ARTERY, VEIN, CAPILLARY = 1, 2, 3
+FLAT = flat(FLAT_DEPTHS_UM)
+MB = 2**20
+# Full width at half maximum of a Gaussian over its sigma.
+FWHM_PER_SIGMA = 2.3548
+# The scan that the chain takes with its speckle: no static noise, no tails, no motion.
+CORE = Acquisition(background=0.0, tails=0.0, motion=0.0)
+# A small pattern: 100 A-scans in each of 100 B-scans over 1 mm, 10 um apart.
+PATTERN = {"field_mm": 1.0, "a_scans": 100, "b_scans": 100, "export_pixels": 100}
+Tables = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway; this file run
+    alone is no other."""
+    with np.errstate(all="raise"):
+        yield
+
+
+# ----------------------------------------------------------------------------
+# presets, networks and readings of the tests
+# ----------------------------------------------------------------------------
+def small(name: str = "angiovue_3mm", **changes: Any) -> Preset:
+    """A preset with the small pattern."""
+    return preset(name, **{**PATTERN, **changes})
+
+
+def shown(device: Preset, **changes: Any) -> Preset:
+    """A preset with other numbers in its display."""
+    return dataclasses.replace(device, display=dataclasses.replace(device.display, **changes))
+
+
+def level_vessels(
+    device: Preset,
+    lumens_um: Sequence[float],
+    depths_um: Sequence[float],
+    rows: Sequence[int],
+    kind: int = ARTERY,
+    speeds: Sequence[float] | None = None,
+) -> Tables:
+    """Straight level vessels along x, each with its axis on the centres of the A-scans
+    of a row of the picture of a preset about the origin."""
+    pitch_mm = device.field_mm / device.a_scans
+    vessels = []
+    for number, (lumen, depth, row) in enumerate(
+        zip(lumens_um, depths_um, rows, strict=True)
+    ):
+        y = device.field_mm / 2 - (row + 0.5) * pitch_mm
+        speed = math.nan if speeds is None else speeds[number]
+        vessels.append(vessel((0.0, y), 0.0, lumen, depth, kind=kind, speed=speed))
+    return network(vessels, side=device.field_mm)
+
+
+def digests(shot: Shot) -> dict[str, str]:
+    """A digest of every array of a shot, by its place in the shot."""
+    found = {}
+    for part in ("images", "linear", "clean", "raw"):
+        for slab, array in getattr(shot, part).items():
+            layout = f"{array.dtype} {array.shape}".encode()
+            found[f"{part}.{slab}"] = hashlib.sha256(layout + array.tobytes()).hexdigest()
+    return found
+
+
+def assert_same_shot(one: Shot, other: Shot) -> None:
+    """Two shots hold the same arrays, and the same numbers in their records."""
+    assert digests(one) == digests(other)
+    for key in (
+        "preset",
+        "seed",
+        "acquisition",
+        "beam_um",
+        "plateau_gain",
+        "white",
+        "counts",
+    ):
+        assert one.record[key] == other.record[key], key
+
+
+def assert_greys_alike(found: np.ndarray, expected: np.ndarray, levels: int = 256) -> None:
+    """Two pictures of grey levels are the same, but for the few pixels whose value lies
+    on the border of two levels and falls to either side with the last digit of a 32-bit
+    number: those are a level apart."""
+    step = 1 if levels == 256 else math.ceil(255.0 / (levels - 1))
+    apart = np.abs(found.astype(int) - expected.astype(int))
+    assert apart.max() <= step and (apart > 0).mean() < 0.002
+
+
+def um_from_lumen(made: Scene) -> np.ndarray:
+    """At every A-scan of the field of a scene the distance to the nearest fine pixel
+    that holds lumen in some cell, um, to within a fine pixel."""
+    lumen = np.zeros(made.grid.shape, dtype=bool)
+    for k in made.grid.k_top + np.flatnonzero(made.occupied):
+        lumen |= made.cell(int(k)).cover > 0
+    away_px = ndimage.distance_transform_edt(~lumen)
+    return made.grid.at_a_scans(away_px) * made.grid.fine_um
+
+
+def variance_across(profile: np.ndarray, places_um: np.ndarray) -> float:
+    """The variance of the place under a profile, um2."""
+    weight = profile / profile.sum()
+    mean = float((weight * places_um).sum())
+    return float((weight * (places_um - mean) ** 2).sum())
+
+
+@pytest.fixture(scope="module")
+def eye() -> Tables:
+    return little_eye()
+
+
+@pytest.fixture(scope="module")
+def scene_of_eye(eye: Tables) -> Scene:
+    """The little eye under flat surfaces, for the small pattern of an AngioVue: two
+    volumes, and pieces that are weighted by their flow."""
+    return build_scene(*eye, FLAT, small())
+
+
+@pytest.fixture(scope="module")
+def few() -> Tables:
+    """Three vessels in a field of 1 mm that is otherwise empty: a capillary, an artery
+    across it and a vein."""
+    return network(
+        [
+            vessel((0.0, -0.31), 4.0, 6.5, 52.0),
+            vessel((0.22, 0.0), 80.0, 30.0, 60.0, kind=ARTERY),
+            vessel((0.0, 0.33), -3.0, 44.0, 150.0, kind=VEIN),
+        ]
+    )
+
+
+@pytest.fixture(scope="module")
+def scene_of_few(few: Tables) -> Scene:
+    return build_scene(*few, FLAT, small())
+
+
+# ----------------------------------------------------------------------------
+# what is refused
+# ----------------------------------------------------------------------------
+def test_a_scan_that_the_chain_takes_gives_the_pictures_of_every_slab(
+    scene_of_eye: Scene,
+) -> None:
+    """The baseline of the cases below."""
+    shot = acquire(scene_of_eye, 7, CORE)
+
+    assert (
+        list(shot.images)
+        == list(shot.linear)
+        == list(shot.clean)
+        == list(PRESETS["angiovue_3mm"].slabs)
+    )
+    for slab, picture in shot.images.items():
+        assert picture.dtype == np.uint8 and picture.shape == (100, 100)
+        assert shot.linear[slab].dtype == shot.clean[slab].dtype == np.float32
+        assert picture.max() > 150 and picture.min() == 0
+    assert (
+        repr(shot)
+        == "Shot(preset='angiovue_3mm', seed=7, slabs=['superficial', 'deep', 'all'])"
+    )
+    # a shot cannot be given other parts
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        shot.images = {}  # type: ignore[misc]
+
+
+@pytest.mark.parametrize("seed", [-1, 1.5, 3.0, "3", True, None])
+def test_what_is_no_seed_is_refused(scene_of_eye: Scene, seed: Any) -> None:
+    with pytest.raises(ValueError, match="A seed is a whole number from 0 up"):
+        acquire(scene_of_eye, seed, CORE)
+
+
+def test_a_long_seed_is_a_seed_of_its_own(scene_of_eye: Scene) -> None:
+    short = acquire(scene_of_eye, 5, CORE, ["superficial"])
+    long = acquire(scene_of_eye, 2**64 + 5, CORE, ["superficial"])
+    numpy_whole = acquire(scene_of_eye, np.int64(5), CORE, ["superficial"])
+
+    assert long.record["seed"] == 2**64 + 5
+    # the two have the vessels in common and nothing of their speckle
+    assert np.array_equal(long.clean["superficial"], short.clean["superficial"])
+    on_vessels = short.clean["superficial"] > 0.5
+    differ = long.images["superficial"] != short.images["superficial"]
+    assert on_vessels.sum() > 1000 and differ[on_vessels].mean() > 0.9
+    # and a whole number of numpy is the seed that it is
+    assert_same_shot(numpy_whole, short)
+
+
+def test_a_slab_that_the_preset_does_not_have_is_refused(scene_of_eye: Scene) -> None:
+    with pytest.raises(
+        ValueError,
+        match=r"has no slab 'retina'\. Its slabs: \['superficial', 'deep', 'all'\]",
+    ):
+        acquire(scene_of_eye, 1, CORE, ["deep", "retina"])
+    for no_list in ("deep", [], 7, [3]):
+        with pytest.raises(ValueError, match="slab"):
+            acquire(scene_of_eye, 1, CORE, no_list)  # type: ignore[arg-type]
+    # a slab that is named twice is one slab, and the order is the order asked
+    twice = acquire(scene_of_eye, 1, QUIET, ("deep", "superficial", "deep"))
+    assert list(twice.images) == ["deep", "superficial"]
+
+
+def test_what_is_no_scene_and_no_acquisition_is_refused(
+    scene_of_eye: Scene, eye: Tables
+) -> None:
+    with pytest.raises(ValueError, match="scan of a Scene"):
+        acquire(eye, 1, CORE)  # type: ignore[arg-type]
+    for no_settings in ({"speckle": 0.0}, "quiet", 1.0):
+        with pytest.raises(ValueError, match="settings of a scan are an Acquisition"):
+            acquire(scene_of_eye, 1, no_settings)  # type: ignore[arg-type]
+    # a setting that does not exist cannot be asked for
+    with pytest.raises(TypeError):
+        Acquisition(sparkle=0.0)  # type: ignore[call-arg]
+
+
+@pytest.mark.parametrize(
+    "setting, value",
+    [
+        ("signal", -0.1),
+        ("background", 1.0),
+        ("tilt", 0.2),
+        ("vignette", 0.1),
+        ("floaters", 1),
+        ("blinks", 1),
+        ("motion", 1.0),
+        ("tails", 1.0),
+    ],
+)
+def test_a_setting_whose_step_the_chain_does_not_have_is_refused(
+    scene_of_eye: Scene, setting: str, value: float
+) -> None:
+    scan = dataclasses.replace(CORE, **{setting: value})
+
+    with pytest.raises(NotImplementedError, match=rf"takes {setting} = 0(\.0)? only"):
+        acquire(scene_of_eye, 1, scan)
+
+
+def test_the_nominal_scan_is_not_taken_yet(scene_of_eye: Scene) -> None:
+    """The nominal scan has static noise, tails and motion, which the chain does not
+    have: it is refused with its first such setting, and so is a scan that is drawn."""
+    for scan in (None, Acquisition(), draw(scene_of_eye.preset, 3)):
+        with pytest.raises(NotImplementedError, match="has no step for"):
+            acquire(scene_of_eye, 1, scan)
+    # the settings that the chain acts on are taken with any value
+    busy = Acquisition(
+        background=0.0,
+        tails=0.0,
+        motion=0.0,
+        speckle=1.2,
+        display_gain=0.9,
+        black_shift=0.01,
+        defocus_um=6.0,
+        processing=0.5,
+        tilt_angle=1.0,
+    )
+    assert acquire(scene_of_eye, 1, busy, ["deep"]).record["acquisition"]["speckle"] == 1.2
+
+
+REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
+    "volumes": ({"volumes": 3}, {}),
+    "overlap_b": ({"overlap_b": -0.1}, {}),
+    "scan_duty": ({"scan_duty": -1.0}, {}),
+    "speckle_cv": ({"speckle_cv": -0.45}, {}),
+    "speckle_corr": ({"speckle_corr": 1.0}, {}),
+    "speckle_depth_um": ({"speckle_depth_um": 2000.0}, {}),
+    "looks_max": ({"looks_max": 0.0}, {}),
+    "smooth_px": ({"smooth_px": -0.5}, {}),
+    "display.gamma": ({}, {"gamma": 0.0}),
+    "display.levels": ({}, {"levels": 1}),
+    "display.white_percentile": ({}, {"white_percentile": 0.0}),
+    "display.white_grey": ({}, {"white_grey": 0}),
+    "display.jpeg_quality": ({}, {"jpeg_quality": 0}),
+    "display.local_background": ({}, {"local_background": (0.3, -60.0)}),
+    "display.row_offset_removal": ({}, {"row_offset_removal": -0.5}),
+}
+
+
+@pytest.mark.parametrize("field", list(REFUSED_PRESETS))
+def test_a_preset_that_the_chain_cannot_compute_with_is_refused(
+    few: Tables, field: str
+) -> None:
+    of_preset, of_display = REFUSED_PRESETS[field]
+    made = build_scene(*few, FLAT, shown(small(**of_preset), **of_display))
+
+    with pytest.raises(ValueError, match=f"Field '{field}' of the preset 'angiovue_3mm' is"):
+        acquire(made, 1, QUIET)
+
+
+def test_a_gain_below_0_and_a_white_without_its_slab_are_refused(few: Tables) -> None:
+    rules = PRESETS["triton_3mm"].slabs
+    negative = {**rules, "deep": dataclasses.replace(rules["deep"], gain=-1.0)}
+    with pytest.raises(ValueError, match=r"Field 'slabs\.deep\.gain' of the preset"):
+        acquire(build_scene(*few, FLAT, small(slabs=negative)), 1, QUIET)
+    # a device that sets its white by the superficial picture has to have that slab
+    without = {"inner": rules["superficial"], "deep": rules["deep"]}
+    with pytest.raises(ValueError, match="white for every picture .* 'superficial'"):
+        acquire(build_scene(*few, FLAT, small("triton_3mm", slabs=without)), 1, QUIET)
+
+
+def test_without_a_limit_on_the_looks_a_picture_has_no_unit(few: Tables) -> None:
+    """The unit V of a picture is the expected largest of ``looks_max`` looks. Without a
+    limit it has no value, unless the scan has no speckle."""
+    made = build_scene(*few, FLAT, small(looks_max=math.inf))
+
+    with pytest.raises(ValueError, match="unit V of a picture"):
+        acquire(made, 1, CORE)
+    assert acquire(made, 1, QUIET).record["plateau_gain"] == 1.0
+
+
+# ----------------------------------------------------------------------------
+# what a seed fixes
+# ----------------------------------------------------------------------------
+def a_shot_of_the_little_eye(name: str = "plex_3mm") -> Shot:
+    """One scan of the little eye, with speckle, row offsets and a local background."""
+    return acquire(build_scene(*little_eye(), FLAT, small(name)), 2026, CORE)
+
+
+def test_the_same_call_gives_the_same_arrays(scene_of_eye: Scene) -> None:
+    first = acquire(scene_of_eye, 11, CORE)
+    acquire(scene_of_eye, 12, CORE, ["deep"])
+    acquire(scene_of_eye, 11, dataclasses.replace(CORE, defocus_um=5.0), ["all"])
+    again = acquire(scene_of_eye, 11, CORE)
+
+    assert_same_shot(first, again)
+    # the arrays of a shot are its own
+    assert not np.shares_memory(first.images["deep"], first.raw["deep"])
+    first.images["deep"][:] = 0
+    assert again.images["deep"].any() and again.raw["deep"].any()
+
+
+def test_a_fresh_process_gives_the_same_shot() -> None:
+    script = "\n".join(
+        [
+            "import json, sys",
+            f"sys.path.insert(0, {str(Path(__file__).parent)!r})",
+            "import test_octa_acquire as tests",
+            "print(json.dumps(tests.digests(tests.a_shot_of_the_little_eye())))",
+        ]
+    )
+
+    printed = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout
+
+    here = digests(a_shot_of_the_little_eye())
+    assert len(here) == 4 * 3 + 1 and json.loads(printed) == here
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
+def test_one_slab_alone_is_the_slab_that_it_is_with_the_others(
+    eye: Tables, name: str
+) -> None:
+    """Also on a device that takes its white from the superficial picture, which is then
+    computed for the white and not returned."""
+    made = build_scene(*eye, FLAT, small(name))
+
+    together = acquire(made, 4, CORE)
+    for slab in made.preset.slabs:
+        alone = acquire(made, 4, CORE, [slab])
+        assert list(alone.images) == [slab]
+        for part in ("images", "linear", "clean", "raw"):
+            of_all, of_one = getattr(together, part), getattr(alone, part)
+            assert list(of_one) == ([slab] if slab in of_all else [])
+            if slab in of_all:
+                assert np.array_equal(of_one[slab], of_all[slab]), (slab, part)
+        assert alone.record["white"] == together.record["white"]
+        assert alone.record["counts"]["lumen_unseen"][slab] == (
+            together.record["counts"]["lumen_unseen"][slab]
+        )
+        # the lumen outside the slabs is that outside the slab asked for, whatever slab
+        # is computed for the white: the deep slab alone leaves the superficial bed out
+        outside = {"superficial": 0.144, "deep": 0.856}.get(slab, 0.0)
+        assert alone.record["counts"]["lumen_outside_slabs"] == pytest.approx(
+            outside, abs=0.002
+        ), slab
+    assert together.record["counts"]["lumen_outside_slabs"] == 0.0
+
+
+def test_a_vessel_far_below_every_slab_changes_no_picture(eye: Tables) -> None:
+    """The speckle of a cell is named by the number of the cell, counted from the inner
+    limiting membrane: a scene whose depth axis reaches deeper has the same pictures."""
+    nodes, segments, meta = eye
+    deep_nodes, deep_segments, _ = network([vessel((0.1, 0.0), 60.0, 30.0, 400.0, kind=VEIN)])
+    more = pd.concat(
+        [
+            segments,
+            deep_segments.assign(a=lambda t: t.a + len(nodes), b=lambda t: t.b + len(nodes)),
+        ],
+        ignore_index=True,
+    )
+    both = pd.concat([nodes, deep_nodes], ignore_index=True)
+    device = small()
+    shallow, deeper = build_scene(*eye, FLAT, device), build_scene(
+        both, more, meta, FLAT, device
+    )
+    assert deeper.grid.cells > shallow.grid.cells + 40
+
+    first, second = acquire(shallow, 9, CORE), acquire(deeper, 9, CORE)
+
+    assert digests(first) == digests(second)
+    # the vessel is in no slab, and the record of the second shot says so
+    assert first.record["counts"]["lumen_outside_slabs"] == 0.0
+    assert 0.02 < second.record["counts"]["lumen_outside_slabs"] < 0.2
+
+
+def test_no_result_depends_on_what_a_scene_keeps(scene_of_eye: Scene) -> None:
+    keeping, forgetful = scene_of_eye, scene_of_eye.without_cache()
+    for scan in (CORE, dataclasses.replace(CORE, defocus_um=7.5)):
+        assert_same_shot(acquire(keeping, 21, scan), acquire(forgetful, 21, scan))
+    assert forgetful.cached_beams == ()
+
+
+def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
+    """Scans of every width of the beam leave a scene with what was computed for two:
+    the beam of the preset and the one that came last. Counted from after the third
+    scan, the memory that is taken does not grow by a scan's worth of cells."""
+    made = build_scene(*eye, FLAT, small())
+    device = made.preset
+    assert made.cached_beams == ()
+    sharp = cells_at_a_scans(made, device.beam_fwhm_um, 0)
+    assert made.cached_beams == (device.beam_fwhm_um,)
+    # the cells of the beam of the preset are computed once and cannot be written to
+    assert cells_at_a_scans(made, beam_um(device, CORE), 0) is sharp
+    assert not sharp.signal.flags.writeable and not sharp.cells.flags.writeable
+    with pytest.raises(ValueError, match="volumes 0 and 1"):
+        cells_at_a_scans(made, device.beam_fwhm_um, 2)
+
+    of_a_width = 2 * sum(array.nbytes for array in sharp)
+    tracemalloc.start()
+    try:
+        for seed in range(30):
+            scan = dataclasses.replace(
+                draw(device, seed, 1.0, "clinic"),
+                signal=0.0,
+                background=0.0,
+                tilt=0.0,
+                vignette=0.0,
+                floaters=0,
+                blinks=0,
+                motion=0.0,
+                tails=0.0,
+                defocus_um=3.0 + 0.5 * seed if seed % 3 == 2 else 0.0,
+            )
+            acquire(made, seed, scan, ["superficial"])
+            assert len(made.cached_beams) <= 2
+            assert made.cached_beams[0] == device.beam_fwhm_um
+            if seed == 2:
+                after_three = tracemalloc.get_traced_memory()[0]
+        grown = tracemalloc.get_traced_memory()[0] - after_three
+    finally:
+        tracemalloc.stop()
+
+    assert made.cached_beams == (device.beam_fwhm_um, math.hypot(device.beam_fwhm_um, 17.5))
+    assert of_a_width > 2 * MB and grown < 0.2 * of_a_width
+
+
+def test_the_tables_and_the_scene_are_the_same_after_a_scan(eye: Tables) -> None:
+    nodes, segments, meta = eye
+    before = fingerprint(nodes, segments, meta, FLAT)
+    made = build_scene(nodes, segments, meta, FLAT, small("plex_3mm"))
+    scene_before = {name: array.copy() for name, array in arrays_of(made).items()}
+    generator = np.random.get_state()
+
+    shot = acquire(made, 5, CORE)
+    acquire(made, 6, dataclasses.replace(CORE, defocus_um=4.0))
+
+    assert fingerprint(nodes, segments, meta, FLAT) == before
+    for name, array in arrays_of(made).items():
+        assert np.array_equal(array, scene_before[name], equal_nan=True), name
+    # the generator of numpy stands where it stood
+    now = np.random.get_state()
+    assert now[0] == generator[0] and np.array_equal(now[1], generator[1])
+    assert now[2:] == generator[2:]
+    # what the record has of the network is a copy of its own
+    assert shot.record["network"] == {key: meta[key] for key in ("seed", "anat", "traits")}
+    assert shot.record["network"]["anat"] is not made.meta["anat"]
+
+
+# ----------------------------------------------------------------------------
+# the beam and the overlap law
+# ----------------------------------------------------------------------------
+def test_the_beam_of_a_scan_and_its_sigmas() -> None:
+    for device in PRESETS.values():
+        pitch_um = 1000.0 * device.field_mm / device.a_scans
+        fine_um = pitch_um / 4
+        # without defocus the beam of the preset, to the last digit
+        assert beam_um(device, CORE) == beam_um(device, QUIET) == device.beam_fwhm_um
+        defocused = beam_um(device, dataclasses.replace(CORE, defocus_um=6.0))
+        assert defocused == pytest.approx(math.sqrt(device.beam_fwhm_um**2 + 36.0))
+        across, along = beam_sigmas_px(device, defocused)
+        assert across * fine_um == pytest.approx(defocused / FWHM_PER_SIGMA)
+        # along the fast axis the beam travels a share of the pitch: a box of that length
+        travel_um = device.scan_duty * pitch_um
+        assert (along * fine_um) ** 2 == pytest.approx(
+            (across * fine_um) ** 2 + travel_um**2 / 12.0
+        )
+    still = beam_sigmas_px(preset("angiovue_3mm", scan_duty=0.0), 8.6)
+    assert still[0] == still[1] == pytest.approx(8.6 / FWHM_PER_SIGMA / (3000.0 / 304 / 4))
+
+
+@pytest.mark.parametrize("lumen_um", [5.0, 6.5, 8.0, 12.0, 20.0, 64.0])
+def test_under_the_beam_the_axis_of_a_vessel_reads_the_overlap_law(lumen_um: float) -> None:
+    """On the fine grid, with a beam that does not travel: the share of a Gaussian beam
+    over a long straight vessel under its centre is erf(r / (sigma sqrt 2)), and the
+    signal is that share through the law of the overlap."""
+    device = small(scan_duty=0.0)
+    fine_mm = 0.0025
+    depth_um = 37.5 if lumen_um < 5.0 else 32.5 + lumen_um / 2
+    # the axis on the centres of a row of fine pixels
+    tables = network([vessel((0.0, 0.5 * fine_mm), 0.0, lumen_um, depth_um)])
+    made = build_scene(*tables, FLAT, device)
+    row = int(made.grid.row(0.5 * fine_mm))
+    assert float(made.grid.row(0.5 * fine_mm)) == pytest.approx(row + 0.5)
+    middle = made.grid.side_px // 2
+
+    signal, lumen, looks = cell_under_beam(
+        made.cell(int(depth_um // 5)), beam_sigmas_px(device, 8.6), device.overlap_b
+    )
+
+    sigma_um = 8.6 / FWHM_PER_SIGMA
+    share = erf(lumen_um / 2 / (sigma_um * math.sqrt(2.0)))
+    law = share / (device.overlap_b * (1.0 - share) + share)
+    assert lumen[row, middle] == pytest.approx(share, abs=0.02)
+    assert signal[row, middle] == pytest.approx(law, abs=0.02)
+    if lumen_um == 6.5:
+        assert law == pytest.approx(0.84, abs=0.005)
+    if lumen_um == 64.0:
+        assert signal[row, middle] == pytest.approx(1.0, abs=0.01)
+    # the third map over the second: the looks of the lumen in the cell of its axis
+    assert 1.0 <= looks[row, middle] / lumen[row, middle] <= 2.0
+    assert signal.dtype == lumen.dtype == looks.dtype == np.float32
+    # and far from the vessel there is nothing
+    assert not signal[: row - 40].any() and not lumen[row + 40 :].any()
+
+
+def test_the_part_of_the_grid_that_is_filtered_changes_nothing(scene_of_eye: Scene) -> None:
+    """A cell is filtered within the reach of the filter from its lumen only. The maps are
+    those of the whole grid under the filter, to the last bit, with and without a flow
+    weight below 1."""
+    sigmas = (1.4, 1.9)
+    made = scene_of_eye
+    two_vessels = build_scene(
+        *network(
+            [vessel((0.3, 0.2), 30.0, 8.0, 52.0), vessel((0.3, 0.1), 100.0, 20.0, 60.0)]
+        ),
+        FLAT,
+        small(),
+    )
+    cells = [made.cell(11), made.cell(30), two_vessels.cell(10), two_vessels.cell(12)]
+    assert cells[0].moving is not cells[0].cover and cells[2].moving is cells[2].cover
+
+    for cell in cells:
+        signal, lumen, looks = cell_under_beam(cell, sigmas, 0.32)
+
+        cover = cell.cover.astype(np.float32) / 255.0
+        over_lumen = ndimage.gaussian_filter(cover, sigmas, mode="constant")
+        moving = ndimage.gaussian_filter(
+            cell.moving.astype(np.float32) / 255.0, sigmas, mode="constant"
+        )
+        with_looks = cover * (cell.looks.astype(np.float32) / 100.0)
+        assert over_lumen.any() and np.array_equal(lumen, over_lumen)
+        assert np.array_equal(signal, moving / (0.32 * (1.0 - over_lumen) + over_lumen))
+        assert np.array_equal(
+            looks, ndimage.gaussian_filter(with_looks, sigmas, mode="constant")
+        )
+    # a cell without lumen gives maps of nothing
+    empty = cell_under_beam(two_vessels.cell(30), sigmas, 0.32)
+    assert all(not part.any() and part.shape == two_vessels.grid.shape for part in empty)
+
+
+def test_an_a_scan_reads_the_cells_at_the_four_fine_pixels_round_its_centre(
+    scene_of_eye: Scene,
+) -> None:
+    made = scene_of_eye
+    device, grid = made.preset, made.grid
+    across, along = beam_sigmas_px(device, 8.6)
+
+    for volume, sigmas in ((0, (across, along)), (1, (along, across))):
+        sampled = cells_at_a_scans(made, 8.6, volume)
+
+        assert np.array_equal(sampled.cells, grid.k_top + np.flatnonzero(made.occupied))
+        assert sampled.signal.shape == (len(sampled.cells), 100, 100)
+        for number in (0, len(sampled.cells) // 2, len(sampled.cells) - 1):
+            fine = cell_under_beam(
+                made.cell(int(sampled.cells[number])), sigmas, device.overlap_b
+            )
+            read = []
+            for fine_map in fine:
+                of_field = fine_map[32:-32, 32:-32].astype(np.float64)
+                four = (
+                    of_field[1::4, 1::4]
+                    + of_field[2::4, 1::4]
+                    + of_field[1::4, 2::4]
+                    + of_field[2::4, 2::4]
+                )
+                read.append(four / 4.0)
+            assert sampled.signal[number] == pytest.approx(read[0], rel=1e-6, abs=1e-9)
+            assert sampled.lumen[number] == pytest.approx(read[1], rel=1e-6, abs=1e-9)
+            # the looks of the lumen under the beam; none where the beam finds next to
+            # no lumen (a millionth of itself)
+            with np.errstate(invalid="ignore", divide="ignore"):
+                looks = np.where(read[1] > 1e-6, read[2] / read[1], 0.0)
+            sure = np.abs(read[1] - 1e-6) > 1e-8
+            assert sampled.looks[number][sure] == pytest.approx(
+                looks[sure], rel=1e-5, abs=1e-7
+            )
+            assert not sampled.looks[number][read[1] < 0.99e-6].any()
+            # a cell never holds more than 2 looks of a lumen
+            assert (
+                sampled.looks[number].min() == 0.0 and sampled.looks[number].max() <= 2.00001
+            )
+
+
+def test_the_beam_travels_along_the_fast_axis_of_a_volume() -> None:
+    """A thin vessel across the fast axis of a volume is wider in what the A-scans read
+    than one along it, by the travel of the beam during an A-scan: on the fine grid by
+    the difference of the two sigmas of the beam, and at the A-scans, where the reading
+    of four fine pixels widens both alike, by the difference of their squares. With an
+    overlap constant of 1 the signal is the share of the beam over lumen."""
+    device = small(volumes=1, overlap_b=1.0, smooth_px=0.0)
+    pitch_mm, fine_um = 0.010, 2.5
+    # eight thin vessels along y and eight along x, each at another place within a pitch
+    places = [(-42.0 + 12.125 * line) * pitch_mm for line in range(8)]
+    lines = [vessel((place, 0.0), 90.0, 0.5, 32.5) for place in places]
+    lines += [vessel((0.0, place), 0.0, 0.5, 32.5) for place in places]
+    made = build_scene(*network(lines), FLAT, device)
+    across, along = beam_sigmas_px(device, device.beam_fwhm_um)
+    travel_um2 = (device.scan_duty * 1000.0 * pitch_mm) ** 2 / 12.0
+    assert (along**2 - across**2) * fine_um**2 == pytest.approx(travel_um2)
+    at_um = (np.arange(100) + 0.5 - 50.0) * 10.0
+    apart = np.all(
+        [np.abs(at_um / 10.0 - place / pitch_mm) > 5.0 for place in places], axis=0
+    )
+
+    variances = {}
+    for volume in (0, 1):
+        sampled = cells_at_a_scans(made, device.beam_fwhm_um, volume)
+        assert len(sampled.cells) == 1
+        read = sampled.signal[0].astype(np.float64)
+        assert sampled.signal[0] == pytest.approx(sampled.lumen[0], rel=1e-6)
+        profiles = {
+            "along y": read[apart].mean(axis=0),
+            "along x": read[:, apart].mean(axis=1)[::-1],
+        }
+        for line, profile in profiles.items():
+            around = [np.abs(at_um - 1000.0 * place) < 45.0 for place in places]
+            offsets = np.concatenate(
+                [at_um[near] - 1000.0 * place for near, place in zip(around, places)]
+            )
+            values = np.concatenate([profile[near] for near in around])
+            variances[volume, line] = variance_across(values, offsets)
+    # volume 0 scans fast along x and volume 1 along y
+    assert variances[0, "along y"] - variances[0, "along x"] == pytest.approx(
+        travel_um2, rel=0.05
+    )
+    assert variances[1, "along x"] - variances[1, "along y"] == pytest.approx(
+        travel_um2, rel=0.05
+    )
+    assert variances[0, "along x"] == pytest.approx(variances[1, "along y"], rel=0.01)
+
+    # on the fine grid, one vessel of each direction far from the others
+    fine_at_um = (np.arange(made.grid.side_px) + 0.5 - made.grid.side_px / 2) * fine_um
+    # fine rows between two of the vessels along x: rows are counted downward
+    between = np.abs(fine_at_um + 125.0) < 30.0
+    sigmas = {}
+    for line, sigma_px in (
+        ("across the fast axis", (across, along)),
+        ("along it", (along, across)),
+    ):
+        _, lumen, _ = cell_under_beam(made.cell(6), sigma_px, 1.0)
+        profile = lumen[between].mean(axis=0).astype(np.float64)
+        near = np.abs(fine_at_um - 1000.0 * places[3]) < 40.0
+        sigmas[line] = math.sqrt(variance_across(profile[near], fine_at_um[near]))
+    wider_by = sigmas["across the fast axis"] - sigmas["along it"]
+    assert wider_by == pytest.approx((along - across) * fine_um, rel=0.05)
+    assert 0.7 < wider_by < 0.8
+
+
+def test_a_scan_out_of_focus_has_a_wider_beam() -> None:
+    """The defocus of a scan is added in quadrature to the beam of the preset: in the
+    noise-free picture a thin vessel is wider by the difference of the squares of the
+    two beams, and dimmer."""
+    device = small(volumes=1, overlap_b=1.0, smooth_px=0.0, scan_duty=0.0)
+    places = [(-42.0 + 12.125 * line) * 0.010 for line in range(8)]
+    made = build_scene(
+        *network([vessel((0.0, place), 0.0, 0.5, 32.5) for place in places]), FLAT, device
+    )
+    at_um = (np.arange(100) + 0.5 - 50.0) * 10.0
+
+    variances, peaks = [], []
+    for defocus_um in (0.0, 10.0):
+        scan = dataclasses.replace(QUIET, defocus_um=defocus_um)
+        shot = acquire(made, 0, scan, ["superficial"])
+        assert shot.record["beam_um"] == math.hypot(8.6, defocus_um)
+        profile = shot.clean["superficial"].astype(np.float64).mean(axis=1)[::-1]
+        around = [np.abs(at_um - 1000.0 * place) < 45.0 for place in places]
+        offsets = np.concatenate(
+            [at_um[near] - 1000.0 * place for near, place in zip(around, places)]
+        )
+        variances.append(
+            variance_across(np.concatenate([profile[near] for near in around]), offsets)
+        )
+        peaks.append(float(profile.max()))
+
+    assert variances[1] - variances[0] == pytest.approx(10.0**2 / FWHM_PER_SIGMA**2, rel=0.05)
+    assert peaks[1] < 0.75 * peaks[0]
+    assert made.cached_beams == (8.6, math.hypot(8.6, 10.0))
+
+
+# ----------------------------------------------------------------------------
+# flow
+# ----------------------------------------------------------------------------
+def test_blood_at_rest_gives_no_signal_and_slow_blood_its_share() -> None:
+    """Vessels of one lumen whose red cells move at no speed, at 0.1, 0.3 and 1 mm/s,
+    over the same vessel without a speed, scanned as an AngioVue scans: the response to
+    flow of the bench."""
+    device = small()
+    target = om.BENCH["B8"]
+    speeds = [math.nan, *(float(speed) for speed in target.published)]
+
+    def render(
+        nodes: pd.DataFrame, segments: pd.DataFrame, meta: dict[str, Any], seed: int
+    ) -> dict[str, np.ndarray]:
+        shot = acquire(
+            build_scene(nodes, segments, meta, FLAT, device), seed, QUIET, ["superficial"]
+        )
+        return {"picture": shot.images["superficial"], "linear": shot.linear["superficial"]}
+
+    rows = om.vessel_tables(
+        render, [20.0] * len(speeds), 1.0, speeds=speeds, readings=("linear",)
+    )
+    response = om.brightness_relative_to_no_speed(rows["linear"])
+
+    assert response[0] == 1.0 and response[1] == 0.0
+    assert response[2] == pytest.approx(0.54, abs=0.01)
+    for found, speed in zip(response[1:], target.published, strict=True):
+        assert target.near(found, speed), speed
+    # the vessel without a speed has its full signal: nearly that of the wide vessel
+    # beside it, whose peak the smoothing of the picture does not reach
+    assert 0.85 < rows["linear"][0]["peak_over_plateau"] < 1.0
+
+
+# ----------------------------------------------------------------------------
+# the looks that an A-scan sees
+# ----------------------------------------------------------------------------
+def test_an_a_scan_sees_the_first_looks_of_blood() -> None:
+    """By hand, at five A-scans under the same column of four cells."""
+    lumen = np.array([1.0, 1.0, 0.5, 0.0, 1.0])
+    looks = np.array([1.5, 1.5, 2.0, 0.0, 0.004], dtype=np.float32)
+    above = np.array([0.0, 7.0, 7.5, 3.0, 7.999])
+
+    seen = looks_seen(lumen, looks, above, 8.0)
+
+    # all of them; the 1 that is left of 8; half of the lumen's 2, because half of the
+    # looks of blood under the beam are left; nothing without lumen; a quarter of the
+    # looks of a thin lumen right at the limit
+    assert seen == pytest.approx([1.5, 1.0, 1.0, 0.0, 0.001], abs=1e-6)
+    assert not looks_seen(lumen, looks, np.full(5, 8.0), 8.0).any()
+    assert not looks_seen(lumen, looks, np.full(5, 11.0), 8.0).any()
+    # without a limit every look is seen, however much blood lies above
+    assert np.array_equal(looks_seen(lumen, looks, np.full(5, 1e6), math.inf), looks)
+    assert np.array_equal(looks_seen(lumen, looks, np.zeros(5), 1e9), looks)
+
+
+def test_the_largest_of_some_looks() -> None:
+    rng = np.random.default_rng(31)
+    normals = rng.standard_normal(200_000)
+    sd = math.sqrt(math.log(1.0 + 0.45 * 0.45))
+
+    # one look is a log-normal number of mean 1 with the speckle of the device
+    one = largest_look(normals, np.ones(200_000), 0.45)
+    assert np.array_equal(one, np.exp(sd * normals - 0.5 * sd * sd))
+    assert one.mean() == pytest.approx(1.0, abs=0.004)
+    assert one.std() == pytest.approx(0.45, abs=0.01)
+    # of several looks the largest: against the looks themselves, and against the
+    # expected largest by which a picture is scaled
+    drawn = np.exp(sd * rng.standard_normal((200_000, 8)) - 0.5 * sd * sd).max(axis=1)
+    eight = largest_look(normals, np.full(200_000, 8.0), 0.45)
+    assert np.sort(eight)[2000:-2000:2000] == pytest.approx(
+        np.sort(drawn)[2000:-2000:2000], rel=0.03
+    )
+    for looks in (0.4, 2.3, 8.0, 21.0):
+        largest = largest_look(normals, np.full(200_000, looks), 0.45)
+        assert largest.mean() == pytest.approx(looks_gain(0.45, looks), rel=0.005), looks
+    # more looks never give less, a fraction of a look gives less than one, and a look
+    # that is next to none gives next to nothing
+    some = largest_look(
+        normals[:9], np.array([0.0, 1e-12, 0.3, 1.0, 1.0 + 1e-9, 2.3, 8.0, 50.0, 1e4]), 0.45
+    )
+    assert (
+        some[1] < 1e-6
+        and (np.diff(largest_look(np.zeros(9), np.arange(1.0, 10.0), 0.45)) > 0).all()
+    )
+    assert largest_look(normals[:3], np.array([0.3, 1.0, 5.0]), 0.0).tolist() == [
+        1.0,
+        1.0,
+        1.0,
+    ]
+    # where it would warn or raise, the largest look of a normal number far out is finite
+    far = largest_look(np.array([-40.0, -9.0, 9.0, 40.0]), np.full(4, 2.3), 0.45)
+    assert np.isfinite(far).all() and (np.diff(far) >= 0).all()
+
+
+@pytest.mark.parametrize("volume", [0, 1])
+def test_the_speckle_of_a_cell_is_a_series_along_the_fast_axis(volume: int) -> None:
+    """In a cell with one look the speckle of neighbouring A-scans is correlated along
+    the fast axis of the volume, by ``speckle_corr``, and not along the slow one."""
+    corr = PRESETS["angiovue_3mm"].speckle_corr
+    shape = (304, 304)
+    fast, slow = (1, 0) if volume == 0 else (0, 1)
+
+    normals = speckle_normals(5, "speckle", volume, 6, shape, corr)
+
+    def of_neighbours(values: np.ndarray, axis: int) -> float:
+        centred = values - values.mean()
+        first, second = np.delete(centred, -1, axis=axis), np.delete(centred, 0, axis=axis)
+        return float((first * second).mean() / centred.var())
+
+    assert normals.mean() == pytest.approx(0.0, abs=0.02)
+    assert normals.std() == pytest.approx(1.0, abs=0.02)
+    assert of_neighbours(normals, fast) == pytest.approx(corr, abs=0.03)
+    assert of_neighbours(normals, slow) == pytest.approx(0.0, abs=0.03)
+    # the series is stationary from its first number on
+    first, last = np.take(normals, 0, axis=fast), np.take(normals, -1, axis=fast)
+    assert first.std() == pytest.approx(last.std(), abs=0.15)
+    # and so is the speckle that is made of it
+    speckle = largest_look(normals, np.ones(shape), 0.45)
+    assert of_neighbours(speckle, fast) == pytest.approx(corr, abs=0.03)
+    assert of_neighbours(speckle, slow) == pytest.approx(0.0, abs=0.03)
+    # the rule a second time: the numbers of the generator of the cell, in the rows and
+    # columns of a picture, each with a share of the one before it along the fast axis
+    drawn = np.random.default_rng(
+        np.random.SeedSequence([5, STREAMS["speckle"], volume, 6 + CELL_KEY])
+    ).standard_normal(shape)
+    along = np.moveaxis(drawn, fast, 0).copy()
+    for number in range(1, shape[0]):
+        along[number] = corr * along[number - 1] + math.sqrt(1.0 - corr**2) * along[number]
+    assert normals == pytest.approx(np.moveaxis(along, 0, fast), abs=1e-12)
+    # without a correlation they are the numbers of the generator themselves
+    assert np.array_equal(speckle_normals(5, "speckle", volume, 6, shape, 0.0), drawn)
+    # every cell, every volume, every stream and every seed has numbers of its own
+    others = [
+        (5, "speckle", volume, 7),
+        (5, "speckle", 1 - volume, 6),
+        (5, "tail", volume, 6),
+        (6, "speckle", volume, 6),
+    ]
+    for other in others:
+        assert (
+            abs(
+                np.corrcoef(normals.ravel(), speckle_normals(*other, shape, corr).ravel())[
+                    0, 1
+                ]
+            )
+            < 0.02
+        )
+    # a cell above the inner limiting membrane has a number below 0, and a key all the same
+    assert speckle_normals(5, "speckle", volume, -11, (4, 4), corr).shape == (4, 4)
+
+
+def test_speckle_that_is_correlated_in_depth() -> None:
+    shape, depth_um = (200, 200), 18.0
+    sigma_cells = depth_um / FWHM_PER_SIGMA / 5.0
+    reach = int(4.0 * sigma_cells + 0.5)
+    weights = np.exp(-0.5 * (np.arange(-reach, reach + 1) / sigma_cells) ** 2)
+    weights /= math.sqrt((weights**2).sum())
+
+    of_cells = [
+        speckle_normals(8, "speckle", 0, cell, shape, 0.15, depth_um) for cell in (4, 5, 9)
+    ]
+
+    # a Gaussian mean of the series of the cells about a cell, by their absolute numbers
+    by_hand = sum(
+        weight * speckle_normals(8, "speckle", 0, 4 + away, shape, 0.15)
+        for away, weight in zip(range(-reach, reach + 1), weights)
+    )
+    assert reach == 6 and of_cells[0] == pytest.approx(by_hand, abs=1e-12)
+    # standard normal again, with the series along the fast axis, and alike in cells
+    # that lie near each other
+    for normals in of_cells:
+        assert normals.std() == pytest.approx(1.0, abs=0.02)
+        assert np.corrcoef(normals[:, 1:].ravel(), normals[:, :-1].ravel())[
+            0, 1
+        ] == pytest.approx(0.15, abs=0.03)
+    neighbours = float(np.corrcoef(of_cells[0].ravel(), of_cells[1].ravel())[0, 1])
+    assert neighbours == pytest.approx(float((weights[1:] * weights[:-1]).sum()), abs=0.01)
+    assert (
+        neighbours
+        > 0.85
+        > 0.3
+        > abs(np.corrcoef(of_cells[0].ravel(), of_cells[2].ravel())[0, 1])
+    )
+    # a correlation over less than a cell is none
+    alone = speckle_normals(8, "speckle", 0, 4, shape, 0.15)
+    assert np.array_equal(speckle_normals(8, "speckle", 0, 4, shape, 0.15, 1.0), alone)
+
+
+# ----------------------------------------------------------------------------
+# projection
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("depth_um", [0.0, 18.0])
+def test_a_volume_is_projected_by_the_rule(eye: Tables, depth_um: float) -> None:
+    """The rule a second time, cell by cell from the top, on the little eye."""
+    made = build_scene(*eye, FLAT, small(speckle_depth_um=depth_um))
+    device = made.preset
+    slabs = list(device.slabs)
+
+    for volume in (0, 1):
+        sampled = cells_at_a_scans(made, 8.6, volume)
+        found = project(made, sampled, 13, volume, 0.45, slabs)
+
+        above = np.zeros((100, 100))
+        flow, clean, looks = (
+            {slab: np.zeros((100, 100)) for slab in slabs} for _ in range(3)
+        )
+        for number, k in enumerate(sampled.cells):
+            blood = sampled.lumen[number].astype(np.float64) * sampled.looks[number]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                left = np.where(blood > 0, np.clip((8.0 - above) / blood, 0.0, 1.0), 0.0)
+            seen = sampled.looks[number] * left
+            above += blood
+            normals = speckle_normals(
+                13, "speckle", volume, int(k), (100, 100), 0.15, depth_um
+            )
+            speckled = sampled.signal[number] * largest_look(normals, seen, 0.45)
+            centre_um = 5.0 * k + 2.5
+            for slab in slabs:
+                record = made.slabs[slab]
+                from_top = device.slabs[slab].top[0] == "ILM"
+                inside = (centre_um < record.bottom_um) & (
+                    from_top | (centre_um >= record.top_um)
+                )
+                picked = inside & (seen > 0)
+                flow[slab] = np.maximum(flow[slab], np.where(picked, speckled, 0.0))
+                clean[slab] = np.maximum(
+                    clean[slab], np.where(picked, sampled.signal[number], 0.0)
+                )
+                looks[slab] += np.where(picked, seen, 0.0)
+        for slab in slabs:
+            assert found.flow[slab].max() > 1.0
+            assert found.flow[slab] == pytest.approx(flow[slab], rel=1e-12, abs=1e-15), slab
+            assert found.clean[slab] == pytest.approx(clean[slab], rel=1e-12, abs=1e-15), slab
+            assert found.looks[slab] == pytest.approx(np.minimum(looks[slab], 8.0), abs=1e-9)
+            # without speckle the flow is the noise-free signal itself
+            assert np.array_equal(
+                project(made, sampled, 13, volume, 0.0, [slab]).flow[slab], found.clean[slab]
+            )
+    # the slab of both holds what the two hold, and no more looks than an A-scan sees
+    assert np.array_equal(
+        found.clean["all"], np.maximum(found.clean["superficial"], found.clean["deep"])
+    )
+    assert found.looks["all"].max() <= 8.0 and found.looks["superficial"].max() > 7.9
+    # the stream of a second speckle gives another flow under the same looks
+    second = project(made, sampled, 13, 1, 0.45, ["all"], stream="tail")
+    assert np.array_equal(second.clean["all"], found.clean["all"])
+    assert not np.array_equal(second.flow["all"], found.flow["all"])
+    # a slab that is named twice is one slab: its looks and its lumen are counted once
+    twice = project(made, sampled, 13, 1, 0.45, ["deep", "all", "deep"])
+    assert list(twice.flow) == list(twice.looks) == ["deep", "all"]
+    assert 0 < found.looks["deep"].max() < 8.0
+    assert np.array_equal(twice.looks["deep"], found.looks["deep"])
+    assert twice.lumen["deep"] == found.lumen["deep"] > 0
+    assert twice.unseen["all"] == found.unseen["all"] > 0
+
+
+def test_the_volumes_of_a_scan_are_merged_by_their_mean_and_smoothed() -> None:
+    rng = np.random.default_rng(3)
+    first, second = rng.random((2, 40, 50))
+
+    assert merged([first], 0.0) == pytest.approx(first, abs=1e-15)
+    assert merged([first, second], 0.0) == pytest.approx((first + second) / 2, abs=1e-15)
+    smoothed = merged([first, second], 0.5)
+    by_hand = ndimage.gaussian_filter((first + second) / 2, 0.5, mode="nearest")
+    assert smoothed == pytest.approx(by_hand, abs=1e-15)
+    # the value at the edge is repeated: a level map stays level
+    assert merged([np.full((9, 9), 0.7)] * 2, 0.8) == pytest.approx(np.full((9, 9), 0.7))
+    # and the smoothing keeps what there is
+    assert smoothed.mean() == pytest.approx((first.mean() + second.mean()) / 2, rel=0.01)
+
+
+@pytest.fixture(scope="module")
+def wide_vessels() -> tuple[Scene, list[int], list[float]]:
+    """Fifteen level vessels of 40, 60 and 100 um for the pattern of an AngioVue at 3
+    mm, the top of each lumen 6 to 10 um under the inner limiting membrane: the scene,
+    the rows of the picture on which their axes lie, and their lumens."""
+    device = PRESETS["angiovue_3mm"]
+    rows_for = {40.0: 14, 60.0: 16, 100.0: 22}
+    lumens, depths, rows, row = [], [], [], 4
+    for lumen, room in rows_for.items():
+        for top in (6.0, 7.0, 8.0, 9.0, 10.0):
+            lumens.append(lumen)
+            depths.append(top + lumen / 2)
+            rows.append(row + room // 2)
+            row += room
+    made = build_scene(*level_vessels(device, lumens, depths, rows), FLAT, device)
+    return made, rows, lumens
+
+
+def test_a_wide_vessel_reads_the_unit_of_its_picture(
+    wide_vessels: tuple[Scene, list[int], list[float]],
+) -> None:
+    """Along its axis a vessel with more looks than an A-scan sees reads one V on
+    average, whatever its calibre and wherever it lies in the raster of cells."""
+    made, rows, _ = wide_vessels
+    along_axes = np.zeros(len(rows))
+
+    for seed in range(1, 5):
+        shot = acquire(made, seed, CORE, ["superficial"])
+        along_axes += shot.linear["superficial"][rows, 20:-20].mean(axis=1) / 4
+
+    assert (
+        shot.record["plateau_gain"]
+        == plateau_gain(made.preset)
+        == pytest.approx(1.741, abs=0.001)
+    )
+    assert along_axes == pytest.approx(np.ones(len(rows)), abs=0.02)
+    assert along_axes.mean() == pytest.approx(1.0, abs=0.005)
+
+
+def test_without_a_limit_a_vessel_reads_the_largest_of_all_its_looks(
+    wide_vessels: tuple[Scene, list[int], list[float]],
+) -> None:
+    """Under its axis a lumen has a look and one more for every 5 um of its height."""
+    made, rows, lumens = wide_vessels
+    device = made.preset
+    samples = [cells_at_a_scans(made, device.beam_fwhm_um, volume) for volume in (0, 1)]
+    along_axes = np.zeros(len(rows))
+
+    for seed in range(1, 5):
+        volumes = [
+            project(made, samples[volume], seed, volume, 0.45, ["all"], looks_max=math.inf)
+            for volume in (0, 1)
+        ]
+        flow = merged([volume.flow["all"] for volume in volumes], device.smooth_px)
+        along_axes += flow[rows, 20:-20].mean(axis=1) / 4
+
+    expected = [looks_gain(0.45, 1.0 + lumen / 5.0) for lumen in lumens]
+    assert along_axes == pytest.approx(expected, rel=0.03)
+    assert expected[0] > 1.74 and along_axes[-1] > 1.1 * along_axes[0]
+    # every look was seen: as many as the lumen has, and more than an A-scan sees
+    assert volumes[0].looks["all"][rows[-1], 150] == pytest.approx(21.0, abs=1.5)
+    assert volumes[0].unseen["all"] == 0.0
+
+
+def test_the_speckle_setting_changes_the_grain_and_not_the_plateau(
+    wide_vessels: tuple[Scene, list[int], list[float]],
+) -> None:
+    """A picture is in units of V of its own scan: more speckle makes its wide vessels
+    grainier and leaves them as bright."""
+    made, rows, _ = wide_vessels
+    level, grain = {}, {}
+
+    for setting in (0.8, 1.25):
+        scan = dataclasses.replace(CORE, speckle=setting)
+        lines = np.stack(
+            [
+                acquire(made, seed, scan, ["superficial"]).linear["superficial"][rows, 20:-20]
+                for seed in (1, 2, 3, 4)
+            ]
+        )
+        level[setting] = lines.mean(axis=(0, 2))
+        grain[setting] = float((lines.std(axis=2) / lines.mean(axis=2)).mean())
+
+    assert level[0.8] == pytest.approx(np.ones(len(rows)), abs=0.02)
+    assert level[1.25] == pytest.approx(np.ones(len(rows)), abs=0.02)
+    assert grain[1.25] > 1.4 * grain[0.8] > 0.1
+
+
+def test_two_seeds_give_speckle_that_has_nothing_in_common(
+    wide_vessels: tuple[Scene, list[int], list[float]],
+) -> None:
+    made, rows, _ = wide_vessels
+    on_a_vessel = (slice(rows[-1] - 4, rows[-1] + 5), slice(20, -20))
+    pictures = [
+        acquire(made, seed, CORE, ["superficial"]).linear["superficial"][on_a_vessel].ravel()
+        for seed in (5, 6, 2**64 + 5)
+    ]
+
+    assert pictures[0].size >= 2000 and min(picture.min() for picture in pictures) > 0.4
+    for first, second in ((0, 1), (0, 2), (1, 2)):
+        assert abs(np.corrcoef(pictures[first], pictures[second])[0, 1]) < 0.08
+
+
+def test_the_brightness_of_a_capillary_does_not_step_with_its_depth() -> None:
+    """Twenty parallel capillaries of 6.5 um at depths of 60 to 64.75 um, a quarter of
+    a um apart: the looks of a lumen go by its height, shared out over the cells that
+    it touches, so the mean along a capillary does not depend on where its lumen lies
+    in the raster of cells (with one whole look for every touched cell the greatest
+    mean is 1.12 times the least)."""
+    device = PRESETS["angiovue_3mm"]
+    depths = [60.0 + 0.25 * step for step in range(20)]
+    rows = [20 + 13 * number for number in range(20)]
+    tables = level_vessels(device, [6.5] * 20, depths, rows, kind=CAPILLARY)
+    made = build_scene(*tables, FLAT, device)
+    along_axes = np.zeros(20)
+
+    for seed in range(1, 9):
+        shot = acquire(made, seed, CORE, ["superficial"])
+        along_axes += shot.linear["superficial"][rows, 20:-20].mean(axis=1) / 8
+
+    assert along_axes.max() / along_axes.min() < 1.06
+    assert 0.44 < along_axes.min() and along_axes.max() < 0.48
+
+
+# ----------------------------------------------------------------------------
+# vessels and slabs
+# ----------------------------------------------------------------------------
+def test_a_vessel_whose_lumen_reaches_two_slabs_is_in_both_pictures() -> None:
+    """A vessel of 20 um whose axis lies 100 um deep, 2 um above the bound between the
+    superficial and the deep slab of a flat retina."""
+    device = small()
+    made = build_scene(*level_vessels(device, [20.0], [100.0], [50], kind=VEIN), FLAT, device)
+
+    shot = acquire(made, 1, QUIET)
+
+    assert (
+        made.slabs["superficial"].bottom_um[0, 0] == made.slabs["deep"].top_um[0, 0] == 102.0
+    )
+    for slab in ("superficial", "deep", "all"):
+        assert shot.clean[slab][50, 20:-20].min() > 0.8, slab
+        assert shot.clean[slab][35].max() == 0.0
+        assert shot.record["counts"]["lumen_unseen"][slab] == 0.0
+    # every cell of its lumen is in one of the two, and all are in the slab of both
+    assert shot.record["counts"]["lumen_outside_slabs"] == 0.0
+    both = np.maximum(shot.clean["superficial"], shot.clean["deep"])
+    assert (shot.clean["all"] >= both - 1e-6).all() and shot.clean["all"].max() < 1.0
+
+
+@pytest.fixture(scope="module")
+def under_a_trunk() -> Scene:
+    """A level vessel of 80 um whose top lies 6 um under the inner limiting membrane,
+    a capillary 150 um deep right under its axis, and another capillary at that depth
+    with nothing above it. The preset has a slab more: ``below``, which begins 50 um
+    under the membrane."""
+    rules = PRESETS["angiovue_3mm"].slabs
+    below = SlabRule(top=("NFL_GCL", 20.0), bottom=("OPL_ONL", 9.0), removal=False, gain=1.0)
+    device = small(slabs={**rules, "below": below})
+    tables = level_vessels(device, [80.0, 6.5, 6.5], [46.0, 150.0, 150.0], [35, 35, 80])
+    return build_scene(*tables, FLAT, device)
+
+
+def test_a_slab_under_the_looks_that_are_seen_shows_nothing_of_a_trunk(
+    under_a_trunk: Scene,
+) -> None:
+    made = under_a_trunk
+    assert made.slabs["below"].top_um[0, 0] == 50.0
+
+    quiet = acquire(made, 1, QUIET)
+    speckled = [acquire(made, seed, CORE) for seed in (1, 2)]
+
+    # the lumen of the trunk reaches from 6 to 86 um and is in the lumen of both slabs
+    assert made.slabs["below"].lumen[4 * 35 + 2, 200] == 255
+    assert made.slabs["superficial"].lumen[4 * 35 + 2, 200] == 255
+    # an A-scan sees its first 8 looks, which lie above 50 um: over its axis the
+    # superficial picture reads one V, and the slab below reads nothing
+    over_axis = (35, slice(20, -20))
+    assert quiet.clean["superficial"][over_axis].min() > 0.99
+    assert np.mean(
+        [shot.linear["superficial"][over_axis].mean() for shot in speckled]
+    ) == pytest.approx(1.0, abs=0.04)
+    for shot in (quiet, *speckled):
+        assert shot.linear["below"][over_axis].max() < 0.02
+        assert shot.linear["deep"][over_axis].max() < 0.02
+    # beside the axis, where the lumen is less high, the slab below sees its lower part
+    assert quiet.clean["below"][35 - 3, 50] > 0.3
+    # the capillary under the trunk is in no picture; the one beside it is in the
+    # pictures of the slabs that hold it
+    for slab in ("deep", "all", "below"):
+        assert quiet.clean[slab][80, 20:-20].min() > 0.5, slab
+    assert quiet.clean["deep"][35, 20:-20].max() < 0.02
+    assert quiet.clean["all"][35, 20:-20].min() > 0.99
+    without = level_vessels(made.preset, [80.0, 6.5], [46.0, 150.0], [35, 80])
+    trunk_alone = acquire(build_scene(*without, FLAT, made.preset), 1, QUIET)
+    for slab in made.preset.slabs:
+        assert np.array_equal(trunk_alone.clean[slab], quiet.clean[slab]), slab
+
+
+def test_the_record_counts_the_lumen_that_no_slab_holds_and_that_no_a_scan_sees(
+    under_a_trunk: Scene,
+) -> None:
+    made = under_a_trunk
+    grid = made.grid
+    # the lumen under the beam, cell by cell: what the cells of the scene hold of it
+    by_cell = {
+        int(k): float(made.cell(int(k)).cover[32:-32, 32:-32].sum(dtype=np.float64))
+        for k in grid.k_top + np.flatnonzero(made.occupied)
+    }
+    total = sum(by_cell.values())
+    above_102 = sum(amount for k, amount in by_cell.items() if 5 * k + 2.5 < 102.0)
+
+    whole = acquire(made, 1, QUIET, ["superficial", "deep"])
+    upper = acquire(made, 1, QUIET, ["superficial"])
+    lower = acquire(made, 1, QUIET, ["deep"])
+
+    # the two slabs hold every lumen; the superficial one alone leaves the two
+    # capillaries out, and the deep one alone the trunk
+    assert whole.record["counts"]["lumen_outside_slabs"] == 0.0
+    # (the record counts the lumen as the A-scans find it under the beam, which for a
+    # capillary along a row of the pattern is up to a tenth more than its share)
+    assert upper.record["counts"]["lumen_outside_slabs"] == pytest.approx(
+        1 - above_102 / total, rel=0.1
+    )
+    assert lower.record["counts"]["lumen_outside_slabs"] == pytest.approx(
+        above_102 / total, rel=0.01
+    )
+    assert 0.015 < upper.record["counts"]["lumen_outside_slabs"] < 0.1
+    # of the trunk the lower part is not seen: under its axis 8 of 17 looks are
+    unseen = whole.record["counts"]["lumen_unseen"]
+    assert 0.3 < unseen["superficial"] < 0.55
+    # and of the deep slab the capillary under the trunk, one of two alike
+    assert unseen["deep"] == pytest.approx(0.5, abs=0.02)
+    assert whole.record["counts"]["lumen_fraction"] == {
+        slab: made.counts["lumen_fraction"][slab] for slab in ("superficial", "deep")
+    }
+    assert (
+        whole.record["counts"]["segments_without_speed"]
+        == made.counts["segments_without_speed"]
+    )
+    assert whole.record["counts"]["segments_with_speed_0"] == 0
+
+
+def test_a_vessel_above_the_inner_surface_is_in_the_superficial_picture() -> None:
+    """A vessel 40 um above the inner limiting membrane of the layer model and one 400
+    um below it are both inside the depth axis; the first is in the superficial
+    picture, the second in none."""
+    device = small()
+    tables = level_vessels(device, [20.0, 20.0], [-40.0, 400.0], [30, 70])
+    made = build_scene(*tables, FLAT, device)
+    assert made.grid.k_top <= -10 and made.grid.k_bottom >= 82
+
+    quiet, speckled = acquire(made, 3, QUIET), acquire(made, 3, CORE)
+
+    assert quiet.clean["superficial"][30, 20:-20].min() > 0.85
+    assert quiet.clean["all"][30, 20:-20].min() > 0.85
+    assert speckled.images["superficial"][30, 20:-20].min() > 40
+    for slab in made.preset.slabs:
+        assert quiet.clean[slab][70].max() == 0.0 and speckled.images[slab][70].max() == 0
+    assert quiet.record["counts"]["lumen_outside_slabs"] == pytest.approx(0.5, abs=0.01)
+
+
+# ----------------------------------------------------------------------------
+# the quiet scan and the display
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
+def test_the_quiet_scan_shows_the_noise_free_signal(few: Tables, name: str) -> None:
+    made = build_scene(*few, FLAT, small(name))
+    device, display = made.preset, made.preset.display
+    across, along = beam_sigmas_px(device, device.beam_fwhm_um)
+
+    shot = acquire(made, 1, QUIET)
+
+    assert shot.record["plateau_gain"] == 1.0
+    # black wherever no lumen is within the reach of the beam and of the smoothing: four
+    # sigmas of the beam along its wider axis, four of the smoothing, and a pixel
+    reach_um = (
+        4.0 * along * made.grid.fine_um + (4.0 * device.smooth_px + 1.0) * made.grid.pitch_um
+    )
+    far = um_from_lumen(made) > reach_um
+    assert 0.3 < far.mean() < 0.9
+    for slab, rule in device.slabs.items():
+        assert not shot.images[slab][far].any() and not shot.linear[slab][far].any(), slab
+        # before the display the picture is the noise-free signal times the gain of the slab
+        assert shot.linear[slab] == pytest.approx(
+            rule.gain * shot.clean[slab], rel=1e-6, abs=1e-9
+        )
+        # and the picture is its display, with nothing taken away by the software
+        of_levels = np.clip(shot.linear[slab].astype(np.float64) / display.white, 0.0, 1.0)
+        if display.levels < 256:
+            of_levels = np.round(of_levels * (display.levels - 1)) / (display.levels - 1)
+        by_hand = np.round(255.0 * of_levels).astype(np.uint8)
+        assert_greys_alike(shot.images[slab], by_hand, display.levels)
+    # the vessels are where the network has them: the capillary and the artery in the
+    # superficial slab, and the vein, whose lumen lies 128 to 172 um deep, in the deep
+    # slab of an AngioVue (from 102 um) and in both slabs of a PLEX Elite (cut at 140 um)
+    assert shot.clean["superficial"].max() == pytest.approx(1.0, abs=0.01)
+    assert shot.clean["deep"][15:20, 5:40].max() > 0.9
+    of_vein = float(shot.clean["superficial"][15:20, 5:40].max())
+    assert of_vein < 0.01 if name == "angiovue_3mm" else of_vein > 0.9
+    assert shot.images["superficial"].max() > 150 and not shot.raw.keys() - {"deep"}
+
+
+def test_the_display_is_monotone_and_has_the_grey_levels_of_the_device() -> None:
+    levels_v = np.linspace(-0.2, 1.6, 2001)
+
+    for device in PRESETS.values():
+        display = device.display
+        white = 1.3 if display.white_percentile is not None else display.white
+        grey = grey_levels(levels_v, display.black, white, display.gamma, display.levels)
+
+        assert grey.dtype == np.uint8 and (np.diff(grey.astype(int)) >= 0).all()
+        assert grey[0] == 0 and grey[-1] == 255
+        assert len(np.unique(grey)) == min(display.levels, 256)
+        assert grey[levels_v <= display.black].max() == 0
+        assert grey[levels_v >= white].min() == 255
+    # a straight curve from black to white, cut to equal steps of grey
+    quarters = np.array([0.0, 0.25, 0.5, 0.75, 1.0])
+    assert grey_levels(quarters, 0.0, 1.0).tolist() == [0, 64, 128, 191, 255]
+    assert grey_levels(0.5 + quarters, 0.5, 1.5).tolist() == [0, 64, 128, 191, 255]
+    fifths = np.array([0.0, 0.2, 0.3, 0.6, 0.8, 1.0])
+    assert grey_levels(fifths, 0.0, 1.0, levels=3).tolist() == [0, 0, 128, 128, 255, 255]
+    # a gamma bends it
+    assert grey_levels(np.array([0.25]), 0.0, 1.0, gamma=0.5).tolist() == [128]
+    assert grey_levels(np.array([0.5]), 0.0, 1.0, gamma=2.0).tolist() == [64]
+    # a white that is not above the black leaves no range
+    assert grey_levels(np.array([0.0, 0.2, 0.5]), 0.2, 0.2).tolist() == [0, 0, 255]
+
+
+def test_the_picture_of_an_angiovue_has_its_grey_levels(scene_of_eye: Scene) -> None:
+    shot = acquire(scene_of_eye, 3, CORE)
+
+    for slab, picture in shot.images.items():
+        steps = np.unique(picture)
+        assert 40 < len(steps) <= 84
+        assert set(steps.tolist()) <= {
+            int(round(255.0 * level / 83.0)) for level in range(84)
+        }
+        # the picture rises with what stood before the display
+        order = np.argsort(shot.linear[slab], axis=None)
+        assert (np.diff(picture.ravel()[order].astype(int)) >= 0).all()
+    assert shot.record["white"] == 1.30
+
+
+def test_export_pixels_gives_the_shape_of_the_pictures(few: Tables) -> None:
+    as_scanned = acquire(build_scene(*few, FLAT, small()), 2, CORE)
+    larger = acquire(build_scene(*few, FLAT, small(export_pixels=250)), 2, CORE)
+
+    for slab in as_scanned.images:
+        for part in ("images", "linear", "clean"):
+            enlarged, scanned = getattr(larger, part)[slab], getattr(as_scanned, part)[slab]
+            assert enlarged.shape == (250, 250) and enlarged.dtype == scanned.dtype
+            # the same picture on another grid
+            assert enlarged.mean() == pytest.approx(scanned.mean(), rel=0.02)
+            again = ndimage.zoom(
+                enlarged.astype(np.float64), 0.4, order=1, grid_mode=True, mode="nearest"
+            )
+            assert np.corrcoef(again.ravel(), scanned.ravel())[0, 1] > 0.97
+    assert larger.raw["deep"].shape == (250, 250)
+    # enlarged smoothly, not by repeating pixels: neighbours on a vessel are not alike
+    on_vessels = larger.clean["superficial"][:, 1:] > 0.3
+    steps = np.diff(larger.linear["superficial"], axis=1)[on_vessels]
+    assert on_vessels.sum() > 2000 and (steps != 0).mean() > 0.95
+    # the record has its maps on the grid of the A-scans
+    assert larger.record["rise"].shape == (100, 100)
+
+
+def test_the_gain_of_a_slab_scales_its_flow(few: Tables) -> None:
+    rules = PRESETS["angiovue_3mm"].slabs
+    assert [rule.gain for rule in rules.values()] == [1.0, 1.25, 1.05]
+    doubled = {
+        name: dataclasses.replace(rule, gain=2.0 * rule.gain) for name, rule in rules.items()
+    }
+    without = {name: dataclasses.replace(rule, gain=0.0) for name, rule in rules.items()}
+
+    shots = {
+        gain: acquire(build_scene(*few, FLAT, small(slabs=slabs)), 8, CORE)
+        for gain, slabs in ((1.0, rules), (2.0, doubled), (0.0, without))
+    }
+
+    for slab, rule in rules.items():
+        assert shots[1.0].linear[slab].max() > 0.5
+        assert shots[2.0].linear[slab] == pytest.approx(
+            2.0 * shots[1.0].linear[slab], rel=1e-6
+        )
+        assert not shots[0.0].linear[slab].any() and not shots[0.0].images[slab].any()
+        # the noise-free signal has no gain
+        assert np.array_equal(shots[2.0].clean[slab], shots[1.0].clean[slab])
+    # of the same vessels, the slab of both shows 1.05 times what the superficial slab
+    # shows, where the deep slab holds nothing
+    upper = shots[1.0].clean["deep"] == 0.0
+    assert shots[1.0].linear["all"][upper] == pytest.approx(
+        1.05 * shots[1.0].linear["superficial"][upper], rel=1e-6
+    )
+    # on a field without vessels the picture of a slab is the same for every gain
+    nodes, segments, meta = om.empty_field(1.0)
+    for slabs in (rules, doubled):
+        empty = acquire(build_scene(nodes, segments, meta, FLAT, small(slabs=slabs)), 8, CORE)
+        assert all(not picture.any() for picture in empty.images.values())
+        assert empty.record["counts"]["lumen_outside_slabs"] == 0.0
+        assert set(empty.record["counts"]["lumen_unseen"].values()) == {0.0}
+
+
+def test_the_display_gain_and_the_black_of_a_scan(few: Tables) -> None:
+    made = build_scene(*few, FLAT, small())
+    nominal = acquire(made, 6, CORE, ["superficial"])
+
+    brighter = acquire(made, 6, dataclasses.replace(CORE, display_gain=1.2), ["superficial"])
+    raised = acquire(made, 6, dataclasses.replace(CORE, black_shift=0.1), ["superficial"])
+
+    assert brighter.linear["superficial"] == pytest.approx(
+        1.2 * nominal.linear["superficial"], rel=1e-6
+    )
+    assert np.array_equal(brighter.clean["superficial"], nominal.clean["superficial"])
+    assert (brighter.images["superficial"] >= nominal.images["superficial"]).all()
+    # a black that is raised by 0.1 V shows what lies below it as black
+    assert np.array_equal(raised.linear["superficial"], nominal.linear["superficial"])
+    linear = nominal.linear["superficial"].astype(np.float64)
+    by_hand = grey_levels(linear, 0.1, 1.30, 1.0, 84)
+    assert_greys_alike(raised.images["superficial"], by_hand, 84)
+    assert not raised.images["superficial"][linear <= 0.1].any()
+    assert (raised.images["superficial"] <= nominal.images["superficial"]).all()
+
+
+def test_a_white_for_every_picture_puts_its_percentile_at_its_grey_level(eye: Tables) -> None:
+    """A Triton shows the 99th percentile of the superficial picture at grey 240,
+    whatever the picture: there the display gain of a scan changes nothing."""
+    device = small("triton_3mm")
+    assert device.display.white_percentile == 99.0 and device.display.white_grey == 240
+    before_file = build_scene(*eye, FLAT, shown(device, jpeg_quality=None))
+
+    shots = {
+        gain: acquire(before_file, 2, dataclasses.replace(CORE, display_gain=gain))
+        for gain in (1.0, 0.7, 1.6)
+    }
+
+    nominal = shots[1.0]
+    assert np.percentile(nominal.images["superficial"], 99.0) == pytest.approx(240.0, abs=1.0)
+    level = float(np.percentile(nominal.linear["superficial"].astype(np.float64), 99.0))
+    assert nominal.record["white"] == pytest.approx(level * 255.0 / 240.0, rel=1e-6)
+    assert (nominal.images["superficial"] == 255).mean() < 0.01
+    for gain in (0.7, 1.6):
+        assert shots[gain].record["white"] == pytest.approx(
+            gain * nominal.record["white"], rel=1e-9
+        )
+        assert shots[gain].linear["deep"] == pytest.approx(
+            gain * nominal.linear["deep"], rel=1e-6
+        )
+        for slab in device.slabs:
+            apart = shots[gain].images[slab].astype(int) - nominal.images[slab].astype(int)
+            assert np.abs(apart).max() <= 1 and (apart != 0).mean() < 0.002, (gain, slab)
+    # with a black above 0 the percentile lies at its grey level all the same
+    raised = acquire(
+        before_file, 2, dataclasses.replace(CORE, black_shift=0.08), ["superficial"]
+    )
+    assert np.percentile(raised.images["superficial"], 99.0) == pytest.approx(240.0, abs=1.0)
+    assert raised.record["white"] == pytest.approx(
+        0.08 + (level - 0.08) * 255.0 / 240.0, rel=1e-6
+    )
+    # where the software of a device takes a local background away, the white is that
+    # of the picture which is left
+    busy = shown(device, jpeg_quality=None, local_background=(0.35, 60.0))
+    left = acquire(build_scene(*eye, FLAT, busy), 2, CORE, ["superficial"])
+    of_left = processed(
+        left.linear["superficial"].astype(np.float64), busy.display, 1.0, 10.0
+    )
+    assert left.record["white"] == pytest.approx(
+        float(np.percentile(of_left, 99.0)) * 255.0 / 240.0, rel=1e-6
+    )
+    assert left.record["white"] < 0.9 * nominal.record["white"]
+    assert np.percentile(left.images["superficial"], 99.0) == pytest.approx(240.0, abs=1.0)
+    # the device writes its pictures through a JPEG file, which moves grey levels a little
+    through_file = acquire(build_scene(*eye, FLAT, device), 2, CORE)
+    for slab in device.slabs:
+        apart = through_file.images[slab].astype(int) - nominal.images[slab].astype(int)
+        assert 0 < np.abs(apart).max() < 60 and np.abs(apart).mean() < 6
+        assert np.array_equal(through_file.linear[slab], nominal.linear[slab])
+        # a file of the quality of the preset, and of no other
+        assert device.display.jpeg_quality == 75
+        assert np.array_equal(
+            through_file.images[slab], exported(nominal.images[slab], 100, 75)
+        )
+        assert not np.array_equal(
+            through_file.images[slab], exported(nominal.images[slab], 100, 90)
+        )
+    assert through_file.record["white"] == nominal.record["white"]
+    # by hand: the white of a display by the level of a percentile
+    display = device.display
+    picture = np.linspace(0.0, 2.0, 201)
+    assert white_of_shot(display, 0.0, picture) == pytest.approx(1.98 * 255.0 / 240.0)
+    assert white_of_shot(display, 0.2, picture) == pytest.approx(0.2 + 1.78 * 255.0 / 240.0)
+    assert white_of_shot(PRESETS["plex_6mm"].display, 0.045) == 1.55
+    with pytest.raises(ValueError, match="takes its white from the picture"):
+        white_of_shot(display, 0.0)
+
+
+def test_what_the_software_of_a_device_takes_away() -> None:
+    """Row offsets and a local background, by hand on a picture of 60 rows."""
+    rng = np.random.default_rng(12)
+    picture = 0.3 + 0.2 * rng.random((60, 80))
+    picture[20] += 0.25
+    nothing = Display(0.0, 1.0, None, 255, 1.0, 256, None, (0.0, 0.0), 0.0)
+    assert np.array_equal(processed(picture, nothing, 1.0, 10.0), picture)
+
+    of_rows = dataclasses.replace(nothing, row_offset_removal=0.65)
+    rows = picture.mean(axis=1)
+    trend = ndimage.gaussian_filter1d(rows, 15.0, mode="nearest")
+    by_hand = np.maximum(picture - 0.65 * (rows - trend)[:, None], 0.0)
+    without_offsets = processed(picture, of_rows, 1.0, 10.0)
+    assert without_offsets == pytest.approx(by_hand, abs=1e-15)
+    # the row that stood out stands out by about a third of what it did
+    assert without_offsets[20].mean() - trend[20] == pytest.approx(
+        0.35 * (rows[20] - trend[20]), rel=0.02
+    )
+    # the processing setting of a scan is a factor on what is taken
+    half = processed(picture, of_rows, 0.5, 10.0)
+    assert half == pytest.approx(
+        np.maximum(picture - 0.325 * (rows - trend)[:, None], 0.0), abs=1e-15
+    )
+    assert np.array_equal(processed(picture, of_rows, 0.0, 10.0), picture)
+
+    local = dataclasses.replace(nothing, local_background=(0.35, 60.0))
+    around = ndimage.gaussian_filter(picture, 6.0, mode="nearest")
+    assert processed(picture, local, 1.0, 10.0) == pytest.approx(
+        np.maximum(picture - 0.35 * around, 0.0), abs=1e-15
+    )
+    # the sigma is a length: on a grid of half the pitch it is twice as many pixels
+    finer = ndimage.gaussian_filter(picture, 12.0, mode="nearest")
+    assert processed(picture, local, 1.0, 5.0) == pytest.approx(
+        np.maximum(picture - 0.35 * finer, 0.0), abs=1e-15
+    )
+    # nothing falls below 0
+    dark = np.zeros((60, 80))
+    dark[:, 40] = 1.0
+    assert (
+        processed(
+            dark, dataclasses.replace(local, local_background=(3.0, 20.0)), 1.0, 10.0
+        ).min()
+        == 0.0
+    )
+    # both, in the order of the chain: the rows first
+    both = dataclasses.replace(local, row_offset_removal=0.65)
+    assert processed(picture, both, 1.0, 10.0) == pytest.approx(
+        np.maximum(
+            by_hand - 0.35 * ndimage.gaussian_filter(by_hand, 6.0, mode="nearest"), 0.0
+        ),
+        abs=1e-15,
+    )
+
+
+def test_the_pictures_of_a_plex_elite_lose_their_local_background(eye: Tables) -> None:
+    made = build_scene(*eye, FLAT, small("plex_3mm"))
+    display = made.preset.display
+    assert display.local_background == (0.35, 60.0) and display.row_offset_removal == 0.65
+
+    as_processed = acquire(made, 4, CORE)
+    untouched = acquire(made, 4, dataclasses.replace(CORE, processing=0.0))
+
+    for slab in made.preset.slabs:
+        # what stands before the display is the same
+        assert np.array_equal(as_processed.linear[slab], untouched.linear[slab])
+        ready = processed(as_processed.linear[slab], display, 1.0, made.grid.pitch_um)
+        assert_greys_alike(
+            as_processed.images[slab], grey_levels(ready, display.black, display.white)
+        )
+        assert_greys_alike(
+            untouched.images[slab], grey_levels(untouched.linear[slab], 0.0, display.white)
+        )
+    assert (
+        as_processed.images["superficial"].mean()
+        < 0.8 * untouched.images["superficial"].mean()
+    )
+    assert (as_processed.images["superficial"] == 0).mean() > (
+        untouched.images["superficial"] == 0
+    ).mean()
+
+
+def test_a_device_writes_its_picture_on_its_grid_and_through_its_file() -> None:
+    rows, columns = np.indices((40, 40))
+    grey = (3 * rows + 2 * columns).astype(np.uint8)
+
+    assert np.array_equal(exported(grey, 40, None), grey)
+    larger = exported(grey, 100, None)
+    assert larger.shape == (100, 100) and larger.dtype == np.uint8
+    assert larger[50, 50] == pytest.approx(float(grey[19:21, 19:21].mean()), abs=3.0)
+    # through a JPEG file a picture comes back nearly as it was
+    through_file = exported(grey, 40, 75)
+    assert through_file.shape == (40, 40) and through_file.dtype == np.uint8
+    assert 0 < np.abs(through_file.astype(int) - grey.astype(int)).max() < 12
+    best = exported(grey, 40, 100)
+    assert np.abs(best.astype(int) - grey.astype(int)).max() <= 2
+    # what comes back can be written to: it is no view of the file
+    through_file[0, 0] = 0
+
+
+# ----------------------------------------------------------------------------
+# the record of a shot
+# ----------------------------------------------------------------------------
+def test_the_record_of_a_shot(eye: Tables) -> None:
+    rules = PRESETS["angiovue_3mm"].slabs
+    device = small(
+        smooth_px=0.6, slabs={**rules, "deep": dataclasses.replace(rules["deep"], gain=1.3)}
+    )
+    made = build_scene(*eye, FLAT, device)
+    scan = dataclasses.replace(CORE, speckle=1.1, defocus_um=4.0, display_gain=0.95)
+
+    shot = acquire(made, 2**70 + 3, scan, ["superficial", "deep"])
+
+    record = shot.record
+    assert record["preset"] == "angiovue_3mm" and record["seed"] == 2**70 + 3
+    # the fields in which the preset is not the preset of its name, with their values
+    assert set(record["preset_changes"]) == {*PATTERN, "smooth_px", "slabs"}
+    assert record["preset_changes"]["a_scans"] == 100
+    assert record["preset_changes"]["slabs"]["deep"]["gain"] == 1.3
+    assert type(record["preset_changes"]["slabs"]) is dict
+    assert record["acquisition"] == dataclasses.asdict(scan)
+    assert record["beam_um"] == math.hypot(8.6, 4.0)
+    assert record["plateau_gain"] == plateau_gain(device, 1.1) == looks_gain(0.45 * 1.1, 8)
+    assert record["white"] == 1.30
+    assert record["network"] == {
+        "seed": 7,
+        "anat": eye[2]["anat"],
+        "traits": {"pit_width": 0.3},
+    }
+    # one entry for each volume, with its fast axis; nothing moved and nothing was lost
+    assert [volume["fast_axis"] for volume in record["volumes"]] == ["x", "y"]
+    for volume in record["volumes"]:
+        assert volume["events"] == [] and volume["blinks"] == []
+        assert volume["offset_px"].shape == volume["offset_um"].shape == (100, 2)
+        assert not volume["offset_px"].any() and not volume["offset_um"].any()
+    assert record["strips"] == []
+    for name, kind, value in (
+        ("reflectance_log10", np.float32, 0.0),
+        ("rise", np.float32, 0.0),
+        ("line_gain", np.float32, 1.0),
+        ("blink", np.bool_, False),
+        ("displacement_um", np.float32, 0.0),
+        ("doubling_um", np.float32, 0.0),
+    ):
+        assert record[name].shape == (100, 100) and record[name].dtype == kind, name
+        assert (record[name] == value).all(), name
+    for name in ("replica", "replica_left", "removed_flow"):
+        assert list(record[name]) == ["superficial", "deep"]
+        assert all(
+            mask.dtype == np.bool_ and not mask.any() for mask in record[name].values()
+        )
+    counts = record["counts"]
+    assert list(counts) == [
+        "lumen_fraction",
+        "lumen_outside_slabs",
+        "lumen_unseen",
+        "segments_without_speed",
+        "segments_with_speed_0",
+    ]
+    assert counts["lumen_fraction"] == {
+        slab: made.counts["lumen_fraction"][slab] for slab in ("superficial", "deep")
+    }
+    assert counts["lumen_outside_slabs"] == 0.0
+    assert 0.0 < counts["lumen_unseen"]["deep"] < counts["lumen_unseen"]["superficial"] < 0.5
+    # but for its maps and the offsets of its B-scans a record is plain: it can be
+    # written as it is
+    plain = {
+        key: value
+        for key, value in record.items()
+        if not isinstance(value, (np.ndarray, list))
+    }
+    plain = {
+        key: value
+        for key, value in plain.items()
+        if key not in ("replica", "replica_left", "removed_flow")
+    }
+    assert list(plain) == [
+        "preset",
+        "preset_changes",
+        "seed",
+        "acquisition",
+        "beam_um",
+        "plateau_gain",
+        "white",
+        "network",
+        "counts",
+    ]
+    written = json.loads(json.dumps(plain))
+    assert written["counts"] == counts and written["seed"] == 2**70 + 3
+    assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
+    # a preset of the list has no changes, and one of another name has every field
+    assert (
+        acquire(
+            build_scene(*om.empty_field(3.0), FLAT, PRESETS["plex_3mm"]), 1, QUIET, ["retina"]
+        ).record["preset_changes"]
+        == {}
+    )
+    renamed = dataclasses.replace(small(), name="bench")
+    of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 28
+    # one volume, one entry
+    assert (
+        len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])
+        == 1
+    )
+
+
+# ----------------------------------------------------------------------------
+# the bench
+# ----------------------------------------------------------------------------
+def test_the_channels_of_the_bench_through_the_noise_free_chain(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Round channels of 8 to 64 um, each alone in a field of 96 A-scans a side at a
+    sampling step of 11.5 um, read as the bench study read its chip: the mean of the
+    pixels above half of the maximum, over that of the channel of 64 um.
+
+    A chip has none of the blur of a living eye, for which the smoothing of a preset
+    stands. Without it the channels of 24 and 32 um are within the tolerance of the
+    published ratios, and those of 8 and 12 um, which the law leaves low, are printed.
+    With the smoothing of the preset every channel reads lower, and the one of 24 um
+    lies a little outside the tolerance."""
+    step = om.SU_STEPS_UM[0]
+    target = om.BENCH["B3"]
+
+    def channels(smooth_px: float) -> dict[str, float]:
+        def render(
+            nodes: pd.DataFrame, segments: pd.DataFrame, meta: dict[str, Any], seed: int
+        ) -> dict[str, np.ndarray]:
+            chip = preset(
+                "angiovue_3mm",
+                field_mm=meta["field"]["side"],
+                a_scans=om.SU_SCANS,
+                b_scans=om.SU_SCANS,
+                export_pixels=om.SU_SCANS,
+                volumes=1,
+                overlap_b=overlap_b(step),
+                smooth_px=smooth_px,
+            )
+            made = build_scene(nodes, segments, meta, FLAT, chip)
+            shot = acquire(made, seed, QUIET, ["superficial"])
+            return {
+                "picture": shot.images["superficial"],
+                "linear": shot.linear["superficial"],
+            }
+
+        read: dict[str, float] = om.su_channels(render, steps_um=(step,))[
+            "relative_to_widest"
+        ][str(step)]
+        return read
+
+    of_chip, of_preset = channels(0.0), channels(PRESETS["angiovue_3mm"].smooth_px)
+
+    for width in ("24", "32"):
+        assert target.near(of_chip[width], width), (width, of_chip[width])
+    assert of_chip["8"] < of_chip["12"] < of_chip["24"] < of_chip["32"] < of_chip["64"] == 1.0
+    assert of_chip == pytest.approx(
+        {"8": 0.713, "12": 0.810, "24": 0.919, "32": 0.949, "64": 1.0}, abs=0.01
+    )
+    assert target.near(of_preset["32"], "32") and not target.near(of_preset["24"], "24")
+    assert of_preset == pytest.approx(
+        {"8": 0.607, "12": 0.714, "24": 0.876, "32": 0.922, "64": 1.0}, abs=0.01
+    )
+    with capsys.disabled():
+        for words, ratios in (
+            ("without smoothing", of_chip),
+            ("smoothed as the preset", of_preset),
+        ):
+            print(
+                f"\nchannels of 8, 12, 24 and 32 um over the channel of 64 um, {words}: "
+                + ", ".join(f"{ratios[width]:.3f}" for width in target.published)
+                + " (published: "
+                + ", ".join(f"{value:.3f}" for value in target.published.values())
+                + ")",
+                end="",
+            )
+        print()
+
+
+# ----------------------------------------------------------------------------
+# the first check of the core
+# ----------------------------------------------------------------------------
+# The windows of the first check, each for the mean of four seeds of the superficial
+# picture: capillary ridges over V, their beading, the grain of wide vessels, and the
+# widths at half height of ridges and of wide vessels in um.
+FIRST_CHECK = {
+    "ridge_brightness_rel": (0.441, 0.465),
+    "ridge_beading_cv": (0.158, 0.178),
+    "wide_grain_cv": (0.101, 0.125),
+    "ridge_fwhm_um": (17.7, 18.9),
+    "wide_fwhm_um": (62.0, 65.0),
+}
+# The same for three networks of the cache directory, with the median grey over V of each.
+ON_CACHED = {
+    "ridge_brightness_rel": (0.530, 0.562),
+    "ridge_beading_cv": (0.147, 0.169),
+    "wide_grain_cv": (0.100, 0.128),
+}
+MEDIAN_OF_CACHED = {
+    "mesh_2001_3": (0.265, 0.288),
+    "units_2001_3": (0.235, 0.256),
+    "growth_2001_3": (0.251, 0.273),
+}
+
+
+def mean_of_four_seeds(made: Scene) -> dict[str, float]:
+    """The measures of the superficial picture of a scene, each as the mean over the
+    scans of the seeds 1 to 4 with speckle and without static noise, tails or motion."""
+    measured = []
+    for seed in (1, 2, 3, 4):
+        picture = acquire(made, seed, CORE, ["superficial"]).images["superficial"]
+        valid = om.valid_mask(made.preset.name, picture.shape)
+        scan = om.measure_scan(
+            {"superficial": picture.astype(np.float32)}, made.grid.pitch_um, valid
+        )
+        measured.append(scan["superficial"])
+    return {
+        key: float(np.mean([one[key] for one in measured]))
+        for key in (*FIRST_CHECK, "grey_p50_rel")
+    }
+
+
+def test_the_first_check_of_the_core_on_the_synthetic_network(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The core of the chain on a mesh of capillaries of 6.5 um with three vessels of 60
+    um, as an AngioVue scans 3 mm: beam, law, looks, speckle, projection, merging and
+    display together give the brightness of a capillary against a wide vessel, the
+    beading of capillaries, the grain of wide vessels and both widths. Over 24 seeds
+    the five measures are 0.454, 0.168, 0.113, 18.3 um and 63.5 um, with standard
+    deviations between single seeds of 0.002, 0.002, 0.004, 0.02 um and 0.2 um.
+
+    The windows are failed by a speckle of 0.35 or 0.55 in place of 0.45, by an overlap
+    constant of 0.60, by a smoothing of 0.8 pixels, by one volume in place of two, by
+    4 or 16 looks seen in place of 8, by a beam of 11.8 um (ridges 20.6 um wide) and,
+    only just, by a beam that does not travel along the fast axis (ridges 17.6 um wide).
+    They are not failed by another correlation of the speckle along the fast axis."""
+    device = preset("angiovue_3mm", flow_alpha_per_ms=0.0)
+    made = build_scene(*gate_network(), FLAT, device)
+    assert len(made.pieces) == 17374 and (made.pieces.weight == 1.0).all()
+
+    found = mean_of_four_seeds(made)
+
+    with capsys.disabled():
+        print(
+            "\nfirst check, synthetic network: "
+            + ", ".join(f"{key} {found[key]:.4f}" for key in FIRST_CHECK)
+        )
+    for key, (least, most) in FIRST_CHECK.items():
+        assert least <= found[key] <= most, (key, found[key])
+
+
+@pytest.mark.parametrize("name", list(MEDIAN_OF_CACHED))
+def test_the_first_check_of_the_core_on_a_cached_network(
+    name: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The same on a network of a capillary design, with the response to flow off."""
+    nodes, segments, meta, _ = cached(name)
+    device = preset("angiovue_3mm", flow_alpha_per_ms=0.0)
+    made = build_scene(*legacy_network(nodes, segments, meta), device)
+
+    found = mean_of_four_seeds(made)
+
+    keys = (*ON_CACHED, "grey_p50_rel")
+    with capsys.disabled():
+        print(
+            f"\nfirst check, {name}: " + ", ".join(f"{key} {found[key]:.4f}" for key in keys)
+        )
+    for key, (least, most) in {**ON_CACHED, "grey_p50_rel": MEDIAN_OF_CACHED[name]}.items():
+        assert least <= found[key] <= most, (key, found[key])
+
+
+# ----------------------------------------------------------------------------
+# what a scan costs
+# ----------------------------------------------------------------------------
+def dense_network(device: Preset, spacing: float) -> Tables:
+    """Four capillary beds under two wide vessels over the field of a preset with its
+    margin, every piece with a speed: with a spacing of 0.086 mm between the capillaries
+    of a bed about 90,000 pieces at 3 mm."""
+    half = device.field_mm / 2 + 0.4
+    along = np.arange(-1.5 * half, 1.5 * half, 0.010)
+    lines = [
+        (degrees, (number + 0.5) * spacing, 0.00325, depth, CAPILLARY)
+        for depth in (0.02, 0.05, 0.11, 0.16)
+        for degrees in (25.0, 115.0)
+        for number in range(-int(1.5 * half / spacing), int(1.5 * half / spacing))
+    ]
+    lines += [(8.0, 0.3, 0.035, 0.045, ARTERY), (97.0, -0.2, 0.045, 0.05, VEIN)]
+    places, tables, count = [], [], 0
+    for degrees, offset, radius, depth, kind in lines:
+        angle = np.deg2rad(degrees)
+        x = -offset * np.sin(angle) + along * np.cos(angle)
+        y = offset * np.cos(angle) + along * np.sin(angle)
+        inside = (np.abs(x[:-1] + x[1:]) <= 2 * half) & (np.abs(y[:-1] + y[1:]) <= 2 * half)
+        first = count + np.flatnonzero(inside)
+        places.append(np.column_stack([x, y, np.full(len(x), depth)]))
+        tables.append(
+            pd.DataFrame({"a": first, "b": first + 1, "radius": radius, "kind": kind})
+        )
+        count += len(x)
+    nodes = pd.DataFrame(np.concatenate(places), columns=["x", "y", "depth"])
+    segments = pd.concat(tables, ignore_index=True)
+    segments["bed"] = 1
+    segments["role"] = np.where(segments["kind"] == CAPILLARY, 9, 0)
+    segments["speed"] = 1.3
+    segments["strand"] = -1
+    segments["tree_segment"] = -1
+    meta = {
+        "format_version": 1,
+        "seed": 0,
+        "field": {"centre": [0.0, 0.0], "side": device.field_mm, "margin": 0.4},
+        "anat": {"fovea": [0.0, 0.0]},
+        "avascular_zone": {"outline_mm": None},
+    }
+    return nodes, segments, meta
+
+
+# Builds the scene of a dense network in a process of its own, scans it twice and
+# measures the first scan. Prints the pieces of the scene, the seconds of the build, of
+# the first scan, of the second and of the measures, and the peak of the process in MB
+# (nan where the system does not keep it).
+COST_SCRIPT = """
+import sys, time
+import numpy as np
+sys.path.insert(0, sys.argv[3])
+import test_octa_acquire as tests
+from vivarium_eye_vessels.octa.acquire import acquire
+from vivarium_eye_vessels.octa.presets import PRESETS
+from vivarium_eye_vessels.octa.scene import build_scene
+from vivarium_eye_vessels.vnv import octa_measures as om
+
+device = PRESETS[sys.argv[1]]
+tables = tests.dense_network(device, float(sys.argv[2]))
+clock = [time.perf_counter()]
+made = build_scene(*tables, tests.FLAT, device)
+clock.append(time.perf_counter())
+shot = acquire(made, 1, tests.CORE)
+clock.append(time.perf_counter())
+acquire(made, 2, tests.CORE)
+clock.append(time.perf_counter())
+pictures = {"superficial": shot.images["superficial"].astype(np.float32)}
+valid = om.valid_mask(device.name, pictures["superficial"].shape)
+om.measure_scan(pictures, made.grid.pitch_um, valid)
+clock.append(time.perf_counter())
+peak = float("nan")
+try:
+    with open("/proc/self/status") as status:
+        marks = [line.split()[1] for line in status if line.startswith("VmHWM:")]
+    peak = float(marks[0]) / 1024.0
+except (OSError, IndexError):
+    pass
+print(made.counts["segments_in_field"], *np.diff(clock), peak)
+"""
+
+
+@pytest.mark.parametrize(
+    "device, spacing, segments, limit_gb",
+    [("angiovue_3mm", 0.086, 90_000, 0.9), ("plex_6mm", 0.0815, 370_000, 2.0)],
+)
+def test_what_a_scan_costs(
+    device: str,
+    spacing: float,
+    segments: int,
+    limit_gb: float,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A scene of 90,000 segments at 3 mm, built, scanned and measured, stays under 0.9
+    GB, and one of 370,000 at 6 mm under 2 GB: the whole process. The seconds are
+    printed. At 3 mm a build of more than 40 s or a first scan of more than 10 s is
+    warned of and not failed: on one core that has nothing else to do they take a few
+    seconds, and a machine may be busy."""
+    ran = subprocess.run(
+        [sys.executable, "-c", COST_SCRIPT, device, str(spacing), str(Path(__file__).parent)],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    )
+
+    in_field, built, first, second, measured, peak_mb = (float(n) for n in ran.stdout.split())
+
+    with capsys.disabled():
+        print(
+            f"\n{device}, {in_field:,.0f} segments: scene built in {built:.1f} s, first scan "
+            f"{first:.1f} s (with the cells under the beam), second scan {second:.1f} s, "
+            f"measures of one picture {measured:.1f} s, peak of the process {peak_mb:.0f} MB"
+        )
+    assert segments <= in_field < 1.1 * segments
+    if device == "angiovue_3mm" and (built > 40.0 or first > 10.0):
+        warnings.warn(
+            f"A scene of {in_field:,.0f} segments for {device} was built in {built:.1f} s "
+            f"and scanned in {first:.1f} s: more than 40 s or more than 10 s.",
+            stacklevel=1,
+        )
+    if math.isnan(peak_mb):
+        pytest.skip("This system does not keep the peak of the memory of a process.")
+    assert peak_mb < 1024.0 * limit_gb

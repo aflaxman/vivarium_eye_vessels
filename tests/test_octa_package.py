@@ -1,23 +1,34 @@
 """The parts of the OCTA instrument fit each other.
 
-The presets, the surfaces, the raster and the measures of a picture are each tested by
-themselves. These tests hold what one of them hands another: the names by which the
-measures know a device and a slab, the published numbers that two modules hold each in
-its own form, the networks of the bench against what a preset reads of a network, the
-layer file of a saved network against the surfaces, and the geometry. For the last a
-network of the bench is put on the fine grid of every preset, drawn by the raster, cut
-by the slab rule of the preset and read back with the readings of the bench, which have
-to find every vessel where the network has it. The lines and strokes of the raster are
-thinned and measured as the measures read a vessel label.
+The presets, the surfaces, the raster, the scene, the randomiser and the measures of a
+picture are each tested by themselves. These tests hold what one of them hands another:
+the names by which the measures know a device and a slab, the published numbers that two
+modules hold each in its own form, the networks of the bench against what a preset reads
+of a network, the layer file of a saved network against the surfaces, and the geometry.
+For the last a network of the bench is put on the fine grid of every preset, drawn by
+the raster, cut by the slab rule of the preset and read back with the readings of the
+bench, which have to find every vessel where the network has it. The lines and strokes
+of the raster are thinned and measured as the measures read a vessel label.
 
 The fine grid of a preset is laid out here a second time (``on_the_fine_grid``): four
 fine pixels to an A-scan and eight A-scans beyond the field on every side, column 0 at
 the smallest x and row 0 at the greatest y. The scene of a network of the bench has to
-lie on that grid, with the cells that the raster draws there.
+lie on that grid, with the cells that the raster draws there, and its pieces have to
+carry the flow response of the bench.
+
+A picture is made of a scene and of the settings of one scan, by a step that takes both.
+What the two hand that step is held here by its rules, written out a first time
+(``beam_um``, ``CELL_KEY``): the beam of a scan is a width for which a scene keeps what
+was computed, a depth cell of a scene gives the key of its random numbers, and the unit
+of a picture follows the speckle of its scan. None of this loads Vivarium or the growth
+engine.
 """
 
 import math
+import os
 import re
+import subprocess
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -30,7 +41,21 @@ from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import raster, scene
-from vivarium_eye_vessels.octa.presets import PRESETS, Preset, overlap_b, preset
+from vivarium_eye_vessels.octa.presets import (
+    PRESETS,
+    Preset,
+    looks_gain,
+    overlap_b,
+    plateau_gain,
+    preset,
+)
+from vivarium_eye_vessels.octa.randomise import (
+    QUIET,
+    STREAMS,
+    Acquisition,
+    draw,
+    generator,
+)
 from vivarium_eye_vessels.octa.surfaces import (
     SURFACES,
     flat,
@@ -69,6 +94,11 @@ TILT_UM_PER_MM = 10.0
 LABEL_SIDE = 240
 LABEL_UM = 10.0
 LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
+# The index of a depth cell in the key of its random numbers: the number of the cell,
+# counted from the inner limiting membrane of the layer model, plus this.
+CELL_KEY = 1000
+# The modules that make a picture of a network.
+OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise")
 
 
 @pytest.fixture(autouse=True)
@@ -153,7 +183,7 @@ def test_the_package_says_what_each_of_its_modules_holds() -> None:
         "The text of octa/__init__.py has a paragraph for every module of the package: it "
         f"names {sorted(set(named))}, and the package has {modules}."
     )
-    assert {"presets", "surfaces", "raster", "scene"} <= set(modules)
+    assert set(OF_A_PICTURE) <= set(modules)
     # and the validation package names the modules that measure the pictures
     measuring = sorted(path.stem for path in Path(vnv.__file__).parent.glob("octa_*.py"))
     assert "octa_measures" in measuring
@@ -227,6 +257,31 @@ def test_the_flow_response_of_the_bench_is_that_of_the_angiovue_preset() -> None
     # the words of the target give the three numbers of the rule
     for number in (angiovue.flow_alpha_per_ms, angiovue.interscan_ms, angiovue.flow_v_ref):
         assert re.search(rf"\b{number:g} (per ms|ms|mm/s)", target.published_in), number
+
+    # A scene weights the pieces of a network by that rule. The bench gives a vessel the
+    # speed of its red cells and says so in the description of its networks, where a
+    # network of an eye gives the mean over the lumen.
+    speeds = [math.nan, *(float(speed) for speed in target.published)]
+    nodes, segments, meta, _ = om.parallel_vessels(
+        [20.0] * len(speeds), angiovue.field_mm, 10.0, speeds=speeds
+    )
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), angiovue)
+    pieces = made.pieces
+    assert made.cell_free_layer_um == meta["flow"]["cell_free_layer_um"] == 0.0
+    assert not [note for note in made.notes if "cell_free_layer_um" in note]
+    # the vessel without a speed, over which the bench reads the others, has its full signal
+    without_speed = np.isnan(pieces.speed_mm_s)
+    assert made.counts["segments_without_speed"] == without_speed.sum() > 100
+    assert (pieces.weight[without_speed] == 1.0).all()
+    for speed, published in target.published.items():
+        of_the_vessel = pieces.weight[pieces.speed_mm_s == float(speed)]
+        response = 1.0 - math.exp(-decay_per_mm_s * float(speed))
+        assert len(of_the_vessel) > 100 and len(set(of_the_vessel.tolist())) == 1, speed
+        assert float(of_the_vessel[0]) == pytest.approx(response, rel=1e-12, abs=0.0), speed
+        assert target.near(float(of_the_vessel[0]), speed)
+    # in a capillary of an eye the same mean speed moves the red cells faster
+    in_an_eye = scene.flow_weight(0.1, 0.003, angiovue)
+    assert float(in_an_eye) > float(scene.flow_weight(0.1, 0.003, angiovue, 0.0)) + 0.2
 
 
 def test_the_overlap_constant_at_the_sampling_steps_of_the_bench() -> None:
@@ -618,3 +673,190 @@ def test_a_field_of_the_chip_of_the_bench_gives_a_scene() -> None:
         assert made.counts["lumen_fraction"][om.SUPERFICIAL] == pytest.approx(
             channel, rel=0.01
         )
+
+
+# ----------------------------------------------------------------------------
+# a scan of a scene: what the settings of a scan and a scene hand the acquisition
+# ----------------------------------------------------------------------------
+def beam_um(device: Preset, scan: Acquisition) -> float:
+    """The width of the beam of a scan, um, full width at half maximum: the beam of the
+    preset with the defocus of the scan, added in quadrature."""
+    return math.hypot(device.beam_fwhm_um, scan.defocus_um)
+
+
+def small_pattern(name: str) -> Preset:
+    """A preset with a pattern of 100 A-scans a side over 1 mm."""
+    return preset(name, field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100)
+
+
+def test_a_scan_without_defocus_has_the_beam_that_a_scene_always_keeps() -> None:
+    """A scene keeps what was computed under a beam for two widths of the beam: that of
+    its preset, and one other. The beam of a scan is that of the preset with the defocus
+    of the scan. Without defocus it has to be the width of the preset to the last digit,
+    or what a scene keeps for the sharp scans would never be found again."""
+    for device in PRESETS.values():
+        for scan in (Acquisition(), QUIET, *(draw(device, seed, 0.0) for seed in range(3))):
+            assert beam_um(device, scan) == device.beam_fwhm_um
+            assert (
+                float(np.hypot(device.beam_fwhm_um, scan.defocus_um)) == device.beam_fwhm_um
+            )
+
+    device = PRESETS["triton_6mm"]
+    made = scene.build_scene(*om.empty_field(device.field_mm), flat(FLAT_UM), device)
+    assert made.cached_beams == ()
+    # the scans of a clinic on a wide field: about a quarter are out of focus, each by a
+    # width of its own
+    scans = [draw(made.preset, seed, 1.0, "clinic") for seed in range(60)]
+    defocused = [scan for scan in scans if scan.defocus_um > 0]
+    assert 5 <= len(defocused) <= 25 and scans[0].defocus_um == 0.0
+    assert len({scan.defocus_um for scan in defocused}) == len(defocused)
+    computed: list[float] = []
+
+    def cells_under(width_um: float) -> np.ndarray:
+        computed.append(width_um)
+        return np.full(3, width_um)
+
+    for scan in scans:
+        width_um = beam_um(device, scan)
+        kept = made.cached(width_um, "cells", lambda width_um=width_um: cells_under(width_um))
+        assert kept[0] == width_um and not kept.flags.writeable
+        # two widths at most, and that of the preset stays
+        assert made.cached_beams[0] == device.beam_fwhm_um
+        assert len(made.cached_beams) <= scene.BEAMS_KEPT == 2
+    # what lies under the beam of the preset was computed once for all the sharp scans,
+    # and once more for every scan that is out of focus
+    assert computed.count(device.beam_fwhm_um) == 1
+    assert len(computed) == 1 + len(defocused)
+    assert made.cached_beams == (device.beam_fwhm_um, beam_um(device, defocused[-1]))
+    # a beam that is out of focus is never taken for the beam of the preset
+    assert all(beam_um(device, scan) > device.beam_fwhm_um + 0.5 for scan in defocused)
+
+
+def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:
+    """A random field of a scan has a generator of its own, made of the seed of the scan,
+    the number of its stream, the number of its volume and an index. For the field of a
+    depth cell the index is the number of the cell plus 1000: a scene numbers its cells
+    from the inner limiting membrane of the layer model, a cell above it has a number
+    below 0, and a key holds no number below 0."""
+    device = small_pattern("angiovue_3mm")
+    # a vessel that rises above the layer model: its lumen reaches from 52 um above the
+    # inner limiting membrane to 12 um below it
+    nodes, segments, meta, _ = om.parallel_vessels(
+        [om.PLATEAU_LUMEN_UM], device.field_mm, 10.0, depth_um=-20.0
+    )
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    with_lumen = made.grid.k_top + np.flatnonzero(made.occupied)
+    assert with_lumen.tolist() == list(range(-11, 3)) and device.volumes == 2
+
+    seed = 2**64 + 5
+    first: dict[tuple[str, int, int], tuple[float, ...]] = {}
+    for stream in ("speckle", "tail"):
+        for volume in range(device.volumes):
+            for k in with_lumen:
+                # the number of a cell as a scene gives it: a whole number of numpy
+                made_of_it = generator(seed, stream, volume, k + CELL_KEY)
+                by_hand = np.random.default_rng(
+                    np.random.SeedSequence([seed, STREAMS[stream], volume, 1000 + int(k)])
+                )
+                first[stream, volume, int(k)] = tuple(made_of_it.random(3))
+                assert first[stream, volume, int(k)] == tuple(by_hand.random(3))
+    # every cell of every volume has numbers of its own in each stream
+    assert len(set(first.values())) == len(first) == 2 * 2 * len(with_lumen)
+    # the number of a cell is also taken as a slab gives its first cell, and it is no
+    # key without the 1000
+    of_slab = made.slabs["deep"].first[0, 0]
+    assert of_slab.dtype == np.int16 and of_slab == 20
+    assert tuple(generator(seed, "speckle", 0, of_slab + CELL_KEY).random(3)) == tuple(
+        generator(seed, "speckle", 0, 1020).random(3)
+    )
+    with pytest.raises(ValueError, match="key of a stream holds whole numbers from 0 up"):
+        generator(seed, "speckle", 0, with_lumen[0])
+    # the two noise zones of a scene are numbered as they stand
+    of_zones = [
+        tuple(generator(seed, "noise", 0, zone).random(3)) for zone in range(len(made.zones))
+    ]
+    assert len(set(of_zones)) == 2 and not set(of_zones) & set(first.values())
+
+    # No cell that holds lumen has a key below 0, and none a key that could be taken for
+    # the number of a stream: a network holds no lumen above or below the depths, and
+    # none wider than the radius, that the instrument reads.
+    shallowest_mm, deepest_mm = interchange.DEPTH_RANGE
+    highest = math.floor(1000.0 * (shallowest_mm - interchange.WIDEST_RADIUS) / raster.DZ_UM)
+    lowest = math.floor(1000.0 * (deepest_mm + interchange.WIDEST_RADIUS) / raster.DZ_UM)
+    assert (highest, lowest) == (-100, 340)
+    assert 0 <= highest + CELL_KEY and lowest + CELL_KEY < min(STREAMS.values())
+    # nor has any other cell of a scene that holds a lumen: it has 200 cells at most
+    assert 0 <= highest - scene.MOST_CELLS + CELL_KEY
+    assert lowest + scene.MOST_CELLS + CELL_KEY < min(STREAMS.values())
+    # and a volume is the first or the second of a preset
+    assert {device.volumes for device in PRESETS.values()} == {1, 2}
+
+
+def test_the_unit_of_a_picture_follows_the_speckle_of_its_scan() -> None:
+    """The level V of a picture is the plateau gain of its acquisition: that of the
+    preset with the speckle setting of the scan, so that a scan with more speckle has
+    grainier vessels and the same plateau."""
+    for device in PRESETS.values():
+        nominal = plateau_gain(device)
+        assert plateau_gain(device, Acquisition().speckle) == nominal > 1.4
+        # the quiet scan has no speckle: its picture is the noise-free signal itself
+        assert plateau_gain(device, QUIET.speckle) == 1.0
+        for seed in range(4):
+            scan = draw(device, seed, 1.0, "clinic")
+            unit = plateau_gain(device, scan.speckle)
+            assert unit == looks_gain(device.speckle_cv * scan.speckle, device.looks_max)
+            assert math.isfinite(unit) and (unit > nominal) == (scan.speckle > 1.0)
+            # and a scan that is not randomised, at the amount 0, has that of the preset
+            assert plateau_gain(device, draw(device, seed, 0.0).speckle) == nominal
+
+
+def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> None:
+    """The instrument takes a network as tables. A process that has built a scene and
+    drawn a scan has loaded no Vivarium, no component and nothing of the growth engine:
+    of its package the exchange format alone, whose lists a scene checks a network
+    against. So nothing of the instrument can read or advance the generator of an eye."""
+    directory = Path(octa.__file__).parent
+    assert all((directory / f"{module}.py").is_file() for module in OF_A_PICTURE)
+    script = "\n".join(
+        [
+            "import importlib, sys",
+            "import pandas as pd",
+            f"for module in {OF_A_PICTURE!r}:",
+            "    importlib.import_module('vivarium_eye_vessels.octa.' + module)",
+            "from vivarium_eye_vessels.octa import presets, randomise, scene, surfaces",
+            "device = presets.preset(",
+            "    'plex_3mm', field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100",
+            ")",
+            "nodes = pd.DataFrame({'x': [-0.2, 0.2], 'y': [0.0, 0.1], 'depth': [0.04, 0.05]})",
+            "piece = {'a': 0, 'b': 1, 'radius': 0.01, 'kind': 1, 'bed': 1, 'role': 0}",
+            "piece.update({'speed': 2.0, 'strand': -1, 'tree_segment': 0})",
+            "segments = pd.DataFrame([piece])",
+            "field = {'centre': [0.0, 0.0], 'side': 1.0, 'margin': 0.4}",
+            "meta = {'format_version': 1, 'seed': 3, 'field': field, 'anat': {}}",
+            "meta['avascular_zone'] = {'outline_mm': None}",
+            "flat = surfaces.flat(dict(scene.FLAT_DEPTHS_UM))",
+            "made = scene.build_scene(nodes, segments, meta, flat, device)",
+            "assert made.cell(8).cover.any() and made.pieces.weight[0] > 0.99",
+            "scan = randomise.draw(made.preset, 7, 1.0, 'clinic')",
+            "randomise.generator(7, 'speckle', 0, 1008).random(3)",
+            "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",
+            "print('\\n'.join(loaded))",
+        ]
+    )
+
+    loaded = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.split()
+
+    package = "vivarium_eye_vessels"
+    assert set(loaded) == {
+        package,
+        f"{package}.octa",
+        *(f"{package}.octa.{module}" for module in OF_A_PICTURE),
+        f"{package}.retina",
+        f"{package}.retina.interchange",
+    }

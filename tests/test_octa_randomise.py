@@ -609,7 +609,7 @@ def test_a_long_seed_and_its_stream_never_spell_the_key_of_another_stream() -> N
 
 
 # ----------------------------------------------------------------------------
-# the scan of a seed is one scan (T-D1)
+# the scan of a seed is one scan
 # ----------------------------------------------------------------------------
 def test_the_same_seed_gives_the_same_settings() -> None:
     for name in NAMES:
@@ -827,7 +827,7 @@ def test_a_fresh_process_draws_the_same_scans() -> None:
 
 
 # ----------------------------------------------------------------------------
-# less of the amount, and healthy eyes, take artifacts away and add none (T-D2)
+# less of the amount, and healthy eyes, take artifacts away and add none
 # ----------------------------------------------------------------------------
 @pytest.mark.parametrize("name", NAMES)
 def test_an_artifact_at_half_the_amount_is_there_at_the_whole(name: str) -> None:
@@ -912,7 +912,7 @@ def test_a_seed_is_the_same_scan_at_every_amount_only_weaker() -> None:
 
 
 # ----------------------------------------------------------------------------
-# nothing of the amount, an amount that is none, and a choice of settings (T-D3)
+# nothing of the amount, an amount that is none, and a choice of settings
 # ----------------------------------------------------------------------------
 @pytest.mark.parametrize("name", NAMES)
 def test_no_amount_gives_the_nominal_scan_without_motion(name: str) -> None:
@@ -1044,7 +1044,7 @@ def test_a_spread_of_the_display_gain_below_nothing_is_refused() -> None:
 
 
 # ----------------------------------------------------------------------------
-# the rates, spreads and ranges of the table (T-D4)
+# the rates, spreads and ranges of the table
 # ----------------------------------------------------------------------------
 FIELDS_AND_POPULATIONS = [
     ("angiovue_3mm", "healthy"),

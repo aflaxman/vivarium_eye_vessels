@@ -24,6 +24,17 @@ that retina. The package has no Vivarium dependency.
   (``coverage``); and the lines and strokes that labels are made of (``lines``,
   ``strokes``, ``values_of``). It knows nothing of a device: it is given places in the
   pixels of its grid and radii and depths in um.
+- :mod:`~vivarium_eye_vessels.octa.scene` is all of a picture that does not depend on a
+  single scan. ``build_scene(nodes, segments, meta, surfaces, preset, centre)`` lays out
+  the A-scans of the preset, the fine grid and the depth cells (``Grid``), has the
+  raster draw every cell, cuts the slabs of the preset at every A-scan and gives every
+  piece of the network the weight of its flow (``flow_weight``). A ``Scene`` is not
+  changed afterwards: it has the cells (``Scene.cell``), the slabs, the pieces, counts
+  and notes, and it keeps for later scans what was computed for the width of a beam.
+  ``check_network`` refuses, by the name of the entry, a network that the instrument
+  cannot read; ``border_um`` says how far beyond its field a preset reads one; and
+  ``legacy_network`` makes a network of before the exchange format had a version into
+  one that is read.
 
 Lengths are um unless a name says mm or pixels (``_mm``, ``_px``). A place is given in
 mm in the frame of the growth engine: the fovea is the origin, the optic disc lies at

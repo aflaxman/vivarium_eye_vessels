@@ -10,9 +10,10 @@ by the slab rule of the preset and read back with the readings of the bench, whi
 to find every vessel where the network has it. The lines and strokes of the raster are
 thinned and measured as the measures read a vessel label.
 
-Until the instrument has a module that lays out its grids, the fine grid of a preset is
-laid out here (``on_the_fine_grid``): four fine pixels to an A-scan and eight A-scans
-beyond the field on every side, column 0 at the smallest x and row 0 at the greatest y.
+The fine grid of a preset is laid out here a second time (``on_the_fine_grid``): four
+fine pixels to an A-scan and eight A-scans beyond the field on every side, column 0 at
+the smallest x and row 0 at the greatest y. The scene of a network of the bench has to
+lie on that grid, with the cells that the raster draws there.
 """
 
 import math
@@ -28,7 +29,7 @@ from scipy import ndimage
 from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
-from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa import raster, scene
 from vivarium_eye_vessels.octa.presets import PRESETS, Preset, overlap_b, preset
 from vivarium_eye_vessels.octa.surfaces import (
     SURFACES,
@@ -152,7 +153,7 @@ def test_the_package_says_what_each_of_its_modules_holds() -> None:
         "The text of octa/__init__.py has a paragraph for every module of the package: it "
         f"names {sorted(set(named))}, and the package has {modules}."
     )
-    assert {"presets", "surfaces", "raster"} <= set(modules)
+    assert {"presets", "surfaces", "raster", "scene"} <= set(modules)
     # and the validation package names the modules that measure the pictures
     measuring = sorted(path.stem for path in Path(vnv.__file__).parent.glob("octa_*.py"))
     assert "octa_measures" in measuring
@@ -512,3 +513,108 @@ def test_a_stroke_of_the_raster_is_read_narrower_by_the_count_of_its_skeleton() 
                 expected = with_round_ends / true_px / count_of_a_digital_line(degrees)
                 assert read["width_px"] == pytest.approx(expected, rel=0.03), (degrees, place)
                 assert 0.9 * width_px < read["width_px"] < width_px
+
+
+# ----------------------------------------------------------------------------
+# the scene of a network of the bench
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_the_scene_of_a_bench_network_lies_on_the_grid_of_these_tests(name: str) -> None:
+    device = PRESETS[name]
+    lumens = [6.5, 45.0, om.PLATEAU_LUMEN_UM, 75.0]
+    nodes, segments, meta, _ = om.parallel_vessels(lumens, device.field_mm, 10.0)
+    interchange.validate(nodes, segments, meta)
+
+    # a network of the exchange format is one that the instrument reads
+    scene.check_network(nodes, segments, meta)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+
+    # the border and the flat retina of these tests are those of the scene
+    assert scene.border_um(device) == pytest.approx(border_um(device), rel=1e-12)
+    assert dict(scene.FLAT_DEPTHS_UM) == FLAT_UM
+    assert (scene.FINE_PER_A_SCAN, scene.A_SCANS_BEYOND) == (FINE_PER_A_SCAN, A_SCANS_BEYOND)
+    # the grid, and on it the pieces of the scene, to the last digit
+    laid_out = on_the_fine_grid(nodes, segments, meta, device)
+    grid, pieces = made.grid, made.pieces
+    assert grid.shape == laid_out["shape"] and grid.fine_um == laid_out["fine_um"]
+    assert grid.pitch_um == pitch_um(device)
+    for of_scene, of_tests in (
+        (pieces.start, laid_out["start"]),
+        (pieces.end, laid_out["end"]),
+        (pieces.depth_um, laid_out["depth_um"]),
+        (pieces.drawn_um, laid_out["radius_um"]),
+    ):
+        assert np.array_equal(of_scene, of_tests[pieces.row])
+    assert np.array_equal(pieces.kind, segments["kind"].to_numpy()[pieces.row])
+    # a piece of 10 um is short enough for the instrument, and none is too thin
+    assert made.counts["segments_too_thin"] == made.counts["segments_outside_depth_axis"] == 0
+    # the cells: those that the raster draws on the grid of these tests, with every
+    # piece of the network; a scene keeps the pieces that can reach its grid
+    lumen_cells = grid.k_top + np.flatnonzero(made.occupied)
+    first, last = int(lumen_cells[0]) - 1, int(lumen_cells[-1]) + 1
+    drawn = raster.occupancy(**laid_out, k_top=first, cells=last - first + 1)
+    assert drawn.counts["drawn"] <= len(pieces) < len(segments)
+    assert drawn.counts["beyond_depth_axis"] == 0
+    for number, k in enumerate(range(first, last + 1)):
+        cell = made.cell(k)
+        assert np.array_equal(cell.cover, drawn.cover[number]), k
+        assert np.array_equal(cell.looks, drawn.looks[number]), k
+        assert cell.moving is cell.cover
+    assert not made.cell(first).cover.any() and not made.cell(last).cover.any()
+    # no vessel of the bench has a speed: every piece has its full signal, and the
+    # description of the bench says that a speed would be that of the red cells
+    assert made.counts["segments_without_speed"] == len(pieces)
+    assert (pieces.weight == 1.0).all() and made.cell_free_layer_um == 0.0
+    assert not [note for note in made.notes if "cell_free_layer_um" in note]
+    # the vessels lie in the superficial slab, as a share of every pixel: the reading
+    # of these tests is that of the grid of the scene
+    lumen = made.slabs[om.SUPERFICIAL].lumen
+    assert np.array_equal(lumen, drawn.cover.max(axis=0)[32:-32, 32:-32])
+    assert np.array_equal(grid.blocks(lumen), of_the_field(drawn.cover.max(axis=0), device))
+    assert not made.slabs["deep"].lumen.any()
+    covered = sum(lumens) / math.cos(math.radians(10.0)) / (1000.0 * device.field_mm)
+    assert made.counts["lumen_fraction"][om.SUPERFICIAL] == pytest.approx(covered, rel=0.01)
+
+
+def test_a_field_of_the_bench_without_vessels_gives_a_scene_without_lumen() -> None:
+    device = PRESETS["triton_6mm"]
+    nodes, segments, meta = om.empty_field(device.field_mm)
+
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+
+    # the one piece that a network has lies beyond what the widest border reads
+    assert len(segments) == 1 and made.counts["segments_in_field"] == 0
+    assert not made.occupied.any() and made.grid.cells == 43
+    assert all(not slab.lumen.any() for slab in made.slabs.values())
+    assert [note.split("'")[1] for note in made.notes] == list(device.slabs)
+    # and the noise zones of the preset have their thickness everywhere
+    inner, outer = made.zones
+    assert inner.thickness_um == pytest.approx(FLAT_UM["IPL_INL"] - 9.0)
+    assert outer.thickness_um == pytest.approx(FLAT_UM["OPL_ONL"] - FLAT_UM["IPL_INL"] + 18.0)
+
+
+def test_a_field_of_the_chip_of_the_bench_gives_a_scene() -> None:
+    """A channel of the bench is read at three sampling steps, each a preset of its own
+    with as many A-scans a side."""
+    for step in om.SU_STEPS_UM:
+        field_mm = om.SU_SCANS * step / 1000.0
+        chip = preset(
+            "angiovue_3mm",
+            field_mm=field_mm,
+            a_scans=om.SU_SCANS,
+            b_scans=om.SU_SCANS,
+            export_pixels=om.SU_SCANS,
+            volumes=1,
+            overlap_b=overlap_b(step),
+        )
+        nodes, segments, meta, _ = om.parallel_vessels([om.SU_WIDTHS_UM[-1]], field_mm, 4.0)
+
+        made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), chip)
+
+        assert made.grid.pitch_um == pytest.approx(step) and made.grid.a_scans == om.SU_SCANS
+        assert made.grid.shape == (4 * (om.SU_SCANS + 16),) * 2
+        assert scene.border_um(chip) == pytest.approx(8 * step + 3 * 8.6 / FWHM_PER_SIGMA)
+        channel = om.SU_WIDTHS_UM[-1] / math.cos(math.radians(4.0)) / (1000.0 * field_mm)
+        assert made.counts["lumen_fraction"][om.SUPERFICIAL] == pytest.approx(
+            channel, rel=0.01
+        )

@@ -2364,9 +2364,9 @@ def test_the_scene_of_a_cached_network(name: str, device: str) -> None:
 # ----------------------------------------------------------------------------
 # Makes a network of four capillary beds under two wide vessels, builds its scene in a
 # process of its own and prints the pieces of the scene, the seconds, the peak of the
-# process in MB and the size of the scene in MB.
+# process in MB (nan where the system does not keep it) and the size of the scene in MB.
 COST_SCRIPT = """
-import resource, sys, time
+import sys, time
 import numpy as np, pandas as pd
 from vivarium_eye_vessels.octa.presets import PRESETS
 from vivarium_eye_vessels.octa.scene import FLAT_DEPTHS_UM, build_scene
@@ -2409,10 +2409,10 @@ meta = {
 began = time.perf_counter()
 made = build_scene(nodes, segments, meta, flat(FLAT_DEPTHS_UM), device)
 seconds = time.perf_counter() - began
-# The peak of this process alone: where the system keeps it, the high-water mark of its
-# own memory, which does not hold what the process that started it had taken.
-in_mb = 1024.0**2 if sys.platform == "darwin" else 1024.0
-peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / in_mb
+# The peak of this process alone is the high-water mark of its own memory. The largest
+# resident size that a system reports for a process can hold what the process that
+# started it had taken, so it is not read in its place.
+peak = float("nan")
 try:
     with open("/proc/self/status") as status:
         marks = [line.split()[1] for line in status if line.startswith("VmHWM:")]
@@ -2446,6 +2446,8 @@ def test_a_scene_stays_within_its_memory(
         f"process {peak_mb:.0f} MB, the scene {scene_mb:.0f} MB"
     )
     assert segments <= in_field < 1.1 * segments
+    if math.isnan(peak_mb):
+        pytest.skip("This system does not keep the peak of the memory of a process.")
     assert peak_mb < 1024.0 * limit_gb
     # and with room: the arrays of all cells are never in memory at once
     assert peak_mb < 0.6 * 1024.0 * limit_gb

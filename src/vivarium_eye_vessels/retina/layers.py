@@ -42,13 +42,14 @@ varies a little from place to place, which gives the outline its wobble
 **The beds** are numbered as in the files of a network: 0 the bed of the nerve fibre
 layer (radial capillaries in up to three sheets), 1 the superficial, 2 the intermediate
 and 3 the deep bed. Three things are said of a bed at a place and are kept apart. Whether
-it is there (:meth:`Layers.bed_present`): a bed ends at a closed line about the fovea and
-at the nerve head, and nowhere else. How much of it there is
-(:meth:`Layers.bed_length`): a length of vessel per area that has a value at every place,
-also where the bed is not, so that whatever borders a bed knows how dense the bed beside
-it is. And how deep it lies (:meth:`Layers.bed_depth`). On the slope of the pit the
-superficial and the intermediate bed converge on one sheet in the middle of the inner
-nuclear layer, and every bed fills in from its inner edge outwards.
+it is there (:meth:`Layers.bed_present`): the superficial, the intermediate and the deep
+bed end at a closed line about the fovea and at the nerve head, and nowhere else; the bed
+of the nerve fibre layer also ends where that layer is too thin for it. How much of it
+there is (:meth:`Layers.bed_length`): a length of vessel per area that has a value at
+every place, also where the bed is not, so that whatever borders a bed knows how dense
+the bed beside it is. And how deep it lies (:meth:`Layers.bed_depth`). On the slope of
+the pit the superficial and the intermediate bed converge on one sheet in the middle of
+the inner nuclear layer, and every bed fills in from its inner edge outwards.
 
 Places are in mm in the frame of the engine (fovea at the origin, disc at positive x, +y
 superior). Thicknesses and depths are returned in mm; the parameters and the traits are
@@ -127,7 +128,7 @@ _RISE = {1: "rise_svp", 2: "rise_icp", 3: "rise_dcp"}
 _LENGTH = {0: "length_nfl", 1: "length_svp", 2: "length_icp", 3: "length_dcp"}
 _FALL = {1: "svp_fall", 3: "dcp_fall"}
 # The line about the fovea on which the inner retina has a given thickness is looked for
-# out to this distance, mm, by halving the interval this many times (to 0.1 nm).
+# out to this distance, mm, by halving the interval this many times (to 1e-10 mm).
 _ZONE_SEARCH = 1.2
 _HALVINGS = 34
 # The zone that the engine planned is described by its radius in directions this far
@@ -810,16 +811,16 @@ class Layers:
     ) -> np.ndarray:
         """Whether a bed is there at places (bool).
 
-        A bed ends at a closed line about the fovea and at the nerve head, and nowhere
-        else; how thick the retina is at a place far from both is never asked. The
-        superficial bed (1) lies outside the outline of the avascular zone, the
-        intermediate (2) and the deep bed (3) outside the lines on which the inner
-        retina is thicker than at the edge of the zone by the third number of
-        ``rise_icp`` and of ``rise_dcp``, and all three outside ``disc_edge`` disc
-        radii from the centre of the disc. The bed of the nerve fibre layer (0) lies
-        outside the smooth contour of the zone, reaches onto the nerve head as far as
-        ``disc_inner`` disc radii, and has its sheet ``sheet`` (0, 1 or 2) where the
-        layer is thick enough for it.
+        The superficial, the intermediate and the deep bed end at a closed line about
+        the fovea and at the nerve head, and nowhere else; how thick the retina is at a
+        place far from both is never asked. The superficial bed (1) lies outside the
+        outline of the avascular zone, the intermediate (2) and the deep bed (3) outside
+        the lines on which the inner retina is thicker than at the edge of the zone by
+        the third number of ``rise_icp`` and of ``rise_dcp``, and all three outside
+        ``disc_edge`` disc radii from the centre of the disc. The bed of the nerve fibre
+        layer (0) lies outside the smooth contour of the zone, reaches onto the nerve
+        head as far as ``disc_inner`` disc radii, and has its sheet ``sheet`` (0, 1 or
+        2) only where the layer is thick enough for it.
         """
         bed, p = _bed(bed), self.params
         sheet = _sheet(bed, sheet)

@@ -1458,7 +1458,9 @@ radius of the eye over `plexus.faz_radius`, plus 0.085 times the normal number o
 with a large zone thus has a pit that keeps less of the inner layers at its centre and less
 outer retina there. The layers read the first eight traits and the five densities. `lumen`,
 `free_zone`, `blood_flow`, `ring_phase` and `lattice_angle` are read by nothing in the
-package: they are kept for whatever builds the beds and solves their flow.
+package: they are kept for whatever builds the beds and solves their flow. The ranges given
+for 1,000 eyes are those of the seeds 0 to 999; the others follow from the cut at two
+standard deviations.
 
 **Against measured layers.** The constants of the mean eye were fitted to the mean thickness
 of the layers in the sectors of the ETDRS grid in eyes under 30 years (Najeeb et al. 2022,
@@ -1489,7 +1491,7 @@ are not as close.
   and there the model is thicker: 5.5, 20.8, 17.4, 21.5 and 19.7 um of the five inner layers
   from the inside against 9.9, 11.2, 17.1, 13.8 and 20.8, which is 85 um of inner retina
   against 73, and 284 um of retina against 247. At the fovea itself the retina of the model
-  has 233 um (standard deviation between the forty eyes 17 um) and 9 um of inner retina.
+  has 232 um (standard deviation between the forty eyes 17 um) and 9 um of inner retina.
 - **The outer retina** has no sectors in the model. It has 156 um in the inner and 140 um in
   the outer ring, where the source has 141 to 155 and 127 to 138 um from sector to sector
   (its total less its five inner layers). The whole retina of the model is therefore thicker
@@ -1505,7 +1507,7 @@ superior and 34.7 um inferior).
 
 **The avascular zone of the capillaries** is where the inner retina is thin. Its smooth
 contour is the line about the fovea on which the inner retina has the critical thickness of
-the eye, the trait `t_crit` (`zone_radius(theta)`; found by halving, to 0.1 nm). In every
+the eye, the trait `t_crit` (`zone_radius(theta)`; found by halving, to 1e-10 mm). In every
 direction it is held inside 0.93 of the zone that the engine planned (`zone_cap`): the
 capillaries are to reach further in than the tissue sites of the engine do. Along the contour
 the critical thickness varies with a standard deviation of 9 % of itself, at wavelengths of
@@ -1546,18 +1548,20 @@ generator of beds is asked for, not what one makes.
 | 2, intermediate | outside the line on which the inner retina is 20 um thicker than `t_crit`, and outside the rim of the disc | 26 mm per mm^2 times exp(-(e / 0.685)^2.2), e being the elliptical radius with semi-axes of 7.9 mm temporally, 10.0 nasally, 8.5 superiorly and 7.0 inferiorly | 1.5 um below the border of the inner plexiform and the inner nuclear layer |
 | 3, deep | outside the line on which the inner retina is 32 um thicker than `t_crit`, and outside the rim of the disc | 22.5 mm per mm^2 to 2.5 mm, 0.88 of that at 4.5 mm, 0.79 at 8 mm, 0.66 at 10 mm and 0.60 from 13 mm | 1 um above the border of the inner nuclear and the outer plexiform layer |
 
-A bed ends at its closed line about the fovea and at the nerve head, and nowhere else. Every
-length is multiplied by the traits `density` and `density_bed_` of the eye. Towards the fovea
-a bed fills in from its inner edge: the share of its meshes that exist is 0.15 (superficial)
-or 0.4 (intermediate, deep) at the edge and complete 45 or 40 um of inner retina further on,
-and the length goes as the square root of that share; beyond 0.9 to 1.5 mm from the fovea
-these rules of the slope no longer act. The depth of beds 1 to 3 varies from place to place by
-a noise fixed in the tissue (wavelengths of 0.06 to 0.25 mm), with a standard deviation of
-0.18 of the ganglion cell layer for the superficial bed, of 5 um for the intermediate and of
-2 um for the deep one. On the slope of the pit the superficial and the intermediate bed
-converge on one sheet in the middle of the inner nuclear layer. Where the nerve fibre layer
-has room for one sheet more, the sheets of bed 0 move to their new levels over 10 um of
-thickness.
+Beds 1 to 3 end at their closed lines about the fovea and at the nerve head, and nowhere
+else: how thick the retina is far from both is never asked. Bed 0 also ends where the nerve
+fibre layer is too thin for it: on the temporal meridian it is absent from 3 mm on in every
+one of the forty eyes. Every length is multiplied by the traits `density` and `density_bed_`
+of the eye. Towards the fovea beds 1 to 3 fill in from their inner edges: the share of the
+meshes that exist is 0.15 (superficial) or 0.4 (intermediate, deep) at the edge and complete
+45 or 40 um of inner retina further on, and the length goes as the square root of that share;
+beyond 0.9 to 1.5 mm from the fovea these rules of the slope no longer act. The depth of
+beds 1 to 3 varies from place to place by a noise fixed in the tissue (wavelengths of 0.06 to
+0.25 mm), with a standard deviation of 0.18 of the ganglion cell layer for the superficial
+bed, of 5 um for the intermediate and of 2 um for the deep one. On the slope of the pit the
+superficial and the intermediate bed converge on one sheet in the middle of the inner nuclear
+layer. Where the nerve fibre layer has room for one sheet more, the sheets of bed 0 move to
+their new levels over 10 um of thickness.
 
 What that gives in the forty eyes:
 
@@ -1573,8 +1577,8 @@ What that gives in the forty eyes:
   temporal-superior diagonal, where `TARGETS` has about 6.0 and 8.2 mm (C3).
 - **Depths** at 1 mm temporal of the fovea, beds 1 to 3: 65, 114 and 152 um below the ILM
   (standard deviations between eyes 8, 7 and 8 um), 49 and 38 um apart. `TARGETS` has peaks
-  at 67, 115 and 157 um there and separations of 48 and 42 um (C1 and C2). At 2 mm nasal the
-  beds lie at 80, 122 and 154 um.
+  at 67, 115 and 157 um there and separations of 48 and 42 um (C1 and C2). In the window of
+  1 mm at 2 mm nasal the beds lie at 80, 122 and 154 um in the mean.
 - **The inner edges** of the intermediate and the deep bed lie 0.37 and 0.41 mm from the
   fovea in the nasal direction, in the mean of the seeds 0 to 299, where the outline of the
   zone has a mean radius of 0.29 mm.
@@ -1630,7 +1634,8 @@ else, depths between the borders named for them), the comparison with the measur
 the layers of seed 11 as they are (`THE_LAYERS_OF_THE_SEED`), so that a change which was not
 meant to alter the layers is seen to have altered them. One test grows an eye of a coarse
 plexus for twenty steps and asks its layers everything at every step, beside one that is left
-alone: tissue, trees and node table of the two are the same to the last bit.
+alone: tissue and trees of the two are the same to the last bit, and they are drawn as the
+same node table.
 
 ### 12.3 Blood (`hemo.py`)
 
@@ -1672,7 +1677,7 @@ Pa; `MMHG` = 133.322 is the pascals of one mmHg.
   given pressure has no such pressures and comes back as not solved, with NaN. A square mesh
   of 87,025 junctions and 173,460 vessels takes 0.9 s (the process then holds 0.3 GB), one of
   240,100 junctions 3.8 s and 0.65 GB, and no junction of either is out of balance by more
-  than 6e-12 of what passes through it. Such a solve suits networks that lie nearly in a
+  than 7e-12 of what passes through it. Such a solve suits networks that lie nearly in a
   plane, as beds of vessels do.
 
 What the module does not have: a rule for how the red cells divide where a vessel forks (every

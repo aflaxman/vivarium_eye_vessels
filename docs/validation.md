@@ -1327,10 +1327,10 @@ measurements, their targets and their tests.
 **What is measured.** `TARGETS` lists 53 quantities in eleven groups, each with its value in
 real eyes, a tolerance for the mean of eight eyes, its source and the functions that measure
 it: 43 functions in all, which with three that they share (`loops`, `depth_layer`,
-`vessels_between_junctions`) and the two that make a `Network` (`network`, `load`) are what
-the module makes public. They never change a network and do not validate it: a network that
-breaks a rule of the format can be measured too, and part of what is measured is whether it
-does.
+`vessels_between_junctions`) and the two that make a `Network` (`network`, `load`) are the
+public functions of the module. They never change a network and do not validate it: a
+network that breaks a rule of the format can be measured too, and part of what is measured
+is whether it does.
 
 | Group | Quantities | What |
 |---|---|---|
@@ -1355,8 +1355,9 @@ the slabs in which histology counted the beds (`DEPTH_LAYERS`) and as an instrum
 them, as the maxima of the profile along depth blurred to an axial resolution of 6.3 um.
 Where blood is followed through a network (which bed it came through, what share of it
 passed a vessel of some kind), it is mixed at every node in proportion to the flows that
-arrive. What a function counts, it counts in the field without its margin, because a node in
-the margin may have lost a piece to the cut.
+arrive. What a function counts, it counts in the window that it is given or, where it takes
+none, in the field without its margin, because a node in the margin may have lost a piece to
+the cut.
 
 **What the targets are, and are not.**
 
@@ -1375,6 +1376,17 @@ the margin may have lost a piece to the cut.
   synthetic trees (3.1). Here each function follows the method of its source as its docstring
   says (loops from wall to wall, as histology traced them; a depth profile at the resolution
   of an instrument), and no real measurement is in the package to hold it against.
+- **Where the words of a target and its function differ, the function is what is measured.**
+  F6 speaks of the speed in bed 3 over that in beds 1 and 2; `capillary_flow` gives the speed
+  in the deep bed over that in the beds above it together, the labels 0 to 2.
+- **Four quantities read what the maker of a network reports about its own work**, under
+  keys of the description that the format does not fix: what was taken out of the beds
+  (`meta["removed"]`, H3), the places that found no junction (`meta["flow"]["places_far"]`,
+  H4), the layer without red cells at the wall of a capillary
+  (`meta["flow"]["cell_free_layer_um"]`, F3; 0.9 um where a network does not say) and the
+  share of arterial roots whose pressure in the tree lies below the one that the beds need
+  (`meta["flow"]["roots_below"]`, F7). No maker of networks is in the package: whoever
+  writes one writes these keys so, or the functions follow.
 
 **The one quantity that needs no network.** D1 is the area of the avascular zone over at
 least 200 eyes that are not grown: the outline on which the layer model lays the innermost

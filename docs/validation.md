@@ -1366,7 +1366,8 @@ none, in the field without its margin, because a node in the margin may have los
 the cut.
 
 **What a network holds.** A network ends where its field and its margin end, and a
-measurement is of a place: a window, a ring or a circle about the fovea, the fovea itself.
+measurement is of a place: a window, a ring or a circle about the fovea, a band about the
+avascular zone, the fovea itself.
 A place that the network does not hold is refused with a `ValueError` that names the place
 and the field. No vessel there is not a bed of length 0: the windows of the sources lie 2 mm
 nasal and 1 mm temporal of the fovea, and a field of 3 mm at the fovea does not hold the
@@ -1445,7 +1446,7 @@ axis ratio of 1.16 ± 0.09, and the direction of their long axis has an interqua
 the outline of the layer model, not of a bed: a ring of capillaries that lies on it, and
 gives way where a drawn vessel reaches inside, has yet to be made.
 
-**Tests** (`tests/test_vnv_capillary_anatomy.py`, 70 tests). The networks are drawn by hand:
+**Tests** (`tests/test_vnv_capillary_anatomy.py`, 74 tests). The networks are drawn by hand:
 a honeycomb, whose length per area and whose loops follow from the length of its edges;
 sheets of it at the depths of the beds; rings and circles about the fovea; straight vessels
 with capillaries at known distances; rungs whose speeds Poiseuille's law gives; and small
@@ -2171,7 +2172,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 1362) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 1366) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,

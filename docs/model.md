@@ -1248,7 +1248,7 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (1362 tests) about 15 minutes.
+minutes, the test suite (1366 tests) about 15 minutes.
 
 ## 12. The base for depth and capillary beds
 

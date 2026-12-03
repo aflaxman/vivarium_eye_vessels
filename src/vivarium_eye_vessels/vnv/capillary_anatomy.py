@@ -30,14 +30,14 @@ of ``meta["field"]`` without its margin; what a function counts, it counts in th
 unless it says otherwise, because a node in the margin may have lost a piece to the cut.
 
 **What a network holds.** A network ends where its field and its margin end, and a
-measurement is of a place: a window, a ring or a circle about the fovea, the fovea
-itself. A place that the network does not hold is refused with ``ValueError``, by the
-name of the place and of the field: no vessel there is not a bed of length 0. A length
-is taken where the network holds every vessel, in field and margin; nodes are counted
-in the field. Where one entry of a larger answer is of such a place and the rest is
-not, that entry is NaN. A bed label that the format does not have, a choice of pieces
-that is not one truth value for each piece, and what is no :class:`Network` (a table,
-say) are refused as well.
+measurement is of a place: a window, a ring or a circle about the fovea, a band about
+the avascular zone, the fovea itself. A place that the network does not hold is refused
+with ``ValueError``, by the name of the place and of the field: no vessel there is not
+a bed of length 0. A length is taken where the network holds every vessel, in field and
+margin; nodes are counted in the field. Where one entry of a larger answer is of such a
+place and the rest is not, that entry is NaN. A bed label that the format does not
+have, a choice of pieces that is not one truth value for each piece, and what is no
+:class:`Network` (a table, say) are refused as well.
 
 **Lengths.** A length per area is the projected length of the centrelines inside a
 region over the area of the region. It is taken exactly: every piece is cut into parts
@@ -1096,6 +1096,18 @@ def _zone_of_all_vessels(net: Network) -> np.ndarray:
     return region
 
 
+def _require_band(net: Network, band: np.ndarray, lo: float, hi: float) -> None:
+    """Refuse a band about the avascular zone, given as its pixels on the picture about
+    the fovea, unless the centre of every pixel of it lies in field and margin."""
+    rows, columns = np.flatnonzero(band.any(axis=1)), np.flatnonzero(band.any(axis=0))
+    if len(rows) == 0:
+        return
+    x0, x1 = (-_ZONE_HALF + (columns[[0, -1]] + 0.5) * _ZONE_PIXEL).tolist()
+    y0, y1 = (-_ZONE_HALF + (rows[[0, -1]] + 0.5) * _ZONE_PIXEL).tolist()
+    place = f"band from {lo:g} to {hi:g} um outside the outline of the avascular zone"
+    _require_held(net, (x0, y0, x1, y1), place, with_margin=True)
+
+
 def _bed_weights(net: Network, parts: _Parts) -> dict[str, np.ndarray]:
     """The length of each part as capillary of each bed label and as drawn vessel."""
     role, bed = net.role[parts.piece], net.bed[parts.piece]
@@ -1120,7 +1132,10 @@ def lengths_about_the_zone(
     the capillaries of each bed label (``bed_0`` to ``bed_3``) and the drawn vessels.
     A band that begins at 0 holds the capillaries of the outline itself, the terminal
     ring. The zone is that of all vessels, and a band reaches as far as the picture of
-    2 mm about the fovea.
+    2 mm about the fovea. Its area is that of all of it on the picture, so the network
+    has to hold all of that: a band of which a part lies outside field and margin is
+    refused, as a ring of :func:`lengths_about_the_fovea` is, and not measured as far
+    as the network goes. A network that holds the picture holds every band.
     """
     region = _zone_of_all_vessels(net)
     parts = _parts(net, _about_the_fovea(net))
@@ -1140,6 +1155,7 @@ def lengths_about_the_zone(
             band, chosen = (outside > lo) & (outside <= hi), (of_part > lo) & (of_part <= hi)
         else:
             band, chosen = ~region & (outside <= hi), on_picture & (of_part <= hi) & ~in_zone
+        _require_band(net, band, lo, hi)
         area = band.sum() * _ZONE_PIXEL**2
         rows[f"{lo:g}-{hi:g}"] = {"area_mm2": area} | {
             name: weight[chosen].sum() / area for name, weight in weights.items()
@@ -2070,6 +2086,12 @@ def flow_balance(
     (mm^3/s; 0.004 pL/s), where a difference is the last digit of a solver, and which
     a tip without flow is. Given: ``nodes`` looked at, ``out_of_balance`` among them,
     and the ``largest`` difference over throughput.
+
+    A root is found as a node of the node table at which no drawn piece arrives,
+    however many leave it. That relies on a rule of the format, that a drawn piece runs
+    from the side of its parent, which
+    :func:`~vivarium_eye_vessels.retina.interchange.validate` enforces and this
+    function does not check.
     """
     solved = np.isfinite(net.flow)
     surplus = np.zeros(net.node_count)

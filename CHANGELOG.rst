@@ -114,7 +114,7 @@
    - **Documents.** ``docs/model.md``, section 12, describes the base,
      what it was measured against and what it waits for;
      ``docs/validation.md``, section 3.9, the measurements
-   - **Tests.** 1362 tests (682 before), about 15 minutes.
+   - **Tests.** 1366 tests (682 before), about 15 minutes.
      The eyes that the new tests grow have a coarse plexus
 
  - A command writes eyes as a dataset for testing image-analysis

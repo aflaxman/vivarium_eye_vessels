@@ -1459,10 +1459,13 @@ def about_the_fovea(
     leave_open: int = 0,
     flow: float = math.nan,
     side: float = 2.4,
+    centre: tuple[float, float] = (0.0, 0.0),
+    margin: float = 0.1,
 ) -> Sketch:
     """A terminal ring about the fovea, an ellipse or a circle, and the outline that
-    its network declares: the polygon through its nodes."""
-    sketch = Sketch(side=side, margin=0.1)
+    its network declares: the polygon through its nodes. The field lies at the fovea
+    unless it is given another centre."""
+    sketch = Sketch(centre=centre, side=side, margin=margin)
     corners = circle(
         sketch, radius, role=RING, axes=axes, turned=turned, leave_open=leave_open, flow=flow
     )
@@ -2538,6 +2541,48 @@ def test_blood_is_kept_where_a_vessel_ends_and_only_in_the_field() -> None:
     assert ca.flow_balance(barely, tolerance=1e-6)["out_of_balance"] == 0
 
 
+def test_blood_enters_at_the_root_of_a_tree_however_many_vessels_leave_it() -> None:
+    d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
+    x, y = DISC
+
+    def nerve_head(trunk: float | None = None) -> ca.Network:
+        """A field at the nerve head: two branches of the central artery, of three parts
+        of blood and of two, each with a capillary, and a venule that takes both to a
+        vein. With ``trunk`` the artery has a piece before its fork, which carries so
+        many parts."""
+        sketch = Sketch(centre=DISC, side=1.0, margin=0.1)
+        fork, up, down = (x, y, d), (x, y + 0.2, d), (x, y - 0.2, d)
+        if trunk is not None:
+            sketch.drawn([(x - 0.2, y, d), fork], ARTERY, 0.02, flow=trunk * Q)
+        sketch.drawn([fork, up], ARTERY, 0.02, flow=3 * Q)
+        sketch.drawn([fork, down], ARTERY, 0.02, flow=2 * Q)
+        first, second = (x + 0.1, y + 0.2, bed), (x + 0.1, y - 0.2, bed)
+        joined = (x + 0.2, y, bed)
+        sketch.vessel([up, first], role=FEEDING, flow=3 * Q)
+        sketch.vessel([down, second], role=FEEDING, flow=2 * Q, pathway=1)
+        sketch.vessel([first, joined], flow=3 * Q)
+        sketch.vessel([second, joined], flow=2 * Q)
+        sketch.vessel([joined, (x + 0.3, y, d)], role=POSTCAPILLARY, flow=5 * Q)
+        sketch.drawn([(x + 0.45, y, d), (x + 0.3, y, d)], VEIN, 0.02, flow=-5 * Q)
+        return sketch.network()
+
+    # the fork is the node of the node table without a parent, and two pieces leave it:
+    # the five parts that they carry away enter the network there, and none is lost
+    net = nerve_head()
+    at_the_fork = node_at(net, x, y)
+    assert net.tree_node[at_the_fork] >= 0 and net.degree()[at_the_fork] == 2
+    entering = ca.flow_balance(net)
+    assert (entering["nodes"], entering["out_of_balance"]) == (5, 0)
+    assert entering["largest"] < 1e-12
+    # with a piece that arrives at it, the fork is a node as any other, at which the
+    # blood is kept or is not; the root is where that piece begins
+    kept = ca.flow_balance(nerve_head(trunk=5.0))
+    assert (kept["nodes"], kept["out_of_balance"]) == (6, 0) and kept["largest"] < 1e-12
+    short = ca.flow_balance(nerve_head(trunk=4.0))
+    assert (short["nodes"], short["out_of_balance"]) == (6, 1)
+    assert short["largest"] == pytest.approx(1 / 4.5)
+
+
 def test_the_speeds_of_a_bed_are_held_against_its_own_mean() -> None:
     radius = 0.0035
     lumen = math.pi * radius**2
@@ -3339,6 +3384,178 @@ def test_a_zone_is_looked_for_where_a_network_holds_the_fovea() -> None:
         "from -0.6 to 0.6 and y from -0.6 to 0.6 mm, which is less than the 2 mm about the "
         "fovea in which a zone is looked for",
     }
+
+
+def test_a_zone_needs_a_tenth_of_a_millimetre_about_the_fovea_in_the_field() -> None:
+    def in_a_field_from(x0: float) -> ca.Network:
+        """A terminal ring of 0.3 mm in a field of 1 mm that begins at ``x0``, whose
+        margin of 0.4 mm holds the whole ring."""
+        sketch = about_the_fovea(axes=None, side=1.0, centre=(x0 + 0.5, 0.0), margin=0.4)
+        return sketch.network()
+
+    # the centre of a zone is looked for within 0.1 mm of the foveal centre: a field that
+    # begins 0.1 mm temporal of the fovea holds that, and the zone of the ring is measured
+    net = in_a_field_from(-0.1)
+    zone = ca.avascular_zone(net)
+    assert zone["closed"] and zone["area_mm2"] == pytest.approx(
+        math.pi * (0.3 - LINE) ** 2, rel=0.005
+    )
+    assert ca.declared_zone(net)["measured_over_declared"] == pytest.approx(
+        (0.3 - LINE) ** 2 / 0.09, abs=0.004
+    )
+    # a field that begins 0.05 mm temporal of it holds the foveal centre, and the whole
+    # ring with its margin, but not the 0.1 mm about the centre: no zone is looked for
+    near = in_a_field_from(-0.05)
+    assert near.in_field(np.zeros(1), np.zeros(1)).all() and ca.terminal_ring(near)["closed"]
+    refused = (
+        r"The fovea, with 0.1 mm about it, does not lie in what the network holds: its "
+        r"field of 1 mm at \(0.45, 0\), x from -0.05 to 0.95 and y from -0.5 to 0.5 mm"
+    )
+    for measure in (
+        ca.avascular_zone,
+        ca.bed_zones,
+        ca.lengths_about_the_zone,
+        ca.ring_speed,
+    ):
+        with pytest.raises(ValueError, match=refused):
+            measure(near)
+    assert ca.declared_zone(near)["measured_over_declared"] is None
+
+
+def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> None:
+    # a field of 1 mm at the fovea holds, with its margin of 0.1 mm, x and y from -0.6 to
+    # 0.6: a ring of 0.3 mm and circles of capillaries at 0.36 and at 0.55 mm
+    sketch = about_the_fovea(axes=None, side=1.0)
+    circle(sketch, 0.36, bed=SUPERFICIAL)
+    circle(sketch, 0.55, bed=INTERMEDIATE)
+    net = sketch.network()
+    assert net.held() == pytest.approx((-0.6, -0.6, 0.6, 0.6))
+    inner, around = 0.3 - LINE, 2 * math.pi
+
+    def band(lo: float, hi: float) -> float:
+        return math.pi * ((inner + hi) ** 2 - (inner + lo) ** 2)
+
+    # bands that end before the margin does are measured, the last of them 11 um before
+    bands = ca.lengths_about_the_zone(net, bands_um=((0, 45), (0, 200), (200, 290)))
+    expected = {
+        "0-45": (band(0, 0.045), around * 0.3, 0.0),
+        "0-200": (band(0, 0.2), around * (0.3 + 0.36), 0.0),
+        "200-290": (band(0.2, 0.29), 0.0, around * 0.55),
+    }
+    for name, (area, superficial, intermediate) in expected.items():
+        assert bands.loc[name, "area_mm2"] == pytest.approx(area, rel=0.01), name
+        assert bands.loc[name, "bed_1"] == pytest.approx(superficial / area, rel=0.01), name
+        assert bands.loc[name, "bed_2"] == pytest.approx(intermediate / area, rel=0.01), name
+    # the band from 200 to 600 um reaches 0.9 mm from the fovea, and the network holds
+    # 0.66 of its 1.76 mm^2. There the circle at 0.55 mm is a bed of 5.3 mm per mm^2;
+    # over the area of the whole band it would be one of 2.0
+    field = (
+        r"its field of 1 mm at \(0, 0\) with its margin of 0.1 mm, x from -0.6 to 0.6 and "
+        r"y from -0.6 to 0.6 mm\. No vessel is measured where a network has none to show\."
+    )
+    with pytest.raises(
+        ValueError,
+        match="The band from 200 to 600 um outside the outline of the avascular zone does "
+        "not lie in what the network holds: " + field,
+    ):
+        ca.lengths_about_the_zone(net, bands_um=((200, 600),))
+    # so is a band that ends 9 um beyond the margin, wherever it stands among the bands
+    with pytest.raises(ValueError, match="The band from 200 to 310 um outside the outline"):
+        ca.lengths_about_the_zone(net, bands_um=((0, 200), (200, 310)))
+
+    # a band reaches as far as the picture of 2 mm about the fovea: a network that holds
+    # that picture and no more holds every band, and one that holds less not the plateau
+    exactly = about_the_fovea(axes=None, side=1.8)
+    less = about_the_fovea(axes=None, side=1.6)
+    for sketch in (exactly, less):
+        circle(sketch, 0.75, bed=SUPERFICIAL)
+    net = exactly.network()
+    assert net.held() == pytest.approx((-1.0, -1.0, 1.0, 1.0))
+    measured = ca.lengths_about_the_zone(net)
+    assert list(measured.index) == ["0-45", "0-200", "400-1000"]
+    # the plateau on the picture: the ring between the circles of 0.7 and of 1.3 mm, less
+    # the four segments of it that lie beyond the sides of the square of 2 mm
+    far = inner + 1.0
+    beyond_a_side = far**2 * math.acos(1 / far) - math.sqrt(far**2 - 1)
+    plateau = band(0.4, 1.0) - 4 * beyond_a_side
+    assert measured.loc["400-1000", "area_mm2"] == pytest.approx(plateau, rel=0.005)
+    assert measured.loc["400-1000", "bed_1"] == pytest.approx(
+        around * 0.75 / plateau, rel=0.005
+    )
+    with pytest.raises(
+        ValueError,
+        match="The band from 400 to 1000 um outside the outline of the avascular zone does "
+        r"not lie in what the network holds: its field of 1.6 mm at \(0, 0\) with its margin "
+        "of 0.1 mm, x from -0.9 to 0.9 and y from -0.9 to 0.9 mm",
+    ):
+        ca.lengths_about_the_zone(less.network())
+
+    # a band is held by where it lies, in x and in y. An oval ring that stands upright, in
+    # a field that reaches with its margin 0.35 mm temporal of the fovea and 0.7 mm above
+    # and below it: a band of 100 um reaches 0.3 mm to either side and 0.5 mm up and down
+    oval = about_the_fovea(axes=(0.4, 0.2), turned=90.0, side=1.2, centre=(0.35, 0.0))
+    net = oval.network()
+    assert net.held() == pytest.approx((-0.35, -0.7, 1.05, 0.7))
+    beside = ca.lengths_about_the_zone(net, bands_um=((0, 100),))
+    # the area within a distance of a convex outline: its perimeter times the distance,
+    # and a circle of that radius
+    area = perimeter_of_an_ellipse(0.4 - LINE, 0.2 - LINE) * 0.1 + math.pi * 0.1**2
+    assert beside.loc["0-100", "area_mm2"] == pytest.approx(area, rel=0.005)
+    assert beside.loc["0-100", "bed_1"] == pytest.approx(
+        perimeter_of_an_ellipse(0.4, 0.2) / area, rel=0.005
+    )
+
+    # and it is held to the pixel of the picture, on each of the four sides: pixel (row,
+    # column) has its centre (column + 0.5, row + 0.5) um from the corner at (-1, -1) mm
+    sketch = Sketch(centre=(0.1, -0.2), side=1.0, margin=0.1)
+    depth = BED_DEPTH[SUPERFICIAL]
+    sketch.vessel([(0.0, 0.0, depth), (0.05, 0.0, depth)])
+    net = sketch.network()
+    assert net.held() == pytest.approx((-0.5, -0.8, 0.7, 0.4))
+
+    def two_pixels(x: float, y: float) -> np.ndarray:
+        """A band of two pixels: the one at the fovea and the one at a place."""
+        picture = np.zeros((2000, 2000), dtype=bool)
+        picture[1000, 1000] = True
+        picture[math.floor(1000 * (y + 1)), math.floor(1000 * (x + 1))] = True
+        return picture
+
+    for x, y in ((-0.4995, 0.0), (0.6995, 0.0), (0.0, -0.7995), (0.0, 0.3995)):
+        ca._require_band(net, two_pixels(x, y), 0.0, 45.0)
+    for x, y in ((-0.5005, 0.0), (0.7005, 0.0), (0.0, -0.8005), (0.0, 0.4005)):
+        with pytest.raises(
+            ValueError,
+            match=r"The band from 0 to 45 um outside the outline of the avascular zone does "
+            r"not lie in what the network holds: its field of 1 mm at \(0.1, -0.2\) with its "
+            "margin of 0.1 mm, x from -0.5 to 0.7 and y from -0.8 to 0.4 mm",
+        ):
+            ca._require_band(net, two_pixels(x, y), 0.0, 45.0)
+    # a band without a pixel lies nowhere, and is not refused
+    ca._require_band(net, np.zeros((2000, 2000), dtype=bool), 0.0, 45.0)
+
+
+def test_collecting_venules_per_area_are_those_of_a_ring_that_the_field_holds() -> None:
+    # two collecting venules of an eye, 0.3 and 0.58 mm from the fovea
+    eye = Sketch(side=3.0, margin=0.1)
+    deep = BED_DEPTH[DEEP]
+    for x in (0.3, -0.58):
+        eye.vessel([(x - 0.05, 0.0, deep), (x, 0.0, deep)], bed=DEEP, flow=Q)
+        eye.vessel([(x, 0.0, deep), (x, 0.02, 0.07)], role=COLLECTING, radius=0.009, flow=Q)
+    ring = (0.2, 0.6)
+    area = math.pi * (0.6**2 - 0.2**2)
+    whole = ca.collecting_venules(eye.network(), ring=ring)
+    assert whole["feet"] == 2 and whole["per_mm2"] == pytest.approx(2 / area)
+    # a field of 1 mm holds that ring with its margin of 0.1 mm, but not the capillary
+    # that brings blood of the deep bed to the venule in the margin, whose middle lies 5 um
+    # beyond the cut: what such a network shows in the ring is half of what the eye has
+    # there, and it gives no number for it
+    part = eye.cut_out((0.0, 0.0), 1.0, 0.1).network()
+    assert part.piece_count == 3 and part.holds((-0.6, -0.6, 0.6, 0.6))
+    found = ca.collecting_venules(part, ring=ring)
+    assert found["feet"] == 1 and math.isnan(found["per_mm2"])
+    # a ring that ends where the field ends is counted
+    within = ca.collecting_venules(part, ring=(0.2, 0.5))
+    assert within["per_mm2"] == pytest.approx(1 / (math.pi * (0.5**2 - 0.2**2)))
 
 
 def test_a_bed_label_and_a_choice_of_pieces_are_those_of_the_network(

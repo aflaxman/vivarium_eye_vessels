@@ -28,8 +28,31 @@ Vivarium dependency:
   testing image-analysis algorithms: the graph of every eye as tables, and masks drawn
   from it in several fields of view (the command ``vessel_dataset``).
 
-A seed is a whole number from 0 up, and a parameter name that ``PARAMS`` or
-``GEOMETRY_PARAMS`` does not have is an error.
+Four more modules are the base for the capillary beds of an eye and for the depth of its
+vessels. No capillary bed is made yet: nothing in the package draws one, and nothing
+writes a network.
+
+- :mod:`~vivarium_eye_vessels.retina.tissue` is randomness that is fixed in the tissue of
+  an eye: hashes of the eye, of a use and of whole numbers that name something in the
+  tissue (``seed_key``, ``hash_u64``, ``hash01``, ``hash_normal``, ``trait``), jittered
+  lattices at absolute coordinates (``lattice``, ``square_lattice``) and smooth noise
+  (``waves``, ``noise``). It makes no random generator, so what is built on it leaves
+  the eye of a seed as it is.
+- :mod:`~vivarium_eye_vessels.retina.layers` gives the retina of an eye its depth:
+  ``Layers(seed, anat, engine_params, params)`` has the thickness of every layer and the
+  depth of every boundary at any place, the outline of the avascular zone of the
+  capillaries, where each of the four capillary beds is, how much of it there is and how
+  deep it lies, and the depth of a drawn vessel. Its parameters are ``LAYER_PARAMS``.
+- :mod:`~vivarium_eye_vessels.retina.hemo` is blood: its viscosity in a living vessel
+  (``relative_viscosity``), the conductance of a piece of vessel (``conductance``), sums
+  along a tree (``path_sum``) and the pressures of a network in which inflows and
+  pressures are given (``solve``).
+- :mod:`~vivarium_eye_vessels.retina.interchange` is the exchange format, version 1, of a
+  network, the three-dimensional vessels of one field of one eye: ``save``, ``load`` and
+  ``validate``, with the names, types and codes of the format as constants.
+
+A seed is a whole number from 0 up, and a parameter name that ``PARAMS``,
+``GEOMETRY_PARAMS`` or ``LAYER_PARAMS`` does not have is an error.
 
 The growth state is a dict. Code outside the engine relies on these entries, and on
 ``avascular_zone_radius``, ``eye_anatomy`` and ``site_demand``, only:

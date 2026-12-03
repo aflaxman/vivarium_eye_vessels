@@ -14,6 +14,10 @@ panel rather than to a score:
 - :mod:`~vivarium_eye_vessels.vnv.anatomy`: the anatomy scorecard, read on the network
 - :mod:`~vivarium_eye_vessels.vnv.structure`: image statistics, computed alike on
   expert masks and on rendered eyes
+- :mod:`~vivarium_eye_vessels.vnv.capillary_anatomy`: measurements on a
+  three-dimensional network of the exchange format, for the capillary beds, each with
+  the value that real eyes have (``TARGETS``); these numbers are diagnostics too, and
+  the package makes no such network yet
 - :mod:`~vivarium_eye_vessels.vnv.report`: the ``vnv_report`` command, which grows
   several seeds and writes their scorecard and image statistics with a summary; the
   numbers are diagnostics

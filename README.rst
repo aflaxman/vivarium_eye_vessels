@@ -187,6 +187,46 @@ eye, not the same eye with one feature altered; and the rules of growth are cali
 time step of the shipped specification (the simulation warns when the step is too long for the
 spacing of the tissue sites).
 
+Depth and capillary beds: what is there
+---------------------------------------
+
+The model has one layer of arterioles and venules. **Capillary beds are not in the package
+yet**, and no vessel has a depth. The package holds the base for both, which no simulation, no
+dataset and no command reads so far:
+
+- ``retina.tissue``: random numbers that are fixed in the tissue of an eye, so that a place has
+  the same capillaries in every field of view and the eye of a seed stays the eye it is;
+- ``retina.layers``: the layers of the retina of one eye (how thick each is at any place and how
+  deep its boundaries lie, with the foveal pit and the nerve fibre bundles), the outline of the
+  avascular zone of the capillaries, where each of four capillary beds is to lie, how much of
+  it there is to be and how deep, and the depth at which a drawn vessel runs;
+- ``retina.hemo``: the viscosity of blood in a small vessel, Poiseuille's law, and the pressures
+  of a network of vessels;
+- ``retina.interchange``: the files of a network, the three-dimensional vessels of one field of
+  one eye, with the rules that make a network of them;
+- ``vnv.capillary_anatomy``: measurements on such a network, with the value that each of 53
+  quantities has in real eyes.
+
+The layers of an eye do not need the eye to be grown:
+
+.. code-block:: python
+
+   import numpy as np
+
+   from vivarium_eye_vessels.retina import layers, plexus
+
+   seed = 123456
+   model = layers.Layers(seed, plexus.eye_anatomy(seed), plexus.parameters())
+   x, y = np.array([-1.0, 2.0]), np.array([0.0, 0.0])   # mm: 1 mm temporal, 2 mm nasal of the fovea
+   model.thickness(x, y)["gcl"]        # ganglion cell layer: 0.050 and 0.041 mm
+   model.boundaries(x, y)["z_bm"]      # Bruch's membrane, the whole retina: 0.335 and 0.318 mm
+   model.bed_depth(3, x, y)            # the deep capillary bed: 0.142 and 0.146 mm below the surface
+   model.zone_outline()                # (2880, 2): the avascular zone of the capillaries, 0.51 mm^2 here
+
+These are the place and the amount that are asked of a bed, not a bed: nothing turns them into
+vessels, and nothing writes a network. `docs/model.md <docs/model.md>`__, section 12,
+describes the base, what it was measured against and what it waits for.
+
 Validation
 ----------
 
@@ -279,9 +319,11 @@ Documentation
 
 - `docs/model.md <docs/model.md>`__: the model for a scientist: the anatomy it aims at with the
   published numbers, each stage of development as the code implements it, the parameters, what
-  is not modelled, known differences from real eyes, performance.
+  is not modelled, known differences from real eyes, performance, and the base for depth and
+  capillary beds.
 - `docs/validation.md <docs/validation.md>`__: the reference data, the model of camera and
-  labeller, the scorecards with every result, the blind panels, and how to repeat each step.
+  labeller, the scorecards with every result, the measurements for a network with capillary
+  beds, the blind panels, and how to repeat each step.
 - `docs/comprehensive_review.md <docs/comprehensive_review.md>`__: the review of the earlier
   model that led to its replacement, and what became of each of its findings.
 - ``CHANGELOG.rst``: what changed and when.
@@ -304,14 +346,14 @@ were unrelated to the tissue a vessel fed. The score it was tuned against could 
 this: the model already scored inside the range of real eyes. The review concluded that the
 growth core had to be replaced, not tuned further. The three-dimensional layers of that model
 (intermediate and deep capillary plexus) have no counterpart in this one, which has a single
-layer.
+layer; what it holds towards depth and capillary beds is described above.
 
 Development
 -----------
 
 ::
 
-  (vivarium_eye_vessels) :~$ pytest                # all tests, about 8 minutes
+  (vivarium_eye_vessels) :~$ pytest                # all tests, about 13 minutes
   (vivarium_eye_vessels) :~$ black --check .       # formatting, line length 94
   (vivarium_eye_vessels) :~$ isort --check .       # order of imports
 

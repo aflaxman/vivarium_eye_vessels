@@ -8,7 +8,10 @@ real eye, is in [validation.md](validation.md).
 The description follows the code in `src/vivarium_eye_vessels/retina/` (`plexus.py`: growth;
 `geometry.py`: calibers and vessel paths; `network.py`: tables, files and volumes;
 `dataset.py`: datasets of graphs and masks) and in `src/vivarium_eye_vessels/components/` (the
-Vivarium components). Names in `code font` are
+Vivarium components). Four more modules of `retina/` (`tissue.py`, `layers.py`, `hemo.py` and
+`interchange.py`) are the base for capillary beds and for the depth of every vessel, neither
+of which the model has yet; [section 12](#12-the-base-for-depth-and-capillary-beds) describes
+them. Names in `code font` are
 functions and parameters of that code. Lengths are in millimetres, calibers in micrometres
 (written um) and times in days of development. Numbers about "the default model" are for the
 shipped specification `model_spec.yaml`; where a range over seeds is given, the seeds are named.
@@ -24,7 +27,8 @@ Contents: [1. In one page](#1-in-one-page) ·
 [9. What is not modelled](#9-what-is-not-modelled) ·
 [10. Known differences from real eyes](#10-known-differences-from-real-eyes) ·
 [11. Performance](#11-performance) ·
-[12. References](#12-references)
+[12. The base for depth and capillary beds](#12-the-base-for-depth-and-capillary-beds) ·
+[13. References](#13-references)
 
 ## 1. In one page
 
@@ -78,6 +82,9 @@ The model has one layer of vessels, no capillaries as vessels, no pathology and 
 physical units ([section 9](#9-what-is-not-modelled)). It is deterministic: a specification and a
 seed define one eye. Only the number of nodes into which its vessels are cut can differ by a
 few between numerical environments ([section 5.4](#54-paths-_prepare-_energy-vessel_nodes)).
+What the package holds towards capillary beds and the depth of every vessel is in
+[section 12](#12-the-base-for-depth-and-capillary-beds); no capillary bed is in it yet, and
+nothing of what this page describes before that section has changed with it.
 
 ![Growth of the default eye](vnv/growth.gif)
 
@@ -107,7 +114,13 @@ day 0 the eye has the vessels of its nerve head and nothing else. The film is wh
   tissue sites, the irregularity of the plexus and the order in which sites reselect their
   channels. The same seed and parameters give the same eye, through `simulate run` and through
   `retina.network.generate(seed)`, in every process tried. Any whole number from 0 up is a seed
-  (2^63 and 10^30 were tried); a negative one is refused.
+  (2^63 and 10^30 were tried); a negative one is refused. The anatomy is the first thing that
+  is drawn from that generator, so `plexus.eye_anatomy(seed, params)` gives the anatomy of a
+  seed without its tissue and its vessels, in about a millisecond (0.7 ms in the mean of
+  1,000 seeds): entry for entry and to the last bit what `state["anat"]` of the grown eye
+  holds, which a test compares for twenty eyes of a coarse plexus. A growth state names its
+  eye: `state["seed"]` is the seed as `init_state` was given it, and
+  `plexus.parameters(params)` gives its `state["params"]`.
 
 ## 3. The anatomy it aims at
 
@@ -167,7 +180,8 @@ of `step(state)` does 4.4 to 4.6 once; 4.7 ends development.
 ### 4.1 The eye of a seed (`anatomy`)
 
 Between-eye variation is drawn as normal variates cut off at two standard deviations, written
-N below.
+N below. All of this section is drawn before anything else of the eye, and
+`eye_anatomy(seed, params)` gives it for a seed alone (section 2).
 
 - **Optic disc.** Centre at `disc` = (4.7, 0.5) mm with standard deviations `disc_sd` =
   (0.28, 0.26) mm; radius `disc_radius` = 0.90 mm with a standard deviation of 5 %.
@@ -255,6 +269,13 @@ to 339 lie on the nerve head; the nerve head asks for 5.7 to 8.8 mm^2 and the wh
 560 to 582 mm^2. Among 187 other eyes (the seeds from 1 to 200 that are not among the thirty)
 single ones go a little beyond each of these ranges: 11,394 and 12,342 sites, 214 and 365 on
 the nerve head with demands of 5.6 and 9.5 mm^2, and 548 and 587 mm^2 in all.
+
+`plexus.site_demand(state)` gives the demand of every site to code outside the engine: one
+number for each of `state["pts"]` in mm^2 of tissue supplied, the sites of the nerve head
+among them with the demand of the nerve head, as a copy. The demand belongs to the tissue: a
+site has it before a vessel reaches it, and it is the same at every step. The flow of a tree
+at a site that it has reached (4.5) is the sum of the demands of that site and of all sites
+that are perfused through it.
 
 The mesh is the Delaunay triangulation of the sites without edges longer than 1.9 spacings and
 without edges that come closer to the fovea than 0.9 of the outline of the avascular zone. Each
@@ -1051,14 +1072,20 @@ section 2), and not an image. The README of a dataset says what else they are no
 - **Depth.** One layer at z = 0. There is no intermediate or deep capillary plexus, no radial
   peripapillary capillaries, and no over and under at crossings (in real eyes the artery lies in
   front at 54 to 78 % of crossings; Weinberg et al. 1990, Duker and Brown 1989, Zhao et al. 1993,
-  Feist et al. 1992). The retina is flat; the curvature of the globe is ignored.
+  Feist et al. 1992). The retina is flat; the curvature of the globe is ignored. The package
+  holds a model of the layers of the retina and of the depth at which a drawn vessel runs
+  ([section 12](#12-the-base-for-depth-and-capillary-beds), 12.2), and no output applies it:
+  z is 0 in every node table, dataset and volume.
 - **Capillaries.** Channels below `q_min` exist in the growth state (the viewer shows them as a
   faint mesh) but are not vessels of the output, and they are a mesh of tissue sites 0.1 to
   0.2 mm apart, not a capillary bed at its real scale. The capillary-free zone beside arterioles
-  (Arthur et al. 2019) is not represented.
+  (Arthur et al. 2019) is not represented. Capillary beds are not in the package yet: it has
+  where each of four beds is to lie and how much of it there is to be, and a file format for
+  their vessels, and nothing that makes them (section 12).
 - **Blood.** No flow in physical units, no pressure in mmHg, no viscosity, haematocrit or
   oxygen. "Flow" is tissue supplied, and calibers follow from it by anchors, not by
-  haemodynamics.
+  haemodynamics. `retina/hemo.py` has a viscosity law, Poiseuille's law and the pressures of
+  a network (12.3); nothing of the model calls it.
 - **Cells and signals.** No astrocytes, nerve fibres, growth factors or endothelial cells. The
   fields that steer the front and the vessels (competence, the late field, the core, the
   watersheds, the template of directions, the falls of demand) are prescribed landmarks, not
@@ -1204,6 +1231,10 @@ Measured on a four-core machine shared with other jobs, one process at a time.
 | The same with the viewer drawing to memory (`SDL_VIDEODRIVER=dummy`) | 16 to 19 s |
 | `to_volume` at the default shape | 0.6 s |
 | `vessel_dataset`, one eye in four fields with its pictures | 9 s (twelve eyes in 109 s), 12 MB |
+| `plexus.eye_anatomy(seed)`, the anatomy of an eye without growing it | 0.7 ms |
+| `layers.Layers(...)` for one eye; all its boundaries at a million places | 0.8 ms; 1.3 s |
+| `hemo.solve` on a square mesh of 87,025 junctions | 0.9 s |
+| `interchange.save` and `load` of a network of 300,000 nodes | 0.7 s and 0.4 s |
 
 Where a default run goes: building the eye 0.65 s, 231 engine steps 5.2 s, nine geometry
 computations about 30 % of the run, the viewer's 117 pictures 3.6 to 4.0 s. With
@@ -1216,24 +1247,530 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (682 tests) about 8 minutes.
+minutes, the test suite (1321 tests) about 13 minutes.
 
-## 12. References
+## 12. The base for depth and capillary beds
+
+**Capillary beds are not in the package yet.** Nothing in the package draws a capillary, gives
+a vessel of the node table a depth or writes a three-dimensional network, and no component, no
+command and no model specification reads the modules of this section. The model is the one of
+sections 1 to 11: one layer of arterioles and venules at z = 0. What is described here is the
+ground on which a generator of capillary beds will stand. Each part of it can be used and is
+tested by itself:
+
+| Module | What it gives |
+|---|---|
+| `retina/tissue.py` | random numbers that belong to a place in the tissue of an eye and come from no generator (12.1) |
+| `retina/layers.py` | the layers of the retina of an eye in depth, the avascular zone of its capillaries, and for each of four capillary beds where it is, how much of it there is to be and how deep it lies (12.2) |
+| `retina/hemo.py` | the viscosity of blood in a small vessel, the conductance of a vessel and the pressures of a network (12.3) |
+| `retina/interchange.py` | the files of a network: the three-dimensional vessels of one field of one eye (12.4) |
+| `vnv/capillary_anatomy.py` | measurements on such a network, each with the value that real eyes have ([validation.md](validation.md), section 3.9) |
+
+With them the growth engine got two functions, `plexus.eye_anatomy` (section 2) and
+`plexus.site_demand` (4.2), and the seed that a growth state holds, `state["seed"]`, became
+part of what code outside the engine may rely on. None of this changes an eye. Nothing but
+the engine draws from the generator of the engine (12.1), so the eye of a seed is the eye it
+was: the tissue, the trees and the counts of seed 11 that `tests/test_retina_engine.py` holds
+are unchanged, and so are the node table of a seed and the masks of a dataset. What the base
+still waits for is in 12.5.
+
+A simulation makes numpy raise where it otherwise warns or says nothing: Vivarium sets that
+for the whole process when it is imported, also for an exponential that is too small for a
+number, which the closed forms of this section mean as zero. The modules compute the same
+either way. Their tests ask the hashes, the layers, the refusals of the format and the
+viscosity law with numpy raising, and every test of the measurements runs so.
+
+### 12.1 Randomness that is fixed in the tissue (`tissue.py`)
+
+Two demands rule out a random generator for the beds. The capillaries of a place must be the
+same in whatever field of view they are asked for: a field of 3 mm has to hold exactly the
+vessels that a field of 6 mm holds there (12.4), and the numbers of a generator depend on the
+order in which they are drawn. And the generator of the engine must stay where it is, because
+one number more drawn from it makes the eye of a seed another eye.
+
+`tissue.py` makes no generator. Every random number is a **hash**: a function of the eye, of
+the use that is made of the number, and of whole numbers that name something the tissue has
+whoever asks for it: the two indices of a lattice cell at absolute coordinates, a tissue site
+with the type of its vessel, the number of a wave.
+
+- **The eye.** `seed_key(seed)` is the 64-bit number that stands for an eye in every hash: the
+  first 64-bit word that numpy's `SeedSequence` makes of the seed. Seeds of any length are
+  therefore different eyes, where a seed taken modulo 2^64 would give seed 1 and seed
+  2^64 + 1 every number in common.
+- **The use.** `STREAMS` gives every use a number of its own, from 0 in the order of its 47
+  names. A new use takes a new name at the end, so no number ever changes. Five streams are
+  in use, all of them in the layer model: `traits`, `ring_noise` and `depth_noise_1` to
+  `depth_noise_3`. The other 42 are names kept for the beds, such as `cells_1`,
+  `rpc_cells_0`, `places`, `crossing` and `lumen`; nothing reads them yet.
+- **The hash.** `hash_u64(key, stream, *keys)` gives one unsigned 64-bit number for every
+  entry of the whole-number arrays `keys`, which are broadcast together:
+  h = mix(key xor mix(stream)), then h = mix(h xor mix(k)) for every key k in turn, where mix
+  is the finaliser of the splitmix64 generator. It is whole-number arithmetic modulo 2^64 and
+  the same on every machine, and it depends on the order of the keys. `hash01` is its upper
+  53 bits as a number in [0, 1), `hash_normal` the normal quantile of that number, and
+  `trait(key, index)` the normal number of `index` in the stream `traits`, cut off at two
+  standard deviations as the engine cuts its own (4.1).
+- **What is never a key.** A floating-point number, whose last digit would become another
+  random number, and a row number of a table, which another order of the rows would change.
+  A key that is not a whole number raises `TypeError`.
+- **Lattices.** `lattice(key, stream, spacing, box, jitter)` gives the points of a jittered
+  triangular lattice that fall in a box. The lattice lies at absolute coordinates: the place
+  of cell (i, j) is `spacing` times (i + (j mod 2) / 2, j sqrt(3) / 2), and its point lies up
+  to `jitter` spacings from it, anywhere in that disc with the same chance, by a hash of i
+  and j. A point belongs to its cell, so the same points come back from every box that
+  holds them, to the last digit and in the same order. `square_lattice(key, stream, pitch,
+  angle, box, jitter)` does the same for a square lattice turned about the fovea.
+- **Smooth noise.** `waves(key, stream, lengths)` gives 24 plane waves whose directions and
+  phases are uniform and whose wavelengths lie between two lengths, uniform in the logarithm;
+  `noise(xy, field)` is their sum at places, with zero mean and unit variance over the
+  retina. It is summed wave after wave and place by place, so a place gets the same number
+  wherever it stands in an array.
+
+A hash is the same number everywhere. What is made of it with a square root, a cosine or a
+normal quantile can differ in its last digit from one numerical library to another, as the
+node table does (section 8); the tests compare such numbers to nine decimals where they are
+written out, and exactly where two calls on one machine have to agree. Two million hashes
+take 0.1 s.
+
+The 71 tests of the module hold, among other things, the keys of seven seeds, from 0 to one of
+4,300 digits, with hashes under each of them as the numbers they were; that the hash is the
+published finaliser; that the lattice of a box is the part of a larger lattice that falls in
+it; and that the module names no random generator and leaves numpy's and Python's own where
+they were.
+
+### 12.2 The layers of the retina (`layers.py`)
+
+The growth engine works in a plane. `Layers(seed, anat, engine_params, params)` is the retina
+of one eye in depth: how thick each layer is at any place, how deep its boundaries lie below
+the inner limiting membrane (ILM), where the avascular zone of the capillaries ends, and for
+each of four capillary beds where it is, how much of it there is to be and how deep it lies.
+It is made of the seed, of the anatomy of the eye (`state["anat"]` of a grown eye, or
+`plexus.eye_anatomy(seed, params)`, which is the same) and of the parameters of the engine
+that made the eye, in 0.8 ms: an eye need not be grown for it. The anatomy is read and never
+changed.
+
+    anatomy = plexus.eye_anatomy(seed)                   # or state["anat"] of a grown eye
+    model = layers.Layers(seed, anatomy, plexus.parameters())
+    model.thickness(x, y)["gcl"]                         # mm, ganglion cell layer
+    model.boundaries(x, y)["z_inl_opl"]                  # mm below the ILM
+    model.zone_outline()                                 # the avascular zone, (2880, 2)
+    model.bed_depth(3, x, y)                             # mm, the deep bed
+
+Every answer is a closed form of the place and of the eye. Nothing is kept on a grid and
+nothing depends on a field of view, so a place has the same layers in every call and in every
+array (all boundaries at a million places take 1.3 s). Places are in mm in the frame of the
+engine; thicknesses and depths come back in mm, and the parameters and the traits are written
+in um where anatomy is. Numbers "of forty eyes" below are means over the seeds 5001 to 5040,
+whose anatomy was made and which were not grown.
+
+**Layers and surfaces.** Six layers from the inside (`LAYER_NAMES`): the nerve fibre layer
+(`nfl`), the ganglion cell layer (`gcl`), the inner plexiform (`ipl`), inner nuclear (`inl`)
+and outer plexiform layer (`opl`), which together are the inner retina, and the outer retina
+(`outer`) from there to Bruch's membrane. `thickness(x, y)` gives each of them, `inner(x, y)`
+the inner retina, and `boundaries(x, y)` the depth below the ILM of ten surfaces
+(`BOUNDARIES`): the outer border of each of the five inner layers and, inside the outer
+retina, the border of Henle's fibres and the outer nuclear layer, the external limiting
+membrane, the ellipsoid zone, the surface that a device fits to the pigment epithelium, and
+Bruch's membrane. With the inner surface itself they are the eleven surfaces of the layer
+file of a network (12.4).
+
+**The pit follows the zone of the engine.** The radial scale of the pit in the direction
+theta at the distance r from the fovea is
+
+    s = 1 + (w R(theta) / R0 - 1) exp(-(r / 1 mm)^2)
+
+with R(theta) the radius of the zone that the engine planned for this eye
+(`avascular_zone_radius`, 4.1), R0 = `plexus.faz_radius` = 0.42 mm and w the trait
+`pit_width`. At its centre the pit is as wide and as oval as the zone that the vessels of the
+eye keep free; from about 2 mm on the scale is 1 in every eye.
+
+**The four layers of cells and synapses** rise out of the pit to a bump on its rim and fall to
+a plateau that thins towards the periphery. With u = (r / (a s))^b each of them has, in um,
+
+    L ( B u exp(1 - u) + P (1 + c1 cos theta + c2 cos 2 theta) D (1 - exp(-u)) ) + f K
+    D = d + (1 - d) / (1 + exp((r - m) / g))        the plateau far out
+    K = k exp(-(r / (0.33 mm s))^2)                 what a small pit keeps at its centre
+
+L is the trait `layer_scale` and k the trait `pit_floor`, the inner layers that a small pit
+keeps at its centre, of which each layer has its share f. theta = 0 is nasal. The constants
+are `macula_gcl`, `macula_ipl`, `macula_inl` and `macula_opl`:
+
+| Layer | Bump B, um | Plateau P, um | Scale a, mm | Steepness b | Share d left far out | Half way there m, mm | Over g, mm | c1 | c2 | Share f |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Ganglion cell | 25.8 | 44.4 | 0.840 | 1.79 | 0.30 | 3.6 | 1.3 | 0.055 | 0.007 | 0.30 |
+| Inner plexiform | 28.5 | 24.4 | 0.999 | 1.55 | 0.62 | 5.0 | 1.6 | -0.005 | 0.073 | 0.25 |
+| Inner nuclear | 17.6 | 33.2 | 0.659 | 1.68 | 0.45 | 7.3 | 0.7 | 0.036 | 0.006 | 0.25 |
+| Outer plexiform | 14.9 | 27.7 | 0.604 | 1.67 | 0.65 | 6.0 | 1.5 | -0.022 | -0.019 | 0.20 |
+
+**The nerve fibre layer** is given on the circle of 1.7 mm about the centre of the disc
+(`nfl_ring`) and falls from there. On that circle, with the angle phi round the disc counted
+from the direction of the fovea, the layer has 70.5 um, up to 9.2 um more towards the nasal
+side, and two bundles of 91.9 um (superior) and 109.0 um (inferior): bells
+exp(8 (cos(phi - phi0) - 1)) at phi0 = 88.3 degrees to either side of the temporal direction,
+each moved by a trait of the eye. Beyond the circle the bundles lean to the temporal side by
+15 degrees per mm, as far as 43.8 degrees, as the arcades do. At the distance d from the
+centre of the disc the layer has what it has on the circle times (1.7 mm / d)^e, with
+e = 1.106 on the bundles and temporally and e = 1.539 nasally off the bundles; beyond 5.5 mm
+it thins faster, by exp(-((d - 5.5) / 4)^2). What that leaves is nowhere less than 9 um, and
+the layer builds up from nothing at the fovea, by the factor 1 - exp(-(r / (0.932 mm s))^1.6).
+The trait `nfl_scale` multiplies the whole. Nearer to the centre of the disc than 0.85 disc
+radii the layer is as thick as at that distance in the same direction. On the circle of
+1.7 mm the forty eyes have 105 um in the mean (standard deviation of the mean of an eye
+6 um), and 164 to 210 um on their highest bundle.
+
+**The outer retina**, from the outer border of the outer plexiform layer to Bruch's membrane,
+has 150 um on the rim of the pit and 128 um far out,
+150 + (128 - 150) (1 - exp(-(r / 3 mm)^2)), and at the centre the trait `outer_centre`, an
+excess that falls as exp(-(r / (0.62 mm s))^1.6). From the external limiting membrane to
+Bruch's membrane it has 80 um, and 9 um more at the fovea: 80 + 9 exp(-(r / 0.5 mm)^2). The
+border of Henle's fibres lies 0.36 of the way from the outer plexiform layer to the external
+limiting membrane, the ellipsoid zone 0.31 of the way from that membrane to Bruch's, and the
+surface of the pigment epithelium 0.25 of that distance above Bruch's membrane. These three
+shares are assumed, not measured. The beds do not read the four surfaces inside the outer
+retina: they are there for an instrument that cuts its slabs between them.
+
+**Traits.** A grown eye has nine traits of its own (4.1, section 8). The layer model gives an
+eye eighteen more (`TRAITS`). Each is made of the hash of its own index in the stream
+`traits` (12.1): the first sixteen of a normal number N cut off at two standard deviations,
+the last two of a uniform one. The number of a trait never changes, and a new trait is added
+at the end.
+
+| Trait | How it is made | Range |
+|---|---|---|
+| `pit_width` | exp(0.085 N): a factor on the radial scale of the pit | 0.84 to 1.19 |
+| `t_crit` | 67 + 9 N um: the inner retina at the edge of the avascular zone | 49 to 85 um |
+| `pit_floor` | 8 - 8 S + 4 N um, held between 0 and 40: the inner layers at the centre of the pit | 0 to 35 um in 1,000 eyes; 0 in 18.5 % of them |
+| `outer_centre` | 222 - 9 S + 8 N um: the outer retina at the centre | 186 to 253 um in 1,000 eyes |
+| `layer_scale` | exp(0.05 N): a factor on the four layers of cells and synapses | 0.90 to 1.11 |
+| `nfl_scale` | exp(0.07 N): a factor on the nerve fibre layer | 0.87 to 1.15 |
+| `hump_shift_superior`, `hump_shift_inferior` | 9 N degrees: where the two bundles lie | -18 to 18 degrees |
+| `density` | exp(0.10 N): a factor on the length of every bed | 0.82 to 1.22 |
+| `density_bed_0` to `density_bed_3` | exp(0.05 N): a further factor on one bed | 0.90 to 1.11 |
+| `lumen` | 6.5 exp(0.06 N) um: the lumen of a capillary | 5.8 to 7.3 um |
+| `free_zone` | 30 exp(0.20 N) um: the capillary-free zone beside an artery | 20 to 45 um |
+| `blood_flow` | 46 exp(0.18 N) c^2.8 uL per minute, c being the `caliber` of the eye | 24 to 87 in 1,000 eyes, median 47 |
+| `ring_phase` | uniform in 0 to 1 | |
+| `lattice_angle` | uniform in 0 to pi / 2, radians | |
+
+S is the size of the pit in standard deviations of eyes: the logarithm of the planned zone
+radius of the eye over `plexus.faz_radius`, plus 0.085 times the normal number of
+`pit_width`, over the root of 0.12^2 + 0.085^2 (0.12 being `plexus.faz_radius_sd`). An eye
+with a large zone thus has a pit that keeps less of the inner layers at its centre and less
+outer retina there. The layers read the first eight traits and the five densities. `lumen`,
+`free_zone`, `blood_flow`, `ring_phase` and `lattice_angle` are read by nothing in the
+package: they are kept for whatever builds the beds and solves their flow.
+
+**Against measured layers.** The constants of the mean eye were fitted to the mean thickness
+of the layers in the sectors of the ETDRS grid in eyes under 30 years (Najeeb et al. 2022,
+Table 2), to the nerve fibre layer on the circle of 1.7 mm about the disc (Gabriele et al.
+2007) and along the arcades (Jia et al. 2017), to the separations of the beds (Lavia et al.
+2020) and to the inner retina at the edge of the avascular zone (Chui et al. 2014). The mean
+of forty eyes against the first of these, in um, in the superior, nasal, inferior and
+temporal sector of each ring:
+
+| Layer | | Inner ring, 0.5 to 1.5 mm | Outer ring, 1.5 to 3 mm |
+|---|---|---|---|
+| Nerve fibre | model | 22.1, 23.8, 22.1, 16.9 | 37.1, 47.5, 36.5, 18.1 |
+| | measured | 22.6, 20.1, 24.4, 16.3 | 35.9, 46.8, 39.5, 17.5 |
+| Ganglion cell | model | 50.8, 52.3, 50.8, 49.3 | 37.3, 39.4, 37.3, 35.9 |
+| | measured | 53.2, 50.8, 52.4, 47.1 | 36.4, 41.0, 34.9, 38.1 |
+| Inner plexiform | model | 40.9, 42.0, 40.9, 42.1 | 29.2, 31.2, 29.2, 31.4 |
+| | measured | 41.9, 41.9, 41.7, 40.5 | 29.2, 31.5, 28.1, 32.8 |
+| Inner nuclear | model | 38.9, 40.0, 38.9, 38.1 | 33.3, 34.6, 33.3, 32.5 |
+| | measured | 39.6, 39.4, 40.7, 36.8 | 32.5, 35.4, 32.4, 33.9 |
+| Outer plexiform | model | 32.2, 31.1, 32.2, 32.1 | 27.3, 26.1, 27.3, 27.2 |
+| | measured | 32.2, 29.5, 34.7, 32.0 | 25.6, 27.9, 27.3, 27.5 |
+
+Over the 40 sectors the root mean square difference is 1.5 um and the largest 3.7 um (the
+nerve fibre layer nasally in the inner ring); a test holds each within 4 um. Three things
+are not as close.
+
+- **The centre.** The central sector, within 0.5 mm of the fovea, is not held to the source,
+  and there the model is thicker: 5.5, 20.8, 17.4, 21.5 and 19.7 um of the five inner layers
+  from the inside against 9.9, 11.2, 17.1, 13.8 and 20.8, which is 85 um of inner retina
+  against 73, and 284 um of retina against 247. At the fovea itself the retina of the model
+  has 233 um (standard deviation between the forty eyes 17 um) and 9 um of inner retina.
+- **The outer retina** has no sectors in the model. It has 156 um in the inner and 140 um in
+  the outer ring, where the source has 141 to 155 and 127 to 138 um from sector to sector
+  (its total less its five inner layers). The whole retina of the model is therefore thicker
+  than that of the source in all eight sectors of the rings, by 1 to 14 um (7 um in the
+  mean).
+- **From the external limiting membrane to Bruch's membrane** the model has 85.7 um in the
+  central sector, 80.4 um in the inner and 80.0 um in the outer ring, where the total of the
+  source less the sum of its layers gives 89.2, 81.6 and 77.4 um.
+
+The four layers of cells and synapses are the same above and below the fovea in the mean of
+eyes; the measured ones are not quite (the outer plexiform layer of the inner ring has 32.2 um
+superior and 34.7 um inferior).
+
+**The avascular zone of the capillaries** is where the inner retina is thin. Its smooth
+contour is the line about the fovea on which the inner retina has the critical thickness of
+the eye, the trait `t_crit` (`zone_radius(theta)`; found by halving, to 0.1 nm). In every
+direction it is held inside 0.93 of the zone that the engine planned (`zone_cap`): the
+capillaries are to reach further in than the tissue sites of the engine do. Along the contour
+the critical thickness varies with a standard deviation of 9 % of itself, at wavelengths of
+0.10 to 0.40 mm, by a noise fixed in the tissue; where the inner retina has that local
+thickness lies the outline, `zone_outline()`, on which the innermost ring of capillaries is
+to be laid. In the eyes of seeds 0 to 299, which were not grown:
+
+| | Outline of the layer model | Zone that the engine plans |
+|---|---|---|
+| Area, mm^2 | 0.270 ± 0.102 (0.076 to 0.626; median 0.260) | 0.581 ± 0.135 (0.344 to 0.906) |
+| Diameter of the circle of that area, um | 576 ± 111 (311 to 893) | |
+| Radius over that of the planned zone | 0.67 in the mean | 1 |
+| Perimeter over that of the circle of that area | 1.13 ± 0.04 (1.03 to 1.31) | |
+| Long over short axis of the ellipse with its second moments | 1.16 ± 0.09 (1.01 to 1.41) | |
+
+The area is the one quantity of `capillary_anatomy.TARGETS` that can be read without a
+network (D1): 0.278 ± 0.101 mm^2 in 350 eyes of 175 people (Linderman et al. 2018), with a
+tolerance of 0.025 mm^2 on the mean and of 0.08 to 0.12 on the standard deviation, which the
+300 eyes meet. The long axis lies nearer to the horizontal than to the vertical in 228 of the
+300 eyes, and half of the eyes have it within 20 degrees of the horizontal. The outline
+departs from the smooth contour by 52 um at most in the median eye and by 92 um in the eye
+where it departs most. The cap of 0.93 holds the outline somewhere in 39 of the 300 eyes and
+nowhere all round. The outline is what the layers give; where a drawn vessel reaches inside
+it, the ring has to give way, which the layer model does not know.
+
+**The four beds** are numbered as in the files of a network: 0 the bed of the nerve fibre
+layer (radial capillaries in up to three sheets), 1 the superficial, 2 the intermediate and 3
+the deep bed. Three things are said of a bed at a place and are kept apart: whether it is
+there (`bed_present`), how much of it there is to be (`bed_length`, mm of vessel per mm^2)
+and how deep it lies (`bed_depth`). The length has a value at every place, also where the bed
+is not, so that whatever borders a bed knows how dense its neighbour is; and it is what a
+generator of beds is asked for, not what one makes.
+
+| Bed | Where it is | How much of it | How deep |
+|---|---|---|---|
+| 0, nerve fibre layer | outside the smooth contour of the zone and outside 0.55 disc radii from the centre of the disc, where the layer has at least 17.9 um; a second and a third sheet from 62 and 125 um | 30 mm per mm^2 times 1 - exp(-(t - 17.9 um) / 24 um) of the thickness t of the layer, all sheets together | at a share of the layer: 0.62 for one sheet, 0.38 and 0.78 for two, 0.27, 0.55 and 0.83 for three; at least 10 um below the ILM and 4 um above the outer border of the layer |
+| 1, superficial | outside the outline of the zone and outside the rim of the disc | 28 mm per mm^2 to 2.5 mm from the fovea, 0.77 of that at 4 mm, 0.50 at 8 mm, 0.36 at 10 mm and 0.30 from 13 mm | in the ganglion cell layer: at 0.15 of it where it has 15 um or less, at 0.90 where it has 40 um or more |
+| 2, intermediate | outside the line on which the inner retina is 20 um thicker than `t_crit`, and outside the rim of the disc | 26 mm per mm^2 times exp(-(e / 0.685)^2.2), e being the elliptical radius with semi-axes of 7.9 mm temporally, 10.0 nasally, 8.5 superiorly and 7.0 inferiorly | 1.5 um below the border of the inner plexiform and the inner nuclear layer |
+| 3, deep | outside the line on which the inner retina is 32 um thicker than `t_crit`, and outside the rim of the disc | 22.5 mm per mm^2 to 2.5 mm, 0.88 of that at 4.5 mm, 0.79 at 8 mm, 0.66 at 10 mm and 0.60 from 13 mm | 1 um above the border of the inner nuclear and the outer plexiform layer |
+
+A bed ends at its closed line about the fovea and at the nerve head, and nowhere else. Every
+length is multiplied by the traits `density` and `density_bed_` of the eye. Towards the fovea
+a bed fills in from its inner edge: the share of its meshes that exist is 0.15 (superficial)
+or 0.4 (intermediate, deep) at the edge and complete 45 or 40 um of inner retina further on,
+and the length goes as the square root of that share; beyond 0.9 to 1.5 mm from the fovea
+these rules of the slope no longer act. The depth of beds 1 to 3 varies from place to place by
+a noise fixed in the tissue (wavelengths of 0.06 to 0.25 mm), with a standard deviation of
+0.18 of the ganglion cell layer for the superficial bed, of 5 um for the intermediate and of
+2 um for the deep one. On the slope of the pit the superficial and the intermediate bed
+converge on one sheet in the middle of the inner nuclear layer. Where the nerve fibre layer
+has room for one sheet more, the sheets of bed 0 move to their new levels over 10 um of
+thickness.
+
+What that gives in the forty eyes:
+
+- **Lengths asked for** in a window of 1 mm at 2 mm nasal of the fovea, beds 0 to 3: 19.1,
+  28.4, 24.9 and 23.1 mm per mm^2 (standard deviations between eyes 3.3, 2.8, 2.4 and 2.5).
+  `TARGETS` has 21.0, 26.9, 23.6 and 21.7 there (A1, which names Chan et al. 2012).
+- **Along the temporal meridian** at 1, 2, 4, 6, 8 and 10 mm the superficial bed is asked for
+  with 28.4, 28.4, 21.9, 18.0, 14.2 and 10.2 mm per mm^2, the intermediate with 26.1, 23.9,
+  16.0, 7.6, 2.5 and 0.6, and the deep with 23.1, 23.1, 21.0, 19.4, 18.2 and 15.2. The share
+  of its plateau that the intermediate bed is asked for is the same in every eye. It falls
+  below 26 % and below 10 % at 6.2 and 7.9 mm temporally, 7.8 and 10.0 mm nasally, 6.7 and
+  8.5 mm superiorly, 5.5 and 7.0 mm inferiorly, and at 6.4 and 8.2 mm on the
+  temporal-superior diagonal, where `TARGETS` has about 6.0 and 8.2 mm (C3).
+- **Depths** at 1 mm temporal of the fovea, beds 1 to 3: 65, 114 and 152 um below the ILM
+  (standard deviations between eyes 8, 7 and 8 um), 49 and 38 um apart. `TARGETS` has peaks
+  at 67, 115 and 157 um there and separations of 48 and 42 um (C1 and C2). At 2 mm nasal the
+  beds lie at 80, 122 and 154 um.
+- **The inner edges** of the intermediate and the deep bed lie 0.37 and 0.41 mm from the
+  fovea in the nasal direction, in the mean of the seeds 0 to 299, where the outline of the
+  zone has a mean radius of 0.29 mm.
+
+**A drawn vessel in depth** (`vessel_depth(x, y, radius, vtype)`): the depth of the centre of
+an arteriole or venule of the node table, before any crossing with another vessel is looked
+at. A thin vessel lies at the border of the nerve fibre and the ganglion cell layer, an artery
+3 um above it and a vein 8 um below. From a lumen of 20 um, and wholly from 60 um, a vessel
+rides in the nerve fibre layer under the ILM: its wall 6 um below the membrane, and deeper by
+0.3 of what the layer has left beyond the vessel and that cover. On the nerve head every
+vessel rides, and a thin one sinks to its border over 0.3 mm outside the rim of the disc. No
+vessel has less than 6 um of tissue over its wall. At 2 mm nasal of the fovea, where the nerve
+fibre layer of the forty eyes has 42 um, an artery with a lumen of 10, 30, 60 and 100 um has
+its centre 39, 36, 36 and 56 um deep, and a vein 50, 46, 36 and 56 um: the widest reach below
+the layer. No output of the package applies this: z is 0 for every node of the node table.
+
+**The direction of the nerve fibres** (`fibre_axis(x, y)`) is that of the field lines of a
+source at the disc and a sink far along the temporal raphe, at (-8, 0) mm, pushed round the
+fovea; nasal of the disc the fibres leave it radially. It is an axis: the same with pi added.
+
+**Parameters.** `LAYER_PARAMS` has 76 parameters, 189 numbers in all, each with its unit, its
+meaning and, where it was taken from a measurement, its source in a comment.
+`layers.parameters(params)` merges overrides and refuses a name that the model does not
+have, a value of another kind than its default (text, a switch, a list for a number, a number
+that is not finite) and a list of another length. They cannot be set in a model
+specification, because no component reads the layer model. A change to the retina that no
+parameter expresses, such as a region without the capillaries of one bed, is made with a
+subclass that overrides `bed_present` or `bed_length`; `describe()` returns what tells one
+model from every other (its class, the seed, what it reads of the anatomy and of the
+engine, the traits and the parameters), in the plain values of a description file.
+
+**Known limits.**
+
+- **The nerve head has no relief.** The nerve fibre layer does not thin into the cup, and at
+  the centre of the disc it is not continuous: a tenth of a micrometre from the centre it
+  has 148 to 204 um in the thinnest direction and 388 to 533 um in the thickest (forty eyes),
+  and two opposite directions differ by up to 188 um (108 um in the median eye). On the rim
+  of the disc the layer has 230 um in the mean, between 123 and 446 um.
+- **Steps of the sheets of bed 0.** Where a sheet is added, the depth of a sheet changes
+  faster than the thickness of the layer: by up to 1.75 um per um for the inner sheet, at
+  62 um of layer, and by up to 3.65 um per um for the second, at 125 um.
+- **What is assumed.** The three shares inside the outer retina, and the spread of the
+  density of one bed beside the others (`density_bed_sd`).
+- **What an eye does not vary in.** Age, sex and axial length; the slope of the pit as a trait
+  of its own; and any likeness of the two eyes of a person. The traits are drawn
+  independently of one another, but for two things: the floor of the pit and the outer retina
+  at its centre follow its size, and the blood flow follows the caliber of the eye.
+- **The mean eye is a young eye**: the layers were fitted to eyes under 30 years.
+
+The 64 tests of the module hold what follows from the model for any eye (boundaries in their
+order, the critical thickness on the contour, beds that end where the model says and nowhere
+else, depths between the borders named for them), the comparison with the measured table, and
+the layers of seed 11 as they are (`THE_LAYERS_OF_THE_SEED`), so that a change which was not
+meant to alter the layers is seen to have altered them. One test grows an eye of a coarse
+plexus for twenty steps and asks its layers everything at every step, beside one that is left
+alone: tissue, trees and node table of the two are the same to the last bit.
+
+### 12.3 Blood (`hemo.py`)
+
+The flow of the model is tissue supplied, and its pressure a model unit (section 2). `hemo.py`
+has what a flow in physical units needs. Nothing in the package calls it yet, nothing in it is
+random, and it knows nothing of the retina. Lengths are in mm, times in s and pressures in
+Pa; `MMHG` = 133.322 is the pascals of one mmHg.
+
+- **Viscosity.** `relative_viscosity(diameter_um, haematocrit)` is the viscosity of blood in
+  a living vessel in units of the viscosity of plasma, by the in vivo law of Pries et al.
+  (1994), for a lumen of the diameter D in um and a discharge haematocrit H:
+
+      eta45 = 6 exp(-0.085 D) + 3.2 - 2.44 exp(-0.06 D^0.645)
+      n = 1 / (1 + 1e-11 D^12)
+      C = (0.8 + exp(-0.075 D)) (n - 1) + n
+      W = (D / (D - 1.1))^2
+      eta = (1 + (eta45 - 1) ((1 - H)^C - 1) / ((1 - 0.45)^C - 1) W) W
+
+  At a haematocrit of 0.45 that is 27 in a lumen of 3.2 um, 12.6 at 5 um, 10.0 at 6 um, 7.3
+  at 8 um, 5.9 at 10 um, 3.2 at 20 um, 2.3 at its lowest, near 48 um, 2.5 at 100 um and 3.2 at
+  1 mm; at 0.36 it is 7.5 at 6.5 um. A lumen below 3.2 um has the value of one of 3.2 um (the
+  formula has a pole at 1.1 um). The exponent C passes zero in a lumen of 8.05 um, where both
+  differences of the haematocrit term vanish; the term is computed from C times a logarithm,
+  and at C = 0 it is its limit, so that no digit is lost there.
+- **Conductance.** `conductance(radius, length, haematocrit, plasma)` is Poiseuille's law for
+  a straight piece of vessel, pi r^4 / (8 eta L) in mm^3 per second per Pa, with the
+  viscosity of plasma `PLASMA` = 1.2e-3 Pa s. A capillary with a lumen of 6.5 um and a length
+  of 0.2 mm that carries 20 pL per second at a haematocrit of 0.36 has 6.2 mmHg between its
+  ends.
+- **Along a tree.** `path_sum(parent, cost)` adds up a number per node from every node of a
+  tree to its root, by pointer doubling: a tree a thousand nodes deep takes ten rounds. With
+  the fall of pressure over every segment of a tree whose flows are known, that is the
+  pressure of every node below its root. Parents that lead round in a circle are refused.
+- **In a network.** `solve(n_nodes, a, b, g, source, fixed, fixed_value)` gives the pressures
+  of a network in which the inflow is given at some nodes and the pressure at others, such
+  that every other node passes on what it receives. It is one sparse direct solve with the
+  equations in the order of the node numbers, so the same network numbered the same way
+  gives the same pressures to the last bit. A part of the network that reaches no node of
+  given pressure has no such pressures and comes back as not solved, with NaN. A square mesh
+  of 87,025 junctions and 173,460 vessels takes 0.9 s (the process then holds 0.3 GB), one of
+  240,100 junctions 3.8 s and 0.65 GB, and no junction of either is out of balance by more
+  than 6e-12 of what passes through it. Such a solve suits networks that lie nearly in a
+  plane, as beds of vessels do.
+
+What the module does not have: a rule for how the red cells divide where a vessel forks (every
+vessel is given its haematocrit), walls that give, and anything that depends on time. Its 135
+tests hold the viscosity law where it can be written out by hand, the conductance against
+Poiseuille's law in SI units, the sums along trees that are small enough to add up by eye,
+and the pressures of networks with a closed form (a tube, tubes in series and in parallel, a
+ladder, a sheet of equal vessels); a random network with every kind of part is held to the
+balance of what arrives and what leaves at every node.
+
+### 12.4 The network of a field (`interchange.py`)
+
+A **network** is the arterioles and venules that the node table draws in a field of view, each
+at its depth, and the capillaries between them, all cut into straight pieces. `interchange.py`
+is its exchange format, version 1: four files whose names begin alike.
+
+| File | Holds |
+|---|---|
+| `PREFIX_nodes.parquet` | the points at which pieces end: `x`, `y`, `depth` (mm; the depth of the centre of the lumen below the ILM of the layer model), `pressure` (mmHg; NaN where it is not solved), `tree_node` (the row of the node table that the node is; -1 for any other) |
+| `PREFIX_segments.parquet` | one row per piece: its two nodes `a` and `b`, `radius` (mm), `kind` (1 artery, 2 vein, 3 capillary), `bed` (0 to 3 as in 12.2; 4 for a vessel between beds), `role` (one of the thirteen of `ROLES`), `flow` (mm^3 per second, positive from a to b; NaN where it is not solved), `speed` (mm per second, the mean over the lumen), `strand` (the vessel between two junctions that the piece belongs to), `pathway`, `tree_segment` (for a piece of the node table the row on whose segment it lies) |
+| `PREFIX_layers.npz` | the eleven surfaces of `SURFACES`, from the inner surface to Bruch's membrane, as depths on a grid with a step of 20 um over field and margin |
+| `PREFIX.json` | the description: format version, seed, field (centre, side, margin), landmarks and traits of the eye, the names of the roles, the avascular zone, pathways, collecting venules, crossings, and what the maker reports of what it removed, of the flow, of its parameters and of how to make the network again |
+
+`save(prefix, nodes, segments, meta, layer_grid)` writes the four files, `load(prefix)` reads
+them, and both refuse what `validate(nodes, segments, meta, layer_grid)` refuses, with a
+message that names the rule and the first row that breaks it. The rules, in short:
+
+- **Order.** Nodes stand in the order of x, y and depth rounded to 1 nm, and segments in the
+  order of (a, b). The number of a row is the id of its node. The same network therefore
+  gives the same bytes whenever it is written, and what is saved comes back bit for bit.
+- **A field holds what a larger field holds there.** A piece is in the files when its middle,
+  rounded to 1 nm, lies in the closed square of field and margin. The network of a small
+  field is then exactly the pieces of a larger field whose middles lie in it, which is why
+  everything random in a network has to be fixed in the tissue (12.1).
+- **Role, kind and bed.** Kind and bed follow from the role, never from the lumen
+  (`ROLE_KINDS`, `ROLE_BEDS`). A piece of the node table (roles 0 and 1) is an artery or a
+  vein as its row is and runs from the side of the parent to the side of its row; every
+  other piece has a < b. The pieces of one row have one role, one kind and one pathway. A
+  capillary is a piece of the roles 9 to 12, whatever its lumen.
+- **No piece is without length, none is written twice, and every node is the end of a
+  piece.** The speed is the flow over the area of the lumen, and NaN where the flow is.
+- **Surfaces.** No surface lies above the one before it. The inner surface is 0 nearly
+  everywhere and negative where a drawn vessel rises above the layer model; an instrument
+  cuts its slabs between these surfaces, and `bed` is a label, not a slab.
+- **The description** holds only what a JSON file gives back as it is, and has the fourteen
+  keys of `DESCRIPTION_KEYS`.
+
+Nothing in the package writes a network yet; the format is what a generator of beds and
+whoever reads its vessels agree on beforehand. Its roles name the vessels that tie the beds to
+the drawn ones (feeding arterioles, diving arterioles, collecting venules and others) as the
+format has them now. `load` reads files of this version and of no other.
+**This format version is not that of a dataset**: `dataset.FORMAT_VERSION` (section 8) and
+`interchange.FORMAT_VERSION` are both 1 and number two different layouts.
+
+A network of 300,000 nodes and 375,000 pieces is validated in 0.14 s, saved in 0.7 s and
+loaded in 0.4 s, in files of 10 and 15 MB for nodes and segments. Of the 311 tests of the
+module, 257 break one rule each in a network made by hand (24 nodes, 25 pieces, all thirteen
+roles, in a field of 0.2 mm) and require the refusal to name it, and 20 make a change that
+keeps the rules and require it to pass. A field without a vessel is a network too.
+
+### 12.5 What the base waits for
+
+- **A generator of the beds.** None is in the package: no function turns the lengths and
+  depths of 12.2 into vessels, and the traits `lumen`, `free_zone`, `blood_flow`,
+  `ring_phase` and `lattice_angle` and 42 of the 47 streams of 12.1 have no reader.
+- **The ties between the beds and the drawn vessels**, and the choice of which vessels of
+  the node table a field keeps as they are. `plexus.site_demand` (4.2), the tissue that every
+  site of a tree stands for, has no reader in the package yet.
+- **The flow of a field**: the pressures and flows of a network, for which `hemo.solve` is
+  there (12.3).
+- **Depth in the outputs.** The node table has z = 0 and `layer` 0 throughout (section 8),
+  and neither the dataset nor the voxel volume knows the layers.
+- **A command, a component and a configuration.** The layer model and the format are
+  reached from Python only.
+- **Measurements on a network of the package.** `vnv/capillary_anatomy.py` has 53 quantities
+  with their values in real eyes and has been run on networks made by hand only
+  ([validation.md](validation.md), section 3.9).
+
+## 13. References
 
 Only sources whose statements were checked against the publication or its abstract are cited.
 
 - Arthur E et al. 2019. Invest Ophthalmol Vis Sci 60:1833-44. doi:10.1167/iovs.18-25294
+- Chan G et al. 2012. Invest Ophthalmol Vis Sci 53:5502-14. doi:10.1167/iovs.12-10265
 - Chan-Ling T et al. 2004. Invest Ophthalmol Vis Sci 45:2020-32. doi:10.1167/iovs.03-1169
 - Chui TY et al. 2012. Optom Vis Sci 89:602-10. doi:10.1097/OPX.0b013e3182504227
+- Chui TY et al. 2014. Invest Ophthalmol Vis Sci 55:6870-7. doi:10.1167/iovs.14-15446
 - Coscas F et al. 2016. Invest Ophthalmol Vis Sci 57:OCT211-23. doi:10.1167/iovs.15-18793
 - Dorner GT et al. 2002. Curr Eye Res 25:341-5. doi:10.1076/ceyr.25.6.341.14231
 - Dubis AM et al. 2012. Invest Ophthalmol Vis Sci 53:1628-36. doi:10.1167/iovs.11-8488
 - Duker JS, Brown GC. 1989. Arch Ophthalmol 107:998-1000. doi:10.1001/archopht.1989.01070020060029
 - Feist RM et al. 1992. Am J Ophthalmol 113:664-8. doi:10.1016/s0002-9394(14)74791-9
+- Gabriele ML et al. 2007. Invest Ophthalmol Vis Sci 48:3154-60. doi:10.1167/iovs.06-1416
 - Gariano RF, Iruela-Arispe ML, Hendrickson AE. 1994. Invest Ophthalmol Vis Sci 35:3442-55.
 - Garrity ST et al. 2017. Invest Ophthalmol Vis Sci 58:5548-55. doi:10.1167/iovs.17-22036
 - Hood DC et al. 2008. J Glaucoma 17:519-28. doi:10.1097/IJG.0b013e3181629a02
 - Huang G, Gast TJ, Burns SA. 2014. Invest Ophthalmol Vis Sci 55:5952-61. doi:10.1167/iovs.14-14893
+- Jia Y et al. 2017. Invest Ophthalmol Vis Sci 58:5188-94. doi:10.1167/iovs.17-22593
 - Jonas JB, Gusek GC, Naumann GO. 1988. Invest Ophthalmol Vis Sci 29:1151-8.
 - Jonas JB, Nguyen XN, Naumann GO. 1989. Invest Ophthalmol Vis Sci 30:1599-603.
 - Jonas RA et al. 2015a. PLoS One 10(9):e0138701. doi:10.1371/journal.pone.0138701
@@ -1242,9 +1779,13 @@ Only sources whose statements were checked against the publication or its abstra
 - Knudtson MD et al. 2003. Curr Eye Res 27:143-9. doi:10.1076/ceyr.27.3.143.16049
 - Kolb H. Simple Anatomy of the Retina. Webvision (webvision.pitt.edu).
 - Lavia C et al. 2019. Retina 39:247-58. doi:10.1097/IAE.0000000000002413
+- Lavia C et al. 2020. Sci Rep 10:1474. doi:10.1038/s41598-020-58359-y
 - Leung H et al. 2003. Invest Ophthalmol Vis Sci 44:2900-4. doi:10.1167/iovs.02-1114
+- Linderman RE et al. 2018. Transl Vis Sci Technol 7(5):20. doi:10.1167/tvst.7.5.20
 - Luo T et al. 2017. Invest Ophthalmol Vis Sci 58:2685-94. doi:10.1167/iovs.17-21653
+- Najeeb S et al. 2022. Indian J Ophthalmol 70:2990-7. doi:10.4103/ijo.IJO_81_22
 - Panda-Jonas S et al. 1994. Ophthalmology 101:519-23. doi:10.1016/s0161-6420(94)31305-4
+- Pries AR et al. 1994. Circ Res 75:904-15. doi:10.1161/01.res.75.5.904
 - Provis JM et al. 1997. Exp Eye Res 65:555-68. doi:10.1006/exer.1997.0365
 - Provis JM. 2001. Prog Retin Eye Res 20:799-821. doi:10.1016/s1350-9462(01)00012-x
 - Provis JM, Hendrickson AE. 2008. Arch Ophthalmol 126:507-11. doi:10.1001/archopht.126.4.507

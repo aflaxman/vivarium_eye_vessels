@@ -177,7 +177,10 @@ def test_viscosity_is_lowest_at_some_tens_of_micrometres() -> None:
     assert values.min() == pytest.approx(2.28, abs=0.01)
     assert (np.diff(values[diameter < 40]) < 0).all()
     assert (np.diff(values[diameter > 60]) > 0).all()
-    assert hemo.relative_viscosity(1e4, 0.45) == pytest.approx(3.2, abs=0.01)
+    # also where numpy raises for an exponential that is too small for a number, as it
+    # does in a simulation
+    with np.errstate(all="raise"):
+        assert hemo.relative_viscosity(1e4, 0.45) == pytest.approx(3.2, abs=0.01)
 
 
 def test_a_lumen_below_3_2_um_has_the_viscosity_of_3_2_um() -> None:

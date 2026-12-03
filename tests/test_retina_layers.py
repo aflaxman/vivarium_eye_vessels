@@ -554,7 +554,10 @@ def test_the_surfaces_of_the_outer_retina_divide_it_as_the_model_says(
     x, y = places_of(the_eye, 4000)
     surfaces = the_eye.boundaries(x, y)
     r = np.hypot(x, y)
-    elm_to_bruch = UM * (80.0 + 9.0 * np.exp(-((r / 0.5) ** 2)))
+    # far from the fovea the exponential is too small for a number and means zero, also
+    # where numpy raises for that, as it does once Vivarium has been imported
+    with np.errstate(under="ignore"):
+        elm_to_bruch = UM * (80.0 + 9.0 * np.exp(-((r / 0.5) ** 2)))
     np.testing.assert_allclose(surfaces["z_bm"] - surfaces["z_elm"], elm_to_bruch, atol=1e-12)
     nuclear = surfaces["z_elm"] - surfaces["z_opl_onl"]
     np.testing.assert_allclose(

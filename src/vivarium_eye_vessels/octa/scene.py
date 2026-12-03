@@ -697,9 +697,16 @@ class Scene:
 
     def cached(self, beam_um: float, name: Hashable, make: Callable[[], _Made]) -> _Made:
         """What ``make()`` gives, kept under ``name`` for the beam of the width
-        ``beam_um``: for what depends on the scene and on the width of the beam (full
-        width at half maximum, um, with any defocus), such as the signal of every
-        cell at the A-scans along one fast axis, with the axis in the name.
+        ``beam_um``: for what depends on the scene and on the width of the beam, such
+        as the signal of every cell at the A-scans along one fast axis, with the axis
+        in the name.
+
+        The width is the full width at half maximum, um. The beam of a scan is that
+        of the preset with the defocus of the scan added in quadrature
+        (``hypot(beam_fwhm_um, defocus_um)``, with the ``defocus_um`` of an
+        :class:`~vivarium_eye_vessels.octa.randomise.Acquisition`); without defocus
+        that is the width of the preset to the last digit, so that every sharp scan
+        finds what was kept for it.
 
         A scene keeps this for at most ``BEAMS_KEPT`` widths. The beam of the preset
         is always one of them; another width takes the place of the one that was

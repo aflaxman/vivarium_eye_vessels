@@ -12,8 +12,8 @@ what a device is, an acquisition how one scan with it went.
     QUIET                                                 # the noise-free signal alone
 
 ``draw(preset, seed, amount, population, only)`` gives the settings of the scan of a
-seed and leaves the preset as it is, so that whatever is made once for an eye and a
-preset serves every scan of that eye.
+seed and leaves the preset as it is, so that what is made once for an eye and a preset,
+its scene (:mod:`~vivarium_eye_vessels.octa.scene`), serves every scan of that eye.
 
 **What a seed means.** Every random number of a scan is drawn first, in a fixed order,
 from a generator that the seed alone decides; only then are the numbers used. So the
@@ -116,6 +116,11 @@ def generator(seed: Any, stream: str, *key: int) -> np.random.Generator:
     *key]))``. ``key`` tells the generators of one stream apart: a random field of the
     acquisition gives the number of its volume and an index (the number of its depth
     cell plus 1000, the number of its noise zone, or 0), the randomiser gives nothing.
+    A scene (:mod:`~vivarium_eye_vessels.octa.scene`) numbers its depth cells from the
+    inner limiting membrane, and a cell above it has a number below 0: with the 1000,
+    every cell that can hold a lumen has a key, and none a key that reaches the number
+    of a stream.
+
     The whole seed is taken, so 2^64 + 5 is a seed of its own and not the seed 5.
     ``ValueError`` is raised for what is no seed (:func:`checked_seed`), for a stream
     that ``STREAMS`` does not have and for a key that is no whole number from 0 up.

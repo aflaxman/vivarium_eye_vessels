@@ -704,11 +704,11 @@ def test_a_scan_without_defocus_has_the_beam_that_a_scene_always_keeps() -> None
     device = PRESETS["triton_6mm"]
     made = scene.build_scene(*om.empty_field(device.field_mm), flat(FLAT_UM), device)
     assert made.cached_beams == ()
-    # the scans of a clinic on a wide field: about a quarter are out of focus, each by a
-    # width of its own
-    scans = [draw(made.preset, seed, 1.0, "clinic") for seed in range(60)]
+    # the nominal scan, then the scans of a clinic on a wide field: about a quarter of
+    # them are out of focus, each by a width of its own
+    scans = [Acquisition(), *(draw(made.preset, seed, 1.0, "clinic") for seed in range(60))]
     defocused = [scan for scan in scans if scan.defocus_um > 0]
-    assert 5 <= len(defocused) <= 25 and scans[0].defocus_um == 0.0
+    assert 5 <= len(defocused) <= 25
     assert len({scan.defocus_um for scan in defocused}) == len(defocused)
     computed: list[float] = []
 

@@ -24,6 +24,16 @@ that retina. The package has no Vivarium dependency.
   (``coverage``); and the lines and strokes that labels are made of (``lines``,
   ``strokes``, ``values_of``). It knows nothing of a device: it is given places in the
   pixels of its grid and radii and depths in um.
+- :mod:`~vivarium_eye_vessels.octa.randomise` holds what differs between two scans with
+  one device: the frozen record ``Acquisition`` with the fourteen settings of a scan
+  (``Acquisition()`` is the nominal scan, ``QUIET`` the scan that shows the noise-free
+  signal and nothing else), and ``draw(preset, seed, amount, population, only)``, the
+  settings of the scan of a seed for training data. A seed is the same scan at every
+  ``amount`` and for both populations, only weaker or with fewer of its artifacts.
+  ``PARAMS`` holds the rates and spreads of the settings and ``EVIDENCE`` where each
+  comes from. ``STREAMS`` numbers the streams of random numbers of the whole instrument
+  and ``generator(seed, stream, *key)`` gives the generator of one; a seed is a whole
+  number from 0 up (``checked_seed``).
 
 Lengths are um unless a name says mm or pixels (``_mm``, ``_px``). A place is given in
 mm in the frame of the growth engine: the fovea is the origin, the optic disc lies at

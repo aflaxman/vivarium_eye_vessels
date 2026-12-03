@@ -13,19 +13,21 @@ is vascularised late, the foveal core at the centre of that region and the water
 each vascular system temporal to the fovea. An eye also has traits of its own, drawn
 from fixed distributions: how wide its vessels are, how wide its veins are for its
 arteries, how much its macula asks for and how far from the disc its trunks run as
-couples.
+couples. All of this is drawn before anything else of the eye, so :func:`eye_anatomy`
+gives it for a seed alone, without the tissue and the vessels.
 
 **The tissue** (:func:`build_plexus`). The sites are closest where the inner retina
 asks most of its vessels, in the macula, and along the temporal raphe, where the last
 branches of the superior and the inferior vessels meet. They are far apart in the
 periphery that no fundus photograph shows, and there is none in the foveal avascular
-zone. Every site stands for the oxygen demand of a patch of retina. The retina thins
-towards the periphery and nasal of the disc, and its demand per area falls with it;
-the nerve head is tissue too and has a demand of its own. The channels are not all
-alike: the vessels follow the template that the nerve fibres and the astrocytes along
-them have laid before, so a channel along that template conducts better than one
-across it (:func:`_direction_field`). The fibres leave the disc radially, all round it
-and far into the nasal retina, and round the fovea everything converges on it.
+zone. Every site stands for the oxygen demand of a patch of retina
+(:func:`site_demand`). The retina thins towards the periphery and nasal of the disc,
+and its demand per area falls with it; the nerve head is tissue too and has a demand
+of its own. The channels are not all alike: the vessels follow the template that the
+nerve fibres and the astrocytes along them have laid before, so a channel along that
+template conducts better than one across it (:func:`_direction_field`). The fibres
+leave the disc radially, all round it and far into the nasal retina, and round the
+fovea everything converges on it.
 
 **The nerve head** (:func:`_nerve_head_plan`, :func:`_nerve_head_vessels`). The nerve
 head has a cup, the pale pit temporal of its centre, and the central artery and the
@@ -557,6 +559,9 @@ def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
     of the cup in disc radii), ``vessel_origin_nasal_rel`` (how far nasal of the centre
     of the disc the central vessels surface, in disc radii) and ``rim_vessels_planned``
     (the number of vessels in the plan of the nerve head).
+
+    ``rng`` is the generator of the eye before anything has been drawn from it and ``p``
+    are the parameters in force; :func:`eye_anatomy` makes both for a seed.
     """
     disc = np.array(p["disc"]) + _variates(rng, 2) * np.array(p["disc_sd"])
     disc_radius = float(p["disc_radius"] * (1 + p["disc_radius_sd"] * _variates(rng, 1)[0]))
@@ -610,6 +615,32 @@ def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
         raphe_lines=_watersheds(rng, p),
         core=_foveal_core(rng, p),
     )
+
+
+def _check_seed(seed: int) -> None:
+    """Refuse a negative seed: the seed of an eye is a whole number from 0 up."""
+    if seed < 0:
+        raise ValueError(f"The seed of an eye is a whole number from 0 up, got {seed}.")
+
+
+def eye_anatomy(seed: int, params: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The anatomy of the eye of ``seed``, without its tissue and without its vessels.
+
+    It is what :func:`init_state` puts into ``state["anat"]`` for the same seed and
+    parameters, entry for entry, and what the grown eye still has there: the landmarks,
+    the cup and the plan of the nerve head, the outline of the avascular zone and the
+    traits of the eye (:func:`anatomy`). The anatomy is the first thing that the random
+    numbers of an eye are asked for, so it is drawn in milliseconds, where the tissue
+    and the growth of an eye take seconds.
+
+    ``seed`` and ``params`` are those of :func:`init_state` and are refused as they are
+    there; :func:`parameters` gives the ``state["params"]`` of the same eye. Every call
+    draws the anatomy anew: the result belongs to the caller.
+    """
+    _check_seed(seed)
+    with np.errstate(all="ignore"):
+        p = parameters(params)
+        return anatomy(np.random.default_rng(seed), p)
 
 
 def _avascular_zone(
@@ -1098,6 +1129,7 @@ def build_plexus(
         smaller area, a far-peripheral site for a larger and sparser area. Within the
         imaged region the demand falls with the distance from the fovea and nasal of
         the disc. A site of the nerve head stands for the demand of its own cell there.
+        Code outside the engine reads it with :func:`site_demand`.
     ``src``, ``dst``
         Both directions of every edge as pairs of sites, sorted by ``src``.
     ``is_disc``
@@ -1235,6 +1267,24 @@ def build_plexus(
         dst=dst,
         is_disc=is_disc,
     )
+
+
+def site_demand(state: dict[str, Any]) -> np.ndarray:
+    """What the tissue at every site of an eye asks of its vessels, in mm^2 of tissue
+    supplied.
+
+    One number for each of ``state["pts"]``, in the unit of the flows: 1 is the demand
+    of 1 mm^2 of mid-peripheral retina. The sites of the nerve head are among them,
+    with the demand of the nerve head, which asks more for its area than the retina
+    about it (``disc_demand``; :func:`build_plexus` says what a site stands for). The
+    demand belongs to the tissue: a site has it before a vessel reaches it, and it is
+    the same at every step of development. The flow of a tree at a site that it has
+    reached is the sum of the demands of that site and of all sites that are perfused
+    through it.
+
+    The array is a copy: changing it changes nothing about the eye.
+    """
+    return state["mesh"]["weight"].copy()
 
 
 def _mesh_path(
@@ -1789,14 +1839,14 @@ def init_state(seed: int, params: dict[str, Any] | None = None) -> dict[str, Any
     and at its end ``shared_edges_left`` (:func:`_finish`), which the package docstring
     describes.
     """
-    if seed < 0:
-        raise ValueError(f"The seed of an eye is a whole number from 0 up, got {seed}.")
+    _check_seed(seed)
     with np.errstate(all="ignore"):
         return _init_state(seed, parameters(params))
 
 
 def _init_state(seed: int, p: dict[str, Any]) -> dict[str, Any]:
     rng = np.random.default_rng(seed)
+    # the first draws of an eye are its anatomy, which eye_anatomy gives for a seed alone
     anat = anatomy(rng, p)
     mesh = build_plexus(rng, p, anat)
     pts = mesh["pts"]

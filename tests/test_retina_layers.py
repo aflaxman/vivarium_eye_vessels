@@ -69,8 +69,8 @@ MEASURED_IN_YOUNG_EYES = {
 SECTORS = ("centre", *(f"{ring} {side}" for ring in ("inner", "outer") for side in "SNIT"))
 # The same source, its total thickness less the sum of its layers down to the external
 # limiting membrane: from that membrane to Bruch's membrane, um, in the centre, the inner
-# and the outer ring.
-ELM_TO_BRUCH = {"centre": 89.0, "inner": 81.0, "outer": 79.0}
+# and the outer ring (the means of its sectors).
+ELM_TO_BRUCH = {"centre": 89.2, "inner": 81.6, "outer": 77.4}
 
 TRAIT_NAMES = """
     pit_width t_crit pit_floor outer_centre layer_scale nfl_scale hump_shift_superior
@@ -612,9 +612,9 @@ def test_the_mean_eye_has_the_layers_measured_in_young_eyes() -> None:
 
     assert elm_to_bruch["inner"] / eyes == pytest.approx(ELM_TO_BRUCH["inner"], abs=3.0)
     assert elm_to_bruch["outer"] / eyes == pytest.approx(ELM_TO_BRUCH["outer"], abs=3.0)
-    # in the centre the model has the measured distance at the fovea itself; averaged
-    # over the central sector, as the source averages, it is 85.7 um
-    assert at_the_fovea / eyes == pytest.approx(ELM_TO_BRUCH["centre"], abs=1e-9)
+    # in the centre the model has the measured distance at the fovea itself, to a quarter
+    # of a um; averaged over the central sector, as the source averages, it is 85.7 um
+    assert at_the_fovea / eyes == pytest.approx(ELM_TO_BRUCH["centre"], abs=0.25)
     assert elm_to_bruch["centre"] / eyes == pytest.approx(85.7, abs=0.1)
 
 

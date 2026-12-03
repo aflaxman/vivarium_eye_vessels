@@ -194,7 +194,7 @@ LAYER_PARAMS: dict[str, Any] = dict(
     outer_power=1.6,
     # (um, um, mm): from the external limiting membrane to Bruch's membrane far from the
     # fovea, how much more it is at the fovea, and over what distance (Najeeb 2022: his
-    # total less the sum of his layers is 89 um in the centre, 81 in the inner and 79 in
+    # total less the sum of his layers is 89 um in the centre, 82 in the inner and 77 in
     # the outer ring)
     elm_to_bm=(80.0, 9.0, 0.5),
     # relative: the border of Henle's fibres and the outer nuclear layer lies this share

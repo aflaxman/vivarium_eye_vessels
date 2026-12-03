@@ -17,12 +17,22 @@ that retina. The package has no Vivarium dependency.
   layers at any place, from the layer file of a network (``from_layer_grid``) or as
   constants (``flat``), and the top and the bottom of a slab by the rule of a preset
   (``slab_bounds``).
+- :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
+  grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
+  5 um, how much of that is moving blood, and the looks that the lumen has there
+  (``occupancy``); the same cover without depth for the pieces of a kind or of a bed
+  (``coverage``); and the lines and strokes that labels are made of (``lines``,
+  ``strokes``, ``values_of``). It knows nothing of a device: it is given places in the
+  pixels of its grid and radii and depths in um.
 
 Lengths are um unless a name says mm or pixels (``_mm``, ``_px``). A place is given in
 mm in the frame of the growth engine: the fovea is the origin, the optic disc lies at
 positive x and +y is superior. A depth is counted downward from the inner limiting
 membrane of the layer model at the same place. Brightness is in units of V, the level at
-which a picture shows the plateau of its wide vessels.
+which a picture shows the plateau of its wide vessels. A picture, and every grid that
+the instrument draws on, has +y at the top and positive x at the right: row 0 is the
+superior edge and column 0 has the smallest x. On a grid a place is (column, row) in
+pixels, and pixel (i, j), in row i and column j, has its centre at (j + 0.5, i + 0.5).
 
 Importing the package or one of its modules reads no file: a preset is code.
 """

@@ -128,7 +128,8 @@ SUPERFICIAL = "superficial"  # the slab of a scan whose plateau and zone the oth
 REGION_PX = 91  # side of the cut-outs of Giarratano et al.
 
 # What is taken out of a picture where the export of an AngioVue stamps the icon of the slab
-# into it: preset -> (side of the picture in pixels, rows, columns). In the 30 scans of the
+# into it: name of the preset (``octa.presets.PRESETS``) -> (side of the picture in pixels,
+# which is the ``export_pixels`` of that preset, rows, columns). In the 30 scans of the
 # training folder of ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880) the icon lies in
 # rows 273 to 296 and columns 7 to 21 of 304, and 4 pixels round it go with it. In the 159
 # pictures of the control eyes of the Behcet study on Edmond (Yildiz 2025,
@@ -353,10 +354,19 @@ def crossing(
 def valid_mask(preset: str, shape: tuple[int, int]) -> np.ndarray:
     """The pixels of a picture of a device that belong to the picture.
 
-    The exports of an AngioVue carry the icon of the slab at the lower left
-    (``SLAB_ICONS``). Whoever compares renderings with such exports takes the icon out of
-    both, with this mask; every other picture is valid everywhere.
+    ``preset`` is the name of the device and its scan pattern as the instrument model
+    has it: a name of ``octa.presets.PRESETS``, which is the ``name`` of a preset and
+    not its ``device``, which two scan patterns share. The exports of an AngioVue carry
+    the icon of the slab at the lower left (``SLAB_ICONS``). Whoever compares renderings
+    with such exports takes the icon out of both, with this mask; every other picture is
+    valid everywhere. What is no text raises ``ValueError``: a preset itself, handed
+    over in place of its name, would otherwise pass for a device without an icon.
     """
+    if not isinstance(preset, str):
+        raise ValueError(
+            "valid_mask takes the name of a preset as text, such as 'angiovue_3mm' (the "
+            f"name of a Preset); got a value of the type {type(preset).__name__}."
+        )
     valid = np.ones(shape, dtype=bool)
     if preset in SLAB_ICONS:
         side, (top, bottom), (left, right) = SLAB_ICONS[preset]

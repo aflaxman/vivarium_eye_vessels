@@ -1,0 +1,514 @@
+"""The parts of the OCTA instrument fit each other.
+
+The presets, the surfaces, the raster and the measures of a picture are each tested by
+themselves. These tests hold what one of them hands another: the names by which the
+measures know a device and a slab, the published numbers that two modules hold each in
+its own form, the networks of the bench against what a preset reads of a network, the
+layer file of a saved network against the surfaces, and the geometry. For the last a
+network of the bench is put on the fine grid of every preset, drawn by the raster, cut
+by the slab rule of the preset and read back with the readings of the bench, which have
+to find every vessel where the network has it. The lines and strokes of the raster are
+thinned and measured as the measures read a vessel label.
+
+Until the instrument has a module that lays out its grids, the fine grid of a preset is
+laid out here (``on_the_fine_grid``): four fine pixels to an A-scan and eight A-scans
+beyond the field on every side, column 0 at the smallest x and row 0 at the greatest y.
+"""
+
+import math
+import re
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pytest
+from scipy import ndimage
+from skimage.morphology import skeletonize
+
+from vivarium_eye_vessels import octa, vnv
+from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa.presets import PRESETS, Preset, overlap_b, preset
+from vivarium_eye_vessels.octa.surfaces import (
+    SURFACES,
+    flat,
+    from_layer_grid,
+    slab_bounds,
+)
+from vivarium_eye_vessels.retina import interchange
+from vivarium_eye_vessels.vnv import octa_measures as om
+
+FINE_PER_A_SCAN = 4
+A_SCANS_BEYOND = 8
+# Full width at half maximum of a Gaussian over its sigma.
+FWHM_PER_SIGMA = 2.3548
+# The longest straight piece that the instrument takes, um: a piece lies in one or two
+# depth cells and in one B-scan.
+LONGEST_PIECE_UM = 15.0
+# A flat retina, um below the inner limiting membrane: the cut on which a network
+# without a layer file is rendered.
+FLAT_UM = {
+    "ILM": 0.0,
+    "NFL_GCL": 30.0,
+    "GCL_IPL": 62.0,
+    "IPL_INL": 111.0,
+    "INL_OPL": 130.0,
+    "OPL_ONL": 181.0,
+    "HFL_ONL": 230.0,
+    "ELM": 270.0,
+    "EZ": 290.0,
+    "RPE": 310.0,
+    "BM": 330.0,
+}
+# How much the layers of the layer file of these tests sink towards positive x, um per mm.
+TILT_UM_PER_MM = 10.0
+# Side of the grid on which lines and strokes are measured as labels, pixels, the size of
+# its pixels in um, and the places within a pixel at which a vessel is laid.
+LABEL_SIDE = 240
+LABEL_UM = 10.0
+LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. The parts have to fit each other there as well."""
+    with np.errstate(all="raise"):
+        yield
+
+
+def pitch_um(device: Preset) -> float:
+    """The distance between two A-scans of a preset, um."""
+    return 1000.0 * device.field_mm / device.a_scans
+
+
+def border_um(device: Preset) -> float:
+    """How far beyond its field a preset reads a network, um: eight A-scans, and three
+    sigmas of its beam."""
+    return A_SCANS_BEYOND * pitch_um(device) + 3.0 * device.beam_fwhm_um / FWHM_PER_SIGMA
+
+
+def on_the_fine_grid(
+    nodes: pd.DataFrame, segments: pd.DataFrame, meta: dict[str, Any], device: Preset
+) -> dict[str, Any]:
+    """The pieces of a network as the raster takes them, on the fine grid of a preset
+    about the centre of the field of the network."""
+    fine_um = pitch_um(device) / FINE_PER_A_SCAN
+    beyond = FINE_PER_A_SCAN * A_SCANS_BEYOND
+    side = FINE_PER_A_SCAN * device.a_scans + 2 * beyond
+    centre_x, centre_y = meta["field"]["centre"]
+    place = nodes[["x", "y"]].to_numpy()
+    column = (place[:, 0] - (centre_x - device.field_mm / 2)) * 1000.0 / fine_um + beyond
+    row = ((centre_y + device.field_mm / 2) - place[:, 1]) * 1000.0 / fine_um + beyond
+    depth_um = 1000.0 * nodes["depth"].to_numpy()
+    a, b = segments["a"].to_numpy(), segments["b"].to_numpy()
+    return {
+        "start": np.column_stack([column[a], row[a]]),
+        "end": np.column_stack([column[b], row[b]]),
+        "depth_um": np.column_stack([depth_um[a], depth_um[b]]),
+        "radius_um": 1000.0 * segments["radius"].to_numpy() - device.scatter_inset_um,
+        "shape": (side, side),
+        "fine_um": fine_um,
+    }
+
+
+def of_the_field(on_fine_grid: np.ndarray, device: Preset) -> np.ndarray:
+    """A map on the fine grid of a preset as a picture of its field: for every A-scan the
+    mean of its block of fine pixels."""
+    beyond = FINE_PER_A_SCAN * A_SCANS_BEYOND
+    field = on_fine_grid[beyond:-beyond, beyond:-beyond].astype(float)
+    blocks = field.reshape(device.b_scans, FINE_PER_A_SCAN, device.a_scans, FINE_PER_A_SCAN)
+    return blocks.mean(axis=(1, 3))
+
+
+def tilted_layer_grid(meta: dict[str, Any]) -> dict[str, np.ndarray]:
+    """A layer grid over field and margin of a network, as the layer file of the exchange
+    format holds it: depths in mm on a grid of 20 um, one value for every y, then for
+    every x. The layers have the thicknesses of the flat retina and sink towards positive
+    x under an inner surface that stays where it is."""
+    half = meta["field"]["side"] / 2 + meta["field"]["margin"]
+    steps = math.ceil(round(2 * half / interchange.GRID_STEP, 6))
+    grid: dict[str, np.ndarray] = {}
+    for axis, centre in zip("xy", meta["field"]["centre"]):
+        grid[axis] = centre - half + interchange.GRID_STEP * np.arange(steps + 1)
+    x_of_every_point, _ = np.meshgrid(grid["x"], grid["y"])
+    for surface, array in zip(SURFACES, interchange.SURFACES):
+        tilt = 0.0 if surface == "ILM" else TILT_UM_PER_MM
+        depth_um = FLAT_UM[surface] + tilt * x_of_every_point
+        grid[array] = (depth_um / 1000.0).astype(np.float32)
+    return grid
+
+
+# ----------------------------------------------------------------------------
+# the package and its modules
+# ----------------------------------------------------------------------------
+def test_the_package_says_what_each_of_its_modules_holds() -> None:
+    directory = Path(octa.__file__).parent
+    modules = sorted(path.stem for path in directory.glob("*.py") if path.stem != "__init__")
+    named = re.findall(r":mod:`~vivarium_eye_vessels\.octa\.(\w+)`", octa.__doc__ or "")
+
+    assert sorted(set(named)) == modules, (
+        "The text of octa/__init__.py has a paragraph for every module of the package: it "
+        f"names {sorted(set(named))}, and the package has {modules}."
+    )
+    assert {"presets", "surfaces", "raster"} <= set(modules)
+    # and the validation package names the modules that measure the pictures
+    measuring = sorted(path.stem for path in Path(vnv.__file__).parent.glob("octa_*.py"))
+    assert "octa_measures" in measuring
+    for module in measuring:
+        assert f":mod:`~vivarium_eye_vessels.vnv.{module}`" in (vnv.__doc__ or ""), module
+
+
+# ----------------------------------------------------------------------------
+# the names by which the measures know a device and a slab
+# ----------------------------------------------------------------------------
+def test_the_measures_know_a_device_by_the_name_of_its_preset() -> None:
+    assert set(om.SLAB_ICONS) < set(PRESETS)
+    for name, (side, (top, bottom), (left, right)) in om.SLAB_ICONS.items():
+        device = PRESETS[name]
+        # the icon of the slab is that of the exports of an AngioVue, on their own grid
+        assert device.name == name and device.device == "optovue_rtvue_xr"
+        assert side == device.export_pixels
+        assert 0 <= top < bottom <= side and 0 <= left < right <= side
+        shape = (device.export_pixels, device.export_pixels)
+        assert (~om.valid_mask(device.name, shape)).sum() == (bottom - top) * (right - left)
+        # a preset is named, not handed over: as a record it would pass for a device
+        # without an icon, and its pictures would keep theirs
+        with pytest.raises(ValueError, match="name of a preset as text.*the type Preset"):
+            om.valid_mask(device, shape)
+    for name, device in PRESETS.items():
+        if name not in om.SLAB_ICONS:
+            assert om.valid_mask(name, (device.export_pixels, device.export_pixels)).all()
+        # the device of a preset is not its name: two scan patterns share it, whose icons
+        # lie at two places, so no icon is known under it
+        assert device.device != name and device.device not in om.SLAB_ICONS
+    # a preset with fields replaced keeps its name; on another grid there is no icon
+    larger = preset("angiovue_3mm", export_pixels=608)
+    assert larger.name == "angiovue_3mm" and om.valid_mask(larger.name, (608, 608)).all()
+
+
+def test_every_preset_has_the_slab_whose_plateau_the_measures_take_for_all() -> None:
+    for device in PRESETS.values():
+        assert list(device.slabs)[0] == om.SUPERFICIAL
+        rule = device.slabs[om.SUPERFICIAL]
+        # V is the plateau of the wide vessels of this picture, so its flow has no gain
+        assert rule.gain == 1.0 and rule.top == ("ILM", 0.0) and not rule.removal
+
+    # the pictures of a scan go to the measures under the names of the slabs of its preset
+    plex = PRESETS["plex_3mm"]
+    rows, columns = np.indices((96, 96))
+    picture = 40.0 + 30.0 * ((rows // 3 + columns // 5) % 2)
+    um = 1000.0 * plex.field_mm / plex.export_pixels
+    scan = om.measure_scan({slab: picture + n for n, slab in enumerate(plex.slabs)}, um)
+
+    assert list(scan) == list(plex.slabs) == ["superficial", "deep", "all", "retina"]
+    assert {scan[slab]["V"] for slab in scan} == {scan[om.SUPERFICIAL]["V"]}
+    assert [scan[slab]["grey_p01"] for slab in scan] == [40.0, 41.0, 42.0, 43.0]
+    with pytest.raises(KeyError, match=om.SUPERFICIAL):
+        om.measure_scan({"deep": picture}, um)
+
+
+# ----------------------------------------------------------------------------
+# published numbers that two modules hold
+# ----------------------------------------------------------------------------
+def test_the_flow_response_of_the_bench_is_that_of_the_angiovue_preset() -> None:
+    angiovue = PRESETS["angiovue_3mm"]
+    decay_per_mm_s = angiovue.flow_alpha_per_ms * angiovue.interscan_ms / angiovue.flow_v_ref
+    target = om.BENCH["B8"]
+
+    assert list(target.published) == ["0", "0.1", "0.3", "1"]
+    for speed, published in target.published.items():
+        response = 1.0 - math.exp(-decay_per_mm_s * float(speed))
+        # the target is the rule to two decimals, and the rule passes it with room
+        assert published == pytest.approx(response, abs=0.005), speed
+        assert target.near(response, speed)
+    # the words of the target give the three numbers of the rule
+    for number in (angiovue.flow_alpha_per_ms, angiovue.interscan_ms, angiovue.flow_v_ref):
+        assert re.search(rf"\b{number:g} (per ms|ms|mm/s)", target.published_in), number
+
+
+def test_the_overlap_constant_at_the_sampling_steps_of_the_bench() -> None:
+    steps = om.SU_STEPS_UM
+
+    # Su 2016, Table 2: 0.32, 0.47 and 0.63 at the three steps at which the bench reads
+    assert [overlap_b(step) for step in steps] == pytest.approx([0.32, 0.47, 0.63], abs=0.01)
+    assert overlap_b(steps[0]) == PRESETS["angiovue_3mm"].overlap_b
+    assert overlap_b(steps[-1]) == max(overlap_b(step) for step in (*steps, 100.0))
+    # a field of the bench is asked of a preset: so many A-scans a side, one volume
+    for step in steps:
+        field_mm = om.SU_SCANS * step / 1000.0
+        chip = preset(
+            "angiovue_3mm",
+            field_mm=field_mm,
+            a_scans=om.SU_SCANS,
+            b_scans=om.SU_SCANS,
+            export_pixels=om.SU_SCANS,
+            volumes=1,
+            overlap_b=overlap_b(step),
+        )
+        assert pitch_um(chip) == pytest.approx(step)
+        _, _, meta, _ = om.parallel_vessels([om.SU_WIDTHS_UM[-1]], field_mm, 4.0)
+        assert meta["field"]["side"] == field_mm
+        assert border_um(chip) < 1000.0 * meta["field"]["margin"]
+
+
+# ----------------------------------------------------------------------------
+# the networks of the bench against what a preset reads of a network
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_a_network_of_the_bench_holds_what_a_preset_reads(name: str) -> None:
+    device = PRESETS[name]
+    lumens = [*om.MO_LUMENS_UM, om.PLATEAU_LUMEN_UM]
+    nodes, segments, meta, _ = om.parallel_vessels(lumens, device.field_mm, 10.0)
+
+    # the network reaches further beyond the field than the instrument reads
+    assert meta["field"]["side"] == device.field_mm
+    assert (
+        border_um(device) < 1000.0 * meta["field"]["margin"] == 1000.0 * om.PHANTOM_MARGIN_MM
+    )
+    # its pieces are short enough to lie in one or two depth cells
+    place = nodes[["x", "y", "depth"]].to_numpy()
+    length_um = 1000.0 * np.linalg.norm(place[segments["a"]] - place[segments["b"]], axis=1)
+    assert length_um.max() <= 1000.0 * om.PHANTOM_PIECE_MM + 1e-9 < LONGEST_PIECE_UM
+    # every lumen is wide enough to be drawn, also as a column of red cells 0.9 um in
+    red_cells_um = 1000.0 * segments["radius"].min() - max(device.scatter_inset_um, 0.9)
+    assert red_cells_um > raster.THINNEST_UM
+    # the vessel that gives the plateau of a field has the looks that an A-scan sees
+    looks_under_the_axis = 1.0 + om.PLATEAU_LUMEN_UM / raster.DZ_UM
+    assert looks_under_the_axis >= device.looks_max
+
+    # of a field without vessels no instrument reads the one piece that a network has
+    empty_nodes, empty_segments, empty_meta = om.empty_field(device.field_mm)
+    outside_um = 1000.0 * (np.abs(empty_nodes[["x", "y"]].to_numpy()) - device.field_mm / 2)
+    reach_um = border_um(device) + 1000.0 * empty_segments["radius"].max()
+    assert outside_um.min() > reach_um
+    drawn = raster.occupancy(
+        **on_the_fine_grid(empty_nodes, empty_segments, empty_meta, device), k_top=0, cells=40
+    )
+    assert drawn.counts["off_grid"] == 1 and not drawn.cover.any()
+
+
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_a_vessel_of_the_bench_is_drawn_where_the_bench_reads_it(name: str) -> None:
+    device = PRESETS[name]
+    # a capillary, and three vessels that are wide against the pixels of every preset
+    lumens = [6.5, 45.0, om.PLATEAU_LUMEN_UM, 75.0]
+    nodes, segments, meta, places = om.parallel_vessels(lumens, device.field_mm, 10.0)
+    interchange.validate(nodes, segments, meta)
+    pieces = on_the_fine_grid(nodes, segments, meta, device)
+    depth_um = 1000.0 * float(nodes["depth"].iloc[0])
+    k_top = math.floor((depth_um - max(lumens) / 2) / raster.DZ_UM) - 2
+    k_bottom = math.floor((depth_um + max(lumens) / 2) / raster.DZ_UM) + 3
+
+    cells = raster.occupancy(**pieces, k_top=k_top, cells=k_bottom - k_top)
+
+    counts = cells.counts
+    assert counts["pieces"] == len(segments) == counts["drawn"] + counts["off_grid"]
+    assert counts["too_thin"] == counts["beyond_depth_axis"] == 0 and counts["drawn"] > 1000
+    assert cells.moving is cells.cover  # no vessel of the network has a speed
+
+    # every cell that holds lumen lies in the superficial slab of the preset
+    top, bottom = slab_bounds(flat(FLAT_UM), device.slabs[om.SUPERFICIAL], 0.0, 0.0)
+    cell_centre_um = raster.DZ_UM * (k_top + np.arange(k_bottom - k_top) + 0.5)
+    with_lumen = cells.cover.any(axis=(1, 2))
+    in_the_slab = (cell_centre_um >= top) & (cell_centre_um < bottom)
+    assert with_lumen.any() and not (with_lumen & ~in_the_slab).any()
+
+    # the picture of the lumen, read as the bench reads a picture of the field
+    picture = of_the_field(cells.cover.max(axis=0), device) / raster.COVER_FULL
+    um = pitch_um(device)
+    assert picture.shape == (device.export_pixels, device.export_pixels)
+    for place, lumen in zip(places, lumens, strict=True):
+        profiles, across, spacing = om.profiles_across(
+            picture, device.field_mm, *place, 0.5 * lumen + 70.0, 0.5 * device.field_mm
+        )
+        profile = profiles.mean(axis=0)
+        assert spacing == pytest.approx(um)
+        # the vessel lies under the line that the bench reads along, to a hundredth of a
+        # pixel: half a fine pixel is an eighth
+        middle = float((profile * across).sum() / profile.sum())
+        assert abs(middle) < 0.01 * um, (lumen, middle)
+        # and all of its lumen is there: the area of the profile is the lumen
+        assert profile.sum() * (across[1] - across[0]) == pytest.approx(lumen, rel=0.005)
+        if lumen >= 3.0 * um:
+            read = om.read_profile(profile, across, lumen, um)
+            assert read["peak"] == pytest.approx(1.0, abs=0.005)
+            assert read["fwhm_um"] == pytest.approx(lumen, abs=0.02 * um)
+
+    # by kind and by bed, straight from the columns of the network
+    arguments = [pieces[key] for key in ("start", "end", "radius_um", "shape", "fine_um")]
+    by_kind = raster.coverage(*arguments, group=segments["kind"] - 1, groups=3)
+    by_bed = raster.coverage(*arguments, group=segments["bed"], groups=5)
+    assert [bool(cover.any()) for cover in by_kind] == [True, False, True]
+    assert [bool(cover.any()) for cover in by_bed] == [False, True, False, False, False]
+    assert np.array_equal(by_bed[interchange.SUPERFICIAL], cells.cover.max(axis=0))
+    capillary = of_the_field(by_kind[interchange.CAPILLARY - 1], device) / raster.COVER_FULL
+    assert capillary.mean() == pytest.approx(
+        6.5 / math.cos(math.radians(10.0)) / (1000.0 * device.field_mm), rel=0.02
+    )
+
+    # under its axis the vessel of the plateau has the looks of its height, which are at
+    # least those that an A-scan sees
+    axis = raster.lines(pieces["start"], pieces["end"], pieces["shape"])
+    of_the_plateau = np.isclose(2000.0 * segments["radius"].to_numpy(), om.PLATEAU_LUMEN_UM)
+    on_the_axis = raster.values_of(axis, of_the_plateau) & (cells.cover.max(axis=0) > 0)
+    looks = cells.looks.sum(axis=0, dtype=float)[on_the_axis] / raster.LOOKS_ONE
+    of_one_tube = 1.0 + om.PLATEAU_LUMEN_UM / raster.DZ_UM
+    assert on_the_axis.sum() > 200
+    assert of_one_tube - 0.2 < looks.min() and looks.mean() < of_one_tube + 1.0
+    assert looks.min() >= device.looks_max
+
+
+# ----------------------------------------------------------------------------
+# the layer file of a network and the surfaces
+# ----------------------------------------------------------------------------
+def test_the_layer_file_of_a_saved_network_gives_its_surfaces(tmp_path: Path) -> None:
+    nodes, segments, meta, _ = om.parallel_vessels([20.0, 64.0], 1.0, 10.0)
+    layer_grid = tilted_layer_grid(meta)
+
+    interchange.save(tmp_path / "phantom", nodes, segments, meta, layer_grid)
+    read_nodes, read_segments, read_meta, read_grid = interchange.load(tmp_path / "phantom")
+
+    assert list(read_grid) == list(interchange.GRID_ARRAYS)
+    assert read_meta == meta and len(read_segments) == len(segments)
+    of_the_file = from_layer_grid(read_grid)
+    # the surfaces of the file are those of the arrays that were saved, at every place
+    assert of_the_file.describe() == from_layer_grid(layer_grid).describe()
+    assert of_the_file.describe()["surfaces"] == list(SURFACES)
+    # everywhere in field and margin, which is as far as a network reaches: the depth of
+    # the file in um, sinking along x and not along y
+    half = meta["field"]["side"] / 2 + meta["field"]["margin"]
+    x, y = np.random.default_rng(4).uniform(-half, half, (2, 300))
+    for surface in interchange.SURFACES:
+        name = surface.removeprefix("z_").upper()
+        sunk_um = 0.0 if name == "ILM" else TILT_UM_PER_MM * x
+        # a layer file holds its depths as 32-bit numbers of mm
+        assert of_the_file.boundary(name, x, y) == pytest.approx(
+            FLAT_UM[name] + sunk_um, abs=1e-4
+        ), name
+    # the file has every surface that a slab or a noise zone of a preset is cut at, and
+    # it reaches further beyond the field than a preset reads
+    for device in PRESETS.values():
+        assert border_um(device) < 1000.0 * meta["field"]["margin"]
+        for rule in (*device.slabs.values(), *device.noise):
+            top, bottom = slab_bounds(of_the_file, rule, x, y)
+            assert top.shape == bottom.shape == (300,) and (bottom >= top).all()
+    top, bottom = slab_bounds(of_the_file, PRESETS["angiovue_3mm"].slabs["superficial"], x, y)
+    assert np.array_equal(top, np.zeros(300))
+    assert bottom == pytest.approx(FLAT_UM["IPL_INL"] - 9.0 + TILT_UM_PER_MM * x, abs=1e-4)
+    with pytest.raises(ValueError, match="lie outside it"):
+        of_the_file.boundary("IPL_INL", half + interchange.GRID_STEP, 0.0)
+    # the depths of the pieces are counted from the surface that the layers are counted
+    # from: the axes of the vessels lie between the inner surface and the first cut
+    place = read_nodes[["x", "y"]].to_numpy()
+    in_the_square = (np.abs(place) <= half).all(axis=1)
+    depth_um = 1000.0 * read_nodes["depth"].to_numpy()[in_the_square]
+    assert (depth_um > of_the_file.boundary("ILM", *place[in_the_square].T)).all()
+    assert (depth_um < of_the_file.boundary("IPL_INL", *place[in_the_square].T) - 9.0).all()
+    # A piece is in a network when its middle lies in field and margin, so one of its
+    # ends may lie a few um beyond them, and there the layer file has no surface.
+    beyond = np.abs(place[~in_the_square]).max(axis=1) - half
+    assert 0 < len(beyond) < 10 and beyond.max() < om.PHANTOM_PIECE_MM / 2
+    with pytest.raises(ValueError, match="lie outside it"):
+        of_the_file.boundary("ILM", *place[~in_the_square].T)
+
+
+# ----------------------------------------------------------------------------
+# lines and strokes of the raster, measured as a label is measured
+# ----------------------------------------------------------------------------
+def straight_chain(degrees: float, place: float) -> tuple[np.ndarray, np.ndarray, float]:
+    """A straight vessel of 160 pixels in pieces of 1.1 pixels through the middle of the
+    grid of the labels, turned by ``degrees`` from the rows towards growing rows and
+    moved across itself by ``place`` pixels: the two ends of its pieces as (column,
+    row), and its length in pixels. Both its ends are free."""
+    angle = math.radians(degrees)
+    along = np.array([math.cos(angle), math.sin(angle)])
+    middle = LABEL_SIDE / 2 + place * np.array([math.sin(angle), -math.cos(angle)])
+    reach = np.arange(-80.0, 80.0 + 1e-9, 1.1)
+    points = middle + reach[:, None] * along
+    return points[:-1], points[1:], float(reach[-1] - reach[0])
+
+
+def count_of_a_digital_line(degrees: float) -> float:
+    """What the measures count for a line one pixel wide, over the length of the straight
+    line that it follows: a step along a row or a column counts 1 and a diagonal step
+    sqrt 2, which is 8.2 % too much for a line 22.5 degrees from a row or a column."""
+    angle = math.radians(degrees)
+    less, more = sorted((abs(math.cos(angle)), abs(math.sin(angle))))
+    return more + (math.sqrt(2.0) - 1.0) * less
+
+
+@pytest.mark.parametrize("method", ["zhang", "lee"])
+def test_a_thinned_line_of_the_raster_is_as_long_as_the_measures_count_it(
+    method: str,
+) -> None:
+    """A centre line is the line of the raster, thinned to one pixel by scikit-image, and
+    its length is what the measures count for a line label.
+
+    The two methods of ``skeletonize`` differ where a line has a free end and runs along
+    the diagonal on which rows and columns grow together. Its line of the raster is two
+    pixels thick there, and the default method ("zhang") takes such a line away from its
+    free end. Of a straight line of 160 pixels at exactly 45 degrees it leaves half or a
+    single pixel at 11 of 16 places within a pixel; half a degree beside the diagonal it
+    takes up to 31 pixels of the line, one degree beside it 17, three degrees beside it
+    12 and five degrees beside it 7 (measured with scikit-image 0.26.0). A diagonal
+    stretch between two other stretches stays whole. "lee" keeps every line. So the
+    default method is held here from 10 degrees beside that diagonal on, and "lee" in
+    every direction.
+    """
+    shape = (LABEL_SIDE, LABEL_SIDE)
+    directions = (0.0, 10.0, 22.5, 30.0, 35.0, 44.0, 45.0, 46.0, 55.0, 63.4, 90.0)
+    directions += (112.5, 134.0, 135.0, 136.0, 170.0)
+    if method == "zhang":
+        directions = tuple(d for d in directions if abs(d - 45.0) >= 10.0)
+
+    for degrees in directions:
+        over_true = []
+        for place in LABEL_PLACES:
+            start, end, true_px = straight_chain(degrees, place)
+            marked = raster.lines(start, end, shape) >= 0
+            thinned = skeletonize(marked, method=method).astype(bool)
+
+            # one pixel wide, in one part, and inside the line that was drawn
+            blocks = thinned[1:, 1:] & thinned[:-1, :-1] & thinned[1:, :-1] & thinned[:-1, 1:]
+            assert not blocks.any(), (degrees, place)
+            assert ndimage.label(thinned, structure=np.ones((3, 3)))[1] == 1, (degrees, place)
+            assert not (thinned & ~marked).any()
+            length_px = om.line_length_px(thinned)
+            assert 0.97 < length_px / true_px < 1.09, (degrees, place)
+            over_true.append(length_px / true_px)
+            # and a label of such lines is measured by that length
+            read = om.label_measures(thinned, LABEL_UM, lines=True)
+            side_mm = LABEL_SIDE * LABEL_UM / 1000.0
+            assert read["length_mm_per_mm2"] == pytest.approx(
+                length_px * LABEL_UM / 1000.0 / side_mm**2
+            )
+            assert read["width_px"] == pytest.approx(thinned.sum() / length_px)
+            assert 0.7 < read["width_px"] < 1.01
+        # over the places, longer than the vessel by what the steps of a line of pixels add
+        assert np.mean(over_true) == pytest.approx(count_of_a_digital_line(degrees), abs=0.02)
+
+
+def test_a_stroke_of_the_raster_is_read_narrower_by_the_count_of_its_skeleton() -> None:
+    """The width of a label is its area over the length of its skeleton. A stroke of the
+    raster has the area of its width times its length, with a round end at either side,
+    and its skeleton is counted as a line of pixels is: so a stroke that was drawn w
+    pixels wide is read up to 8 % narrower, by its direction. (Along the diagonal on
+    which rows and columns grow together the measure, which thins by the default method,
+    can lose the skeleton of a stroke from its free ends, as that of a line is lost: a
+    stroke of 3 pixels is then read up to twice as wide, or has no length at all. No
+    stroke is drawn along that diagonal here.)"""
+    shape = (LABEL_SIDE, LABEL_SIDE)
+    for width_px in (2.3, 3.0, 5.0):
+        for degrees in (20.0, 70.0, 100.0, 160.0):
+            for place in LABEL_PLACES:
+                start, end, true_px = straight_chain(degrees, place)
+                covered = raster.strokes(start, end, width_px, shape) >= 0
+
+                with_round_ends = width_px * true_px + math.pi * width_px**2 / 4.0
+                assert covered.sum() == pytest.approx(with_round_ends, rel=0.02)
+                read = om.label_measures(covered, LABEL_UM)
+                expected = with_round_ends / true_px / count_of_a_digital_line(degrees)
+                assert read["width_px"] == pytest.approx(expected, rel=0.03), (degrees, place)
+                assert 0.9 * width_px < read["width_px"] < width_px

@@ -14,6 +14,7 @@ number says what kind of number it is, on which pictures or in which experiment 
 found, and that it is a start value where a fit is to set it.
 """
 
+import ast
 import copy
 import dataclasses
 import json
@@ -24,7 +25,9 @@ import re
 import subprocess
 import sys
 import typing
-from typing import Any, Dict
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any, Dict, List, Set
 
 import numpy as np
 import pytest
@@ -209,6 +212,15 @@ NOT_FITTED = {
     "display.white": ("triton_3mm", "triton_6mm"),
     "overlap_b": ("angiovue_3mm", "angiovue_6mm_hd", "triton_6mm", "plex_6mm"),
 }
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway, because the
+    tests of the simulation are collected with these; this file run alone is no other."""
+    with np.errstate(all="raise"):
+        yield
 
 
 def cell(text: str) -> Any:
@@ -968,20 +980,56 @@ def test_a_preset_is_a_value_that_can_be_written_copied_and_compared(name: str) 
     assert len({PRESETS[other] for other in NAMES} | {preset(name)}) == len(NAMES)
 
 
+INSTRUMENT = "vivarium_eye_vessels.octa"
+
+
+def modules_of_the_instrument() -> List[str]:
+    """The modules of the package of the instrument, by the files of its directory."""
+    directory = Path(presets.__file__).parent
+    return sorted(path.stem for path in directory.glob("*.py") if path.stem != "__init__")
+
+
+def imported_from_outside(module: str) -> Set[str]:
+    """What a module of the instrument imports that is not part of its package: every
+    name that an import statement gives, at any depth of the module. Of ``from a import
+    b`` both ``a`` and ``a.b`` are among them, because ``b`` may be a module."""
+    source = Path(presets.__file__).with_name(f"{module}.py").read_text(encoding="utf-8")
+    names: Set[str] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            names.add(node.module)
+            names.update(f"{node.module}.{alias.name}" for alias in node.names)
+    return {name for name in names if not f"{name}.".startswith(f"{INSTRUMENT}.")}
+
+
 def test_importing_the_package_opens_no_file_but_its_own_code() -> None:
+    # every module that the package has, whichever they are
+    modules = modules_of_the_instrument()
+    assert {"presets", "surfaces"} <= set(modules)
+    outside = sorted(
+        set().union(*(imported_from_outside(module) for module in ["__init__", *modules]))
+    )
+    assert "numpy" in outside
     script = "\n".join(
         [
-            "import os, sys",
-            "import numpy, scipy.special  # what the modules import from outside",
+            "import importlib, os, sys",
+            "# what the modules import from outside the package may open what it needs",
+            f"for name in {outside!r}:",
+            "    try:",
+            "        importlib.import_module(name)",
+            "    except ImportError:  # the name of a function or a class",
+            "        pass",
             "opened = []",
             "def note(event, arguments):",
             "    if event == 'open':",
             "        opened.append(str(arguments[0]))",
             "sys.addaudithook(note)",
-            "import vivarium_eye_vessels.octa",
-            "import vivarium_eye_vessels.octa.surfaces",
-            "import vivarium_eye_vessels.octa.presets",
-            "vivarium_eye_vessels.octa.presets.preset('plex_6mm', speckle_cv=0.4)",
+            f"import {INSTRUMENT}",
+            f"for module in {modules!r}:",
+            f"    importlib.import_module('{INSTRUMENT}.' + module)",
+            f"{INSTRUMENT}.presets.preset('plex_6mm', speckle_cv=0.4)",
             "open(os.devnull).close()  # shows that the list would have held a file",
             "print('\\n'.join(opened))",
         ]
@@ -998,9 +1046,10 @@ def test_importing_the_package_opens_no_file_but_its_own_code() -> None:
     assert listing[-1] == os.devnull
     other_than_code = [name for name in listing[:-1] if ".py" not in os.path.basename(name)]
     assert other_than_code == []
-    assert any("presets.py" in os.path.basename(name) for name in listing) or any(
-        "presets" in os.path.basename(name) and ".pyc" in name for name in listing
-    )
+    # each module was loaded while the files were watched: from its source, or compiled
+    for module in modules:
+        own = [name for name in listing if os.path.basename(name).startswith(f"{module}.")]
+        assert own and all(".py" in os.path.basename(name) for name in own), module
 
 
 def test_the_module_of_the_presets_holds_no_array() -> None:

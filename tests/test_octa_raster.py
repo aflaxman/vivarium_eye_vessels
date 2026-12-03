@@ -18,6 +18,7 @@ import ast
 import subprocess
 import sys
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -27,16 +28,12 @@ import pytest
 from scipy import ndimage
 
 from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa.presets import PRESETS
 from vivarium_eye_vessels.vnv import reference_data
 
 # Fine pixel (um) of the six device presets: a quarter of the distance between A-scans.
 FINE_UM = {
-    "angiovue_3mm": 3000.0 / 304 / 4,
-    "angiovue_6mm_hd": 6000.0 / 400 / 4,
-    "triton_3mm": 3000.0 / 320 / 4,
-    "triton_6mm": 6000.0 / 320 / 4,
-    "plex_3mm": 3000.0 / 300 / 4,
-    "plex_6mm": 6000.0 / 500 / 4,
+    name: 1000.0 * preset.field_mm / preset.a_scans / 4 for name, preset in PRESETS.items()
 }
 # A fine pixel for the vessels that are worked out by hand, um.
 FINE = 2.5
@@ -48,6 +45,15 @@ RAMP_SIDE = 400
 RAMP_SPAN = slice(100, 300)
 RAMP_PLACES = np.linspace(0.0, 1.0, 16, endpoint=False)
 RAMP_RADII = (0.2, 0.3, 0.45, 0.5, 0.6, 0.7, 0.8, 1.0, 1.5, 2.0, 2.6, 4.0, 8.0, 12.0)
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway, because the
+    tests of the simulation are collected with these; this file run alone is no other."""
+    with np.errstate(all="raise"):
+        yield
 
 
 # ---------------------------------------------------------------------------------------
@@ -309,7 +315,8 @@ def synthetic() -> dict[str, Any]:
     """The synthetic network on the fine grid of the 3 mm AngioVue preset, with its
     kinds and beds."""
     nodes, pieces = synthetic_network()
-    drawn = on_fine_grid(nodes, pieces, 3.0, 304)
+    angiovue = PRESETS["angiovue_3mm"]
+    drawn = on_fine_grid(nodes, pieces, angiovue.field_mm, angiovue.a_scans)
     return {**drawn, "kind": pieces["kind"], "bed": pieces["bed"]}
 
 
@@ -732,7 +739,8 @@ def test_a_piece_of_a_cached_network_gives_the_cells_of_the_rule() -> None:
     """A window of 1.2 mm of a 6 mm network with its own depths, about its widest
     vessel, on the grid of the 6 mm AngioVue preset."""
     nodes, pieces = cached_network("2001_fovea6mm")
-    drawn = on_fine_grid(nodes, pieces, 6.0, 400)
+    angiovue = PRESETS["angiovue_6mm_hd"]
+    drawn = on_fine_grid(nodes, pieces, angiovue.field_mm, angiovue.a_scans)
     side = drawn["shape"][0]
     middle = 0.5 * (drawn["start"] + drawn["end"])
     in_field = ((middle > 232.0) & (middle < side - 232.0)).all(axis=1)
@@ -885,20 +893,22 @@ def test_the_pieces_are_left_as_they_were() -> None:
 
 
 def test_the_raster_does_not_depend_on_how_numpy_reports_errors() -> None:
-    """Inside a simulation numpy is set to raise where it would warn."""
+    """Inside a simulation numpy is set to raise where it would warn; where nothing has
+    set it, it warns of a division by zero, of an overflow and of an invalid number."""
     pieces = random_pieces(4, FINE_UM["angiovue_6mm_hd"], (90, 120))
     flat = {name: pieces[name] for name in ("start", "end", "shape")}
-    ordinary = raster.occupancy(**pieces)
+    with np.errstate(divide="warn", over="warn", under="ignore", invalid="warn"):
+        ordinary = raster.occupancy(**pieces)
+        ordinary_lines = raster.lines(**flat, rank=pieces["radius_um"])
+        ordinary_strokes = raster.strokes(**flat, width_px=3.0)
     with np.errstate(all="raise"):
         strict = raster.occupancy(**pieces)
         strict_lines = raster.lines(**flat, rank=pieces["radius_um"])
-        strict_strokes = raster.strokes(**flat, width=3.0)
+        strict_strokes = raster.strokes(**flat, width_px=3.0)
     for name in ("cover", "moving", "looks"):
         np.testing.assert_array_equal(getattr(strict, name), getattr(ordinary, name))
-    np.testing.assert_array_equal(
-        strict_lines, raster.lines(**flat, rank=pieces["radius_um"])
-    )
-    np.testing.assert_array_equal(strict_strokes, raster.strokes(**flat, width=3.0))
+    np.testing.assert_array_equal(strict_lines, ordinary_lines)
+    np.testing.assert_array_equal(strict_strokes, ordinary_strokes)
 
 
 # ---------------------------------------------------------------------------------------
@@ -979,10 +989,12 @@ def test_the_other_functions_refuse_what_they_cannot_use() -> None:
         raster.lines(start, end, (30, 40), rank=radius_um[:5])
     with pytest.raises(ValueError, match="rank of piece 1"):
         raster.strokes(start, end, 2.0, (30, 40), rank=spoiled(1, np.nan)(radius_um))
-    with pytest.raises(ValueError, match="width must be one number, or one for every piece"):
+    with pytest.raises(
+        ValueError, match="width_px must be one number, or one for every piece"
+    ):
         raster.strokes(start, end, np.ones(7), (30, 40))
     for width in (-1.0, np.nan, np.inf):
-        with pytest.raises(ValueError, match="width must be finite and not below 0"):
+        with pytest.raises(ValueError, match="width_px must be finite and not below 0"):
             raster.strokes(start, end, width, (30, 40))
     with pytest.raises(ValueError, match="shape must be"):
         raster.strokes(start, end, 2.0, 30)
@@ -1312,4 +1324,4 @@ def test_the_raster_computes_with_what_every_processor_rounds_alike() -> None:
 def test_the_cells_of_the_model_are_five_micrometres_high() -> None:
     assert raster.DZ_UM == 5.0
     assert (raster.COVER_FULL, raster.LOOKS_ONE) == (255, 100)
-    assert raster.THINNEST_UM == 0.2 and raster.LINE_STEP == 0.25
+    assert raster.THINNEST_UM == 0.2 and raster.LINE_STEP_PX == 0.25

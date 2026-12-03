@@ -80,11 +80,14 @@ bed).
 
 **Lines and strokes.** :func:`lines` marks the pixels that the axes of the pieces pass
 through: for each piece the pixels that hold points of the straight line between its
-ends, taken at equal steps of at most ``LINE_STEP`` = a quarter pixel, both ends
+ends, taken at equal steps of at most ``LINE_STEP_PX`` = a quarter pixel, both ends
 included. Such a line is connected and in places two pixels thick; it is not thinned
-here. :func:`strokes` marks the pixels whose centres lie within half a width of a piece,
-as a pen of that width would. Both return, for every pixel, the number of the piece that
-has it and -1 where there is none; where several pieces claim a pixel the one with the
+here. (Whoever thins it has to mind its free ends: where a line runs along the diagonal
+on which rows and columns grow together, the default method of scikit-image's
+``skeletonize`` takes it away from a free end, and the method "lee" keeps it whole.)
+:func:`strokes` marks the pixels whose centres lie within half a width of a piece, as a
+pen of that width would. Both return, for every pixel, the number of the piece that has
+it and -1 where there is none; where several pieces claim a pixel the one with the
 largest ``rank`` has it, and among equals the one that stands first. :func:`values_of`
 turns such a map into the values that the pieces carry.
 
@@ -113,7 +116,7 @@ LOOKS_ONE = 100
 # A piece with a radius of this or less, um, is not drawn.
 THINNEST_UM = 0.2
 # The largest step between two points of a line, pixels.
-LINE_STEP = 0.25
+LINE_STEP_PX = 0.25
 
 # A piece whose squared length, pixels^2, is this or less is drawn as a point.
 _NO_LENGTH = 1e-9
@@ -491,7 +494,7 @@ def lines(
     """The pixels that the axes of the pieces pass through, each with its piece.
 
     For every piece the pixels are those that hold the points of the straight line from
-    ``start`` to ``end`` at equal steps of at most ``LINE_STEP`` pixels, both ends
+    ``start`` to ``end`` at equal steps of at most ``LINE_STEP_PX`` pixels, both ends
     included; a pixel holds the points from its upper left corner up to, not including,
     its lower and its right edge. Returns whole numbers of the shape (rows, columns):
     the number of the piece whose line holds the pixel, and -1 where no line passes. A
@@ -508,7 +511,7 @@ def lines(
 
     ax, ay, bx, by = start[:, 0], start[:, 1], end[:, 0], end[:, 1]
     dx, dy = bx - ax, by - ay
-    steps = np.ceil(np.sqrt(dx * dx + dy * dy) / LINE_STEP).astype(np.intp)
+    steps = np.ceil(np.sqrt(dx * dx + dy * dy) / LINE_STEP_PX).astype(np.intp)
     # Of a piece only the steps that can fall on the grid are taken, with one to spare
     # at either side; which of them do fall on it is decided point by point below.
     enter, leave = np.zeros(pieces), np.ones(pieces)
@@ -547,30 +550,31 @@ def lines(
 def strokes(
     start: np.ndarray,
     end: np.ndarray,
-    width: np.ndarray | float,
+    width_px: np.ndarray | float,
     shape: tuple[int, int],
     rank: np.ndarray | None = None,
 ) -> np.ndarray:
     """The pixels that a pen of a given width covers when it follows the pieces, each
     with its piece.
 
-    A pixel is covered by a piece when its centre lies within half the ``width`` of the
-    straight line between the ends of the piece; the width is in pixels, one number or
-    one for every piece. Returns whole numbers of the shape (rows, columns): the number
-    of the piece that covers the pixel, and -1 where none does. Where several do, the
-    one with the largest ``rank`` has the pixel, and among equals, or without ranks, the
-    one that stands first. With the lumen diameter in pixels as the width and as the
-    rank, a pixel gets the widest piece whose lumen holds its centre.
+    A pixel is covered by a piece when its centre lies within half of ``width_px`` of
+    the straight line between the ends of the piece; the width is in pixels of the grid,
+    one number or one for every piece. Returns whole numbers of the shape (rows,
+    columns): the number of the piece that covers the pixel, and -1 where none does.
+    Where several do, the one with the largest ``rank`` has the pixel, and among equals,
+    or without ranks, the one that stands first. With the lumen diameter in pixels as
+    the width and as the rank, a pixel gets the widest piece whose lumen holds its
+    centre.
     """
     rows, cols = _grid(shape)
     start, end = _ends(start, end)
     pieces = len(start)
     try:
-        half = np.broadcast_to(np.asarray(width, dtype=np.float64), (pieces,)) / 2.0
+        half = np.broadcast_to(np.asarray(width_px, dtype=np.float64), (pieces,)) / 2.0
     except (TypeError, ValueError):
-        raise ValueError("width must be one number, or one for every piece") from None
+        raise ValueError("width_px must be one number, or one for every piece") from None
     if not ((half >= 0.0) & (half <= _FARTHEST)).all():
-        raise ValueError("width must be finite and not below 0")
+        raise ValueError("width_px must be finite and not below 0")
     standing, by_standing = _standing(pieces, rank)
     best = np.full(rows * cols, -1, dtype=np.intp)
     for p, pixel, _, distance in _boxes(start, end, half, (rows, cols)):

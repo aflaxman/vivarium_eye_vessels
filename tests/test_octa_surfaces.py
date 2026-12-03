@@ -11,6 +11,7 @@ other code.
 """
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
@@ -61,6 +62,15 @@ FLAT_UM = {
 STEP = 0.02
 
 
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway, because the
+    tests of the simulation are collected with these; this file run alone is no other."""
+    with np.errstate(all="raise"):
+        yield
+
+
 def hand_made_grid() -> Dict[str, np.ndarray]:
     """A layer grid of 13 x 9 points about the origin, as the layer file of a network
     has it: the inner layers thin to a twentieth in a pit of 30 um about the origin,
@@ -80,7 +90,11 @@ def hand_made_grid() -> Dict[str, np.ndarray]:
         else:
             outer = FLAT_UM[name] - FLAT_UM["OPL_ONL"]
             depth_um = FLAT_UM["OPL_ONL"] * thinned + outer + wobble
-        grid[array] = (depth_um / 1000.0).astype(np.float32)
+        # Far from the place where the inner surface rises, its height is too small for
+        # a 32-bit number and becomes nothing, also where numpy is set to raise for that,
+        # as it is in a process that has imported Vivarium.
+        with np.errstate(under="ignore"):
+            grid[array] = (depth_um / 1000.0).astype(np.float32)
     return grid
 
 

@@ -1317,6 +1317,10 @@ def test_the_mask_of_a_device_is_chosen_by_whoever_calls() -> None:
     assert om.valid_mask("angiovue_3mm", (400, 400)).all()
     assert om.valid_mask("plex_3mm", (300, 300)).all()
     assert om.valid_mask("a device that nobody knows", (64, 80)).shape == (64, 80)
+    # the device is named in text: anything else would pass for a device without an icon
+    for no_name in (None, 3, ("angiovue_3mm",), b"angiovue_3mm"):
+        with pytest.raises(ValueError, match="takes the name of a preset as text"):
+            om.valid_mask(no_name, (304, 304))
 
 
 def test_a_picture_gives_the_same_numbers_whatever_kind_of_array_holds_it() -> None:
@@ -1569,6 +1573,10 @@ def test_no_source_of_the_instrument_holds_a_large_array_of_numbers() -> None:
     sources = instrument_sources()
     assert SOURCE / "vnv" / "octa_measures.py" in sources
     assert Path(__file__).resolve() in sources
+    # the modules of the instrument itself and their tests are among them
+    assert SOURCE / "octa" / "__init__.py" in sources
+    assert [path for path in sources if path.parent == SOURCE / "octa"][1:]
+    assert [path for path in sources if path.name.startswith("test_octa_")]
 
     found = {
         path.relative_to(REPOSITORY).as_posix(): large

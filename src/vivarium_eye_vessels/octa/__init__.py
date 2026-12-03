@@ -45,6 +45,20 @@ that retina. The package has no Vivarium dependency.
   comes from. ``STREAMS`` numbers the streams of random numbers of the whole instrument
   and ``generator(seed, stream, *key)`` gives the generator of one; a seed is a whole
   number from 0 up (``checked_seed``).
+- :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
+  seed, acquisition, slabs)`` lays the beam of the scan over every depth cell
+  (``cell_under_beam``), reads the cells at the A-scans (``cells_at_a_scans``, which a
+  scene keeps for the width of a beam), counts from the top the looks of blood that each
+  A-scan sees (``looks_seen``), gives every cell the speckle of the largest of its looks
+  (``speckle_normals``, ``largest_look``), projects every slab (``project``), merges
+  the volumes and smooths them (``merged``), and displays and exports the pictures
+  (``processed``, ``white_of_shot``, ``grey_levels``, ``exported``). It returns a
+  ``Shot``: the exported picture of every slab that was asked for, the same before the
+  display curve in units of V, the noise-free signal, and a record of what acted where.
+  The chain has no static noise, no tails, no reflectance and no motion yet, and
+  ``acquire`` refuses a scan that asks for one of them:
+  ``Acquisition(background=0, tails=0, motion=0)`` is the scan with speckle and nothing
+  else.
 
 Lengths are um unless a name says mm or pixels (``_mm``, ``_px``). A place is given in
 mm in the frame of the growth engine: the fovea is the origin, the optic disc lies at

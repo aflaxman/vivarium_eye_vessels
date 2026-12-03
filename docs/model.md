@@ -1216,7 +1216,7 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (681 tests) about 8 minutes.
+minutes, the test suite (682 tests) about 8 minutes.
 
 ## 12. References
 

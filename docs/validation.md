@@ -1999,7 +1999,7 @@ fetches them):
 
 Both reproduce the packaged files exactly, on any machine: they take the field of view in its
 analytic form, and the files record that (`field_of_view`). `structure.write_reference` and
-`anatomy.write_hrf_reference` store them. The 17 tests (of 681) that need the data are
+`anatomy.write_hrf_reference` store them. The 17 tests (of 682) that need the data are
 skipped where it is not cached, as on the continuous integration of the repository. Fourteen
 need the masks and labels and, where these are cached, compare three of the 15 eyes with the
 packaged values. Three compare the analytic field with the dataset's own masks of the field,

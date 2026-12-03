@@ -120,6 +120,11 @@ class DatasetError(RuntimeError):
     do not describe each other, or one of its eyes is not a finished eye."""
 
 
+class UnusableDirectory(ValueError):
+    """An output directory that cannot take a dataset: it holds something, it is a file,
+    or it cannot be made or written to."""
+
+
 @dataclass(frozen=True)
 class Field:
     """A square field of view: its centre, the length of its side and the number of
@@ -291,17 +296,17 @@ def unused_directory(output_directory: str | Path) -> Path:
     directory = Path(output_directory)
     try:
         if directory.is_symlink() and not directory.exists():
-            raise ValueError(
+            raise UnusableDirectory(
                 f"The output directory {directory} is a link to a place that does not "
                 "exist."
             )
         if directory.exists() and not directory.is_dir():
-            raise ValueError(f"The output directory {directory} is a file.")
+            raise UnusableDirectory(f"The output directory {directory} is a file.")
         held = sorted(path.name for path in directory.iterdir()) if directory.is_dir() else []
     except OSError as error:
-        raise ValueError(_cannot_be_used(directory, error)) from None
+        raise UnusableDirectory(_cannot_be_used(directory, error)) from None
     if held:
-        raise ValueError(
+        raise UnusableDirectory(
             f"The output directory {directory} is not empty: it holds {_listed(held)}. A "
             "dataset is written to a directory that does not exist yet or holds nothing."
         )
@@ -326,7 +331,7 @@ def prepared_directory(output_directory: str | Path) -> Path:
         if new:
             with contextlib.suppress(OSError):
                 directory.rmdir()
-        raise ValueError(_cannot_be_used(directory, error)) from None
+        raise UnusableDirectory(_cannot_be_used(directory, error)) from None
     return directory
 
 
@@ -1918,6 +1923,9 @@ def main(output_directory: Path, seeds: str, fields: str, no_previews: bool) -> 
         raise click.UsageError(str(error)) from None
     try:
         written = write_dataset(output_directory, numbers, names, previews=not no_previews)
+    except UnusableDirectory as error:
+        # something put a file there after the check above and before the eyes
+        raise click.UsageError(str(error)) from None
     except DatasetError as error:
         raise click.ClickException(str(error)) from None
     click.echo(

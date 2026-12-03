@@ -2735,6 +2735,33 @@ def test_a_directory_that_takes_no_file_is_refused_before_an_eye_is_grown(
         closed.chmod(0o755)
 
 
+def test_a_file_that_lands_in_the_directory_after_the_command_looked_is_named_as_before(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The command looks at the directory before anything else, and the dataset looks
+    again before the first eye. A file that something else puts there between the two
+    is refused by name, as it is at the first look, and not with an error of Python."""
+    no_eye_is_grown(monkeypatch)
+    place = tmp_path / "eyes"
+    prepare = dataset.prepared_directory
+    looked: list[Path] = []
+
+    def prepared_and_then_used(output_directory: str | Path) -> Path:
+        directory = prepare(output_directory)
+        looked.append(directory)
+        if len(looked) == 1:
+            (directory / ".DS_Store").write_bytes(b"\0")
+        return directory
+
+    monkeypatch.setattr(dataset, "prepared_directory", prepared_and_then_used)
+    result = CliRunner().invoke(dataset.main, [str(place), "--seeds", "1"])
+    assert result.exit_code == 2 and isinstance(result.exception, SystemExit), result.output
+    assert "Usage:" in result.output and "is not empty: it holds '.DS_Store'" in result.output
+    assert [path.name for path in place.iterdir()] == [".DS_Store"]
+    with pytest.raises(dataset.UnusableDirectory, match="is not empty"):
+        dataset.write_dataset(place, [1])
+
+
 def test_the_command_writes_a_dataset(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

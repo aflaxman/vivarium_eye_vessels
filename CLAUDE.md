@@ -12,7 +12,7 @@ Read `docs/model.md` (the model stage by stage, parameters, what is not modelled
 
 ### Testing
 ```bash
-pytest                                # all tests (681), about 8 minutes
+pytest                                # all tests (682), about 8 minutes
 pytest tests/test_retina_engine.py    # one file
 pytest tests/test_vnv_anatomy.py -k crossing
 ```

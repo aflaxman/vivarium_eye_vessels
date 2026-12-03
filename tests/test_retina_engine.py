@@ -1,19 +1,19 @@
 """Invariants of the growth engine, checked at several stages of development.
 
 The engine (``vivarium_eye_vessels.retina.plexus`` and ``.geometry``) is used through
-its interface only: ``init_state``, ``step``, the state entries that the package
-docstring lists, and ``vessel_nodes``. What is asserted here has to hold for any
-version of the engine, so no number below is a property of one, but for those of one
-test: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one eye of the engine as it
-is, so that a change which was not meant to alter the eyes is seen to have altered
-them. A coarse plexus keeps the runs short.
+its interface only: ``init_state``, ``step``, ``eye_anatomy``, ``site_demand``, the
+state entries that the package docstring lists, and ``vessel_nodes``. What is asserted
+here has to hold for any version of the engine, so no number below is a property of
+one, but for those of one test: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one
+eye of the engine as it is, so that a change which was not meant to alter the eyes is
+seen to have altered them. A coarse plexus keeps the runs short.
 """
 
 import copy
 import subprocess
 import sys
 from dataclasses import dataclass
-from typing import Dict, List
+from typing import Any, Dict, List
 
 import numpy as np
 import pandas as pd
@@ -65,6 +65,10 @@ THE_DEFAULT_EYE_OF_THE_SEED = dict(
 # the plexus edge of an arterial vessel and cannot leave it: a prescribed vessel of the
 # nerve head in the first, a vessel that was grown in the second
 SHARED_EDGE_SEEDS = (204, 68)
+# twenty eyes that are grown to the end on the coarse plexus, to see that what the engine
+# says of an eye before it has grown holds for the grown eye; the last two seeds do not
+# fit a signed number of 64 bits
+GROWN_SEEDS = (*range(18), 2**63, 10**30)
 
 
 @dataclass
@@ -126,6 +130,30 @@ def stages(growth: Growth) -> List[Stage]:
     return growth.stages
 
 
+@dataclass
+class GrownEye:
+    """One eye: its anatomy as it was drawn alone, before anything else of the eye was
+    made, the demand of its tissue before its first step, and its finished state."""
+
+    anatomy: dict
+    demand_at_the_start: np.ndarray
+    state: dict
+
+
+@pytest.fixture(scope="module")
+def grown_eyes() -> Dict[int, GrownEye]:
+    """The eyes of ``GROWN_SEEDS`` by their seeds, each grown to the end."""
+    eyes = {}
+    for seed in GROWN_SEEDS:
+        anatomy = plexus.eye_anatomy(seed, COARSE_PLEXUS)
+        state = plexus.init_state(seed, COARSE_PLEXUS)
+        demand = plexus.site_demand(state)
+        while plexus.step(state):
+            pass
+        eyes[seed] = GrownEye(anatomy, demand, state)
+    return eyes
+
+
 def own_demand(par: np.ndarray, flow: np.ndarray) -> np.ndarray:
     """What every site asks for itself: its flow less what it passes on to its children."""
     has_parent = par >= 0
@@ -177,6 +205,41 @@ def from_disc(state: dict) -> np.ndarray:
     return np.hypot(*(state["pts"] - state["anat"]["disc"]).T)
 
 
+def differences(found: Any, expected: Any, where: str = "anatomy") -> List[str]:
+    """The places in which ``found`` is not ``expected``, entry for entry: a value of
+    another type, a dict with other keys or with its keys in another order, a list of
+    another length, an array of another type or shape, another number. Numbers are
+    compared to the last bit."""
+    if type(found) is not type(expected):
+        return [where]
+    if isinstance(expected, dict):
+        if list(found) != list(expected):
+            return [where]
+        return [
+            place
+            for key in expected
+            for place in differences(found[key], expected[key], f"{where}[{key!r}]")
+        ]
+    if isinstance(expected, (list, tuple)):
+        if len(found) != len(expected):
+            return [where]
+        return [
+            place
+            for number, (one, other) in enumerate(zip(found, expected))
+            for place in differences(one, other, f"{where}[{number}]")
+        ]
+    if isinstance(expected, np.ndarray):
+        same = found.dtype == expected.dtype and np.array_equal(found, expected)
+        return [] if same else [where]
+    return [] if found == expected else [where]
+
+
+def generator_of_numpy() -> tuple:
+    """The state of the random numbers that numpy keeps for the whole process."""
+    name, key, *rest = np.random.get_state()
+    return (name, key.tobytes(), *rest)
+
+
 def test_the_checks_notice_what_they_look_for() -> None:
     crossed = pd.DataFrame(
         {
@@ -198,6 +261,39 @@ def test_the_checks_notice_what_they_look_for() -> None:
 
     # a site that carries less than its children pass to it
     assert own_demand(np.array([-1, 0, 0]), np.array([1.0, 2.0, 3.0]))[0] < 0
+
+    # two anatomies are found to differ where they do and nowhere else: by the last bit
+    # of a number, by one value more, by the type of an entry or the order of the entries
+    anatomy = {
+        "disc": np.array([4.5, 0.5]),
+        "eye": {"caliber": 1.1, "faz_radius": 0.42},
+        "rays": {ARTERY: [{"angle": 90.0, "start": ("along", 0, 0.5)}], VEIN: []},
+    }
+    assert differences(copy.deepcopy(anatomy), anatomy) == []
+    altered = copy.deepcopy(anatomy)
+    altered["disc"][1] = np.nextafter(0.5, 1.0)
+    altered["rays"][ARTERY][0]["start"] = ("along", 0, float(np.nextafter(0.5, 1.0)))
+    altered["rays"][VEIN].append({})
+    assert differences(altered, anatomy) == [
+        "anatomy['disc']",
+        f"anatomy['rays'][{ARTERY}][0]['start'][2]",
+        f"anatomy['rays'][{VEIN}]",
+    ]
+    as_list = {**anatomy, "disc": [4.5, 0.5]}
+    assert differences(as_list, anatomy) == ["anatomy['disc']"]
+    single_precision = {**anatomy, "disc": anatomy["disc"].astype(np.float32)}
+    assert np.array_equal(single_precision["disc"], anatomy["disc"])
+    assert differences(single_precision, anatomy) == ["anatomy['disc']"]
+    in_another_order = {name: anatomy[name] for name in reversed(anatomy)}
+    assert differences(in_another_order, anatomy) == ["anatomy"]
+
+    # a draw from the random numbers that numpy keeps for the process is seen
+    kept = np.random.get_state()
+    before = generator_of_numpy()
+    np.random.random()
+    assert generator_of_numpy() != before
+    np.random.set_state(kept)
+    assert generator_of_numpy() == before
 
 
 def test_each_tree_is_a_forest_without_cycles(growth: Growth) -> None:
@@ -385,6 +481,58 @@ def test_every_perfused_site_asks_for_its_share_the_nerve_head_too(growth: Growt
         assert 1.5 * per_area["retina"] < per_area["disc"] < 6 * per_area["retina"]
 
 
+def test_the_trees_carry_what_the_sites_they_have_reached_ask_for(growth: Growth) -> None:
+    """``site_demand`` is what every tissue site asks for, and the flows of both trees
+    are its sums: at every stage a perfused site keeps for itself what it asks for,
+    and a root carries the demand of all the sites that its tree has reached."""
+    state = growth.state
+    demand = plexus.site_demand(state)
+    assert demand.shape == (len(state["pts"]),) and demand.dtype == np.float64
+    assert (demand > 0).all()
+    for stage in [growth.start, *growth.stages]:
+        for vessel_type in VESSEL_TYPES:
+            attached, flow = stage.attached[vessel_type], stage.flow[vessel_type]
+            kept = own_demand(stage.par[vessel_type], flow)
+            np.testing.assert_allclose(kept[attached], demand[attached], rtol=0, atol=1e-9)
+            assert flow[stage.root[vessel_type]] == pytest.approx(demand[attached].sum())
+
+    # the higher demand of the nerve head is in it
+    distance, disc_radius = from_disc(state), state["anat"]["disc_radius"]
+    on_disc = distance < disc_radius
+    around_disc = (distance > 1.5 * disc_radius) & (distance < 3 * disc_radius)
+    np.testing.assert_allclose(demand[on_disc], demand[on_disc][0])
+    on_disc_per_area = demand[on_disc].sum() / disc_radius**2
+    around_disc_per_area = demand[around_disc].sum() / ((3**2 - 1.5**2) * disc_radius**2)
+    assert 1.5 * around_disc_per_area < on_disc_per_area < 6 * around_disc_per_area
+
+    # the demand is of the tissue: it is there where no vessel has come yet, and what
+    # a caller does to the numbers it was given changes nothing about the eye
+    not_grown = plexus.init_state(SEED, COARSE_PLEXUS)
+    assert not_grown["trees"][ARTERY].attached.mean() < 0.1
+    at_the_start = plexus.site_demand(not_grown)
+    np.testing.assert_array_equal(at_the_start, demand)
+    at_the_start[:] = 0.0
+    np.testing.assert_array_equal(plexus.site_demand(not_grown), demand)
+
+
+def test_what_a_site_asks_for_does_not_depend_on_its_vessels(
+    grown_eyes: Dict[int, GrownEye],
+) -> None:
+    """In twenty eyes the demand of the tissue is the same before the first step and
+    when the eye has grown, and both trees of the grown eye carry at their roots what
+    the sites that they reached ask for."""
+    for seed, eye in grown_eyes.items():
+        state, at_the_start = eye.state, eye.demand_at_the_start
+        assert state["done"] and len(at_the_start) == len(state["pts"])
+        demand = plexus.site_demand(state)
+        np.testing.assert_array_equal(demand, at_the_start, err_msg=f"seed {seed}")
+        for vessel_type in VESSEL_TYPES:
+            tree = state["trees"][vessel_type]
+            assert tree.attached.mean() > 0.9
+            carried = tree.flow[tree.root]
+            assert carried == pytest.approx(demand[tree.attached].sum()), f"seed {seed}"
+
+
 def test_perfused_sites_stay_perfused(growth: Growth) -> None:
     for vessel_type in VESSEL_TYPES:
         moments = [growth.start, *growth.stages]
@@ -552,6 +700,27 @@ def test_drawing_the_vessels_leaves_the_growth_state_as_it_is() -> None:
         )
 
 
+def test_asking_for_the_demand_and_the_anatomy_leaves_the_growth_state_as_it_is() -> None:
+    """An eye that is asked on the way develops as one that is not: neither question
+    takes a number from the random numbers of the eye, nor from those that numpy keeps
+    for the process."""
+    asked, unasked = (plexus.init_state(SEED, COARSE_PLEXUS) for _ in range(2))
+    of_the_process = generator_of_numpy()
+    for _ in range(20):
+        plexus.site_demand(asked)
+        plexus.eye_anatomy(asked["seed"], asked["params"])
+        plexus.step(asked)
+        plexus.step(unasked)
+    assert generator_of_numpy() == of_the_process
+    for vessel_type in VESSEL_TYPES:
+        np.testing.assert_array_equal(
+            asked["trees"][vessel_type].par, unasked["trees"][vessel_type].par
+        )
+        np.testing.assert_array_equal(
+            asked["trees"][vessel_type].flow, unasked["trees"][vessel_type].flow
+        )
+
+
 def test_vessels_grow_into_two_trees(growth: Growth) -> None:
     final = growth.stages[-1].nodes
     assert set(final["vtype"]) == set(VESSEL_TYPES)
@@ -650,6 +819,68 @@ def test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels(growth: Gro
     assert 0.2 < eye["faz_radius"] < 0.7
 
 
+def test_the_anatomy_of_a_seed_is_the_anatomy_of_its_grown_eye(
+    grown_eyes: Dict[int, GrownEye], default_eye: pd.DataFrame
+) -> None:
+    """``eye_anatomy`` gives for a seed alone what ``init_state`` draws first and
+    development leaves as it is: entry for entry and to the last bit the anatomy in
+    the state of the grown eye, in twenty eyes. A state names its seed and holds the
+    parameters that ``parameters`` gives, so the anatomy can be had from the state as
+    well."""
+    for seed, eye in grown_eyes.items():
+        state = eye.state
+        assert state["done"] and state["step"] > STEPS_BETWEEN_STAGES
+        assert differences(eye.anatomy, state["anat"]) == [], f"seed {seed}"
+        assert state["seed"] == seed
+        assert state["params"] == plexus.parameters(COARSE_PLEXUS)
+        from_the_state = plexus.eye_anatomy(state["seed"], state["params"])
+        assert differences(from_the_state, state["anat"]) == [], f"seed {seed}"
+    # the twenty are eyes of their own, with nerve heads planned differently
+    anatomies = [eye.anatomy for eye in grown_eyes.values()]
+    assert len({tuple(anatomy["disc"]) for anatomy in anatomies}) == len(GROWN_SEEDS) == 20
+    assert len({anatomy["eye"]["rim_vessels_planned"] for anatomy in anatomies}) > 3
+
+    # with the defaults of the engine: the landmarks and the traits that travel with
+    # the vessels of the eye that the session grew
+    assert geometry.landmarks(plexus.eye_anatomy(SEED)) == default_eye.attrs["anat"]
+
+
+def test_the_anatomy_of_a_seed_is_drawn_without_its_tissue(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """No tissue is made for an anatomy, and every call draws it anew, so what a caller
+    does to one is not found in the next."""
+
+    def no_tissue(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("tissue was made")
+
+    monkeypatch.setattr(plexus, "build_plexus", no_tissue)
+    with pytest.raises(AssertionError, match="tissue was made"):
+        plexus.init_state(SEED, COARSE_PLEXUS)
+    first = plexus.eye_anatomy(SEED, COARSE_PLEXUS)
+    again = plexus.eye_anatomy(SEED, COARSE_PLEXUS)
+    assert first["disc"].shape == (2,) and first["eye"]["faz_radius"] > 0
+    assert differences(again, first) == []
+
+    first["disc"] += 1.0
+    first["cup_center"][:] = 0.0
+    first["eye"]["caliber"] = 0.0
+    assert len(differences(first, again)) == 3
+    assert differences(plexus.eye_anatomy(SEED, COARSE_PLEXUS), again) == []
+
+
+def test_an_anatomy_does_not_depend_on_how_numpy_reports_errors() -> None:
+    """With a spread of the caliber trait so wide that the factor of an eye is beyond
+    all numbers, numpy has an error to report, and Vivarium makes it raise. The
+    anatomy is the one of the eye all the same, as ``init_state`` makes it."""
+    beyond_all_numbers = {**COARSE_PLEXUS, "eye_caliber_sd": 1e4}
+    with np.errstate(all="raise"):
+        alone = plexus.eye_anatomy(SEED, beyond_all_numbers)
+        of_the_eye = plexus.init_state(SEED, beyond_all_numbers)["anat"]
+    assert alone["eye"]["caliber"] in (0.0, np.inf)
+    assert differences(alone, of_the_eye) == []
+
+
 def test_the_calibers_of_an_eye_carry_its_traits(growth: Growth) -> None:
     """Every vessel of an eye is wider or narrower by its caliber trait, every vein
     by its vein-to-artery trait besides; the same two factors can be set for all eyes.
@@ -722,6 +953,8 @@ def test_parameters_that_the_engine_does_not_have_are_refused() -> None:
     """A misspelt name would otherwise grow and draw the eye of the defaults."""
     with pytest.raises(ValueError, match=r"growth engine.*\['h_macular'\]"):
         plexus.init_state(SEED, {**COARSE_PLEXUS, "h_macular": 0.3})
+    with pytest.raises(ValueError, match=r"growth engine.*\['h_macular'\]"):
+        plexus.eye_anatomy(SEED, {**COARSE_PLEXUS, "h_macular": 0.3})
     state = plexus.init_state(SEED, COARSE_PLEXUS)
     with pytest.raises(ValueError, match=r"vessel geometry.*\['q_minimum', 'twigs'\]"):
         geometry.vessel_nodes(state, {"twigs": (0.485, 23.5), "q_minimum": 0.1, "q_min": 0.1})
@@ -734,6 +967,8 @@ def test_a_list_of_another_length_than_its_default_is_refused() -> None:
     of ``disc=(4.7,)`` lay four millimetres above the fovea."""
     with pytest.raises(ValueError, match="'disc' of the growth engine takes 2 values"):
         plexus.init_state(SEED, {**COARSE_PLEXUS, "disc": (4.7,)})
+    with pytest.raises(ValueError, match="'disc' of the growth engine takes 2 values"):
+        plexus.eye_anatomy(SEED, {**COARSE_PLEXUS, "disc": (4.7,)})
     with pytest.raises(ValueError, match="'faz_oval' of the growth engine takes 2 values"):
         plexus.parameters({"faz_oval": [0.1]})
     with pytest.raises(ValueError, match="'nasal_fall' of the growth engine takes 3 values"):
@@ -793,6 +1028,8 @@ def test_lists_given_as_arrays_grow_and_draw_the_same_eye() -> None:
 def test_a_seed_is_a_whole_number_from_zero_up() -> None:
     with pytest.raises(ValueError, match="seed of an eye.*-3"):
         plexus.init_state(-3, COARSE_PLEXUS)
+    with pytest.raises(ValueError, match="seed of an eye.*-3"):
+        plexus.eye_anatomy(-3, COARSE_PLEXUS)
     assert len(plexus.init_state(0, COARSE_PLEXUS)["pts"]) > 0
 
 

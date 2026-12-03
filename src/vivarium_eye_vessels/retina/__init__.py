@@ -13,7 +13,12 @@ Vivarium dependency:
   days, flow in mm^2 of tissue supplied). ``avascular_zone_radius(state["anat"],
   theta)`` is the outline of the planned foveal avascular zone of an eye: its radius
   (mm) in the directions ``theta``, radians about the fovea from positive x towards
-  positive y.
+  positive y. ``eye_anatomy(seed, params)`` is the anatomy of the eye of a seed
+  without its tissue and its vessels: what ``state["anat"]`` of that eye holds, entry
+  for entry, drawn in milliseconds; ``parameters(params)`` is its ``state["params"]``.
+  ``site_demand(state)`` is what the tissue at every site asks of its vessels: one
+  number for each of ``state["pts"]`` in mm^2 of tissue supplied, the same at every
+  step, as a copy.
 - :mod:`~vivarium_eye_vessels.retina.geometry` turns a growth state, at any step, into
   the node table of drawable vessels: ``vessel_nodes(state, params)``, with its
   parameters in ``GEOMETRY_PARAMS``.
@@ -27,16 +32,21 @@ A seed is a whole number from 0 up, and a parameter name that ``PARAMS`` or
 ``GEOMETRY_PARAMS`` does not have is an error.
 
 The growth state is a dict. Code outside the engine relies on these entries, and on
-``avascular_zone_radius``, only:
+``avascular_zone_radius``, ``eye_anatomy`` and ``site_demand``, only:
 
+``state["seed"]``
+    The seed of the eye, as ``init_state`` was given it. With ``state["params"]`` it
+    says which eye this is: ``eye_anatomy(state["seed"], state["params"])`` is the
+    anatomy of the state.
 ``state["pts"]``
     (n, 2) positions of the tissue sites in mm, those on the nerve head among them. The
     fovea is the origin, the optic disc lies at about (+4.7, +0.5) and +y is superior.
 ``state["trees"][ARTERY]``, ``state["trees"][VEIN]``
     One object per vascular system with arrays over the n sites: ``par`` (the site
     through which a site is perfused; -1 for the root and for sites not reached),
-    ``flow`` (demand downstream of the channel (par[i], i) in mm^2 of tissue supplied;
-    the whole retina is about 570), ``attached`` (bool) and the site index ``root``,
+    ``flow`` (demand downstream of the channel (par[i], i) in mm^2 of tissue supplied:
+    the sum of ``site_demand`` over site i and the sites perfused through it; the
+    whole retina is about 570), ``attached`` (bool) and the site index ``root``,
     where the central vessel of the system surfaces on the disc. The sites of the
     vessels on the nerve head are attached from the start and carry the demand of the
     nerve head; the retina follows.

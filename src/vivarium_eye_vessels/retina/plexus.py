@@ -541,7 +541,7 @@ def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
     beside it where the central vessels surface, ``roots`` the point of each of them,
     ``rays`` the vessels of each system on the disc and ``cup_keep_out`` the share of
     the cup that the larger of them go round (:func:`_nerve_head_plan`). ``faz`` is the
-    outline of the foveal avascular zone (:func:`_faz_outline`). ``slow_center`` and
+    outline of the foveal avascular zone (:func:`avascular_zone_radius`). ``slow_center`` and
     ``slow_axes`` are the ellipse of the late field, which lies between the disc and the
     temporal retina, ``core`` the ellipse of the foveal core and ``raphe_lines`` the
     watershed of each system. ``pole_lean`` is the lean of the sector above and of the
@@ -615,7 +615,8 @@ def anatomy(rng: np.random.Generator, p: dict[str, Any]) -> dict[str, Any]:
 def _avascular_zone(
     rng: np.random.Generator, p: dict[str, Any], size: float
 ) -> dict[str, Any]:
-    """The outline of the foveal avascular zone of one eye (:func:`_faz_outline`).
+    """The outline of the foveal avascular zone of one eye
+    (:func:`avascular_zone_radius`).
 
     ``radius`` (mm) follows from ``size``, a standard normal variate. ``oval`` is the
     elongation of the zone and ``axis`` (radians) the direction of its long axis, which
@@ -982,14 +983,34 @@ def _relaxed_points(
     return pts
 
 
-def _faz_outline(q: np.ndarray, faz: dict[str, Any]) -> np.ndarray:
-    """Radius (mm) of the foveal avascular zone of an eye in the direction of each of
-    the points ``q``: a circle with an elongation and two finer lobes."""
-    theta = np.arctan2(q[:, 1], q[:, 0])
+def avascular_zone_radius(anat: dict[str, Any], theta: np.ndarray | float) -> np.ndarray:
+    """Radius (mm) of the planned foveal avascular zone of an eye in the directions
+    ``theta``.
+
+    ``anat`` is the anatomy of the eye (``state["anat"]``). ``theta`` is an angle or an
+    array of angles in radians about the fovea, counted from the direction of positive
+    x, which is that of the optic disc, towards positive y, which is superior. The
+    outline is a circle with an elongation and two finer lobes
+    (:func:`_avascular_zone`); its radius averaged over all directions is the trait
+    ``faz_radius`` of the eye.
+
+    The zone is planned: no tissue site lies inside the outline, and no channel comes
+    nearer to the fovea than nine tenths of the radius of the outline there. The
+    vessels of the node table are drawn from the channels with smoothed paths, and
+    their lumen has a width, so they may reach a little further in.
+    """
+    faz = anat["faz"]
+    theta = np.asarray(theta, dtype=float)
     shape = 1.0 + faz["oval"] * np.cos(2 * (theta - faz["axis"]))
     for order, (amplitude, phase) in zip(FAZ_LOBE_ORDERS, faz["lobes"]):
         shape = shape + amplitude * np.cos(order * theta + phase)
     return faz["radius"] * shape
+
+
+def _faz_outline(q: np.ndarray, anat: dict[str, Any]) -> np.ndarray:
+    """Radius (mm) of the foveal avascular zone of an eye in the direction of each of
+    the points ``q`` (:func:`avascular_zone_radius`)."""
+    return avascular_zone_radius(anat, np.arctan2(q[:, 1], q[:, 0]))
 
 
 def _direction_field(
@@ -1121,7 +1142,7 @@ def build_plexus(
         rng,
     )
     inside = (fine[:, 0] / axis_x) ** 2 + (fine[:, 1] / axis_y) ** 2 <= 1.0
-    inside &= np.hypot(fine[:, 0], fine[:, 1]) >= _faz_outline(fine, anat["faz"])
+    inside &= np.hypot(fine[:, 0], fine[:, 1]) >= _faz_outline(fine, anat)
     fine = fine[inside]
     coarse = _relaxed_points(
         (center_x - radius - 1, center_x + radius + 1),
@@ -1152,7 +1173,7 @@ def build_plexus(
     keep = length < 1.9 * scale
     along = np.clip((-a * (b - a)).sum(1) / np.maximum(length**2, 1e-12), 0, 1)
     nearest = a + along[:, None] * (b - a)  # the point of each edge nearest the fovea
-    keep &= np.hypot(*nearest.T) > 0.9 * _faz_outline(nearest, anat["faz"])
+    keep &= np.hypot(*nearest.T) > 0.9 * _faz_outline(nearest, anat)
     edges, length = edges[keep], length[keep]
     a, b = pts[edges[:, 0]], pts[edges[:, 1]]
 

@@ -10,17 +10,24 @@ Vivarium dependency:
   params)`` builds the anatomy of an eye, its tissue sites and the vessels on its nerve
   head; ``step(state)`` advances development by one time step and returns False once it
   is complete; ``run(seed, params)`` does both. ``PARAMS`` holds every parameter (mm,
-  days, flow in mm^2 of tissue supplied).
+  days, flow in mm^2 of tissue supplied). ``avascular_zone_radius(state["anat"],
+  theta)`` is the outline of the planned foveal avascular zone of an eye: its radius
+  (mm) in the directions ``theta``, radians about the fovea from positive x towards
+  positive y.
 - :mod:`~vivarium_eye_vessels.retina.geometry` turns a growth state, at any step, into
   the node table of drawable vessels: ``vessel_nodes(state, params)``, with its
   parameters in ``GEOMETRY_PARAMS``.
 - :mod:`~vivarium_eye_vessels.retina.network` works on that node table: one-call
   generation, vessel segments, voxel volumes, files and a summary.
+- :mod:`~vivarium_eye_vessels.retina.dataset` writes finished eyes as a dataset for
+  testing image-analysis algorithms: the graph of every eye as tables, and masks drawn
+  from it in several fields of view (the command ``vessel_dataset``).
 
 A seed is a whole number from 0 up, and a parameter name that ``PARAMS`` or
 ``GEOMETRY_PARAMS`` does not have is an error.
 
-The growth state is a dict. Code outside the engine relies on these entries only:
+The growth state is a dict. Code outside the engine relies on these entries, and on
+``avascular_zone_radius``, only:
 
 ``state["pts"]``
     (n, 2) positions of the tissue sites in mm, those on the nerve head among them. The
@@ -34,12 +41,15 @@ The growth state is a dict. Code outside the engine relies on these entries only
     vessels on the nerve head are attached from the start and carry the demand of the
     nerve head; the retina follows.
 ``state["anat"]``
-    Landmarks of this eye: ``disc`` (2,), ``disc_radius`` (mm), ``fovea`` (2,) and
-    ``cup_radius`` (mm), the radius of the optic cup: the pit of the nerve head, beside
-    which the central vessels surface. Under ``eye`` it holds the traits of the
-    individual eye, drawn when the eye is made, as plain numbers. The geometry applies
-    two of them: ``caliber``, a factor on every lumen diameter, and ``vein_to_artery``,
-    a further factor on those of the veins. The others are the growth engine's own:
+    Landmarks of this eye: ``disc`` (2,), ``disc_radius`` (mm), ``fovea`` (2,) and the
+    optic cup, the pit of the nerve head beside which the central vessels surface:
+    ``cup_radius`` (mm) and ``cup_center`` (2,). The cup is a circle whose centre lies
+    temporal of the centre of the disc; in about three eyes of a hundred it reaches a
+    little beyond the rim of the disc. Under ``eye`` the anatomy holds the traits of
+    the individual eye, drawn when the eye is made, as plain numbers. The geometry
+    applies two of them: ``caliber``, a factor on every lumen diameter, and
+    ``vein_to_artery``, a further factor on those of the veins. The others are the
+    growth engine's own:
     ``faz_radius`` (mm) and ``faz_oval`` (size and elongation of the foveal avascular
     zone), ``h_macula`` (mm, spacing of the tissue sites at the centre of the macula),
     ``couple_reach`` (mm from the centre of the disc, where trunks stop running as

@@ -6,7 +6,8 @@ A `Vivarium <https://vivarium.readthedocs.io>`_ simulation of how the blood vess
 retina develop: a capillary plexus spreads over the retina from the optic nerve head, and the
 flow through it remodels it into a tree of arterioles and a tree of venules. A random seed gives
 one eye as a table of vessel segments with positions, lumen calibers and flows, which can be
-turned into a voxel volume or drawn the way an expert labels the vessels of a fundus photograph.
+turned into a voxel volume, written as masks of its vessels in fields of view, or drawn the way
+an expert labels the vessels of a fundus photograph.
 
 .. image:: docs/vnv/contact_sheet.png
    :alt: Four simulated eyes above the expert vessel masks of four real eyes
@@ -129,6 +130,29 @@ the lumen of a vessel; the default block is 18 x 18 x 1.8 mm centred on the fove
 takes the same parameters as the specification (next section). The landmarks and the traits of
 the eye are in ``nodes.attrs["anat"]``. The notebook ``sim_outputs_to_numpy_array.ipynb`` goes
 from a seed to a NumPy array in a file.
+
+Datasets for image analysis
+---------------------------
+
+``vessel_dataset`` grows one eye per seed and writes what an algorithm for images of the retina
+can be checked against: the vessel network of every eye as a graph with exact calibers and
+artery/vein labels, and masks drawn from that graph in square fields of view::
+
+  (vivarium_eye_vessels) :~$ vessel_dataset eyes        # seeds 2001 to 2012, four fields, in eyes/
+  (vivarium_eye_vessels) :~$ vessel_dataset eyes --seeds 1-40,77 --fields macula_3x3mm --no-previews
+
+The fields are 3 x 3 mm and 6 x 6 mm about the fovea, 4.5 x 4.5 mm about the optic disc and
+12 x 12 mm of the posterior pole, at 5 to 10 um per pixel. Each has eight images: vessels,
+arteries, veins, artery/vein labels, centrelines, the lumen diameter at every vessel pixel, the
+planned avascular zone, and disc and cup. The directory must not exist yet or be empty, and it
+has to take files: the command finds that out before it grows the first eye. An eye takes about
+9 seconds and 12 MB. The masks are computed from the graph by one rule (a pixel is vessel when
+at least half of it is lumen or a centreline runs through it), and they are geometry: one layer
+of arterioles and venules without capillaries, healthy eyes, no image of any device. The
+``README.md`` that every dataset carries says so, with the numbers of its run, and its
+``DATA_DICTIONARY.md`` describes every file and column. The images are computed from the node
+table at full precision; the positions in the tables are rounded to 10 nm. From Python:
+``vivarium_eye_vessels.retina.dataset.write_dataset("eyes", "2001-2012")``.
 
 Changing the eye
 ----------------

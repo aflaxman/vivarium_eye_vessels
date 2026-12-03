@@ -66,6 +66,9 @@ DEFAULT_VOLUME_EXTENT: tuple[tuple[float, float], ...] = (
 # one, whatever its resolution.
 POINTS_PER_BATCH = 1_000_000
 
+# What stands for the version of the package where it is run without an installation.
+NO_VERSION = "unknown"
+
 
 # ----------------------------------------------------------------------------
 # generation
@@ -122,10 +125,33 @@ def empty_network(anatomy: dict | None = None) -> pd.DataFrame:
 
 
 def package_version() -> str:
+    """The version of the package that its installation records, ``NO_VERSION`` where
+    the package is not installed. It is the version of the code that is running only
+    where :func:`runs_as_installed` says so."""
     try:
         return importlib_metadata.version("vivarium_eye_vessels")
     except importlib_metadata.PackageNotFoundError:
-        return "unknown"
+        return NO_VERSION
+
+
+def runs_as_installed() -> bool:
+    """Whether the code that is running is the code that :func:`package_version` names.
+
+    True where this module is one of the files that the installation of the package
+    put in place. False where the package was installed in place (in development
+    mode), where another copy of its source is run than the installed one, and where
+    it is not installed: a version that is recorded then was recorded when the
+    installation was made, and the code may have changed since.
+    """
+    try:
+        distribution = importlib_metadata.distribution("vivarium_eye_vessels")
+    except importlib_metadata.PackageNotFoundError:
+        return False
+    here = Path(__file__).resolve()
+    return any(
+        file.name == here.name and Path(distribution.locate_file(file)).resolve() == here
+        for file in distribution.files or ()
+    )
 
 
 # ----------------------------------------------------------------------------

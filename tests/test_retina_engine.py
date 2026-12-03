@@ -3,8 +3,10 @@
 The engine (``vivarium_eye_vessels.retina.plexus`` and ``.geometry``) is used through
 its interface only: ``init_state``, ``step``, the state entries that the package
 docstring lists, and ``vessel_nodes``. What is asserted here has to hold for any
-version of the engine, so no number below is a property of one. A coarse plexus keeps
-the runs short.
+version of the engine, so no number below is a property of one, but for those of one
+test: ``test_the_eye_of_a_seed_is_the_eye_it_was`` holds one eye of the engine as it
+is, so that a change which was not meant to alter the eyes is seen to have altered
+them. A coarse plexus keeps the runs short.
 """
 
 import copy
@@ -32,6 +34,33 @@ COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 assert set(COARSE_PLEXUS) <= set(plexus.PARAMS), "the engine no longer has these parameters"
 SEED = 11
 STEPS_BETWEEN_STAGES = 30
+# The eye of SEED on the coarse plexus, as this version of the engine grows it: its
+# planned avascular zone in four directions (radians; mm), the centres of its disc and
+# of its cup (mm), its tissue and its two trees when development has ended (the sum of
+# the parent sites of a tree stands for the tree), and its finished network.
+ZONE_DIRECTIONS = (0.0, np.pi / 4, np.pi / 2, 2.0)
+THE_EYE_OF_THE_SEED = dict(
+    zone_radius=(0.302153270622157, 0.356325310165337, 0.312230075177069, 0.335832858874444),
+    disc=(4.709573974830891, 0.853534360480590),
+    cup_center=(4.421513446201420, 0.821511072192223),
+    tissue_sites=3359,
+    steps=201,
+    sum_of_parents={ARTERY: 5567835, VEIN: 5513037},
+    arterial_flow_at_the_root=559.068649514220,
+    branch_points=2750,
+    terminals=2780,
+    nodes=40173,
+    vessel_length_mm=2789.64384057,
+)
+# The same seed with the defaults of the engine, which is the eye that the session grows
+# once (conftest.py): rules that seldom act on a coarse plexus act on this one.
+THE_DEFAULT_EYE_OF_THE_SEED = dict(
+    steps=217,
+    branch_points=3499,
+    terminals=3533,
+    nodes=60377,
+    vessel_length_mm=3396.98641510,
+)
 # eyes of the coarse plexus in which, when development closes, a venous vessel lies in
 # the plexus edge of an arterial vessel and cannot leave it: a prescribed vessel of the
 # nerve head in the first, a vessel that was grown in the second
@@ -230,6 +259,42 @@ def test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head(seed: int)
     assert between[0] > disc[0], "the vessels surface nasal of the centre of the disc"
     assert anatomy["eye"]["vessel_origin_nasal_rel"] > 0
     assert anatomy["eye"]["cup_rel"] == pytest.approx(cup_radius / disc_radius)
+    # the centre of the cup lies on the disc, temporal of its centre, and the vessels
+    # come up nasal of it, not in the middle of the pit
+    cup = anatomy["cup_center"]
+    assert cup.shape == (2,) and cup[0] < disc[0]
+    assert np.hypot(*(cup - disc)) < 0.5 * disc_radius
+    assert between[0] > cup[0] and np.hypot(*(between - cup)) > 0.5 * cup_radius
+
+
+@pytest.mark.parametrize("seed", [SEED, 5, 12])
+def test_no_tissue_lies_in_the_planned_avascular_zone(seed: int) -> None:
+    """The outline that the engine gives to code outside it is the one it builds the
+    eye with: no tissue site lies inside it, the tissue begins at it, and it is the
+    zone of the eye's traits, a little elongated and lobed."""
+    state = plexus.init_state(seed, COARSE_PLEXUS)
+    anatomy, sites = state["anat"], state["pts"]
+    from_fovea = np.hypot(sites[:, 0], sites[:, 1])
+    outline = plexus.avascular_zone_radius(anatomy, np.arctan2(sites[:, 1], sites[:, 0]))
+    assert (from_fovea >= outline).all()
+    assert (from_fovea < 1.5 * outline).sum() >= 5
+
+    around = np.deg2rad(np.arange(360.0))
+    radius = plexus.avascular_zone_radius(anatomy, around)
+    eye = anatomy["eye"]
+    assert radius.shape == (360,) and (radius > 0).all()
+    assert radius.mean() == pytest.approx(eye["faz_radius"])
+    assert radius.max() > radius.min()
+    # its second harmonic is the elongation of the eye, whatever its direction
+    second = np.hypot(
+        (radius * np.cos(2 * around)).mean(), (radius * np.sin(2 * around)).mean()
+    )
+    assert 2 * second == pytest.approx(eye["faz_oval"] * eye["faz_radius"])
+    # one direction is a number, and a full turn on is the same direction
+    assert float(plexus.avascular_zone_radius(anatomy, 0.3)) == pytest.approx(
+        float(plexus.avascular_zone_radius(anatomy, 0.3 + 2 * np.pi))
+    )
+    assert plexus.avascular_zone_radius(anatomy, 0.0) == pytest.approx(radius[0])
 
 
 def test_flow_is_the_demand_of_the_perfused_sites(stages: List[Stage]) -> None:
@@ -512,6 +577,61 @@ def test_a_seed_is_an_eye(growth: Growth) -> None:
     for trait in ("caliber", "vein_to_artery", "faz_radius", "couple_reach"):
         assert other_eye["eye"][trait] != this_eye["eye"][trait], trait
     assert len(other) != len(again) or not np.allclose(other["x"], again["x"])
+
+
+def test_the_eye_of_a_seed_is_the_eye_it_was(
+    growth: Growth, default_eye: pd.DataFrame
+) -> None:
+    """The one test whose numbers are a property of this version of the engine.
+
+    The invariants of the other tests hold for an eye that has changed as well as for
+    the eye that it was. A change that is not meant to alter the eyes (another way to
+    the same outline, a new entry of the state, a draw from the generator of the eye
+    that comes too early) has to leave this one as it is. Where the eyes are meant to
+    change, the numbers are measured again, and the documents that say which eyes a
+    panel judged are brought up to date.
+
+    What development leaves is compared exactly or to twelve digits: the tissue, the
+    trees and their flows were the same to the last bit with every set of instructions
+    that the numerical library was made to use (AVX-512, AVX2, SSE4.2). The node table
+    is not: its coordinates differ in their last digits from one set to another, and
+    a path may then be given a point more or less (one node of 40,630 in seed 4). So
+    the forks and the ends of the vessels are counted exactly, the nodes to three,
+    and the length of the vessels is compared to seven digits, for the eye of the
+    coarse plexus and for the one of the defaults.
+    """
+    state, expected = growth.state, THE_EYE_OF_THE_SEED
+    anatomy, trees = state["anat"], state["trees"]
+    changed = "the eye of this seed is no longer the eye that the engine grew"
+    radius = plexus.avascular_zone_radius(anatomy, np.array(ZONE_DIRECTIONS))
+    assert radius.dtype == np.float64
+    np.testing.assert_allclose(
+        radius, expected["zone_radius"], rtol=0, atol=1e-12, err_msg=changed
+    )
+    for landmark in ("disc", "cup_center"):
+        np.testing.assert_allclose(
+            anatomy[landmark], expected[landmark], rtol=0, atol=1e-12, err_msg=changed
+        )
+    assert len(state["pts"]) == expected["tissue_sites"], changed
+    assert (state["step"], state["time_days"]) == (expected["steps"], expected["steps"])
+    parents = {kind: int(trees[kind].par.sum()) for kind in VESSEL_TYPES}
+    assert parents == expected["sum_of_parents"], changed
+    at_the_root = trees[ARTERY].flow[trees[ARTERY].root]
+    assert at_the_root == pytest.approx(expected["arterial_flow_at_the_root"], rel=1e-12)
+
+    for nodes, expected in (
+        (growth.stages[-1].nodes, THE_EYE_OF_THE_SEED),
+        (default_eye, THE_DEFAULT_EYE_OF_THE_SEED),
+    ):
+        size = network.summary(nodes)
+        assert size["branch_points"] == expected["branch_points"], changed
+        assert size["terminals"] == expected["terminals"], changed
+        assert abs(len(nodes) - expected["nodes"]) <= 3, changed
+        assert size["length_mm"] == pytest.approx(
+            expected["vessel_length_mm"], rel=1e-7
+        ), changed
+    grown = default_eye.attrs["metadata"]
+    assert (grown["seed"], grown["step"]) == (SEED, THE_DEFAULT_EYE_OF_THE_SEED["steps"])
 
 
 def test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels(growth: Growth) -> None:

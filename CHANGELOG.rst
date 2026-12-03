@@ -1,5 +1,127 @@
 **Unreleased**
 
+ - A command writes eyes as a dataset for testing image-analysis
+   algorithms: ``vessel_dataset``
+
+   - **What it writes** (``retina/dataset.py``). ``vessel_dataset OUT
+     --seeds 2001-2012`` grows one eye per seed and writes its graph as
+     tables in mm and um (``nodes.csv``, ``segments.csv``), the outline
+     of its planned avascular zone, the node table as the package writes
+     it and, for each of four square fields of view (3 and 6 mm about
+     the fovea, 4.5 mm about the optic disc, 12 mm of the posterior
+     pole), eight images: vessels, arteries, veins, artery/vein labels,
+     centrelines, lumen diameters, the planned avascular zone, and disc
+     and cup. ``eyes.csv`` and ``windows.csv`` summarise eyes and
+     fields. ``--fields`` chooses among the fields and ``--no-previews``
+     leaves out the colour pictures. The directory must not exist yet or
+     be empty, and what is wrong with the arguments is a usage error
+     before an eye is grown: a directory that holds something (the
+     refusal names it, a file that a file manager left as well), and one
+     that cannot be made or written to, which the command finds out by
+     putting a file into it first. A file that something else puts into
+     the directory while the eyes are written does not stop the dataset:
+     it is named in a note, where it would have left a run of hours
+     without its README. An eye whose development the step limit of the
+     engine ended (``max_steps``; only parameters reach that) is
+     refused, because the engine calls it complete and a dataset says
+     that its eyes are finished. ``write_dataset`` is the command from
+     Python; it also takes parameters of the engine. Twelve eyes take
+     109 s and 140 MB
+   - **How a field is drawn.** By one rule, computed and not drawn with
+     a graphics library. The lumen of a segment is all that lies within
+     its radius of its axis. A pixel is vessel when the centres of at
+     least 8 of its 4 x 4 sub-pixels lie in a lumen, or when it is a
+     pixel of a centreline: the pixel of a node, or the one in which a
+     segment crosses the middle of a column (of a row, if it runs more
+     along y). The diameter image holds the widest lumen that touches a
+     pixel. The images are computed from the node table at full
+     precision, in a field about its centre at full precision. The
+     tables hold numbers of 5 decimals (3 for the lumen diameters of the
+     graph), the centre of a field in ``windows.csv`` among them, so the
+     rule applied to the tables gives the images but for a few pixels:
+     in eye 2009, 7 to 29 label pixels of a field, and the diameter of
+     0.5 to 1.1 % of its vessel pixels by one unit. The tests compare
+     what is drawn with the rule applied to one pixel after the other,
+     on random vessels and on the files of a dataset
+   - **What a dataset says of itself.** Its README is written from the
+     run: every number in it (where the disc lies, how thin the thinnest
+     vessels are, how many pixels of the planned zone a vessel enters)
+     is computed from the tables. It says what the data are not: images
+     of a device, a capillary bed, diseased eyes, the avascular zone of
+     angiography, eyes that pass for real; and that the number of eyes
+     is a choice. It claims no more than these limits leave: there is no
+     image to segment, and the planned zone is given and cannot be found
+     from the masks. It names the version of the package without the
+     part that holds a commit in a build between releases, and only as
+     far as it is the version of the code that ran: an installation in
+     place records the version of the day it was made
+     (``network.runs_as_installed``). And it says what makes the same
+     files again: the same code and libraries on the same kind of
+     processor. Twelve eyes were grown with three sets of instructions
+     (AVX-512, AVX2, SSE4.2). What development leaves was the same to
+     the last bit in all of them: tissue sites, trees and flows. The
+     node table was not, because the numerical library computes some
+     functions of the vessel geometry with other instructions: its
+     coordinates and radii differed in their last digits in every eye,
+     and in one (seed 4 of a coarse plexus) the path of a vein had a
+     node more with AVX-512, and three nodes lay up to 0.1 um elsewhere.
+     The data dictionary has one source in the code, and a dataset in
+     which a table has a column or a directory a file that it does not
+     describe, or the reverse, is refused and left without its README.
+     The tests run the formulas and the lines of code of the README as
+     they are written and read the codes, units and divisors of the
+     dictionary from its sentences
+   - **Against an example of twelve eyes that was made before the
+     command.** Seeds 2001 to 2012 had been written with two scripts
+     that are not in the package, and passed on. The command writes the
+     same layout and, for those seeds, the same graph: ``nodes.csv``,
+     ``segments.csv``, the outline of the zone and the native files are
+     the same byte for byte, ``eyes.csv`` and ``windows.json`` value for
+     value, and so are the geometry and the lengths of ``windows.csv``
+     and every pixel of ``avascular_zone.png``. The images of the
+     vessels are not the same, for two defects of the scripts.
+     Centrelines lay half a pixel towards row 0 and column 0, because
+     the line routine of the image library cuts coordinates off where
+     the scripts took it to round: 46 % of the nodes of the graph lay in
+     a centreline pixel of their type (all of them now) and 1.0 % in no
+     vessel pixel of their type at all. And the lumen was drawn with the
+     wide lines of the same library, whose width depends on their
+     direction (a line of 5 sub-pixels is 3.5 wide at 45 degrees and 5.3
+     at 75): of the pixels marked as lumen 4.0 % were less than half
+     covered, some of them a quarter or less, and 3.8 % of the pixels
+     that were at least half covered were not marked (seeds 2001 and
+     2002). In the twelve eyes 8.9 % of the vessel pixels of
+     ``vessels.png`` and 9.7 % of those of ``artery_vein_labels.png``
+     differ (10.0 % of the latter in seeds 2001 and 2002: 3.1 % with the
+     centrelines alone put right, the rest with the lumen), in all six
+     images of vessels of every field, and in ``windows.csv`` the three
+     area fractions (the vessel area 1.8 % smaller in the mean, from
+     5.1 % smaller to 0.7 % larger) and the count of zone pixels that
+     hold a vessel. A third defect is in ``disc_and_cup.png``: a cup
+     whose circle reaches beyond the rim of the disc, as in 2.8 % of
+     eyes, was drawn there with the value of the disc (232 pixels in the
+     two fields of eye 2005 that show its disc; the other 46 files are
+     the same). The PNG files are no longer written with the slow
+     optimisation of the encoder, which made the masks a tenth smaller
+     for a quarter of the run time, so their bytes differ also where
+     their pixels do not. Both are format version 1; the README of a
+     dataset of the command says how it differs from the example, which
+     is known by its directory ``code/``
+   - **The engine interface** (``retina/plexus.py``).
+     ``avascular_zone_radius(state["anat"], theta)`` gives the outline
+     of the planned avascular zone to code outside the engine, and
+     ``state["anat"]["cup_center"]`` is a documented entry of the state.
+     No eye changes: the state, the node table and the files of six eyes
+     are the same to the last bit. One seed is now held by a test, on a
+     coarse plexus and with the defaults: the outline in four
+     directions, the landmarks, the tissue sites, the two trees and the
+     forks and ends of the vessels exactly, the number of nodes to three
+     and the length of the vessels to seven digits, which is as far as a
+     node table is the same on every processor. A change that is not
+     meant to alter the eyes is so seen to have altered them
+   - **Tests.** 681 tests (575 before). Those of the dataset take
+     half a minute, on eyes of a coarse plexus and on eyes made by hand
+
  - The terms of the ROSE datasets are written down
 
    - **Data use** (``README.rst``, ``CLAUDE.md``, ``docs/validation.md``

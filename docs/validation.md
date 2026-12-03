@@ -175,10 +175,10 @@ Three things follow for whoever fits a preset or repeats a number.
   value until it is measured again on the 30 scans of the training folder. An entry that sets
   a rendering beside ROSE-1 names the part that it used, which is the training folder
   (`speckle_cv`, the rates of motion). The same rule holds for the other label sets on which
-  such methods are to be tested: of the 55 cut-outs of Giarratano et al. (2020) those numbered
-  31 to 55, and all of OCTA-500 (Li et al. 2024). The package reads neither of the two sets,
-  and no number in its code or in these documents is fitted on them; the measures have the
-  size of those cut-outs, 91 pixels a side, so that a picture can be cut the same way
+  such methods are to be tested: a part of the labelled cut-outs of Giarratano et al. (2020),
+  the regions 31 to 55, and all of OCTA-500 (Li et al. 2024). The package reads neither of the
+  two sets, and no number in its code or in these documents is fitted on them; the measures
+  have the size of those cut-outs, 91 pixels a side, so that a picture can be cut the same way
   (`octa_measures.REGION_PX`).
 - **The icon of the slab.** The export of an AngioVue stamps an icon into the lower left corner
   of a picture. Its place was read on the pictures: rows 273 to 296 and columns 7 to 21 of 304
@@ -2360,6 +2360,8 @@ publication that is cited here and are named by the DOI of their record in secti
 (doi:10.5281/zenodo.18258095), UT-FSOCTA (doi:10.5281/zenodo.6476639) and the control eyes of a
 study on Edmond (doi:10.17617/3.06MNJD). The terms of OCTAGON, AROMA and UT-FSOCTA were read on
 their records; those of the Edmond record are given as the evidence of the presets has them.
+Giarratano et al. and Li et al. are cited for their label sets; which part of a set is kept for
+testing (section 1) is a rule of this project and no statement of theirs.
 
 - Budai A, Bock R, Maier A, Hornegger J, Michelson G. 2013. Robust vessel segmentation in fundus
   images. Int J Biomed Imaging 2013:154860. doi:10.1155/2013/154860. The HRF database:

@@ -25,7 +25,8 @@ the scan that the randomiser draws furthest out of focus; a depth cell of a scen
 the key of its random numbers; the unit of a picture follows the speckle of its scan;
 and the acquisition acts on every setting of a scan or refuses it by its name. And what
 the acquisition hands on: its picture of a network of the bench lies where the bench
-reads it, and the measures take the pictures of a shot as they are. None of this loads
+reads it, and the measures take the pictures of a shot as they are, those at equal
+length of line in a region that is found on the superficial picture. None of this loads
 Vivarium or the growth engine.
 
 A slab is composed of its flow, of the tail of the vessels above it and of its static
@@ -78,6 +79,7 @@ import pytest
 from octa_helpers import (
     REPOSITORY,
     ROLE_TABLES,
+    gate_network,
     instrument_sources,
     network,
     roles,
@@ -127,6 +129,7 @@ from vivarium_eye_vessels.octa.surfaces import (
     slab_bounds,
 )
 from vivarium_eye_vessels.retina import interchange
+from vivarium_eye_vessels.vnv import octa_continuity as oc
 from vivarium_eye_vessels.vnv import octa_measures as om
 
 FINE_PER_A_SCAN = 4
@@ -1980,6 +1983,51 @@ def test_the_measures_take_the_pictures_of_a_shot() -> None:
     # without speckle the plateau is the signal of free flow, to a grey level of 84
     assert in_v[0.0] == pytest.approx(1.0, abs=0.01)
     assert 0.94 < in_v[1.0] < 1.0
+
+
+def test_the_measures_at_equal_length_take_the_pictures_of_a_shot() -> None:
+    """The pictures of a shot go to the measures at equal length of line as they are,
+    with the size of an exported pixel. The region in which a bed is measured is found
+    on the superficial picture, under the mask of the preset, and serves every slab. A
+    net of capillaries 120 um apart about a zone of 0.3 mm is read at the cut that
+    leaves 15 mm of line per mm2. The slab that holds no vessel is black, and of a
+    black picture nothing is read but its white."""
+    device = PRESETS["angiovue_3mm"]
+    made = scene.build_scene(*gate_network(), flat(FLAT_UM), device)
+    shot = acquire(made, 4, Acquisition(background=0.0, tails=0.0, motion=0.0))
+    um = 1000.0 * device.field_mm / device.export_pixels
+    superficial = shot.images[om.SUPERFICIAL]
+    valid = om.valid_mask(device.name, superficial.shape)
+
+    region = oc.parafovea(superficial, um, valid)
+    read = {slab: oc.continuity(picture, um, region) for slab, picture in shot.images.items()}
+
+    # the region: the ring from 0.5 to 1.4 mm about the zone, which lies in the middle
+    # of the field, under the mask of the preset and without the wide vessels
+    rows, columns = np.nonzero(region)
+    middle = (device.export_pixels - 1) / 2
+    from_the_middle_mm = np.hypot(rows - middle, columns - middle) * um / 1000.0
+    assert 0.48 < from_the_middle_mm.min() and from_the_middle_mm.max() < 1.42
+    assert not (region & ~valid).any() and (~valid).any()
+    wide = om.wide_vessels(superficial.astype(float), um, valid)
+    assert wide is not None and wide["mask"].sum() > 5000
+    assert not (wide["mask"] & region).any()
+    ring_mm2 = math.pi * (1.4**2 - 0.5**2)
+    assert 0.8 < region.sum() * um * um * 1e-6 / ring_mm2 < 0.9
+    # every slab is read in it, by the names of the dictionary of the measures
+    assert list(read) == list(shot.images) == list(device.slabs)
+    assert all(list(numbers) == list(oc.QUANTITIES) for numbers in read.values())
+    for slab in (om.SUPERFICIAL, "all"):
+        numbers = read[slab]
+        assert all(np.isfinite(value) for value in numbers.values()), slab
+        assert numbers["W"] == np.percentile(shot.images[slab], 99.0)
+        assert oc.LENGTH_CUTS[0] < numbers["cut"] < oc.LENGTH_CUTS[-1]
+        assert numbers["line_mm_per_mm2"] == pytest.approx(oc.LINE_MM_PER_MM2, rel=0.06)
+    # no vessel of the network lies in the deep slab
+    assert not shot.images["deep"].any() and read["deep"]["W"] == 0.0
+    assert all(np.isnan(value) for name, value in read["deep"].items() if name != "W")
+    # these measures load nothing of the instrument either
+    assert not [name for name in imports_of(Path(oc.__file__)) if ".octa." in name]
 
 
 def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> None:

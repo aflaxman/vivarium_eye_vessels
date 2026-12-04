@@ -3,9 +3,9 @@
 The command is run once, on a field of 1.2 mm of two eyes, with one network of another
 maker beside them: the same field of the first eye, saved and read again. The numbers
 of a bed are diagnostics, and no test here asks one of them to lie anywhere. What is
-asked is that the report measures what it says, reads a row as its words say, keeps
-what it found, goes on where a run was cut and says what it could not do. Its small
-parts (the reading of a row, the rows over eyes, the reach of two builds, a picture)
+asked is that the report measures what it says, under both rules for what a network
+draws of the node table and with the blood of every field, reads a row as its words
+say, keeps what it found and goes on where a run was cut. Its small parts (the reading of a row, the rows over eyes, the reach of two builds, a picture)
 are held to tables and vessels that are written out by hand, whose answer is known.
 
 Every test runs with numpy raising where it would otherwise warn, as it does in a
@@ -83,9 +83,8 @@ class Run:
         return (self.directory / "summary.md").read_text(encoding="utf-8")
 
 
-def every_row_drawn() -> dict[str, Any]:
-    """The parameters of the beds under which every row of the node table is drawn."""
-    return {"stems": 0} if cr.can_draw_stems() else {}
+# The parameters of the beds under which every row of the node table is drawn.
+EVERY_ROW_DRAWN = {"stems": 0}
 
 
 @pytest.fixture(scope="module")
@@ -107,14 +106,9 @@ def small_run(
     arguments += ["--zone-eyes", "3", "--networks", str(another)]
     arguments += ["--measured", str(measured), "--output-dir", str(base / "report")]
     with np.errstate(all="raise"), pytest.MonkeyPatch.context() as patch:
-        try:
-            parts = capillaries.network(
-                *grown_default_eye, (0.0, 0.0), 1.2, every_row_drawn(), flow=True
-            )
-        except NotImplementedError:
-            parts = capillaries.network(
-                *grown_default_eye, (0.0, 0.0), 1.2, every_row_drawn()
-            )
+        parts = capillaries.network(
+            *grown_default_eye, (0.0, 0.0), 1.2, EVERY_ROW_DRAWN, flow=True
+        )
         interchange.save(another / "first_eye", *parts)
         patch.setattr(cr, "grown", lambda seed: eyes[seed])
         result = CliRunner().invoke(cr.main, arguments, catch_exceptions=False)
@@ -149,8 +143,8 @@ def by_hand(vessels: Sequence[Vessel], side: float = 1.0, margin: float = 0.1) -
 # the command on a small field of two eyes
 # ----------------------------------------------------------------------------
 def test_the_command_runs_on_a_small_field_of_two_eyes(small_run: Run) -> None:
-    """The command writes what its module says, of every eye under every rule that the
-    package has for what a network draws."""
+    """The command writes what its module says, of every eye under both rules for what
+    a network draws of the node table."""
     directory = small_run.directory
     written = ("summary.md", "values.csv", "rows.csv", "reach_and_cost.csv")
     for name in (*written, "report.json", "refused.json"):
@@ -159,7 +153,7 @@ def test_the_command_runs_on_a_small_field_of_two_eyes(small_run: Run) -> None:
     assert record["seeds"] == [DEFAULT_EYE_SEED, CAPILLARY_EYE_SEED]
     assert record["fields"] == [SMALL_NAME] and record["far_fields"] == []
     assert record["reach_halo"] == cr.REACH_HALO and record["caveat"] == cr.CAVEAT
-    rules = [cr.EVERY_ROW, cr.STEMS] if cr.can_draw_stems() else [cr.EVERY_ROW]
+    rules = [cr.EVERY_ROW, cr.STEMS]
     assert record["tables"] == rules
 
     values = small_run.values()
@@ -201,7 +195,6 @@ def test_a_row_is_read_and_nothing_is_added_up(small_run: Run) -> None:
         "load_at_the_start",
         "load_at_the_end",
         "shows",
-        "notes",
         "zone_of_eyes_not_grown",
         "second_measurement",
         "caveat",
@@ -231,27 +224,31 @@ def test_what_a_field_does_not_hold_is_not_measured_and_says_why(small_run: Run)
     assert small_run.record("report.json")["zone_of_eyes_not_grown"]["eyes"] == 3
 
 
-def test_what_the_package_cannot_do_is_said_and_left_out(small_run: Run) -> None:
-    """A flow that the package does not solve and a rule that it does not have are
-    named in the summary, and their rows are not measured; where it has them, the rows
-    are there and nothing is said."""
-    record, cost = small_run.record("report.json"), small_run.table("reach_and_cost.csv")
-    values, summary = small_run.values(), small_run.summary()
-    no_rule = [note for note in record["notes"] if "kept segments and stems" in note]
-    no_flow = [note for note in record["notes"] if "flow=True is refused" in note]
-    assert len(record["notes"]) == len(no_rule) + len(no_flow)
-    assert all(f"- {note}" in summary for note in record["notes"])
-
-    assert bool(no_rule) != cr.can_draw_stems()
-    assert set(cost["table"]) == set(record["tables"])
-    solved = bool(cost["flow_solved"].all())
-    assert solved != bool(no_flow) and cost["flow_solved"].nunique() == 1
-    measured = "F1.out_of_balance" in values and bool(
-        values["F1.out_of_balance"].notna().all()
-    )
-    assert measured == solved
+def test_every_field_is_built_under_both_rules_and_with_its_blood(small_run: Run) -> None:
+    """Every eye is built with every row of its node table drawn and again with kept
+    segments and stems, each time with its flow solved: the rows of the flow are
+    measured on every network, with the pressure that the solve needed at the arterial
+    roots beside that of the tree, and the field with stems has fewer pieces than the
+    same field with every row drawn. No network is refused a measurement for want of
+    a flow, the one of another maker among them, which was saved with its blood and
+    with every row drawn."""
+    cost, values = small_run.table("reach_and_cost.csv"), small_run.values()
+    assert set(cost["table"]) == {cr.EVERY_ROW, cr.STEMS}
+    flow = ["F1.out_of_balance", "F7.needed", "F7.tree", "F8.share"]
+    assert values[flow].notna().all().all()
+    for eye in (DEFAULT_EYE_SEED, CAPILLARY_EYE_SEED):
+        pieces = cost[cost["eye"] == eye].set_index("table")["pieces"]
+        assert 0 < pieces[cr.STEMS] < pieces[cr.EVERY_ROW], eye
+    # a measurement of the flow is refused for its place alone, the ring that a field
+    # of 1.2 mm does not hold
+    in_the_ring = "flow: the capillaries by lumen in the ring 0.5 to 1.4 mm"
     for network, reasons in small_run.record("refused.json").items():
-        assert ("flow: pressures" in reasons) != solved, network
+        assert "flow: pressures" not in reasons, network
+        assert not [why for why in reasons.values() if "was not solved" in why], network
+        assert "0.5 to 1.4 mm" in reasons[in_the_ring], network
+
+    saved = ca.load(small_run.another / "first_eye")
+    assert not (saved.role == ca.STEM).any() and np.isfinite(saved.flow).any()
 
 
 def test_the_network_of_another_maker_is_measured_as_the_field_that_it_is(
@@ -698,9 +695,6 @@ def test_what_the_command_cannot_run_is_a_usage_error(tmp_path: Path) -> None:
     for rules in ((), ("every twig",), (cr.EVERY_ROW, "every twig")):
         with pytest.raises(ValueError, match="The rules for what a network draws are"):
             cr.evaluate(seeds=(), tables=rules, zone_eyes=0)
-    if not cr.can_draw_stems():
-        with pytest.raises(ValueError, match="has no other rule"):
-            cr.evaluate(seeds=(), tables=(cr.STEMS,), zone_eyes=0)
     nothing = cr.evaluate(seeds=(), zone_eyes=0)
     assert nothing.values.empty and not nothing.summaries and not nothing.pictures
     assert "## 2. The eyes of the package" in cr.summary_markdown(nothing)

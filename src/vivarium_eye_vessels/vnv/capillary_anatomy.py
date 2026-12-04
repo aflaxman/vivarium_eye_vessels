@@ -67,7 +67,12 @@ large vessels of an image, when its lumen is 15 um or more in an eye of average 
 its lumen; red cells run in a column inside a layer without cells, faster by the square
 of radius over radius less that layer. Where blood is followed through the network (which
 bed it came through, what share of it passed a vessel of some kind), it is mixed at every
-node in proportion to the flows that arrive.
+node in proportion to the flows that arrive. The trees of a solve are the kept segments,
+which carry the flow and the pressure of their tree; the beds are solved with the stems,
+and a *root* is a node of a kept segment on which a piece stands that is no kept
+segment. What is asked of the trees against the beds (the balance of a node, the blood
+that the veins are delivered, the pressures at the roots, the roots that give blood) is
+asked so: a stem is drawn, and it is no tree.
 
 The functions take a :class:`Network` and never change it. They do not validate it: a
 network that breaks a rule of the format can be measured too, and some of what is
@@ -2618,10 +2623,10 @@ def _entering(net: Network, d: _Directed) -> np.ndarray:
 
 @dataclass(frozen=True)
 class _Connections:
-    """The made pieces that end at a node of a drawn vessel, one entry per such end:
-    the piece, the node, the kinds of drawn vessel at the node (1 artery, 2 vein, 3
-    both) and the flow that leaves the drawn vessel through the piece (mm^3/s; negative
-    where blood enters the drawn vessel, NaN where it is not solved)."""
+    """The pieces that end at a node of a vessel on which they hang, one entry per
+    such end: the piece, the node, the kinds of vessel at the node (1 artery, 2 vein,
+    3 both) and the flow that leaves that vessel through the piece (mm^3/s; negative
+    where blood enters the vessel, NaN where it is not solved)."""
 
     piece: np.ndarray
     node: np.ndarray
@@ -2629,23 +2634,41 @@ class _Connections:
     leaving: np.ndarray
 
 
-def _drawn_kinds(net: Network) -> np.ndarray:
-    """Per node: 0 off the drawn vessels, 1 on an artery, 2 on a vein, 3 on both."""
+def _kinds_at(net: Network, vessels: np.ndarray) -> np.ndarray:
+    """Per node: 0 where none of the chosen vessels ends, 1 on an artery among them,
+    2 on a vein, 3 on both."""
     kinds = np.zeros(net.node_count, dtype=int)
     for kind, bit in ((ARTERY, 1), (VEIN, 2)):
-        kinds[net.touched(net.drawn & (net.kind == kind))] |= bit
+        kinds[net.touched(vessels & (net.kind == kind))] |= bit
     return kinds
+
+
+def _drawn_kinds(net: Network) -> np.ndarray:
+    """Per node: 0 off the drawn vessels, 1 on an artery, 2 on a vein, 3 on both."""
+    return _kinds_at(net, net.drawn)
+
+
+def _hanging_on(net: Network, hanging: np.ndarray, vessels: np.ndarray) -> _Connections:
+    """Every end of a piece of ``hanging`` on a node of one of ``vessels``."""
+    kinds = _kinds_at(net, vessels)
+    index = np.flatnonzero(hanging)
+    at_a, at_b = kinds[net.a[index]] > 0, kinds[net.b[index]] > 0
+    piece = np.concatenate([index[at_a], index[at_b]])
+    node = np.concatenate([net.a[index[at_a]], net.b[index[at_b]]])
+    leaving = np.concatenate([net.flow[index[at_a]], -net.flow[index[at_b]]])
+    return _Connections(piece=piece, node=node, kind=kinds[node], leaving=leaving)
 
 
 def _connections(net: Network) -> _Connections:
     """Every end of a made piece on a node of a drawn vessel."""
-    kinds = _drawn_kinds(net)
-    made = np.flatnonzero(net.made)
-    at_a, at_b = kinds[net.a[made]] > 0, kinds[net.b[made]] > 0
-    piece = np.concatenate([made[at_a], made[at_b]])
-    node = np.concatenate([net.a[made[at_a]], net.b[made[at_b]]])
-    leaving = np.concatenate([net.flow[made[at_a]], -net.flow[made[at_b]]])
-    return _Connections(piece=piece, node=node, kind=kinds[node], leaving=leaving)
+    return _hanging_on(net, net.made, net.drawn)
+
+
+def _at_the_roots(net: Network) -> _Connections:
+    """Every end of a piece of the solve of the beds, a piece of a stem or a made
+    piece, on a node of a kept segment: where the beds take blood from a tree or give
+    it back."""
+    return _hanging_on(net, ~net.kept, net.kept)
 
 
 # ----------------------------------------------------------------------------
@@ -3505,15 +3528,18 @@ def flow_balance(
 
 @_of_a_network
 def delivered_over_nominal(net: Network, tile: float = 1.0) -> pd.DataFrame:
-    """The blood that the beds deliver to the drawn veins over the blood that the
+    """The blood that the beds deliver to the kept veins over the blood that these
     veins are labelled with, per square tile of the field.
 
-    At a node of a drawn vein the made vessels deliver what flows through them into
-    the node; the vein is labelled with what it carries away beyond what it carries
-    in. One row per tile of ``tile`` mm (counted from the corner of the field with the
-    least x and y; a last row or column may be narrower) with its centre ``x``, ``y``,
-    ``nominal`` and ``delivered`` (mm^3/s) and ``ratio``, which is 1 where the beds
-    deliver what the veins are labelled with.
+    A kept segment is labelled with the flow of its tree, and the beds are solved
+    with the stems. At a node of a kept vein the vessels of that solve, a stem or a
+    made vessel, deliver what flows through them into the node; the vein is labelled
+    with what it carries away beyond what it carries in. Counted are the nodes of
+    kept veins on which a vessel of the solve stands. One row per tile of ``tile`` mm
+    (counted from the corner of the field with the least x and y; a last row or column
+    may be narrower) with its centre ``x``, ``y``, ``nominal`` and ``delivered``
+    (mm^3/s) and ``ratio``, which is 1 where the beds deliver what the veins are
+    labelled with.
     """
     solved = np.isfinite(net.flow)
 
@@ -3524,8 +3550,9 @@ def delivered_over_nominal(net: Network, tile: float = 1.0) -> pd.DataFrame:
         np.add.at(into, net.a[pieces], -net.flow[pieces])
         return into
 
-    by_the_beds, by_the_veins = brought(net.made & solved), brought(net.drawn & solved)
-    on_vein = (_drawn_kinds(net) == 2) & net.touched(net.made) & net.in_field(net.x, net.y)
+    by_the_beds, by_the_veins = brought(~net.kept & solved), brought(net.kept & solved)
+    on_vein = (_kinds_at(net, net.kept) == 2) & net.touched(~net.kept)
+    on_vein &= net.in_field(net.x, net.y)
     cx, cy = net.centre
     column = np.floor((net.x - (cx - net.side / 2)) / tile).astype(int)
     row = np.floor((net.y - (cy - net.side / 2)) / tile).astype(int)
@@ -3733,20 +3760,25 @@ def capillary_flow(
 
 @_of_a_network
 def pressures(net: Network) -> dict[str, float | None]:
-    """The pressures of the drawn trees where the beds of the field hang on them,
-    mmHg: at the nodes where blood leaves the drawn arteries into made vessels
-    (``arterial``) and where it enters the drawn veins from them (``venous``), each the
-    mean by flow; their difference (``drop``); the ``highest`` pressure of any node;
-    and, where the network reports it, the share of arterial roots whose pressure in
-    the tree lies below the one that the beds need (``roots_below``).
+    """The pressures of the trees where the beds of the field hang on them, mmHg: at
+    the roots where blood leaves the kept arteries (``arterial``) and where it enters
+    the kept veins (``venous``), each the mean by flow; their difference (``drop``);
+    the ``highest`` pressure of any node; and, where the network reports it, the share
+    of arterial roots whose pressure in the tree lies below the one that the beds need
+    (``roots_below``).
 
-    By the format a node of a drawn vessel carries the pressure of its tree, and at an
+    The trees are the kept segments, and the beds are solved with the stems: a root
+    is a node of a kept segment on which a piece stands that is no kept segment, a
+    stem or a made vessel, and its flow is what runs through such pieces there. By
+    the format a node of a kept segment carries the pressure of its tree, and at an
     arterial root the beds are given a flow, not a pressure. ``arterial`` and ``drop``
     are therefore what the trees leave between their roots, not what the solve of the
     beds found: the pressure that the beds need at each arterial root is in the report
-    of the maker of the network, ``meta["flow"]["roots"]``, beside that of the tree.
+    of the maker of the network, ``meta["flow"]["roots"]``, beside that of the tree. A
+    node of a stem has the pressure of the solve, which ``highest`` is taken over as
+    well.
     """
-    joined = _connections(net)
+    joined = _at_the_roots(net)
     known = np.isfinite(net.pressure[joined.node]) & np.isfinite(joined.leaving)
     known &= net.in_field(net.x[joined.node], net.y[joined.node])
     feeding = known & (joined.kind == 1) & (joined.leaving > 0)

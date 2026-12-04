@@ -19,7 +19,7 @@ whatever reads networks from a directory, the report of the capillary beds among
     python -m reference.convert DIRECTORY [SEED ...]
 
 run from ``tests``. Each network is given the layer grid that the layer model of the
-package makes with the prototype's traits, its blood, where the package solves one, and
+package makes with the prototype's traits, its blood as the package solves it, and
 strands as the format defines them: the prototype's ``link``, which :func:`as_format`
 carries, names a strand of growth, several of which can make one vessel between two
 junctions.
@@ -541,18 +541,16 @@ def as_networks(
 
     The eye of a seed is the cached one where the reference caches it, and else the
     eye that the package grows of that seed. The layer grid of a network is that of
-    the layer model of the package with the prototype's traits. Where the package
-    solves the blood of a field, each network is solved as a field of the package is,
-    with the pinned parameters and the blood flow that the prototype gave its eye;
-    otherwise its flow stays as the prototype saved it, which is none. The strands
-    are those of the finished network (:func:`finished_strands`), so that what is
-    measured per vessel between two junctions is measured on such vessels. A file of
-    the reference that is absent raises ``reference.sources.Missing``.
+    the layer model of the package with the prototype's traits. Each network is
+    solved as a field of the package is, with the pinned parameters and the blood flow
+    that the prototype gave its eye. The strands are those of the finished network
+    (:func:`finished_strands`), so that what is measured per vessel between two
+    junctions is measured on such vessels. A file of the reference that is absent
+    raises ``reference.sources.Missing``.
     """
     from reference import sources  # which imports this module
 
     out = Path(directory)
-    solve = getattr(capillaries, "_solved", None)
     params = capillaries.parameters(sources.pinned_parameters())
     written = []
     for seed in sources.EYES if seeds is None else seeds:
@@ -573,24 +571,24 @@ def as_networks(
             nodes, segments, meta = as_format(
                 sources.network_prefix(seed, field), state, table
             )
-            if solve is not None:
-                (cx, cy), half = meta["field"]["centre"], meta["field"]["side"] / 2
-                half += meta["field"]["margin"]
-                blood = solve(
-                    state["pts"],
-                    plexus.site_demand(state),
-                    table,
-                    layers.traits["blood_flow"] / 60.0,
-                    params,
-                    nodes,
-                    segments,
-                    (cx - half, cx + half, cy - half, cy + half),
-                )
-                speed = np.abs(blood.flow) / (np.pi * segments["radius"].to_numpy() ** 2)
-                nodes = nodes.assign(pressure=blood.pressure)
-                segments = segments.assign(flow=blood.flow, speed=speed)
-                meta = {**meta, "flow": blood.record}
-            segments = segments.assign(strand=finished_strands(nodes, segments))
+            (cx, cy), half = meta["field"]["centre"], meta["field"]["side"] / 2
+            half += meta["field"]["margin"]
+            blood = capillaries._solved(
+                state["pts"],
+                plexus.site_demand(state),
+                table,
+                layers.traits["blood_flow"] / 60.0,
+                params,
+                nodes,
+                segments,
+                (cx - half, cx + half, cy - half, cy + half),
+            )
+            speed = np.abs(blood.flow) / (np.pi * segments["radius"].to_numpy() ** 2)
+            nodes = nodes.assign(pressure=blood.pressure)
+            segments = segments.assign(
+                flow=blood.flow, speed=speed, strand=finished_strands(nodes, segments)
+            )
+            meta = {**meta, "flow": blood.record}
             prefix = out / f"eye{seed}_{field}"
             interchange.save(
                 prefix, nodes, segments, meta, _layer_grid(layers, meta["field"])

@@ -12,6 +12,14 @@ that the prototype of the beds saved for three eyes, it gives the flow that the
 measurement of those networks saved. These need the reference files, which are not
 distributed, and are skipped without them.
 
+What a network draws of the node table has two rules: every row as it is, or kept
+segments and stems. The trees of the solve are the kept segments, and a stem is solved
+with the beds, so the two rules give the solve other roots and other blood at each of
+them. The four fields of the session are built under the rule that is in force; what
+is asked of every field is asked of the small field under the other rule as well, and
+what a stem is in the solve is asked of fields that are built with stems whatever the
+default is.
+
 No flow of a field is pinned here. A flow follows from one sparse solve, whose last
 digits are those of the numerical library, and the beds of a field can differ between
 machines in a few capillaries; what is held is the law, the givens and the balance.
@@ -45,6 +53,12 @@ Eye = tuple[dict[str, Any], pd.DataFrame]
 Network = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray]]
 
 FIXTURES = ("fovea_field", "small_field", "disc_edge_field", "temporal_field")
+# The two builds of the small field, under the rule for what a network draws of the node
+# table that is in force and under the other: what is asked of every field with its
+# blood is asked of both, and so under both rules.
+SMALL_UNDER_BOTH_RULES = ("small_field", "small_field_under_the_other_rule")
+UNDER_BOTH_RULES = (*FIXTURES, "small_field_under_the_other_rule")
+WITH_STEMS = ("small_field_with_stems", "fovea_field_with_stems")
 CAPILLARY = 3
 # The roles of the pieces of a network by their numbers in its files.
 KEPT, STEM, CAPILLARY_OF_A_BED = 0, 1, 7
@@ -748,15 +762,21 @@ def small_field_with_blood(capillary_eye: Eye, capillary_plan: Any) -> Network:
 def with_blood(
     request: pytest.FixtureRequest, small_field_with_blood: Network
 ) -> dict[str, Network]:
-    """The four fields of the eye, each as its network with the blood solved. The small
-    field was built anew with its flow asked for; of the others the blood of the build
-    that the session shares is solved, on a copy of that build."""
+    """The four fields of the eye and the small field under the other rule for what a
+    network draws, each as its network with the blood solved. The small field was built
+    anew with its flow asked for; of the others the blood of the build that the session
+    shares is solved, on a copy of that build."""
     made = {"small_field": small_field_with_blood}
-    for name in FIXTURES:
+    for name in UNDER_BOTH_RULES:
         if name not in made:
-            build = dataclasses.replace(request.getfixturevalue(name), with_flow=True)
-            made[name] = capillaries._flow(build).result
+            made[name] = solved_on_a_copy(request.getfixturevalue(name))
     return made
+
+
+def solved_on_a_copy(build: Any) -> Network:
+    """The network of a build with its blood solved, on a copy of the build."""
+    result: Network = capillaries._flow(dataclasses.replace(build, with_flow=True)).result
+    return result
 
 
 def from_a_file(value: Any) -> Any:
@@ -828,7 +848,7 @@ def parts_of_the_solve(nodes: pd.DataFrame, segments: pd.DataFrame) -> tuple[int
     return len(used), part
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_every_piece_has_a_flow_or_lies_in_a_part_that_is_listed(
     fixture: str, with_blood: dict[str, Network]
 ) -> None:
@@ -885,7 +905,7 @@ def balance(nodes: pd.DataFrame, segments: pd.DataFrame) -> tuple[np.ndarray, np
     return leaving, through
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_blood_is_kept_at_every_node_of_the_solve(
     fixture: str, with_blood: dict[str, Network]
 ) -> None:
@@ -900,8 +920,9 @@ def test_blood_is_kept_at_every_node_of_the_solve(
     its two ends, and a piece of a few nanometres conducts so well that the two differ
     in their last digits only, so its flow has seven digits where another has twelve
     (``hemo.solve``). The deep bed of the temporal field has four junctions within 20
-    nm of each other, and there a node is out of balance by 1e-7 of what passes; the
-    other fields balance to 1e-9. The small field is held to 1e-7 at every node."""
+    nm of each other where every row of the node table is drawn, and there a node is
+    out of balance by 1e-7 of what passes; the other fields balance to 1e-9. The small
+    field is held to 1e-7 at every node, under either rule for what is drawn."""
     nodes, segments, meta, _ = with_blood[fixture]
     a, b, role = columns(segments, "a", "b", "role")
     leaving, through = balance(nodes, segments)
@@ -922,7 +943,7 @@ def test_blood_is_kept_at_every_node_of_the_solve(
     hardly_long = (role != KEPT) & (length_in_space(nodes, segments) < HARDLY_A_LENGTH)
     kept_to = np.where(ends_of(count, a, b, hardly_long), 1e-5, 1e-7) * through
     assert (np.abs(leaving[inner]) <= kept_to[inner]).all()
-    if fixture == "small_field":
+    if fixture in SMALL_UNDER_BOTH_RULES:
         assert (np.abs(leaving[inner]) <= 1e-7 * through[inner]).all()
     fed = carries & is_root & ~venous
     assert (np.abs(leaving[fed] - given[fed]) <= kept_to[fed]).all()
@@ -961,7 +982,7 @@ def pressures_of_the_trees(table: pd.DataFrame, blood_flow: float) -> np.ndarray
     return pressure
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_the_kept_segments_carry_the_flow_and_the_pressure_of_their_trees(
     fixture: str, with_blood: dict[str, Network], capillary_eye: Eye, small_field: Any
 ) -> None:
@@ -1022,17 +1043,22 @@ def test_the_kept_segments_carry_the_flow_and_the_pressure_of_their_trees(
     assert np.median(arteries) > np.median(veins) + 5.0
 
 
+@pytest.mark.parametrize("fixture", SMALL_UNDER_BOTH_RULES)
 def test_the_roots_of_a_field_are_given_what_the_tissue_nearest_to_them_asks_for(
-    small_field_with_blood: Network, capillary_eye: Eye, small_field: Any
+    fixture: str,
+    with_blood: dict[str, Network],
+    capillary_eye: Eye,
+    request: pytest.FixtureRequest,
 ) -> None:
     """The roots of the description are the nodes of the kept segments on which a
     piece that is no kept segment stands, venous on a vein and arterial on an artery,
     in the order of the nodes. An arterial root is given the demand of the tissue
     sites of the eye, spread by the kernel and scaled as the flows of the trees are,
     over the cells of the grid over what is saved that lie nearest to it; a venous
-    root is given nothing, and holds the pressure of its tree."""
+    root is given nothing, and holds the pressure of its tree. It is asked under both
+    rules for what a network draws of the node table."""
     state, table = capillary_eye
-    nodes, segments, meta, _ = small_field_with_blood
+    nodes, segments, meta, _ = with_blood[fixture]
     a, b, role, kind = columns(segments, "a", "b", "role", "kind")
     count = len(nodes)
     kept = role == KEPT
@@ -1045,7 +1071,7 @@ def test_the_roots_of_a_field_are_given_what_the_tissue_nearest_to_them_asks_for
     vessel = np.array([root["vessel"] for root in roots])
     assert listed.tolist() == np.flatnonzero(touched & (on_vein | on_artery)).tolist()
     assert np.array_equal(vessel == VEIN, on_vein[listed])
-    assert (vessel == ARTERY).sum() > 50 and (vessel == VEIN).sum() > 50
+    assert (vessel == ARTERY).sum() > 20 and (vessel == VEIN).sum() > 20
     x, y, pressure = columns(nodes, "x", "y", "pressure")
     for root in roots:
         assert set(root) == ROOT_KEYS
@@ -1061,7 +1087,7 @@ def test_the_roots_of_a_field_are_given_what_the_tissue_nearest_to_them_asks_for
     of_root = (table["parent"].to_numpy() < 0) & (table["vtype"].to_numpy() == ARTERY)
     per_unit = meta["flow"]["blood_flow_mm3_s"] / of_table[of_root].sum()
     sites, asked = np.asarray(state["pts"], dtype=float), plexus.site_demand(state)
-    saved = small_field.saved
+    saved = request.getfixturevalue(fixture).saved
     near = (np.abs(sites[:, 0] - sum(saved[:2]) / 2) < 2.0) & (
         np.abs(sites[:, 1] - sum(saved[2:]) / 2) < 2.0
     )
@@ -1084,15 +1110,16 @@ def test_the_roots_of_a_field_are_given_what_the_tissue_nearest_to_them_asks_for
     assert asked.sum() == pytest.approx(of_table[of_root].sum(), rel=1e-12)
 
 
+@pytest.mark.parametrize("fixture", SMALL_UNDER_BOTH_RULES)
 def test_the_law_holds_in_every_solved_piece_of_a_field(
-    small_field_with_blood: Network,
+    fixture: str, with_blood: dict[str, Network]
 ) -> None:
     """Through every solved piece that is no kept segment runs its conductance times
     the fall of the pressure from its node a to its node b: Poiseuille's law with the
     lumen of the piece, its length in space and the haematocrit of the beds. The
     pressure of an arterial root is there the one that the solve needs, which the
     description lists; a venous root holds that of its tree."""
-    nodes, segments, meta, _ = small_field_with_blood
+    nodes, segments, meta, _ = with_blood[fixture]
     a, b, role, radius, flow = columns(segments, "a", "b", "role", "radius", "flow")
     of_solve = np.flatnonzero((role != KEPT) & np.isfinite(flow))
     needed = nodes["pressure"].to_numpy().copy()
@@ -1115,7 +1142,7 @@ def test_the_law_holds_in_every_solved_piece_of_a_field(
     assert all(math.isfinite(root["solved_mmhg"]) for root in solved_roots)
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_the_description_says_how_the_blood_was_solved(
     fixture: str, with_blood: dict[str, Network], request: pytest.FixtureRequest
 ) -> None:
@@ -1125,7 +1152,10 @@ def test_the_description_says_how_the_blood_was_solved(
     cells, every root with what it was given and both its pressures, the share of
     arterial roots whose tree has less pressure than the solve needs, the share of
     venous roots that give blood, the largest imbalance and what was not solved. It
-    comes back from a JSON file as it is, and the shares are those of its roots."""
+    comes back from a JSON file as it is, and the shares are those of its roots. In
+    every field the solve needs more pressure than the tree has at some arterial root;
+    with stems drawn it can be at every one of them, as it is at the edge of the nerve
+    head."""
     nodes, segments, meta, _ = with_blood[fixture]
     said = meta["flow"]
     assert set(said) == FLOW_KEYS and said["solved"] is True
@@ -1148,7 +1178,7 @@ def test_the_description_says_how_the_blood_was_solved(
     assert len(arterial) + len(venous) == len(roots) and len(arterial) > 10 < len(venous)
     solved = [root for root in arterial if root["solved_mmhg"] is not None]
     below = sum(root["tree_mmhg"] < root["solved_mmhg"] for root in solved) / len(solved)
-    assert said["roots_below"] == pytest.approx(below, rel=1e-12) and 0 < below < 1
+    assert said["roots_below"] == pytest.approx(below, rel=1e-12) and 0 < below <= 1
 
     leaving, _ = balance(nodes, segments)
     out_of = leaving[[root["node"] for root in venous]]
@@ -1159,14 +1189,16 @@ def test_the_description_says_how_the_blood_was_solved(
     assert -out_of.sum() == pytest.approx(given, rel=1e-6)
 
 
+@pytest.mark.parametrize("fixture", SMALL_UNDER_BOTH_RULES)
 def test_the_measuring_functions_read_the_blood_of_a_field(
-    small_field_with_blood: Network,
+    fixture: str, with_blood: dict[str, Network]
 ) -> None:
     """The functions that measure flow on a network of the format read a field of the
-    package with its blood: blood is kept at the nodes of the solve, the roots of the
-    veins that give blood and the arterial roots with a solved piece are those of the
-    description, and the capillaries of every bed have a speed."""
-    nodes, segments, meta, layer_grid = small_field_with_blood
+    package with its blood, with stems and without: blood is kept at the nodes of the
+    solve, the roots of the veins that give blood and the arterial roots with a solved
+    piece are those of the description, and the capillaries of every bed have a
+    speed."""
+    nodes, segments, meta, layer_grid = with_blood[fixture]
     net = capillary_anatomy.network(nodes, segments, meta, layer_grid)
     kept = capillary_anatomy.flow_balance(net, tolerance=1e-7)
     assert kept["nodes"] > 5000 and kept["out_of_balance"] == 0
@@ -1184,6 +1216,90 @@ def test_the_measuring_functions_read_the_blood_of_a_field(
         assert beds.loc[label, "vessels"] > 100
         assert 0 < beds.loc[label, "speed_mm_s"] < 50
         assert beds.loc[label, "red_cell_speed_mm_s"] > beds.loc[label, "speed_mm_s"]
+
+
+@pytest.mark.parametrize("fixture", WITH_STEMS)
+def test_the_stems_of_a_field_are_solved_with_its_beds(
+    fixture: str, request: pytest.FixtureRequest, capillary_eye: Eye
+) -> None:
+    """In a field that is built with kept segments and stems, whatever the default, a
+    stem is drawn and is no kept segment: the solve takes it with the beds. The node
+    at which a stem leaves a kept segment is a root of the kind of both, arterial on
+    an artery and venous on a vein, and nearly all the blood that the field is given
+    enters at the feet of its arterial stems. Through every solved piece of a stem
+    runs what Poiseuille's law gives for its lumen, its length in space and the
+    haematocrit of the beds, between the pressures of the solve; with the haematocrit
+    of the vessels of the node table it would be more than a tenth less. A node of a
+    stem that is no node of a kept segment has the pressure of the solve and not that
+    of the tree at the row where it stands, and a piece of a stem carries what the beds
+    beyond it take, not the flow of its row of the node table."""
+    _, table = capillary_eye
+    nodes, segments, meta, _ = solved_on_a_copy(request.getfixturevalue(fixture))
+    assert meta["drawn"]["rule"] == "stems"
+    a, b, role, kind, radius, flow, on_row = columns(
+        segments, "a", "b", "role", "kind", "radius", "flow", "tree_segment"
+    )
+    pressure, at_row = columns(nodes, "pressure", "tree_node")
+    count = len(nodes)
+    stem, kept = role == STEM, role == KEPT
+    assert stem.sum() > 300 and np.isin(kind[stem], (ARTERY, VEIN)).all()
+    solved = stem & np.isfinite(flow)
+    assert solved.sum() > 0.95 * stem.sum()
+
+    # the foot of a stem is a root, of the kind of the stem and of the kept segment
+    on_stem, on_kept = ends_of(count, a, b, stem), ends_of(count, a, b, kept)
+    feet = np.flatnonzero(on_stem & on_kept)
+    of_roots = {root["node"]: root for root in meta["flow"]["roots"]}
+    assert len(feet) > 30 and set(feet.tolist()) <= set(of_roots)
+    for vessel in (ARTERY, VEIN):
+        of_stems = ends_of(count, a, b, stem & (kind == vessel))
+        of_kept = ends_of(count, a, b, kept & (kind == vessel))
+        here = feet[of_stems[feet]]
+        assert len(here) > 15 and of_kept[here].all()
+        assert all(of_roots[node]["vessel"] == vessel for node in here.tolist())
+    given = {
+        node: root["inflow_mm3_s"]
+        for node, root in of_roots.items()
+        if root["vessel"] == ARTERY
+    }
+    at_the_feet = sum(inflow for node, inflow in given.items() if on_stem[node])
+    assert at_the_feet > 0.9 * sum(given.values())
+
+    # the law, with the haematocrit of the beds and the pressures of the solve
+    needed = pressure.copy()
+    for node, root in of_roots.items():
+        if root["vessel"] == ARTERY:
+            needed[node] = np.nan if root["solved_mmhg"] is None else root["solved_mmhg"]
+    length = np.maximum(length_in_space(nodes, segments), SHORTEST_OF_THE_SOLVE)[solved]
+    fall = needed[a[solved]] - needed[b[solved]]
+    assert np.isfinite(fall).all()
+    by_the_law = conducts(radius[solved], length, OF_THE_BEDS) * fall
+    slack = (
+        1e-11
+        * conducts(radius[solved], length, OF_THE_BEDS)
+        * (np.abs(needed[a[solved]]) + np.abs(needed[b[solved]]))
+    )
+    assert (np.abs(flow[solved] - by_the_law) <= slack).all()
+    runs = np.abs(flow[solved]) > CARRIES_BLOOD
+    assert runs.sum() > 0.9 * solved.sum()
+    as_in_a_tree = conducts(radius[solved], length, OF_THE_TREES) * fall
+    assert (np.abs(as_in_a_tree[runs]) < 0.9 * np.abs(flow[solved][runs])).all()
+
+    # the pressure of the solve, where a tree has another at the same row
+    blood_flow = meta["flow"]["blood_flow_mm3_s"]
+    of_tree = pressures_of_the_trees(table, blood_flow)
+    stands = on_stem & ~on_kept & (at_row >= 0) & np.isfinite(pressure)
+    apart = np.abs(pressure[stands] - of_tree[at_row[stands]])
+    assert stands.sum() > 50 and np.median(apart) > 0.3 and (apart > 1e-9).mean() > 0.95
+    # and not the flow of the row on whose segment the piece lies
+    of_table = table["flow"].to_numpy()
+    root = (table["parent"].to_numpy() < 0) & (table["vtype"].to_numpy() == ARTERY)
+    of_row = of_table[on_row[solved]] * blood_flow / of_table[root].sum()
+    assert (np.abs(np.abs(flow[solved]) - of_row) > 1e-9 * of_row).mean() > 0.95
+    # while a kept piece of the same field carries the flow of its row
+    sign = np.where(kind[kept] == ARTERY, 1.0, -1.0)
+    carried = sign * of_table[on_row[kept]] * blood_flow / of_table[root].sum()
+    assert flow[kept].tolist() == pytest.approx(carried.tolist(), rel=1e-13)
 
 
 def test_the_blood_of_a_field_is_the_same_however_numpy_reports_and_changes_nothing(

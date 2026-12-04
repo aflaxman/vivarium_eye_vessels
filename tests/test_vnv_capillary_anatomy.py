@@ -4206,12 +4206,15 @@ def test_blood_is_kept_where_a_vessel_ends_and_only_in_the_field() -> None:
 
 
 def stemmed(
-    of_the_stem: Sequence[float] = (3.0, 1.0), of_the_artery: Sequence[float] = (5.0, 2.0)
+    of_the_stem: Sequence[float] = (3.0, 1.0),
+    of_the_artery: Sequence[float] = (5.0, 2.0),
+    of_the_vein: float = 3.0,
 ) -> Sketch:
     """A kept artery with a stem that hands its blood to the bed and ends: two parts
     through an arteriole at its middle and one through an arteriole at its tip. Two
     capillaries take them to a venule, and the venule to the tip of the stem of a kept
-    vein. The flows in units of 1e-6 mm^3/s."""
+    vein, which is labelled with ``of_the_vein`` parts. The flows in units of 1e-6
+    mm^3/s."""
     sketch = Sketch(side=1.0, margin=0.1)
     d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
     thin = {"radius": 0.006, "role": STEM}
@@ -4233,7 +4236,7 @@ def stemmed(
     sketch.vessel([(0.1, 0.0, bed), (0.2, 0.05, bed)], flow=1 * Q)
     sketch.vessel([(0.2, 0.05, bed), (0.3, 0.05, d)], role=VENULE, flow=3 * Q)
     # the veins are drawn from the side of their parents, and their blood runs the other way
-    sketch.drawn([(0.4, -0.2, d), (0.3, -0.1, d)], VEIN, 0.02, flow=-3 * Q)
+    sketch.drawn([(0.4, -0.2, d), (0.3, -0.1, d)], VEIN, 0.02, flow=-of_the_vein * Q)
     sketch.drawn([(0.3, -0.1, d), (0.3, 0.05, d)], VEIN, flow=-3 * Q, pathway=2, **thin)
     return sketch
 
@@ -4333,6 +4336,75 @@ def test_the_veins_are_delivered_the_blood_that_they_are_labelled_with() -> None
         )
         == 0
     )
+
+
+def test_a_stem_delivers_the_blood_of_the_beds_to_the_kept_vein_at_its_foot() -> None:
+    """With stems, the veins that are labelled with the flow of their tree are the kept
+    ones, and a stem is solved with the beds: what the beds deliver arrives at a kept
+    vein through the stem that stands on it, and is held against the label of the kept
+    vein there. The nodes of the stem itself, at which a solve keeps its blood whatever
+    the trees are labelled with, are not counted."""
+    delivered = ca.delivered_over_nominal(stemmed().network())
+    assert delivered.to_dict("records") == [
+        {
+            "x": 0.0,
+            "y": 0.0,
+            "nominal": pytest.approx(3 * Q),
+            "delivered": pytest.approx(3 * Q),
+            "ratio": pytest.approx(1.0),
+        }
+    ]
+    # a kept vein that is labelled with 4 parts where its stem brings 3
+    labelled_with_more = stemmed(of_the_vein=4.0).network()
+    more = ca.delivered_over_nominal(labelled_with_more)
+    assert more["nominal"].tolist() == pytest.approx([4 * Q])
+    assert more["ratio"].tolist() == pytest.approx([0.75])
+    # were the stem a kept segment, the blood would count where the venule arrives, at
+    # the tip of the stem, against what the stem itself carries: 3 parts for 3
+    as_kept = dataclasses.replace(
+        labelled_with_more,
+        role=np.where(labelled_with_more.role == STEM, KEPT, labelled_with_more.role),
+    )
+    assert ca.delivered_over_nominal(as_kept)["ratio"].tolist() == pytest.approx([1.0])
+
+
+def test_the_pressure_at_a_root_is_that_of_the_kept_segment_and_not_of_the_stem() -> None:
+    """A stem stands between a kept artery and the bed, and another between the bed
+    and a kept vein. The roots of the bed are the feet of the two stems, and the
+    pressures of the trees there are those of the kept segments; the nodes of the
+    stems carry what a solve of the beds found, which is more on the arterial side
+    and counts only for the highest pressure of a node."""
+    sketch = stemmed()
+    d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
+    for place, pressure in (
+        # the kept artery and the kept vein, as their trees have them
+        ((-0.3, 0.2, d), 50.0),
+        ((0.0, 0.2, d), 48.0),
+        ((0.3, 0.2, d), 46.0),
+        ((0.3, -0.1, d), 24.0),
+        ((0.4, -0.2, d), 22.0),
+        # the two stems and the bed, as a solve has them
+        ((0.0, 0.1, d), 66.0),
+        ((0.0, 0.0, d), 64.0),
+        ((0.1, 0.1, bed), 60.0),
+        ((0.1, 0.0, bed), 58.0),
+        ((0.2, 0.05, bed), 40.0),
+        ((0.3, 0.05, d), 30.0),
+    ):
+        sketch.node(*place, pressure=pressure)
+    net = sketch.network()
+    assert ca.pressures(net) == {
+        "arterial": 48.0,
+        "venous": 24.0,
+        "drop": 24.0,
+        "highest": 66.0,
+        "roots_below": None,
+    }
+    # were the stems kept segments, the roots would be their nodes on which the
+    # arterioles and the venule stand: two parts leave at 66 mmHg and one at 64
+    as_kept = dataclasses.replace(net, role=np.where(net.role == STEM, KEPT, net.role))
+    assert ca.pressures(as_kept)["arterial"] == pytest.approx((66 * 2 + 64) / 3)
+    assert ca.pressures(as_kept)["venous"] == 30.0
 
 
 def test_the_pressure_that_drives_the_beds_is_read_at_their_roots() -> None:

@@ -25,6 +25,8 @@ another numerical environment stands with the tests of a field
 (``test_retina_capillaries.py``).
 """
 
+import subprocess
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,7 @@ import pandas as pd
 import pytest
 from conftest import (
     FOVEA_FIELD,
+    PEAK_OF_A_PROCESS,
     SMALL_FIELD,
     TEMPORAL_FIELD,
     Eye,
@@ -483,6 +486,35 @@ def test_a_field_of_3_mm_is_built_in_a_minute_and_in_a_gigabyte_and_a_half(
     assert report["seconds"] < 60.0
     assert report["peak_bytes"] < 1.5e9
     tables_are_the_same(interchange.load(tmp_path / "fovea"), fovea_field.result)
+
+
+def most_held(status: str) -> int:
+    """The most memory that a process has held, in bytes, from the text of its
+    ``/proc/<id>/status``."""
+    (mark,) = (line for line in status.splitlines() if line.startswith("VmHWM:"))
+    return 1024 * int(mark.split()[1])
+
+
+@pytest.mark.skipif(
+    not Path("/proc/self/status").is_file(),
+    reason="this system does not keep the high-water mark of a process",
+)
+def test_the_memory_of_a_process_is_its_own_and_not_that_of_the_session() -> None:
+    """The memory of a field is read in a process that builds nothing else, and what
+    is read there is what that process held itself. A process that only reads its peak,
+    started by this one, reports a small part of what this one has held, although the
+    count of the system for a process (``resource.getrusage``) begins with what the
+    process that started it held: late in a session that has grown past the bound of
+    the test above, the memory of a field is still that of the field."""
+    session = most_held(Path("/proc/self/status").read_text(encoding="ascii"))
+    run = subprocess.run(
+        [sys.executable, "-c", PEAK_OF_A_PROCESS + "print(peak)"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert session > 100e6
+    assert 1e6 < int(run.stdout) < session / 2
 
 
 ###############################

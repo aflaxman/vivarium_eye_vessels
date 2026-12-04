@@ -31,11 +31,12 @@ Vivarium dependency:
 Further modules build the capillary beds of an eye and give its vessels their depth, one
 square field at a time: ``capillaries.network(state, nodes, centre, side)`` is the
 network of a field, its drawn vessels in depth and its four capillary beds between them,
-as the four parts of the exchange format. No command, no component and no model
-specification builds a field yet, so nothing in the package writes a network to a file
-or draws a capillary bed into an image. The blood of a network is solved where
-``flow=True`` asks for it: the flow and the speed of every piece and the pressure of
-every node, by a rule that the module states, with a flow that is conserved and uneven.
+as the four parts of the exchange format. One command builds fields, to measure them
+(``vnv_capillary_report``, :mod:`~vivarium_eye_vessels.vnv.capillary_report`); no
+component and no model specification builds one yet, and nothing in the package writes
+a network to a file. The blood of a network is solved where ``flow=True`` asks for it:
+the flow and the speed of every piece and the pressure of every node, by a rule that
+the module states, with a flow that is conserved and uneven.
 
 - :mod:`~vivarium_eye_vessels.retina.tissue` is randomness that is fixed in the tissue of
   an eye: hashes of the eye, of a use and of whole numbers that name something in the
@@ -76,6 +77,10 @@ every node, by a rule that the module states, with a flow that is conserved and 
   state and its node table and before any field: ``eye_plan(state, nodes)`` has the
   drawn table (what a network draws of the node table, by a rule), the terminals with
   their twigs, and for every terminal a pathway with its kind, its flow and its name.
+  The package has two rules, and the parameter ``stems`` of the beds says which a plan
+  takes: ``drawn_table`` (1, the default) keeps the wider segments of the node table
+  as they are and lets every thinner vessel that leaves one of them end in a short
+  stem, and ``every_row`` (0) draws every row.
 - :mod:`~vivarium_eye_vessels.retina.fields` is what the beds read of an eye in one box,
   made of the plan and of the layer model: ``drawn(plan, box, params)`` has the drawn
   vessels of the box in short pieces, with their depth, their crossings and their

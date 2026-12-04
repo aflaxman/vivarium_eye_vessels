@@ -53,10 +53,10 @@ tolerance; *not measured*. Beside it stands the number of single eyes outside th
 tolerance. A tolerance is that of ``TARGETS``, said for the mean of eight eyes.
 Standard deviations are between eyes (ddof = 1).
 
-**What a package cannot do, it says.** Where the flow of a network is not solved or the
-rule of kept segments and stems is not in the package, the rows that need them are left
-out and the summary says so; a place that a field does not hold (the window at 2 mm
-nasal in a field of 3 mm) is not measured there, and ``refused.json`` holds the reason.
+**What a network does not allow is not measured.** A place that a field does not hold
+(the window at 2 mm nasal in a field of 3 mm) is not measured there, nor a flow on a
+network of another maker that was given without one, and ``refused.json`` holds the
+reason.
 
 The directory that is written holds ``summary.md``; ``values.csv`` with every number
 of every network; ``rows.csv`` with the rows over the eyes of each field and table;
@@ -96,7 +96,6 @@ from vivarium_eye_vessels.retina import (
     network,
     plexus,
     whatever_numpy_reports,
-    wiring,
 )
 from vivarium_eye_vessels.retina.layers import LAYER_PARAMS, Layers
 from vivarium_eye_vessels.vnv import capillary_anatomy as ca
@@ -641,7 +640,7 @@ READ_OTHERWISE: dict[str, str] = {
     "F6": "As F4; by lumen the upper beds are the superficial and the intermediate one.",
     "F7": "The pressures that the solve needed are in the description of a network "
     "that the package solved; the measurement had them from its own solve. The highest "
-    "pressure of a node is not that of a root: a node of a drawn vessel carries the "
+    "pressure of a node is not that of a root: a node of a kept segment carries the "
     "pressure of its tree, and the highest of an arterial root stands beside.",
     "F8": "By venous root with the margin, as the measurement counted.",
     "H1": "The crossings are the same count. The length of the measurement (0.44 mm per "
@@ -1279,20 +1278,13 @@ def grown(seed: int) -> Eye:
     return state, network.vessel_network(state, seed)
 
 
-def can_draw_stems() -> bool:
-    """Whether the package has the rule of kept segments and stems (the parameter
-    ``stems`` = 1)."""
-    return callable(getattr(wiring, "drawn_table", None))
-
-
 @dataclass(frozen=True)
 class Built:
-    """One field of an eye as it was built: the network, the seconds that the build
-    took and whether its flow was solved."""
+    """One field of an eye as it was built: the network, and the seconds that the build
+    took."""
 
     net: ca.Network
     seconds: float
-    solved: bool
 
 
 def build(
@@ -1302,19 +1294,14 @@ def build(
     params: Mapping[str, Any] | None = None,
     layers: Layers | None = None,
 ) -> Built:
-    """Build one field of an eye as a network, with its flow where the package solves
-    one. ``params`` are overrides of the parameters of the beds."""
+    """Build one field of an eye as a network, with its flow. ``params`` are overrides
+    of the parameters of the beds."""
     state, table = eye
-    given = dict(params or {})
     start = time.perf_counter()
-    try:
-        made = capillaries.network(state, table, centre, side, given, layers, flow=True)
-        solved = True
-    except NotImplementedError:
-        start = time.perf_counter()
-        made = capillaries.network(state, table, centre, side, given, layers)
-        solved = False
-    return Built(ca.network(*made), time.perf_counter() - start, solved)
+    made = capillaries.network(
+        state, table, centre, side, dict(params or {}), layers, flow=True
+    )
+    return Built(ca.network(*made), time.perf_counter() - start)
 
 
 _IN_A_PROCESS = """
@@ -1673,8 +1660,8 @@ class Evaluation:
     allow, with the reason, by field, table and eye; ``of_another_maker`` the rows
     over the networks of another maker, by their field, and ``measured`` what the
     second measurement found on them; ``zone`` the zone of eyes that are not grown;
-    ``pictures`` the pictures by the names of their files; ``settings`` what was run,
-    and ``notes`` what the package could not do.
+    ``pictures`` the pictures by the names of their files; and ``settings`` what was
+    run.
     """
 
     values: pd.DataFrame = field(default_factory=pd.DataFrame)
@@ -1686,7 +1673,6 @@ class Evaluation:
     zone: dict[str, float] = field(default_factory=dict)
     pictures: dict[str, np.ndarray] = field(default_factory=dict)
     settings: dict[str, Any] = field(default_factory=dict)
-    notes: list[str] = field(default_factory=list)
 
 
 def _load() -> str:
@@ -1823,14 +1809,13 @@ def _one_field(
     and the row of its ``cost`` with its reach; and the network. ``alone`` asks for
     the build in a process of its own as well."""
     centre = named.centre_of(eye[0]["anat"])
-    params = {"stems": TABLES[rule]} if can_draw_stems() else {}
+    params = {"stems": TABLES[rule]}
     built = build(eye, centre, named.side, params, layers)
     found = measure(built.net, eye[1])
     cost: dict[str, Any] = {
         "nodes": built.net.node_count,
         "pieces": built.net.piece_count,
         "seconds": built.seconds,
-        "flow_solved": built.solved,
     }
     if reach_halo is not None:
         less = build(eye, centre, named.side, {**params, "halo": reach_halo}, layers)
@@ -1866,8 +1851,8 @@ def evaluate(
     report (:func:`write_report`).
 
     ``seeds`` are the eyes. Each is built as every field of ``fields`` under every
-    rule of ``tables`` that the package has, and the first ``far_eyes`` of them (all,
-    by default) as the ``far_fields`` under the first rule; the first eye also as
+    rule of ``tables``, and the first ``far_eyes`` of them (all, by default) as the
+    ``far_fields`` under the first rule; the first eye also as
     every far field that shows the cover of the deeper beds (C7), with a critical
     thickness two standard deviations above the mean (:func:`thick_layers`).
     ``networks`` is a directory with networks of another maker in the exchange
@@ -1892,26 +1877,15 @@ def evaluate(
         raise ValueError(
             f"The rules for what a network draws are {list(TABLES)}; got {list(tables)}."
         )
-    drawn = [name for name in tables if TABLES[name] == 0 or can_draw_stems()]
-    if not drawn:
-        raise ValueError(
-            "This package draws every row of the node table and has no other rule; got "
-            f"{list(tables)}."
-        )
+    rules = list(tables)
     output = None if output_directory is None else Path(output_directory)
     evaluation = Evaluation()
-    if len(drawn) < len(tables):
-        evaluation.notes.append(
-            "The rule of kept segments and stems is not in this package (the parameter "
-            "stems = 1 is refused): every table is of networks in which every row of the "
-            "node table is drawn."
-        )
     shows = {named.name: list(named.shows) for named in (*fields, *far_fields)}
     evaluation.settings = {
         "seeds": [int(seed) for seed in seeds],
         "fields": [named.name for named in fields],
         "far_fields": [named.name for named in far_fields],
-        "tables": drawn,
+        "tables": rules,
         "reach_halo": reach_halo,
         "package_version": network.package_version(),
         "load_at_the_start": _load(),
@@ -1927,12 +1901,12 @@ def evaluate(
     cost: list[dict[str, Any]] = []
     far_count = len(seeds) if far_eyes is None else far_eyes
     for number, seed in enumerate(int(seed) for seed in seeds):
-        chosen = [(named, rule, False) for rule in drawn for named in fields]
+        chosen = [(named, rule, False) for rule in rules for named in fields]
         if number < far_count:
-            chosen += [(named, drawn[0], False) for named in far_fields]
+            chosen += [(named, rules[0], False) for named in far_fields]
             if number == 0:
                 chosen += [
-                    (named, drawn[0], True) for named in far_fields if "C7" in named.shows
+                    (named, rules[0], True) for named in far_fields if "C7" in named.shows
                 ]
         eye: Eye | None = None
         plateau = math.nan
@@ -1942,9 +1916,9 @@ def evaluate(
             shown = shown and named in (*fields[:1], *far_fields[:1])
             made_with = {
                 "package_version": network.package_version(),
-                "stems": TABLES[rule] if can_draw_stems() else None,
+                "stems": TABLES[rule],
                 "reach_halo": None if thick else reach_halo,
-                "alone": memory and number == 0 and rule == drawn[0] and not thick,
+                "alone": memory and number == 0 and rule == rules[0] and not thick,
                 "pictures": sorted(PICTURES) if shown else [],
             }
             kept_as = f"eye {seed} {name} {rule}"
@@ -1997,11 +1971,6 @@ def evaluate(
             if thick and name not in shows:
                 shows[name] = ["C7"]
                 evaluation.settings["far_fields"].append(name)
-    if cost and not all(row["flow_solved"] for row in cost):
-        evaluation.notes.append(
-            "The flow of a network is not solved in this package (flow=True is refused): "
-            "the rows that read a flow, F1 to F9 and E5, are not measured."
-        )
     evaluation.reach_and_cost = pd.DataFrame(cost)
 
     more: dict[str, tuple[float, int]] = {}
@@ -2214,7 +2183,7 @@ def _reach_and_cost_lines(cost: pd.DataFrame, halo: float | None) -> list[str]:
     )
     lines += [
         "The seconds of a build are those of one call in the process of the report, "
-        "with the plan of the eye and, where it is solved, with the flow. The machine "
+        "with the plan of the eye and with the flow. The machine "
         f"was as busy as the load above says. Required on an idle machine: {required}.",
         "",
         "| field | table | builds | seconds, least | median | most | pieces, median |",
@@ -2271,7 +2240,6 @@ def summary_markdown(evaluation: Evaluation) -> str:
         f"- package version: {settings.get('package_version')}",
         f"- the machine had {settings.get('load_at_the_start')} at the start and "
         f"{settings.get('load_at_the_end')} at the end",
-        *(f"- {note}" for note in evaluation.notes),
         "",
         "## 1. The measuring functions on the networks of the pattern's own eyes",
         "",
@@ -2398,7 +2366,6 @@ def write_report(evaluation: Evaluation, output_directory: str | Path) -> Path:
     evaluation.reach_and_cost.to_csv(output / "reach_and_cost.csv", index=False)
     record = {
         **evaluation.settings,
-        "notes": evaluation.notes,
         "zone_of_eyes_not_grown": evaluation.zone,
         "second_measurement": evaluation.measured,
         "caveat": CAVEAT,

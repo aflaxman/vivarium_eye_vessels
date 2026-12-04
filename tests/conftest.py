@@ -40,8 +40,8 @@ under the rule that is not in force, so that a test can hold what must not hang 
 rule under both of them.
 
 ``field_in_a_process`` builds a field of an eye in a process of its own, for the tests
-that ask what a fresh process makes of it, how long it takes, or what another setting
-of the numerical library does to it.
+that ask what a fresh process makes of it, how long it takes and how much memory, or
+what another setting of the numerical library does to it.
 """
 
 import json
@@ -76,13 +76,32 @@ os.environ.update(DRAW_TO_MEMORY)
 
 Eye = tuple[dict[str, Any], pd.DataFrame]
 
+# How a process reads the most memory that it has held, in bytes, into ``peak``. Where
+# the system keeps it, that is the high-water mark of the process itself (``VmHWM`` of
+# ``/proc/self/status``). What ``resource.getrusage`` counts begins before the program
+# of a process is loaded, so it is never less than the most that the process which
+# started it has held: late in a test session, the memory of the session and not that
+# of the field.
+PEAK_OF_A_PROCESS = """
+import resource, sys
+peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+peak *= 1 if sys.platform == "darwin" else 1024
+try:
+    with open("/proc/self/status") as status:
+        marks = [line for line in status if line.startswith("VmHWM:")]
+    peak = 1024 * int(marks[0].split()[1])
+except (OSError, IndexError, ValueError):
+    pass
+"""
+
 # What a process of its own runs to build one field of a pickled eye and to save it as
 # the four files of a network. It is given where the package and the tests lie, the file
 # of the eye, the centre and the side of the field, the beginning of the names of the
 # files and overrides of the parameters of the beds, and prints what it took and where
 # numpy computes as the reference of the capillary beds was made.
-FIELD_IN_A_PROCESS = """
-import json, pickle, resource, sys, time
+FIELD_IN_A_PROCESS = (
+    """
+import json, pickle, sys, time
 sys.path[:0] = sys.argv[1:3]
 from reference import sources
 from vivarium_eye_vessels.retina import capillaries, interchange
@@ -93,11 +112,13 @@ start = time.perf_counter()
 made = capillaries.network(state, table, centre, side, json.loads(sys.argv[8]))
 seconds = time.perf_counter() - start
 interchange.save(sys.argv[7], *made)
-peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-peak *= 1 if sys.platform == "darwin" else 1024
+"""
+    + PEAK_OF_A_PROCESS
+    + """
 told = {"seconds": seconds, "peak_bytes": peak, "environment": sources.environment()}
 print(json.dumps(told))
 """
+)
 
 
 def field_in_a_process(
@@ -112,8 +133,8 @@ def field_in_a_process(
     as the four files of a network. ``params`` are overrides of the parameters of the
     beds, the defaults without them; ``environment`` is set for that process beside
     what this one has. Given: what the process reports of itself: ``seconds`` for the
-    build, ``peak_bytes``, the most memory that it held (``resource.getrusage``), and
-    ``environment``, the mark of how its numpy computes
+    build, ``peak_bytes``, the most memory that it held itself (``PEAK_OF_A_PROCESS``),
+    and ``environment``, the mark of how its numpy computes
     (``reference.sources.environment``)."""
     package = Path(os.path.abspath(vivarium_eye_vessels.__file__)).parents[1]
     tests = Path(os.path.abspath(__file__)).parent

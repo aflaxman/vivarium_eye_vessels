@@ -2016,7 +2016,7 @@ def in_situ_summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     picture shows, the widening by the rule of Mo et al. (width between the steepest
     points of the enlarged picture, less the lumen) and the brightness. ``as_mo_2016``:
     mean, SD and slope against the lumen of that widening for the lumens of the study
-    (3.6 to 38.7 um), given for at least 20 vessels; ``as_mo_2016_with_his_lumens``: the
+    (3.6 to 38.7 um), given for at least 20 vessels; ``as_mo_2016_with_mo_lumens``: the
     same with the vessels weighted so that their lumens are distributed as in the study
     (a gamma distribution of its mean and SD). Then the widening of the lumens from 14 um
     and of those below, and the brightness of capillary ridges (lumens under 9 um) by
@@ -2081,7 +2081,7 @@ def in_situ_summary(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         var_l = float(np.sum(weight * (found - mean_l) ** 2))
         var_w = float(np.sum(weight * (wd - mean_w) ** 2))
         cov = float(np.sum(weight * (found - mean_l) * (wd - mean_w)))
-        out["as_mo_2016_with_his_lumens"] = {
+        out["as_mo_2016_with_mo_lumens"] = {
             "effective_n": float(1.0 / np.sum(weight**2)),
             "lumen_mean_um": mean_l,
             "lumen_sd_um": float(np.sqrt(var_l)),

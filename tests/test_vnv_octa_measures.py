@@ -2384,7 +2384,7 @@ def test_the_widening_in_the_rendered_eye_is_summed_up_as_the_study_did() -> Non
     assert as_found["widening_mean_um"] == pytest.approx(7.0 - 0.1 * (21.15 - 14.2), abs=0.1)
     assert as_found["correlation_of_widening_with_lumen"] < -0.8
     # weighted to the lumens of the study, whose mean is 14.2 um, the widening is the 7 um
-    weighted = summary["as_mo_2016_with_his_lumens"]
+    weighted = summary["as_mo_2016_with_mo_lumens"]
     assert weighted["lumen_mean_um"] == pytest.approx(14.2, abs=0.5)
     assert weighted["lumen_sd_um"] == pytest.approx(6.3, abs=0.5)
     assert weighted["widening_mean_um"] == pytest.approx(7.0, abs=0.1)

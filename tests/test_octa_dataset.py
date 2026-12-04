@@ -15,10 +15,9 @@ What is held:
 - the tree of a run, that a second run writes nothing, and that two commands with eyes
   of their own and a closing step give the files of one run, byte for byte but for the
   seconds of ``times/``;
-- that every scan is rendered with the settings that the labels have no step for at
-  the values at which their steps do nothing, and that rows, ``run.json`` and README
-  say so; and that a data set whose labels refuse nothing holds every scan as it was
-  drawn, with what moved in it;
+- that every scan is rendered as the randomiser drew it, that rows, ``run.json`` and
+  ``dataset.json`` name no setting that was left out of a scan, and that the row of a
+  scan holds what moved in it;
 - the folders in the layout of the evaluation harness, with whole eyes on either side
   of the cut that the harness makes;
 - that no real picture is read and that Vivarium is not loaded;
@@ -309,7 +308,7 @@ def test_a_run_writes_the_tree_of_a_data_set(two_eyes: Path) -> None:
             assert picture_of(two_eyes / place).shape == (100, 100), place
     for scan in ids:
         with np.load(two_eyes / "labels" / f"{scan}.npz") as arrays:
-            assert len(arrays.files) == 35
+            assert len(arrays.files) == 50
             assert {arrays[name].shape for name in arrays.files} == {(100, 100)}, scan
     # four scans are too few for a folder of the harness, and the data set says so
     said = read_json(two_eyes / "dataset.json")
@@ -438,61 +437,48 @@ def test_a_run_that_was_stopped_is_taken_up_again(
     assert all(last in place or "/" not in place for place in rewritten), rewritten
 
 
-def test_every_scan_is_rendered_without_the_settings_that_have_no_step(
-    two_eyes: Path,
-) -> None:
-    """While the labels refuse a setting of a scan, a data set holds every scan with
-    that setting at the value at which its step does nothing: the scans were drawn
-    with motion, which the acquisition takes, and none has it. The rows name the
-    settings, as run.json does, and the README says what the data set is for. Every
-    other setting of a row is the one that the randomiser drew for the seed of the
-    scan."""
+def test_every_scan_is_rendered_with_every_setting_that_was_drawn(two_eyes: Path) -> None:
+    """The acquisition takes every scan that the randomiser draws, with its motion, and
+    the labels follow it: a data set holds every scan as it was drawn. Every setting
+    of a row is the one that the randomiser drew for the seed of the scan. The entry
+    of ``run.json`` and of ``dataset.json`` and the column of the rows that name the
+    settings which were left out of a scan are parts of the format, and are empty; the
+    README of such a data set does not say that it is none of the instrument."""
     scans = pd.read_parquet(two_eyes / "scans.parquet")
     settings = read_json(two_eyes / "run.json")["settings"]
-    off = settings["settings_not_rendered"]
 
-    assert off == dataset._settings_without_a_step() == {"blinks": 0, "motion": 0.0}
-    assert list(scans["settings_not_rendered"]) == ["blinks,motion"] * len(scans)
+    assert settings["settings_not_rendered"] == {}
+    assert read_json(two_eyes / "dataset.json")["settings_not_rendered"] == {}
+    assert list(scans["settings_not_rendered"]) == [""] * len(scans)
     for _, row in scans.iterrows():
         drawn = randomise.draw(SMALL_DEVICE, int(row["seed"]))
-        assert drawn.motion > 0 and row["motion"] == 0.0 and row["blinks"] == 0
+        assert drawn.motion > 0
         for field in dataclasses.fields(drawn):
-            if field.name not in off:
-                assert row[field.name] == getattr(drawn, field.name), field.name
-    head = sentences((two_eyes / "README.md").read_text(encoding="utf-8").split("\n## ")[0])
-    assert "**This is not a data set of the instrument.**" in head
-    assert "The labels have no step yet for 2 settings of a scan: `blinks` and" in head
-    assert "They would not follow what these do to a picture, so every scan was" in head
-    assert "(`blinks` 0, `motion` 0.0)" in head and "`settings_not_rendered`" in head
+            assert row[field.name] == getattr(drawn, field.name), field.name
+    readme = sentences((two_eyes / "README.md").read_text(encoding="utf-8"))
+    assert "not a data set of the instrument" not in readme and "no step yet" not in readme
     described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
     assert (
-        "Empty where every setting was rendered."
-        in described["settings_not_rendered"].meaning
+        "Empty where every setting was rendered" in described["settings_not_rendered"].meaning
     )
-    # nothing moved in a scan of such a data set, and its row says so
-    for column in ("events", "strips", "blink_bands"):
-        assert set(scans[column]) <= {"[[], []]", "[]"}, column
-    assert not scans["limited"].any()
+    assert not hasattr(dataset, "_settings_without_a_step")
 
 
-def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
-    networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    """The acquisition takes a scan with its motion and its blinks, and the record of
-    its shot says what moved. A data set leaves both out of a scan for as long as the
-    labels refuse the shot. Labels that refuse nothing stand in here for labels that
-    follow a displaced B-scan: the rule of the data set then does nothing. Every scan
-    is rendered as it was drawn, no row and no run.json names a setting that was not
-    rendered, and the README does not say that this is no data set of the instrument.
+def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path) -> None:
+    """The acquisition takes a scan with its motion and its blinks, the record of its
+    shot says what moved, and the labels follow it. Every scan is rendered as it was
+    drawn, no row and no run.json names a setting that was not rendered, and the
+    README does not say that this is no data set of the instrument.
 
-    The row of a scan then holds what the record of its shot holds of its motion: the
+    The row of a scan holds what the record of its shot holds of its motion: the
     events and the blinks of every volume, the strips, and the number of A-scans
     whose shift the reach of the scan cut. They are in the frame of the eye, also for
     an eye whose pictures are written flipped: its row is the record of its shot,
     and its picture the picture of that shot flipped left to right. The device of
     this run moves many times as much as its preset and every scan has a blink, so
-    that the four scans hold everything that a record can."""
-    monkeypatch.setattr(labels, "_WITHOUT_A_STEP", {})
+    that the four scans hold everything that a record can. The labels of such a scan
+    say where it moved: the maps of its record are among the arrays of its label
+    file, flipped as its pictures are."""
     restless = {
         "event_rate": 3.0,
         "strip_rate": [2.0, 2.0],
@@ -509,7 +495,7 @@ def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
 
     dataset.check_dictionary(out)
     settings = read_json(out / "run.json")["settings"]
-    assert dataset._settings_without_a_step() == {} == settings["settings_not_rendered"]
+    assert settings["settings_not_rendered"] == {}
     assert read_json(out / "dataset.json")["settings_not_rendered"] == {}
     readme = sentences((out / "README.md").read_text(encoding="utf-8"))
     assert "not a data set of the instrument" not in readme and "no step yet" not in readme
@@ -521,6 +507,7 @@ def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
     randomiser = randomise.parameters(params["randomise"])
     kinds: set[str] = set()
     events, bands, strips = [0, 0], [0, 0], [0, 0]
+    furthest_um = 0.0
     for _, row in scans.iterrows():
         seed = int(row["seed"])
         drawn = randomise.draw(device, seed, params=randomiser)
@@ -546,12 +533,19 @@ def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
             in_file = picture_of(out / "images" / slab / f"{row['id']}.png")
             of_shot = shot.images[slab][:, ::-1] if row["mirrored"] else shot.images[slab]
             assert np.array_equal(in_file, of_shot), (row["id"], slab)
-        # the scan is another than the same scan at rest, which is what a data set
-        # holds while the labels refuse its motion
+        # the scan is another than the same scan at rest
         at_rest = acquire.acquire(
             made, seed, dataclasses.replace(drawn, motion=0.0, blinks=0), ["superficial"]
         )
         assert not np.array_equal(at_rest.images["superficial"], shot.images["superficial"])
+        # and its labels say where it moved, in the frame in which it is written
+        with np.load(out / "labels" / f"{row['id']}.npz") as arrays:
+            in_file = {name: arrays[name] for name in ("blink", "displacement_um")}
+        for name, array in in_file.items():
+            of_record = record[name][:, ::-1] if row["mirrored"] else record[name]
+            assert np.array_equal(array, of_record), (row["id"], name)
+        assert in_file["blink"].any()
+        furthest_um = max(furthest_um, float(in_file["displacement_um"].max()))
         for volume, of_volume in enumerate(as_written["events"]):
             events[volume] += len(of_volume)
             kinds |= {event["kind"] for event in of_volume}
@@ -570,7 +564,7 @@ def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
     # displacement the reach of the scan cut, in a row of an eye that is written
     # flipped as in one that is written as it is
     assert min(events) >= 4 and kinds == {"bright", "dark", "none"}
-    assert min(strips) >= 2 and bands == [4, 0]
+    assert min(strips) >= 2 and bands == [4, 0] and furthest_um > 40.0
     cut = scans["limited"] > 0
     assert cut[scans["mirrored"]].any() and cut[~scans["mirrored"]].any()
     described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
@@ -896,7 +890,8 @@ def test_the_codes_and_units_of_the_dictionary_are_those_of_the_files(
     """What the data dictionary says of the values of a file is read from its sentences
     and held against the files: the bytes of a truth value in a label file, the grey
     levels of a label as a picture and in a folder of the harness, the codes of a kind,
-    and the shares, which lie between 0 and 1."""
+    the shares and the gains, which lie between 0 and 1, the reflectance in decades,
+    and the lengths in um."""
     dictionary = (harness_set / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
     text = sentences(dictionary)
     rows = {
@@ -925,13 +920,19 @@ def test_the_codes_and_units_of_the_dictionary_are_those_of_the_files(
             values = arrays[name]
             if unit == "True or False":
                 assert set(np.unique(values)) <= {0, 1}, name
-            elif unit.startswith("share"):
+            elif unit.startswith(("share", "0 to 1", "a gain")):
                 assert values.min() >= 0.0 and values.max() <= 1.0, name
             elif unit.startswith("1 artery"):
                 codes = {int(code) for code in re.findall(r"\b(\d) \w", unit)}
                 assert codes == {0, 1, 2, 3} and set(np.unique(values)) <= codes, name
+            elif unit.startswith("decades"):
+                assert (
+                    name == "reflectance_log10" and -2.0 < values.min() <= values.max() < 0.5
+                )
             else:
                 assert unit == "um" and values.min() >= 0.0, name
+        of_the_scan = ("bright_lines", "dark_lines", "displacement_um", "doubling_um")
+        assert [rows[name][1][:6] for name in of_the_scan] == ["0 to 1", "a gain", "um", "um"]
         widest = float(arrays["calibre"].max())
     # the calibre of a pixel is a lumen diameter in um: of the vein, or of the artery
     # where the field of the scan does not hold the vein
@@ -1346,7 +1347,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         "Every label is drawn from the vessels of the model, and none is read from a picture"
         in of_labels
     )
-    assert "`labels/<id>.npz` holds 35 to 41 arrays for a scan" in of_labels
+    assert "`labels/<id>.npz` holds 50 to 59 arrays for a scan" in of_labels
     assert "`lumen_artery`, `lumen_vein` and `centreline_kind` go by the kind" in of_labels
     for policy, record in labels.POLICIES.items():
         assert f"- `{policy}` (slab `{record.slab}`, tag `{record.tag}`): {{" in of_labels
@@ -1788,8 +1789,8 @@ def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
 
 def test_the_scene_of_an_eye_is_the_scene_of_a_run(two_eyes: Path, networks: Path) -> None:
     """``scene_of`` gives the scene that a run builds for an eye, a field and a preset:
-    its centre is that of the row, and the scan of the seed of the row, taken with the
-    settings that a run renders, is the picture of the data set."""
+    its centre is that of the row, and the scan of the seed of the row, as the
+    randomiser draws it, is the picture of the data set."""
     row = read_json(two_eyes / "scans" / f"{scan_ids([1], 2)[1]}.json")
 
     made, described = dataset.scene_of(1, "fovea", SMALL_DEVICE, networks=networks)
@@ -1802,8 +1803,7 @@ def test_the_scene_of_an_eye_is_the_scene_of_a_run(two_eyes: Path, networks: Pat
         name: row[name] for name in counted
     }
     drawn = randomise.draw(SMALL_DEVICE, int(row["seed"]))
-    rendered = dataclasses.replace(drawn, **dataset._settings_without_a_step())
-    shot = acquire.acquire(made, int(row["seed"]), rendered)
+    shot = acquire.acquire(made, int(row["seed"]), drawn)
     for slab in SLABS:
         in_file = picture_of(two_eyes / "images" / slab / f"{row['id']}.png")
         assert np.array_equal(shot.images[slab], in_file), slab
@@ -2128,7 +2128,7 @@ def test_networks_of_before_the_format_give_a_data_set_without_policy_labels(
     dataset.check_dictionary(out)
     scan = scan_ids([1], 1)[0]
     with np.load(out / "labels" / f"{scan}.npz") as arrays:
-        assert len(arrays.files) == 30 and not [name for name in arrays if "policy" in name]
+        assert len(arrays.files) == 45 and not [name for name in arrays if "policy" in name]
         assert arrays["visible_deep"].sum() > 1000
     assert not (out / "harness").exists()
     said = read_json(out / "dataset.json")

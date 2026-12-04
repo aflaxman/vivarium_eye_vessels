@@ -97,14 +97,11 @@ share; anything else under the directory is something else's, and the closing st
 names it in a note. Files of a scan without a row are refused: a run that was stopped
 leaves them, and the command that began the data set writes them again.
 
-**While the labels have no step for a setting.** The acquisition takes every scan
-that the randomiser draws. The labels refuse a shot that they cannot follow: that of
-a scan with motion or with a blink, for as long as they do not follow a displaced
-B-scan. A data set holds no scan without its labels, so until the labels have every
-step, a run renders every scan with each such setting at the value at which its step
-does nothing, and says so: in ``run.json``, in the row of every scan
-(``settings_not_rendered``) and in the README. A data set that is made so is for
-building and testing the command. It is not a data set of the instrument.
+**Every setting of a scan is rendered.** A scan is rendered as the randomiser draws
+it, with its motion and its blinks: the acquisition takes every scan, and the labels
+follow it through displaced B-scans, strips, dark lines, blinks and shadows.
+``settings_not_rendered``, in ``run.json``, in ``dataset.json`` and in the row of
+every scan, names the settings that a run left out of a scan, and is empty.
 
 **What is refused.** What is wrong with the arguments is a ``ValueError`` that names
 the entry, raised before anything is read, grown or written; the command makes a usage
@@ -455,8 +452,9 @@ _COUNTS_OF_SCENE = (
         "segments_over_15um",
         _WHOLE,
         "count",
-        "Of those, pieces that are longer than 15 um in space: a centre line through "
-        "such a piece does not follow a B-scan that is displaced.",
+        "Of those, pieces that are longer than 15 um in space: a label takes the "
+        "slab of a piece from the depth cells at its middle, which a longer piece "
+        "leaves along its course.",
     ),
     Column(
         "segments_without_speed",
@@ -555,10 +553,10 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "settings_not_rendered",
                 _TEXT,
                 "",
-                "The settings of the scan that were drawn and not rendered, because "
-                "the labels have no step for them yet: their names with commas "
-                "between. Each stands in its column at the value at which its step "
-                "does nothing. Empty where every setting was rendered.",
+                "The settings of the scan that were drawn and not rendered: their "
+                "names with commas between, each of which would stand in its column at "
+                "the value at which its step does nothing. Empty where every setting "
+                "was rendered, as it is in every scan of this version of the format.",
             ),
             Column(
                 "events",
@@ -1183,9 +1181,8 @@ class _Run:
     its digest. ``devices`` are the presets as they are used, by their names in the
     order of ``PRESETS``; ``slabs`` the slabs that are rendered of each and
     ``policies`` the policies whose labels are made for each. ``fields`` are the
-    fields of view, ``randomiser`` the numbers of the randomiser, ``not_rendered`` the
-    settings of a scan that are replaced, each with its value, and ``of_the_eye`` the
-    sections of the params that are for the eye and its networks.
+    fields of view, ``randomiser`` the numbers of the randomiser, and ``of_the_eye``
+    the sections of the params that are for the eye and its networks.
     """
 
     settings: dict[str, Any]
@@ -1195,7 +1192,6 @@ class _Run:
     policies: dict[str, dict[str, labels.Policy]]
     fields: tuple[_Field, ...]
     randomiser: dict[str, Any]
-    not_rendered: dict[str, float | int]
     of_the_eye: dict[str, dict[str, Any]]
 
     @property
@@ -1205,18 +1201,6 @@ class _Run:
     @property
     def digits(self) -> int:
         return int(self.settings["eye_digits"])
-
-
-def _settings_without_a_step() -> dict[str, float | int]:
-    """The settings of a scan that a data set cannot hold yet, each with the value at
-    which its step does nothing: those that the labels of a shot cannot follow, by
-    the table in which the labels hold them. The acquisition takes every setting. A
-    run renders every scan with these values in their place and says so. When the
-    labels refuse no setting, this function and the rule go."""
-    off: dict[str, float | int] = {
-        name: value for name, (value, _) in labels._WITHOUT_A_STEP.items()
-    }
-    return dict(sorted(off.items()))
 
 
 def _names(given: Any, what: str, known: Sequence[str]) -> list[str]:
@@ -1713,7 +1697,6 @@ def _run(
         )
 
     recorded = network.package_version()
-    not_rendered = _settings_without_a_step()
     plain_devices = {}
     for name, device in devices.items():
         of_device = _plain(dataclasses.asdict(device))
@@ -1750,7 +1733,7 @@ def _run(
             },
         },
         "randomise": _plain(randomiser),
-        "settings_not_rendered": _plain(not_rendered),
+        "settings_not_rendered": {},
         "params": _plain({name: section for name, section in sections.items() if section}),
         "eye_digits": digits,
     }
@@ -1762,7 +1745,6 @@ def _run(
         policies=of_policies,
         fields=of_fields,
         randomiser=randomiser,
-        not_rendered=not_rendered,
         of_the_eye={name: sections[name] for name in _OF_THE_EYE},
     )
 
@@ -2385,7 +2367,7 @@ def _row(
         "fixation_y_mm": made.fixation_mm[1],
         "mirrored": left,
         **record["acquisition"],
-        "settings_not_rendered": ",".join(run.not_rendered),
+        "settings_not_rendered": "",
         "events": _text([volume["events"] for volume in record["volumes"]]),
         "strips": _text(record["strips"]),
         "blink_bands": _text([volume["blinks"] for volume in record["volumes"]]),
@@ -2437,9 +2419,8 @@ def _write_scan(
     drawn = randomise.draw(
         device, scan_seed, settings["amount"], settings["population"], params=run.randomiser
     )
-    rendered = dataclasses.replace(drawn, **run.not_rendered)
     try:
-        shot = acquire.acquire(made.scene, scan_seed, rendered, list(run.slabs[device.name]))
+        shot = acquire.acquire(made.scene, scan_seed, drawn, list(run.slabs[device.name]))
         scanned = time.perf_counter()
         arrays = labels.labels(
             made.scene,
@@ -3509,10 +3490,9 @@ def _depth_of(cut: Sequence[Any]) -> str:
 
 
 def _about(closed: _Closed) -> list[str]:
-    """The head of a README: what the data set is, in one paragraph, and what it is not
-    while the labels do not follow every setting of a scan."""
+    """The head of a README: what the data set is, in one paragraph."""
     settings = closed.settings
-    lines = [
+    return [
         "# Simulated OCTA pictures with labels",
         "",
         *_wrapped(
@@ -3526,28 +3506,6 @@ def _about(closed: _Closed) -> list[str]:
         ),
         "",
     ]
-    off = settings["settings_not_rendered"]
-    if off:
-        lines += [
-            *_wrapped(
-                "**This is not a data set of the instrument.** The labels have no "
-                f"step yet for {_counted(len(off), 'setting')} of a scan: "
-                f"{_joined(list(off))}. They would not follow what "
-                + ("it does" if len(off) == 1 else "these do")
-                + " to a picture, so every scan was drawn with "
-                + ("it" if len(off) == 1 else "them")
-                + " and rendered with "
-                + ("it" if len(off) == 1 else "each")
-                + " at the value at which its step does nothing ("
-                + ", ".join(f"`{name}` {value!r}" for name, value in off.items())
-                + "). The columns of these settings hold those values, and every row "
-                "names the settings in `settings_not_rendered`, as `run.json` does. A "
-                "data set that is made so is for building and testing the command "
-                "that writes it."
-            ),
-            "",
-        ]
-    return lines
 
 
 def _what_the_pictures_are(closed: _Closed) -> list[str]:
@@ -3817,8 +3775,12 @@ def _of_the_labels(closed: _Closed) -> list[str]:
             + (f"{counts[0]}" if len(counts) == 1 else f"{counts[0]} to {counts[-1]}")
             + " arrays for a scan, on the grid of its pictures: how much of a pixel "
             "lies over lumen, by slab, by kind of vessel and by bed; centre lines; the "
-            "avascular zone; what a picture is expected to show; and the labels of the "
-            "policies below. `labels.json` and `DATA_DICTIONARY.md` define each."
+            "avascular zone; what a picture is expected to show; where the scan left "
+            "its marks (the copies of the vessels above a slab, bright and dark lines, "
+            "blinks, displaced B-scans and the reflectance); and the labels of the "
+            "policies below. Every label follows its scan: it lies where the picture "
+            "has what it marks, also in a B-scan that the movement of the eye "
+            "displaced. `labels.json` and `DATA_DICTIONARY.md` define each."
         ),
         "",
         *_wrapped(

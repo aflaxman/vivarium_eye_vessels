@@ -3,45 +3,80 @@
 A picture of the instrument comes with its truth. ``labels(scene, shot)`` gives, for one
 scan of a scene (:mod:`~vivarium_eye_vessels.octa.acquire`), a dictionary of arrays on
 the grid of the exported picture: where the lumens of the network lie, where their axes
-run, where the avascular zone is, what of all that the picture is expected to show, and
-what the graders of a public label set would have marked.
+run, where the avascular zone is, how much of all that the scan can show, what the
+graders of a public label set would have marked, and where the scan left its marks.
 
-    shot = acquire(scene, seed, Acquisition(motion=0.0))
+    shot = acquire(scene, seed)
     made = labels(scene, shot)
     made["lumen_superficial"]           # share of every pixel over lumen in the slab
     made["centreline_deep"]             # lumen diameter on lines one pixel wide, um
-    made["visible_superficial"]         # what a grader of the picture would draw
+    made["visible_superficial"]         # the most that the scan can show of the slab
     made["policy_thin"]                 # the label of one public set, by its record
+    made["displacement_um"]             # how far every A-scan read from its place
     labels(scene, shot, fine=True)["lumen_all_fine"]         # four times finer
     LABELS["visible_<slab>"]["definition"]
 
 **The principle.** A label is drawn from the truth of the simulation and never detected
 in the picture. The exact labels are geometry: the lumens and the axes of the network,
-with the occupancy and the slab bounds that the picture was made with. ``visible`` is
-the truth less what this scan cannot show: it compares the value that the picture is
-expected to have at a place, which is a function of the network, the scene and the
-settings of the scan and never of the noise that was drawn, with the level below which
-a picture hides a vessel. A policy label is the truth, chosen and drawn as the graders
-of one public label set choose and draw. Its rule may read the expected picture value,
-the level of a place and, where it says so, the mean and the spread of the grey of the
-picture, to choose among true vessels and to give a stroke its width; it marks no pixel
-that no true vessel explains. A rule that reads a picture and nothing else is no label
-of this module.
+with the occupancy and the slab bounds that the picture was made with, where the scan
+read them. ``visible`` is the truth less what this scan cannot show: it compares the
+value that the picture is expected to have at a place, which is a function of the
+network, the scene, the settings of the scan and its record and never of the noise that
+was drawn, with the level below which a picture hides a vessel. A policy label is the
+truth, chosen and drawn as the graders of one public label set choose and draw. Its
+rule may read the expected picture value, the level of a place and, where it says so,
+the mean and the spread of the grey of the picture, to choose among true vessels and to
+give a stroke its width; it marks no pixel that no true vessel explains. A rule that
+reads a picture and nothing else is no label of this module. The labels of where the
+scan left its marks are the maps of its record.
 
 **Grids.** A label is first a map on the fine grid of the field, four fine pixels to an
-A-scan in each axis, in the frame of the eye. A share (``float32``, 0 to 1) is reduced
-to the picture by the mean of the sixteen fine pixels of each A-scan, and a truth value
-is that mean at or above one half; where a preset exports another number of pixels than
-it has A-scans, the reduced map is resampled bilinearly. With ``fine=True`` such a label
-is returned on the fine grid as well, under ``<name>_fine``. A line, a stroke and a
-calibre are drawn on the grid of the picture itself: each piece of the network between
-its two ends, by :func:`~vivarium_eye_vessels.octa.raster.lines` and
+A-scan in each axis. A share (``float32``, 0 to 1) is reduced to the picture by the
+mean of the sixteen fine pixels of each A-scan, and a truth value is that mean at or
+above one half; where a preset exports another number of pixels than it has A-scans,
+the reduced map is resampled bilinearly. With ``fine=True`` such a label is returned on
+the fine grid as well, under ``<name>_fine``. A line, a stroke and a calibre are drawn
+on the grid of the picture itself: each piece of the network between its two ends, by
+:func:`~vivarium_eye_vessels.octa.raster.lines` and
 :func:`~vivarium_eye_vessels.octa.raster.strokes`. Lines are thinned to one pixel once
 all pieces are drawn (``skimage.morphology.skeletonize`` with the method "lee", which
 keeps the free end of a line that runs along a diagonal); where several vessels cross
 in one place, a thinning that breaks no line can leave a block of two by two pixels.
-These labels, the kinds and the policy labels have no fine form. Row 0 of a label is
-the superior edge and column 0 has the smallest x, as in the picture.
+These labels, the kinds, the policy labels and the maps of the record have no fine
+form. Row 0 of a label is the superior edge and column 0 has the smallest x, as in the
+picture.
+
+**Through the scan.** A label lies where the picture has what it marks. An A-scan that
+the movement of the eye displaced read the eye beside its own place: with the shift
+(sx, sy) that the record of the shot holds for it (``shift_px`` of each volume, whole
+fine pixels) it read sx fine columns to the right of its place and sy fine rows above
+it, and so does each of its sixteen fine pixels in a label. The B-scans of the first
+volume are the rows of a picture and those of the second its columns; a strip of the
+merged picture displaces both alike. What an A-scan read there is what the picture was
+made of: the lumens at the displaced place, in the depth cells that the slab has at the
+A-scan where it stands in the picture. The bounds of a slab do not follow a displaced
+B-scan, in the labels as in the acquisition; the software of a device finds the layers
+in the B-scan as it was taken.
+
+- A share of a device with two volumes is the mean of the two maps, each as its volume
+  read it. The zone of a slab is grown through the tissue that this mean leaves free,
+  and the inside of an outline is what one half of the volumes or more have inside.
+- A line, a stroke and a calibre do not average: they are drawn as the first volume
+  read. The picture is drawn part by part, a part being the A-scans that the first
+  volume read with one shift: in each the pieces are drawn displaced as the part shows
+  them, and the part holds what falls on its own pixels. So a line breaks where the
+  picture breaks, and a piece that two parts show is drawn in both. The lines are
+  thinned when all parts are drawn, and the thinning can take the last pixel of a
+  line that ends at a break. A piece reaches a slab in a part by the cells of the slab
+  at the A-scan that shows its middle there. ``doubling_um`` says where the second
+  volume read another place than the first: there a picture shows a vessel twice, a
+  line follows the first, and the kind of a pixel is that of the vessel which the
+  first volume has there or nearest.
+- A scan in which no A-scan is displaced has one part, which is drawn as the eye lies.
+
+For the displaced A-scans the depth cells are laid under the beam again, in the parts
+of the fine grid that they read, as the acquisition does it; the other A-scans have
+what the scene keeps for the beam of the shot.
 
 **The labels** (``LABELS`` has the type, the unit and the definition of each; in a name
 ``<slab>`` stands for the name of a slab and ``<n>`` for a bed, 0 to 4):
@@ -58,10 +93,20 @@ the superior edge and column 0 has the smallest x, as in the picture.
 - ``zone_<slab>``: the avascular zone of the slab, grown from the centre of the fovea
   through the tissue that is free of lumen. ``zone_outline``: the inside of the outline
   that the network gives for its zone.
-- ``visible_<slab>``, ``visible_kind_<slab>`` and ``zone_visible_<slab>``: what a
-  grader of the picture would draw, the kind of the vessel there, and the zone as it
-  can be outlined on the picture.
+- ``visible_<slab>``: the vessels of the slab whose ridge is expected to stand above
+  the level that hides a vessel in this scan, each as wide as its expected
+  cross-section is at half height: the most that the scan can show of the slab.
+  ``visible_kind_<slab>`` is the kind of the vessel there and ``zone_visible_<slab>``
+  the zone that those vessels leave open. None of the three is what a grader draws of a
+  picture, who marks less: the labels that imitate a grader are those of the policies.
 - one label for every policy, under the name of the policy.
+- ``replica_<slab>``, ``replica_left_<slab>`` and ``removed_flow_<slab>``, for the slabs
+  of which the shot has a picture, and ``bright_lines``, ``dark_lines``, ``blink``,
+  ``displacement_um``, ``doubling_um`` and ``reflectance_log10``: where the copy of a
+  vessel above a slab stood over it, before and after the removal of projections,
+  where the removal took flow away, and what the movement of the eye, a blink and the
+  reflectance did at every A-scan. Each is a map of the record of the shot on the grid
+  of the picture, where the acquisition says how it is made.
 
 Where a label asks which vessel a pixel belongs to, the answer is the widest piece
 whose lumen holds the centre of the pixel or whose centre line passes through it, and
@@ -74,23 +119,28 @@ of its lumen belongs to the slab. A piece that is too thin to be drawn is in no 
 The lumen diameter of a label is that of the network; where a lumen lies is decided
 with the radius that is drawn, as in the picture.
 
-**What a grader of the picture would draw.** For a slab, on the fine grid, under the
-beam of the shot: c, the largest noise-free signal over the cells of the slab that an
-A-scan sees, and n, the looks that it sees there, are worked out for every volume as
-the acquisition works them out at the A-scans. The expected picture value is e, the
-mean over the volumes of c times the expected largest of n looks
+**What a scan can show.** For a slab, on the fine grid, under the beam of the shot: c,
+the largest noise-free signal over the cells of the slab that an A-scan sees, and n,
+the looks that it sees there, are worked out for every volume as the acquisition works
+them out at the A-scans, where the A-scans of the volume read. The expected picture
+value is e, the mean over the volumes of c times the expected largest of n looks
 (:func:`~vivarium_eye_vessels.octa.presets.looks_gain`, by the law of a look of the
 preset and with the speckle of the scan, read from a table at steps of 0.05 looks: up
 to ``looks_max``, or, for a preset that sees more than 16 looks, as far as the scan
-sees looks), over the unit V of the shot, smoothed as the picture is. The level theta
-is what hides a vessel at a place: the level that the static noise of the slab stays
-below there in 97.5 of 100 scans, and not below one grey level above the black of the
-shot, before its display gain. The level of the noise is that of the composition
-(:func:`~vivarium_eye_vessels.octa.compose.static_noise`, with a number in the place of
-each of its random fields), for the background setting and the reflectance of the scan
-as the record of the shot has them; a fine pixel has the level of its A-scan. The ridge
-of a pixel is e at the nearest pixel of a centre line of the slab. With g the flow gain
-of the slab,
+sees looks) and times what the scan leaves of the flow of the volume at the A-scan,
+over the unit V of the shot, smoothed as the picture is. What a scan leaves of the
+flow is the factor that the composition applies for its reflectance
+(:func:`~vivarium_eye_vessels.octa.compose.flow_factor`, with the reflectance that the
+record holds), the gain of the dark line of the B-scan, and nothing in a B-scan that a
+blink took. The level theta is what hides a vessel at a place: the level that the
+static noise of the slab stays below there in 97.5 of 100 scans, and not below one grey
+level above the black of the shot, before its display gain. The level of the noise is
+that of the composition (:func:`~vivarium_eye_vessels.octa.compose.static_noise`, with
+a number in the place of each of its random fields), for the background setting and
+the reflectance of the scan as the record of the shot has them; a fine pixel has the
+level of its A-scan, and a B-scan that a blink took has no noise. The ridge of a pixel
+is e at the nearest pixel of a centre line of the slab, the lines as the first volume
+read them. With g the flow gain of the slab,
 
     seen     g x ridge >= theta, and in a slab from which the device removes
              projections also ridge > what the removal compares it with: the residue
@@ -98,16 +148,23 @@ of the slab,
              the expected value of the cells above the slab at the same place
     visible  seen and g x e >= max(theta, 0.5 x g x ridge)
 
-so a vessel is drawn if its ridge is expected to stand above the level, and as wide as
-its expected cross-section is at half height. The weight of the tail is that of the
+so a vessel is in the label if its ridge is expected to stand above the level, and as
+wide as its expected cross-section is at half height. Under a shadow that takes the
+expected value of a vessel below the level, the vessel is not visible, and no policy
+that asks whether a vessel is seen draws it. The weight of the tail is that of the
 composition (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one number, or
-by the calibre of the vessel above. The label does not follow what the software of a
-device takes away after the composition (row offsets, a local background). Nor does
-the expected value follow the reflectance of a scan yet, as the level of its noise
-does: where the reflectance takes flow away, under the deep shadow of a floater on
-every device and wherever the reflectance of a place falls on a device whose flow
-signal follows it, a vessel is drawn as if its flow were whole. The level is not taken
-below a thousandth of V, where the black of a shot lies a grey level or more below 0.
+by the calibre of the vessel above, which a volume reads through its shifts; for a scan
+with displaced A-scans it is the mean over the volumes. The label does not follow what
+the software of a device takes away after the composition (row offsets, a local
+background), nor the bright lines of a scan, which lift tissue and vessel towards free
+flow alike and are marked by ``bright_lines``. The level is not taken below a
+thousandth of V, where the black of a shot lies a grey level or more below 0.
+
+The labels read the record of a shot and none of its noise. Two scans of a scene with
+the same settings have the same labels, but for what the seed of a scan puts into its
+record: what moved in it, where the shadows of its floaters lie and, on a device that
+sets its white for every picture, that white. The three masks of where a tail acted
+are events of one scan, noise included, and the acquisition makes them.
 
 **Policies are data.** A :class:`Policy` is a record of words and numbers that says
 which vessels the graders of one label set mark and how they draw them, and the code
@@ -121,8 +178,10 @@ any other record. A record is read in five steps:
 2. *Vessels*: with ``whole`` the candidates are grouped into whole vessels. A piece of
    a bed belongs to its ``strand``. A drawn vessel has no name in a network: it is the
    chain of drawn pieces between two nodes at which other than two drawn pieces meet,
-   a fork or an end. Pieces of the beds that hang on a node end no chain, and a chain
-   that leaves what the scene holds ends there.
+   a fork or an end. Two pieces meet at a node where both have its number in the node
+   table, which a scene carries for every piece (``Pieces.nodes``): two nodes that lie
+   at one place are two. Pieces of the beds that hang on a node end no chain, and a
+   chain that leaves what the scene holds ends there.
 3. *Choice*: ``lumen_um``, a least lumen diameter; then ``seen``: the level of the
    vessel in units of the noise is at least 1, and in a slab with removal the clause
    of the removal holds along more than half of its length; then ``level``, in its
@@ -131,7 +190,14 @@ any other record. A record is read in five steps:
    by their lengths in the plane; its lumen is the median over those pieces. In the
    unit "sd" the level is the grey level that the display of the shot gives g x e, in
    standard deviations of the grey of the picture of the slab above its mean: two
-   numbers of the picture as it was drawn, and nothing else of it.
+   numbers of the picture as it was drawn, and nothing else of it. In a scan with
+   displaced A-scans a piece is asked where the first volume shows its middle, at its
+   own place if it is shown there, and a piece that no A-scan shows is not in the
+   field. A policy that keeps or drops whole vessels asks the whole vessel, also of
+   what a scan took away in places: a vessel that is seen along most of its course is
+   drawn through a dark line, the band of a blink or a shadow as it is drawn through
+   the dark stretches that the speckle leaves, where a policy that asks piece by
+   piece, or pixel by pixel as the drawing "expected" does, marks nothing.
 4. *Drawing*: "line", the pixels of the thinned centre lines of the slab whose piece
    was chosen; "stroke", the chosen pieces as strokes, a piece of the lumen d drawn
    max(1, sqrt(w0^2 + (a d)^2) / pixel - margin) pixels wide; "expected", the pixels
@@ -152,15 +218,17 @@ is empty.
 entry, for what is no scene and no shot, for a shot that was not made of the scene, for
 a slab that the preset does not have, and for a preset or a beam with a filter that an
 acquisition does not take either: a smoothing of more than 256 pixels of the picture,
-or a beam with a sigma of more than 256 fine pixels. Of the policies it refuses one
-that is no record or stands under the name of another label, one whose slab was not
-asked for, one that adds a policy that was not given, one whose stroke is wider than
-the picture, one that counts its level in standard deviations of a picture that the
-shot does not have, one that keeps or drops whole vessels in a network whose pieces of
-the beds have no strand, and every policy in a scene of a network from before the
-exchange format had a version. It raises ``NotImplementedError`` for a shot with
-motion or a blink: the displacement of a B-scan and the band of a blink are steps that
-the labels do not have yet, though the acquisition has them.
+or a beam with a sigma of more than 256 fine pixels. It refuses a shot whose record
+does not say what happened in its scan as an acquisition writes it: without the shifts,
+the events and the blinks of every volume of the preset or without one of its maps,
+with a shift that reads beyond the fine grid of the scene, and with lists of dark lines
+and blinks that say another thing than its maps, for then the labels would lie beside
+the picture without a word. Of the policies it refuses one that is no record or stands
+under the name of another label, one whose slab was not asked for, one that adds a
+policy that was not given, one whose stroke is wider than the picture, one that counts
+its level in standard deviations of a picture that the shot does not have, one that
+keeps or drops whole vessels in a network whose pieces of the beds have no strand, and
+every policy in a scene of a network from before the exchange format had a version.
 
 Lengths are um unless a name ends in ``_mm`` or ``_px``; a level of brightness is in
 units of V, the level at which a picture shows the plateau of its wide vessels.
@@ -171,10 +239,10 @@ from __future__ import annotations
 import functools
 import math
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from numbers import Integral, Real
-from typing import Any, NamedTuple
+from typing import Any, NamedTuple, TypeVar
 
 import numpy as np
 from PIL import Image
@@ -187,6 +255,7 @@ from vivarium_eye_vessels.octa import compose, raster
 from vivarium_eye_vessels.octa.acquire import (
     FAST_AXES,
     Shot,
+    _ends_of_filter,
     beam_sigmas_px,
     beam_um,
     cell_under_beam,
@@ -196,7 +265,12 @@ from vivarium_eye_vessels.octa.acquire import (
 from vivarium_eye_vessels.octa.compose import _MOST_SIGMA_PX
 from vivarium_eye_vessels.octa.presets import Preset, looks_gain, plateau_gain
 from vivarium_eye_vessels.octa.randomise import Acquisition
-from vivarium_eye_vessels.octa.scene import A_SCANS_BEYOND, FINE_PER_A_SCAN, Scene
+from vivarium_eye_vessels.octa.scene import (
+    A_SCANS_BEYOND,
+    FINE_PER_A_SCAN,
+    Cell,
+    Scene,
+)
 from vivarium_eye_vessels.retina import interchange
 
 # The surface from which a slab takes every depth cell above its top as well.
@@ -225,12 +299,16 @@ _LEAST_LEVEL_V = 1e-3
 _KINDS = tuple(interchange.KIND_NAMES)
 _LEVEL_UNITS = ("noise", "sd")
 _DRAWINGS = ("line", "stroke", "expected")
-# The settings of a scan for which the labels have no step, with the value at which
-# that step does nothing and what the step is.
-_WITHOUT_A_STEP: dict[str, tuple[float, str]] = {
-    "motion": (0.0, "the displacement of a B-scan"),
-    "blinks": (0, "the band of a blink"),
-}
+# The maps and the lists of the record of a shot that say what moved in its scan, and
+# how far two numbers of them may lie apart that say the same thing: a list holds a
+# gain as it was drawn, a map as a 32-bit number.
+_OF_THE_MOTION = ("volumes", "rise", "line_gain", "blink", "displacement_um", "doubling_um")
+_SAME_GAIN = 1e-5
+# A line is drawn with the pieces that can reach a part of a picture: those whose box,
+# grown by this many pixels, meets it.
+_BESIDE_A_LINE_PX = 1.0
+
+_Made = TypeVar("_Made")
 
 
 # ----------------------------------------------------------------------------
@@ -239,10 +317,18 @@ _WITHOUT_A_STEP: dict[str, tuple[float, str]] = {
 _SHARE = "share of the pixel, 0 to 1"
 _TRUTH = "True or False"
 _EACH_SLAB = "each slab that was asked for: its name stands for <slab>"
+_EACH_PICTURE = (
+    "each slab that was asked for and of which the shot has a picture: its name stands "
+    "for <slab>"
+)
 _NO_SLAB = "none: one array for all depths"
 _IN_THE_SLAB = (
     "A piece reaches a slab when, at the A-scan that holds its middle, a depth cell of "
     "its lumen belongs to the slab."
+)
+_OF_THE_RECORD = (
+    "A map of what happened in this scan, taken from the record of the shot: one value "
+    "for every A-scan."
 )
 
 
@@ -362,30 +448,114 @@ LABELS: dict[str, dict[str, str]] = {
         _TRUTH,
         _EACH_SLAB,
         True,
-        "What a grader of the picture would draw: the vessels of the slab whose ridge "
-        "is expected to stand above the level that hides a vessel in this scan, each "
-        "as wide as its expected cross-section is at half height. Computed from the "
-        "network and the settings of the scan, not from the picture.",
+        "The vessels of the slab whose ridge is expected to stand above the level "
+        "that hides a vessel in this scan, each as wide as its expected "
+        "cross-section is at half height: the most that the scan can show of the "
+        "slab. It is not what a grader draws of a picture, who marks less: the "
+        "labels that imitate a grader are those of the policies. Computed from the "
+        "network and the record of the scan, not from the picture.",
     ),
     "visible_kind_<slab>": _entry(
         "uint8",
         "1 artery, 2 vein, 3 capillary; 0 not visible",
         _EACH_SLAB,
         False,
-        "At a pixel of visible_<slab> the kind of the piece that the pixel belongs to: "
-        "of the widest piece whose lumen holds the centre of the pixel or whose centre "
-        "line passes through it, and where there is none, of the piece that has the "
-        "nearest pixel; 0 where the slab shows no vessel.",
+        "The kind of the vessel at every pixel of visible_<slab>: that of the piece "
+        "that the pixel belongs to, which is the widest piece whose lumen holds the "
+        "centre of the pixel or whose centre line passes through it, and where there "
+        "is none, the piece that has the nearest pixel; 0 where visible_<slab> has no "
+        "vessel.",
     ),
     "zone_visible_<slab>": _entry(
         "bool",
         _TRUTH,
         _EACH_SLAB,
         True,
-        "The avascular zone as it can be outlined on the picture of the slab: the "
-        "rule of zone_<slab> on the pixels that are not visible, with 30 um taken "
-        "from the edge and given back, because an opening that is narrower than the "
-        "meshes are wide is closed by eye.",
+        "The avascular zone that the vessels of visible_<slab> leave open: the rule "
+        "of zone_<slab> on the pixels that are not visible, with 30 um taken from "
+        "the edge and given back, so that an opening that is narrower than the "
+        "meshes are wide is closed. As visible_<slab> it is the most that the scan "
+        "can show, and not the outline that a grader draws.",
+    ),
+    "replica_<slab>": _entry(
+        "bool",
+        _TRUTH,
+        _EACH_PICTURE,
+        False,
+        "Where the copy that the vessels above the slab leave in it stood over the "
+        "flow and the noise of the slab in this scan, before the device removes "
+        "projections. Empty for a slab from the inner surface, above which there is "
+        f"no vessel. {_OF_THE_RECORD}",
+    ),
+    "replica_left_<slab>": _entry(
+        "bool",
+        _TRUTH,
+        _EACH_PICTURE,
+        False,
+        "Where what the removal of projections leaves of such a copy still stands "
+        "over the flow and the noise of the slab; in a slab from which the device "
+        f"removes nothing, all of replica_<slab>. {_OF_THE_RECORD}",
+    ),
+    "removed_flow_<slab>": _entry(
+        "bool",
+        _TRUTH,
+        _EACH_PICTURE,
+        False,
+        "Where the removal of projections took flow of the slab itself away, because "
+        f"it did not stand out from the copy of a vessel above it. {_OF_THE_RECORD}",
+    ),
+    "bright_lines": _entry(
+        "float32",
+        "0 to 1: a share of the way to free flow",
+        _NO_SLAB,
+        False,
+        "How far the bright lines and the small raises of the scan lift a value "
+        "below that of free flow towards it, in a slab that holds 50 um of tissue or "
+        "more: the mean over the volumes of the scan, and 0 in the band of a blink. "
+        f"{_OF_THE_RECORD}",
+    ),
+    "dark_lines": _entry(
+        "float32",
+        "a gain: 1 where no line is dimmed",
+        _NO_SLAB,
+        False,
+        "The gain of the dark line of the B-scan of the A-scan: the mean over the "
+        f"volumes of the scan, and 1 where no B-scan is dimmed. {_OF_THE_RECORD}",
+    ),
+    "blink": _entry(
+        "bool",
+        _TRUTH,
+        _NO_SLAB,
+        False,
+        f"Whether a blink took the B-scan of the A-scan. {_OF_THE_RECORD}",
+    ),
+    "displacement_um": _entry(
+        "float32",
+        "um",
+        _NO_SLAB,
+        False,
+        "How far from its own place the A-scan read the eye, the strips of the "
+        "merged picture included: the greater of the volumes of the scan. "
+        f"{_OF_THE_RECORD}",
+    ),
+    "doubling_um": _entry(
+        "float32",
+        "um",
+        _NO_SLAB,
+        False,
+        "How far apart the two volumes of a device read the eye for the A-scan: 0 "
+        "where a strip displaces both alike, and on a device with one volume. Where "
+        "it is not 0 a picture shows a vessel twice, and a line or a stroke is "
+        f"drawn where the first volume has it. {_OF_THE_RECORD}",
+    ),
+    "reflectance_log10": _entry(
+        "float32",
+        "decades: 0 is the median scan",
+        _NO_SLAB,
+        False,
+        "The logarithm, base 10, of the reflectance of the scan at the A-scan, "
+        "relative to the median scan: its signal strength, its vignette, its tilt "
+        f"and the shadows of its floaters together. {_OF_THE_RECORD}",
     ),
 }
 
@@ -755,22 +925,32 @@ class _Vessels(NamedTuple):
 
     ``drawable`` says whether a piece is drawn at all and ``drawn`` whether it is a
     drawn vessel of the network, not a vessel of a bed. ``lumen_um`` is its lumen
-    diameter and ``length_um`` its length in the plane. ``row`` and ``column`` name
-    the fine pixel of the field that holds its middle, or the nearest one where the
-    middle lies outside the field, and ``in_field`` says which it is. ``vessel`` is
-    the number of the whole vessel that the piece belongs to: a chain of drawn pieces
-    or a strand, and -1 for a piece of a bed without a strand. ``reaches`` says for
-    every slab of the preset whether the lumen of the piece reaches it.
+    diameter and ``length_um`` its length in the plane. ``vessel`` is the number of
+    the whole vessel that the piece belongs to: a chain of drawn pieces or a strand,
+    and -1 for a piece of a bed without a strand. ``middle`` is the fine pixel that
+    holds its middle, as (column, row) counted from the first fine pixel of the
+    field, so that it lies outside 0 to the side of the field for a piece beside the
+    field. ``highest`` and ``lowest`` are the first and the last depth cell of its
+    lumen at its middle.
+
+    The four others say where a scan shows a piece: here, a scan without a displaced
+    A-scan. ``row`` and ``column`` name the fine pixel of the field that holds its
+    middle, or the nearest one where the middle lies outside the field, and
+    ``in_field`` says which it is. ``reaches`` says for every slab of the preset
+    whether the lumen of the piece reaches it at the A-scan of that pixel.
     """
 
     drawable: np.ndarray
     drawn: np.ndarray
     lumen_um: np.ndarray
     length_um: np.ndarray
+    vessel: np.ndarray
+    middle: np.ndarray
+    highest: np.ndarray
+    lowest: np.ndarray
     row: np.ndarray
     column: np.ndarray
     in_field: np.ndarray
-    vessel: np.ndarray
     reaches: Mapping[str, np.ndarray]
 
 
@@ -778,23 +958,28 @@ def _chains(scene: Scene, drawn: np.ndarray) -> np.ndarray:
     """The number of the chain of every drawn piece of a scene, and -1 for the others.
 
     A chain is a run of drawn pieces between two nodes at which other than two drawn
-    pieces meet. A scene does not keep the numbers of the nodes of its pieces: a node
-    is known here by the place and the depth of an end of a piece, which a scene
-    computes from the node and which are therefore the same numbers for every piece
-    that ends at it.
+    pieces meet. Two pieces meet at a node where both have its number
+    (``Pieces.nodes``): two nodes of a network may lie at one place, and are two all
+    the same. For pieces that were made without the numbers of their nodes, a node is
+    known by the place and the depth of an end of a piece, which a scene computes from
+    the node and which are therefore the same numbers for every piece that ends at it.
     """
     pieces = scene.pieces
     index = np.flatnonzero(drawn)
     chain = np.full(len(pieces), -1, dtype=np.int64)
     if not len(index):
         return chain
-    ends = np.concatenate(
-        [
-            np.column_stack([pieces.start[index], pieces.depth_um[index, 0]]),
-            np.column_stack([pieces.end[index], pieces.depth_um[index, 1]]),
-        ]
-    )
-    _, node = np.unique(ends, axis=0, return_inverse=True)
+    if pieces.nodes is not None:
+        ends = np.concatenate([pieces.nodes[index, 0], pieces.nodes[index, 1]])
+        _, node = np.unique(ends, return_inverse=True)
+    else:
+        ends = np.concatenate(
+            [
+                np.column_stack([pieces.start[index], pieces.depth_um[index, 0]]),
+                np.column_stack([pieces.end[index], pieces.depth_um[index, 1]]),
+            ]
+        )
+        _, node = np.unique(ends, axis=0, return_inverse=True)
     node = node.reshape(-1)
     piece = np.tile(np.arange(len(index)), 2)
     passes = np.bincount(node)[node] == 2
@@ -808,6 +993,18 @@ def _chains(scene: Scene, drawn: np.ndarray) -> np.ndarray:
     return chain
 
 
+def _reaches(vessels: _Vessels, slab: Any, row: np.ndarray, column: np.ndarray) -> np.ndarray:
+    """Whether the lumen of every piece reaches a slab of a scene where a scan shows
+    its middle, at the fine pixels of the field (``row``, ``column``): whether a depth
+    cell of the lumen belongs to the slab at the A-scan of that pixel."""
+    scan = (row // FINE_PER_A_SCAN, column // FINE_PER_A_SCAN)
+    return (
+        vessels.drawable
+        & (vessels.highest < slab.end[scan])
+        & (vessels.lowest >= slab.first[scan])
+    )
+
+
 def _vessels(scene: Scene, tree_roles: tuple[int, ...]) -> _Vessels:
     """What the labels need of the pieces of a scene, with the roles ``tree_roles`` as
     those of the drawn vessels."""
@@ -818,8 +1015,8 @@ def _vessels(scene: Scene, tree_roles: tuple[int, ...]) -> _Vessels:
     along = (pieces.end - pieces.start) * grid.fine_um
     middle = np.floor((pieces.start + pieces.end) / 2.0 - grid.margin_px).astype(np.int64)
     inside = ((middle >= 0) & (middle < in_field)).all(axis=1)
-    middle = np.clip(middle, 0, in_field - 1)
-    column, row = middle[:, 0], middle[:, 1]
+    held = np.clip(middle, 0, in_field - 1)
+    column, row = held[:, 0], held[:, 1]
 
     chain = _chains(scene, drawn)
     chains = int(chain.max()) + 1 if len(chain) else 0
@@ -831,24 +1028,22 @@ def _vessels(scene: Scene, tree_roles: tuple[int, ...]) -> _Vessels:
 
     depth = pieces.depth_um.mean(axis=1)
     radius = np.maximum(pieces.drawn_um, 0.0)
-    highest = np.floor((depth - radius) / raster.DZ_UM)
-    lowest = np.floor((depth + radius) / raster.DZ_UM)
-    scan = (row // FINE_PER_A_SCAN, column // FINE_PER_A_SCAN)
-    reaches = {
-        name: drawable & (highest < slab.end[scan]) & (lowest >= slab.first[scan])
-        for name, slab in scene.slabs.items()
-    }
-    return _Vessels(
+    made = _Vessels(
         drawable=drawable,
         drawn=drawn,
         lumen_um=2.0 * pieces.radius_um,
         length_um=np.sqrt((along * along).sum(axis=1)),
+        vessel=vessel,
+        middle=middle,
+        highest=np.floor((depth - radius) / raster.DZ_UM),
+        lowest=np.floor((depth + radius) / raster.DZ_UM),
         row=row,
         column=column,
         in_field=inside,
-        vessel=vessel,
-        reaches=reaches,
+        reaches={},
     )
+    reaches = {name: _reaches(made, slab, row, column) for name, slab in scene.slabs.items()}
+    return made._replace(reaches=reaches)
 
 
 def _cover_by_group(scene: Scene) -> dict[str, np.ndarray]:
@@ -915,6 +1110,14 @@ def _cells_of_parts(
     return key_of, runs
 
 
+def _sigmas_on_grid(preset: Preset, beam_fwhm_um: float, volume: int) -> tuple[float, float]:
+    """The two sigmas of the beam of one volume of a scan in fine pixels, in the order
+    of the axes of the fine grid: from row to row, and from column to column. The beam
+    is the wider along the fast axis of the volume."""
+    across, along = beam_sigmas_px(preset, beam_fwhm_um)
+    return (across, along) if FAST_AXES[volume] == "x" else (along, across)
+
+
 def _seen(
     scene: Scene, beam_fwhm_um: float, volume: int
 ) -> dict[Any, tuple[np.ndarray, np.ndarray]]:
@@ -929,8 +1132,7 @@ def _seen(
     cells of a slab at a fine pixel those of its A-scan.
     """
     grid, preset = scene.grid, scene.preset
-    across, along = beam_sigmas_px(preset, beam_fwhm_um)
-    sigma_px = (across, along) if FAST_AXES[volume] == "x" else (along, across)
+    sigma_px = _sigmas_on_grid(preset, beam_fwhm_um, volume)
     key_of, runs = _cells_of_parts(scene)
     bounds = {
         key: (int(first.min()), int(first.max()), int(end.min()), int(end.max()))
@@ -997,6 +1199,186 @@ def _gain_table(
 
 
 # ----------------------------------------------------------------------------
+# through the scan: what the displaced A-scans of a volume read
+# ----------------------------------------------------------------------------
+class _Parts(NamedTuple):
+    """The parts of a picture in which the A-scans of one volume read alike.
+
+    ``shifts`` holds the shifts that A-scans of the volume have, each once: whole fine
+    pixels along x and along y, the shift (0, 0) first where an A-scan has it.
+    ``of_scan`` holds for every A-scan of the field the place of its shift in that
+    list. An A-scan with the shift (sx, sy) read the eye sx fine columns to the right
+    of its own place and sy fine rows above it: in its part a picture shows the eye
+    sx fine columns further left and sy fine rows further down than it lies.
+    """
+
+    shifts: np.ndarray
+    of_scan: np.ndarray
+
+    @property
+    def still(self) -> bool:
+        """Whether no A-scan of the volume is displaced."""
+        return len(self.shifts) == 1 and not self.shifts[0].any()
+
+
+def _parts(shift: np.ndarray) -> _Parts:
+    """The parts of a picture in which the A-scans of a volume with the shifts
+    ``shift`` read alike."""
+    found, number = np.unique(shift.reshape(-1, 2), axis=0, return_inverse=True)
+    number = number.reshape(shift.shape[:2])
+    at_rest = np.flatnonzero(~found.any(axis=1))
+    if len(at_rest) and at_rest[0] != 0:
+        order = np.concatenate([at_rest, np.delete(np.arange(len(found)), at_rest)])
+        place = np.empty(len(order), dtype=np.intp)
+        place[order] = np.arange(len(order))
+        found, number = found[order], place[number]
+    return _Parts(found, number)
+
+
+class _Displaced(NamedTuple):
+    """What the displaced A-scans of one volume of a scan read of a scene, at each of
+    the sixteen fine pixels of each.
+
+    ``row`` and ``column`` name those fine pixels of the field and ``at`` the fine
+    pixels of the grid of the scene that they read, row and column. By the key of a
+    run of depth cells (``key_of``: for every slab of the preset, and for the cells
+    above a slab) ``signal`` and ``looks`` hold what :func:`_seen` holds for a scan
+    without a displacement, and ``lumen`` holds by slab the largest cover over the
+    cells of the slab. The cells of a slab are those of the A-scan where it stands in
+    the picture, read at the place to which the A-scan is displaced, as the
+    acquisition reads them.
+    """
+
+    row: np.ndarray
+    column: np.ndarray
+    at: tuple[np.ndarray, np.ndarray]
+    key_of: dict[Any, Any]
+    signal: dict[Any, np.ndarray]
+    looks: dict[Any, np.ndarray]
+    lumen: dict[str, np.ndarray]
+
+
+def _runs(lines: np.ndarray) -> list[np.ndarray]:
+    """Lines in rising order as runs of neighbours."""
+    if not len(lines):
+        return []
+    return np.split(lines, np.flatnonzero(np.diff(lines) > 1) + 1)
+
+
+def _groups(moved: np.ndarray) -> np.ndarray:
+    """A number for every displaced A-scan of a volume, and -1 for the others, by
+    which those that lie together are one group: the part of the fine grid that a
+    group reads is laid under the beam at once.
+
+    Displaced B-scans and strips are runs of rows or of columns. The rows of which
+    more than half is displaced are grouped by runs of neighbours, and what else is
+    displaced by runs of neighbouring columns."""
+    group = np.full(moved.shape, -1, dtype=np.intp)
+    count = 0
+    whole_rows = 2 * moved.sum(axis=1) > moved.shape[1]
+    for run in _runs(np.flatnonzero(whole_rows)):
+        of_run = slice(int(run[0]), int(run[-1]) + 1)
+        group[of_run][moved[of_run]] = count
+        count += 1
+    rest = moved & ~whole_rows[:, None]
+    for run in _runs(np.flatnonzero(rest.any(axis=0))):
+        of_run = slice(int(run[0]), int(run[-1]) + 1)
+        group[:, of_run][rest[:, of_run]] = count
+        count += 1
+    return group
+
+
+def _read_displaced(
+    scene: Scene, beam_fwhm_um: float, volume: int, shift: np.ndarray
+) -> _Displaced | None:
+    """What the displaced A-scans of one volume of a scan read of a scene under a beam
+    of the width ``beam_fwhm_um``; None for a volume without one.
+
+    ``shift`` is the shift of every A-scan of the volume. For the fine pixels of the
+    displaced A-scans every depth cell is laid under the beam again, in the parts of
+    the fine grid that they read with as many fine pixels about them as the filter of
+    the beam reaches, so that the maps are there what they are on the whole grid; the
+    looks that are seen are counted from the top as for a scan without a displacement.
+    """
+    moved = (shift != 0).any(axis=-1)
+    if not moved.any():
+        return None
+    grid, preset = scene.grid, scene.preset
+    f, margin = FINE_PER_A_SCAN, grid.margin_px
+    sigma_px = _sigmas_on_grid(preset, beam_fwhm_um, volume)
+    reach = _ends_of_filter(sigma_px)
+
+    i, j = np.nonzero(moved)
+    within = np.arange(f)
+    block = np.zeros((1, f, f), dtype=np.intp)
+    row = f * i[:, None, None] + within[None, :, None] + block
+    column = f * j[:, None, None] + within[None, None, :] + block
+    at_row = margin + row - shift[i, j, 1][:, None, None]
+    at_column = margin + column + shift[i, j, 0][:, None, None]
+    group = _groups(moved)[i, j]
+    laid = []
+    for number in range(int(group.max()) + 1):
+        of_group = np.flatnonzero(group == number)
+        rows, columns = at_row[of_group], at_column[of_group]
+        part = (
+            slice(max(int(rows.min()) - reach[0], 0), int(rows.max()) + 1 + reach[0]),
+            slice(max(int(columns.min()) - reach[1], 0), int(columns.max()) + 1 + reach[1]),
+        )
+        pixels = (f * f * of_group[:, None] + np.arange(f * f)[None, :]).reshape(-1)
+        laid.append((pixels, part))
+    row, column, at_row, at_column = (
+        places.reshape(-1) for places in (row, column, at_row, at_column)
+    )
+    of_scan = (np.repeat(i, f * f), np.repeat(j, f * f))
+
+    key_of, runs = _cells_of_parts(scene)
+    cells = {key: (first[of_scan], end[of_scan]) for key, (first, end) in runs.items()}
+    of_slabs = {
+        name: (slab.first[of_scan], slab.end[of_scan]) for name, slab in scene.slabs.items()
+    }
+    count = len(row)
+    signal = {key: np.zeros(count, dtype=np.float32) for key in runs}
+    looks = {key: np.zeros(count, dtype=np.float32) for key in runs}
+    lumen = {name: np.zeros(count, dtype=np.uint8) for name in scene.slabs}
+    above = np.zeros(count)
+    for k in (grid.k_top + np.flatnonzero(scene.occupied)).tolist():
+        cell = scene.cell(k)
+        cover = np.zeros(count, dtype=np.uint8)
+        of_cell, under_beam, weighted = (np.zeros(count, dtype=np.float32) for _ in range(3))
+        for pixels, part in laid:
+            covered = cell.cover[part]
+            if not covered.any():
+                continue
+            moving = covered if cell.moving is cell.cover else cell.moving[part]
+            fine = cell_under_beam(
+                Cell(covered, moving, cell.looks[part]), sigma_px, preset.overlap_b
+            )
+            place = (at_row[pixels] - part[0].start, at_column[pixels] - part[1].start)
+            cover[pixels] = covered[place]
+            of_cell[pixels] = fine[0][place]
+            under_beam[pixels] = fine[1][place]
+            weighted[pixels] = fine[2][place]
+        for name, (first, end) in of_slabs.items():
+            inside = (first <= k) & (k < end)
+            np.maximum(lumen[name], np.where(inside, cover, np.uint8(0)), out=lumen[name])
+        of_lumen = np.zeros_like(weighted)
+        np.divide(weighted, under_beam, out=of_lumen, where=under_beam > _LEAST_LUMEN)
+        are_seen = looks_seen(under_beam, of_lumen, above, preset.looks_max)
+        above += under_beam.astype(np.float64) * of_lumen
+        seen = are_seen > 0
+        if not seen.any():
+            continue
+        for key, (first, end) in cells.items():
+            picked = seen & (first <= k) & (k < end)
+            np.maximum(signal[key], np.where(picked, of_cell, 0.0), out=signal[key])
+            looks[key] += np.where(picked, are_seen, 0.0)
+    if math.isfinite(preset.looks_max):
+        for key in runs:
+            np.minimum(looks[key], preset.looks_max, out=looks[key])
+    return _Displaced(row, column, (at_row, at_column), key_of, signal, looks, lumen)
+
+
+# ----------------------------------------------------------------------------
 # one shot of a scene, as the labels read it
 # ----------------------------------------------------------------------------
 class _OfSlab(NamedTuple):
@@ -1032,13 +1414,24 @@ class _Drawn(NamedTuple):
 
 @dataclass(frozen=True, eq=False)
 class _Scan:
-    """One shot of a scene with what the labels have worked out of it so far."""
+    """One shot of a scene with what the labels have worked out of it so far.
+
+    ``vessels`` are the pieces of the scene as a scan without a displacement shows
+    them. ``shifts`` holds for every volume of the scan the shift of each of its
+    A-scans, ``left`` what the reflectance of the scan, the dark lines of the volume
+    and its blinks leave of the flow at every A-scan (None where they leave all of it
+    everywhere), and ``blink`` the A-scans that a blink took (None for a scan without
+    one). ``made`` keeps what was worked out, by a name.
+    """
 
     scene: Scene
     shot: Shot
     acquisition: Acquisition
     vessels: _Vessels
-    slabs: dict[str, _OfSlab]
+    shifts: tuple[np.ndarray, ...]
+    left: tuple[np.ndarray | None, ...]
+    blink: np.ndarray | None
+    made: dict[Hashable, Any]
 
     @property
     def side(self) -> int:
@@ -1060,14 +1453,148 @@ class _Scan:
         """The level that the shot shows at grey 0, in units of V."""
         return self.scene.preset.display.black + self.acquisition.black_shift
 
-    def as_acquired(self, fine_map: np.ndarray) -> np.ndarray:
-        """A map of the fine grid of the scene as the scan acquired it, over the field
-        alone. No B-scan of the scan was displaced: every place was read where it is."""
+    @property
+    def beam_um(self) -> float:
+        """The width of the beam of the scan, um."""
+        return float(self.shot.record["beam_um"])
+
+    def once(self, name: Hashable, make: Callable[[], _Made]) -> _Made:
+        """What ``make`` gives, made at the first call under a name."""
+        if name not in self.made:
+            self.made[name] = make()
+        made: _Made = self.made[name]
+        return made
+
+    def parts(self, volume: int = 0) -> _Parts:
+        """The parts of the picture in which the A-scans of a volume read alike. A line
+        and a stroke are drawn as the first volume read."""
+        return self.once(("parts", volume), lambda: _parts(self.shifts[volume]))
+
+    @property
+    def still(self) -> bool:
+        """Whether no A-scan of the scan is displaced, in any volume."""
+        return all(self.parts(volume).still for volume in range(len(self.shifts)))
+
+    def displaced(self, volume: int) -> _Displaced | None:
+        """What the displaced A-scans of a volume read; None for a volume without."""
+        return self.once(
+            ("displaced", volume),
+            lambda: _read_displaced(self.scene, self.beam_um, volume, self.shifts[volume]),
+        )
+
+    def of_field(self, fine_map: np.ndarray) -> np.ndarray:
+        """A map of the fine grid of the scene over the field alone, every place where
+        it lies in the eye."""
         margin = self.scene.grid.margin_px
         return fine_map[..., margin:-margin, margin:-margin]
 
+    def through(self, fine_map: np.ndarray, volume: int) -> np.ndarray:
+        """A map of the fine grid of the scene as one volume of the scan acquired it,
+        over the field alone: every fine pixel of an A-scan read at the place to which
+        the A-scan is displaced."""
+        still = self.of_field(fine_map)
+        moved = self.displaced(volume)
+        if moved is None:
+            return still
+        acquired = still.copy()
+        acquired[moved.row, moved.column] = fine_map[moved.at]
+        return acquired
+
+    def seen(self, volume: int, part: Any) -> tuple[np.ndarray, np.ndarray]:
+        """What the A-scans of a volume see of a slab of the preset, or with ``part``
+        ("above", name) of the cells above one, on the fine pixels of the field as the
+        volume acquired them: the largest noise-free signal over the cells that are
+        seen, and the looks that are seen in them."""
+        beam = self.beam_um
+        still = self.scene.cached(
+            beam,
+            ("labels: what the A-scans see", volume),
+            lambda: _seen(self.scene, beam, volume),
+        )
+        signal, looks = (self.of_field(fine_map) for fine_map in still[part])
+        moved = self.displaced(volume)
+        if moved is None:
+            return signal, looks
+        signal, looks = signal.copy(), looks.copy()
+        key = moved.key_of[part]
+        signal[moved.row, moved.column] = moved.signal[key]
+        looks[moved.row, moved.column] = moved.looks[key]
+        return signal, looks
+
+    def lumen(self, name: str) -> list[np.ndarray]:
+        """The lumen of a slab on the fine pixels of the field as each volume of the
+        scan acquired it, times 255: the largest cover over the cells of the slab."""
+        still = self.scene.slabs[name].lumen
+        of_volumes = []
+        for volume in range(len(self.shifts)):
+            moved = self.displaced(volume)
+            acquired = still
+            if moved is not None:
+                acquired = still.copy()
+                acquired[moved.row, moved.column] = moved.lumen[name]
+            of_volumes.append(acquired)
+        return of_volumes
+
+    def part_of_pixels(self, pixels: int) -> np.ndarray:
+        """For every pixel of a grid over the field with ``pixels`` a side, the part of
+        the picture, as the first volume read it, that the A-scan of its centre belongs
+        to."""
+        scans = self.scene.grid.a_scans
+        scan = np.minimum(
+            ((np.arange(pixels) + 0.5) * scans / pixels).astype(np.intp), scans - 1
+        )
+        return self.parts().of_scan[np.ix_(scan, scan)]
+
+    def reaching(self, slab: str, part: int) -> np.ndarray:
+        """The pieces whose lumen reaches a slab where a part of the picture shows
+        them, as their numbers in rising order: by the cells of the slab at the A-scan
+        that holds the middle of a piece as the first volume read it there."""
+
+        def find() -> np.ndarray:
+            vessels = self.vessels
+            sx, sy = (int(number) for number in self.parts().shifts[part])
+            if not (sx or sy):
+                return np.flatnonzero(vessels.reaches[slab])
+            shown = np.clip(vessels.middle + np.array([-sx, sy]), 0, self.side - 1)
+            return np.flatnonzero(
+                _reaches(vessels, self.scene.slabs[slab], shown[:, 1], shown[:, 0])
+            )
+
+        return self.once(("reaching", slab, part), find)
+
+    @property
+    def shown(self) -> _Vessels:
+        """The pieces of the scene as this scan shows them: where the first volume has
+        the middle of each, whether it has it at all, and the slabs that its lumen
+        reaches there. A piece that the scan shows at its own place and a second time
+        in a displaced B-scan is taken where it lies."""
+
+        def find() -> _Vessels:
+            vessels, parts = self.vessels, self.parts()
+            if parts.still:
+                return vessels
+            row, column = vessels.row.copy(), vessels.column.copy()
+            shown = np.zeros(len(row), dtype=bool)
+            for number, (sx, sy) in enumerate(parts.shifts.tolist()):
+                middle = vessels.middle + np.array([-sx, sy])
+                inside = ((middle >= 0) & (middle < self.side)).all(axis=1)
+                held = np.clip(middle, 0, self.side - 1)
+                of_part = parts.of_scan[
+                    held[:, 1] // FINE_PER_A_SCAN, held[:, 0] // FINE_PER_A_SCAN
+                ]
+                here = inside & ~shown & (of_part == number)
+                row[here], column[here] = held[here, 1], held[here, 0]
+                shown |= here
+            reaches = {
+                name: _reaches(vessels, slab, row, column)
+                for name, slab in self.scene.slabs.items()
+            }
+            return vessels._replace(row=row, column=column, in_field=shown, reaches=reaches)
+
+        return self.once("pieces as the scan shows them", find)
+
     def ends(self, per_fine_pixel: float) -> tuple[np.ndarray, np.ndarray]:
-        """The two ends of every piece of the scene as the scan acquired them, as
+        """The two ends of every piece of the scene where they lie in the eye, as
         (column, row) on a grid over the field that has ``per_fine_pixel`` pixels to a
         fine pixel."""
         pieces, margin = self.scene.pieces, self.scene.grid.margin_px
@@ -1091,18 +1618,27 @@ def _static_noise_level(scan: _Scan, slab: str) -> np.ndarray:
     """The level that the static noise of a slab stays below in 97.5 of 100 scans, at
     every A-scan and in units of V: the static noise of the composition with constants
     in the place of its random fields, for the reflectance and the background setting
-    of the scan as the record of the shot has them."""
+    of the scan as the record of the shot has them. A B-scan that a blink took has no
+    noise."""
     scene, record = scan.scene, scan.shot.record
     shape = (scene.grid.a_scans, scene.grid.a_scans)
     fields = [np.full(shape, _NOISE_SHARE) for _ in scene.zones]
     gain = compose.noise_gain(record["reflectance_log10"])
-    return compose.static_noise(scene, fields, slab, 1.0, gain, scan.acquisition.background)
+    level = compose.static_noise(scene, fields, slab, 1.0, gain, scan.acquisition.background)
+    return level if scan.blink is None else np.where(scan.blink, 0.0, level)
 
 
 def _tail_weight(scan: _Scan, slab: str) -> np.ndarray | float:
     """The weight of the tail of the vessels above a slab, at every A-scan or as one
-    number: that of the composition, without a displacement."""
-    return compose.tail_weights(scan.scene, slab, None)
+    number: that of the composition, which reads the calibre of the vessel above an
+    A-scan through the shifts of a volume. For a scan with displaced A-scans it is the
+    mean over the volumes."""
+    if scan.still:
+        return compose.tail_weights(scan.scene, slab, None)
+    of_volumes = [compose.tail_weights(scan.scene, slab, shift) for shift in scan.shifts]
+    if not isinstance(of_volumes[0], np.ndarray):
+        return of_volumes[0]
+    return np.mean(of_volumes, axis=0)
 
 
 def _level(scan: _Scan, slab: str) -> np.ndarray:
@@ -1126,69 +1662,70 @@ def _per_fine_pixel(a_scan_map: np.ndarray) -> np.ndarray:
     return np.repeat(np.repeat(a_scan_map, FINE_PER_A_SCAN, axis=0), FINE_PER_A_SCAN, axis=1)
 
 
+def _expected(scan: _Scan, part: Any) -> np.ndarray:
+    """The picture value that the flow of a slab is expected to have in a shot, on the
+    fine pixels of the field, in units of V and before the flow gain of the slab; with
+    ``part`` ("above", name), that of the cells above a slab.
+
+    For every volume it is the largest noise-free signal over the cells that an A-scan
+    sees, read where the A-scan read, times the expected largest of the looks that it
+    sees there and times what the reflectance of the scan, the dark line of its B-scan
+    and a blink leave of the flow. The volumes are merged by their mean and smoothed
+    as the picture is."""
+    preset = scan.scene.preset
+    cv = preset.speckle_cv * scan.acquisition.speckle
+    unit = float(scan.shot.record["plateau_gain"])
+    of_volumes = [scan.seen(volume, part) for volume in range(preset.volumes)]
+    table = None
+    if cv > 0:
+        most_seen = max(float(looks.max()) for _, looks in of_volumes)
+        table = _gain_table(
+            float(cv),
+            preset.look_law,
+            preset.speckle_pairs,
+            _tabled_up_to(most_seen, preset.looks_max),
+        )
+    total = np.zeros((scan.side, scan.side))
+    for (signal, looks), left in zip(of_volumes, scan.left):
+        flow = signal if table is None else signal * np.interp(looks, *table)
+        total += flow if left is None else flow * _per_fine_pixel(left)
+    total /= preset.volumes * unit
+    sigma = FINE_PER_A_SCAN * preset.smooth_px
+    return ndimage.gaussian_filter(total, sigma, mode="nearest").astype(np.float32)
+
+
 def _of_slab(scan: _Scan, name: str) -> _OfSlab:
     """One slab of a shot as the labels read it, worked out once for a call."""
-    if name in scan.slabs:
-        return scan.slabs[name]
-    scene, record, acquisition = scan.scene, scan.shot.record, scan.acquisition
-    preset, grid = scene.preset, scene.grid
-    rule = preset.slabs[name]
-    cv = preset.speckle_cv * acquisition.speckle
-    unit = float(record["plateau_gain"])
-    beam = float(record["beam_um"])
-    removal = rule.removal and rule.top[0] != _INNER_SURFACE and acquisition.tails > 0
 
-    def expected(part: Any) -> np.ndarray:
-        of_volumes = []
-        for volume in range(preset.volumes):
-            seen = scene.cached(
-                beam,
-                ("labels: what the A-scans see", volume),
-                lambda volume=volume: _seen(scene, beam, volume),
+    def read() -> _OfSlab:
+        preset, acquisition = scan.scene.preset, scan.acquisition
+        rule = preset.slabs[name]
+        removal = rule.removal and rule.top[0] != _INNER_SURFACE and acquisition.tails > 0
+        removed = None
+        if removal:
+            weight = _tail_weight(scan, name)
+            if isinstance(weight, np.ndarray):
+                weight = _per_fine_pixel(weight)
+            removed = (preset.removal_residue * acquisition.tails * weight) * _expected(
+                scan, ("above", name)
             )
-            of_volumes.append([scan.as_acquired(fine_map) for fine_map in seen[part]])
-        table = None
-        if cv > 0:
-            most_seen = max(float(looks.max()) for _, looks in of_volumes)
-            table = _gain_table(
-                float(cv),
-                preset.look_law,
-                preset.speckle_pairs,
-                _tabled_up_to(most_seen, preset.looks_max),
+        drawn = _drawn_on(scan, name, scan.side)
+        nearest = None
+        if (drawn.on_line >= 0).any():
+            rows, columns = ndimage.distance_transform_edt(
+                drawn.on_line < 0, return_distances=False, return_indices=True
             )
-        total = np.zeros((scan.side, scan.side))
-        for signal, looks in of_volumes:
-            total += signal if table is None else signal * np.interp(looks, *table)
-        total /= preset.volumes * unit
-        sigma = FINE_PER_A_SCAN * preset.smooth_px
-        return ndimage.gaussian_filter(total, sigma, mode="nearest").astype(np.float32)
-
-    removed = None
-    if removal:
-        weight = _tail_weight(scan, name)
-        if isinstance(weight, np.ndarray):
-            weight = _per_fine_pixel(weight)
-        removed = (preset.removal_residue * acquisition.tails * weight) * expected(
-            ("above", name)
+            nearest = (rows.astype(np.int64) * scan.side + columns).astype(np.int32)
+        return _OfSlab(
+            gain=float(rule.gain),
+            expected=_expected(scan, name),
+            level=_per_fine_pixel(_level(scan, name)).astype(np.float32),
+            removed=removed,
+            nearest=nearest,
+            owner=drawn.owner,
         )
 
-    drawn = _drawn_on(scan, scan.vessels.reaches[name], scan.side)
-    nearest = None
-    if (drawn.on_line >= 0).any():
-        rows, columns = ndimage.distance_transform_edt(
-            drawn.on_line < 0, return_distances=False, return_indices=True
-        )
-        nearest = (rows.astype(np.int64) * scan.side + columns).astype(np.int32)
-    made = _OfSlab(
-        gain=float(rule.gain),
-        expected=expected(name),
-        level=_per_fine_pixel(_level(scan, name)).astype(np.float32),
-        removed=removed,
-        nearest=nearest,
-        owner=drawn.owner,
-    )
-    scan.slabs[name] = made
-    return made
+    return scan.once(("slab", name), read)
 
 
 def _seen_pixels(of_slab: _OfSlab) -> tuple[np.ndarray, np.ndarray]:
@@ -1245,22 +1782,117 @@ def _put(
         out[f"{name}_fine"] = fine_map.copy()
 
 
-def _lines_on(scan: _Scan, chosen: np.ndarray, pixels: int) -> np.ndarray:
-    """The centre lines of the pieces ``chosen`` of a scene, as the scan acquired them,
-    on a grid over the field that has ``pixels`` pixels a side: for every pixel the
-    number of the piece whose line passes through it, of the widest where several do,
-    and -1 where none does. The lines are not thinned."""
-    start, end = scan.ends(pixels / scan.side)
-    index = np.flatnonzero(chosen)
-    on_line = raster.lines(
-        start[index], end[index], (pixels, pixels), rank=scan.vessels.lumen_um[index]
-    )
-    return np.append(index, -1)[on_line].astype(np.int32)
+def _merged_cover(of_volumes: Sequence[np.ndarray]) -> np.ndarray:
+    """The share of every fine pixel that lies over lumen, from its cover times 255 as
+    each volume of a scan acquired it: the mean over the volumes."""
+    full = np.float32(raster.COVER_FULL)
+    if all(acquired is of_volumes[0] for acquired in of_volumes):
+        return of_volumes[0].astype(np.float32) / full
+    total = np.zeros(of_volumes[0].shape, dtype=np.float32)
+    for acquired in of_volumes:
+        total += acquired
+    return total / (full * np.float32(len(of_volumes)))
 
 
-def _drawn_on(scan: _Scan, chosen: np.ndarray, pixels: int) -> _Drawn:
-    """The pieces ``chosen`` of a scene, as the scan acquired them, on a grid over the
-    field that has ``pixels`` pixels a side: their centre lines, and the piece that
+def _in_parts(
+    scan: _Scan,
+    pixels: int,
+    pieces: Callable[[int], np.ndarray],
+    beside_px: np.ndarray | float,
+    draw: Callable[[np.ndarray, np.ndarray, tuple[int, int], np.ndarray], np.ndarray],
+) -> np.ndarray:
+    """Pieces of a scene drawn on a grid over the field that has ``pixels`` pixels a
+    side, as the first volume of the scan acquired them: for every pixel the number of
+    the piece that has it, and -1 where none has.
+
+    A picture shows the eye displaced in every part in which its A-scans read beside
+    their place. So each part is drawn by itself, with the pieces displaced as the
+    part shows them, and holds what falls on its own pixels: a line breaks where the
+    picture breaks. ``pieces(part)`` gives the numbers of the pieces of a part, in
+    rising order. ``draw(start, end, shape, numbers)`` draws pieces with those ends on
+    a grid of that shape and returns for every pixel the place of its piece in the
+    list given, as the raster does. A piece is given to it where its box, grown by
+    ``beside_px`` pixels (one number, or one for every piece of the scene), meets the
+    pixels of the part. A scan without a displaced A-scan has one part, which is
+    drawn as it lies in the eye.
+    """
+    per_fine_pixel = pixels / scan.side
+    start, end = scan.ends(per_fine_pixel)
+    parts = scan.parts()
+    if parts.still:
+        index = pieces(0)
+        held = draw(start[index], end[index], (pixels, pixels), index)
+        return np.append(index, -1)[held].astype(np.int32)
+    holder = np.full((pixels, pixels), -1, dtype=np.int32)
+    of_pixel = scan.part_of_pixels(pixels)
+    for part, (sx, sy) in enumerate(parts.shifts.tolist()):
+        inside = of_pixel == part
+        rows, columns = (np.flatnonzero(inside.any(axis=axis)) for axis in (1, 0))
+        top, left = int(rows[0]), int(columns[0])
+        shape = (int(rows[-1]) + 1 - top, int(columns[-1]) + 1 - left)
+        index = pieces(part)
+        # the part shows the eye sx fine columns further left and sy fine rows further
+        # down than it lies; the window of the part begins at its first pixel
+        moved = np.array([-sx * per_fine_pixel - left, sy * per_fine_pixel - top])
+        first, last = start[index] + moved, end[index] + moved
+        beside = beside_px[index] if isinstance(beside_px, np.ndarray) else beside_px
+        near = np.ones(len(index), dtype=bool)
+        for axis, size in ((0, shape[1]), (1, shape[0])):
+            near &= np.maximum(first[:, axis], last[:, axis]) + beside >= 0.0
+            near &= np.minimum(first[:, axis], last[:, axis]) - beside <= size
+        index = index[near]
+        held = np.append(index, -1)[draw(first[near], last[near], shape, index)]
+        window = holder[top : top + shape[0], left : left + shape[1]]
+        of_part = inside[top : top + shape[0], left : left + shape[1]]
+        window[of_part] = held[of_part]
+    return holder
+
+
+def _pieces_of(scan: _Scan, slab: str | None) -> Callable[[int], np.ndarray]:
+    """The pieces that are drawn in a part of a picture, for :func:`_in_parts`: those
+    whose lumen reaches a slab where the part shows them, or without a slab every piece
+    that is drawn at all."""
+    if slab is None:
+        every = np.flatnonzero(scan.vessels.drawable)
+        return lambda part: every
+    return lambda part: scan.reaching(slab, part)
+
+
+def _lines_on(scan: _Scan, slab: str | None, pixels: int) -> np.ndarray:
+    """The centre lines of the pieces of a slab, or without a slab of all pieces, as
+    the scan acquired them, on a grid over the field that has ``pixels`` pixels a
+    side: for every pixel the number of the piece whose line passes through it, of the
+    widest where several do, and -1 where none does. The lines are not thinned."""
+    lumen = scan.vessels.lumen_um
+
+    def draw(
+        start: np.ndarray, end: np.ndarray, shape: tuple[int, int], numbers: np.ndarray
+    ) -> np.ndarray:
+        return raster.lines(start, end, shape, rank=lumen[numbers])
+
+    return _in_parts(scan, pixels, _pieces_of(scan, slab), _BESIDE_A_LINE_PX, draw)
+
+
+def _lumens_on(scan: _Scan, slab: str | None, pixels: int, pixel_um: float) -> np.ndarray:
+    """The lumens of the pieces of a slab, or without a slab of all pieces, as the scan
+    acquired them, on a grid over the field that has ``pixels`` pixels of ``pixel_um``
+    a side: for every pixel the number of the widest piece whose lumen, as it is
+    drawn, holds the centre of the pixel, and -1 where none does."""
+    lumen = scan.vessels.lumen_um
+    width_px = 2.0 * scan.scene.pieces.drawn_um / pixel_um
+
+    def draw(
+        start: np.ndarray, end: np.ndarray, shape: tuple[int, int], numbers: np.ndarray
+    ) -> np.ndarray:
+        return raster.strokes(start, end, width_px[numbers], shape, rank=lumen[numbers])
+
+    beside = np.maximum(width_px, 0.0) / 2.0 + _BESIDE_A_LINE_PX
+    return _in_parts(scan, pixels, _pieces_of(scan, slab), beside, draw)
+
+
+def _drawn_on(scan: _Scan, slab: str, pixels: int) -> _Drawn:
+    """The pieces whose lumen reaches a slab, as the scan acquired them, on a grid over
+    the field that has ``pixels`` pixels a side: their centre lines, and the piece that
     every pixel belongs to.
 
     A pixel belongs to the widest piece whose lumen holds its centre or whose centre
@@ -1268,25 +1900,17 @@ def _drawn_on(scan: _Scan, chosen: np.ndarray, pixels: int) -> _Drawn:
     nearest pixel that one has. So a pixel inside a wide lumen is that of the wide
     vessel, also where the line of a capillary passes over it.
     """
-    per_fine_pixel = pixels / scan.side
-    start, end = scan.ends(per_fine_pixel)
-    index = np.flatnonzero(chosen)
-    shape = (pixels, pixels)
-    lumen = scan.vessels.lumen_um[index]
-    numbers = np.append(index, -1)
-    on_line = raster.lines(start[index], end[index], shape, rank=lumen)
-    pixel_um = scan.scene.grid.fine_um / per_fine_pixel
-    width_px = 2.0 * scan.scene.pieces.drawn_um[index] / pixel_um
-    in_lumen = raster.strokes(start[index], end[index], width_px, shape, rank=lumen)
-    rank = np.append(lumen, -math.inf)
-    held = np.where(rank[in_lumen] >= rank[on_line], in_lumen, on_line)
-    owner = numbers[held]
-    if (held >= 0).any() and not (held >= 0).all():
+    on_line = _lines_on(scan, slab, pixels)
+    pixel_um = scan.scene.grid.fine_um / (pixels / scan.side)
+    in_lumen = _lumens_on(scan, slab, pixels, pixel_um)
+    rank = np.append(scan.vessels.lumen_um, -math.inf)
+    owner = np.where(rank[in_lumen] >= rank[on_line], in_lumen, on_line)
+    if (owner >= 0).any() and not (owner >= 0).all():
         rows, columns = ndimage.distance_transform_edt(
-            held < 0, return_distances=False, return_indices=True
+            owner < 0, return_distances=False, return_indices=True
         )
         owner = owner[rows, columns]
-    return _Drawn(numbers[on_line].astype(np.int32), owner.astype(np.int32))
+    return _Drawn(on_line, owner.astype(np.int32))
 
 
 def _thinned(on_line: np.ndarray) -> np.ndarray:
@@ -1331,14 +1955,15 @@ def _fovea(scan: _Scan) -> tuple[int, int] | None:
     return row, column
 
 
-def _inside(scan: _Scan, polygon_mm: Any) -> np.ndarray:
+def _inside(scan: _Scan, polygon_mm: Any, beside: int = 0) -> np.ndarray:
     """The fine pixels of the field whose centres lie inside a closed polygon of
-    points (x, y) in mm, by the rule of even and odd."""
+    points (x, y) in mm, by the rule of even and odd; with ``beside``, those of the
+    field and of so many fine pixels beyond it on every side."""
     grid, side = scan.scene.grid, scan.side
     points = np.asarray(polygon_mm, dtype=np.float64)
     column = grid.column(points[:, 0]) - grid.margin_px
     row = grid.row(points[:, 1]) - grid.margin_px
-    crossings = np.zeros((side, side + 1), dtype=np.int32)
+    crossings = np.zeros((side + 2 * beside, side + 2 * beside + 1), dtype=np.int32)
     for number in range(len(points)):
         (x0, y0), (x1, y1) = (
             (column[at], row[at]) for at in (number, (number + 1) % len(points))
@@ -1346,15 +1971,28 @@ def _inside(scan: _Scan, polygon_mm: Any) -> np.ndarray:
         if y0 == y1:
             continue
         low, high = min(y0, y1), max(y0, y1)
-        first = max(math.ceil(low - 0.5), 0)
-        last = min(math.ceil(high - 0.5), side)
+        first = max(math.ceil(low - 0.5), -beside)
+        last = min(math.ceil(high - 0.5), side + beside)
         if first >= last:
             continue
         centres = np.arange(first, last) + 0.5
         crossed = x0 + (centres - y0) * (x1 - x0) / (y1 - y0)
-        beyond = np.clip(np.ceil(crossed - 0.5), 0, side).astype(np.int64)
-        np.add.at(crossings, (np.arange(first, last), beyond), 1)
-    return (np.cumsum(crossings[:, :side], axis=1) % 2).astype(bool)
+        beyond = np.clip(np.ceil(crossed - 0.5), -beside, side + beside).astype(np.int64)
+        np.add.at(crossings, (np.arange(first, last) + beside, beyond + beside), 1)
+    return (np.cumsum(crossings[:, :-1], axis=1) % 2).astype(bool)
+
+
+def _outline(scan: _Scan, polygon_mm: Any) -> np.ndarray:
+    """The inside of a polygon on the fine pixels of the field as the scan acquired
+    it: a truth value, and for a scan whose volumes read it at two places the share
+    of the volumes that have a pixel inside."""
+    if scan.still:
+        return _inside(scan, polygon_mm)
+    on_grid = _inside(scan, polygon_mm, scan.scene.grid.margin_px)
+    total = np.zeros((scan.side, scan.side), dtype=np.float32)
+    for volume in range(len(scan.shifts)):
+        total += scan.through(on_grid, volume)
+    return total / np.float32(len(scan.shifts))
 
 
 # ----------------------------------------------------------------------------
@@ -1388,8 +2026,9 @@ def _picture_statistics(scan: _Scan, name: str, slab: str) -> tuple[float, float
 
 def _chosen(scan: _Scan, name: str, record: Policy) -> np.ndarray:
     """The pieces of a scene that a policy chooses in a shot, by its own record and
-    without the policies that it adds: a truth value for every piece."""
-    vessels, pieces = scan.vessels, scan.scene.pieces
+    without the policies that it adds: a truth value for every piece. A piece is asked
+    where the scan shows it."""
+    vessels, pieces = scan.shown, scan.scene.pieces
     of_slab = _of_slab(scan, record.slab)
     candidates = vessels.reaches[record.slab] & np.isin(pieces.kind, record.kinds)
     if record.drawn_only:
@@ -1471,6 +2110,23 @@ def _stroke_px(scan: _Scan, name: str, record: Policy, chosen: np.ndarray) -> np
     return width
 
 
+def _strokes_of(scan: _Scan, chosen: np.ndarray, width_px: np.ndarray) -> np.ndarray:
+    """The pixels of the picture that the strokes of the pieces ``chosen`` cover, each
+    drawn ``width_px`` pixels wide (a number for each of them), as the scan acquired
+    the pieces."""
+    numbers = np.flatnonzero(chosen)
+    width = np.zeros(len(chosen))
+    width[numbers] = width_px
+
+    def draw(
+        start: np.ndarray, end: np.ndarray, shape: tuple[int, int], drawn: np.ndarray
+    ) -> np.ndarray:
+        return raster.strokes(start, end, width[drawn], shape)
+
+    beside = width / 2.0 + _BESIDE_A_LINE_PX
+    return _in_parts(scan, scan.pixels, lambda part: numbers, beside, draw) >= 0
+
+
 def _policy_label(
     scan: _Scan,
     name: str,
@@ -1493,9 +2149,7 @@ def _policy_label(
         piece, thinned = lines[record.slab]
         label = thinned & np.append(chosen, False)[piece]
     elif record.draw == "stroke":
-        start, end = scan.ends(scan.pixels / scan.side)
-        width = _stroke_px(scan, name, record, chosen)
-        label = raster.strokes(start[chosen], end[chosen], width, shape) >= 0
+        label = _strokes_of(scan, chosen, _stroke_px(scan, name, record, chosen))
     else:
         of_slab = _of_slab(scan, record.slab)
         if of_slab.nearest is None:
@@ -1517,12 +2171,11 @@ def _policy_label(
 
 
 # ----------------------------------------------------------------------------
-# what is refused
+# what is refused, and what a record says of its scan
 # ----------------------------------------------------------------------------
 def _settings(scene: Scene, shot: Shot) -> Acquisition:
     """The settings of the scan of a shot, from its record; ``ValueError`` for a shot
-    that was not made of the scene, and ``NotImplementedError`` for one with a setting
-    for which the labels have no step."""
+    that was not made of the scene."""
     preset, record = scene.preset, shot.record
     try:
         acquisition = Acquisition(**record["acquisition"])
@@ -1561,14 +2214,154 @@ def _settings(scene: Scene, shot: Shot) -> Acquisition:
             f"gives a scan with these settings a beam of {of_scene[1]:g} um, a unit V "
             f"of {of_scene[2]:g} and pictures of {shape[0]} pixels a side."
         )
-    for name, (off, step) in _WITHOUT_A_STEP.items():
-        value = getattr(acquisition, name)
-        if value != off:
-            raise NotImplementedError(
-                f"The labels have no step for {step} yet: they take a shot with "
-                f"{name} = {off!r} only, and this shot was made with {name} = {value!r}."
-            )
     return acquisition
+
+
+def _along_b_scans(of_b_scans: np.ndarray, volume: int) -> np.ndarray:
+    """A number for every B-scan of a volume as an array that lies over a picture: one
+    for every row in the first volume, whose B-scans are the rows, and one for every
+    column in the second."""
+    return of_b_scans[:, None] if volume == 0 else of_b_scans[None, :]
+
+
+def _a_scan_map(record: Mapping[str, Any], name: str, shape: tuple[int, int]) -> np.ndarray:
+    """A map of the A-scans from the record of a shot, or a ``ValueError`` that names
+    it."""
+    try:
+        found = np.asarray(record[name])
+    except KeyError as error:
+        raise ValueError(_not_said(f"it has no {name!r}")) from error
+    if found.shape != shape or found.dtype.kind not in "biuf":
+        raise ValueError(
+            _not_said(
+                f"its {name!r} is no map of the A-scans, of the shape {shape}: it has "
+                f"the type {found.dtype} and the shape {found.shape}"
+            )
+        )
+    return found
+
+
+def _not_said(what: str) -> str:
+    """What is said of a record that does not say what happened in its scan."""
+    return (
+        "The record of the shot does not say what happened in its scan as an "
+        f"acquisition writes it: {what}. The labels read, for every volume, its "
+        "'shift_px', its 'events' and its 'blinks', and the maps "
+        f"{', '.join(repr(name) for name in _OF_THE_MOTION[1:])} and "
+        "'reflectance_log10'."
+    )
+
+
+def _motion(
+    scene: Scene, record: Mapping[str, Any]
+) -> tuple[tuple[np.ndarray, ...], list[np.ndarray], np.ndarray]:
+    """What moved in the scan of a shot, from its record: for every volume the shift of
+    each of its A-scans, in whole fine pixels along x and along y, and what its dark
+    lines and its blinks leave of the flow of each of its B-scans; and the A-scans
+    that a blink took.
+
+    ``ValueError`` is raised for a record that does not hold these for the volumes of
+    the preset, for a shift that reads beyond the fine grid of the scene, and for a
+    record whose lists of events and blinks say another thing than its maps."""
+    grid, volumes = scene.grid, scene.preset.volumes
+    shape = (grid.a_scans, grid.a_scans)
+    of_volumes = record.get("volumes")
+    if not isinstance(of_volumes, (list, tuple)) or len(of_volumes) != volumes:
+        raise ValueError(
+            _not_said(
+                f"its 'volumes' are not the {volumes} of the preset {scene.preset.name!r}"
+            )
+        )
+    shifts, left, gains, blinks = [], [], [], []
+    for volume, of_volume in enumerate(of_volumes):
+        try:
+            shift = np.asarray(of_volume["shift_px"])
+            gain, blink = np.ones(shape[0]), np.zeros(shape[0], dtype=bool)
+            for event in of_volume["events"]:
+                first = int(event["line"])
+                gain[first : first + int(event["width"])] *= float(event["gain"])
+            for band in of_volume["blinks"]:
+                first = int(band["line"])
+                blink[first : first + int(band["lines"])] = True
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError(
+                _not_said(
+                    f"volume {volume} lacks its shifts, its events or its blinks "
+                    f"({type(error).__name__}: {error})"
+                )
+            ) from error
+        if shift.shape != (*shape, 2) or shift.dtype.kind not in "iu":
+            raise ValueError(
+                _not_said(
+                    f"'shift_px' of volume {volume} is not whole fine pixels along x and "
+                    f"along y for every A-scan, of the shape {(*shape, 2)}: it has the "
+                    f"type {shift.dtype} and the shape {shift.shape}"
+                )
+            )
+        shift = shift.astype(np.int64)
+        if shift.size and int(np.abs(shift).max()) > grid.margin_px:
+            raise ValueError(
+                _not_said(
+                    f"'shift_px' of volume {volume} has a shift of "
+                    f"{int(np.abs(shift).max())} fine pixels, and the fine grid of the "
+                    f"scene ends {grid.margin_px} fine pixels beside the field"
+                )
+            )
+        shifts.append(shift)
+        gains.append(_along_b_scans(gain, volume))
+        blinks.append(_along_b_scans(blink, volume))
+        left.append(
+            np.broadcast_to(_along_b_scans(np.where(blink, 0.0, gain), volume), shape)
+        )
+    line_gain = _a_scan_map(record, "line_gain", shape)
+    taken = _a_scan_map(record, "blink", shape)
+    by_lists, in_a_band = np.zeros(shape), np.zeros(shape, dtype=bool)
+    for gain, blink in zip(gains, blinks):
+        by_lists += gain / volumes
+        in_a_band |= blink
+    if (
+        np.abs(by_lists - line_gain).max() > _SAME_GAIN
+        or taken.dtype != bool
+        or not np.array_equal(in_a_band, taken)
+    ):
+        raise ValueError(
+            _not_said(
+                "the dark lines and the blinks of its lists ('events' and 'blinks' of "
+                "every volume) are not those of its maps ('line_gain', 'blink')"
+            )
+        )
+    return tuple(shifts), left, taken
+
+
+def _scan_of(scene: Scene, shot: Shot, acquisition: Acquisition, vessels: _Vessels) -> _Scan:
+    """A shot of a scene as the labels read it: with the shifts of its A-scans, and
+    with what its reflectance, its dark lines and its blinks leave of the flow of
+    every volume."""
+    record = shot.record
+    shape = (scene.grid.a_scans, scene.grid.a_scans)
+    shifts, of_lines, blink = _motion(scene, record)
+    # The record holds the reflectance as 32-bit numbers. The level of the scan is taken
+    # as such a number as well, so that a scan whose reflectance is its level alone
+    # keeps all of its flow to the last digit.
+    of_reflectance = compose.flow_factor(
+        _a_scan_map(record, "reflectance_log10", shape),
+        float(np.float32(acquisition.signal)),
+        scene.preset.flow_coupling,
+    )
+    left: list[np.ndarray | None] = []
+    for of_volume in of_lines:
+        of_flow = of_reflectance * of_volume
+        left.append(None if (of_flow == 1.0).all() else of_flow)
+    return _Scan(
+        scene=scene,
+        shot=shot,
+        acquisition=acquisition,
+        vessels=vessels,
+        shifts=shifts,
+        left=tuple(left),
+        blink=blink if blink.any() else None,
+        made={},
+    )
 
 
 def _check_filters(scene: Scene, beam_fwhm_um: float) -> None:
@@ -1700,32 +2493,32 @@ def labels(
     policies: Mapping[str, Policy] | bool = True,
 ) -> dict[str, np.ndarray]:
     """The labels of one shot of a scene, by their names, on the grid of the exported
-    picture: what the network holds there, what the picture is expected to show of it,
-    and what the graders of a label set would mark.
+    picture: what the network holds there, what the scan can show of it, what the
+    graders of a label set would mark, and where the scan left its marks.
 
-    ``shot`` is a scan of ``scene`` (:func:`~vivarium_eye_vessels.octa.acquire.acquire`).
-    ``slabs`` names the slabs of the preset for which labels are wanted, by default
-    those of the pictures of the shot. With ``fine`` every label that is a share or a
-    truth value of a place is returned on the fine grid of the field as well, four
-    times the A-scans a side, under ``<name>_fine``. ``policies`` is True for the
-    policies of ``POLICIES`` (those whose slab was asked for), False for none, or a
-    dict of names and :class:`Policy` records, each of which gives a label under its
-    name. ``LABELS`` describes every label; the head of the module says how each is
-    made.
+    ``shot`` is a scan of ``scene`` (:func:`~vivarium_eye_vessels.octa.acquire.acquire`),
+    with or without motion. ``slabs`` names the slabs of the preset for which labels
+    are wanted, by default those of the pictures of the shot. With ``fine`` every
+    label that is a share or a truth value of a place in the eye is returned on the
+    fine grid of the field as well, four times the A-scans a side, under
+    ``<name>_fine``. ``policies`` is True for the policies of ``POLICIES`` (those whose
+    slab was asked for), False for none, or a dict of names and :class:`Policy`
+    records, each of which gives a label under its name. ``LABELS`` describes every
+    label; the head of the module says how each is made.
 
     The arrays are the caller's own. Neither the scene nor the shot is changed, but
     for what the scene keeps for the beam of the shot. Of a shot the labels read its
     record and not its noise: two scans of a scene with the same settings have the
-    same labels, but for what the seed of a scan puts into its record (where the
-    shadows of its floaters lie, which lower the level of its noise, and the white of
-    a device that sets it for every picture) and for a policy that counts its level in
-    standard deviations of the grey of the picture.
+    same labels, but for what the seed of a scan puts into its record (what moved in
+    it, where the shadows of its floaters lie, and the white of a device that sets it
+    for every picture), for the three masks of where a tail acted, which are events
+    of a scan, and for a policy that counts its level in standard deviations of the
+    grey of the picture.
 
     ``ValueError`` is raised for what is no scene and no shot, for a shot that was not
-    made of the scene, for a slab that the preset does not have (the message names the
-    slabs that it has), and for policies that cannot be drawn, as the head of the
-    module lists them. ``NotImplementedError`` is raised for a shot with motion or a
-    blink.
+    made of the scene or whose record does not say what happened in its scan, for a
+    slab that the preset does not have (the message names the slabs that it has), and
+    for policies that cannot be drawn, as the head of the module lists them.
     """
     if not isinstance(scene, Scene):
         raise ValueError(
@@ -1749,17 +2542,18 @@ def labels(
         vessels = scene.kept(
             ("labels: the pieces", tree_roles), lambda: _vessels(scene, tree_roles)
         )
-        scan = _Scan(scene, shot, acquisition, vessels, {})
+        scan = _scan_of(scene, shot, acquisition, vessels)
+        of_record = _of_the_record(scan, names)
         out: dict[str, np.ndarray] = {}
-        _exact(out, scan, names, bool(fine))
+        free = _exact(out, scan, names, bool(fine))
         kind_of = np.append(scene.pieces.kind, 0).astype(np.uint8)
-        drawn = {name: _drawn_on(scan, vessels.reaches[name], scan.pixels) for name in names}
+        drawn = {name: _drawn_on(scan, name, scan.pixels) for name in names}
         lines = {name: (drawn[name].on_line, _thinned(drawn[name].on_line)) for name in names}
         for name in names:
             on_line, thinned = lines[name]
             lumen_um = np.append(vessels.lumen_um, 0.0)[on_line]
             out[f"centreline_{name}"] = np.where(thinned, lumen_um, 0.0).astype(np.float32)
-        of_all = _lines_on(scan, vessels.drawable, scan.pixels)
+        of_all = _lines_on(scan, None, scan.pixels)
         out["centreline_kind"] = np.where(_thinned(of_all), kind_of[of_all], 0).astype(
             np.uint8
         )
@@ -1767,14 +2561,13 @@ def labels(
         fovea = _fovea(scan)
         zone_visible = {}
         for name in names:
-            free = scene.slabs[name].lumen < _FREE_BELOW * raster.COVER_FULL
             erosion = max(1, round(_ZONE_EROSION_UM / scene.grid.fine_um))
-            _put(out, scan, f"zone_{name}", _zone(free, fovea, erosion), bool(fine))
+            _put(out, scan, f"zone_{name}", _zone(free[name], fovea, erosion), bool(fine))
         outline = scene.meta["avascular_zone"]["outline_mm"]
         inside = np.zeros((scan.side, scan.side), dtype=bool)
         if outline is not None:
-            inside = _inside(scan, outline)
-        _put(out, scan, "zone_outline", inside, bool(fine))
+            inside = _outline(scan, outline)
+        _put_truth(out, scan, "zone_outline", inside, bool(fine))
 
         for name in names:
             visible = _visible(_of_slab(scan, name))
@@ -1788,19 +2581,41 @@ def labels(
             )
             zone_visible[name] = out[f"zone_visible_{name}"]
 
+        out.update(of_record)
         for name, record in asked.items():
             out[name] = _policy_label(scan, name, known, lines, zone_visible[record.slab])
     return out
 
 
-def _exact(out: dict[str, np.ndarray], scan: _Scan, names: Sequence[str], fine: bool) -> None:
+def _put_truth(
+    out: dict[str, np.ndarray], scan: _Scan, name: str, fine_map: np.ndarray, fine: bool
+) -> None:
+    """Enter a label that is a truth value of a place in the eye, from a map of the
+    fine pixels of the field that is a truth value or, where the volumes of a scan
+    read a place twice, the share of the volumes in which it holds: true from one half
+    on, on the fine grid as in the picture."""
+    if fine_map.dtype == bool:
+        _put(out, scan, name, fine_map, fine)
+        return
+    out[name] = _share(scan, fine_map) >= 0.5
+    if fine:
+        out[f"{name}_fine"] = fine_map >= 0.5
+
+
+def _exact(
+    out: dict[str, np.ndarray], scan: _Scan, names: Sequence[str], fine: bool
+) -> dict[str, np.ndarray]:
     """Enter the labels that are geometry alone: the lumen of every slab asked for, of
-    every kind and of every bed, the vessels without flow, and the calibre."""
+    every kind and of every bed, the vessels without flow, and the calibre. Returns
+    for every slab the fine pixels of the field that are free of its lumen."""
     scene, vessels = scan.scene, scan.vessels
     full = np.float32(raster.COVER_FULL)
+    free = {}
     for name in names:
-        lumen = scene.slabs[name].lumen.astype(np.float32) / full
-        _put(out, scan, f"lumen_{name}", lumen, fine)
+        of_volumes = scan.lumen(name)
+        _put(out, scan, f"lumen_{name}", _merged_cover(of_volumes), fine)
+        over_lumen = np.sum(of_volumes, axis=0, dtype=np.int32)
+        free[name] = over_lumen < _FREE_BELOW * raster.COVER_FULL * len(of_volumes)
     cover = scene.kept(
         "labels: the cover of every kind and bed", lambda: _cover_by_group(scene)
     )
@@ -1813,13 +2628,55 @@ def _exact(out: dict[str, np.ndarray], scan: _Scan, names: Sequence[str], fine: 
         "no_flow": cover["no_flow"],
     }
     for name, of_group in by_name.items():
-        _put(out, scan, name, scan.as_acquired(of_group).astype(np.float32) / full, fine)
+        if scan.still:
+            acquired = scan.of_field(of_group).astype(np.float32) / full
+        else:
+            acquired = _merged_cover(
+                [scan.through(of_group, volume) for volume in range(len(scan.shifts))]
+            )
+        _put(out, scan, name, acquired, fine)
 
-    start, end = scan.ends(scan.pixels / scan.side)
-    index = np.flatnonzero(vessels.drawable)
-    width_px = 2.0 * scene.pieces.drawn_um[index] / scan.pixel_um
-    lumen_um = vessels.lumen_um[index]
-    widest = raster.strokes(
-        start[index], end[index], width_px, (scan.pixels, scan.pixels), rank=lumen_um
-    )
-    out["calibre"] = raster.values_of(widest, lumen_um.astype(np.float32))
+    widest = _lumens_on(scan, None, scan.pixels, scan.pixel_um)
+    out["calibre"] = raster.values_of(widest, vessels.lumen_um.astype(np.float32))
+    return free
+
+
+def _of_the_record(scan: _Scan, names: Sequence[str]) -> dict[str, np.ndarray]:
+    """The labels that say where the scan left its marks, each a map of the A-scans
+    from the record of the shot on the grid of the exported picture: for every slab
+    asked for of which the shot has a picture the three masks of where a tail acted,
+    and for the whole scan its bright and dark lines, its blinks, how far its A-scans
+    read from their places and from each other, and its reflectance. ``ValueError``
+    for a record that does not hold them."""
+    record, grid = scan.shot.record, scan.scene.grid
+    shape = (grid.a_scans, grid.a_scans)
+    out: dict[str, np.ndarray] = {}
+
+    def on_picture(a_scan_map: np.ndarray) -> np.ndarray:
+        if a_scan_map.dtype == bool:
+            return _on_export_grid(a_scan_map, scan.pixels) >= 0.5
+        return np.array(_on_export_grid(a_scan_map, scan.pixels))
+
+    for mask in ("replica", "replica_left", "removed_flow"):
+        by_slab = record.get(mask)
+        if not isinstance(by_slab, Mapping):
+            raise ValueError(_not_said(f"it has no masks {mask!r} by slab"))
+        for name in names:
+            if name in by_slab:
+                found = np.asarray(by_slab[name])
+                if found.shape != shape or found.dtype != bool:
+                    raise ValueError(
+                        _not_said(f"{mask!r} of the slab {name!r} is no mask of the A-scans")
+                    )
+                out[f"{mask}_{name}"] = on_picture(found)
+    of_the_scan = {
+        "bright_lines": "rise",
+        "dark_lines": "line_gain",
+        "blink": "blink",
+        "displacement_um": "displacement_um",
+        "doubling_um": "doubling_um",
+        "reflectance_log10": "reflectance_log10",
+    }
+    for name, of_record in of_the_scan.items():
+        out[name] = on_picture(_a_scan_map(record, of_record, shape))
+    return out

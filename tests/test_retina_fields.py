@@ -41,6 +41,12 @@ KEY = tissue.seed_key(SEED)
 # mm between tissue sites: about a quarter of the sites of the default plexus
 COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 P = bed_params.PARAMS
+# The plans of this file are made of the node table as it is, every row of it drawn,
+# whatever the default of ``stems`` is: the trees drawn by hand and what is pinned of
+# the seed were laid out and measured on that rule. What kept segments and stems make
+# of a node table is held in ``test_retina_drawn_table.py``, and fields that are built
+# with them in the tests of a field.
+EVERY_ROW = {"stems": 0}
 UM = 1e-3
 
 # The boxes of the grown eye, x0, x1, y0, y1 in mm: about the fovea; inside that one and
@@ -305,7 +311,7 @@ def plan_by_hand(
     ``artery_on_top`` given, the artery lies on top at every crossing, or the vein."""
     state, nodes, row = by_hand(rows, order)
     if artery_on_top is None:
-        return wiring.eye_plan(state, nodes, layers=layers), row
+        return wiring.eye_plan(state, nodes, EVERY_ROW, layers), row
 
     class OneOnTop(wiring.EyePlan):
         """A plan in which the same vessel lies on top at every crossing."""
@@ -313,7 +319,7 @@ def plan_by_hand(
         def artery_on_top(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
             return np.full(np.shape(x), artery_on_top)
 
-    return OneOnTop.of_eye(state, nodes, layers=layers), row
+    return OneOnTop.of_eye(state, nodes, EVERY_ROW, layers), row
 
 
 def pieces_by_the_rule(
@@ -622,7 +628,7 @@ def eye() -> wiring.EyePlan:
     """The plan of an eye that was grown to the end on the coarse plexus."""
     state = plexus.run(SEED, COARSE_PLEXUS)
     nodes = network.vessel_network(state, SEED)
-    return wiring.eye_plan(state, nodes, layers=Remembering.of_state(state))
+    return wiring.eye_plan(state, nodes, EVERY_ROW, Remembering.of_state(state))
 
 
 def of_a_box(plan: wiring.EyePlan, box: Box) -> tuple[fields.Drawn, fields.BedFields]:
@@ -1006,7 +1012,7 @@ def test_the_plan_is_asked_with_the_crossing_point_as_it_is_computed() -> None:
             return super().artery_on_top(x, y)
 
     state, nodes, row = by_hand(rows)
-    plan = Asked.of_eye(state, nodes)
+    plan = Asked.of_eye(state, nodes, EVERY_ROW)
     drawn = fields.drawn(plan, CROSSING_BOX, {})
     table = drawn.crossings
     assert len(table) == 1
@@ -1920,7 +1926,7 @@ def test_a_strand_of_the_intermediate_bed_changes_its_level_within_25_um_of_a_ju
     nowhere else does the level change. The level is the same whichever end of the
     strand is called the first."""
     state, nodes, _ = by_hand(CROSSING)
-    plan = wiring.eye_plan(state, nodes, layers=Even.of_state(state))
+    plan = wiring.eye_plan(state, nodes, EVERY_ROW, Even.of_state(state))
     drawn = fields.drawn(plan, CROSSING_BOX, {})
     bed_fields = fields.BedFields(plan, drawn, CROSSING_BOX, {})
     seen, held_between = set(), 0

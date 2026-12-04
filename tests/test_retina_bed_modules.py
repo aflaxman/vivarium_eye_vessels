@@ -135,9 +135,11 @@ def test_no_module_of_the_beds_imports_one_that_stands_on_it() -> None:
 
 @pytest.fixture(scope="module")
 def eye() -> wiring.EyePlan:
-    """The plan of an eye that was grown to the end on the coarse plexus."""
+    """The plan of an eye that was grown to the end on the coarse plexus, with every
+    row of its node table drawn, whatever the default of ``stems`` is: the places of
+    the superficial bed are made up here on every row of its twigs."""
     state = plexus.run(SEED, COARSE_PLEXUS)
-    return wiring.eye_plan(state, network.vessel_network(state, SEED))
+    return wiring.eye_plan(state, network.vessel_network(state, SEED), {"stems": 0})
 
 
 @pytest.fixture(scope="module")

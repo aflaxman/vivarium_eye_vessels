@@ -46,8 +46,12 @@ again on the 30 scans of the training folder.
 
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,
 and ``generator(seed, stream, *key)`` gives the generator of one. The randomiser has a
-stream of its own. It never reads or advances the global generator of numpy or the
-generator of an eye, and the module imports nothing of the growth engine.
+stream of its own. The stream ``plateau`` is that of no scan: the unit of a preset
+whose speckle is correlated along depth is a mean over the columns of a reference
+lumen, which ``presets.plateau_gain`` draws from it under the seed 0, so that the unit
+is one number for every scan. The randomiser never reads or advances the global
+generator of numpy or the generator of an eye, and the module imports nothing of the
+growth engine.
 
 ``defocus_um`` is a length in um; ``signal``, ``tilt`` and ``vignette`` are logarithms
 to the base 10 of a reflectance; ``black_shift`` is in units of V, the level at which a
@@ -86,6 +90,7 @@ STREAMS: dict[str, int] = {
     "texture": 7006,
     "floaters": 7007,
     "randomise": 7008,
+    "plateau": 7009,
 }
 
 

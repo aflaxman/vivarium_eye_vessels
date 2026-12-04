@@ -71,9 +71,12 @@ def occupancy_piece_by_piece(
     k_top: int,
     cells: int,
     weight: np.ndarray | None = None,
+    looks_rule: str = "plus_one",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
     """The rule of the occupancy, one piece and one cell at a time: cover, moving cover
-    and looks of the cells, and the number of pieces that were drawn."""
+    and looks of the cells, and the number of pieces that were drawn. By the rule
+    "plus_one" a lumen has one look and one more for every 5 um of its height, by the
+    rule "at_least_one" one for every 5 um of its height and one at the least."""
     rows, cols = shape
     cover = np.zeros((cells, rows, cols), dtype=np.uint8)
     moving = np.zeros((cells, rows, cols), dtype=np.uint8)
@@ -112,7 +115,10 @@ def occupancy_piece_by_piece(
         khi = np.floor((zc + h) / DZ).astype(int)
         value = np.round(cov * 255.0).astype(np.uint8)
         moved = np.round(cov * weight[i] * 255.0).astype(np.uint8)
-        per_um = 1.0 / DZ + 1.0 / np.maximum(2.0 * h, 1e-9)
+        if looks_rule == "plus_one":
+            per_um = 1.0 / DZ + 1.0 / np.maximum(2.0 * h, 1e-9)
+        else:
+            per_um = np.maximum(1.0 / DZ, 1.0 / np.maximum(2.0 * h, 1e-9))
         first = max(int(klo[mask].min()), k_top)
         last = min(int(khi[mask].max()), k_top + cells - 1)
         for k in range(first, last + 1):
@@ -465,6 +471,65 @@ def test_under_its_axis_a_sloped_vessel_follows_its_axis() -> None:
         assert abs(total - (1.0 + 2.0 * radius_um / DZ)) <= 0.01 * len(filled), column
         seen_cells.update(filled.tolist())
     assert seen_cells == set(range(2, 14))
+
+
+@pytest.mark.parametrize("radius_um", [1.0, 2.5, 3.25, 4.0, 10.0, 30.0])
+def test_by_the_other_rule_a_lumen_has_a_look_for_every_cell_of_its_height_and_one_at_least(
+    radius_um: float,
+) -> None:
+    """The rule "at_least_one", on a vessel in one piece at twenty depths: under its axis
+    the looks of its cells add up to the larger of 1 and 2 r / 5, within a hundredth of
+    a look for each cell, and no cell has more than one. The lumen lies in the same
+    cells with the same cover as by the rule "plus_one"."""
+    for step in range(20):
+        depth_um = 60.0 + 0.25 * step
+        window = cells_about(depth_um, radius_um)
+        vessel = level_vessel(radius_um, depth_um)
+        weight = np.array([0.4])
+        cells = raster.occupancy(**vessel, **window, weight=weight, looks_rule="at_least_one")
+        as_built = raster.occupancy(**vessel, **window, weight=weight)
+        cover, looks = cells.cover[:, 20, 25], cells.looks[:, 20, 25]
+
+        first = int(np.floor((depth_um - radius_um) / DZ)) - window["k_top"]
+        last = int(np.floor((depth_um + radius_um) / DZ)) - window["k_top"]
+        filled = np.flatnonzero(cover)
+        assert filled.tolist() == list(range(first, last + 1)), (radius_um, depth_um)
+        assert not looks[cover == 0].any()
+        total = looks.sum() / raster.LOOKS_ONE
+        assert abs(total - max(1.0, 2.0 * radius_um / DZ)) <= 0.01 * len(filled)
+        assert looks.max() <= raster.LOOKS_ONE
+        # cover and moving cover do not depend on the rule; the looks do
+        np.testing.assert_array_equal(cells.cover, as_built.cover)
+        np.testing.assert_array_equal(cells.moving, as_built.moving)
+        assert cells.moving is not cells.cover and cells.counts == as_built.counts
+        built = as_built.looks[:, 20, 25].sum() / raster.LOOKS_ONE
+        assert abs(built - (1.0 + 2.0 * radius_um / DZ)) <= 0.01 * len(filled)
+        assert (cells.looks <= as_built.looks).all() and (cells.looks < as_built.looks).any()
+
+
+def test_the_rule_of_the_looks_is_one_of_two_and_the_first_unless_another_is_named() -> None:
+    """With the rule "plus_one" every array is the array of the call that names no
+    rule, to the last value; a word that is no rule is refused."""
+    for seed in (0, 1, 2, 3):
+        pieces = random_pieces(seed, FINE, (90, 120))
+        unnamed = raster.occupancy(**pieces)
+        named = raster.occupancy(**pieces, looks_rule="plus_one")
+        for array in ("cover", "moving", "looks"):
+            np.testing.assert_array_equal(getattr(named, array), getattr(unnamed, array))
+        assert named.counts == unnamed.counts
+        # and by either rule the cells are those of the rule piece by piece
+        other = raster.occupancy(**pieces, looks_rule="at_least_one")
+        np.testing.assert_array_equal(other.cover, unnamed.cover)
+        np.testing.assert_array_equal(other.moving, unnamed.moving)
+        assert not np.array_equal(other.looks, unnamed.looks)
+        assert_same_cells(other, {**pieces, "looks_rule": "at_least_one"})
+    vessel = {**level_vessel(3.25, 62.5), "k_top": 10, "cells": 5}
+    for no_rule in ("at_least_two", "plus one", "PLUS_ONE", "", None, 1, True):
+        with pytest.raises(
+            ValueError, match=r"looks_rule must be one of \['plus_one', 'at_least_one'\]"
+        ) as refusal:
+            raster.occupancy(**vessel, looks_rule=no_rule)  # type: ignore[arg-type]
+        assert repr(no_rule) in str(refusal.value)
 
 
 def test_where_two_vessels_cross_in_a_cell_the_larger_value_stands() -> None:

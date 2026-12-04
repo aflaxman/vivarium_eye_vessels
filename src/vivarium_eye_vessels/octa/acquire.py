@@ -34,19 +34,24 @@ of. In the order in which a scan passes through them:
   it fills, and nothing deeper in blood: neither the lower part of a wide lumen nor a
   vessel under it.
 - *Speckle* (:func:`speckle_normals`, :func:`largest_look`). In every cell the signal is
-  multiplied by the largest of the n looks that are seen there, each a log-normal
-  number of mean 1: for a standard normal z, exp(sd q - sd^2 / 2) with q the quantile
-  of N(z)^(1 / n), n whole or a fraction. z is independent between volumes and, unless
-  the preset gives the speckle a correlation in depth, between cells; along the fast
-  axis it is a first-order autoregressive series. Every cell of every volume has a
-  generator of its own, named by the seed, the stream, the volume and the number of the
-  cell, so that the speckle of a cell does not depend on what else a scene holds.
+  multiplied by the largest of the n looks that are seen there, each a number of mean 1
+  by the law of a look of the preset (``look_law``). Under the law that every preset
+  holds a look is a log-normal number: for a standard normal z, exp(sd q - sd^2 / 2)
+  with q the quantile of N(z)^(1 / n), n whole or a fraction. Under the other law it is
+  the mean of one to three Weibull variates, at the same share N(z)^(1 / n). z is
+  independent between volumes and, unless the preset gives the speckle a correlation in
+  depth, between cells; along the fast axis it is a first-order autoregressive series.
+  Every cell of every volume has a generator of its own, named by the seed, the stream,
+  the volume and the number of the cell, so that the speckle of a cell does not depend
+  on what else a scene holds.
 - *Projection* (:func:`project`). The flow of a slab at an A-scan is the largest
   speckled signal over the cells of the slab that the A-scan sees. So a lumen reads, on
   average, the expected largest of its looks times its noise-free signal: that, not the
   overlap law, sets a capillary against a wide vessel. A vessel with ``looks_max`` looks
   or more reads :func:`~vivarium_eye_vessels.octa.presets.plateau_gain` times the
-  signal of free flow, which is the unit V of the picture.
+  signal of free flow, which is the unit V of the picture; with a speckle that is
+  correlated in depth that unit is lower, because the cells of a lumen then give a
+  projection fewer independent values.
 - *Merging and smoothing* (:func:`merged`). The volumes of a device that scans twice,
   with crossed fast axes, are merged by their mean, and a Gaussian of ``smooth_px``
   pixels stands for all blur beyond the beam.
@@ -66,9 +71,14 @@ removal, the reflectance of a scan (signal strength, tilt, vignette, shadows), a
 motion (events, strips, blinks, bright lines). ``acquire`` raises ``NotImplementedError``
 for a setting that asks for one of them, and names it: a scan that it takes has
 ``background``, ``tails`` and ``motion`` 0 and none of the other artifacts, as
-``Acquisition(background=0, tails=0, motion=0)`` and ``QUIET`` have. A picture without
-static noise is black where no vessel is seen. The record of a shot has the entries of
-those parts all the same, with what they hold when nothing of the kind happened.
+``Acquisition(background=0, tails=0, motion=0)`` and ``QUIET`` have.
+:func:`settings_without_a_step` gives those settings, each with the value at which its
+step does nothing. A picture without static noise is black where no vessel is seen. The
+record of a shot has the entries of those parts all the same, with what they hold when
+nothing of the kind happened. Two forms of a preset have no step yet either, and are
+recorded with a shot: a weight of the tail that rises with the calibre
+(``tail_by_calibre_um``) and a scale of the static noise that grows with the tissue
+(``scale_per_um``).
 
 **What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
 and no acquisition, a slab that the preset does not have, and a preset with a number
@@ -79,7 +89,9 @@ refused raises whatever numpy, scipy or Pillow make of it. Three things a step r
 by itself, because the wrong value would give a wrong array without a word: a beam of a
 width below 0 (:func:`beam_sigmas_px`), an overlap constant below 0
 (:func:`cell_under_beam`), and a slab that the preset of the scene does not have
-(:func:`project`).
+(:func:`project`). And one because it would take memory without bound: a speckle that
+is correlated over more than 500 um of depth (:func:`speckle_normals`,
+:func:`project`).
 
 **What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives
 the same arrays. A seed is a whole number from 0 up, of any size
@@ -118,7 +130,15 @@ from scipy.signal import lfilter
 from scipy.special import ndtr, ndtri
 
 from vivarium_eye_vessels.octa import raster
-from vivarium_eye_vessels.octa.presets import PRESETS, Display, Preset, plateau_gain
+from vivarium_eye_vessels.octa.presets import (
+    _MOST_SPECKLE_DEPTH_UM,
+    LOOK_LAWS,
+    PRESETS,
+    Display,
+    Preset,
+    _weibull_quantile,
+    plateau_gain,
+)
 from vivarium_eye_vessels.octa.randomise import (
     QUIET,
     Acquisition,
@@ -152,8 +172,6 @@ _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
 _ROW_TREND_ROWS = 15.0
 # The slab whose picture gives the white of a device that sets it for every picture.
 _WHITE_SLAB = "superficial"
-# The speckle of a cell is correlated over no more depth than this, um.
-_MOST_SPECKLE_DEPTH_UM = 500.0
 # The settings of a scan whose step this chain does not have, with the value at which
 # that step does nothing and what the step is.
 _WITHOUT_A_STEP: dict[str, tuple[float, str]] = {
@@ -207,7 +225,11 @@ class Shot:
     before the removal.
 
     ``record`` says what acted where: the name of the ``preset`` and the fields in
-    which it differs from the preset of that name (``preset_changes``); the ``seed``;
+    which it differs from the preset of that name (``preset_changes``); the ``forms``
+    with which the picture was made, also where they are those of the preset of that
+    name (``look_law``, ``speckle_pairs``, ``looks_rule``, ``speckle_depth_um``,
+    ``looks_max``, ``tail_by_calibre_um`` and, for the two noise zones,
+    ``scale_per_um``); the ``seed``;
     the settings of the ``acquisition``; the width of the beam (``beam_um``), the
     ``plateau_gain`` of the scan, which is its unit V, and its ``white``; what the
     description of the ``network`` gives of the eye (``seed``, ``anat``, ``traits``);
@@ -430,7 +452,14 @@ def _depth_weights(depth_um: float) -> np.ndarray:
     """The weights with which the normal numbers of the cells about a cell make up its
     own, for a speckle that is correlated in depth with the full width at half maximum
     ``depth_um``: a Gaussian that ends four sigmas from its centre, divided by the root
-    of the sum of its squares. One weight of 1 where a cell stands alone."""
+    of the sum of its squares. One weight of 1 where a cell stands alone. A width above
+    the 500 um that an acquisition takes at most raises ``ValueError``: the weights of
+    a width without bound would take memory without bound."""
+    if depth_um > _MOST_SPECKLE_DEPTH_UM:
+        raise ValueError(
+            "The speckle of a cell is correlated over no more than "
+            f"{_MOST_SPECKLE_DEPTH_UM:g} um of depth (speckle_depth_um); got {depth_um!r}."
+        )
     sigma_cells = depth_um / _FWHM_PER_SIGMA / raster.DZ_UM
     reach = int(_FILTER_SIGMAS * sigma_cells + 0.5)
     if not reach:
@@ -478,7 +507,7 @@ def speckle_normals(
     of a cell are then a Gaussian mean, of that full width at half maximum, of the
     series of the cells about it, by their absolute numbers, divided by the root of
     the sum of the squared weights. They are standard normal again, and the same
-    whatever cells a scene holds.
+    whatever cells a scene holds. A ``depth_um`` above 500 um raises ``ValueError``.
     """
     weights = _depth_weights(depth_um)
     reach = len(weights) // 2
@@ -525,26 +554,48 @@ class _Normals:
 
 
 @_underflow_is_zero
-def largest_look(normals: np.ndarray, looks: np.ndarray, speckle_cv: float) -> np.ndarray:
-    """The speckle of a cell: at every A-scan the largest of its looks, each a
-    log-normal number of mean 1 with the coefficient of variation ``speckle_cv``.
+def largest_look(
+    normals: np.ndarray,
+    looks: np.ndarray,
+    speckle_cv: float,
+    law: str = "lognormal",
+    pairs: int = 1,
+) -> np.ndarray:
+    """The speckle of a cell: at every A-scan the largest of its looks, each a number
+    of mean 1 with the coefficient of variation ``speckle_cv``, by the ``law`` of one
+    look.
 
     ``normals`` are standard normal numbers and ``looks`` the looks that are seen, a
     whole number or a fraction. The largest of n numbers has the distribution function
-    F^n, so the quantile of the largest at N(z) is that of one number at N(z)^(1 / n):
-    the result is exp(sd q - sd^2 / 2) with q that quantile of the normal distribution
-    and sd^2 = ln(1 + ``speckle_cv``^2). One look gives q = z. Where no look is seen
-    the number means nothing.
+    F^n, so the quantile of the largest at N(z) is that of one number at N(z)^(1 / n).
+    Under the law "lognormal" the result is exp(sd q - sd^2 / 2) with q that quantile
+    of the normal distribution and sd^2 = ln(1 + ``speckle_cv``^2); one look gives
+    q = z, and ``pairs`` is not read. Under the law "weibull" it is the quantile, at
+    N(z)^(1 / n), of the mean of ``pairs`` Weibull variates (1, 2 or 3). Where no look
+    is seen the number means nothing. A law that is neither raises ``ValueError``.
     """
-    sd = math.sqrt(math.log(1.0 + speckle_cv * speckle_cv))
-    quantile = np.array(normals, dtype=np.float64)
+    if law == "lognormal":
+        sd = math.sqrt(math.log(1.0 + speckle_cv * speckle_cv))
+        quantile = np.array(normals, dtype=np.float64)
+        several = (looks > 0) & (np.abs(looks - 1.0) > _ABOUT_ONE_LOOK)
+        if several.any():
+            of_one = np.clip(ndtr(quantile[several]), _LEAST_QUANTILE, 1.0)
+            with np.errstate(over="ignore"):
+                of_largest = of_one ** (1.0 / looks[several])
+            quantile[several] = ndtri(np.clip(of_largest, _LEAST_QUANTILE, _MOST_QUANTILE))
+        return np.exp(sd * quantile - 0.5 * sd * sd)
+    if law != "weibull":
+        raise ValueError(f"The law of a look is one of {list(LOOK_LAWS)}; got {law!r}.")
+    share = ndtr(np.asarray(normals, dtype=np.float64))
+    if speckle_cv == 0:
+        return np.ones(share.shape)
     several = (looks > 0) & (np.abs(looks - 1.0) > _ABOUT_ONE_LOOK)
     if several.any():
-        of_one = np.clip(ndtr(quantile[several]), _LEAST_QUANTILE, 1.0)
+        of_one = np.clip(share[several], _LEAST_QUANTILE, 1.0)
         with np.errstate(over="ignore"):
-            of_largest = of_one ** (1.0 / looks[several])
-        quantile[several] = ndtri(np.clip(of_largest, _LEAST_QUANTILE, _MOST_QUANTILE))
-    return np.exp(sd * quantile - 0.5 * sd * sd)
+            share[several] = of_one ** (1.0 / looks[several])
+    np.clip(share, _LEAST_QUANTILE, _MOST_QUANTILE, out=share)
+    return _weibull_quantile(share, float(speckle_cv), pairs)
 
 
 # ----------------------------------------------------------------------------
@@ -569,8 +620,9 @@ def project(
     cell down, the looks that each A-scan sees are counted (:func:`looks_seen`; with
     ``looks_max`` of the preset unless another is given), the signal of the cell is
     multiplied by the largest of them (:func:`largest_look`, on the normal numbers of
-    the ``stream``), and each slab keeps the largest value over its cells that are
-    seen. A cell belongs to a slab at an A-scan as the scene says (``Slab.holds``).
+    the ``stream`` and by the law of a look of the preset), and each slab keeps the
+    largest value over its cells that are seen. A cell belongs to a slab at an A-scan
+    as the scene says (``Slab.holds``).
     Where a slab has no cell that is seen, everything is 0. A slab that is named twice
     is one slab, and one that the preset of the scene does not have raises
     ``ValueError``.
@@ -600,7 +652,13 @@ def project(
         signal = sampled.signal[number].astype(np.float64)
         value = signal
         if normals is not None and seen.any():
-            value = signal * largest_look(normals.of_cell(int(k)), are_seen, speckle_cv)
+            value = signal * largest_look(
+                normals.of_cell(int(k)),
+                are_seen,
+                speckle_cv,
+                preset.look_law,
+                preset.speckle_pairs,
+            )
         share_seen = np.ones(shape)
         np.divide(are_seen, of_lumen, out=share_seen, where=of_lumen > 0)
         hidden = under_beam * (1.0 - share_seen)
@@ -866,6 +924,20 @@ def _preset_changes(preset: Preset) -> dict[str, Any]:
     return {name: value for name, value in fields.items() if value != known[name]}
 
 
+def _forms(preset: Preset) -> dict[str, Any]:
+    """The forms of a preset in plain values: the rules of the chain between which the
+    evidence has not decided, as the pictures of a shot were made with them."""
+    return {
+        "look_law": preset.look_law,
+        "speckle_pairs": preset.speckle_pairs,
+        "looks_rule": preset.looks_rule,
+        "speckle_depth_um": preset.speckle_depth_um,
+        "looks_max": preset.looks_max,
+        "tail_by_calibre_um": preset.tail_by_calibre_um,
+        "scale_per_um": tuple(zone.scale_per_um for zone in preset.noise),
+    }
+
+
 def _share(part: float, whole: float) -> float:
     return part / whole if whole > 0 else 0.0
 
@@ -1027,6 +1099,7 @@ def acquire(
     record: dict[str, Any] = {
         "preset": preset.name,
         "preset_changes": _preset_changes(preset),
+        "forms": _forms(preset),
         "seed": seed,
         "acquisition": dataclasses.asdict(acquisition),
         "beam_um": width_um,
@@ -1039,3 +1112,19 @@ def acquire(
         "counts": counts,
     }
     return Shot(images=images, linear=linear, clean=clean, raw=raw, record=record)
+
+
+# ----------------------------------------------------------------------------
+# what the chain does not have yet
+# ----------------------------------------------------------------------------
+def settings_without_a_step() -> dict[str, float | int]:
+    """The settings of a scan whose step this chain does not have yet, each with the
+    value at which that step does nothing.
+
+    ``acquire`` refuses a scan that has one of them at another value. Whoever has a
+    scan with more than the chain takes, such as a scan that the randomiser drew, and
+    wants the picture that the chain can make of it, replaces these settings by these
+    values and says so with the picture. Where the chain has a step for every setting
+    there is nothing to replace.
+    """
+    return {name: off for name, (off, _) in _WITHOUT_A_STEP.items()}

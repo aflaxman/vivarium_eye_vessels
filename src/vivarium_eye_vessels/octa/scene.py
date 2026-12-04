@@ -19,8 +19,8 @@ scan of the eye with that device is an acquisition of the same scene.
 A scene is the first three steps of the chain of the instrument, and each is a function
 of its own that another can take the place of: the grids and the depth axis
 (:class:`Grid`), the occupancy and the looks of the cells
-(:func:`~vivarium_eye_vessels.octa.raster.occupancy`), and the flow weight of a piece
-(:func:`flow_weight`).
+(:func:`~vivarium_eye_vessels.octa.raster.occupancy`, by the rule of the looks that the
+preset holds), and the flow weight of a piece (:func:`flow_weight`).
 
 **The grids** (:class:`Grid`). The pattern of a preset is square: ``a_scans`` A-scans in
 each of as many B-scans over a field of ``field_mm``, the pitch p = 1000 ``field_mm`` /
@@ -70,19 +70,25 @@ blood of its speed gives between two repeats of a B-scan. The speed of a network
 mean over the lumen; the red cells, which give the signal, run faster in a column
 inside a layer without cells, whose thickness the description of the network gives as
 ``meta["flow"]["cell_free_layer_um"]``. Where it does not, the layer is taken to be
-``CELL_FREE_LAYER_UM`` = 0.9 um and a note says so. A piece without a speed (NaN) gives
-its full signal, one whose blood is at rest (0) gives none.
+``CELL_FREE_LAYER_UM`` = 0.9 um, and a note says so where a piece of the scene has a
+speed. A piece without a speed (NaN) gives its full signal, one whose blood is at rest
+(0) gives none. A network that was made without a solve of its flow has no speed on any
+piece and says so in its description (``meta["flow"]["solved"]`` is False): it is
+rendered with the full signal of every vessel, and a note says that.
 
 **Counts and notes.** ``scene.counts`` holds ``segments_in_field`` (the pieces of the
 scene: those that can reach its fine grid, which lies over the field and eight A-scans
 beyond it on every side, so the count is of more than the field alone),
 ``segments_too_thin`` (those that are not drawn because the radius that is drawn is 0.2
-um or less), ``segments_outside_depth_axis`` (always 0), ``segments_without_speed``,
-``segments_with_speed_0`` and, by slab, the ``lumen_fraction``: the share of the field
-that lies over lumen in the slab. ``scene.notes`` is text for whoever reads a record: a
-slab that holds less than ``LEAST_LUMEN_FRACTION`` = 0.02 of lumen is nearly empty, the
-cell-free layer was assumed, the network is of the kind that :func:`legacy_network`
-makes.
+um or less), ``segments_outside_depth_axis`` (always 0), ``segments_over_15um`` (the
+pieces of the scene whose length in space, depth included, is above 15 um: such a piece
+is drawn as any other, and a line through it does not follow a B-scan that is
+displaced), ``segments_without_speed``, ``segments_with_speed_0`` and, by slab, the
+``lumen_fraction``: the share of the field that lies over lumen in the slab.
+``scene.notes`` is text for whoever reads a record: a slab that holds less than
+``LEAST_LUMEN_FRACTION`` = 0.02 of lumen is nearly empty, the flow of the network is not
+solved, the cell-free layer was assumed, the network is of the kind that
+:func:`legacy_network` makes.
 
 **What a scene keeps.** Computing the signal of every cell under a beam is the costly
 part of a scan, and it is the same for every scan with the same beam. So a scene may
@@ -125,7 +131,7 @@ import copy
 import dataclasses
 import math
 import operator
-from collections.abc import Callable, Hashable, Mapping
+from collections.abc import Callable, Hashable, Mapping, Sequence
 from dataclasses import dataclass
 from numbers import Real
 from types import MappingProxyType
@@ -193,6 +199,11 @@ _ON_THE_EDGE_MM = 1e-9
 _NARROWEST_COLUMN_UM = 0.5
 # The three arrays of the cells that are drawn at a time take about this many bytes.
 _WINDOW_BYTES = 96 * 2**20
+# A straight piece that is longer than this, um, is counted: it can lie in more than two
+# depth cells and in more than one B-scan. What rounding can make of the length of a
+# piece is not counted with it.
+_LONGEST_PIECE_UM = 15.0
+_LENGTH_SLACK_UM = 1e-6
 
 # What the instrument reads of a network.
 _NODE_COLUMNS = ("x", "y", "depth")
@@ -1083,6 +1094,24 @@ def _shortened(value: Any, length: int = 80) -> str:
 # ----------------------------------------------------------------------------
 # networks from before the exchange format had a version
 # ----------------------------------------------------------------------------
+def _roles_written(
+    tree_roles: Sequence[int],
+    role_kinds: Sequence[Sequence[int]],
+    role_beds: Sequence[Sequence[int]],
+) -> tuple[int, int]:
+    """The two roles that are written into a network that is made here, read from the
+    tables of the exchange format: that of a drawn vessel, the first role of the node
+    table, and that of a capillary of a bed, the first role whose only kind is the
+    capillary and whose beds hold the superficial bed. A role is found by what it is,
+    never by its number or by its name."""
+    capillary, superficial = (interchange.CAPILLARY,), interchange.SUPERFICIAL
+    fits = [
+        tuple(kinds) == capillary and superficial in beds
+        for kinds, beds in zip(role_kinds, role_beds)
+    ]
+    return tree_roles[0], fits.index(True)
+
+
 def legacy_network(
     nodes: pd.DataFrame,
     segments: pd.DataFrame,
@@ -1098,23 +1127,28 @@ def legacy_network(
     ``b``, ``radius``, ``kind``, ``bed`` and ``speed``, and a description with ``seed``,
     ``field`` and ``anat``. What is given is not changed. Of the copies,
 
-    - the segments get the ``role`` 0 (a kept vessel) where ``kind`` is 1 or 2 and 9 (a
-      capillary of a bed) where it is 3, and ``strand`` and ``tree_segment`` -1 on
-      every row; a ``role`` that they had, of a list of their own, becomes
-      ``role_legacy``;
-    - the description gets ``format_version`` 1, the thirteen ``roles`` of the format
-      (a list that it had becomes ``roles_legacy``), ``legacy`` True and
-      ``avascular_zone`` with the polygon ``outline_mm``: that of its
-      ``avascular_zone_outline_mm``, or made from the pairs of an angle (degrees from
-      +x towards +y) and a radius (mm about ``anat["fovea"]``) of its
-      ``avascular_zone_outline_deg_mm``, or None where it has neither.
+    - the segments get as their ``role`` that of a drawn vessel where ``kind`` is 1 or
+      2 and that of a capillary of a bed where it is 3, both read from the tables of
+      the exchange format and not written as numbers (:func:`_roles_written`), and
+      ``strand`` and ``tree_segment`` -1 on every row; a ``role`` that they had, of a
+      list of their own, becomes ``role_legacy``;
+    - the description gets ``format_version`` 1, the ``roles`` of the format (a list
+      that it had becomes ``roles_legacy``), ``legacy`` True and ``avascular_zone``
+      with the polygon ``outline_mm``: that of its ``avascular_zone_outline_mm``, or
+      made from the pairs of an angle (degrees from +x towards +y) and a radius (mm
+      about ``anat["fovea"]``) of its ``avascular_zone_outline_deg_mm``, or None
+      where it has neither.
 
     The surfaces are flat ones at ``depths_um``, by default ``FLAT_DEPTHS_UM``. With a
     ``layer_grid``, the arrays of the layer file of the network, they are those of the
     grid instead. A grid without ``z_bm``, in which ``z_rpe`` is Bruch's membrane, is
     completed first: ``z_bm`` is its ``z_rpe``, and ``z_rpe`` lies above that by a
     quarter of 80 + 9 exp(-(r / 0.5)^2) um, r the distance from the fovea in mm; a grid
-    without ``z_ilm`` gets an inner surface at depth 0.
+    without ``z_ilm`` gets an inner surface at depth 0. That outer retina is the one of
+    the layer files that the adapter was written for, which were made with it. It is
+    not that of the layer model of the package, which has other numbers since, and it
+    is kept here as it is so that the pictures of those networks stay what they were:
+    the adapter is no mirror of the layer model.
 
     A scene of such a network says in its notes what it is, and no label that keeps or
     drops a whole vessel can be made for it. ``ValueError`` names what keeps a network
@@ -1141,8 +1175,10 @@ def legacy_network(
     if "role" in made.columns:
         made = made.rename(columns={"role": "role_legacy"})
     capillary = made["kind"].to_numpy() == interchange.CAPILLARY
-    of_a_bed = interchange.ROLES.index("capillary of a bed")
-    made["role"] = np.where(capillary, of_a_bed, interchange.TREE_ROLES[0]).astype(np.int8)
+    drawn, of_a_bed = _roles_written(
+        interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS
+    )
+    made["role"] = np.where(capillary, of_a_bed, drawn).astype(np.int8)
     made["strand"] = np.full(len(made), -1, dtype=np.int64)
     made["tree_segment"] = np.full(len(made), -1, dtype=np.int64)
 
@@ -1275,13 +1311,8 @@ def build_scene(
             "(scene.legacy_network): its pieces have no strand and no tree_segment, so "
             "no label that keeps or drops a whole vessel can be made for it."
         )
-    cell_free_um = meta.get("flow", {}).get("cell_free_layer_um")
-    if cell_free_um is None:
-        cell_free_um = CELL_FREE_LAYER_UM
-        notes.append(
-            "The description of the network gives no flow['cell_free_layer_um']: the "
-            f"layer without cells is taken to be {CELL_FREE_LAYER_UM} um thick."
-        )
+    flow = meta.get("flow", {})
+    cell_free_um = flow.get("cell_free_layer_um", CELL_FREE_LAYER_UM)
 
     with np.errstate(all="ignore"):
         plane = Grid(centre_mm, float(preset.field_mm), int(preset.a_scans), 0, 0)
@@ -1295,7 +1326,23 @@ def build_scene(
             name: _cells_of_slab(preset.slabs[name].top[0] == "ILM", top, bottom, grid)
             for name, (top, bottom) in bounds.items()
         }
-        held, lumen = _draw(pieces, grid, in_slab)
+        held, lumen = _draw(pieces, grid, in_slab, preset.looks_rule)
+        too_long = _length_um(pieces, grid) > _LONGEST_PIECE_UM + _LENGTH_SLACK_UM
+
+    without_speed = int(np.isnan(pieces.speed_mm_s).sum())
+    solved = flow.get("solved")
+    if isinstance(solved, (bool, np.bool_)) and not solved:
+        notes.append(
+            "The description of the network says that its flow is not solved "
+            f"(flow['solved'] is False): {without_speed} of the {len(pieces)} pieces of "
+            "the scene have no speed, and a piece without a speed is rendered with its "
+            "full signal."
+        )
+    if "cell_free_layer_um" not in flow and without_speed < len(pieces):
+        notes.append(
+            "The description of the network gives no flow['cell_free_layer_um']: the "
+            f"layer without cells is taken to be {CELL_FREE_LAYER_UM} um thick."
+        )
 
     beyond = A_SCANS_BEYOND
     slabs = {
@@ -1324,7 +1371,8 @@ def build_scene(
         "segments_in_field": len(pieces),
         "segments_too_thin": int((~drawable).sum()),
         "segments_outside_depth_axis": int(outside.sum()),
-        "segments_without_speed": int(np.isnan(pieces.speed_mm_s).sum()),
+        "segments_over_15um": int(too_long.sum()),
+        "segments_without_speed": without_speed,
         "segments_with_speed_0": int((pieces.speed_mm_s == 0).sum()),
         "lumen_fraction": MappingProxyType(fractions),
     }
@@ -1484,6 +1532,14 @@ def _cuts(
     return bounds, (zones[0], zones[1]), inner_um, outer_um
 
 
+def _length_um(pieces: Pieces, grid: Grid) -> np.ndarray:
+    """The length of every piece in space, um: from end to end in the plane and in
+    depth."""
+    in_plane = (pieces.end - pieces.start) * grid.fine_um
+    in_depth = pieces.depth_um[:, 1] - pieces.depth_um[:, 0]
+    return np.sqrt((in_plane * in_plane).sum(axis=1) + in_depth * in_depth)
+
+
 def _cells_of_lumens(pieces: Pieces) -> tuple[np.ndarray, np.ndarray]:
     """The highest and the lowest depth cell that the lumen of each piece can lie in,
     as it is drawn."""
@@ -1568,14 +1624,18 @@ def _raise_lumen(
 
 
 def _draw(
-    pieces: Pieces, grid: Grid, in_slab: Mapping[str, tuple[np.ndarray, np.ndarray]]
+    pieces: Pieces,
+    grid: Grid,
+    in_slab: Mapping[str, tuple[np.ndarray, np.ndarray]],
+    looks_rule: str,
 ) -> tuple[_Cells, dict[str, np.ndarray]]:
     """The cells of a scene, and the lumen of every slab on the fine pixels of the
     field.
 
     The raster draws a few cells at a time, each with the pieces that can reach it, so
     that the three arrays of all cells never stand in memory at once; a cell is the
-    same whichever cells are drawn with it.
+    same whichever cells are drawn with it. ``looks_rule`` is the rule by which the
+    raster gives a lumen its looks.
     """
     side, margin = grid.side_px, grid.margin_px
     in_field = FINE_PER_A_SCAN * grid.a_scans
@@ -1605,6 +1665,7 @@ def _draw(
                 k,
                 count,
                 pieces.weight[chosen] if weighted else None,
+                looks_rule,
             )
             for number in range(count):
                 cover = drawn.cover[number]

@@ -44,9 +44,16 @@ has 1 + 2 h / 5 of them, shared out over its cells by the height of lumen in eac
     looks  height of lumen in the cell x (1 / 5 + 1 / (2 h)),    1 where h is 0
 
 so that the looks of a lumen add up to the same number wherever it lies in the raster of
-cells; a cell never has more than 2. All three are whole numbers in a byte: the cover
-and the moving cover times ``COVER_FULL`` = 255, the looks times ``LOOKS_ONE`` = 100. A
-piece whose radius is ``THINNEST_UM`` = 0.2 um or less is not drawn, and is counted. The
+cells; a cell never has more than 2. That is the rule "plus_one". ``occupancy`` takes
+another, "at_least_one", by which a lumen has one look for every 5 um of its height and
+one at the least, the larger of 1 and 2 h / 5:
+
+    looks  height of lumen in the cell x max(1 / 5, 1 / (2 h)),  1 where h is 0
+
+and a cell never has more than 1. Cover and moving cover are the same under both rules.
+All three are whole numbers in a byte: the cover and the moving cover times
+``COVER_FULL`` = 255, the looks times ``LOOKS_ONE`` = 100. A piece whose radius is
+``THINNEST_UM`` = 0.2 um or less is not drawn, and is counted. The
 half height is that of a level tube: the slope of a piece moves its lumen in depth and
 does not make it taller. A piece without length on the grid is a disc at the depth of
 its start; any other piece is the same piece whichever end is called the start.
@@ -118,6 +125,8 @@ THINNEST_UM = 0.2
 # The largest step between two points of a line, pixels.
 LINE_STEP_PX = 0.25
 
+# The rules by which a lumen is given its looks.
+_LOOKS_RULES = ("plus_one", "at_least_one")
 # A piece whose squared length, pixels^2, is this or less is drawn as a point.
 _NO_LENGTH = 1e-9
 # A lumen whose half height under a pixel, um, is this or less has one look there.
@@ -313,6 +322,7 @@ def occupancy(
     k_top: int,
     cells: int,
     weight: np.ndarray | None = None,
+    looks_rule: str = "plus_one",
 ) -> Occupancy:
     """How much of every pixel lies over lumen in every depth cell, how much of that is
     moving blood, and the looks that the lumen has there.
@@ -324,9 +334,16 @@ def occupancy(
     The grid has ``shape`` (rows, columns) and pixels of ``fine_um`` um. The arrays that
     are returned hold the cells ``k_top`` to ``k_top`` + ``cells`` - 1; what a lumen has
     in other cells is left out and the piece is counted. The cell that a lumen falls in
-    does not depend on which cells are asked for. See :class:`Occupancy` for what is
+    does not depend on which cells are asked for. ``looks_rule`` is the rule by which a
+    lumen is given its looks: "plus_one", one look and one more for every 5 um of its
+    height, or "at_least_one", one for every 5 um of its height and one at the least;
+    cover and moving cover are the same under both. See :class:`Occupancy` for what is
     returned and the head of the module for the rule.
     """
+    if not isinstance(looks_rule, str) or looks_rule not in _LOOKS_RULES:
+        raise ValueError(
+            f"looks_rule must be one of {list(_LOOKS_RULES)}, not {looks_rule!r}"
+        )
     rows, cols = _grid(shape)
     start, end = _ends(start, end)
     pieces = len(start)
@@ -376,7 +393,10 @@ def occupancy(
 
         # A lumen fills every cell between its first and its last, and has in each of
         # those two what the rule gives; a lumen in one cell is in its first.
-        per_um = 1.0 / DZ_UM + 1.0 / np.maximum(2.0 * half, 1e-9)
+        if looks_rule == "plus_one":
+            per_um = 1.0 / DZ_UM + 1.0 / np.maximum(2.0 * half, 1e-9)
+        else:
+            per_um = np.maximum(1.0 / DZ_UM, 1.0 / np.maximum(2.0 * half, 1e-9))
         tall = half > _NO_HEIGHT_UM
         in_first = _looks(_height_in(cell_low, low, high), per_um, tall)[fewest_first]
         in_last = _looks(_height_in(cell_high, low, high), per_um, tall)[fewest_first]

@@ -1,6 +1,7 @@
 """The acquisition of the OCTA instrument: what is refused, what a seed fixes, the beam and
 the overlap law, the flow response, the looks that an A-scan sees, speckle and
-projection, merging, the display, the record of a shot, and the first check of the core.
+projection, merging, the forms of a preset, the display, the record of a shot, and the
+first check of the core.
 
 The networks of these tests are those of the tests of the scene, which ``octa_helpers``
 makes: straight level vessels in a field of 1 mm that a small pattern of 100 A-scans a
@@ -14,11 +15,18 @@ The chain has no static noise, no tails and no motion yet. So every scan of thes
 has those off: ``CORE`` is the scan with speckle and nothing else, ``QUIET`` the scan
 that shows the noise-free signal.
 
+A preset has forms: the law of a look, the rule by which a lumen has its looks, a
+speckle that is correlated along depth. Every preset keeps the forms with which its
+numbers were set, and one shot of each is held here by numbers and by the digests of
+its pictures as it was before there was a form to choose; the other forms are tested on
+presets that are made for the test.
+
 Nothing is downloaded. The tests that read a network from outside the package look for
 it in the cache directory and are skipped where it is absent.
 """
 
 import dataclasses
+import hashlib
 import json
 import math
 import os
@@ -50,10 +58,12 @@ from octa_helpers import (
     little_eye,
     network,
     vessel,
+    with_roles,
 )
 from PIL import Image
 from scipy import ndimage
-from scipy.special import erf
+from scipy.optimize import brentq
+from scipy.special import erf, gamma, ndtr
 
 from vivarium_eye_vessels.octa import acquire as chain
 from vivarium_eye_vessels.octa.acquire import (
@@ -71,6 +81,7 @@ from vivarium_eye_vessels.octa.acquire import (
     merged,
     processed,
     project,
+    settings_without_a_step,
     speckle_normals,
     white_of_shot,
 )
@@ -310,6 +321,45 @@ def test_a_setting_whose_step_the_chain_does_not_have_is_refused(
 
     with pytest.raises(NotImplementedError, match=rf"takes {setting} = 0(\.0)? only"):
         acquire(scene_of_eye, 1, scan)
+
+
+def test_the_settings_whose_step_the_chain_does_not_have_can_be_read(
+    scene_of_eye: Scene,
+) -> None:
+    """Whoever has a scan with more than the chain takes can ask which of its settings
+    those are and at which value each does nothing, and take the scan with them."""
+    off = settings_without_a_step()
+
+    assert off == {
+        "signal": 0.0,
+        "background": 0.0,
+        "tilt": 0.0,
+        "vignette": 0.0,
+        "floaters": 0,
+        "blinks": 0,
+        "motion": 0.0,
+        "tails": 0.0,
+    }
+    assert type(off["floaters"]) is int and type(off["blinks"]) is int
+    assert set(off) < {field.name for field in dataclasses.fields(Acquisition)}
+    # a scan that the randomiser drew is refused as it is and taken with them
+    drawn = draw(scene_of_eye.preset, 3)
+    assert [name for name, value in off.items() if getattr(drawn, name) != value]
+    with pytest.raises(NotImplementedError, match="has no step for"):
+        acquire(scene_of_eye, 1, drawn, ["deep"])
+    taken = dataclasses.replace(drawn, **off)
+    record = acquire(scene_of_eye, 1, taken, ["deep"]).record
+    assert record["acquisition"] == dataclasses.asdict(taken)
+    assert record["acquisition"]["speckle"] == drawn.speckle != 1.0
+    # each of them alone at another value is refused, and no other setting is
+    for name, value in off.items():
+        with pytest.raises(NotImplementedError, match=rf"takes {name} = 0(\.0)? only"):
+            acquire(
+                scene_of_eye, 1, dataclasses.replace(taken, **{name: value + 1}), ["deep"]
+            )
+    # what is handed out is the caller's own
+    off["motion"] = 1.0
+    assert settings_without_a_step()["motion"] == 0.0
 
 
 def test_the_nominal_scan_is_not_taken_yet(scene_of_eye: Scene) -> None:
@@ -941,6 +991,82 @@ def test_the_largest_of_some_looks() -> None:
     assert np.isfinite(far).all() and (np.diff(far) >= 0).all()
 
 
+def weibull_shape(cv: float) -> float:
+    """The shape of the Weibull variate with a coefficient of variation: the k at which
+    Gamma(1 + 2 / k) / Gamma(1 + 1 / k)^2 - 1 is its square."""
+    return float(
+        brentq(lambda k: gamma(1 + 2 / k) / gamma(1 + 1 / k) ** 2 - 1 - cv * cv, 0.3, 30.0)
+    )
+
+
+def test_the_largest_of_some_looks_by_the_weibull_law() -> None:
+    """Under the other law one look is a Weibull variate of mean 1, or the mean of two
+    or three of them, the pairs of repeats of a B-scan; each variate then has the
+    speckle of the look times the square root of their number."""
+    rng = np.random.default_rng(37)
+    normals = rng.standard_normal(200_000)
+    ones = np.ones(200_000)
+    shape = weibull_shape(0.60)
+    assert shape == pytest.approx(1.717, abs=0.001)
+
+    # one pair: the quantile function of the variate at the share of the normal number
+    one = largest_look(normals, ones, 0.60, "weibull", 1)
+    by_hand = (-np.log1p(-ndtr(normals))) ** (1 / shape) / gamma(1 + 1 / shape)
+    assert one == pytest.approx(by_hand, rel=1e-9)
+    assert one.mean() == pytest.approx(1.0, abs=0.004)
+    assert one.std() == pytest.approx(0.60, abs=0.01)
+    # two and three pairs: against the means of so many variates themselves
+    for pairs in (2, 3):
+        of_each = weibull_shape(0.35 * math.sqrt(pairs))
+        look = largest_look(normals, ones, 0.35, "weibull", pairs)
+        assert look.mean() == pytest.approx(1.0, abs=0.003)
+        assert look.std() == pytest.approx(0.35, abs=0.005)
+        drawn = rng.weibull(of_each, (200_000, pairs)).mean(axis=1) / gamma(1 + 1 / of_each)
+        assert np.sort(look)[2000:-2000:2000] == pytest.approx(
+            np.sort(drawn)[2000:-2000:2000], rel=0.03
+        )
+    # of several looks the largest: against the looks themselves, and against the
+    # expected largest by which a picture is scaled
+    drawn = rng.weibull(shape, (200_000, 8)).max(axis=1) / gamma(1 + 1 / shape)
+    eight = largest_look(normals, np.full(200_000, 8.0), 0.60, "weibull", 1)
+    assert np.sort(eight)[2000:-2000:2000] == pytest.approx(
+        np.sort(drawn)[2000:-2000:2000], rel=0.03
+    )
+    for cv, pairs in ((0.60, 1), (0.35, 3)):
+        for looks in (0.4, 2.3, 8.0, 21.0):
+            largest = largest_look(normals, np.full(200_000, looks), cv, "weibull", pairs)
+            gain = looks_gain(cv, looks, "weibull", pairs)
+            assert largest.mean() == pytest.approx(gain, rel=0.005), (cv, pairs, looks)
+    # more looks never give less, no speckle gives 1, and a normal number far out gives
+    # a finite look
+    rising = largest_look(np.zeros(9), np.arange(1.0, 10.0), 0.60, "weibull", 2)
+    assert (np.diff(rising) > 0).all()
+    assert largest_look(
+        normals[:3], np.array([0.3, 1.0, 5.0]), 0.0, "weibull", 1
+    ).tolist() == [
+        1.0,
+        1.0,
+        1.0,
+    ]
+    far = largest_look(
+        np.array([-40.0, -9.0, 9.0, 40.0]), np.full(4, 2.3), 0.60, "weibull", 3
+    )
+    assert np.isfinite(far).all() and (np.diff(far) >= 0).all() and far[0] >= 0.0
+    # a law is one of two, and a look the mean of one, two or three pairs
+    with pytest.raises(ValueError, match="law of a look is one of"):
+        largest_look(normals[:3], ones[:3], 0.45, "rayleigh", 1)
+    no_pairs: tuple[Any, ...] = (0, 4, 1.5, True)
+    for pairs in no_pairs:
+        with pytest.raises(ValueError, match="mean of 1, 2 or 3 pairs"):
+            largest_look(normals[:3], ones[:3], 0.45, "weibull", pairs)
+    # the log-normal law is the one that it was, named or not, and reads no pairs
+    looks = rng.choice(np.array([0.0, 0.3, 1.0, 2.3, 8.0]), size=200_000)
+    as_it_was = largest_look(normals, looks, 0.45)
+    assert np.array_equal(largest_look(normals, looks, 0.45, "lognormal", 1), as_it_was)
+    assert np.array_equal(largest_look(normals, looks, 0.45, "lognormal", 3), as_it_was)
+    assert not np.array_equal(largest_look(normals, looks, 0.45, "weibull", 1), as_it_was)
+
+
 @pytest.mark.parametrize("volume", [0, 1])
 def test_the_speckle_of_a_cell_is_a_series_along_the_fast_axis(volume: int) -> None:
     """In a cell with one look the speckle of neighbouring A-scans is correlated along
@@ -1043,6 +1169,17 @@ def test_speckle_that_is_correlated_in_depth() -> None:
     # a correlation over less than a cell is none
     alone = speckle_normals(8, "speckle", 0, 4, shape, 0.15)
     assert np.array_equal(speckle_normals(8, "speckle", 0, 4, shape, 0.15, 1.0), alone)
+    # the weights of a correlation without bound would take memory without bound: more
+    # than the 500 um of an acquisition is refused by the step itself, before any array
+    # is made, also where a volume is projected for a preset that holds such a number
+    for too_deep in (500.5, 1e12):
+        with pytest.raises(ValueError, match="no more than 500 um of depth .* got"):
+            speckle_normals(8, "speckle", 0, 4, shape, 0.15, too_deep)
+    made = build_scene(*little_eye(), FLAT, small(speckle_depth_um=1e12))
+    sampled = cells_at_a_scans(made, 8.6, 0)
+    with pytest.raises(ValueError, match="no more than 500 um of depth"):
+        project(made, sampled, 1, 0, 0.45, ["all"])
+    assert speckle_normals(8, "speckle", 0, 4, (2, 3), 0.15, 500.0).shape == (2, 3)
 
 
 # ----------------------------------------------------------------------------
@@ -1137,12 +1274,11 @@ def test_the_volumes_of_a_scan_are_merged_by_their_mean_and_smoothed() -> None:
     assert smoothed.mean() == pytest.approx((first.mean() + second.mean()) / 2, rel=0.01)
 
 
-@pytest.fixture(scope="module")
-def wide_vessels() -> tuple[Scene, list[int], list[float]]:
-    """Fifteen level vessels of 40, 60 and 100 um for the pattern of an AngioVue at 3
-    mm, the top of each lumen 6 to 10 um under the inner limiting membrane: the scene,
-    the rows of the picture on which their axes lie, and their lumens."""
-    device = PRESETS["angiovue_3mm"]
+def wide_vessels_of(device: Preset) -> tuple[Scene, list[int], list[float]]:
+    """Fifteen level vessels of 40, 60 and 100 um for a preset with the pattern of an
+    AngioVue at 3 mm, the top of each lumen 6 to 10 um under the inner limiting
+    membrane: the scene, the rows of the picture on which their axes lie, and their
+    lumens."""
     rows_for = {40.0: 14, 60.0: 16, 100.0: 22}
     lumens, depths, rows, row = [], [], [], 4
     for lumen, room in rows_for.items():
@@ -1153,6 +1289,12 @@ def wide_vessels() -> tuple[Scene, list[int], list[float]]:
             row += room
     made = build_scene(*level_vessels(device, lumens, depths, rows), FLAT, device)
     return made, rows, lumens
+
+
+@pytest.fixture(scope="module")
+def wide_vessels() -> tuple[Scene, list[int], list[float]]:
+    """The fifteen wide vessels for the AngioVue preset at 3 mm as it stands."""
+    return wide_vessels_of(PRESETS["angiovue_3mm"])
 
 
 def test_a_wide_vessel_reads_the_unit_of_its_picture(
@@ -1259,6 +1401,639 @@ def test_the_brightness_of_a_capillary_does_not_step_with_its_depth() -> None:
 
     assert along_axes.max() / along_axes.min() < 1.06
     assert 0.44 < along_axes.min() and along_axes.max() < 0.48
+
+
+# ----------------------------------------------------------------------------
+# the forms of a preset
+# ----------------------------------------------------------------------------
+# One shot of every preset on the little eye, in the small pattern, with speckle and
+# nothing else, under the seed 1. For every slab: the SHA-256 of the grey levels of its
+# picture; and of the picture in units of V and of the noise-free signal the mean, the
+# standard deviation and the values at twenty pixels. They were taken before a preset
+# had its forms (the law of a look and its pairs, the rule of the looks, a tail by
+# calibre, a noise that grows with the tissue, a unit V with a correlation along depth)
+# and are held so that a form which no preset asks for changes no picture.
+#
+# A digest of a picture is carried from machine to machine here, as the one of the
+# reference scan of the measures is (REFERENCE_SCAN_SHA256 of
+# tests/test_vnv_octa_measures.py). A picture is made in floating point and rounded to
+# whole grey levels, so a numerical library that rounds a last digit otherwise can move
+# a pixel by one level; with numpy held to three sets of processor instructions on one
+# machine the eighteen digests stayed. Where a digest moves and neither the generators
+# nor the chain have changed, the numbers are compared first: they are held to 1e-6. A
+# few pixels that differ by one grey level are that rounding, and the digest is then no
+# test for more than one machine.
+# fmt: off
+SHOTS_BEFORE_THE_FORMS = {
+    "angiovue_3mm": {
+        "superficial": (
+            "abc028571a0902c437788675920b4977fbdf76969b61b0b800514abf13a604bb",
+            (
+                0.2210199, 0.2908226, 0.0000000, 0.0919299, 0.0003275, 1.2522870,
+                0.0365582, 0.0989224, 0.4669770, 0.0700638, 0.0000098, 0.1297945,
+                0.0093537, 0.4814644, 0.0000000, 0.1744740, 0.1156512, 0.8379344,
+                0.1496568, 0.0573920, 0.0971960, 0.4456996,
+            ),
+            (
+                0.2780562, 0.3212805, 0.0000000, 0.1356640, 0.0002298, 0.9884760,
+                0.0633543, 0.1460543, 0.5771441, 0.0729584, 0.0000174, 0.2289499,
+                0.0123075, 0.6617787, 0.0000000, 0.2368031, 0.1972891, 0.7707254,
+                0.2333857, 0.0714561, 0.1368367, 0.5818148,
+            ),
+        ),
+        "deep": (
+            "377cbaa175dfebe10c8f2830b32bac2ec8582116b02bcd472a8af071ed64c0fd",
+            (
+                0.1271317, 0.1948438, 0.0133555, 0.0000006, 0.0051989, 0.0113127,
+                0.0006900, 0.0000000, 0.5819300, 0.5107391, 0.0006068, 0.0014953,
+                0.3974514, 0.3496250, 0.0000000, 0.0385353, 0.4527917, 0.0001990,
+                0.0455295, 0.0407159, 0.0000000, 0.4133996,
+            ),
+            (
+                0.1484471, 0.2189632, 0.0171415, 0.0000008, 0.0054343, 0.0144898,
+                0.0010555, 0.0000000, 0.5257055, 0.5190352, 0.0008816, 0.0018095,
+                0.5845396, 0.4691107, 0.0000000, 0.0533784, 0.4818553, 0.0002226,
+                0.0519181, 0.0585979, 0.0000000, 0.5142674,
+            ),
+        ),
+        "all": (
+            "1f0e24cb061e6a1734325bded3ff1a234e629f56422c3c516f4c1320eb7313c9",
+            (
+                0.3102146, 0.2964827, 0.0112186, 0.0965266, 0.0047110, 1.3149445,
+                0.0383892, 0.1038685, 0.6323897, 0.4573202, 0.0005194, 0.1364226,
+                0.3338704, 0.5438456, 0.0000000, 0.2042200, 0.4437602, 0.8798312,
+                0.1736343, 0.0920350, 0.1020558, 0.5202916,
+            ),
+            (
+                0.3831459, 0.3117827, 0.0171415, 0.1356642, 0.0056641, 0.9885871,
+                0.0633628, 0.1460543, 0.6601794, 0.5254899, 0.0008977, 0.2290605,
+                0.5845694, 0.6967586, 0.0000001, 0.2712330, 0.5730284, 0.7707254,
+                0.2500450, 0.1257528, 0.1368367, 0.6484661,
+            ),
+        ),
+    },
+    "angiovue_6mm_hd": {
+        "superficial": (
+            "a93572ea4a3c4d049c7694c7ce294338cdc8b05e8137b995bceb9980c01ccaf4",
+            (
+                0.1932377, 0.2689806, 0.0000000, 0.0736942, 0.0002349, 1.1628094,
+                0.0285787, 0.0785298, 0.3889462, 0.0550882, 0.0000070, 0.1052815,
+                0.0070474, 0.4110453, 0.0000000, 0.1388108, 0.0928122, 0.7401892,
+                0.1204241, 0.0456554, 0.0775242, 0.3729841,
+            ),
+            (
+                0.2594208, 0.3106994, 0.0000000, 0.1183448, 0.0001806, 0.9856802,
+                0.0542504, 0.1270171, 0.5256415, 0.0626459, 0.0000137, 0.1992687,
+                0.0101213, 0.6151751, 0.0000000, 0.2061779, 0.1728448, 0.7398339,
+                0.2031610, 0.0613842, 0.1188473, 0.5303064,
+            ),
+        ),
+        "deep": (
+            "2e138064326b5bc8d564fb66b64a7b708e6256a586f53d11cd21b027b09d9423",
+            (
+                0.1115914, 0.1665015, 0.0101722, 0.0000004, 0.0038433, 0.0316871,
+                0.0005006, 0.0000000, 0.4818292, 0.4162101, 0.0004421, 0.0010948,
+                0.3313185, 0.2864778, 0.0000000, 0.0299915, 0.3730985, 0.0033914,
+                0.0356911, 0.0318685, 0.0000000, 0.3412476,
+            ),
+            (
+                0.1420953, 0.2040174, 0.0141708, 0.0000006, 0.0044020, 0.0530402,
+                0.0008354, 0.0000000, 0.4739339, 0.4646639, 0.0006967, 0.0014409,
+                0.5302356, 0.4183966, 0.0000000, 0.0453914, 0.4306062, 0.0049432,
+                0.0441163, 0.0499777, 0.0000000, 0.4625636,
+            ),
+        ),
+        "all": (
+            "42cc02d2562aafcc35cccf0266444548772af8aa437a55451fe3b9b04650bc0c",
+            (
+                0.2680872, 0.2742758, 0.0085447, 0.0773790, 0.0034750, 1.2209911,
+                0.0300107, 0.0824563, 0.5275251, 0.3714496, 0.0003784, 0.1106510,
+                0.2783177, 0.4593949, 0.0000000, 0.1623346, 0.3660939, 0.7771987,
+                0.1393362, 0.0729797, 0.0814004, 0.4354414,
+            ),
+            (
+                0.3552019, 0.3018147, 0.0141708, 0.1183450, 0.0045826, 0.9857901,
+                0.0542590, 0.1270171, 0.6045652, 0.4710213, 0.0007094, 0.1993637,
+                0.5302665, 0.6489632, 0.0000000, 0.2361184, 0.5134186, 0.7398339,
+                0.2175464, 0.1080314, 0.1188473, 0.5924274,
+            ),
+        ),
+    },
+    "triton_3mm": {
+        "superficial": (
+            "388845cfd2d763945cfa1afdb1a53f048dc76a9e1bb122769266f1fc8312c8a8",
+            (
+                0.2088882, 0.2782618, 0.0000001, 0.0962079, 0.0003745, 1.2632170,
+                0.0416037, 0.1181411, 0.4548615, 0.0648073, 0.0000280, 0.1264705,
+                0.0118332, 0.3610376, 0.0000001, 0.1621614, 0.1230874, 0.6673811,
+                0.1513793, 0.0502883, 0.0905353, 0.4396760,
+            ),
+            (
+                0.2459391, 0.2956851, 0.0000002, 0.1337848, 0.0003977, 0.9778599,
+                0.0580152, 0.1395124, 0.4879955, 0.0683261, 0.0000430, 0.1895027,
+                0.0140652, 0.5573036, 0.0000001, 0.2069366, 0.1929789, 0.6963258,
+                0.1938374, 0.0652615, 0.1312611, 0.4908870,
+            ),
+        ),
+        "deep": (
+            "9716d57c589b55a982ab77a13509cf12bc90aebf5aed6db5e7087ea40585472c",
+            (
+                0.1163104, 0.1728381, 0.0164492, 0.0000028, 0.0068355, 0.0128279,
+                0.0008287, 0.0000001, 0.4213386, 0.4275364, 0.0006005, 0.0019176,
+                0.4490449, 0.3443837, 0.0000000, 0.0445345, 0.4099337, 0.0002663,
+                0.0506344, 0.0385018, 0.0000000, 0.4022487,
+            ),
+            (
+                0.1225121, 0.1771425, 0.0158741, 0.0000029, 0.0066386, 0.0140796,
+                0.0010360, 0.0000001, 0.4147737, 0.4155312, 0.0008696, 0.0024480,
+                0.4855022, 0.3680495, 0.0000000, 0.0488064, 0.3788064, 0.0002612,
+                0.0527756, 0.0534563, 0.0000000, 0.4059509,
+            ),
+        ),
+        "all": (
+            "95186c8e352b9200d6718d1d79e74522dec6aaa2fd74eeb9ac42e716d2f60dbf",
+            (
+                0.2911419, 0.2823539, 0.0138175, 0.1010197, 0.0061351, 1.3265978,
+                0.0437013, 0.1240482, 0.5293391, 0.3759188, 0.0005329, 0.1331302,
+                0.3772525, 0.3937398, 0.0000001, 0.1948114, 0.4112704, 0.7007502,
+                0.1772790, 0.0839344, 0.0950620, 0.5081957,
+            ),
+            (
+                0.3347672, 0.2853792, 0.0158743, 0.1337862, 0.0070363, 0.9782780,
+                0.0580582, 0.1395124, 0.5725882, 0.4268848, 0.0009107, 0.1898128,
+                0.4856230, 0.5976632, 0.0000001, 0.2397012, 0.4768575, 0.6963258,
+                0.2138821, 0.1172319, 0.1312611, 0.5620264,
+            ),
+        ),
+    },
+    "triton_6mm": {
+        "superficial": (
+            "064bec094dee308e01da79a4ac8ab8cfcc65d4ebce0496e4bb148fb31758f447",
+            (
+                0.2070743, 0.2774065, 0.0000001, 0.0945282, 0.0003640, 1.2625684,
+                0.0408280, 0.1160356, 0.4487386, 0.0635650, 0.0000272, 0.1246158,
+                0.0115528, 0.3571500, 0.0000001, 0.1591976, 0.1209429, 0.6624671,
+                0.1490853, 0.0493691, 0.0888789, 0.4339723,
+            ),
+            (
+                0.2437137, 0.2945247, 0.0000002, 0.1315217, 0.0003867, 0.9773275,
+                0.0569338, 0.1370786, 0.4818627, 0.0670686, 0.0000418, 0.1864617,
+                0.0137374, 0.5512894, 0.0000001, 0.2034240, 0.1897493, 0.6921234,
+                0.1907283, 0.0640707, 0.1289473, 0.4847181,
+            ),
+        ),
+        "deep": (
+            "6cae159d0552c23832b3ca0b061b2577c925fd42e364b4e6f10e4a042eefba1a",
+            (
+                0.1145882, 0.1705480, 0.0160854, 0.0000027, 0.0066649, 0.0125541,
+                0.0008063, 0.0000001, 0.4150806, 0.4206946, 0.0005846, 0.0018670,
+                0.4428965, 0.3390344, 0.0000000, 0.0436599, 0.4036611, 0.0002583,
+                0.0496037, 0.0377635, 0.0000000, 0.3963300,
+            ),
+            (
+                0.1207371, 0.1748567, 0.0155220, 0.0000028, 0.0064724, 0.0137745,
+                0.0010083, 0.0000001, 0.4086680, 0.4093070, 0.0008463, 0.0023828,
+                0.4791049, 0.3624582, 0.0000000, 0.0478563, 0.3731231, 0.0002533,
+                0.0517101, 0.0524316, 0.0000000, 0.3998968,
+            ),
+        ),
+        "all": (
+            "6215004b05b869c2f2b0a302077bee77b072fd2a82b2d45b0daae8357ad7b726",
+            (
+                0.2882756, 0.2815149, 0.0135118, 0.0992560, 0.0059806, 1.3259169,
+                0.0428868, 0.1218374, 0.5222027, 0.3697517, 0.0005188, 0.1311758,
+                0.3720875, 0.3896488, 0.0000001, 0.1912742, 0.4050381, 0.6955905,
+                0.1744134, 0.0823858, 0.0933228, 0.5015990,
+            ),
+            (
+                0.3313935, 0.2842737, 0.0155221, 0.1315231, 0.0068592, 0.9777436,
+                0.0569766, 0.1370786, 0.5656328, 0.4206015, 0.0008863, 0.1867660,
+                0.4792255, 0.5913921, 0.0000001, 0.2356155, 0.4698055, 0.6921234,
+                0.2104190, 0.1150616, 0.1289473, 0.5550649,
+            ),
+        ),
+    },
+    "plex_3mm": {
+        "superficial": (
+            "0831755797d4a3cfa02f0a5da217bc00a2924dc8986fd96edee07dcd137f6d6c",
+            (
+                0.2039063, 0.2737280, 0.0000003, 0.0905683, 0.0005027, 1.2296333,
+                0.0443371, 0.1159333, 0.4737529, 0.0713112, 0.0000491, 0.1399635,
+                0.0137406, 0.3264016, 0.0000001, 0.1378730, 0.1235130, 0.6306561,
+                0.1382539, 0.0552998, 0.0946102, 0.4022869,
+            ),
+            (
+                0.2391106, 0.2883642, 0.0000004, 0.1405438, 0.0005430, 0.9720939,
+                0.0615240, 0.1427815, 0.4711081, 0.0730585, 0.0000721, 0.1885388,
+                0.0157092, 0.5299799, 0.0000002, 0.2030603, 0.2032986, 0.6755056,
+                0.1931271, 0.0688777, 0.1346190, 0.4726553,
+            ),
+        ),
+        "deep": (
+            "4a76c5563b02bf8bde0e4079b5fbd1358f3dfd736193b33685993f9397bac843",
+            (
+                0.0888897, 0.1296082, 0.0162988, 0.0000039, 0.0057500, 0.0118062,
+                0.0008109, 0.0000001, 0.2986447, 0.3108473, 0.0006602, 0.0019654,
+                0.3478972, 0.2168810, 0.0000001, 0.0364856, 0.2931544, 0.0002131,
+                0.0380191, 0.0344849, 0.0000000, 0.2977650,
+            ),
+            (
+                0.1170735, 0.1658353, 0.0177911, 0.0000054, 0.0076527, 0.0159649,
+                0.0013478, 0.0000002, 0.3854656, 0.3910157, 0.0011451, 0.0029659,
+                0.4634998, 0.3447675, 0.0000001, 0.0520143, 0.3543882, 0.0002739,
+                0.0555848, 0.0567081, 0.0000000, 0.3776359,
+            ),
+        ),
+        "all": (
+            "ca0420d4f1314beca99b24cf0bd0b28f43f1989c66cb1774498593a3462559dc",
+            (
+                0.2695254, 0.2640225, 0.0162990, 0.0905705, 0.0062528, 1.2300320,
+                0.0443780, 0.1159333, 0.5248984, 0.3318601, 0.0007080, 0.1405300,
+                0.3480060, 0.3482100, 0.0000002, 0.1621335, 0.3594283, 0.6306561,
+                0.1520716, 0.0889755, 0.0946102, 0.4541178,
+            ),
+            (
+                0.3244046, 0.2774125, 0.0177914, 0.1405466, 0.0081957, 0.9728565,
+                0.0616127, 0.1427815, 0.5559776, 0.4054773, 0.0012144, 0.1890672,
+                0.4637347, 0.5747136, 0.0000003, 0.2377647, 0.4604266, 0.6755056,
+                0.2158954, 0.1243611, 0.1346190, 0.5457627,
+            ),
+        ),
+        "retina": (
+            "ca0420d4f1314beca99b24cf0bd0b28f43f1989c66cb1774498593a3462559dc",
+            (
+                0.2695254, 0.2640225, 0.0162990, 0.0905705, 0.0062528, 1.2300320,
+                0.0443780, 0.1159333, 0.5248984, 0.3318601, 0.0007080, 0.1405300,
+                0.3480060, 0.3482100, 0.0000002, 0.1621335, 0.3594283, 0.6306561,
+                0.1520716, 0.0889755, 0.0946102, 0.4541178,
+            ),
+            (
+                0.3244046, 0.2774125, 0.0177914, 0.1405466, 0.0081957, 0.9728565,
+                0.0616127, 0.1427815, 0.5559776, 0.4054773, 0.0012144, 0.1890672,
+                0.4637347, 0.5747136, 0.0000003, 0.2377647, 0.4604266, 0.6755056,
+                0.2158954, 0.1243611, 0.1346190, 0.5457627,
+            ),
+        ),
+    },
+    "plex_6mm": {
+        "superficial": (
+            "964eef70a8179a38dd22522f29c7523e12393d808b0baef0d5a0e547fa20eee6",
+            (
+                0.2326218, 0.3110066, 0.0000000, 0.0591277, 0.0000712, 1.4114066,
+                0.0220973, 0.0860266, 0.5453106, 0.0334686, 0.0000017, 0.1034854,
+                0.0048142, 0.4164535, 0.0000000, 0.1936646, 0.0744795, 0.8205196,
+                0.1356480, 0.0271155, 0.0745249, 0.5255733,
+            ),
+            (
+                0.2751073, 0.3353736, 0.0000000, 0.0815378, 0.0000709, 0.9947543,
+                0.0316397, 0.1083332, 0.5594234, 0.0358914, 0.0000030, 0.1790849,
+                0.0058862, 0.6906871, 0.0000000, 0.2146561, 0.1138392, 0.7955662,
+                0.1833422, 0.0368793, 0.0997701, 0.5678922,
+            ),
+        ),
+        "deep": (
+            "cb767f829788bb98ab9f8c6634e74fc8616da4b978297981c90be499515db242",
+            (
+                0.1113143, 0.1855857, 0.0051701, 0.0000000, 0.0018608, 0.0036703,
+                0.0001333, 0.0000000, 0.4707975, 0.4639714, 0.0000908, 0.0004515,
+                0.4040522, 0.3990293, 0.0000000, 0.0183383, 0.4649598, 0.0001435,
+                0.0250141, 0.0165462, 0.0000000, 0.4337355,
+            ),
+            (
+                0.1460139, 0.2335070, 0.0064661, 0.0000001, 0.0023519, 0.0053032,
+                0.0002133, 0.0000000, 0.5598510, 0.5251289, 0.0001714, 0.0006866,
+                0.5859445, 0.4831712, 0.0000000, 0.0257947, 0.5005361, 0.0001787,
+                0.0304619, 0.0288933, 0.0000000, 0.5462425,
+            ),
+        ),
+        "all": (
+            "8d67ded4c10a8e24e61e190fc313ba9caba8824e686c662b20e08222bd00f79b",
+            (
+                0.3128234, 0.3060807, 0.0051701, 0.0591277, 0.0019320, 1.4114082,
+                0.0220974, 0.0860266, 0.5691932, 0.4690922, 0.0000923, 0.1035277,
+                0.4040524, 0.4370842, 0.0000000, 0.2052256, 0.4936193, 0.8205196,
+                0.1449739, 0.0409713, 0.0745249, 0.5465812,
+            ),
+            (
+                0.3786714, 0.3298169, 0.0064661, 0.0815378, 0.0024228, 0.9947590,
+                0.0316399, 0.1083332, 0.6300119, 0.5267407, 0.0001742, 0.1791018,
+                0.5859454, 0.7060407, 0.0000000, 0.2315784, 0.5457718, 0.7955662,
+                0.1905816, 0.0623812, 0.0997701, 0.6164201,
+            ),
+        ),
+        "retina": (
+            "8d67ded4c10a8e24e61e190fc313ba9caba8824e686c662b20e08222bd00f79b",
+            (
+                0.3128234, 0.3060807, 0.0051701, 0.0591277, 0.0019320, 1.4114082,
+                0.0220974, 0.0860266, 0.5691932, 0.4690922, 0.0000923, 0.1035277,
+                0.4040524, 0.4370842, 0.0000000, 0.2052256, 0.4936193, 0.8205196,
+                0.1449739, 0.0409713, 0.0745249, 0.5465812,
+            ),
+            (
+                0.3786714, 0.3298169, 0.0064661, 0.0815378, 0.0024228, 0.9947590,
+                0.0316399, 0.1083332, 0.6300119, 0.5267407, 0.0001742, 0.1791018,
+                0.5859454, 0.7060407, 0.0000000, 0.2315784, 0.5457718, 0.7955662,
+                0.1905816, 0.0623812, 0.0997701, 0.6164201,
+            ),
+        ),
+    },
+}
+# fmt: on
+# The twenty pixels, as rows and columns of a picture of 100 pixels a side.
+PIXELS_HELD = [((37 * number + 11) % 100, (53 * number + 29) % 100) for number in range(20)]
+
+
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_the_forms_change_no_picture_of_a_preset(eye: Tables, name: str) -> None:
+    """Every preset keeps the forms with which its numbers were set, so its pictures
+    are the pictures that it gave before it had a form to choose."""
+    held = SHOTS_BEFORE_THE_FORMS[name]
+    rows, columns = (list(axis) for axis in zip(*PIXELS_HELD))
+
+    shot = acquire(build_scene(*eye, FLAT, small(name)), 1, CORE)
+
+    assert list(shot.images) == list(held)
+    for slab, (digest, of_linear, of_clean) in held.items():
+        for part, numbers in (("linear", of_linear), ("clean", of_clean)):
+            array = getattr(shot, part)[slab]
+            found = [
+                array.mean(dtype=np.float64),
+                array.std(dtype=np.float64),
+                *array[rows, columns],
+            ]
+            assert found == pytest.approx(list(numbers), abs=1e-6), (slab, part)
+        picture = shot.images[slab]
+        assert picture.dtype == np.uint8 and picture.shape == (100, 100)
+        assert hashlib.sha256(picture.tobytes()).hexdigest() == digest, (
+            f"The picture of the slab {slab!r} is not the picture that this preset gave "
+            "before it had its forms, though its numbers are the same to 1e-6: the "
+            "chain builds it otherwise, or a numerical library rounds a pixel to another "
+            "grey level (see SHOTS_BEFORE_THE_FORMS)."
+        )
+
+
+def test_the_numbers_of_a_shot_that_are_held_tell_one_shot_from_another(eye: Tables) -> None:
+    """What is held of a shot is enough to see a change: another seed, another speckle
+    and another preset each move the numbers by far more than they are held to."""
+    made = build_scene(*eye, FLAT, small())
+    rows, columns = (list(axis) for axis in zip(*PIXELS_HELD))
+    of_linear = np.array(SHOTS_BEFORE_THE_FORMS["angiovue_3mm"]["superficial"][1])
+    others = (
+        acquire(made, 2, CORE),
+        acquire(made, 1, dataclasses.replace(CORE, speckle=1.01)),
+        acquire(build_scene(*eye, FLAT, small(looks_rule="at_least_one")), 1, CORE),
+        acquire(build_scene(*eye, FLAT, small(look_law="weibull")), 1, CORE),
+    )
+
+    assert len(
+        {digest for of in SHOTS_BEFORE_THE_FORMS.values() for digest, _, _ in of.values()}
+    )
+    for other in others:
+        array = other.linear["superficial"]
+        found = np.array([array.mean(), array.std(), *array[rows, columns]], dtype=float)
+        assert np.abs(found - of_linear).max() > 1e-3
+        assert (np.abs(found - of_linear) > 1e-5).sum() >= 10
+
+
+def speckle_factor(device: Preset, lumen_um: float, depths_um: Sequence[float]) -> float:
+    """The speckle factor of a level vessel that lies alone in the field: the mean of
+    the speckled flow over the mean of the noise-free signal of the projection of all
+    slabs, at the A-scans on its axis, over the depths, both volumes and eight seeds."""
+    factors = []
+    for depth in depths_um:
+        made = build_scene(
+            *network([vessel((0.0, 0.005), 0.0, lumen_um, depth)]), FLAT, device
+        )
+        for volume in (0, 1):
+            sampled = cells_at_a_scans(made, device.beam_fwhm_um, volume)
+            for seed in range(1, 9):
+                found = project(made, sampled, seed, volume, device.speckle_cv, ["all"])
+                on_axis = (49, slice(10, 90))
+                factors.append(
+                    found.flow["all"][on_axis].mean() / found.clean["all"][on_axis].mean()
+                )
+    return float(np.mean(factors))
+
+
+@pytest.mark.parametrize(
+    "law, speckle_cv, rule, on_axis, rendered, by_the_gains",
+    [
+        ("lognormal", 0.45, "plus_one", 2.3, 0.697, 0.740),
+        ("lognormal", 0.45, "at_least_one", 1.3, 0.604, 0.625),
+        ("weibull", 0.60, "plus_one", 2.3, 0.666, 0.713),
+        ("weibull", 0.60, "at_least_one", 1.3, 0.553, 0.574),
+    ],
+)
+def test_a_capillary_against_a_wide_vessel_under_each_form_of_a_look(
+    law: str,
+    speckle_cv: float,
+    rule: str,
+    on_axis: float,
+    rendered: float,
+    by_the_gains: float,
+) -> None:
+    """How bright the speckle makes a capillary of 6.5 um against a vessel of 60 um, at
+    twenty depths within a cell. The forms of a look move it by a fifth, which is why a
+    preset changes none of them alone. The chain renders a little less than the
+    quotient of the gains of the looks under the axis of the capillary (2.3 by the one
+    rule, 1.3 by the other) and of the eight that an A-scan sees: the beam averages the
+    looks over the width of the lumen, and the largest value is taken over two cells of
+    unequal signal. The first of the four numbers was measured before a preset had its
+    forms."""
+    device = small(look_law=law, speckle_cv=speckle_cv, looks_rule=rule)
+
+    capillary = speckle_factor(device, 6.5, [60.0 + 0.25 * step for step in range(20)])
+    wide = speckle_factor(device, 60.0, [66.0])
+
+    assert wide == pytest.approx(plateau_gain(device), rel=0.02)
+    assert capillary / wide == pytest.approx(rendered, abs=0.02)
+    of_gains = looks_gain(speckle_cv, on_axis, law, 1) / looks_gain(speckle_cv, 8, law, 1)
+    assert of_gains == pytest.approx(by_the_gains, abs=0.001)
+    assert 0.01 < of_gains - capillary / wide < 0.06
+
+
+@pytest.mark.parametrize(
+    "forms, unit",
+    [
+        ({"look_law": "weibull", "speckle_cv": 0.60}, 1.961),
+        ({"look_law": "weibull", "speckle_cv": 0.35, "speckle_pairs": 3}, 1.536),
+        ({"speckle_depth_um": 11.0}, 1.54),
+        ({"look_law": "weibull", "speckle_cv": 0.60, "speckle_depth_um": 11.0}, 1.72),
+        ({"looks_rule": "at_least_one"}, 1.741),
+    ],
+)
+def test_a_wide_vessel_reads_the_unit_of_its_picture_under_every_form(
+    forms: dict[str, Any], unit: float
+) -> None:
+    """Whatever the law of a look, the pairs of a look, the rule of the looks and the
+    correlation of the speckle along depth: a picture is in units of the plateau of its
+    own wide vessels, which read one V along their axes."""
+    device = dataclasses.replace(PRESETS["angiovue_3mm"], **forms)
+    made, rows, _ = wide_vessels_of(device)
+    along_axes = np.zeros(len(rows))
+
+    for seed in range(1, 5):
+        shot = acquire(made, seed, CORE, ["superficial"])
+        along_axes += shot.linear["superficial"][rows, 20:-20].mean(axis=1) / 4
+
+    assert (
+        shot.record["plateau_gain"] == plateau_gain(device) == pytest.approx(unit, abs=0.01)
+    )
+    assert along_axes == pytest.approx(np.ones(len(rows)), abs=0.02)
+    assert along_axes.mean() == pytest.approx(1.0, abs=0.01)
+    assert shot.record["forms"]["look_law"] == device.look_law
+
+
+def reference_column(device: Preset, speckle: float = 1.0) -> float:
+    """The unit V of a preset whose speckle is correlated along depth, by its rule: the
+    mean over 200,000 A-scans of the largest speckle over the cells of a lumen of 60 um
+    from its top down. A cell holds 1 + 5 / 60 looks, or 1 by the other rule of the
+    looks, and an A-scan sees of them what ``looks_max`` leaves, cell after cell."""
+    shape = (1, 200_000)
+    in_a_cell = 1.0 + 5.0 / 60.0 if device.looks_rule == "plus_one" else 1.0
+    largest, cell, left = np.zeros(shape), 0, device.looks_max
+    while left > 0:
+        normals = speckle_normals(0, "plateau", 0, cell, shape, 0.0, device.speckle_depth_um)
+        seen = np.full(shape, min(in_a_cell, left))
+        look = largest_look(
+            normals, seen, device.speckle_cv * speckle, device.look_law, device.speckle_pairs
+        )
+        largest = np.maximum(largest, look)
+        cell, left = cell + 1, device.looks_max - (cell + 1) * in_a_cell
+    assert cell == 8 or device.looks_max != 8
+    return float(largest.mean())
+
+
+def test_the_unit_of_a_picture_with_a_speckle_that_is_correlated_along_depth() -> None:
+    """Looks that are correlated from cell to cell give a projection fewer independent
+    values, and the largest of them is lower: the unit V is then the plateau of a
+    reference lumen, and no longer the expected largest of independent looks."""
+    device = PRESETS["angiovue_3mm"]
+    independent = looks_gain(0.45, 8)
+    assert plateau_gain(device) == independent == looks_gain(0.45, 8, "lognormal", 1)
+    assert device.speckle_depth_um == 0.0
+
+    units = {}
+    for depth_um in (1.0, 5.0, 11.0, 18.0, 40.0):
+        correlated = dataclasses.replace(device, speckle_depth_um=depth_um)
+        units[depth_um] = plateau_gain(correlated)
+        # the rule a second time, on the numbers of the stream of the plateau
+        assert units[depth_um] == pytest.approx(reference_column(correlated), rel=1e-12)
+
+    # over less than a cell there is no correlation: the gain, within the error of a
+    # mean over 200,000 columns; from there on the unit falls with the correlation
+    assert units[1.0] == pytest.approx(independent, abs=0.004) and units[1.0] != independent
+    assert independent - 0.01 > units[5.0] > units[11.0] > units[18.0] > units[40.0] > 1.2
+    # against numbers from outside the construction: model volumes, and two other
+    # implementations of the rule
+    assert units[11.0] == pytest.approx(1.54, abs=0.02)
+    assert units[18.0] == pytest.approx(1.41, abs=0.02)
+    weibull = dataclasses.replace(device, look_law="weibull", speckle_cv=0.60)
+    assert plateau_gain(weibull) == pytest.approx(1.961, abs=0.001)
+    for depth_um, unit in ((11.0, 1.72), (18.0, 1.55)):
+        correlated = dataclasses.replace(weibull, speckle_depth_um=depth_um)
+        assert plateau_gain(correlated) == pytest.approx(unit, abs=0.02)
+        assert plateau_gain(correlated) == pytest.approx(
+            reference_column(correlated), rel=1e-12
+        )
+    # the unit follows the speckle of a scan, the pairs of a look and the rule of the
+    # looks, each of which gives a column of its own
+    eleven = dataclasses.replace(device, speckle_depth_um=11.0)
+    assert plateau_gain(eleven, 1.25) == pytest.approx(
+        reference_column(eleven, 1.25), rel=1e-12
+    )
+    assert plateau_gain(eleven, 1.25) > units[11.0] > plateau_gain(eleven, 0.8) > 1.0
+    assert plateau_gain(eleven, 0.0) == 1.0
+    other_rule = dataclasses.replace(eleven, looks_rule="at_least_one")
+    assert plateau_gain(other_rule) == pytest.approx(reference_column(other_rule), rel=1e-12)
+    assert plateau_gain(other_rule) != units[11.0]
+    three_pairs = dataclasses.replace(
+        weibull, speckle_cv=0.35, speckle_pairs=3, speckle_depth_um=11.0
+    )
+    assert plateau_gain(three_pairs) == pytest.approx(
+        reference_column(three_pairs), rel=1e-12
+    )
+    assert 1.2 < plateau_gain(three_pairs) < looks_gain(0.35, 8, "weibull", 3) - 0.05
+    # twelve looks are seen in a column of twelve cells by the one rule, of which the
+    # last is seen in part, and of twelve by the other
+    twelve = dataclasses.replace(eleven, looks_max=12.0)
+    assert plateau_gain(twelve) == pytest.approx(reference_column(twelve), rel=1e-12)
+    assert units[11.0] < plateau_gain(twelve) < looks_gain(0.45, 12)
+    # without a limit on the looks there is no unit, with or without the correlation
+    assert plateau_gain(dataclasses.replace(eleven, looks_max=math.inf)) == math.inf
+    # and none for a correlation that no acquisition takes, or for a column of blood
+    # that is taller than a scene: both are refused before anything is drawn
+    for depth_um in (500.5, 1e12):
+        with pytest.raises(
+            ValueError,
+            match="'speckle_depth_um' of the preset 'angiovue_3mm' is .* 0 to 500 um",
+        ):
+            plateau_gain(dataclasses.replace(device, speckle_depth_um=depth_um))
+    with pytest.raises(ValueError, match="looks_max = 1e\\+06 looks, which is taller than"):
+        plateau_gain(dataclasses.replace(eleven, looks_max=1e6))
+    assert plateau_gain(dataclasses.replace(device, speckle_depth_um=1e12), 0.0) == 1.0
+
+
+def test_the_unit_of_a_picture_is_the_same_number_in_a_fresh_process() -> None:
+    script = "\n".join(
+        [
+            "import dataclasses",
+            "from vivarium_eye_vessels.octa.presets import PRESETS, plateau_gain",
+            "device = PRESETS['triton_3mm']",
+            "for depth_um in (11.0, 18.0):",
+            "    made = dataclasses.replace(device, speckle_depth_um=depth_um)",
+            "    print(plateau_gain(made).hex(), plateau_gain(made, 1.1).hex())",
+        ]
+    )
+
+    printed = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.split()
+
+    here = []
+    for depth_um in (11.0, 18.0):
+        made = dataclasses.replace(PRESETS["triton_3mm"], speckle_depth_um=depth_um)
+        here += [plateau_gain(made).hex(), plateau_gain(made, 1.1).hex()]
+    assert printed == here and len(set(here)) == 4
+
+
+def test_the_unit_of_the_longest_correlation_is_made_cell_by_cell() -> None:
+    """At 500 um, the longest correlation that an acquisition takes, a cell is a mean
+    over 170 cells to either side: the 348 cells of a column of 200,000 A-scans would
+    be half a gigabyte at once. The column is made one cell at a time."""
+    device = dataclasses.replace(PRESETS["plex_6mm"], speckle_depth_um=500.0)
+    tracemalloc.start()
+    try:
+        unit = plateau_gain(device, 1.07)
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+
+    assert peak < 100 * MB
+    # cells so far alike have almost one look between them
+    assert 1.0 < unit < 1.1 < plateau_gain(dataclasses.replace(device, speckle_depth_um=40.0))
+
+
+def test_a_network_gives_the_same_shot_under_either_table_of_roles(
+    scene_of_eye: Scene,
+) -> None:
+    """The chain reads no role of a piece: a network that was written with the twelve
+    roles gives, read with the thirteen, every array of the shot of the same pieces,
+    and so the other way round."""
+    reference = digests(acquire(scene_of_eye, 3, CORE))
+    for written_under, read_under in (("twelve", "thirteen"), ("thirteen", "twelve")):
+        with pytest.MonkeyPatch.context() as patch:
+            names = with_roles(patch, written_under)
+            tables = little_eye()
+        assert tables[2]["roles"] == list(names)
+        with pytest.MonkeyPatch.context() as patch:
+            with_roles(patch, read_under)
+            shot = acquire(build_scene(*tables, FLAT, small()), 3, CORE)
+        assert digests(shot) == reference, (written_under, read_under)
 
 
 # ----------------------------------------------------------------------------
@@ -1828,6 +2603,17 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert record["beam_um"] == math.hypot(8.6, 4.0)
     assert record["plateau_gain"] == plateau_gain(device, 1.1) == looks_gain(0.45 * 1.1, 8)
     assert record["white"] == 1.30
+    # the forms with which the pictures were made, also where they are those of the
+    # preset of the name
+    assert record["forms"] == {
+        "look_law": "lognormal",
+        "speckle_pairs": 1,
+        "looks_rule": "plus_one",
+        "speckle_depth_um": 0.0,
+        "looks_max": 8.0,
+        "tail_by_calibre_um": 0.0,
+        "scale_per_um": (0.0, 0.0),
+    }
     assert record["network"] == {
         "seed": 7,
         "anat": eye[2]["anat"],
@@ -1883,6 +2669,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     assert list(plain) == [
         "preset",
         "preset_changes",
+        "forms",
         "seed",
         "acquisition",
         "beam_um",
@@ -1894,6 +2681,34 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     written = json.loads(json.dumps(plain))
     assert written["counts"] == counts and written["seed"] == 2**70 + 3
     assert written["preset_changes"]["slabs"]["deep"]["top"] == ["IPL_INL", -9.0]
+    assert written["forms"] == {**record["forms"], "scale_per_um": [0.0, 0.0]}
+    # a preset with other forms says so in both places
+    noise = device.noise
+    other = dataclasses.replace(
+        device,
+        look_law="weibull",
+        speckle_pairs=2,
+        speckle_cv=0.6,
+        looks_rule="at_least_one",
+        speckle_depth_um=11.0,
+        looks_max=12.0,
+        tail_by_calibre_um=30.0,
+        noise=(noise[0], dataclasses.replace(noise[1], scale_per_um=0.002)),
+    )
+    of_other = acquire(build_scene(*eye, FLAT, other), 1, CORE, ["deep"]).record
+    assert of_other["forms"] == {
+        "look_law": "weibull",
+        "speckle_pairs": 2,
+        "looks_rule": "at_least_one",
+        "speckle_depth_um": 11.0,
+        "looks_max": 12.0,
+        "tail_by_calibre_um": 30.0,
+        "scale_per_um": (0.0, 0.002),
+    }
+    assert {"look_law", "speckle_pairs", "looks_rule", "tail_by_calibre_um", "noise"} < set(
+        of_other["preset_changes"]
+    )
+    assert of_other["plateau_gain"] == plateau_gain(other) < looks_gain(0.6, 12, "weibull", 2)
     # a preset of the list has no changes, and one of another name has every field
     assert (
         acquire(
@@ -1903,7 +2718,8 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     )
     renamed = dataclasses.replace(small(), name="bench")
     of_renamed = acquire(build_scene(*eye, FLAT, renamed), 1, QUIET, ["deep"]).record
-    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 28
+    assert of_renamed["preset"] == "bench" and len(of_renamed["preset_changes"]) == 32
+    assert len(dataclasses.fields(Preset)) == 32
     # one volume, one entry
     assert (
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])

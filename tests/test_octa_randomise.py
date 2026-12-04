@@ -523,6 +523,7 @@ def test_every_stream_of_the_instrument_has_a_number_of_its_own() -> None:
         "texture": 7006,
         "floaters": 7007,
         "randomise": 7008,
+        "plateau": 7009,
     }
     assert len(set(STREAMS.values())) == len(STREAMS)
     assert all(type(number) is int for number in STREAMS.values())

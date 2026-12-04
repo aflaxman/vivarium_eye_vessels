@@ -7,6 +7,12 @@ asks for it: the two indices of a lattice cell at absolute coordinates, a tissue
 with the type of its vessel, the number of a wave. Two fields of one eye that overlap
 therefore get the same numbers where they overlap.
 
+What a hash made can be the key of further hashes: the key of a bed, the name of a
+growing tip or of a strand is the key of the numbers that belong to it, one name or a
+whole array of them. A place has no number of its own. It is named by the cell of a
+lattice at absolute coordinates that holds it (:func:`cell_names`), the cell of 1 um
+unless another is asked for.
+
 A hash is whole-number arithmetic and the same on every machine. What is made of it with
 a square root, a cosine or a normal quantile (the place of a lattice point, a noise, a
 normal number) can differ in its last digit from one numerical library to another. Two
@@ -20,6 +26,11 @@ the rows would change.
     points, i, j = lattice(key, stream, 0.05, (-1.0, 1.0, -1.0, 1.0), 0.3)
     field = waves(key, stream, (0.10, 0.40))
     value = noise(points, field)                           # smooth, of unit variance
+
+    bed = hash_u64(key, STREAMS["bed"], 1)                 # a name that a hash made
+    i, j = cell_names(x, y)                                # the 1 um cells of places
+    names = hash_u64(bed, STREAMS["lumen"], i, j)          # the key may be such a name
+    z = normal_of(rehash(names))                           # a normal number of each name
 
 Lengths are mm and coordinates are those of the growth engine: the fovea at the origin.
 What a function cannot use it refuses in a sentence: a stream that ``STREAMS`` does not
@@ -38,47 +49,55 @@ from scipy.special import ndtri
 # x0, x1, y0, y1 (mm): the places with x0 <= x < x1 and y0 <= y < y1
 Box = tuple[float, float, float, float]
 
-_PER_BED = ("cells", "cell_keep", "cell_priority", "cell_thin", "patch", "depth_noise")
-_PER_SHEET = ("rpc_cells", "rpc_keep", "rpc_priority")
-# One stream per use, never reused, numbered from 0 in this order. The uses of one bed (1
-# superficial, 2 intermediate, 3 deep) and of one sheet of the bed of the nerve fibre layer
-# (0, 1, 2) follow each other and carry its number in their name. A new use gets a new
-# name at the end.
+# One stream per use, never reused: a new use gets a new name and a new number, and a
+# number that has made a tissue is not given to another use. The numbers are not
+# consecutive.
 #
-# Five streams are read, all by the layer model: traits, ring_noise and depth_noise_1 to
-# depth_noise_3. The layers of every eye follow from their numbers, which therefore stay
-# as they are. The other 42 are the uses of one design of the capillary beds, of which
-# the package holds nothing. They stand until a generator of beds is in the package:
-# until a network has been made with one of them, its name and its number may give way
-# to those of the uses that the generator has.
+# The first five are read by the layer model, and the layers of every eye follow from
+# their numbers. The others are the uses of the pattern of the capillary beds, under the
+# numbers with which that pattern was built and measured, so that the tissue of an eye
+# is the tissue that was measured. Another number for a use is another tissue in every
+# eye.
 STREAMS: dict[str, int] = {
-    name: number
-    for number, name in enumerate(
-        (
-            "traits",
-            "ring_noise",
-            "ring_cells",
-            *(f"{use}_{bed}" for bed in (1, 2, 3) for use in _PER_BED),
-            "sleeve_ragged",
-            *(f"{use}_{sheet}" for sheet in (0, 1, 2) for use in _PER_SHEET),
-            "rpc_length",
-            "rpc_join",
-            "places",
-            "place_move",
-            "place_pair",
-            "venous_kind",
-            "collecting_foot",
-            "collecting_priority",
-            "crossing",
-            "swing_side",
-            "warp_x",
-            "warp_y",
-            "lumen",
-            "edge",
-            "strand",
-            "pathway",
-        )
-    )
+    # the layer model
+    "traits": 0,
+    "ring_noise": 1,  # the wobble of the outlines about the fovea
+    "depth_noise_1": 8,  # the depth of the superficial bed from place to place,
+    "depth_noise_2": 14,  # of the intermediate
+    "depth_noise_3": 20,  # and of the deep bed
+    # the pattern of the capillary beds
+    "bed": 777,  # the key of a bed
+    "seeds_1": 51001,  # the seeds of the superficial bed, their tips and the names of those;
+    "seeds_2": 51002,  # of the intermediate
+    "seeds_3": 51003,  # and of the deep bed
+    "place": 51010,  # the places at which a bed meets the trees: ranks, tips, arms
+    "wobble": 51011,  # a tip: its gain, its own turn, the side on which a barred tip tries
+    "branch": 51012,  # a tip: its life and its branches; the tips of the second wave
+    "rank": 51013,  # the rank of a tip, and of a piece where a small mesh loses a side
+    "lumen": 51014,  # the name of a piece; the lumen of a capillary between beds
+    "bridge": 51016,  # which nodes get a capillary between beds
+    "axis": 51020,  # the orientation that is the tissue's own
+    "swirl": 51021,  # the swirl of a collecting venule
+    "ripple": 51022,  # the ripple of a lumen along its vessel
+    "patch": 51023,  # the patchiness of a bed
+    "collecting": 51024,  # the bow of a collecting venule
+    "edge": 51025,  # the ragged inner edges of the two deeper beds
+    "second_wave": 51026,  # the places of the second wave of growth
+    "rim": 51027,  # where the pull along the avascular zone acts
+    "sleeve": 51030,  # the clearance along an artery
+    "ring": 51031,  # the terminal ring: its lumen, the vessels that leave it
+    "levels": 51032,  # the level of a junction and of a strand in the intermediate bed
+    "pathway_kind": 52001,  # the kind of a pathway
+    "collecting_begin": 52002,  # where a collecting venule begins
+    "crossing": 52003,  # which vessel is on top where an artery and a vein cross
+    "course": 52004,  # the bow and the swing of a course
+    "warp_x": 52005,  # the waviness of the tissue in x
+    "warp_y": 52006,  # and in y
+    "strand": 52007,  # the name of a vessel between beds
+    "pathway": 52008,  # the name of a pathway
+    "nfl_points": 52010,  # nerve fibre layer: the points from which a capillary is traced,
+    "nfl_capillary": 52011,  # its length, level and lumen, the names of its pieces and ends,
+    "nfl_wave": 52012,  # and its sideways wave
 }
 
 _GOLDEN = np.uint64(0x9E3779B97F4A7C15)
@@ -134,12 +153,11 @@ def _stream(stream: int, any_stream: bool) -> int:
         ) from None
     if number < 0:
         raise ValueError(f"The stream of a hash is a whole number from 0 up, got {number}.")
-    last = len(STREAMS) - 1
-    if number > last and not any_stream:
+    if not any_stream and number not in STREAMS.values():
         raise ValueError(
-            f"The stream of a hash is a number of tissue.STREAMS, 0 to {last}, one for "
-            f"every use; got {number}. A new use takes a new name at the end of STREAMS, "
-            "so that no two uses share their numbers."
+            "The stream of a hash is a number of tissue.STREAMS, one for every use; got "
+            f"{number}. A new use takes a new name and a new number in STREAMS, so that "
+            "no two uses share their numbers."
         )
     if number >= 2**64:
         raise ValueError(
@@ -148,27 +166,62 @@ def _stream(stream: int, any_stream: bool) -> int:
     return number
 
 
-def hash_u64(
-    key: np.uint64, stream: int, *keys: np.ndarray, any_stream: bool = False
-) -> np.ndarray:
-    """One unsigned 64-bit number per entry of the whole-number arrays ``keys``.
+def _given(value: object) -> str:
+    """What was given where unsigned 64-bit numbers are taken, in a few words."""
+    if isinstance(value, np.ndarray):
+        return f"an array of the type {value.dtype}"
+    return repr(value)
 
-    ``key`` is the eye (:func:`seed_key`), ``stream`` the use (a number of ``STREAMS``)
-    and ``keys``, which are broadcast together, name what the number belongs to; a key
-    may be a single whole number. Where one name needs several numbers, the number of
-    the draw is the last key. The result depends on the order of the keys and is the
-    same on every machine: h = mix(key xor mix(stream)), then h = mix(h xor mix(k)) for
-    every key k, mix being the finaliser of splitmix64.
+
+def _names(names: np.uint64 | np.ndarray, what: str) -> np.uint64 | np.ndarray:
+    """Unsigned 64-bit numbers as they are, or an error that says ``what`` they are
+    to be."""
+    of_64_bits = isinstance(names, np.ndarray) and names.dtype == np.uint64
+    if not (isinstance(names, np.uint64) or of_64_bits):
+        raise TypeError(
+            f"{what}, as one unsigned 64-bit number or as an array of the type uint64; "
+            f"got {_given(names)}."
+        )
+    return names
+
+
+def _one_key(key: np.uint64) -> np.uint64:
+    """The one key of a trait, of a lattice or of a noise, or an error."""
+    if not isinstance(key, np.uint64):
+        raise TypeError(
+            "The key of a trait, of a lattice and of a noise is one unsigned 64-bit "
+            "number: what seed_key makes of the seed of an eye, or one name that a hash "
+            f"made; got {_given(key)}."
+        )
+    return key
+
+
+def hash_u64(
+    key: np.uint64 | np.ndarray, stream: int, *keys: np.ndarray, any_stream: bool = False
+) -> np.ndarray:
+    """One unsigned 64-bit number per entry of ``key`` and of the whole-number arrays
+    ``keys``, which are broadcast together.
+
+    ``key`` is the eye (:func:`seed_key`) or what a hash made: the key of a bed, the
+    name of a tip or of a strand is the key of the numbers that belong to it. It is one
+    unsigned 64-bit number or an array of the type uint64. ``stream`` is the use (a
+    number of ``STREAMS``), and ``keys`` name what the number belongs to; a key may be
+    a single whole number. Where one name needs several numbers, the number of the draw
+    is the last key. The result depends on the order of the keys and is the same on
+    every machine: h = mix(key xor mix(stream)), then h = mix(h xor mix(k)) for every
+    key k, mix being the finaliser of splitmix64.
 
     A stream that ``STREAMS`` does not have is refused: two uses that took such a number
     each for itself would share every random number without a word. ``any_stream``
     takes any whole number of 64 bits for one, for a hash that is no use of the tissue.
+    A ``key`` of another type than uint64 is refused with ``TypeError``: a seed is not
+    the key of its eye, and a whole number of another type is no name that a hash made.
     """
-    if not isinstance(key, np.uint64):
-        raise TypeError(
-            "The key of an eye is the 64-bit number that seed_key makes of its seed, "
-            f"got {key!r}."
-        )
+    key = _names(
+        key,
+        "The key of a hash is what seed_key makes of the seed of an eye, or names that "
+        "a hash made",
+    )
     stream = _stream(stream, any_stream)
     # the arithmetic is modulo 2^64 by intent, also where numpy is set to raise
     with np.errstate(over="ignore"):
@@ -178,22 +231,87 @@ def hash_u64(
     return h
 
 
-def hash01(
-    key: np.uint64, stream: int, *keys: np.ndarray, any_stream: bool = False
-) -> np.ndarray:
-    """Uniform numbers in [0, 1), one per entry of ``keys``: the upper 53 bits of
-    :func:`hash_u64` as multiples of 2^-53."""
-    hashes = hash_u64(key, stream, *keys, any_stream=any_stream)
+def _uniform(hashes: np.ndarray) -> np.ndarray:
+    """The upper 53 bits of unsigned 64-bit numbers as multiples of 2^-53 in [0, 1)."""
     return (hashes >> np.uint64(11)).astype(np.float64) / 2.0**53
 
 
-def hash_normal(
-    key: np.uint64, stream: int, *keys: np.ndarray, any_stream: bool = False
+def _normal(hashes: np.ndarray) -> np.ndarray:
+    """The normal quantile of the uniform number of each of unsigned 64-bit numbers."""
+    return ndtri(np.clip(_uniform(hashes), 2.0**-53, 1.0 - 2.0**-53))
+
+
+def hash01(
+    key: np.uint64 | np.ndarray, stream: int, *keys: np.ndarray, any_stream: bool = False
 ) -> np.ndarray:
-    """Standard normal numbers, one per entry of ``keys``: the normal quantile of one
-    hash each, which lies within 8.3 of zero."""
-    uniform = hash01(key, stream, *keys, any_stream=any_stream)
-    return ndtri(np.clip(uniform, 2.0**-53, 1.0 - 2.0**-53))
+    """Uniform numbers in [0, 1), one per entry of ``key`` and ``keys``: the upper 53
+    bits of :func:`hash_u64` as multiples of 2^-53."""
+    return _uniform(hash_u64(key, stream, *keys, any_stream=any_stream))
+
+
+def hash_normal(
+    key: np.uint64 | np.ndarray, stream: int, *keys: np.ndarray, any_stream: bool = False
+) -> np.ndarray:
+    """Standard normal numbers, one per entry of ``key`` and ``keys``: the normal
+    quantile of one hash each, which lies within 8.3 of zero."""
+    return _normal(hash_u64(key, stream, *keys, any_stream=any_stream))
+
+
+def rehash(names: np.ndarray) -> np.ndarray:
+    """Other names of the same things: every name mixed once more by the finaliser of
+    splitmix64, as unsigned 64-bit numbers.
+
+    Where one name has to give a second number that does not follow from what the name
+    itself decides, it is the name mixed again: the strand that is named by the least
+    name of its pieces takes its own number from that name mixed once more.
+    """
+    names = _names(names, "rehash takes names that a hash made")
+    with np.errstate(over="ignore"):
+        return _mix(names)
+
+
+def normal_of(names: np.ndarray) -> np.ndarray:
+    """Standard normal numbers, one per name: of each unsigned 64-bit name the number
+    that :func:`hash_normal` makes of a hash, the normal quantile of its upper 53 bits
+    as a multiple of 2^-53, held within 2^-53 of 0 and of 1."""
+    return _normal(_names(names, "normal_of takes names that a hash made"))
+
+
+def cell_names(
+    x: np.ndarray, y: np.ndarray, pitch: float = 0.001
+) -> tuple[np.ndarray, np.ndarray]:
+    """The cell of a square lattice at absolute coordinates that holds each place: its
+    two indices, floor(x / pitch) and floor(y / pitch), as 64-bit whole numbers.
+
+    They are the name of a place for a hash, which takes no floating-point number: two
+    computations of one place that differ in a last digit name it alike, unless a
+    coordinate lies within that digit of a border between two cells. ``pitch`` is the
+    side of a cell in mm, 1 um unless another is given. Each index has the shape of its
+    coordinate, and a place gets the same cell wherever it stands in an array.
+    """
+    a_number = isinstance(pitch, Real) and not isinstance(pitch, (bool, np.bool_))
+    if not (a_number and 0.0 < pitch < math.inf):
+        raise ValueError(
+            "The pitch of the cells that name a place is a length above 0 mm, "
+            f"got {pitch!r}."
+        )
+    return _cell_index(x, float(pitch)), _cell_index(y, float(pitch))
+
+
+def _cell_index(coordinate: np.ndarray, pitch: float) -> np.ndarray:
+    """floor(coordinate / pitch) as 64-bit whole numbers, or an error where a
+    coordinate has no such cell."""
+    with np.errstate(all="ignore"):
+        cells = np.floor(np.asarray(coordinate, dtype=float) / pitch)
+        numbered = np.abs(cells) < 2.0**63
+    if not numbered.all():
+        without = np.asarray(coordinate, dtype=float)[~numbered].ravel()[:3].tolist()
+        raise ValueError(
+            "A place has a cell where its coordinates are finite numbers of mm and the "
+            f"cell has a 64-bit number; with cells of {pitch} mm that is not so at "
+            f"{without}."
+        )
+    return cells.astype(np.int64)
 
 
 def trait(key: np.uint64, index: int) -> float:
@@ -204,7 +322,8 @@ def trait(key: np.uint64, index: int) -> float:
     A new trait takes a new index, and the index of a trait that is read stays as it is:
     what is made of it would otherwise be another eye.
     """
-    return float(np.clip(hash_normal(key, STREAMS["traits"], index), -2.0, 2.0))
+    normal = hash_normal(_one_key(key), STREAMS["traits"], index)
+    return float(np.clip(normal, -2.0, 2.0))
 
 
 def _box(box: Box) -> Box:
@@ -251,6 +370,7 @@ def _displacement(
 ) -> tuple[np.ndarray, np.ndarray]:
     """How far the points of the cells (i, j) lie from the places of their cells, in x
     and in y: anywhere in the disc of radius ``reach`` with the same chance."""
+    key = _one_key(key)
     radius = reach * np.sqrt(hash01(key, stream, i, j, np.int64(1)))
     direction = 2.0 * np.pi * hash01(key, stream, i, j, np.int64(2))
     return radius * np.cos(direction), radius * np.sin(direction)
@@ -332,6 +452,7 @@ def waves(
     count = operator.index(count)
     if count < 1:
         raise ValueError(f"A noise is the sum of one wave or more, got {count} waves.")
+    key = _one_key(key)
     number = np.arange(count, dtype=np.int64)
     direction = (2.0 * np.pi * hash01(key, stream, number, np.int64(1))).tolist()
     phase = 2.0 * np.pi * hash01(key, stream, number, np.int64(2))

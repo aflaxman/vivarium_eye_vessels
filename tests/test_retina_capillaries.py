@@ -1218,7 +1218,8 @@ def test_a_field_refuses_what_it_cannot_be_built_of(
     are no dictionary, a plan or layers of another model or of another eye, a node
     table that is not the plan's, a field that is no square on the retina and a
     generator that is no function are refused with ``ValueError`` before anything is
-    built, each by its name; and the flow of a network is not solved yet."""
+    built, each by its name. What a field refuses where its flow is asked for stands
+    with the tests of the flow (``test_retina_capillaries_flow.py``)."""
     state, table = capillary_eye
     other_state, other_table = grown_default_eye
     centre, side = LITTLE_FIELD
@@ -1264,8 +1265,6 @@ def test_a_field_refuses_what_it_cannot_be_built_of(
         capillaries.network({}, table, centre, side)
     with pytest.raises(ValueError, match="without the seed of an eye"):
         capillaries.network({}, table, centre, side, plan=plan)
-    with pytest.raises(NotImplementedError, match="not solved here yet"):
-        capillaries.network(state, table, centre, side, flow=True)
 
     with pytest.raises(ValueError, match="'margin'"):
         capillaries.check_field(state, centre, side, {"margin": -0.1})
@@ -1493,7 +1492,9 @@ def test_no_module_of_the_beds_makes_a_generator_or_needs_another_library() -> N
     no module of them: all that is read of numpy's random numbers is the seed
     sequence, which makes the key of an eye of its seed in ``tissue``. None imports
     the graph library that a test uses to check the removal. And the module of a
-    field stands on all the others and on nothing else of the package."""
+    field stands on all the others, on the law of the blood and, for the demand of
+    the tissue that the blood answers, on the growth engine, and on nothing else of
+    the package."""
     for module in MODULES_OF_THE_BEDS:
         names, attributes, imported = read_of_the_package(module)
         assert len(names) > 15, f"the module {module} was not read"
@@ -1510,10 +1511,12 @@ def test_no_module_of_the_beds_makes_a_generator_or_needs_another_library() -> N
         "bed_params",
         "beds",
         "fields",
+        "hemo",
         "interchange",
         "layers",
         "nerve_fibre",
         "places",
+        "plexus",
         "tissue",
         "wiring",
     }

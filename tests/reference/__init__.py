@@ -16,8 +16,10 @@ which bytes they are.
     a run of the prototype is its saved network; and what a build of the package is
     fed when it is held against a reference network: the layer model and the plan of
     the package with the prototype's numbers where the package draws its own
-    (``reference_layers``, ``ReferencePlan``), and the prototype's bed of the nerve
-    fibre layer as a generator of that bed (``reference_nerve_fibre_bed``).
+    (``reference_layers``, ``ReferencePlan``), and for the bed of the nerve fibre layer
+    the prototype's own bed as a generator of that bed (``reference_nerve_fibre_bed``)
+    or the rule of the package with the prototype's draws
+    (``reference_radial_capillaries``).
 :mod:`~reference.convert`
     A network that the prototype saved as tables of the exchange format (``as_format``).
 :mod:`~reference.compare`

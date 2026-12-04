@@ -42,7 +42,10 @@ that a build is given anyway, so that the code under test is the code of the pac
   kinds of the pathways and the beginnings of the collecting venules, for the vessel
   on top at a crossing, for the course of a vessel and for the waviness of the tissue;
 - :func:`reference_nerve_fibre_bed`, the prototype's own bed of the nerve fibre layer
-  as a generator of that bed.
+  as a generator of that bed, or :func:`reference_radial_capillaries`, the rule of the
+  package for that bed with the prototype's numbers for the candidates of a box, for
+  the length, the level and the lumen of a capillary and for its swing
+  (:func:`nerve_fibre_draws_of_the_prototype`).
 
 Each replaces numbers and no rule, and each is made of the checked files of the
 prototype, of all its modules but the one that needs ``networkx``.
@@ -77,7 +80,7 @@ import types
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -88,15 +91,14 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
     bed_params,
+    nerve_fibre,
     tissue,
     whatever_numpy_reports,
 )
 from vivarium_eye_vessels.retina.layers import TRAITS, Layers
+from vivarium_eye_vessels.retina.nerve_fibre import NerveFibreBed, NerveFibreRequest
 from vivarium_eye_vessels.retina.wiring import DrawnRule, EyePlan
 from vivarium_eye_vessels.vnv import reference_data
-
-if TYPE_CHECKING:
-    from vivarium_eye_vessels.retina.nerve_fibre import NerveFibreBed, NerveFibreRequest
 
 DIRECTORY = "capillary_reference"
 CHECKSUMS = Path(__file__).with_name("checksums.json")
@@ -143,6 +145,14 @@ COURSE_SALTS = (31.0, 32.0, 33.0, 34.0)
 # made.
 LUMEN_CLIP = (0.62, 1.45)
 ELLIPSE_ALONG = 0.55
+# What that rule draws: the candidates of a box, so many per mm^2, from generators that
+# are seeded tile by tile under its stream of that bed; the length, the level and the
+# lumen of a capillary from its sine of the place of the candidate, with these salts;
+# and the waves of the noise by which a capillary swings, with these wavelengths (mm),
+# from a generator seeded under the stream after.
+CANDIDATES_PER_MM2 = 520.0
+CAPILLARY_SALTS = (21.0, 22.0, 23.0)
+SWING_LENGTHS = (0.12, 0.5)
 # The prototype's rule of that bed numbers what it lays from 0 in a graph of its own;
 # the nodes that stand in the field are given to it with numbers from here on, so that
 # what it ties to them can be told from what it lays.
@@ -703,9 +713,7 @@ def reference_nerve_fibre_bed(request: NerveFibreRequest) -> NerveFibreBed:
     new, since the prototype has none: hashes of the 1 um cells of the two ends of
     their capillary and of the number of the piece (from 10) or of the end (4 and 5).
     """
-    from vivarium_eye_vessels.retina import nerve_fibre
-
-    if not isinstance(request, nerve_fibre.NerveFibreRequest):
+    if not isinstance(request, NerveFibreRequest):
         raise TypeError(
             "reference_nerve_fibre_bed takes what stands in a field as a "
             f"NerveFibreRequest; got {type(request).__name__}."
@@ -797,7 +805,7 @@ def reference_nerve_fibre_bed(request: NerveFibreRequest) -> NerveFibreBed:
         "drained_ends": 0,
     }
     if graph.count == 0:
-        return nerve_fibre.NerveFibreBed(reach=reach, record=record)
+        return NerveFibreBed(reach=reach, record=record)
 
     x, y, depth = (np.concatenate(parts) for parts in (graph.x, graph.y, graph.z))
     laid = {name: np.concatenate(parts) for name, parts in graph.links.items()}
@@ -862,7 +870,7 @@ def reference_nerve_fibre_bed(request: NerveFibreRequest) -> NerveFibreBed:
         fed_ends=int((role[tie] == arteriole).sum()),
         drained_ends=int((role[tie] == venule).sum()),
     )
-    return nerve_fibre.NerveFibreBed(
+    return NerveFibreBed(
         x=x,
         y=y,
         depth=depth,
@@ -876,6 +884,116 @@ def reference_nerve_fibre_bed(request: NerveFibreRequest) -> NerveFibreBed:
         reach=reach,
         record=record,
     )
+
+
+@contextmanager
+def nerve_fibre_draws_of_the_prototype(seed: int) -> Iterator[None]:
+    """For as long as the block runs, the rule of the package for the bed of the nerve
+    fibre layer (``nerve_fibre.radial_capillaries``) draws for the eye of ``seed`` the
+    numbers of the prototype where it draws its own.
+
+    The rule draws through three functions of its module, and each is given the
+    prototype's numbers: the candidates of a box with their marks, which the prototype
+    took from random generators seeded tile by tile; the length, the level and the
+    lumen of a capillary, which it took from its sine of the place of the candidate;
+    and the waves of the noise by which a capillary swings, which a seeded generator
+    gave. A candidate is then named by its number among those of the box, (0, 0, k),
+    where the package names it by its tile: the names of pieces and joins that are made
+    in the block are not those of a bed of the package. After the block the rule draws
+    as the package has it.
+    """
+    seed = operator.index(seed)
+    key = tissue.seed_key(seed)
+    with prototype(only=("tissue", "beds")) as modules:
+        its_tissue, its_beds = modules["tissue"], modules["beds"]
+    stream = int(its_beds.STREAMS["rpc"])
+    asked_last: list[np.ndarray] = []
+
+    def refuse_another(eye: np.uint64) -> None:
+        """Raise ``ValueError`` where the rule draws for another eye than this one."""
+        if eye != key:
+            raise ValueError(
+                f"The draws of the prototype stand for those of the eye of seed {seed}, "
+                "and the rule draws for another eye."
+            )
+
+    def candidates(
+        eye: np.uint64, box: tissue.Box
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """The prototype's candidates of a box, each named by its number there."""
+        refuse_another(eye)
+        x0, x1, y0, y1 = box
+        with np.errstate(all="ignore"):
+            places, marks = its_tissue.candidates(
+                seed, stream, (x0, y0, x1, y1), CANDIDATES_PER_MM2
+            )
+        asked_last[:] = [places]
+        number = np.arange(len(marks), dtype=np.int64)
+        nothing = np.zeros(len(marks), dtype=np.int64)
+        return np.column_stack([nothing, nothing, number]), places.copy(), marks.copy()
+
+    def capillary_draws(
+        eye: np.uint64, names: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """The prototype's three numbers of the capillaries of candidates, which are
+        named by their number among the candidates that were asked for last."""
+        refuse_another(eye)
+        (places,) = asked_last
+        at = places[names[:, 2]]
+        with np.errstate(all="ignore"):
+            length, level, lumen = (
+                its_beds._hash01(at[:, 0], at[:, 1], salt) for salt in CAPILLARY_SALTS
+            )
+        return length, level, lumen
+
+    def swing_waves(eye: np.uint64) -> tuple[np.ndarray, np.ndarray]:
+        """The waves of the prototype's noise of the swing, as the package holds the
+        waves of a noise: their vectors (n, 2) and their phases."""
+        refuse_another(eye)
+        with np.errstate(all="ignore"):
+            ((along_x, along_y, phase),) = its_tissue.Noise(
+                seed, stream + 1, SWING_LENGTHS
+            ).fields
+        return np.column_stack([along_x, along_y]), np.asarray(phase)
+
+    fed = {
+        "_candidates": candidates,
+        "_capillary_draws": capillary_draws,
+        "_swing_waves": swing_waves,
+    }
+    own = {name: getattr(nerve_fibre, name) for name in fed}
+    for name, function in fed.items():
+        setattr(nerve_fibre, name, function)
+    try:
+        yield
+    finally:
+        for name, function in own.items():
+            setattr(nerve_fibre, name, function)
+
+
+def reference_radial_capillaries(request: NerveFibreRequest) -> NerveFibreBed:
+    """The bed of the nerve fibre layer that the rule of the package lays in what a
+    request says stands in a field, with the prototype's numbers where the rule draws
+    its own (:func:`nerve_fibre_draws_of_the_prototype`): a generator of that bed, for a
+    build that is held against a reference network with the rule of the package at
+    work, where :func:`reference_nerve_fibre_bed` has the prototype's.
+
+    The request has to be of the reference: its layers :class:`ReferenceLayers`, which
+    have the traits of the prototype's eye. In the reference fields the two generators
+    lay the same capillaries, node for node, and give them other names.
+    """
+    if not isinstance(request, NerveFibreRequest):
+        raise TypeError(
+            "reference_radial_capillaries takes what stands in a field as a "
+            f"NerveFibreRequest; got {type(request).__name__}."
+        )
+    if not isinstance(request.layers, ReferenceLayers):
+        raise ValueError(
+            "The draws of the prototype belong to the layers of the reference "
+            f"(reference_layers); the request has {type(request.layers).__name__}."
+        )
+    with nerve_fibre_draws_of_the_prototype(request.layers.seed):
+        return nerve_fibre.radial_capillaries(request)
 
 
 # ----------------------------------------------------------------------------

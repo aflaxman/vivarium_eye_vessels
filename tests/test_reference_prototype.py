@@ -19,15 +19,16 @@ grows another network.
 
 Among the runs of the prototype are those with functions of the package in the place
 of its own: the hashes and the noises of ``tissue``, the grower of ``beds``, the plan of
-``wiring``, and, where the package has them, the drawn vessels and the fields of
-``fields`` and a bed of the nerve fibre layer that is laid through the interface of
-``nerve_fibre``. The adapters that put them there stand here; they translate arguments
-and results and hold no rule.
+``wiring``, the drawn vessels and the fields of ``fields``, and the bed of the nerve
+fibre layer through the interface of ``nerve_fibre``, as the prototype's own rule lays
+it and as the rule of the package does. The adapters that put them there stand here;
+they translate arguments and results and hold no rule.
 
 What a build of the package is fed when it is held against a reference network (the
-layer model and the plan with the prototype's numbers, and the prototype's bed of the
-nerve fibre layer) is held twice: to the stand-in, where what it is given is known, and
-to the prototype itself, whose layers, plan and bed it has to give.
+layer model and the plan with the prototype's numbers, the prototype's bed of the nerve
+fibre layer, and its draws for the rule of the package for that bed) is held twice: to
+the stand-in, where what it is given is known, and to the prototype itself, whose
+layers, plan and bed it has to give.
 """
 
 import dataclasses
@@ -52,8 +53,10 @@ from vivarium_eye_vessels.retina import (
     VEIN,
     bed_params,
     beds,
+    fields,
     interchange,
     layers,
+    nerve_fibre,
     network,
     plexus,
     tissue,
@@ -1187,11 +1190,22 @@ STAND_IN = {
         "class Noise:\n"
         "    def __init__(self, seed, stream, wavelengths, waves=24, components=1):\n"
         "        self.seed, self.stream, self.components = seed, stream, components\n"
-        "        self.short, self.long = wavelengths\n\n"
+        "        self.short, self.long = wavelengths\n"
+        "        self.fields = [\n"
+        "            (np.array([self.short, 1.0 + c]), np.array([self.long, 2.0 + c]),\n"
+        "             np.array([float(stream), float(seed)]))\n"
+        "            for c in range(components)\n"
+        "        ]\n\n"
         "    def __call__(self, x, y, component=0):\n"
         "        assert 0 <= component < self.components\n"
         "        wave = np.sin(self.short * x + self.long * y + self.stream + component)\n"
-        "        return wave + 1e-4 * self.seed\n"
+        "        return wave + 1e-4 * self.seed\n\n\n"
+        "def candidates(seed, stream, box, density):\n"
+        "    x0, y0, x1, y1 = box\n"
+        "    middle = [0.5 * (x0 + x1), 0.5 * (y0 + y1)]\n"
+        "    places = np.array([[x0, y0], [x1, y0], [x0, y1], middle])\n"
+        "    marks = np.array([seed % 7 / 10.0, stream / 100.0, density / 1000.0, 0.5])\n"
+        "    return places, marks\n"
     ),
     "layers": (
         "def eye_traits(seed, anat):\n"
@@ -1207,7 +1221,7 @@ STAND_IN = {
         "import numpy as np\n"
         "import layers\n"
         "import tissue\n\n"
-        "STREAMS = dict(ring=7, depth=8, warp=9)\n\n\n"
+        "STREAMS = dict(ring=7, depth=8, warp=9, rpc=11)\n\n\n"
         "def _hash01(x, y, salt=0.0):\n"
         "    return np.mod(np.asarray(x) + 0.25 * np.asarray(y) + salt / 100.0, 1.0)\n"
     ),
@@ -1543,6 +1557,7 @@ def test_the_reference_is_looked_for_in_the_data_directory(
 # The numbers of the stand-in: the streams of its noises and of its draws for the
 # pathways, and the eye and its tissue sites.
 ITS_STREAMS = {"ring": 7, "depth": 8, "warp": 9, "feed": 101, "drain": 102, "begin": 103}
+ITS_STREAM_OF_THE_NERVE_FIBRE_BED = 11
 EYE, SITES = 6001, 7
 
 
@@ -1812,6 +1827,99 @@ def test_a_plan_is_fed_only_with_what_is_of_the_reference(stand_in: Path) -> Non
     plan = sources.ReferencePlan(state, nodes, wider, given)
     assert plan.layers is given and plan.params["warp_lengths"] == (0.05, 0.2)
     assert np.array_equal(plan.warp(0.3, 0.4)[1], its_noise(9, (0.05, 0.2), 1, 0.3, 0.4))
+
+
+def a_request_without_vessels(
+    state: dict[str, Any], table: pd.DataFrame, of_the_eye: layers.Layers, box: tissue.Box
+) -> nerve_fibre.NerveFibreRequest:
+    """What stands in a box of an eye in which nothing stands: no drawn vessel, no
+    superficial bed and no node that feeds or drains."""
+    none, no_row = np.zeros(0), np.zeros(0, dtype=np.int64)
+    places = {"node": no_row, "x": none, "y": none}
+    return nerve_fibre.NerveFibreRequest(
+        key=tissue.seed_key(of_the_eye.seed),
+        layers=of_the_eye,
+        plan=wiring.eye_plan(state, table, layers=of_the_eye),
+        box=box,
+        drawn=types.SimpleNamespace(
+            x=none, y=none, depth=none, radius=none, vtype=no_row, row=no_row
+        ),
+        nodes=pd.DataFrame({**places, "depth": none, "lean": none}),
+        pieces=pd.DataFrame({"a": no_row, "b": no_row, "name": no_row.astype(np.uint64)}),
+        feeding=pd.DataFrame({**places, "pathway": no_row}),
+        draining=pd.DataFrame(places),
+        lumen=0.0065,
+        params=sources.pinned_parameters(),
+    )
+
+
+def test_the_rule_of_the_nerve_fibre_bed_is_fed_the_draws_of_the_prototype(
+    stand_in: Path,
+) -> None:
+    """For as long as its block runs, the rule of the package for the bed of the nerve
+    fibre layer draws what the prototype drew, through the three functions through
+    which it draws: the candidates of the box that the prototype is asked for as it
+    reads a box, under its stream of that bed and at 520 per mm^2, each named by its
+    number in the box; the three numbers of a capillary as the prototype's sine of the
+    place of its candidate; and the waves of the swing as those of the prototype's
+    noise of the stream after. Afterwards the rule draws as the package has it."""
+    key = tissue.seed_key(EYE)
+    box = (1.0, 2.0, -0.5, 0.25)
+    drawing = ("_candidates", "_capillary_draws", "_swing_waves")
+    own = [getattr(nerve_fibre, name) for name in drawing]
+
+    with sources.nerve_fibre_draws_of_the_prototype(EYE):
+        assert all(
+            getattr(nerve_fibre, name) is not function for name, function in zip(drawing, own)
+        )
+        names, places, marks = nerve_fibre._candidates(key, box)
+        assert places.tolist() == [[1.0, -0.5], [2.0, -0.5], [1.0, 0.25], [1.5, -0.125]]
+        stream = ITS_STREAM_OF_THE_NERVE_FIBRE_BED
+        assert marks.tolist() == [EYE % 7 / 10.0, stream / 100.0, 0.52, 0.5]
+        assert names.dtype == np.int64
+        assert names.tolist() == [[0, 0, 0], [0, 0, 1], [0, 0, 2], [0, 0, 3]]
+
+        chosen = [3, 1]
+        draws = nerve_fibre._capillary_draws(key, names[chosen])
+        at_x, at_y = places[chosen, 0], places[chosen, 1]
+        for drawn, salt in zip(draws, (21.0, 22.0, 23.0), strict=True):
+            assert np.array_equal(drawn, its_sine(at_x, at_y, salt))
+
+        vectors, phase = nerve_fibre._swing_waves(key)
+        assert vectors.tolist() == [[0.12, 0.5], [1.0, 2.0]]
+        assert phase.tolist() == [stream + 1.0, float(EYE)]
+        assert np.isfinite(tissue.noise(places, (vectors, phase))).all()
+
+        with pytest.raises(ValueError, match="the rule draws for another eye"):
+            nerve_fibre._candidates(tissue.seed_key(EYE + 1), box)
+    assert [getattr(nerve_fibre, name) for name in drawing] == own
+
+    # the rule draws as the package has it also after a block that was left by an error
+    with pytest.raises(RuntimeError, match="stopped"):
+        with sources.nerve_fibre_draws_of_the_prototype(EYE):
+            raise RuntimeError("stopped")
+    assert [getattr(nerve_fibre, name) for name in drawing] == own
+    of_the_package = nerve_fibre._candidates(key, box)[1]
+    assert len(of_the_package) > 100 and not np.array_equal(of_the_package[:4], places)
+
+    # the generator is the rule of the package with these draws, for a request of the
+    # reference and for no other
+    state, table = an_eye_made_by_hand()
+    request = a_request_without_vessels(
+        state, table, sources.reference_layers(EYE, state), box
+    )
+    bed = sources.reference_radial_capillaries(request)
+    assert isinstance(bed, nerve_fibre.NerveFibreBed)
+    assert (bed.record["rule"], bed.record["candidates"]) == ("radial capillaries", 4)
+    assert [getattr(nerve_fibre, name) for name in drawing] == own
+    assert nerve_fibre.radial_capillaries(request).record["candidates"] == len(of_the_package)
+    own_layers = layers.Layers.of_state(state)
+    with pytest.raises(ValueError, match="belong to the layers of the reference"):
+        sources.reference_radial_capillaries(
+            a_request_without_vessels(state, table, own_layers, box)
+        )
+    with pytest.raises(TypeError, match="as a NerveFibreRequest"):
+        sources.reference_radial_capillaries({"box": box})
 
 
 def test_what_is_fed_in_is_made_with_the_pinned_parameters(
@@ -2601,9 +2709,10 @@ def as_it_was_recorded(ours: Any, theirs: Any) -> bool:
 def test_the_layers_of_the_reference_are_the_layers_of_the_prototype(seed: int) -> None:
     """With the prototype's traits and noises fed in, the layer model of the package is
     the prototype's: every thickness, the boundaries of the inner retina and Bruch's
-    membrane, the lines about the fovea, the three edges that the beds read and the two
-    noises, to the last bit; and the depth of a drawn vessel everywhere but in the 0.3
-    mm outside the rim of the disc, over which the package lets a thin vessel sink.
+    membrane, the lines about the fovea, the three edges that the beds read, the two
+    noises and the depth of a drawn vessel, to the last bit; the last everywhere but in
+    the 0.3 mm outside the rim of the disc, over which the package lets a thin vessel
+    sink where the prototype has a step.
 
     The prototype's own functions are called here as they were written, under numpy's
     own settings, whatever a simulation has set."""
@@ -2672,7 +2781,7 @@ def test_the_layers_of_the_reference_are_the_layers_of_the_prototype(seed: int) 
     riding = radius + cover + 0.3 * np.clip(its["nfl"] - 2 * radius - cover, 0.0, None)
     large = np.where(from_rim < 0.0, 1.0, smoothstep((2e3 * radius - 20.0) / 40.0))
     its_depth = np.maximum(radius + cover, (1 - large) * at_boundary + large * riding)
-    differs = np.abs(model.vessel_depth(x, y, radius, vessel) - its_depth) > 1e-12
+    differs = model.vessel_depth(x, y, radius, vessel) != its_depth
     sinks_over = model.params["large_from_disc"]
     assert differs.any() and (from_rim[differs] > 0.0).all()
     assert (from_rim[differs] < sinks_over).all()
@@ -2685,7 +2794,7 @@ def test_the_layers_of_the_reference_are_the_layers_of_the_prototype(seed: int) 
     stepped = sources.ReferenceLayers(
         seed, state["anat"], state["params"], {**model.params, "large_from_disc": 0.0}
     )
-    assert np.abs(stepped.vessel_depth(x, y, radius, vessel) - its_depth).max() <= 1e-12
+    assert np.array_equal(stepped.vessel_depth(x, y, radius, vessel), its_depth)
 
 
 @pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
@@ -2855,8 +2964,6 @@ class NerveFibreBedThroughTheInterface:
     ) -> int:
         """Lay the bed of the generator into the graph ``net``; the number of its
         capillaries."""
-        from vivarium_eye_vessels.retina import nerve_fibre
-
         state, table = sources.cached_eye(seed)
         pinned = bed_params.parameters(sources.pinned_parameters())
         assert eye == self.layers.prototype_traits
@@ -2966,7 +3073,6 @@ def test_the_prototype_lays_its_nerve_fibre_bed_through_the_interface(seed: int)
     is laid into the prototype's graph, and the prototype still saves the reference
     network. The nodes of the bed are those of the stage record, in the whole built
     box, and every piece and every join has a name of its own."""
-    nerve_fibre = pytest.importorskip("vivarium_eye_vessels.retina.nerve_fibre")
     pytest.importorskip("networkx")
     record_name = record_stages.record_name(seed)
     the_reference(
@@ -3058,12 +3164,58 @@ def test_the_prototype_lays_its_nerve_fibre_bed_through_the_interface(seed: int)
 
 
 @pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+def test_the_prototype_lays_the_nerve_fibre_bed_of_the_package(seed: int) -> None:
+    """``nerve_fibre.radial_capillaries``, with the draws of the reference
+    (``reference_radial_capillaries``), in the place of the prototype's own rule for
+    the bed of the nerve fibre layer: the prototype still saves the reference network.
+    The bed is the one that the prototype's own rule lays in the same request, node
+    for node, piece for piece and join for join, but for the names, which each of the
+    two makes in its own way; and its nodes are those of the stage record."""
+    pytest.importorskip("networkx")
+    record_name = record_stages.record_name(seed)
+    the_reference(
+        *PROTOTYPE, f"cache/eye{seed}.pkl", *sources.network_files(seed), record_name
+    )
+    where_the_reference_was_made()
+    state, _ = sources.cached_eye(seed)
+    through = NerveFibreBedThroughTheInterface(
+        sources.reference_radial_capillaries, sources.reference_layers(seed, state)
+    )
+
+    nodes, segments = sources.substituted(seed, **{"field._radial_capillaries": through})
+
+    report = compare.compare_prototype(nodes, segments, sources.network_prefix(seed))
+    assert report.equal, str(report)
+    assert report.notes == ("The tables are the saved tables bit for bit.",)
+
+    (bed,), (request,) = through.beds, through.requests
+    assert bed.record["rule"] == "radial capillaries" and bed.record["capillaries"] > 500
+    record = sources.verified(record_name)
+    made = {"x": bed.x, "y": bed.y, "depth": bed.depth}
+    assert compare.stage_difference(record, "nerve_fibre.nodes", **made) is None
+    its = sources.reference_nerve_fibre_bed(request)
+    for name in ("x", "y", "depth", "a", "b", "radius", "before", "after"):
+        assert np.array_equal(getattr(bed, name), getattr(its, name)), name
+    unnamed = [name for name in bed.joins.columns if name != "name"]
+    assert len(unnamed) == 8 and bed.joins[unnamed].equals(its.joins[unnamed])
+    assert bed.reach == its.reach
+    for counted in ("capillaries", "nodes", "pieces", "joined_ends", "fed_ends"):
+        assert bed.record[counted] == its.record[counted], counted
+    assert bed.record["drained_ends"] == its.record["drained_ends"]
+    names = np.r_[bed.name, bed.joins["name"].to_numpy()]
+    assert names.dtype == np.uint64 and len(np.unique(names)) == len(names)
+    assert not np.array_equal(bed.name, its.name)
+    # with its own draws the rule lays another bed in the same request
+    own = nerve_fibre.radial_capillaries(request)
+    assert own.record["capillaries"] > 500 and len(own.x) != len(bed.x)
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
 def test_the_drawn_vessels_of_the_package_are_those_of_the_record(seed: int) -> None:
     """What ``fields.drawn`` makes of the plan of the reference in the built box of
     the reference field is what the prototype made there, by the record of its build:
     the nodes of the drawn vessels with their depth, the pieces, the crossings with
     the vessel on top, and the sleeve of every node."""
-    fields = pytest.importorskip("vivarium_eye_vessels.retina.fields")
     record_name = record_stages.record_name(seed)
     the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", record_name)
     state, table = sources.cached_eye(seed)
@@ -3298,7 +3450,6 @@ def test_the_prototype_builds_its_field_with_the_fields_of_the_package(seed: int
     the layer model the fall and the fill-in that the places read. The prototype still
     saves the reference network, bit for bit: the package computes these numbers in
     the prototype's order of operations."""
-    fields = pytest.importorskip("vivarium_eye_vessels.retina.fields")
     pytest.importorskip("networkx")
     the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", *sources.network_files(seed))
     where_the_reference_was_made()

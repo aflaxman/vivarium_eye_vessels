@@ -18,9 +18,10 @@ model specification and checked. A rule of growth that differs between the beds 
 the value of the superficial, of the intermediate and of the deep bed one after the
 other; where the value of one bed is a pair, the entry holds six numbers. A switch is 0
 or 1. A whole number counts something (rounds, steps, vessels) and stays one. Lengths
-are mm, densities per mm^2 and angles degrees; a name that ends in ``_um`` is in
-micrometres. Lumens of vessels that a rule lays are given in capillary lumens of the eye
-(the trait ``lumen`` of the layer model).
+are mm, densities per mm^2, angles degrees and pressures mmHg. What is in micrometres
+says so in its name, which ends in ``_um``, but for one entry: ``cell_free_layer`` is in
+micrometres too. Lumens of vessels that a rule lays are given in capillary lumens of the
+eye (the trait ``lumen`` of the layer model).
 
 The module imports nothing of the package, so that every module of the beds can read it.
 """

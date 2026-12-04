@@ -8,6 +8,7 @@ every eye, and this table with it.
 import ast
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -199,6 +200,12 @@ BY_BED = """
 """.split()
 A_PAIR_BY_BED = ("third_angle_deg", "branch_angle_deg")
 SWITCHES = ("dive", "stems")
+# The entries that are given in micrometres, where every other length is in mm.
+IN_MICROMETRES = """
+    under_gap_um under_reach_um icp_keep_um sleeve_kept_um sleeve_twig_um sleeve_least_um
+    crossing_gap_um warp_um vein_strip_from_um twig_ports_under_um keep_um label_um
+    rpc_spacing_um rpc_full_um cell_free_layer
+""".split()
 # Names that an earlier generator of the beds had and that nothing of the pattern reads,
 # or that the rules never open with the values in force: they are not carried.
 NOT_CARRIED = """
@@ -240,6 +247,28 @@ def the_defaults() -> dict[str, Any]:
 
 def entries(value: Any) -> tuple[Any, ...]:
     return value if isinstance(value, tuple) else (value,)
+
+
+def the_comments() -> dict[str, list[str]]:
+    """For every entry of the dictionary, in its order, the lines of the comment that
+    stands above it in the module; entries that follow each other under one comment
+    share it."""
+    source = Path(bed_params.__file__).read_text(encoding="utf-8")
+    table = source[source.index("PARAMS: dict[str, Any] = dict(") :]
+    table = table[: table.index("\n)\n")]
+    comments: dict[str, list[str]] = {}
+    above: list[str] = []
+    begun = False
+    for line in table.split("\n")[1:]:
+        text = line.strip()
+        if text.startswith("#"):
+            if not begun:
+                above, begun = [], True
+            above.append(text[1:].strip())
+        else:
+            comments[text.split("=")[0]] = above
+            begun = False
+    return comments
 
 
 def test_the_dictionary_is_the_table_of_the_parameters() -> None:
@@ -314,6 +343,31 @@ def test_a_rule_that_differs_between_the_beds_holds_one_value_for_each() -> None
         assert all(low < high for low, high in zip(pairs[::2], pairs[1::2])), name
     # tips leave the plane of the superficial and of the intermediate bed, not of the deep
     assert bed_params.PARAMS["dive"] == (1, 1, 0)
+
+
+def test_what_is_in_micrometres_says_so_in_its_name_but_for_one_entry() -> None:
+    """A length is in mm unless its name ends in ``_um``. One entry is in micrometres
+    without that ending, and the module says which where it says its units: a number
+    read as mm that is in micrometres is wrong a thousand times over."""
+    by_name = {name for name in bed_params.PARAMS if name.endswith("_um")}
+    assert len(by_name) == 14
+    without_the_ending = set(IN_MICROMETRES) - by_name
+    assert by_name <= set(IN_MICROMETRES) and without_the_ending == {"cell_free_layer"}
+    units = " ".join(bed_params.__doc__.split())
+    assert "Lengths are mm" in units and "ends in ``_um``" in units
+    for name in without_the_ending:
+        assert f"``{name}`` is in micrometres too" in units, name
+
+    # The comment above an entry gives its unit first: micrometres above these fifteen
+    # and above no other entry. (A line that goes on with "um)" closes a bracket.)
+    comments = the_comments()
+    assert list(comments) == list(bed_params.PARAMS)
+    said_in_the_comment = {
+        name
+        for name, lines in comments.items()
+        if any(re.match(r"um\b(?!\))", line) for line in lines)
+    }
+    assert said_in_the_comment == set(IN_MICROMETRES)
 
 
 def test_parameters_that_the_beds_do_not_have_are_refused() -> None:

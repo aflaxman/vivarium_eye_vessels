@@ -18,11 +18,19 @@ with other instructions than where the reference was made: there the prototype i
 grows another network.
 
 Among the runs of the prototype are those with functions of the package in the place
-of its own: the hashes and the noises of ``tissue``, and the grower of ``beds``. The
-adapters that put them there stand here; they translate arguments and results and hold
-no rule.
+of its own: the hashes and the noises of ``tissue``, the grower of ``beds``, the plan of
+``wiring``, and, where the package has them, the drawn vessels and the fields of
+``fields`` and a bed of the nerve fibre layer that is laid through the interface of
+``nerve_fibre``. The adapters that put them there stand here; they translate arguments
+and results and hold no rule.
+
+What a build of the package is fed when it is held against a reference network (the
+layer model and the plan with the prototype's numbers, and the prototype's bed of the
+nerve fibre layer) is held twice: to the stand-in, where what it is given is known, and
+to the prototype itself, whose layers, plan and bed it has to give.
 """
 
+import dataclasses
 import hashlib
 import json
 import math
@@ -45,9 +53,12 @@ from vivarium_eye_vessels.retina import (
     bed_params,
     beds,
     interchange,
+    layers,
     network,
     plexus,
     tissue,
+    whatever_numpy_reports,
+    wiring,
 )
 from vivarium_eye_vessels.vnv import capillary_anatomy
 
@@ -1171,14 +1182,44 @@ STAND_IN = {
         "def double(value):\n    return 2 * value\n\n\n"
         "def tiny():\n    return float(np.exp(np.float64(-1000.0)))\n"
     ),
-    "tissue": "",
-    "layers": "",
-    "beds": "",
+    "tissue": (
+        "import numpy as np\n\n\n"
+        "class Noise:\n"
+        "    def __init__(self, seed, stream, wavelengths, waves=24, components=1):\n"
+        "        self.seed, self.stream, self.components = seed, stream, components\n"
+        "        self.short, self.long = wavelengths\n\n"
+        "    def __call__(self, x, y, component=0):\n"
+        "        assert 0 <= component < self.components\n"
+        "        wave = np.sin(self.short * x + self.long * y + self.stream + component)\n"
+        "        return wave + 1e-4 * self.seed\n"
+    ),
+    "layers": (
+        "def eye_traits(seed, anat):\n"
+        "    return dict(\n"
+        "        seed=seed, disc=list(anat['disc']), pit_width=1.1, t_crit=70.0,\n"
+        "        pit_floor=5.0, outer_centre=220.0, layer_scale=1.02, nfl_scale=0.97,\n"
+        "        hump_shift=[3.0, -4.0], density=1.05, density_bed=[0.9, 1.0, 1.1, 1.2],\n"
+        "        lumen_um=6.4, free_zone_um=28.0, blood_flow_ul_min=44.0,\n"
+        "        vortex_bias=0.5, outline_phase=0.25,\n"
+        "    )\n"
+    ),
+    "beds": (
+        "import numpy as np\n"
+        "import layers\n"
+        "import tissue\n\n"
+        "STREAMS = dict(ring=7, depth=8, warp=9)\n\n\n"
+        "def _hash01(x, y, salt=0.0):\n"
+        "    return np.mod(np.asarray(x) + 0.25 * np.asarray(y) + salt / 100.0, 1.0)\n"
+    ),
     "bedgrow": "",
     "interchange": "",
     "wire": "MARK = 'wire'\n",
     "grow": "def grown(seed):\n    raise RuntimeError('the prototype grew an eye itself')\n",
-    "plan": "from grow import grown\n\n\ndef eye_plan(seed):\n    return grown(seed)\n",
+    "plan": (
+        "from grow import grown\n\n"
+        "STREAM_FEED, STREAM_DRAIN, STREAM_VORTEX = 101, 102, 103\n\n\n"
+        "def eye_plan(seed):\n    return grown(seed)\n"
+    ),
     "sprout": "import hashing as H\n\n\ndef steps(seed):\n    return H.double(seed) + 1\n",
     "field": (
         "import sprout as SP\nfrom plan import eye_plan\n\n\n"
@@ -1341,6 +1382,63 @@ def test_a_run_is_made_however_numpy_reports_errors(stand_in: Path) -> None:
     assert nodes["tiny"].tolist() == [0.0]
 
 
+def test_the_prototype_is_loaded_in_the_part_that_is_asked_for(stand_in: Path) -> None:
+    without_wire = {"wire": "raise ModuleNotFoundError('no graph library')\n"}
+    with pytest.raises(ModuleNotFoundError, match="no graph library"):
+        with sources.prototype(without_wire):
+            raise AssertionError("a module that cannot be loaded was loaded")
+    assert not [name for name in sources.MODULE_FILES if name in sys.modules]
+
+    # a module is loaded with those that it imports, and no other is
+    with sources.prototype(without_wire, only=["sprout"]) as modules:
+        assert list(modules) == ["hashing", "sprout"]
+        assert sys.modules["sprout"] is modules["sprout"] and "wire" not in sys.modules
+    assert not [name for name in sources.MODULE_FILES if name in sys.modules]
+    # what a block gave can be used after it
+    assert modules["sprout"].steps(4) == 9
+    with sources.prototype(without_wire, only=("field", "tissue")) as modules:
+        assert list(modules) == ["hashing", "tissue", "grow", "plan", "sprout", "field"]
+        assert modules["plan"].grown is sources.cached_eye is modules["grow"].grown
+    with sources.prototype(only=()) as modules:
+        assert modules == {}
+    with pytest.raises(ValueError, match="The prototype has no module \\['weave'\\]"):
+        with sources.prototype(only=["sprout", "weave"]):
+            pass
+    # every file is checked, also when a part is asked for
+    (stand_in / "proto" / "wire.py").write_text("MARK = 'other'\n")
+    with pytest.raises(sources.Changed, match="wire.py is not the file that was copied"):
+        with sources.prototype(only=["sprout"]):
+            raise AssertionError("a part of a changed prototype was run")
+
+
+def test_a_run_with_other_text_calls_what_the_package_gives_by_a_name(stand_in: Path) -> None:
+    """What the prototype defines inside a function has no name by which it could be
+    replaced: its text is changed so that it asks a name of its module."""
+    asks = (
+        "import hashing as H\n\nGIVEN = None\n\n\n"
+        "def steps(seed):\n    return GIVEN(seed) + H.double(1)\n"
+    )
+    nodes, _ = sources.substituted(
+        6001, {"sprout": asks}, **{"sprout.GIVEN": lambda seed: 40}
+    )
+    assert nodes["steps"].tolist() == [42]
+    # other text alone is a run of that text
+    nodes, _ = sources.substituted(6001, changed={"sprout": asks.replace("GIVEN(seed)", "5")})
+    assert nodes["steps"].tolist() == [7]
+    with pytest.raises(
+        RuntimeError, match="never called what stood for \\['sprout.GIVEN'\\]"
+    ):
+        sources.substituted(
+            6001,
+            {"sprout": asks.replace("GIVEN(seed)", "seed")},
+            **{"sprout.GIVEN": lambda seed: 40},
+        )
+    with pytest.raises(ValueError, match="The prototype has no 'sprout.GIVEN'"):
+        sources.substituted(6001, **{"sprout.GIVEN": lambda seed: 40})
+    with pytest.raises(ValueError, match="The prototype has no module \\['weave'\\]"):
+        sources.substituted(6001, {"weave": asks})
+
+
 def test_records_cannot_be_made_of_another_prototype(stand_in: Path) -> None:
     with pytest.raises(ValueError, match="0 lines of the prototype's assemble begin with"):
         record_stages.with_records()
@@ -1440,6 +1538,307 @@ def test_the_reference_is_looked_for_in_the_data_directory(
 
 
 # ----------------------------------------------------------------------------
+# what is fed in, with the stand-in for the prototype
+# ----------------------------------------------------------------------------
+# The numbers of the stand-in: the streams of its noises and of its draws for the
+# pathways, and the eye and its tissue sites.
+ITS_STREAMS = {"ring": 7, "depth": 8, "warp": 9, "feed": 101, "drain": 102, "begin": 103}
+EYE, SITES = 6001, 7
+
+
+def its_noise(
+    stream: int, lengths: tuple[float, float], component: int, x: Any, y: Any
+) -> np.ndarray:
+    """What the noise of the stand-in gives for the eye at places."""
+    return np.sin(lengths[0] * x + lengths[1] * y + stream + component) + 1e-4 * EYE
+
+
+def its_sine(x: Any, y: Any, salt: float) -> np.ndarray:
+    """What the stand-in gives for its number of a place."""
+    return np.mod(np.asarray(x) + 0.25 * np.asarray(y) + salt / 100.0, 1.0)
+
+
+def an_eye_made_by_hand() -> tuple[dict[str, Any], pd.DataFrame]:
+    """A growth state that was not grown, with the anatomy of its seed and seven tissue
+    sites, and a node table made by hand that carries its landmarks: an arterial tree
+    with two terminals and a venous tree with three, the last of them without a site."""
+    anat = plexus.eye_anatomy(EYE)
+    state = {
+        "seed": EYE,
+        "anat": anat,
+        "params": plexus.parameters(),
+        "pts": np.zeros((SITES, 2)),
+    }
+    nodes = pd.DataFrame(
+        {
+            "x": [1.2, 1.1, 1.0, 1.0, 1.2, 1.1, 1.0, 1.0, 1.05],
+            "y": [0.5, 0.5, 0.55, 0.45, -0.6, -0.6, -0.55, -0.65, -0.7],
+            "z": 0.0,
+            "parent": [-1, 0, 1, 1, -1, 4, 5, 5, 5],
+            "radius": [0.012, 0.011, 0.005, 0.005, 0.014, 0.013, 0.006, 0.006, 0.006],
+            "vtype": [1, 1, 1, 1, 2, 2, 2, 2, 2],
+            "layer": 0,
+            "link": -1,
+            "flow": [2.0, 2.0, 1.0, 1.0, 3.0, 3.0, 1.0, 1.0, 1.0],
+            "site": [0, 4, 3, 5, 1, 0, 2, 6, -1],
+        }
+    )
+    nodes.attrs["anat"] = {
+        "disc": [float(value) for value in anat["disc"]],
+        "disc_radius": float(anat["disc_radius"]),
+        "fovea": [0.0, 0.0],
+        "cup_radius": float(anat["cup_radius"]),
+        "eye": dict(anat["eye"]),
+    }
+    return state, nodes
+
+
+def test_the_layers_that_are_fed_in_have_the_traits_and_the_noises_of_the_prototype(
+    stand_in: Path,
+) -> None:
+    state, _ = an_eye_made_by_hand()
+
+    model = sources.reference_layers(EYE, state)
+
+    assert isinstance(model, sources.ReferenceLayers) and isinstance(model, layers.Layers)
+    assert model.params == layers.parameters(sources.pinned_layer_parameters())
+    # the traits are the prototype's, under the names of the package and in their order
+    assert list(model.traits) == list(layers.TRAITS)
+    assert model.traits == {
+        "pit_width": 1.1,
+        "t_crit": 70.0,
+        "pit_floor": 5.0,
+        "outer_centre": 220.0,
+        "layer_scale": 1.02,
+        "nfl_scale": 0.97,
+        "hump_shift_superior": 3.0,
+        "hump_shift_inferior": -4.0,
+        "density": 1.05,
+        "density_bed_0": 0.9,
+        "density_bed_1": 1.0,
+        "density_bed_2": 1.1,
+        "density_bed_3": 1.2,
+        "lumen": 6.4,
+        "free_zone": 28.0,
+        "blood_flow": 44.0,
+        "ring_phase": 0.25,
+    }
+    assert model.prototype_traits["outline_phase"] == 0.25
+    assert model.prototype_traits["hump_shift"] == [3.0, -4.0]
+    assert model.prototype_traits["disc"] == list(state["anat"]["disc"])
+
+    # the two noises are the prototype's: of the eye, its streams and its wavelengths,
+    # the noise of the depth with a component for each bed; places broadcast
+    x, y = np.array([[0.1, 0.2, 0.3]]), np.array([[1.0], [2.0]])
+    ring = model.ring_noise(x, y)
+    assert ring.shape == (2, 3)
+    assert np.array_equal(ring, its_noise(ITS_STREAMS["ring"], (0.10, 0.40), 0, x, y))
+    assert float(model.ring_noise(0.5, -0.5)) == its_noise(7, (0.10, 0.40), 0, 0.5, -0.5)
+    for bed in (1, 2, 3):
+        depth = model.depth_noise(bed, x, y)
+        theirs = its_noise(ITS_STREAMS["depth"], (0.06, 0.25), bed - 1, x, y)
+        assert depth.shape == (2, 3) and np.array_equal(depth, theirs)
+    for no_bed in (0, 4, True, 2.0, "deep"):
+        with pytest.raises(ValueError, match="The bed|The beds are numbered"):
+            model.depth_noise(no_bed, x, y)
+
+    # every rule is the package's: a model of the package with these traits and these
+    # noises put into it by hand has the same layers, lines and beds
+    class ByHand(layers.Layers):
+        def ring_noise(self, px: Any, py: Any) -> np.ndarray:
+            px, py = np.broadcast_arrays(np.asarray(px, float), np.asarray(py, float))
+            return its_noise(ITS_STREAMS["ring"], (0.10, 0.40), 0, px, py)
+
+        def depth_noise(self, bed: int, px: Any, py: Any) -> np.ndarray:
+            px, py = np.broadcast_arrays(np.asarray(px, float), np.asarray(py, float))
+            return its_noise(ITS_STREAMS["depth"], (0.06, 0.25), bed - 1, px, py)
+
+    by_hand = ByHand(EYE, state["anat"], state["params"], sources.pinned_layer_parameters())
+    by_hand.traits = dict(model.traits)
+    px, py = np.linspace(-2.0, 3.0, 41), np.linspace(1.5, -1.0, 41)
+    for name, thickness in model.thickness(px, py).items():
+        assert np.array_equal(thickness, by_hand.thickness(px, py)[name]), name
+    theta = np.linspace(0.0, 2.0 * np.pi, 37)
+    assert np.array_equal(model.zone_radius(theta), by_hand.zone_radius(theta))
+    for extra_um, spacing in ((0.0, 0.032), (2.0, 0.040), (32.0, 0.042)):
+        edge = model.inner_edge(extra_um, spacing)
+        assert len(edge) >= 12 and np.array_equal(edge, by_hand.inner_edge(extra_um, spacing))
+    for bed in (1, 2, 3):
+        assert np.array_equal(model.bed_depth(bed, px, py), by_hand.bed_depth(bed, px, py))
+        assert np.array_equal(model.bed_length(bed, px, py), by_hand.bed_length(bed, px, py))
+    # and they are not the layers that the package draws for the seed itself
+    own = layers.Layers(
+        EYE, state["anat"], state["params"], sources.pinned_layer_parameters()
+    )
+    assert own.traits["t_crit"] != 70.0
+    assert not np.array_equal(model.inner_edge(0.0, 0.032), own.inner_edge(0.0, 0.032))
+    assert not np.array_equal(model.bed_depth(3, px, py), own.bed_depth(3, px, py))
+
+    # the model says what it was given
+    described = model.describe()
+    assert json.loads(json.dumps(described)) == described
+    assert described["model"] == "reference.sources.ReferenceLayers"
+    assert described["traits"] == model.traits
+    assert described["noises_of_the_prototype"] == {
+        "ring": [7, 0.10, 0.40],
+        "depth": [8, 0.06, 0.25],
+    }
+    # what is no growth state, or the state of another eye, is refused
+    with pytest.raises(ValueError, match="made of the growth state of an eye"):
+        sources.reference_layers(EYE, {"seed": EYE})
+    with pytest.raises(ValueError, match="This anatomy is not that of seed 6002"):
+        sources.reference_layers(6002, state)
+
+
+def test_a_trait_that_the_prototype_did_not_give_is_not_made_up(
+    stand_in: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    state, _ = an_eye_made_by_hand()
+    monkeypatch.setattr(sources, "TRAITS", (*layers.TRAITS, "a_new_trait"))
+    with pytest.raises(ValueError, match="cannot be made of the one for the other"):
+        sources.reference_layers(EYE, state)
+
+
+def test_the_plan_that_is_fed_in_draws_what_the_prototype_drew(stand_in: Path) -> None:
+    state, nodes = an_eye_made_by_hand()
+    before = nodes.copy(deep=True)
+
+    plan = sources.ReferencePlan.of_eye(state, nodes)
+
+    # it is the plan of the package, made with the pinned parameters and the layers of
+    # the reference
+    assert isinstance(plan, sources.ReferencePlan) and isinstance(plan, wiring.EyePlan)
+    assert plan.params == bed_params.parameters(sources.pinned_parameters())
+    assert isinstance(plan.layers, sources.ReferenceLayers) and plan.seed == EYE
+    assert plan.drawn_record["rule"] == "every row" and nodes.equals(before)
+    pathways = plan.pathways
+    assert pathways["terminal"].tolist() == [2, 3, 6, 7, 8]
+    # the blood of the eye is the trait of the prototype
+    assert plan.table["flow"][0] == pytest.approx(44.0 / 60.0, rel=1e-12)
+    assert pathways["flow"].tolist() == pytest.approx([44.0 / 120.0] * 5, rel=1e-12)
+
+    # the kind of a pathway: one number per tissue site from a generator seeded with the
+    # eye, for arteries and for veins, read at the site of the terminal, and for a
+    # terminal without a site at its row number counted round the sites
+    feed = np.random.default_rng([EYE, ITS_STREAMS["feed"]]).random(SITES)
+    drain = np.random.default_rng([EYE, ITS_STREAMS["drain"]]).random(SITES)
+    vessel, site, row = (
+        pathways["vessel"].to_numpy(),
+        nodes["site"].to_numpy(),
+        [2, 3, 6, 7, 8],
+    )
+    at = [3, 5, 2, 6, 8 % SITES]
+    drawn = plan._kind_draw(vessel, site[row], np.array(row))
+    assert drawn.tolist() == [feed[3], feed[5], drain[2], drain[6], drain[1]]
+    limits = np.cumsum(plan.params["venous_kinds"])
+    of_veins = ("S", "SI", "SID", "ID", "I", "D", "SD")
+    for k, (kind, widened) in enumerate(zip(pathways["kind"], pathways["widened"])):
+        if vessel[k] == ARTERY:
+            assert kind == ("I" if feed[at[k]] < plan.params["artery_fed_straight"] else "SI")
+        else:
+            as_drawn = of_veins[int(np.searchsorted(limits, drain[at[k]], side="right"))]
+            assert kind == as_drawn + ("D" if widened else "")
+    # where a collecting venule begins: first the directions of all sites, then their
+    # shares, from one generator; the share is handed over as it was drawn
+    generator = np.random.default_rng([EYE, ITS_STREAMS["begin"]])
+    direction = generator.uniform(0.0, 2.0 * np.pi, SITES)
+    share = generator.uniform(0.25, 1.0, SITES)
+    shares, directions = plan._begin_draws(vessel, site[row], np.array(row))
+    assert shares.tolist() == share[at].tolist() and (0.25 <= shares).all()
+    assert directions.tolist() == direction[at].tolist()
+    deep = np.array(["D" in kind for kind in pathways["kind"]]) & (vessel == VEIN)
+    moved = np.hypot(pathways["begin_x"] - pathways["x"], pathways["begin_y"] - pathways["y"])
+    assert deep.any() and (moved[deep] > 0.0).all() and (moved[~deep] == 0.0).all()
+    assert (moved <= plan.params["collecting_from_terminal"] + 1e-12).all()
+
+    # which vessel lies on top at a crossing: the prototype's number of the place as it
+    # is given, against the share of its side of the disc
+    disc_x = float(state["anat"]["disc"][0])
+    x = np.array([0.123456789, disc_x - 1e-9, disc_x + 1e-9, 6.5, -2.25])
+    y = np.array([0.5, -0.5, 1.5, 0.0, 3.0])
+    temporal, nasal = plan.params["artery_on_top"]
+    assert (temporal, nasal) == (0.77, 0.62)
+    on_top = its_sine(x, y, 3.0) < np.where(x > disc_x, nasal, temporal)
+    assert plan.artery_on_top(x, y).tolist() == on_top.tolist()
+    assert plan.artery_on_top(x[:, None], y[None, :]).shape == (5, 5)
+    # a number between the two shares puts the artery on top temporal of the centre of
+    # the disc and the vein nasal of it; the centre itself is temporal
+    between = 4.0 * ((0.70 - 0.03 - disc_x) % 1.0)
+    beside = np.array([0.0, disc_x - 1e-9, disc_x, disc_x + 1e-9, disc_x + 1.0])
+    assert np.allclose(its_sine(beside, between - 4.0 * (beside - disc_x), 3.0), 0.70)
+    there = plan.artery_on_top(beside, between - 4.0 * (beside - disc_x))
+    assert there.tolist() == [True, True, True, False, False]
+    # and a number just below a share is below it under the salt of a crossing alone
+    assert plan.artery_on_top(0.235, 2.0) and its_sine(0.235, 2.0, 4.0) > temporal
+    assert plan.artery_on_top(5.085, 2.0) and its_sine(5.085, 2.0, 4.0) > nasal
+    # the four numbers of the course of a vessel, along the last axis
+    course = plan.course_draws(x, y)
+    assert course.shape == (5, 4)
+    for k, salt in enumerate((31.0, 32.0, 33.0, 34.0)):
+        assert np.array_equal(course[:, k], its_sine(x, y, salt))
+    assert plan.course_draws(x[:, None], y[None, :]).shape == (5, 5, 4)
+    # the waviness of the tissue: the two components of one noise of the prototype
+    lengths = plan.params["warp_lengths"]
+    in_x, in_y = plan.warp(x, y)
+    assert np.array_equal(in_x, its_noise(ITS_STREAMS["warp"], lengths, 0, x, y))
+    assert np.array_equal(in_y, its_noise(ITS_STREAMS["warp"], lengths, 1, x, y))
+    assert plan.warp(x[:, None], y[None, :])[1].shape == (5, 5)
+
+    # the plan of the package for the same eye draws otherwise
+    own = wiring.eye_plan(state, nodes, sources.pinned_parameters(), layers=plan.layers)
+    assert own.pathways["terminal"].tolist() == [2, 3, 6, 7, 8]
+    assert not np.array_equal(own.course_draws(x, y), course)
+    assert not np.array_equal(own._kind_draw(vessel, site[row], np.array(row)), drawn)
+    # and its numbers are of the cell that holds a place, where the prototype's are of
+    # the place as it is given
+    beside = 0.1 + 1e-9
+    assert np.array_equal(own.course_draws(0.1, 0.2), own.course_draws(beside, 0.2))
+    assert plan.course_draws(0.1, 0.2)[0] != plan.course_draws(beside, 0.2)[0]
+
+
+def test_a_plan_is_fed_only_with_what_is_of_the_reference(stand_in: Path) -> None:
+    state, nodes = an_eye_made_by_hand()
+    own_layers = layers.Layers.of_state(state)
+    with pytest.raises(ValueError, match="made with the layers of the reference"):
+        sources.ReferencePlan.of_eye(state, nodes, layers=own_layers)
+    for no_state in ({"seed": EYE, "anat": state["anat"]}, None, {**state, "seed": "one"}):
+        with pytest.raises(ValueError, match="made of the growth state of an eye"):
+            sources.ReferencePlan.of_eye(no_state, nodes)
+    with pytest.raises(ValueError, match="Unknown parameter"):
+        sources.ReferencePlan.of_eye(state, nodes, {"no_such_rule": 1.0})
+    # other parameters and other layers of the reference are taken
+    wider = {**sources.pinned_parameters(), "warp_lengths": (0.05, 0.2)}
+    given = sources.reference_layers(EYE, state)
+    plan = sources.ReferencePlan(state, nodes, wider, given)
+    assert plan.layers is given and plan.params["warp_lengths"] == (0.05, 0.2)
+    assert np.array_equal(plan.warp(0.3, 0.4)[1], its_noise(9, (0.05, 0.2), 1, 0.3, 0.4))
+
+
+def test_what_is_fed_in_is_made_with_the_pinned_parameters(
+    stand_in: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The layers and the plan of the reference are made with the parameters of the two
+    files beside the harness, whatever the defaults of the package are."""
+    of_layers = {**sources.pinned_layer_parameters(), "cover": 7.5, "svp_blend": 44.0}
+    of_beds = {**sources.pinned_parameters(), "warp_lengths": [0.05, 0.2], "deep_cover": 0.5}
+    for name, pinned in (("LAYER_PARAMETERS", of_layers), ("PARAMETERS", of_beds)):
+        file = tmp_path / f"{name}.json"
+        file.write_text(json.dumps(pinned), encoding="utf-8")
+        monkeypatch.setattr(sources, name, file)
+    state, nodes = an_eye_made_by_hand()
+
+    model = sources.reference_layers(EYE, state)
+    plan = sources.ReferencePlan.of_eye(state, nodes)
+
+    assert (model.params["cover"], model.params["svp_blend"]) == (7.5, 44.0)
+    assert layers.LAYER_PARAMS["cover"] == 6.0 and model.params["ride"] == 0.3
+    assert (plan.params["warp_lengths"], plan.params["deep_cover"]) == ((0.05, 0.2), 0.5)
+    assert bed_params.PARAMS["deep_cover"] == 0.45 and plan.params["halo"] == 1.0
+    assert plan.layers.params["cover"] == 7.5
+    assert np.array_equal(plan.warp(0.3, 0.4)[0], its_noise(9, (0.05, 0.2), 0, 0.3, 0.4))
+
+
+# ----------------------------------------------------------------------------
 # what is kept beside the code
 # ----------------------------------------------------------------------------
 def test_the_parameters_of_the_reference_are_pinned() -> None:
@@ -1458,6 +1857,29 @@ def test_the_parameters_of_the_reference_are_pinned() -> None:
     assert (merged["margin"], merged["halo"], merged["rounds"]) == (0.4, 1.0, 24)
     assert (merged["step"], merged["reach"], merged["lattice"]) == (0.010, 0.024, 0.020)
 
+    # and so is every parameter of the layer model
+    of_layers = sources.pinned_layer_parameters()
+    assert list(of_layers) == list(layers.LAYER_PARAMS)
+    merged = layers.parameters(of_layers)
+    for name, value in merged.items():
+        assert type(value) is type(layers.LAYER_PARAMS[name]), name
+        if isinstance(value, tuple):
+            assert len(value) == len(layers.LAYER_PARAMS[name]), name
+    # how much of a bed is asked for, and where it begins, as the networks were built
+    assert [merged[f"length_{bed}"] for bed in ("svp", "icp", "dcp")] == [26.9, 23.6, 21.7]
+    assert (merged["rise_icp"], merged["rise_dcp"]) == ((0.25, 60.0, 2.0), (0.25, 60.0, 32.0))
+    assert merged["rise_power"] == (0.75, 0.5, 0.5) and merged["icp_blend"] == (2.0, 30.0)
+    assert (merged["t_crit"], merged["zone_cap"], merged["rpc_from"]) == (
+        (67.0, 9.0),
+        0.93,
+        17.9,
+    )
+    # the noises of the prototype have the wavelengths that those of the package have
+    assert merged["ring_wobble"][1:] == sources.RING_NOISE_LENGTHS
+    assert merged["depth_noise"] == sources.DEPTH_NOISE_LENGTHS
+    assert merged["ring_wobble"][0] == 0.09 and merged["large_from_disc"] == 0.3
+    assert sources.LUMEN_CLIP == bed_params.parameters(pinned)["lumen_clip"]
+
 
 def test_what_the_tests_read_beside_their_code_is_in_the_source_distribution() -> None:
     included = [
@@ -1474,6 +1896,7 @@ def test_what_the_tests_read_beside_their_code_is_in_the_source_distribution() -
         "checksums.json",
         "compare.py",
         "convert.py",
+        "layer_params.json",
         "params.json",
         "record_stages.py",
         "sources.py",
@@ -2146,3 +2569,758 @@ def test_a_stage_record_holds_the_whole_built_box() -> None:
     assert int(inside.sum()) == THE_NETWORKS[6001][2]
     assert len(compare.stage_table(record, "drawn.crossings")["x"]) == 269
     assert len(compare.stage_table(record, "pathways")["x"]) == 448
+
+
+# ----------------------------------------------------------------------------
+# what is fed in, against the prototype itself
+# ----------------------------------------------------------------------------
+PROTOTYPE = tuple(sources.MODULE_FILES.values())
+
+
+def built_box() -> tissue.Box:
+    """The box on which the reference field is built: the field with its margin and
+    the halo that is built beyond them."""
+    half = sources.SIDE / 2 + sources.MARGIN + sources.pinned_parameters()["halo"]
+    return -half, half, -half, half
+
+
+def as_it_was_recorded(ours: Any, theirs: Any) -> bool:
+    """Whether numbers are those of a file of the reference: to the last bit where the
+    reference was made, and within what a stage record allows where numpy computes a
+    cosine or an exponential with other instructions."""
+    ours, theirs = np.asarray(ours), np.asarray(theirs)
+    if sources.in_reference_environment():
+        return np.array_equal(ours, theirs)
+    return ours.shape == theirs.shape and bool(
+        (np.abs(ours - theirs) <= compare.STAGE_TOLERANCE).all()
+    )
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+@whatever_numpy_reports
+def test_the_layers_of_the_reference_are_the_layers_of_the_prototype(seed: int) -> None:
+    """With the prototype's traits and noises fed in, the layer model of the package is
+    the prototype's: every thickness, the boundaries of the inner retina and Bruch's
+    membrane, the lines about the fovea, the three edges that the beds read and the two
+    noises, to the last bit; and the depth of a drawn vessel everywhere but in the 0.3
+    mm outside the rim of the disc, over which the package lets a thin vessel sink.
+
+    The prototype's own functions are called here as they were written, under numpy's
+    own settings, whatever a simulation has set."""
+    the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", sources.network_files(seed)[2])
+    state, table = sources.cached_eye(seed)
+
+    model = sources.reference_layers(seed, state)
+
+    with sources.prototype(only=["field"]) as modules:
+        theirs, noise, field = modules["layers"], modules["tissue"].Noise, modules["field"]
+        in_force, smoothstep = modules["beds"].PARAMS, modules["beds"]._smoothstep
+        eye = theirs.eye_traits(seed, state["anat"])
+    assert model.prototype_traits == eye and list(model.traits) == list(layers.TRAITS)
+    assert (
+        model.traits["t_crit"] == eye["t_crit"] and model.traits["lumen"] == eye["lumen_um"]
+    )
+    assert model.traits != layers.Layers.of_state(state).traits
+
+    places = np.random.default_rng(seed)
+    for reach, count in ((3.2, 20000), (9.0, 5000)):
+        x, y = places.uniform(-reach, reach, (2, count))
+        its = theirs.layers(x, y, eye)
+        thickness, depth = model.thickness(x, y), model.boundaries(x, y)
+        for name in layers.LAYER_NAMES:
+            assert np.array_equal(thickness[name], its[name]), name
+        for name in layers.BOUNDARIES[:5]:
+            assert np.array_equal(depth[name], its[name]), name
+        assert np.array_equal(depth["z_bm"], its["z_rpe"])
+        assert np.array_equal(model.inner(x, y), theirs.inner_thickness(x, y, eye))
+        # the noises: seeded with the eye and the numbers 41122 and 41121
+        assert np.array_equal(model.ring_noise(x, y), noise(seed, 41122, (0.10, 0.40))(x, y))
+        of_depth = noise(seed, 41121, (0.06, 0.25), components=3)
+        for bed in (1, 2, 3):
+            assert np.array_equal(model.depth_noise(bed, x, y), of_depth(x, y, bed - 1))
+
+    # the lines about the fovea, and the edges with their wobble
+    theta = np.linspace(0.0, 2.0 * np.pi, 721)[:-1]
+    begins = {1: 0.0, 2: in_force["icp_from_um"], 3: in_force["dcp_from_um"]}
+    assert (begins[2], begins[3]) == (
+        model.params["rise_icp"][2],
+        model.params["rise_dcp"][2],
+    )
+    for extra_um in begins.values():
+        its_line = theirs.zone_radius(theta, eye, eye["t_crit"] + extra_um, extra_um <= 0.0)
+        assert np.array_equal(model.zone_radius(theta, extra_um), its_line)
+    pinned = sources.pinned_parameters()
+    assert in_force["ring_spacing"] == pinned["ring_spacing"]
+    assert in_force["ring_wobble"] == model.params["ring_wobble"][0]
+    for bed, spacing in ((1, pinned["ring_spacing"]), (2, 0.040), (3, 0.042)):
+        its_edge = field.outline(eye, seed, begins[bed], spacing, in_force["ring_wobble"])
+        assert np.array_equal(model.inner_edge(begins[bed], spacing), its_edge), bed
+    # the declared outline is that of the description of the saved network
+    declared = model.inner_edge(0.0, pinned["ring_spacing"])
+    saved = json.loads(sources.read(sources.network_files(seed)[2]))
+    assert len(declared) == THE_NETWORKS[seed][3]
+    assert as_it_was_recorded(declared, np.array(saved["avascular_zone_outline_mm"]))
+
+    # the depth of a drawn vessel: the prototype's rule, written out, at every row
+    rows = table[np.isfinite(table["radius"]) & (table["radius"] > 0.0)]
+    x, y, radius, vessel = (rows[name].to_numpy() for name in ("x", "y", "radius", "vtype"))
+    its = theirs.layers(x, y, eye)
+    from_rim = np.hypot(x - eye["disc"][0], y - eye["disc"][1]) - eye["disc_radius"]
+    cover = 1e-3 * in_force["vessel_cover_um"]
+    above, below = in_force["artery_above_um"], in_force["vein_below_um"]
+    at_boundary = its["z_nfl_gcl"] + 1e-3 * np.where(vessel == ARTERY, -above, below)
+    riding = radius + cover + 0.3 * np.clip(its["nfl"] - 2 * radius - cover, 0.0, None)
+    large = np.where(from_rim < 0.0, 1.0, smoothstep((2e3 * radius - 20.0) / 40.0))
+    its_depth = np.maximum(radius + cover, (1 - large) * at_boundary + large * riding)
+    differs = np.abs(model.vessel_depth(x, y, radius, vessel) - its_depth) > 1e-12
+    sinks_over = model.params["large_from_disc"]
+    assert differs.any() and (from_rim[differs] > 0.0).all()
+    assert (from_rim[differs] < sinks_over).all()
+    # none of these rows is drawn in the reference field: not within what is built
+    # and the quarter mm beyond it from which a drawn piece is taken
+    reaches = built_box()[1] + 0.25
+    assert not differs[np.maximum(np.abs(x), np.abs(y)) <= reaches].any()
+    # with a step at the rim of the disc in the place of the 0.3 mm, the rule is the
+    # prototype's at every row
+    stepped = sources.ReferenceLayers(
+        seed, state["anat"], state["params"], {**model.params, "large_from_disc": 0.0}
+    )
+    assert np.abs(stepped.vessel_depth(x, y, radius, vessel) - its_depth).max() <= 1e-12
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+@whatever_numpy_reports
+def test_the_plan_of_the_reference_is_the_plan_of_the_prototype(seed: int) -> None:
+    """With the prototype's numbers fed in, the plan of the package is the plan that
+    the prototype makes of the eye, to the last bit: the rows, their children and
+    flows, the terminals with their twigs, the kinds, the flows and the beginnings of
+    the collecting venules. The three draws of the tissue are the prototype's, and the
+    pathways and the crossings of the built box are those of the stage record."""
+    record_name = record_stages.record_name(seed)
+    the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", record_name)
+    state, table = sources.cached_eye(seed)
+    before = table.copy(deep=True)
+
+    plan = sources.ReferencePlan.of_eye(state, table)
+
+    with sources.prototype(only=["plan", "beds", "tissue"]) as modules:
+        its = modules["plan"].eye_plan(seed)
+        sine, noise = modules["beds"]._hash01, modules["tissue"].Noise
+    drawn, pathways = plan.table, plan.pathways
+    assert table.equals(before) and len(drawn) == len(table)
+    assert plan.drawn_record["rule"] == "every row" and plan.params["stems"] == 0
+    for name in ("x", "y", "parent", "radius", "vtype", "site", "children"):
+        assert np.array_equal(drawn[name], its[name]), name
+    assert np.array_equal(drawn["flow"], its["carried"])
+    assert np.array_equal(pathways["terminal"], its["terminals"])
+    assert pathways["kind"].tolist() == its["pattern"].tolist()
+    assert np.array_equal(pathways["flow"], its["unit_flow"])
+    assert np.array_equal(pathways[["begin_x", "begin_y"]].to_numpy(), its["vortex"])
+    on_twig = np.full(len(drawn), -1)
+    for terminal, rows in its["twigs"].items():
+        assert plan.twig(terminal).tolist() == rows, terminal
+        on_twig[rows] = terminal
+    assert np.array_equal(drawn["twig"], on_twig)
+    widened = np.array([len(kind) for kind in pathways["kind"]])[pathways["widened"]]
+    assert 400 < pathways["widened"].sum() < 900 and (widened >= 2).all()
+
+    # the three draws of the tissue: the prototype's sine of the place with the salts 3
+    # and 31 to 34, and its noise seeded with the eye and the number 41120
+    places = np.random.default_rng(seed)
+    x, y = places.uniform(-3.0, 3.0, (2, 2000))
+    course = plan.course_draws(x, y)
+    for column, salt in enumerate((31.0, 32.0, 33.0, 34.0)):
+        assert np.array_equal(course[:, column], sine(x, y, salt))
+    waviness = noise(seed, 41120, (0.045, 0.14), components=2)
+    in_x, in_y = plan.warp(x, y)
+    assert np.array_equal(in_x, waviness(x, y, 0)) and np.array_equal(in_y, waviness(x, y, 1))
+    temporal, nasal = plan.params["artery_on_top"]
+    share = np.where(x > state["anat"]["disc"][0], nasal, temporal)
+    assert np.array_equal(plan.artery_on_top(x, y), sine(x, y, 3.0) < share)
+
+    # the record of the prototype's build: which vessel lies on top at every crossing
+    # of the built box, and the pathways whose terminals lie in it
+    record = sources.verified(record_name)
+    crossings = compare.stage_table(record, "drawn.crossings")
+    on_top = plan.artery_on_top(crossings["x"], crossings["y"])
+    assert len(on_top) > 200 and np.array_equal(on_top, crossings["artery_on_top"])
+    recorded = compare.stage_table(record, "pathways")
+    order = np.argsort(recorded["row"])
+    x0, x1, y0, y1 = built_box()
+    inside = pathways["x"].between(x0, x1) & pathways["y"].between(y0, y1)
+    here = pathways[inside]
+    assert here["terminal"].tolist() == recorded["row"][order].tolist() and len(here) > 300
+    assert here["vessel"].tolist() == recorded["vessel"][order].tolist()
+    for ours, theirs in (("flow", "flow"), ("begin_x", "begin_x"), ("begin_y", "begin_y")):
+        assert as_it_was_recorded(here[ours], recorded[theirs][order]), ours
+    # on the nerve head a field gives a pathway another kind than the plan has
+    off_the_disc = ~recorded["on_disc"][order]
+    assert (
+        here["kind"][off_the_disc].tolist() == recorded["kind"][order][off_the_disc].tolist()
+    )
+
+
+def plan_as_the_prototype_reads_it(seed: int) -> dict[str, Any]:
+    """The plan of the package for an eye of the reference, with the numbers of the
+    reference fed in, as the dictionary that the prototype reads of its own plan.
+
+    An adapter holds no rule. The prototype's plan also carries a weight for every
+    collecting venule, which it reads and uses nowhere: zeros stand for it. What else
+    the prototype's plan holds (the flows in the units of the engine, the levels of
+    the rows) nothing of a build reads, and it is not given.
+    """
+    state, table = sources.cached_eye(seed)
+    plan = sources.ReferencePlan.of_eye(state, table)
+    drawn, pathways = plan.table, plan.pathways
+    terminals = pathways["terminal"].to_numpy()
+    return {
+        "seed": seed,
+        "state": state,
+        "table": table,
+        "traits": plan.layers.prototype_traits,
+        "x": drawn["x"].to_numpy(),
+        "y": drawn["y"].to_numpy(),
+        "parent": drawn["parent"].to_numpy(),
+        "radius": drawn["radius"].to_numpy(),
+        "vtype": drawn["vtype"].to_numpy().astype(np.int8),
+        "site": drawn["site"].to_numpy(),
+        "children": drawn["children"].to_numpy().astype(np.int32),
+        "carried": drawn["flow"].to_numpy(),
+        "terminals": terminals,
+        "pattern": pathways["kind"].to_numpy(),
+        "unit_flow": pathways["flow"].to_numpy(),
+        "twigs": {int(terminal): plan.twig(int(terminal)).tolist() for terminal in terminals},
+        "vortex": pathways[["begin_x", "begin_y"]].to_numpy(),
+        "vortex_weight": np.zeros(len(terminals)),
+    }
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+def test_the_prototype_builds_its_field_on_the_plan_of_the_package(seed: int) -> None:
+    """``wiring.EyePlan``, with the draws of the reference, in the place of the
+    prototype's own plan of an eye: the prototype still saves the reference network."""
+    pytest.importorskip("networkx")
+    the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", *sources.network_files(seed))
+    where_the_reference_was_made()
+
+    nodes, segments = sources.substituted(
+        seed, **{"field.eye_plan": plan_as_the_prototype_reads_it}
+    )
+
+    report = compare.compare_prototype(nodes, segments, sources.network_prefix(seed))
+    assert report.equal, str(report)
+    assert report.notes == ("The tables are the saved tables bit for bit.",)
+
+
+class NerveFibreBedThroughTheInterface:
+    """A generator of the bed of the nerve fibre layer where the prototype calls its
+    own rule for that bed: called as the prototype calls it, it says what stands in the
+    prototype's graph as a request, asks the generator for the bed, and lays the bed
+    into the graph as the prototype lays its own, capillary after capillary: its
+    pieces, the tie of its end away from the disc, the tie of the other. A bed whose
+    joins are not these two for every capillary, in this order, is not laid. It keeps
+    the requests and the beds.
+
+    An adapter holds no rule. A pathway is named by its number among the pathways of
+    the field, as the prototype numbers it; the request says nothing of the depth and
+    the type of the drawn vessels or of the pieces of the superficial bed, which the
+    prototype does not hand to its rule either.
+    """
+
+    def __init__(
+        self, generator: Callable[[Any], Any], layers_of_the_eye: layers.Layers
+    ) -> None:
+        self.generator, self.layers = generator, layers_of_the_eye
+        self.requests: list[Any] = []
+        self.beds: list[Any] = []
+
+    def __call__(
+        self,
+        net: Any,
+        seed: int,
+        eye: dict[str, Any],
+        p: dict[str, Any],
+        box: PrototypeBox,
+        units: list[dict[str, Any]],
+        plan: dict[str, Any],
+        gid: np.ndarray,
+        tx: np.ndarray,
+        ty: np.ndarray,
+        t_radius: np.ndarray,
+        t_diam_um: np.ndarray,
+        bed_nodes: dict[str, dict[str, np.ndarray]],
+        trees: dict[str, Any],
+        lumen: float,
+        svp_drain_nodes: np.ndarray,
+    ) -> int:
+        """Lay the bed of the generator into the graph ``net``; the number of its
+        capillaries."""
+        from vivarium_eye_vessels.retina import nerve_fibre
+
+        state, table = sources.cached_eye(seed)
+        pinned = bed_params.parameters(sources.pinned_parameters())
+        assert eye == self.layers.prototype_traits
+        assert p["rpc_from_um"] == self.layers.params["rpc_from"]
+        for theirs, ours in (("lumen_sd", "vessel_lumen_sd"), ("rpc_length_range",) * 2):
+            assert p[theirs] == pinned[ours], theirs
+        for name in ("rpc_spacing_um", "rpc_full_um", "rpc_more", "rpc_depth", "a1", "v1"):
+            assert p[name] == pinned[name], name
+        assert (p["rpc_length"][0], p["rpc_join"], p["rpc_reach"]) == (
+            pinned["rpc_length"],
+            pinned["rpc_join"],
+            pinned["rpc_reach"],
+        )
+        # of every arterial pathway the first six rows of its twig that are in the box
+        feeds = [
+            (row, u["index"]) for u in units if u["vtype"] == ARTERY for row in u["twig"][:6]
+        ]
+        row, pathway = (np.array(column, dtype=np.int64) for column in zip(*feeds))
+        mesh = bed_nodes["svp"]
+        places = {"x": mesh["xy"][:, 0], "y": mesh["xy"][:, 1]}
+        nothing = np.zeros(0, dtype=np.int64)
+        request = nerve_fibre.NerveFibreRequest(
+            key=tissue.seed_key(seed),
+            layers=self.layers,
+            plan=sources.ReferencePlan.of_eye(state, table, layers=self.layers),
+            box=turned(box),
+            drawn=types.SimpleNamespace(
+                x=tx,
+                y=ty,
+                depth=np.zeros(len(tx)),
+                radius=t_radius,
+                vtype=np.full(len(tx), ARTERY),
+                row=np.full(len(tx), -1),
+            ),
+            nodes=pd.DataFrame(
+                {"node": mesh["id"], **places, "depth": 0.0, "lean": mesh["lean"]}
+            ),
+            pieces=pd.DataFrame(
+                {"a": nothing, "b": nothing, "name": nothing.astype(np.uint64)}
+            ),
+            feeding=pd.DataFrame(
+                {
+                    "node": gid[row],
+                    "x": plan["x"][row],
+                    "y": plan["y"][row],
+                    "pathway": pathway,
+                }
+            ),
+            draining=pd.DataFrame(
+                {
+                    "node": gid[svp_drain_nodes],
+                    "x": plan["x"][svp_drain_nodes],
+                    "y": plan["y"][svp_drain_nodes],
+                }
+            ),
+            lumen=lumen,
+            params=sources.pinned_parameters(),
+        )
+        bed = self.generator(request)
+        self.requests.append(request)
+        self.beds.append(bed)
+
+        nerve_fibre_bed, capillary_kind = 0, 3
+        its_role = {int(ours): theirs for theirs, ours in enumerate(convert.ROLE_OF)}
+        node = net.add_nodes(bed.x, bed.y, bed.depth, 0.35)
+        joins = bed.joins.to_dict("list")
+        starts = np.r_[np.flatnonzero(bed.before < 0), len(bed.a)]
+        # the prototype lays a capillary with the ties of its two ends: a bed that has
+        # other joins, or has them in another order, is not laid as something else
+        assert len(bed.joins) == 2 * (len(starts) - 1), "two joins for every capillary"
+        for capillary, (first, beyond) in enumerate(zip(starts[:-1], starts[1:])):
+            own = slice(first, beyond)
+            before = np.where(bed.before[own] >= 0, node[np.maximum(bed.before[own], 0)], -1)
+            after = np.where(bed.after[own] >= 0, node[np.maximum(bed.after[own], 0)], -1)
+            net.add_links(
+                node[bed.a[own]],
+                node[bed.b[own]],
+                bed.radius[own],
+                capillary_kind,
+                nerve_fibre_bed,
+                its_role[10],
+                -1,
+                before,
+                after,
+            )
+            its_ends = bed.a[first], bed.b[beyond - 1]
+            for tie, end in ((2 * capillary, its_ends[0]), (2 * capillary + 1, its_ends[1])):
+                assert joins["own"][tie] == end, "the join of the first end, then the other"
+                ends = node[joins["own"][tie]], joins["node"][tie]
+                (kind,) = interchange.ROLE_KINDS[joins["role"][tie]]
+                net.add_links(
+                    *(ends if joins["first"][tie] == "own" else ends[::-1]),
+                    joins["radius"][tie],
+                    kind,
+                    nerve_fibre_bed,
+                    its_role[joins["role"][tie]],
+                    joins["pathway"][tie],
+                )
+        return int(len(starts) - 1)
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+def test_the_prototype_lays_its_nerve_fibre_bed_through_the_interface(seed: int) -> None:
+    """The prototype's bed of the nerve fibre layer as a generator of the package's
+    interface (``reference_nerve_fibre_bed``), in the place of the prototype's own call
+    of its rule: what stands in the field goes into a request, the bed comes back and
+    is laid into the prototype's graph, and the prototype still saves the reference
+    network. The nodes of the bed are those of the stage record, in the whole built
+    box, and every piece and every join has a name of its own."""
+    nerve_fibre = pytest.importorskip("vivarium_eye_vessels.retina.nerve_fibre")
+    pytest.importorskip("networkx")
+    record_name = record_stages.record_name(seed)
+    the_reference(
+        *PROTOTYPE, f"cache/eye{seed}.pkl", *sources.network_files(seed), record_name
+    )
+    where_the_reference_was_made()
+    state, table = sources.cached_eye(seed)
+    through = NerveFibreBedThroughTheInterface(
+        sources.reference_nerve_fibre_bed, sources.reference_layers(seed, state)
+    )
+
+    nodes, segments = sources.substituted(seed, **{"field._radial_capillaries": through})
+
+    report = compare.compare_prototype(nodes, segments, sources.network_prefix(seed))
+    assert report.equal, str(report)
+    assert report.notes == ("The tables are the saved tables bit for bit.",)
+
+    (bed,), (request,) = through.beds, through.requests
+    assert isinstance(bed, nerve_fibre.NerveFibreBed)
+    record = sources.verified(record_name)
+    made = {"x": bed.x, "y": bed.y, "depth": bed.depth}
+    assert compare.stage_difference(record, "nerve_fibre.nodes", **made) is None
+    joins = bed.joins
+    counted = bed.record
+    assert counted["capillaries"] == (bed.before < 0).sum() == len(joins) // 2 > 500
+    assert (counted["nodes"], counted["pieces"]) == (len(bed.x), len(bed.a))
+    assert len(bed.x) == len(bed.a) + counted["capillaries"]
+    by_role = joins["role"].value_counts().to_dict()
+    assert by_role.get(10, 0) == counted["joined_ends"] > 1000
+    assert (by_role.get(2, 0), by_role.get(3, 0)) == (
+        counted["fed_ends"],
+        counted["drained_ends"],
+    )
+    # an arteriole runs from the drawn node and belongs to its pathway; every other
+    # join runs from the end of its capillary and belongs to none
+    fed = joins["role"] == 2
+    assert (joins["first"][fed] == "node").all() and (joins["first"][~fed] == "own").all()
+    assert (joins["pathway"][fed] >= 0).all() and (joins["pathway"][~fed] == -1).all()
+    assert set(joins["node"][fed]) <= set(request.feeding["node"])
+    assert set(joins["node"][joins["role"] == 3]) <= set(request.draining["node"])
+    assert set(joins["node"][joins["role"] == 10]) <= set(request.nodes["node"])
+    names = np.r_[bed.name, joins["name"].to_numpy()]
+    assert names.dtype == np.uint64 and len(np.unique(names)) == len(names)
+    assert bed.reach == pytest.approx(0.6875)
+    # a capillary has its two joins after each other, that of its end away from the
+    # disc first; its pieces and its joins are named by the 1 um cells of its two ends
+    # and by the number of the piece, from 10, or of the end, 4 and 5
+    first = np.flatnonzero(bed.before < 0)
+    last = np.r_[first[1:], len(bed.a)] - 1
+    ends = bed.a[first], bed.b[last]
+    of_piece = np.cumsum(bed.before < 0) - 1
+    of_join, end = np.repeat(np.arange(len(first)), 2), np.tile([0, 1], len(first))
+    assert np.array_equal(
+        joins["own"], np.where(end == 0, ends[0][of_join], ends[1][of_join])
+    )
+    cells = [*tissue.cell_names(bed.x[ends[0]], bed.y[ends[0]])]
+    cells += [*tissue.cell_names(bed.x[ends[1]], bed.y[ends[1]])]
+    stream = tissue.STREAMS["nfl_capillary"]
+    number = np.arange(len(bed.a)) - first[of_piece]
+    of_pieces = tissue.hash_u64(
+        request.key, stream, *(c[of_piece] for c in cells), 10 + number
+    )
+    of_joins = tissue.hash_u64(request.key, stream, *(c[of_join] for c in cells), 4 + end)
+    assert np.array_equal(bed.name, of_pieces) and np.array_equal(joins["name"], of_joins)
+
+    # the same request gives the same bed, and what is no request of the reference is
+    # refused
+    again = sources.reference_nerve_fibre_bed(request)
+    for name in ("x", "y", "depth", "a", "b", "radius", "name", "before", "after"):
+        assert np.array_equal(getattr(again, name), getattr(bed, name)), name
+    assert again.joins.equals(joins)
+    own_layers = layers.Layers.of_state(state)
+    of_the_package = dataclasses.replace(
+        request, layers=own_layers, plan=wiring.eye_plan(state, table, layers=own_layers)
+    )
+    with pytest.raises(ValueError, match="in the layers of the reference"):
+        sources.reference_nerve_fibre_bed(of_the_package)
+    narrower = {**sources.pinned_parameters(), "lumen_clip": (0.7, 1.3)}
+    with pytest.raises(ValueError, match="within the factors \\(0.62, 1.45\\)"):
+        sources.reference_nerve_fibre_bed(dataclasses.replace(request, params=narrower))
+    with pytest.raises(TypeError, match="as a NerveFibreRequest"):
+        sources.reference_nerve_fibre_bed({"box": request.box})
+    # a box without tissue of the nerve fibre layer has no bed
+    x0, x1, y0, y1 = request.box
+    nowhere = dataclasses.replace(request, box=(x0 + 60.0, x1 + 60.0, y0, y1))
+    none = sources.reference_nerve_fibre_bed(nowhere)
+    assert len(none.x) == len(none.a) == len(none.joins) == 0
+    assert none.record["capillaries"] == 0 and none.reach == bed.reach
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+def test_the_drawn_vessels_of_the_package_are_those_of_the_record(seed: int) -> None:
+    """What ``fields.drawn`` makes of the plan of the reference in the built box of
+    the reference field is what the prototype made there, by the record of its build:
+    the nodes of the drawn vessels with their depth, the pieces, the crossings with
+    the vessel on top, and the sleeve of every node."""
+    fields = pytest.importorskip("vivarium_eye_vessels.retina.fields")
+    record_name = record_stages.record_name(seed)
+    the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", record_name)
+    state, table = sources.cached_eye(seed)
+    plan = sources.ReferencePlan.of_eye(state, table)
+    params = sources.pinned_parameters()
+
+    drawn = fields.drawn(plan, built_box(), params)
+    bed_fields = fields.BedFields(plan, drawn, built_box(), params)
+
+    record = sources.verified(record_name)
+    of_segment = plan.table.iloc[drawn.segment]
+    crossings = drawn.crossings
+    made = {
+        "drawn.nodes": {
+            name: getattr(drawn, name)
+            for name in ("x", "y", "depth", "radius", "vtype", "row")
+        },
+        "drawn.pieces": {
+            "xa": drawn.x[drawn.a],
+            "ya": drawn.y[drawn.a],
+            "xb": drawn.x[drawn.b],
+            "yb": drawn.y[drawn.b],
+            "radius": of_segment["radius"].to_numpy(),
+            "vtype": of_segment["vtype"].to_numpy(),
+            "segment": drawn.segment,
+        },
+        "drawn.crossings": {name: crossings[name].to_numpy() for name in crossings.columns},
+        "drawn.sleeves": {
+            "x": drawn.x,
+            "y": drawn.y,
+            "sleeve": drawn.sleeve,
+            "has_sleeve": drawn.has_sleeve,
+            "in_sleeve": bed_fields.in_sleeve(drawn.x, drawn.y),
+            "on_twig": drawn.on_twig,
+        },
+    }
+    for stage, columns in made.items():
+        differs = compare.stage_difference(record, stage, **columns)
+        assert differs is None, differs
+    assert len(drawn.x) > 20000 and drawn.has_sleeve.sum() > 1000 and len(crossings) > 200
+    # a depth that is off by a hundredth of a micrometre is found
+    lower = dict(made["drawn.nodes"], depth=drawn.depth + 1e-5 * (drawn.row == drawn.row[0]))
+    said = compare.stage_difference(record, "drawn.nodes", **lower)
+    assert said is not None and "1 rows differ from their partners" in said
+
+
+# The lines of the prototype's build of a field at which it is given what the package
+# makes of the eye in the box, each by its beginning, with where the lines that are
+# added stand (before it, after it, or in its place). The functions that a build
+# defines inside itself have no names by which they could be replaced, so its text is
+# changed: after each of them is defined, its name is given to the function of the
+# package, and the depths and the sleeves of the drawn vessels are taken as numbers.
+FIELDS_OF_THE_PACKAGE: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    (
+        '    lumen = 1e-3 * eye["lumen_um"]',
+        "after",
+        ("    of_layers, of_drawn, of_fields = PACKAGE(seed, box)",),
+    ),
+    (
+        "    net.z = [t_depth.copy()]",
+        "before",
+        (
+            "    assert np.array_equal(tx, of_drawn.x) and np.array_equal(ty, of_drawn.y)",
+            "    assert np.array_equal(a, of_drawn.a) and np.array_equal(b, of_drawn.b)",
+            "    assert np.array_equal(artery_top, of_drawn.crossings['artery_on_top'])",
+            "    t_depth = of_drawn.depth.copy()",
+        ),
+    ),
+    (
+        "    fovea_near = (abs(cx) - half < 1.3) and (abs(cy) - half < 1.3)",
+        "instead",
+        ("    fovea_near = of_fields.near_fovea",),
+    ),
+    (
+        "    bed_nodes: dict[str, dict[str, np.ndarray]] = {}",
+        "before",
+        (
+            "    depth_svp = lambda px, py: of_layers.bed_depth(1, px, py)",
+            "    icp_node_depth = lambda *given: of_fields.intermediate_depth(*given)",
+            "    depth_dcp = lambda px, py: of_fields.depth(3, px, py)",
+        ),
+    ),
+    (
+        '        return _piecewise(np.hypot(px, py), p["svp_fall"]) ** 2 * rise(px, py, "svp"',
+        "instead",
+        ("        return of_layers.fall(1, px, py) ** 2 * of_layers.filled(1, px, py)",),
+    ),
+    (
+        '    svp_base = p["points"]["svp"] * density_eye',
+        "before",
+        ("    svp_length = lambda px, py: of_fields.length(1, px, py)",),
+    ),
+    (
+        "    sleeve = np.flatnonzero(zone_all > t_radius",
+        "before",
+        ("    zone_all, twig_node = of_drawn.sleeve.copy(), of_drawn.on_twig.copy()",),
+    ),
+    (
+        "    sleeve = np.flatnonzero(zone_all > t_radius",
+        "after",
+        ("    assert np.array_equal(sleeve, np.flatnonzero(of_drawn.has_sleeve))",),
+    ),
+    (
+        "    in_sleeve = svp_stop(tx, ty)",
+        "before",
+        ("    svp_stop = lambda px, py: of_fields.in_sleeve(px, py)",),
+    ),
+    (
+        "    all_tree = cKDTree(np.column_stack([tx, ty])) if tree_nodes else None",
+        "before",
+        ("    svp_barrier = lambda px, py: of_fields.barrier(1, px, py)",),
+    ),
+    (
+        "    def av_axis(px, py, weight):",
+        "before",
+        (
+            "    depth_svp_clear = lambda px, py: of_fields.depth(1, px, py)",
+            "    svp_warp = lambda px, py: of_fields.warp_share(px, py)",
+        ),
+    ),
+    (
+        '    svp_axis = LatticeField(pad_box, p["axis_pitch"], svp_axis_raw)',
+        "instead",
+        ("    svp_axis = lambda px, py: of_fields.axis(1, px, py)",),
+    ),
+    (
+        "        return exists(point, icp_edge, 0.02) and icp_density(point[0], point[1], p)",
+        "instead",
+        (
+            "        return exists(point, icp_edge, 0.02) and "
+            "of_layers.fall(2, point[0], point[1]) ** 2 > 0.04",
+        ),
+    ),
+    (
+        '    edge_noise = H.Noise(tissue, H.STREAMS["edge"]',
+        "before",
+        (
+            "    of_edge = lambda edge: 2 if edge is icp_edge else 3",
+            "    exists = lambda point, edge, extra: bool("
+            "of_fields.exists(of_edge(edge), point[0], point[1], extra))",
+        ),
+    ),
+    (
+        "    icp_barrier, dcp_barrier = inner_barrier(icp_rim), inner_barrier(dcp_rim)",
+        "after",
+        (
+            "    icp_rim = (lambda px, py: of_fields.rim(2, px, py)) if fovea_near else None",
+            "    dcp_rim = (lambda px, py: of_fields.rim(3, px, py)) if fovea_near else None",
+            "    icp_barrier = lambda px, py: of_fields.barrier(2, px, py)",
+            "    dcp_barrier = lambda px, py: of_fields.barrier(3, px, py)",
+            "    icp_length = lambda px, py: of_fields.length(2, px, py)",
+            "    dcp_length = lambda px, py: of_fields.length(3, px, py)",
+        ),
+    ),
+    (
+        '    icp_axis = LatticeField(pad_box, p["axis_pitch"], icp_axis_raw)',
+        "instead",
+        ("    icp_axis = lambda px, py: of_fields.axis(2, px, py)",),
+    ),
+    (
+        '    dcp_ids = grow_bed(key=tissue, net=net, name="dcp"',
+        "before",
+        ("    of_fields.set_collecting(dcp_drains, foot_of, swirl_of)",),
+    ),
+    (
+        '                       barrier=dcp_barrier, axis=LatticeField(pad_box, p["axis_pitch"]',
+        "instead",
+        (
+            "                       barrier=dcp_barrier, "
+            "axis=lambda px, py: of_fields.axis(3, px, py),",
+        ),
+    ),
+)
+
+
+def field_that_asks_the_package() -> str:
+    """The text of the prototype's ``field`` with the lines of
+    ``FIELDS_OF_THE_PACKAGE`` put in, and with the name ``PACKAGE`` for what it calls
+    to be given the layers, the drawn vessels and the fields of a box. A line that is
+    to be found once and is not raises ``ValueError``."""
+    lines = sources.read(sources.MODULE_FILES["field"]).decode("utf-8").split("\n")
+    for begins, where, added in FIELDS_OF_THE_PACKAGE:
+        found = [number for number, line in enumerate(lines) if line.startswith(begins)]
+        if len(found) != 1:
+            raise ValueError(
+                f"{len(found)} lines of the prototype's field begin with {begins!r}; the "
+                "package is put in at a line that is found once."
+            )
+        at = found[0]
+        lines[at + (where == "after") : at + (where != "before")] = added
+    return "\n".join([*lines, "", "PACKAGE = None", ""])
+
+
+def test_the_field_that_asks_the_package_is_the_prototypes_with_lines_put_in() -> None:
+    the_reference(sources.MODULE_FILES["field"])
+    original = sources.read(sources.MODULE_FILES["field"]).decode("utf-8").split("\n")
+
+    changed = field_that_asks_the_package().split("\n")
+
+    compile("\n".join(changed), "field", "exec")
+    added = [line for _, _, lines in FIELDS_OF_THE_PACKAGE for line in lines]
+    replaced = [
+        line
+        for begins, where, _ in FIELDS_OF_THE_PACKAGE
+        if where == "instead"
+        for line in original
+        if line.startswith(begins)
+    ]
+    assert {where for _, where, _ in FIELDS_OF_THE_PACKAGE} == {"before", "after", "instead"}
+    assert len(replaced) == 6 and len(added) == 30
+    # every line of the prototype stands, in its order, but those that were replaced,
+    # and every line that was put in stands once
+    kept = [line for line in changed[:-3] if line not in added]
+    assert kept == [line for line in original if line not in replaced]
+    assert all(changed.count(line) == 1 for line in added)
+    assert changed[-3:] == ["", "PACKAGE = None", ""] and "PACKAGE = None" not in original
+    # the package is asked once, before anything of the box is made of the eye
+    asked = changed.index("    of_layers, of_drawn, of_fields = PACKAGE(seed, box)")
+    assert changed[asked - 1] == '    lumen = 1e-3 * eye["lumen_um"]'
+    assert "    net = Net()" == changed[asked + 1]
+    sleeve = next(k for k, line in enumerate(changed) if line.startswith("    sleeve = np."))
+    assert changed[sleeve - 1].startswith("    zone_all, twig_node = of_drawn.sleeve.copy()")
+    assert changed[sleeve + 1].startswith("    assert np.array_equal(sleeve, np.flatnonzero(")
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+def test_the_prototype_builds_its_field_with_the_fields_of_the_package(seed: int) -> None:
+    """Everything that the prototype's build of a field reads of the eye in its box,
+    taken from the package: the drawn vessels in depth with their sleeves
+    (``fields.drawn``), what the three beds read (``fields.BedFields``: the lengths
+    asked, the barriers and inner edges, the depths, the axes, where a bed is), and of
+    the layer model the fall and the fill-in that the places read. The prototype still
+    saves the reference network, bit for bit: the package computes these numbers in
+    the prototype's order of operations."""
+    fields = pytest.importorskip("vivarium_eye_vessels.retina.fields")
+    pytest.importorskip("networkx")
+    the_reference(*PROTOTYPE, f"cache/eye{seed}.pkl", *sources.network_files(seed))
+    where_the_reference_was_made()
+    params = sources.pinned_parameters()
+
+    def of_the_package(eye: int, box: PrototypeBox) -> tuple[Any, Any, Any]:
+        """The layers of the reference, and the drawn vessels and the fields that the
+        package makes of its plan in the box."""
+        plan = sources.ReferencePlan.of_eye(*sources.cached_eye(eye))
+        drawn = fields.drawn(plan, turned(box), params)
+        return plan.layers, drawn, fields.BedFields(plan, drawn, turned(box), params)
+
+    nodes, segments = sources.substituted(
+        seed, {"field": field_that_asks_the_package()}, **{"field.PACKAGE": of_the_package}
+    )
+
+    report = compare.compare_prototype(nodes, segments, sources.network_prefix(seed))
+    assert report.equal, str(report)
+    assert report.notes == ("The tables are the saved tables bit for bit.",), (
+        "The network is the reference network to the tolerances of a comparison, and "
+        "not to the last bit: a number of the layer model that is saved or enters "
+        "growth is not computed in the prototype's order of operations (the depth of a "
+        "drawn vessel, the depth and the blend of the superficial sheet, the length "
+        "that a bed is asked for)."
+    )

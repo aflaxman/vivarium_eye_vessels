@@ -509,7 +509,9 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     eye a column lies where the formula of the dictionary puts it. That is held with
     the lines of the second volume, which are columns, and with the bands of the
     blinks, which are rows. And the README says what the count of the A-scans whose
-    displacement was cut means, with the number of the scans that have such."""
+    displacement was cut means, with the number of the scans that have such, and what
+    the band of a blink is in the pictures of a device with two volumes, which the
+    pictures of this run are held to."""
     restless = {
         "event_rate": 3.0,
         "strip_rate": [2.0, 2.0],
@@ -547,6 +549,7 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     kinds: set[str] = set()
     events, bands, strips = [0, 0], [0, 0], [0, 0]
     lines_of_the_second = {True: 0, False: 0}
+    vessels_in_bands, held_in_bands = 0, [0.0, 0.0]
     furthest_um = 0.0
     for _, row in scans.iterrows():
         seed = int(row["seed"])
@@ -603,6 +606,17 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
         }
         taken = np.flatnonzero(in_file["blink"].astype(bool).all(axis=1))
         assert set(taken.tolist()) == rows_of_bands, row["id"]
+        # the device of this run has two volumes and the blink is one of the first:
+        # what the picture holds on the vessels of the band, two rows from its edges
+        # and where nothing else acted, and what the scan at rest holds there
+        on_vessel = np.zeros((100, 100), dtype=bool)
+        inner_rows = sorted(rows_of_bands)[2:-2]
+        on_vessel[inner_rows] = at_rest.clean["superficial"][inner_rows] > 0.5
+        on_vessel &= (record["displacement_um"] == 0) & (record["line_gain"] == 1)
+        on_vessel &= record["rise"] == 0
+        vessels_in_bands += int(on_vessel.sum())
+        for scan, of_shot in enumerate((shot, at_rest)):
+            held_in_bands[scan] += float(of_shot.linear["superficial"][on_vessel].sum())
         columns = {
             line
             for event in as_written["events"][1]
@@ -662,6 +676,16 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     assert f"{int(cut.sum())} of the 4 scans of this data set have such A-scans." in (
         of_pictures
     )
+    # and what a blink leaves in the pictures of a device with two volumes: on the
+    # vessels of a band the pictures of this run hold half of what the scans at rest
+    # hold, before the display
+    assert (
+        "A device with two volumes takes the mean of the two, so a mark of one volume "
+        "lies at half weight over what the other volume read at the place: in its "
+        "pictures the band of a blink is dimmer and not empty." in of_pictures
+    )
+    assert device.volumes == 2 and vessels_in_bands >= 100, vessels_in_bands
+    assert 0.42 < held_in_bands[0] / held_in_bands[1] < 0.58, held_in_bands
 
 
 # ----------------------------------------------------------------------------

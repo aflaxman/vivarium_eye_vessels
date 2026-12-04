@@ -3530,7 +3530,11 @@ def _of_what_moved(closed: _Closed) -> list[str]:
         *_wrapped(
             "The movement of an eye and its blinks leave their marks in a scan: B-scans "
             "that were taken beside their place, strips of the merged picture of a "
-            "device with two volumes, bright and dark lines, and bands without signal. "
+            "device with two volumes, bright and dark lines, and the bands of B-scans "
+            "that a blink took, which are without signal. A device with two volumes "
+            "takes the mean of the two, so a mark of one volume lies at half weight over "
+            "what the other volume read at the place: in its pictures the band of a "
+            "blink is dimmer and not empty. "
             "`events`, `strips` and `blink_bands` of a row list them as they were drawn, "
             "and the labels of the scan say where each acted in its pictures. The "
             "displacement of an A-scan is cut to what the beam of its scan lets an "

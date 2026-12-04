@@ -82,8 +82,9 @@ beyond it on every side, so the count is of more than the field alone),
 ``segments_too_thin`` (those that are not drawn because the radius that is drawn is 0.2
 um or less), ``segments_outside_depth_axis`` (always 0), ``segments_over_15um`` (the
 pieces of the scene whose length in space, depth included, is above 15 um: such a piece
-is drawn as any other, and a line through it does not follow a B-scan that is
-displaced), ``segments_without_speed``, ``segments_with_speed_0`` and, by slab, the
+is drawn as any other, and a label takes its slab from the depth cells at its middle,
+which a longer piece leaves along its course), ``segments_without_speed``,
+``segments_with_speed_0`` and, by slab, the
 ``lumen_fraction``: the share of the field that lies over lumen in the slab.
 ``scene.notes`` is text for whoever reads a record: a slab that holds less than
 ``LEAST_LUMEN_FRACTION`` = 0.02 of lumen is nearly empty, the flow of the network is not
@@ -520,6 +521,10 @@ class Pieces:
     ``scatter_inset_um`` of the preset. ``speed_mm_s`` is the mean speed over the lumen
     (NaN: not solved) and ``weight`` the flow weight that follows from it. ``kind``,
     ``bed``, ``role``, ``strand`` and ``tree_segment`` are the columns of the network.
+    ``nodes`` holds the numbers of the two nodes of a piece in the node table, a and
+    b: two pieces meet at a node where they have its number, also where another node
+    lies at the same place. A record that was made without the numbers has None. No
+    picture reads them; the labels find the whole drawn vessels of a network by them.
     """
 
     row: np.ndarray
@@ -535,6 +540,7 @@ class Pieces:
     role: np.ndarray
     strand: np.ndarray
     tree_segment: np.ndarray
+    nodes: np.ndarray | None = None
 
     def __len__(self) -> int:
         return len(self.row)
@@ -1480,6 +1486,7 @@ def _pieces_on(
         arrays[name] = segments[name].to_numpy()[rows].astype(np.int8)
     for name in ("strand", "tree_segment"):
         arrays[name] = segments[name].to_numpy()[rows].astype(np.int64)
+    arrays["nodes"] = np.column_stack([a, b]).astype(np.int64)
     return Pieces(**{name: _locked(array) for name, array in arrays.items()})
 
 

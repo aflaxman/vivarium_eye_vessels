@@ -39,8 +39,9 @@ that retina. The package has no Vivarium dependency.
   the A-scans of the preset, the fine grid and the depth cells (``Grid``), has the
   raster draw every cell, cuts the slabs of the preset at every A-scan and gives every
   piece of the network the weight of its flow (``flow_weight``). A ``Scene`` is not
-  changed afterwards: it has the cells (``Scene.cell``), the slabs, the pieces, counts
-  and notes, and it keeps for later scans what was computed for the width of a beam.
+  changed afterwards: it has the cells (``Scene.cell``), the slabs, the pieces, each
+  with the numbers of its two nodes, counts and notes, and it keeps for later scans
+  what was computed for the width of a beam.
   ``check_network`` refuses, by the name of the entry, a network that the instrument
   cannot read; ``border_um`` says how far beyond its field a preset reads one; and
   ``legacy_network`` makes a network of before the exchange format had a version into
@@ -117,25 +118,31 @@ that retina. The package has no Vivarium dependency.
   the removal and three masks).
 - :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene,
   shot, slabs, fine, policies)`` returns arrays on the grid of the exported picture,
-  each drawn from the network and never detected in the picture: the lumen of every
-  slab, kind and bed, the calibre, centre lines thinned to one pixel, the avascular zone,
-  what a grader of the picture would draw (``visible_<slab>``: the vessels whose
-  expected picture value stands above the level that hides a vessel in this scan), and
-  the label of every policy. A ``Policy`` is the rule of a public label set as a
-  record of words and numbers, which says which vessels its graders mark and how they
-  draw them; the code that draws reads the record and knows no policy by its name.
-  ``POLICIES`` holds the start values of five, none of them fitted, ``POLICY_EVIDENCE``
-  where each of their numbers comes from, ``CALIBRATIONS`` the calibrations of the
-  large-vessel label that were run for pictures of this chain (none), and ``LABELS``
-  the type, the unit and the definition of every label. A whole drawn vessel, which a
-  policy keeps or drops as one, is the chain of drawn pieces between two forks: a
-  network has no name for it. What hides a vessel in a scan is the level of its static
-  noise and, in a slab from which the device removes projections, what is left of the
-  tail of the vessels above: the labels ask the composition for both. What a vessel
-  is expected to show does not follow the reflectance of a scan yet, as the level of
-  its noise does; and the labels do not follow motion yet: they refuse the shot of a
-  scan with a ``motion`` other than 0 or with a blink, which the nominal scan and the
-  scans of the randomiser are.
+  each drawn from the network and the record of the shot and never detected in the
+  picture: the lumen of every slab, kind and bed, the calibre, centre lines thinned to
+  one pixel, the avascular zone, the most that the scan can show of a slab
+  (``visible_<slab>``: the vessels whose expected picture value stands above the level
+  that hides a vessel in this scan, which is more than a grader draws), the label of
+  every policy, and where the scan left its marks (the masks of where a tail acted,
+  bright and dark lines, blinks, how far an A-scan read from its place and how far
+  apart two volumes read, and the reflectance). A ``Policy`` is the rule of a public
+  label set as a record of words and numbers, which says which vessels its graders
+  mark and how they draw them; the code that draws reads the record and knows no
+  policy by its name. ``POLICIES`` holds the start values of five, none of them
+  fitted, ``POLICY_EVIDENCE`` where each of their numbers comes from, ``CALIBRATIONS``
+  the calibrations of the large-vessel label that were run for pictures of this chain
+  (none), and ``LABELS`` the type, the unit and the definition of every label. A whole
+  drawn vessel, which a policy keeps or drops as one, is the chain of drawn pieces
+  between two forks, found by the numbers of the nodes of the pieces: a network has
+  no name for it. The labels take every shot that the acquisition makes and follow
+  its scan: a label lies where the picture has what it marks, also in a B-scan or a
+  strip that the movement of the eye displaced, by the shift of every A-scan in the
+  record. A share of a device with two volumes is the mean of what each volume read;
+  a line and a stroke are drawn as the first volume read. What hides a vessel in a
+  scan is the level of its static noise and, in a slab from which the device removes
+  projections, what is left of the tail of the vessels above; what a vessel is
+  expected to show is its flow less what the reflectance of the scan, a dark line and
+  a blink take of it. The labels ask the composition for all three.
 - :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
   set, and is the command ``octa_dataset``. ``write_dataset(out, eyes, presets, fields,
   ...)`` builds one scene for every eye, field of view and preset (``scene_of`` gives
@@ -152,9 +159,8 @@ that retina. The package has no Vivarium dependency.
   numbers of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a
   scene, and ``FORMAT_VERSION`` the version of the layout of a data set. The package
   has no generator of capillary beds yet: the command reads the networks that it is
-  given and refuses a run without them. While the labels refuse a setting of a scan,
-  which they do for motion and blinks, every scan of a data set is rendered with that
-  setting at the value at which its step does nothing, and the data set says so.
+  given and refuses a run without them. Every scan of a data set is rendered as the
+  randomiser draws it, with its motion and its blinks.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

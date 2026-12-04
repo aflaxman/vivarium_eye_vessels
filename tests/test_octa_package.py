@@ -56,21 +56,20 @@ one convention of a displacement and within its reach. The acquisition draws tha
 for every scan and writes into the record of the shot what it was.
 
 The labels of a shot are a seam of their own. They are made of the scene and of the
-record of the shot, and have to lie where the picture lies, take every shot of a scan
-without motion that the acquisition makes, refuse one of a scan with motion for as long
-as they do not follow a displaced B-scan, and be read by the measures as the labels of a
-public data set are. What hides a vessel in them has to be what the composition lays
-into the picture: a vessel leaves a label at the background at which the noise of the
-pictures reaches its ridge, and at the tails setting from which the record of a shot
-marks its flow as removed.
+record of the shot, and have to lie where the picture lies, take every shot that the
+acquisition makes, of a scan with motion as of one without, say where a scan moved as
+its record says it, and be read by the measures as the labels of a public data set
+are. What hides a vessel in them has to be what the composition lays into the picture:
+a vessel leaves a label at the background at which the noise of the pictures reaches
+its ridge, and at the tails setting from which the record of a shot marks its flow as
+removed.
 
 A data set is the last seam. It writes the labels of a shot as the arrays of one file
 and describes them from the table of the labels: the names and the types that the
 table gives for the slabs and the policies of a shot are those of the arrays that the
-labels return. And it holds no scan that the labels refuse: the acquisition takes every
-scan, and while the labels have no step for a setting, a data set renders every scan
-with that setting at the value at which the step does nothing, and takes the settings
-from the table in which the labels hold them.
+labels return. And it holds every scan as the randomiser draws it: the acquisition
+takes every scan and the labels follow it, so a data set leaves no setting out of a
+scan and has no rule by which it would.
 
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
@@ -336,14 +335,15 @@ PUBLIC = {
 # is also where the labels refuse the smoothing and the beam of a shot. And the tissue
 # that a slab holds at an A-scan, by which a bright line of the acquisition raises it,
 # is counted as the composition counts it for the static noise of the slab: between
-# its bounds and not above the inner surface. A data set renders no scan that the labels
-# refuse: it reads the settings that they cannot follow from their own table, which has
-# no reader and which goes, with the rule of the data set, when the labels follow every
-# setting.
+# its bounds and not above the inner surface. And the labels lay the depth cells under
+# the beam again for the A-scans that the eye displaced, in the parts of the fine grid
+# that those read, with as many fine pixels about a part as the filter of the beam
+# reaches: how far that is, the step that lays the beam says, to the acquisition and to
+# the labels.
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_MOST_SIGMA_PX", "_inner_surface", "_tissue_between"),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
-    ("dataset", "labels"): ("_WITHOUT_A_STEP",),
+    ("labels", "acquire"): ("_ends_of_filter",),
     ("labels", "compose"): ("_MOST_SIGMA_PX",),
 }
 
@@ -2323,23 +2323,23 @@ def a_row_of_a_scans(device: Preset, row: int) -> float:
     return device.field_mm / 2 - (row + 0.5) * pitch_um(device) / 1000.0
 
 
-def test_the_labels_take_every_shot_of_a_scan_without_motion() -> None:
-    """The acquisition has a step for every setting of a scan and takes every scan. The
-    labels lag behind it in two settings, and say so: they refuse the shot of a scan
-    with a motion other than 0 or with a blink, by the name of the setting, for as long
-    as they do not follow a displaced B-scan and the band of a blink. They refuse no
-    other: the nominal scan without its motion, that scan changed in each of its other
-    settings alone, and the scans that the randomiser draws, taken without their motion
-    and their blinks, give shots that have their labels. A shot that the labels took
-    without following what moved in it would have labels that lie beside its picture."""
-    of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
-    assert of_the_labels == {"motion": 0.0, "blinks": 0}
-    assert all(isinstance(step, str) and step for _, step in lb._WITHOUT_A_STEP.values())
+def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
+    """The acquisition has a step for every setting of a scan and takes every scan, and
+    the labels follow every one of them by the record of its shot: the nominal scan of
+    a device, with its motion, that scan changed in each of its settings alone, a blink
+    and more motion among them, the scan without motion, and the scans that the
+    randomiser draws, as they are drawn. Every shot has the same labels by their names,
+    on the grid of its picture, and where the eye moved or a blink took a B-scan the
+    labels say so as the record does. A table of settings that the labels cannot
+    follow, which they had while they refused a scan with motion, is gone."""
+    assert not hasattr(lb, "_WITHOUT_A_STEP")
     # a number that the labels and the acquisition each hold, because the labels read
-    # the cells under the beam as the acquisition reads them; and the widest filter
-    # that either takes is one number, which both have from the composition
+    # the cells under the beam as the acquisition reads them; the widest filter that
+    # either takes is one number, which both have from the composition; and how far
+    # the filter of a beam reaches is asked of the step that lays the beam
     assert lb._LEAST_LUMEN == chain._LEAST_LUMEN
     assert lb._MOST_SIGMA_PX is chain._MOST_SIGMA_PX is compose._MOST_SIGMA_PX
+    assert lb._ends_of_filter is chain._ends_of_filter
     assert (lb.FINE_PER_A_SCAN, lb.A_SCANS_BEYOND) == (FINE_PER_A_SCAN, A_SCANS_BEYOND)
 
     device = small_pattern("triton_3mm")
@@ -2351,7 +2351,7 @@ def test_the_labels_take_every_shot_of_a_scan_without_motion() -> None:
         ]
     )
     made = scene.build_scene(*tables, flat(FLAT_UM), device)
-    as_scanned = dataclasses.replace(Acquisition(), **of_the_labels)
+    nominal = Acquisition()
     changed = {
         "signal": -0.1,
         "display_gain": 1.1,
@@ -2364,51 +2364,36 @@ def test_the_labels_take_every_shot_of_a_scan_without_motion() -> None:
         "vignette": 0.1,
         "floaters": 1,
         "blinks": 1,
-        "motion": 1.0,
+        "motion": 3.0,
         "tails": 0.5,
         "processing": 0.5,
     }
     assert list(changed) == [field.name for field in dataclasses.fields(Acquisition)]
-    scans = [as_scanned]
+    scans = [nominal, Acquisition(motion=0.0)]
     for setting, value in changed.items():
-        assert getattr(as_scanned, setting) != value, setting
-        scans.append(dataclasses.replace(as_scanned, **{setting: value}))
-    as_drawn = [draw(device, seed, 1.0, "clinic") for seed in range(3)]
-    scans += [dataclasses.replace(scan, **of_the_labels) for scan in as_drawn]
-    # and with their motion: the nominal scan, and the scans as they were drawn
-    scans += [Acquisition(), *as_drawn]
+        assert getattr(nominal, setting) != value, setting
+        scans.append(dataclasses.replace(nominal, **{setting: value}))
+    scans += [draw(device, seed, 1.0, "clinic") for seed in range(3)]
     names: list[str] = []
-    taken, refused = 0, []
+    displaced, with_a_blink = 0, 0
     for scan in scans:
-        # the acquisition takes every one of them
+        # the acquisition takes every one of them, and so do the labels
         shot = acquire(made, 5, scan)
-        moving = [name for name, off in of_the_labels.items() if getattr(scan, name) != off]
-        if moving:
-            with pytest.raises(
-                NotImplementedError,
-                match=rf"take a shot with {moving[0]} = 0(\.0)? only, and this shot",
-            ):
-                lb.labels(made, shot)
-            refused.append(moving)
-            continue
         found = lb.labels(made, shot)
-        taken += 1
         names = names or list(found)
         assert list(found) == names and set(lb.POLICIES) <= set(found)
         assert all(label.shape == shot_shape(device) for label in found.values())
         # the wide vessel is drawn in every one of them
         assert found["visible_superficial"].sum() > 300 and found["policy_large"].any()
-    # all but the scans with motion or a blink: each of the two settings alone, the
-    # nominal scan and the three scans as they were drawn, one of them with both
-    assert taken == len(scans) - len(refused) and taken > 12
-    assert refused == [
-        ["blinks"],
-        ["motion"],
-        ["motion"],
-        ["motion"],
-        ["motion"],
-        ["motion", "blinks"],
-    ]
+        # and what moved is in the labels as it is in the record
+        record = shot.record
+        for label, entry in (("displacement_um", "displacement_um"), ("blink", "blink")):
+            assert np.array_equal(found[label], record[entry]), label
+        displaced += bool(record["displacement_um"].any())
+        with_a_blink += bool(record["blink"].any())
+        assert bool(record["blink"].any()) == (scan.blinks > 0)
+    assert len(scans) == 19 and displaced >= 10 and with_a_blink >= 1
+    assert not lb.labels(made, acquire(made, 5, scans[1]))["displacement_um"].any()
 
 
 @pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
@@ -2652,7 +2637,7 @@ def test_every_preset_has_the_slabs_of_the_policies() -> None:
     # and the dictionary of the labels names a label by its slab: every name that a
     # slab of a preset gives is a word of its own
     patterns = [pattern for pattern in lb.LABELS if "<slab>" in pattern]
-    assert len(patterns) == 6
+    assert len(patterns) == 9
     for device in PRESETS.values():
         names = [
             pattern.replace("<slab>", slab) for pattern in patterns for slab in device.slabs
@@ -2663,8 +2648,8 @@ def test_every_preset_has_the_slabs_of_the_policies() -> None:
 def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() -> None:
     """As a picture is: a process that has loaded the modules of a picture and of the
     labels, every one of the two lists, and has made the labels of a shot with static
-    noise and tails, has loaded the exchange format beside them and nothing else of
-    the package."""
+    noise, tails, displaced B-scans and a blink, has loaded the exchange format beside
+    them and nothing else of the package."""
     of_both = (*OF_A_PICTURE, *OF_THE_LABELS)
     script = "\n".join(
         [
@@ -2687,11 +2672,13 @@ def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() ->
             "meta['avascular_zone'] = {'outline_mm': None}",
             "flat = surfaces.flat(dict(scene.FLAT_DEPTHS_UM))",
             "made = scene.build_scene(nodes, segments, meta, flat, device)",
-            "without_motion = randomise.Acquisition(motion=0.0)",
-            "shot = acquire.acquire(made, 7, without_motion)",
+            "with_motion = randomise.Acquisition(motion=3.0, blinks=1)",
+            "shot = acquire.acquire(made, 7, with_motion)",
             "noisy = (shot.images['deep'] > 0).mean() > 0.5",
             "assert noisy and shot.record['replica']['deep'].any()",
+            "assert (shot.record['displacement_um'] > 0).any()",
             "found = labels.labels(made, shot)",
+            "assert found['blink'].any() and (found['displacement_um'] > 0).any()",
             "assert found['policy_large'].sum() > 50 and found['visible_all'].sum() > 50",
             "assert not found['zone_superficial'].any()",
             "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",
@@ -2746,7 +2733,7 @@ def test_the_data_dictionary_of_a_data_set_describes_every_label_of_a_shot() -> 
 
     assert list(device.slabs) == ["superficial", "deep", "all", "retina"]
     on_picture = [name for name in found if not name.endswith("_fine")]
-    assert sorted(on_picture) == sorted(described) and len(on_picture) == len(described) == 41
+    assert sorted(on_picture) == sorted(described) and len(on_picture) == len(described) == 59
     for name, entry in described.items():
         assert found[name].dtype.name == entry["dtype"], name
         assert ds._stored_as(entry) == (
@@ -2763,30 +2750,23 @@ def test_the_data_dictionary_of_a_data_set_describes_every_label_of_a_shot() -> 
     assert of_others["policy_thin"] == of_others["mine"] != lb.LABELS["policy_thin"]
     assert of_others["mine"]["definition"] == lb.LABELS["<policy>"]["definition"]
     # a slab that is not rendered has no label: the dictionary of such a scan is shorter
-    assert len(ds._labels_described(["superficial"], {})) == 41 - 5 - 3 * 6
+    assert len(ds._labels_described(["superficial"], {})) == 59 - 5 - 3 * 9
 
 
-def test_a_data_set_holds_no_scan_that_the_labels_refuse() -> None:
-    """The acquisition has a step for every setting of a scan and the labels do not.
-    While the labels have none for a setting, a data set renders every scan with that
-    setting at the value at which its step does nothing. The settings are those that
-    the labels refuse, each at the value that their table gives, and no other: a scan
-    that the randomiser draws with its motion is taken by the acquisition as it is
-    drawn and its shot is refused by the labels, and both take it as a data set
-    renders it, with every other setting as it was drawn. When the labels refuse no
-    setting, nothing is left of this rule: it is taken out of the data set, and this
-    test with it; the column of the settings that were not rendered stays, and is
-    empty."""
-    of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
+def test_a_data_set_renders_every_scan_as_the_randomiser_draws_it() -> None:
+    """The acquisition has a step for every setting of a scan, and the labels follow
+    every one. So a data set leaves no setting out of a scan: it has no table of
+    settings to put at the value at which a step does nothing, and reads none from
+    the labels. A scan that the randomiser draws with its motion, and one that it
+    draws with a blink, is taken by the acquisition and by the labels as it is drawn.
+    The entry of a run and the column of a row that name the settings which were not
+    rendered are parts of the format of a data set: they stay, and are empty."""
+    assert not hasattr(lb, "_WITHOUT_A_STEP")
+    assert not hasattr(ds, "_settings_without_a_step")
+    assert "not_rendered" not in {field.name for field in dataclasses.fields(ds._Run)}
+    columns = [column.name for column in ds.TABLES["scans.parquet"][1]]
+    assert "settings_not_rendered" in columns
 
-    off = ds._settings_without_a_step()
-
-    assert off == of_the_labels and list(off) == sorted(off)
-    assert off, (
-        "The labels refuse no setting of a scan any more: the rule by which "
-        "octa/dataset.py renders a scan without the settings that have no step is to "
-        "be taken out."
-    )
     device = small_pattern("angiovue_3mm")
     tables = network(
         [
@@ -2798,17 +2778,11 @@ def test_a_data_set_holds_no_scan_that_the_labels_refuse() -> None:
     with_a_blink = next(
         scan for scan in (draw(device, seed) for seed in range(200)) if scan.blinks
     )
-    settings = [field.name for field in dataclasses.fields(Acquisition)]
     for scan in (draw(device, 0), with_a_blink):
         assert scan.motion > 0
         as_drawn = acquire(made, 3, scan)
         assert as_drawn.record["acquisition"] == dataclasses.asdict(scan)
-        with pytest.raises(NotImplementedError, match="The labels have no step for"):
-            lb.labels(made, as_drawn, policies=False)
-        rendered = dataclasses.replace(scan, **off)
-        found = lb.labels(made, acquire(made, 3, rendered), policies=False)
+        found = lb.labels(made, as_drawn, policies=False)
         assert found["visible_superficial"].sum() > 300
-        assert all(getattr(rendered, name) == value for name, value in off.items())
-        kept = [name for name in settings if name not in off]
-        assert len(kept) == len(settings) - len(off)
-        assert all(getattr(rendered, name) == getattr(scan, name) for name in kept)
+        assert found["blink"].any() == (scan.blinks > 0)
+        assert np.array_equal(found["displacement_um"], as_drawn.record["displacement_um"])

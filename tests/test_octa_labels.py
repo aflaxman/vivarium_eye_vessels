@@ -1,5 +1,6 @@
-"""The labels of the OCTA instrument: what is refused, the labels that are geometry, what
-a grader of the picture would draw, and the policies of the public label sets.
+"""The labels of the OCTA instrument: what is refused, the labels that are geometry, how
+much of them a scan can show, the policies of the public label sets, and how every label
+follows the scan through displaced B-scans, strips, dark lines, blinks and shadows.
 
 A label is drawn from the network and never detected in the picture. So what a label
 has to be is worked out here a second time from the tables of the network, with code of
@@ -7,9 +8,10 @@ the tests' own: the lumen of a slab from the cells of the scene, a calibre and a
 from the distance of every pixel to every piece, the inside of an outline by counting
 crossings, the reach of a slab from the depth and the radius of a piece. Where a label
 is a line, it is held by what a line is: thinned to one pixel, in one part, on the axes
-of its pieces and as long as the measures count it. What a grader would draw is held
+of its pieces and as long as the measures count it. What a scan can show is held
 against the pictures themselves: the picture of a scan without speckle, read at half
-the height of its ridges, and the mean of the pictures of sixteen scans with speckle.
+the height of its ridges, the mean of the pictures of sixteen scans with speckle, and,
+on cached networks, the pixels that stand above the noise in half of twenty scans.
 
 A policy is a record of words and numbers, and the code that draws reads nothing else
 of it. Whoever sets the numbers of a rule will give the policies other start values, so
@@ -25,25 +27,43 @@ capillary, and a tree that forks, on which a whole drawn vessel has to be found 
 chain between forks. They test that the code draws what a record says. They cannot test
 a number of a policy: none of them is an eye.
 
-The shots of these tests are of the scan with speckle and nothing else (``CORE``) or of
-the scan that shows the noise-free signal (``QUIET``), in which the level that hides a
-vessel is the black of the display. A scan with static noise or tails asks two things
-of the composition of a picture, the level of the static noise at a place and the
-weight of a tail: what the labels ask, and what they make of the answers, is held here
-against a stand-in in the place of the composition, whose answers are planted. That
-the answers of the composition itself are those of the pictures is held where the
-parts of the instrument are held against each other (``tests/test_octa_package.py``).
-The chain has the motion of a scan and the labels do not follow it yet: a shot whose
-record says that its scan had some is made by hand here, to show that it is refused.
+Many shots of these tests are of the scan with speckle and nothing else (``CORE``) or
+of the scan that shows the noise-free signal (``QUIET``), in which the level that hides
+a vessel is the black of the display. A scan with static noise or tails asks three
+things of the composition of a picture, the level of the static noise at a place, the
+weight of a tail and what the reflectance leaves of the flow: what the labels ask, and
+what they make of the answers, is held here against a stand-in in the place of the
+composition, whose answers are planted. That the answers of the composition itself are
+those of the pictures is held where the parts of the instrument are held against each
+other (``tests/test_octa_package.py``).
 
-Nothing is downloaded, and the one file that is read is the source of the module.
+A label lies where the picture has what it marks, also where the eye moved. That is
+held with motion of the tests' own, a plan whose arrays are what its events say, put in
+the place of the plan that is drawn: every label is laid over the noise-free picture at
+shifts of up to six pixels, in the parts of the picture that were displaced and in the
+others, and has to fit best within a fifth of a pixel of where it lies; a label that is
+a function of the place is the label of the scan without motion read through the shifts
+of the record, fine pixel by fine pixel; and what the displaced A-scans read is the
+whole fine grid laid under the beam and read there. With the motion that is drawn, the
+lines of a picture that differ from the scan without motion are those that the labels
+of the record mark. A reflectance of the tests' own, in the place of the one that is
+drawn, puts a shadow where a test wants it.
+
+Nothing is downloaded. Three tests read a cached network and are skipped without it,
+one runs a process of its own to time the labels, and the one file that is read
+besides is the source of the module.
 """
 
 import ast
 import dataclasses
+import hashlib
 import inspect
 import math
+import os
+import subprocess
+import sys
 import types
+import warnings
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import Any
@@ -64,6 +84,8 @@ from octa_helpers import (
     VEIN,
     Tables,
     arrays_of,
+    cached,
+    digest,
     digests,
     fingerprint,
     forked_tree,
@@ -77,9 +99,19 @@ from octa_helpers import (
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
+from vivarium_eye_vessels.octa import compose
 from vivarium_eye_vessels.octa import labels as lb
-from vivarium_eye_vessels.octa import raster
-from vivarium_eye_vessels.octa.acquire import Shot, acquire, grey_levels
+from vivarium_eye_vessels.octa import motion, raster
+from vivarium_eye_vessels.octa.acquire import (
+    FAST_AXES,
+    Shot,
+    acquire,
+    beam_sigmas_px,
+    cell_under_beam,
+    grey_levels,
+    looks_seen,
+    processed,
+)
 from vivarium_eye_vessels.octa.labels import (
     CALIBRATIONS,
     LABELS,
@@ -88,8 +120,9 @@ from vivarium_eye_vessels.octa.labels import (
     Policy,
     labels,
 )
+from vivarium_eye_vessels.octa.motion import Plan
 from vivarium_eye_vessels.octa.presets import Preset, preset
-from vivarium_eye_vessels.octa.randomise import QUIET
+from vivarium_eye_vessels.octa.randomise import QUIET, Acquisition
 from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
 from vivarium_eye_vessels.octa.surfaces import SURFACES, Surfaces, from_layer_grid
 from vivarium_eye_vessels.retina import interchange
@@ -101,6 +134,20 @@ A_SCANS_BEYOND = 8
 CELL_UM = 5.0
 # The numbers of a policy, each of which has its evidence.
 NUMBERS_OF_A_POLICY = ("lumen_um", "level", "ring_um", "stroke", "expected_level", "grey")
+# The labels that say where a scan left its marks, each with the entry of the record of
+# a shot that it is the map of: three masks for every slab of which the shot has a
+# picture, and six maps of the whole scan.
+OF_THE_RECORD = {
+    "replica_<slab>": "replica",
+    "replica_left_<slab>": "replica_left",
+    "removed_flow_<slab>": "removed_flow",
+    "bright_lines": "rise",
+    "dark_lines": "line_gain",
+    "blink": "blink",
+    "displacement_um": "displacement_um",
+    "doubling_um": "doubling_um",
+    "reflectance_log10": "reflectance_log10",
+}
 
 
 @pytest.fixture(autouse=True)
@@ -426,7 +473,9 @@ def test_the_dictionary_says_what_each_label_is() -> None:
         "visible_kind_<slab>",
         "zone_visible_<slab>",
     ]
-    assert list(LABELS)[14:] == ["<policy>", *POLICIES]
+    # then the labels that are maps of the record of a shot, and those of the policies
+    assert list(LABELS)[14:23] == list(OF_THE_RECORD)
+    assert list(LABELS)[23:] == ["<policy>", *POLICIES]
     types = {name: entry["dtype"] for name, entry in LABELS.items()}
     assert {name for name, dtype in types.items() if dtype == "uint8"} == {
         "centreline_kind",
@@ -435,16 +484,39 @@ def test_the_dictionary_says_what_each_label_is() -> None:
     assert types["calibre"] == types["centreline_<slab>"] == "float32"
     assert LABELS["calibre"]["unit"] == LABELS["centreline_<slab>"]["unit"] == "um"
     # a line, a stroke, a kind and a label of a policy are drawn for the pixels of the
-    # picture: they have no form on the fine grid
+    # picture, and a map of the record has a value for every A-scan: they have no form
+    # on the fine grid
     without_fine = {name for name, entry in LABELS.items() if entry["fine"] == "no"}
     assert without_fine == {
         "calibre",
         "centreline_<slab>",
         "centreline_kind",
         "visible_kind_<slab>",
+        *OF_THE_RECORD,
         "<policy>",
         *POLICIES,
     }
+    for name in OF_THE_RECORD:
+        assert "record of the shot" in LABELS[name]["definition"], name
+    of_a_picture = {name for name in LABELS if "picture" in LABELS[name]["slabs"]}
+    assert of_a_picture == {"replica_<slab>", "replica_left_<slab>", "removed_flow_<slab>"}
+    # what a scan can show is said by what it holds, and no label but those of the
+    # policies is said to be what a grader draws
+    for name in ("visible_<slab>", "zone_visible_<slab>"):
+        told = LABELS[name]["definition"]
+        assert "the most that the scan can show" in told and "grader" in told, name
+        assert "not what a grader draws" in told or "not the outline that a grader" in told
+    assert LABELS["visible_<slab>"]["definition"].startswith(
+        "The vessels of the slab whose ridge is expected to stand above the level that "
+        "hides a vessel in this scan, each as wide as its expected cross-section is at "
+        "half height"
+    )
+    assert "the labels that imitate a grader are those of the policies" in (
+        LABELS["visible_<slab>"]["definition"]
+    )
+    assert LABELS["visible_kind_<slab>"]["definition"].startswith(
+        "The kind of the vessel at every pixel of visible_<slab>"
+    )
     for name, record in POLICIES.items():
         assert LABELS[name]["dtype"] == "bool" and LABELS[name]["slabs"].startswith(
             record.slab
@@ -461,7 +533,7 @@ def test_the_labels_of_a_shot_are_those_of_its_pictures(
     others, and a label that belongs to no slab is the same whatever slabs are asked
     for."""
     by_slab = [name for name in labels_of_eye if name.endswith(("_deep", "_deep_fine"))]
-    assert len(by_slab) == 11
+    assert len(by_slab) == 14
 
     one = acquire(scene_of_eye, 1, CORE, ["deep"])
     of_one = labels(scene_of_eye, one, fine=True)
@@ -476,6 +548,10 @@ def test_the_labels_of_a_shot_are_those_of_its_pictures(
     # a slab of the preset of which the shot has no picture can be asked for all the same
     both = labels(scene_of_eye, one, ["deep", "superficial", "deep"], policies=False)
     assert np.array_equal(both["visible_superficial"], labels_of_eye["visible_superficial"])
+    # but for the masks of where a tail acted, which are events of the scan and are
+    # made with the picture of a slab
+    of_tails = [name for name in both if name.startswith(("replica", "removed_flow"))]
+    assert of_tails == ["replica_deep", "replica_left_deep", "removed_flow_deep"]
     assert [name for name in both if name.startswith("lumen_")][:2] == [
         "lumen_deep",
         "lumen_superficial",
@@ -609,25 +685,80 @@ def test_a_slab_that_the_preset_does_not_have_is_refused(
             labels(scene_of_eye, shot_of_eye, no_list)
 
 
-@pytest.mark.parametrize(
-    "setting, value, step",
-    [
-        ("motion", 1.0, "the displacement of a B-scan"),
-        ("blinks", 1, "the band of a blink"),
-    ],
-)
-def test_a_shot_with_a_setting_whose_step_the_labels_do_not_have_is_refused(
-    scene_of_eye: Scene, shot_of_eye: Shot, setting: str, value: float, step: str
+def with_record(shot: Shot, **entries: Any) -> Shot:
+    """A shot whose record holds other entries; the pictures are those of the shot."""
+    return dataclasses.replace(shot, record={**shot.record, **entries})
+
+
+def test_a_record_that_does_not_say_what_happened_in_its_scan_is_refused(
+    scene_of_eye: Scene, shot_of_eye: Shot, labels_of_eye: dict[str, np.ndarray]
 ) -> None:
-    """The chain takes a scan with motion, and the labels do not follow one yet. They
-    have their own list of what they cannot follow: a label that lay beside a displaced
-    B-scan, or in the band of a blink, would be wrong without a word."""
-    assert getattr(CORE, setting) == 0
-    with pytest.raises(
-        NotImplementedError, match=f"no step for {step}.*{setting} = {value!r}"
-    ):
-        labels(scene_of_eye, with_settings(shot_of_eye, **{setting: value}))
-    assert set(lb._WITHOUT_A_STEP) == {"motion", "blinks"}
+    """The labels follow a scan by the record of its shot: the shift of every A-scan of
+    every volume, the dark lines and the blinks of its lists, and its maps. A record
+    that lacks one of them, or whose lists and maps say two things, is refused by what
+    it lacks, before a label is made: a label that lay beside a displaced B-scan, or
+    in the band of a blink, would be wrong without a word."""
+    record = shot_of_eye.record
+    first, second = record["volumes"]
+    shift = first["shift_px"]
+    assert shift.shape == (100, 100, 2) and shift.dtype == np.int64 and not shift.any()
+    too_far = shift.copy()
+    too_far[40, 7] = (0, -33)
+    a_dark_line = {"line": 30, "kind": "dark", "gain": 0.5, "width": 1}
+    in_a_band = record["blink"].copy()
+    in_a_band[60:64] = True
+    without_a_map = {key: value for key, value in record.items() if key != "doubling_um"}
+    refused = {
+        "'volumes' are not the 2 of the preset 'angiovue_3mm'": {"volumes": [first]},
+        "volume 1 lacks its shifts, its events or its blinks .KeyError: 'shift_px'": {
+            "volumes": [first, {key: second[key] for key in ("events", "blinks")}]
+        },
+        "volume 0 lacks its shifts, its events or its blinks .KeyError: 'width'": {
+            "volumes": [{**first, "events": [{"line": 30, "gain": 0.5}]}, second]
+        },
+        "'shift_px' of volume 0 is not whole fine pixels.*the type float64": {
+            "volumes": [{**first, "shift_px": shift.astype(np.float64)}, second]
+        },
+        r"'shift_px' of volume 1 is not whole.*the shape \(100, 50, 2\)": {
+            "volumes": [first, {**second, "shift_px": shift[:, :50]}]
+        },
+        "'shift_px' of volume 0 has a shift of 33 fine pixels.*ends 32 fine pixels": {
+            "volumes": [{**first, "shift_px": too_far}, second]
+        },
+        "lists .'events' and 'blinks' of every volume. are not those of its maps": {
+            "volumes": [{**first, "events": [a_dark_line]}, second]
+        },
+        "lists.*are not those of its maps .'line_gain', 'blink'.": {"blink": in_a_band},
+        "its 'line_gain' is no map of the A-scans, of the shape .100, 100.": {
+            "line_gain": record["line_gain"][:50]
+        },
+        "its 'reflectance_log10' is no map of the A-scans": {"reflectance_log10": 0.0},
+        "it has no masks 'replica' by slab": {"replica": None},
+        "'removed_flow' of the slab 'deep' is no mask of the A-scans": {
+            "removed_flow": {**record["removed_flow"], "deep": record["rise"]}
+        },
+    }
+    made = []
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(lb, "_drawn_on", lambda *asked: made.append(asked))
+        for what, entries in refused.items():
+            with pytest.raises(
+                ValueError, match=f"does not say what happened in its scan.*{what}"
+            ):
+                labels(scene_of_eye, with_record(shot_of_eye, **entries))
+        with pytest.raises(ValueError, match="it has no 'doubling_um'"):
+            labels(scene_of_eye, dataclasses.replace(shot_of_eye, record=without_a_map))
+    assert not made
+    # the two say one thing where the line of the list is in the map
+    dimmed = record["line_gain"].copy()
+    dimmed[30] = 0.75
+    said = {"volumes": [{**first, "events": [a_dark_line]}, second], "line_gain": dimmed}
+    assert labels(scene_of_eye, with_record(shot_of_eye, **said))["dark_lines"][30, 5] == 0.75
+    # what happened is asked of the record and not of the settings: a scan that was set
+    # to move and in which nothing moved has the labels of the scan without motion
+    set_to_move = labels(scene_of_eye, with_settings(shot_of_eye, motion=1.0, blinks=1))
+    for name, array in set_to_move.items():
+        assert np.array_equal(array, labels_of_eye[name]), name
 
 
 def test_a_filter_that_an_acquisition_does_not_take_is_refused(eye: Tables) -> None:
@@ -708,7 +839,7 @@ def test_a_network_without_a_version_has_no_policy_labels(eye: Tables) -> None:
     with pytest.raises(ValueError, match="No policy label"):
         labels(made, shot, policies={"large": POLICIES["policy_large"]})
     without = labels(made, shot, policies=False)
-    assert list(without) == list(labels(made, shot, policies={})) and len(without) == 30
+    assert list(without) == list(labels(made, shot, policies={})) and len(without) == 45
     # the network is the little eye: but for the labels of the policies it has its labels
     of_eye = labels(build_scene(*eye, FLAT, small()), shot, policies=False)
     assert list(without) == list(of_eye)
@@ -1597,10 +1728,11 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
     """What the labels ask of the composition of a picture, and what they make of its
     answers, held against a stand-in that has the signatures of the composition and
     answers of the test's own: the level of the static noise at every A-scan, below
-    which no vessel is drawn, and the weight of a tail, with which the removal of
+    which no vessel is drawn, the weight of a tail, with which the removal of
     projections takes a vessel that lies under another out of the label of the deep
-    slab. The record of the shot is that of a quiet scan with the two settings written
-    into it, so that nothing but the planted answers differs."""
+    slab, and what the reflectance of the scan leaves of the flow, without which no
+    vessel is drawn either. The record of the shot is that of a quiet scan with the
+    two settings written into it, so that nothing but the planted answers differs."""
     device = small()
     tables = network(
         [
@@ -1615,6 +1747,7 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
     without = labels(made, shot, policies=False)
     top = np.arange(device.a_scans)[:, None] < device.a_scans // 2
     left = np.arange(device.a_scans)[None, :] < device.a_scans // 2
+    in_a_corner = ~top & (np.arange(device.a_scans)[None, :] >= 80)
     for name, rows in (("visible_superficial", (30, 85)), ("visible_deep", (30, 70))):
         assert all(without[name][row - 1 : row + 1].any(axis=0).all() for row in rows), name
 
@@ -1645,8 +1778,14 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
         asked.append(("tail_weights", scene, slab, shifts))
         return np.where(left, 4.0, 0.5) * np.ones(shape)
 
+    def flow_factor(
+        log10_reflectance: np.ndarray, signal: float, flow_coupling: float
+    ) -> np.ndarray:
+        asked.append(("flow_factor", log10_reflectance, signal, flow_coupling))
+        return np.where(in_a_corner, 0.0, 1.0)
+
     stand_in = types.ModuleType("vivarium_eye_vessels.octa.compose")
-    for function in (noise_gain, static_noise, tail_weights):
+    for function in (noise_gain, static_noise, tail_weights, flow_factor):
         setattr(stand_in, function.__name__, function)
         # each stands for the function of that name, argument by argument
         of_the_composition = inspect.signature(getattr(lb.compose, function.__name__))
@@ -1673,9 +1812,20 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
     # ridge, and where it does not, the label is that of the scan without noise
     drawn = found["visible_superficial"]
     assert not drawn[:50].any() and np.array_equal(
-        drawn[50:], without["visible_superficial"][50:]
+        drawn[50:, :76], without["visible_superficial"][50:, :76]
     )
     assert not found["visible_kind_superficial"][:50].any()
+
+    # what the reflectance leaves of the flow: asked once, for the reflectance of the
+    # record, the level of the scan and the coupling of the device. Where nothing is
+    # left no vessel is drawn, in either slab, as far as the smoothing of the picture
+    # does not reach from where the flow is whole
+    (of_flow,) = [call for call in asked if call[0] == "flow_factor"]
+    assert of_flow[1] is shot.record["reflectance_log10"]
+    assert of_flow[2:] == (0.0, device.flow_coupling)
+    for name in ("visible_superficial", "visible_deep"):
+        assert without[name][50:, 84:].sum() > 30, name
+        assert not found[name][50:, 84:].any(), name
 
     # the weight of a tail: asked for the slab from which projections are removed, for
     # a scan whose B-scans are not displaced
@@ -1685,11 +1835,1206 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
     # tail is heavy, and is drawn where it is light; the one that lies alone is drawn
     deep = found["visible_deep"]
     assert not deep[25:35, :48].any() and deep[29:31, 52:].any(axis=0).all()
-    assert np.array_equal(deep[50:], without["visible_deep"][50:])
-    assert np.array_equal(deep[:, 52:], without["visible_deep"][:, 52:])
+    assert np.array_equal(deep[50:, :76], without["visible_deep"][50:, :76])
+    assert np.array_equal(deep[:50, 52:], without["visible_deep"][:50, 52:])
     # nothing of this changes a label that is geometry
     for name in ("lumen_deep", "centreline_deep", "zone_deep", "calibre"):
         assert np.array_equal(found[name], without[name]), name
+
+
+# ----------------------------------------------------------------------------
+# through the scan: motion and reflectance of the tests' own
+# ----------------------------------------------------------------------------
+def event(
+    line: int, step_um: tuple[float, float] = (0.0, 0.0), hold: int = 1, **its_line: Any
+) -> dict[str, Any]:
+    """An event as the plan of the motion lists it: from the B-scan ``line`` on the eye
+    is displaced by a step (um along x, along y) for ``hold`` B-scans. It has no line
+    of its own unless ``kind`` ("bright" or "dark"), ``strength``, ``gain`` and
+    ``width`` give it one."""
+    return {
+        "line": line,
+        "kind": "none",
+        "strength": 0.0,
+        "gain": 1.0,
+        "width": 0,
+        "step_um": step_um,
+        "hold": hold,
+        **its_line,
+    }
+
+
+def planted(
+    lines: int = 100,
+    events: Sequence[dict[str, Any]] = (),
+    blinks: Sequence[dict[str, int]] = (),
+) -> Plan:
+    """A plan of the tests' own for one volume of so many B-scans. Its arrays are what
+    its events and its blinks say, laid as the plan that is drawn lays them: the steps
+    of events that share a B-scan add, the gains of their dark lines multiply, and a
+    bright line has the strength of the strongest. A blink is given by its first
+    B-scan (``line``) and by the B-scans that it takes (``lines``). Without events and
+    blinks nothing happens in the volume."""
+    offset, bright, gain = np.zeros((lines, 2)), np.zeros(lines), np.ones(lines)
+    for one in events:
+        offset[one["line"] : one["line"] + one["hold"]] += one["step_um"]
+        covered = slice(one["line"], one["line"] + one["width"])
+        bright[covered] = np.maximum(bright[covered], one["strength"])
+        gain[covered] *= one["gain"]
+    blink = np.zeros(lines, dtype=bool)
+    for band in blinks:
+        blink[band["line"] : band["line"] + band["lines"]] = True
+    return Plan(offset, bright, gain, np.zeros(lines), blink, tuple(events), tuple(blinks))
+
+
+def strip(axis: int, line: int, step_um: tuple[float, float], hold: int) -> dict[str, Any]:
+    """A strip of the merged picture as the plan of the motion lists it: so many rows
+    (axis 0) or columns (axis 1) from a first one, displaced by a step in um."""
+    return {"axis": axis, "line": line, "step_um": step_um, "hold": hold}
+
+
+def scan_with(
+    made: Scene,
+    seed: int,
+    scan: Acquisition,
+    plans: Sequence[Plan] | None = None,
+    strips: Sequence[dict[str, Any]] = (),
+    slabs: Sequence[str] | None = None,
+    reflectance: np.ndarray | None = None,
+) -> Shot:
+    """One scan of a scene with what a test plants in it: a plan for each volume in the
+    place of the plan that is drawn, with strips in the place of those that are drawn,
+    and a reflectance, its logarithm (base 10) at every A-scan, in the place of the
+    one that is drawn. Everything else of the scan is that of its seed and its
+    settings, and what is not given is drawn."""
+    with pytest.MonkeyPatch.context() as patch:
+        if plans is not None:
+            assert len(plans) == made.preset.volumes
+            patch.setattr(
+                motion, "plan", lambda device, seed, volume, amount, blinks: plans[volume]
+            )
+            patch.setattr(motion, "strips_drawn", lambda device, seed, amount: tuple(strips))
+        if reflectance is not None:
+            nothing = np.zeros(reflectance.shape)
+            parts = {"signal": nothing, "vignette": nothing, "tilt": nothing}
+            patch.setattr(
+                compose,
+                "reflectance",
+                lambda shape, acquisition, seed: (
+                    reflectance.astype(np.float64),
+                    {**parts, "floaters": reflectance.astype(np.float64)},
+                ),
+            )
+        return acquire(made, seed, scan, slabs)
+
+
+def marked_by_the_record(found: dict[str, np.ndarray]) -> np.ndarray:
+    """The pixels at which the labels of a shot say that the movement of the eye or a
+    blink acted: on a bright or a dark line, in the band of a blink, or where an
+    A-scan read beside its own place."""
+    return (
+        (found["bright_lines"] > 0)
+        | (found["dark_lines"] != 1)
+        | found["blink"]
+        | (found["displacement_um"] > 0)
+    )
+
+
+def read_alike(record: dict[str, Any]) -> dict[str, np.ndarray]:
+    """The A-scans of a shot by how its volumes read them: "in place" where no volume
+    was displaced, "displaced" where every volume read with one shift that is not
+    zero, as a device with one volume reads a displaced B-scan and one with two a
+    strip, and "doubled" where two volumes read with two shifts."""
+    shifts = [volume["shift_px"] for volume in record["volumes"]]
+    in_place = ~np.logical_or.reduce([(shift != 0).any(axis=-1) for shift in shifts])
+    alike = np.logical_and.reduce([(shift == shifts[0]).all(axis=-1) for shift in shifts])
+    return {"in place": in_place, "displaced": alike & ~in_place, "doubled": ~alike}
+
+
+def read_through(fine_map: np.ndarray, shift: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """A map of the fine pixels of a field as the A-scans of one volume read it, by the
+    one convention of the chain: an A-scan with the shift (sx, sy) reads sx fine
+    columns to the right of its own place and sy fine rows above it, and so does each
+    of its sixteen fine pixels. Also the fine pixels that read inside the field; the
+    others read the margin of the scene, which a label does not hold."""
+    side = fine_map.shape[0]
+    rows, columns = np.indices((side, side))
+    of_a_scan = np.ones((FINE_PER_A_SCAN, FINE_PER_A_SCAN), dtype=np.int64)
+    at_row = rows - np.kron(shift[..., 1], of_a_scan)
+    at_column = columns + np.kron(shift[..., 0], of_a_scan)
+    inside = (at_row >= 0) & (at_row < side) & (at_column >= 0) & (at_column < side)
+    return fine_map[np.clip(at_row, 0, side - 1), np.clip(at_column, 0, side - 1)], inside
+
+
+# How far a label is laid from a picture, to every side, when the two are held against
+# each other, in pixels.
+LAID_UP_TO_PX = 6
+
+
+def standard(values: np.ndarray) -> np.ndarray:
+    """Numbers less their mean, over their standard deviation; zeros where they are
+    one number."""
+    values = values.astype(np.float64)
+    spread = float(values.std())
+    return (values - values.mean()) / spread if spread > 0 else np.zeros(values.shape)
+
+
+def away_from_the_picture(
+    picture: np.ndarray, label: np.ndarray, where: np.ndarray
+) -> tuple[float, float]:
+    """How far a label lies from a picture in the pixels ``where``, in pixels, and how
+    well the two fit there.
+
+    The label is laid over the picture at every shift of up to six pixels along the
+    rows and along the columns, and at each the two are correlated over the pixels
+    given, those within six pixels of an edge left out. The place of the largest
+    correlation is refined by a parabola through its two neighbours along each axis.
+    A label that lies on the picture has it at no shift at all: returned are the
+    distance of that place from there and the correlation at it."""
+    reach = LAID_UP_TO_PX
+    inner = np.zeros(picture.shape, dtype=bool)
+    inner[reach:-reach, reach:-reach] = True
+    rows, columns = np.nonzero(where & inner)
+    assert len(rows) > 1000
+    of_picture = standard(picture[rows, columns])
+    fit = np.zeros((2 * reach + 1, 2 * reach + 1))
+    for down in range(-reach, reach + 1):
+        for right in range(-reach, reach + 1):
+            laid = standard(label[rows + down, columns + right])
+            fit[down + reach, right + reach] = float((of_picture * laid).mean())
+    best = np.unravel_index(int(np.argmax(fit)), fit.shape)
+    place = []
+    for index, line in ((best[0], fit[:, best[1]]), (best[1], fit[best[0], :])):
+        refined = 0.0
+        if 0 < index < 2 * reach:
+            before, at, after = (float(value) for value in line[index - 1 : index + 2])
+            bend = before - 2.0 * at + after
+            refined = 0.5 * (before - after) / bend if bend != 0 else 0.0
+        place.append(index - reach + refined)
+    return math.hypot(*place), float(fit[best])
+
+
+def held_against_a_picture(
+    found: dict[str, np.ndarray], slabs: Sequence[str]
+) -> dict[str, tuple[np.ndarray, str]]:
+    """The labels of a call that a picture can be asked about, each as a map of numbers
+    with the slab of its picture: a share and a truth value as they are, and a line or
+    a calibre as the pixels that it marks. A label of no slab is held against the
+    picture of all slabs, and a label that marks nothing is left out, as are the
+    labels that are held another way: a zone, the kind of what a scan can show, the
+    vessels without flow, and the maps of the record."""
+    names = [
+        f"{label}_{slab}" for label in ("lumen", "centreline", "visible") for slab in slabs
+    ]
+    names += ["lumen_artery", "lumen_vein", "lumen_capillary", "calibre", "centreline_kind"]
+    names += [f"bed_{bed}" for bed in range(5)]
+    held = {}
+    for name in [*names, *(name for name in found if name in POLICIES)]:
+        slab = next((slab for slab in slabs if name.endswith(f"_{slab}")), "all")
+        if name in POLICIES:
+            slab = POLICIES[name].slab
+        label = found[name]
+        if label.any():
+            share = label.dtype == np.float32 and name.startswith(("lumen", "bed"))
+            held[name] = (label if share else (label > 0).astype(np.float64), slab)
+    return held
+
+
+# A field of 2 mm in 200 A-scans: 10 um to the A-scan and 2.5 um to the fine pixel.
+TWO_MM = {"field_mm": 2.0, "a_scans": 200, "b_scans": 200, "export_pixels": 200}
+# Five strips of the merged picture, each displaced by 30 um: three runs of rows along
+# x and two runs of columns along y, so that with an event of 30 um in a direction that
+# is none of the axes no A-scan is displaced beyond the reach of a scan.
+FIVE_STRIPS = (
+    strip(0, 23, (30.0, 0.0), 14),
+    strip(0, 93, (-30.0, 0.0), 16),
+    strip(0, 150, (30.0, 0.0), 18),
+    strip(1, 60, (0.0, 30.0), 17),
+    strip(1, 131, (0.0, -30.0), 15),
+)
+
+
+def twenty_events(volume: int) -> list[dict[str, Any]]:
+    """Twenty events of 30 um for one volume of 200 B-scans, each held for three
+    B-scans, ten B-scans apart, in eight directions of which none is an axis. The
+    events of the second volume lie one B-scan further on and begin with another
+    direction."""
+    events = []
+    for number in range(20):
+        angle = math.radians(30.0 + 45.0 * ((number + 3 * volume) % 8))
+        step = (30.0 * math.cos(angle), 30.0 * math.sin(angle))
+        events.append(event(10 * number + 2 + volume, step, 3))
+    return events
+
+
+def field_of_many_directions() -> Tables:
+    """A field of 2 mm in which every label has something to hold against a picture
+    wherever a B-scan is displaced: a superficial and a deep mesh of capillaries, each
+    with a hole about the fovea, of 0.25 and of 0.18 mm, three arteries and three
+    veins of 40 to 60 um in six directions, none of them within half a millimetre of
+    the fovea, a vessel of 12 um whose blood is at rest, and the outline of a zone of
+    0.25 mm."""
+    lines = []
+    for degrees, spacing, lumen_um, depth_um, bed in (
+        (20.0, 0.12, 6.5, 30.0, 1),
+        (110.0, 0.12, 6.5, 30.0, 1),
+        (65.0, 0.15, 6.0, 150.0, 3),
+        (155.0, 0.15, 6.0, 150.0, 3),
+    ):
+        angle = math.radians(degrees)
+        for number in range(-math.ceil(2.0 / spacing), math.ceil(2.0 / spacing)):
+            foot = (number + 0.5) * spacing
+            point = (-foot * math.sin(angle), foot * math.cos(angle))
+            lines.append(vessel(point, degrees, lumen_um, depth_um, bed=bed))
+    wide = [
+        vessel((0.0, 0.62), 8.0, 60.0, 40.0, kind=ARTERY),
+        vessel((-0.66, 0.0), 96.0, 60.0, 40.0, kind=ARTERY),
+        vessel((0.75, 0.0), 50.0, 40.0, 40.0, kind=ARTERY),
+        vessel((0.0, -0.55), -6.0, 60.0, 40.0, kind=VEIN),
+        vessel((-0.95, 0.1), 140.0, 44.0, 40.0, kind=VEIN),
+        vessel((0.7, 0.0), 75.0, 50.0, 40.0, kind=VEIN),
+    ]
+    at_rest = vessel((0.0, 0.75), 32.0, 12.0, 45.0, speed=0.0)
+    nodes, segments, meta = network([*lines, *wide, at_rest], side=2.0)
+    place = nodes[["x", "y"]].to_numpy()
+    middle = (place[segments["a"].to_numpy()] + place[segments["b"].to_numpy()]) / 2.0
+    from_fovea = np.hypot(middle[:, 0], middle[:, 1])
+    bed = segments["bed"].to_numpy()
+    of_a_mesh = (segments["kind"] == CAPILLARY).to_numpy() & segments[
+        "speed"
+    ].isna().to_numpy()
+    in_a_hole = of_a_mesh & (from_fovea < np.where(bed == 1, 0.25, 0.18))
+    around = np.deg2rad(np.arange(0.0, 360.0, 2.0))
+    outline = np.column_stack([0.25 * np.cos(around), 0.25 * np.sin(around)])
+    meta = {**meta, "avascular_zone": {"outline_mm": outline.tolist()}}
+    return nodes, segments[~in_a_hole].reset_index(drop=True), meta
+
+
+@pytest.fixture(scope="module")
+def many_directions() -> Tables:
+    return field_of_many_directions()
+
+
+def zones_keep_to_what_is_free(
+    found: dict[str, np.ndarray], of_still: dict[str, np.ndarray], slabs: Sequence[str]
+) -> None:
+    """A zone is held by what it is made of, to the fine pixel: no pixel of the zone of
+    a slab lies over a quarter of lumen as the scan acquired it, and none of the zone
+    that the scan can show on a vessel that it can show. The zones of the scan without
+    motion do, where the scan displaced the vessels under them."""
+    for slab in slabs:
+        over_lumen = found[f"lumen_{slab}_fine"] >= 0.25
+        shown = found[f"visible_{slab}_fine"]
+        zone, of_picture = found[f"zone_{slab}_fine"], found[f"zone_visible_{slab}_fine"]
+        assert zone.sum() > 20_000 and of_picture.sum() > 20_000, slab
+        assert not (zone & over_lumen).any() and not (of_picture & shown).any(), slab
+        assert (of_still[f"zone_{slab}_fine"] & over_lumen).sum() > 500, slab
+        assert (of_still[f"zone_visible_{slab}_fine"] & shown).sum() > 500, slab
+
+
+def test_the_labels_of_one_volume_lie_on_its_picture_where_b_scans_were_displaced(
+    many_directions: Tables,
+) -> None:
+    """Twenty events of 30 um and five strips of 30 um, planted in a scan of a device
+    with one volume that shows the noise-free signal. Every label that a picture can
+    be asked about lies within a fifth of a pixel of the picture of its slab, in the
+    displaced B-scans and strips and in the others, where the labels of the same scan
+    without motion lie a pixel and more beside the displaced ones. And a label that
+    is a function of the place is, fine pixel by fine pixel, the label of the scan
+    without motion read through the shifts of the record."""
+    device = preset("triton_3mm", **TWO_MM)
+    assert device.volumes == 1
+    made = build_scene(*many_directions, FLAT, device)
+    moved = scan_with(made, 5, QUIET, [planted(200, twenty_events(0))], FIVE_STRIPS)
+    still = scan_with(made, 5, QUIET, [planted(200)])
+    record = moved.record
+    (shift,) = (volume["shift_px"] for volume in record["volumes"])
+    parts = read_alike(record)
+    assert record["limited"] == 0 and not parts["doubled"].any()
+    assert parts["displaced"].sum() > 20_000 and parts["in place"].sum() > 12_000
+    # 30 um are 12 fine pixels, or 3 A-scans: the shifts are whole fine pixels, and
+    # most of them no whole A-scans
+    in_fine_pixels = np.unique(np.abs(shift)).tolist()
+    assert max(in_fine_pixels) == 24 and sum(size % 4 > 0 for size in in_fine_pixels) >= 5
+    assert len(record["volumes"][0]["events"]) == 20 and len(record["strips"]) == 5
+
+    found = labels(made, moved, fine=True)
+    of_still = labels(made, still, fine=True)
+
+    held = held_against_a_picture(found, list(device.slabs))
+    assert len(held) == 21 and set(POLICIES) <= set(held)
+    for name, (label, slab) in held.items():
+        for part in ("displaced", "in place"):
+            away, fit = away_from_the_picture(moved.linear[slab], label, parts[part])
+            assert away <= 0.2 and fit > 0.25, (name, part, away, fit)
+    # a label that does not follow the scan is seen by this
+    not_following = held_against_a_picture(of_still, list(device.slabs))
+    for name in ("lumen_superficial", "centreline_deep", "visible_all", "policy_large"):
+        label, slab = not_following[name]
+        away, _ = away_from_the_picture(moved.linear[slab], label, parts["displaced"])
+        assert away > 1.0, name
+        away, _ = away_from_the_picture(moved.linear[slab], label, parts["in place"])
+        assert away <= 0.2, name
+
+    # fine pixel by fine pixel: the lumen of every slab, kind and bed, the vessels
+    # without flow and the outline of the zone
+    of_a_place = [
+        name
+        for name in found
+        if name.endswith("_fine")
+        and name.startswith(("lumen_", "bed_", "no_flow", "zone_outline"))
+    ]
+    assert len(of_a_place) == 13
+    for name in of_a_place:
+        read, inside = read_through(of_still[name], shift)
+        assert inside.mean() > 0.99 and not inside.all()
+        assert np.array_equal(found[name][inside], read[inside]), name
+        assert not np.array_equal(found[name], of_still[name]) or not found[name].any()
+    for name in ("no_flow_fine", "zone_outline_fine", "bed_3_fine", "lumen_vein_fine"):
+        assert found[name].sum() > 2500, name
+    # and the picture has the mean of the sixteen fine pixels of an A-scan
+    for name in ("lumen_superficial", "lumen_artery", "bed_3", "no_flow"):
+        assert np.abs(found[name] - blocks_of(found[f"{name}_fine"])).max() < 1e-6, name
+    assert np.array_equal(found["zone_outline"], blocks_of(found["zone_outline_fine"]) >= 0.5)
+    # what a scan can show has the kind of a vessel wherever it shows one
+    for slab in device.slabs:
+        assert np.array_equal(found[f"visible_kind_{slab}"] > 0, found[f"visible_{slab}"])
+    zones_keep_to_what_is_free(found, of_still, list(device.slabs))
+
+
+def test_the_labels_of_two_volumes_are_the_mean_of_what_each_read_and_the_lines_of_the_first(
+    many_directions: Tables,
+) -> None:
+    """The same strips, and twenty events of 30 um in each of the two volumes of an
+    AngioVue, whose B-scans cross. A share is the mean of the two maps, each read
+    through the shifts of its volume, fine pixel by fine pixel, and lies on the merged
+    picture: in the strips, which displace both volumes alike, in the A-scans that no
+    volume displaced, and where the two volumes read two places and the picture shows
+    a vessel twice. A line, a stroke and a calibre do not average: they are those of
+    the first volume, the labels of the scan of that volume alone, and lie on its
+    picture."""
+    device = preset("angiovue_3mm", **TWO_MM)
+    assert device.volumes == 2
+    made = build_scene(*many_directions, FLAT, device)
+    plans = [planted(200, twenty_events(volume)) for volume in (0, 1)]
+    moved = scan_with(made, 5, QUIET, plans, FIVE_STRIPS)
+    still = scan_with(made, 5, QUIET, [planted(200), planted(200)])
+    record = moved.record
+    shifts = [volume["shift_px"] for volume in record["volumes"]]
+    parts = read_alike(record)
+    assert record["limited"] == 0
+    assert [int(part.sum()) > 6000 for part in parts.values()] == [True, True, True]
+    assert parts["doubled"].sum() > 18_000
+
+    found = labels(made, moved, fine=True)
+    of_still = labels(made, still, fine=True)
+
+    # fine pixel by fine pixel: the mean of the two volumes
+    of_a_place = [
+        name
+        for name in found
+        if name.endswith("_fine") and name.startswith(("lumen_", "bed_", "no_flow"))
+    ]
+    assert len(of_a_place) == 12
+    for name in of_a_place:
+        (first, inside), (second, also) = (
+            read_through(of_still[name], shift) for shift in shifts
+        )
+        mean = 0.5 * (first.astype(np.float64) + second.astype(np.float64))
+        both = inside & also
+        assert np.abs(found[name][both] - mean[both]).max() < 1e-6, name
+    twice = (found["lumen_superficial_fine"] > 0).sum()
+    assert twice > 1.15 * (of_still["lumen_superficial_fine"] > 0).sum()
+    # the inside of the outline is what one of the two volumes has inside
+    (first, inside), (second, also) = (
+        read_through(of_still["zone_outline_fine"], shift) for shift in shifts
+    )
+    both = inside & also
+    assert np.array_equal(found["zone_outline_fine"][both], (first | second)[both])
+    assert (first ^ second).sum() > 2000
+
+    # on the merged picture: every label in the strips and in place, and where the
+    # picture is doubled those that are means and those of thin vessels, whose two
+    # copies lie apart
+    held = held_against_a_picture(found, list(device.slabs))
+    assert len(held) == 21
+    for name, (label, slab) in held.items():
+        for part, where in parts.items():
+            away, fit = away_from_the_picture(moved.linear[slab], label, where)
+            assert away <= 0.2 and fit > 0.2, (name, part, away, fit)
+    not_following = held_against_a_picture(of_still, list(device.slabs))
+    for name in ("lumen_superficial", "centreline_deep", "visible_all", "policy_large"):
+        label, slab = not_following[name]
+        away, _ = away_from_the_picture(moved.linear[slab], label, parts["displaced"])
+        assert away > 1.0, name
+
+    # the lines, the strokes and the calibre are those of the first volume alone, and
+    # lie on its picture in its displaced B-scans as in the others
+    alone = build_scene(*many_directions, FLAT, preset("angiovue_3mm", **TWO_MM, volumes=1))
+    first_alone = scan_with(alone, 5, QUIET, plans[:1], FIVE_STRIPS)
+    of_first = labels(alone, first_alone)
+    assert np.array_equal(first_alone.record["volumes"][0]["shift_px"], shifts[0])
+    of_the_first = read_alike(first_alone.record)
+    drawn = [name for name in found if name.startswith(("centreline_", "calibre"))]
+    assert len(drawn) == 5
+    for name in [*drawn, "policy_large", "policy_thin"]:
+        assert np.array_equal(found[name], of_first[name]) and found[name].any(), name
+        label, slab = held[name]
+        for part in ("displaced", "in place"):
+            away, fit = away_from_the_picture(
+                first_alone.linear[slab], label, of_the_first[part]
+            )
+            assert away <= 0.2 and fit > 0.25, (name, part, away, fit)
+        label, slab = not_following[name]
+        away, _ = away_from_the_picture(
+            first_alone.linear[slab], label, of_the_first["displaced"]
+        )
+        assert away > 1.0, name
+    # where the two volumes read two places the record says how far apart, and nowhere
+    # else: in a strip they read one place
+    assert np.array_equal(found["doubling_um"] > 0, parts["doubled"])
+    assert found["displacement_um"][parts["displaced"]].min() > 0
+    # row 100 lies in a strip, and column 8 in no event of the second volume
+    assert found["displacement_um"][100, 8] == 30.0 and found["doubling_um"][100, 8] == 0
+    assert found["displacement_um"][100, 4] > 0 < found["doubling_um"][100, 4]
+    for slab in device.slabs:
+        assert np.array_equal(found[f"visible_kind_{slab}"] > 0, found[f"visible_{slab}"])
+    zones_keep_to_what_is_free(found, of_still, list(device.slabs))
+
+
+# ----------------------------------------------------------------------------
+# through the scan: what the displaced A-scans read
+# ----------------------------------------------------------------------------
+def whole_grid_under_the_beam(
+    made: Scene, beam_um: float, volume: int, shift: np.ndarray
+) -> tuple[dict[Any, np.ndarray], dict[Any, np.ndarray], dict[str, np.ndarray]]:
+    """What the A-scans of one volume of a scan read of a scene, worked out the long
+    way: every depth cell of the whole fine grid is laid under the beam, and each fine
+    pixel of the field reads it at the place to which its A-scan is displaced.
+
+    For every slab, and under ("above", slab) for the cells above a slab that does
+    not begin at the inner surface, the largest noise-free signal over the cells that
+    are seen and the looks that are seen in them; and for every slab the largest cover
+    over its cells. The cells of a slab are those of the A-scan where it stands in the
+    picture."""
+    grid, device = made.grid, made.preset
+    across, along = beam_sigmas_px(device, beam_um)
+    sigma = (across, along) if FAST_AXES[volume] == "x" else (along, across)
+    side, margin = FINE_PER_A_SCAN * grid.a_scans, FINE_PER_A_SCAN * A_SCANS_BEYOND
+    of_a_scan = np.ones((FINE_PER_A_SCAN, FINE_PER_A_SCAN), dtype=np.int64)
+    rows, columns = np.indices((side, side))
+    at = (
+        margin + rows - np.kron(shift[..., 1], of_a_scan),
+        margin + columns + np.kron(shift[..., 0], of_a_scan),
+    )
+    runs: dict[Any, tuple[np.ndarray, np.ndarray]] = {}
+    for name, slab in made.slabs.items():
+        runs[name] = (slab.first, slab.end)
+        if device.slabs[name].top[0] != "ILM":
+            runs["above", name] = (np.full(slab.first.shape, grid.k_top), slab.first)
+    signal = {part: np.zeros((side, side), dtype=np.float32) for part in runs}
+    looks = {part: np.zeros((side, side), dtype=np.float32) for part in runs}
+    lumen = {name: np.zeros((side, side), dtype=np.uint8) for name in made.slabs}
+    above = np.zeros((side, side))
+    for k in (grid.k_top + np.flatnonzero(made.occupied)).tolist():
+        cell = made.cell(k)
+        of_cell, under_beam, weighted = (
+            fine_map[at] for fine_map in cell_under_beam(cell, sigma, device.overlap_b)
+        )
+        of_lumen = np.zeros_like(weighted)
+        np.divide(weighted, under_beam, out=of_lumen, where=under_beam > 1e-6)
+        seen = looks_seen(under_beam, of_lumen, above, device.looks_max)
+        above += under_beam.astype(np.float64) * of_lumen
+        for name, slab in made.slabs.items():
+            in_slab = np.kron(slab.holds(k), of_a_scan).astype(bool)
+            lumen[name] = np.maximum(lumen[name], np.where(in_slab, cell.cover[at], 0))
+        for part, (first, end) in runs.items():
+            picked = (seen > 0) & np.kron((first <= k) & (k < end), of_a_scan).astype(bool)
+            signal[part] = np.maximum(signal[part], np.where(picked, of_cell, 0.0))
+            looks[part] += np.where(picked, seen, 0.0)
+    for part in runs:
+        np.minimum(looks[part], device.looks_max, out=looks[part])
+    return signal, looks, lumen
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm"])
+def test_a_displaced_a_scan_reads_the_whole_grid_at_its_place_within_its_own_slab(
+    eye: Tables, name: str
+) -> None:
+    """For the A-scans that the eye displaced the labels lay the depth cells under the
+    beam again, in the parts of the fine grid that they read. Held against the whole
+    fine grid laid under the beam, with the motion that is drawn for scans with six
+    times the motion of the device and a blink, under layers that sink across the
+    field: the signal and the looks of every slab and of the cells above it are the
+    same numbers to the last bit, and the lumen of a slab is the cover of the cells
+    that the slab has at the A-scan where it stands in the picture, read at the place
+    to which the A-scan was displaced."""
+    made = build_scene(*eye, sinking_layers(eye[2], 60.0), small(name))
+    volumes = made.preset.volumes
+    scan = Acquisition(motion=6.0, blinks=1)
+    displaced, bounds_matter = 0, 0
+    for seed in (0, 3):
+        shot = acquire(made, seed, scan)
+        record = shot.record
+        beam_um = record["beam_um"]
+        found = labels(made, shot, fine=True, policies=False)
+        over_lumen = {slab: np.zeros((400, 400), dtype=np.float32) for slab in made.slabs}
+        for volume, of_volume in enumerate(record["volumes"]):
+            shift = of_volume["shift_px"]
+            signal, looks, lumen = whole_grid_under_the_beam(made, beam_um, volume, shift)
+            for slab in made.slabs:
+                over_lumen[slab] += lumen[slab]
+            read = lb._read_displaced(made, beam_um, volume, shift)
+            if read is None:
+                assert not shift.any()
+                continue
+            place = (read.row, read.column)
+            displaced += len(read.row)
+            assert len(read.row) == 16 * (shift != 0).any(axis=-1).sum()
+            assert set(read.key_of) == set(signal)
+            for part, key in read.key_of.items():
+                assert np.array_equal(read.signal[key], signal[part][place]), (seed, part)
+                assert np.array_equal(read.looks[key], looks[part][place]), (seed, part)
+            for slab in made.slabs:
+                assert np.array_equal(read.lumen[slab], lumen[slab][place]), (seed, slab)
+            # the bounds of a slab are those of the A-scan in the picture and not those
+            # of the place that it read: under these layers the two differ
+            for slab in ("superficial", "deep"):
+                at_scan = (
+                    np.clip(read.at[0] - 32, 0, 399) // FINE_PER_A_SCAN,
+                    np.clip(read.at[1] - 32, 0, 399) // FINE_PER_A_SCAN,
+                )
+                there = made.slabs[slab].first[at_scan], made.slabs[slab].end[at_scan]
+                here = (
+                    made.slabs[slab].first[read.row // 4, read.column // 4],
+                    made.slabs[slab].end[read.row // 4, read.column // 4],
+                )
+                bounds_matter += int(((there[0] != here[0]) | (there[1] != here[1])).sum())
+        # through the door: the lumen of a slab is the mean over the volumes
+        for slab in made.slabs:
+            by_hand = over_lumen[slab] / np.float32(255.0 * volumes)
+            assert np.array_equal(found[f"lumen_{slab}_fine"], by_hand), (seed, slab)
+    assert displaced > 20_000 and bounds_matter > 2000
+
+
+def test_a_part_of_a_picture_is_drawn_with_the_pieces_as_it_shows_them() -> None:
+    """A line, a stroke and a calibre are drawn part by part, a part being the A-scans
+    that the first volume read with one shift. Two vessels and one displaced run of
+    B-scans: within the run every line lies where the pieces lie when they are moved
+    as the run shows them, 30 um to the left and 20 um down, and outside it where
+    they lie in the eye; a line breaks where the picture breaks, and a piece that the
+    run shows and the rows above it show as well is drawn in both."""
+    device = small("triton_3mm")
+    tables = network(
+        [
+            vessel((0.1, 0.0), 80.0, 30.0, 40.0, kind=ARTERY, speed=5.0),
+            vessel((-0.2, 0.0), 100.0, 6.5, 50.0, speed=1.0),
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+    rows = slice(40, 60)
+    # the eye moves by +30 um along x and +20 um along y: the A-scans read 12 fine
+    # pixels to the right and 8 above, and the picture shows the eye 3 pixels to the
+    # left and 2 down
+    shot = scan_with(made, 1, QUIET, [planted(100, [event(40, (30.0, 20.0), 20)])])
+    assert (shot.record["volumes"][0]["shift_px"][rows] == (12, 8)).all()
+    found = labels(made, shot, policies={"large": POLICIES["policy_large"]})
+    still = labels(
+        made,
+        scan_with(made, 1, QUIET, [planted(100)]),
+        policies={"large": POLICIES["policy_large"]},
+    )
+
+    start, end = ends_on_picture(tables, device)
+    lumen = 2000.0 * tables[1]["radius"].to_numpy()
+    shown = np.array([-3.0, 2.0])
+    in_the_run = np.zeros((100, 100), dtype=bool)
+    in_the_run[rows] = True
+    lines = found["centreline_superficial"]
+    for part, moved in ((in_the_run, shown), (~in_the_run, np.zeros(2))):
+        on_line = (lines > 0) & part
+        assert on_line.sum() > 30
+        away, _ = away_from_pieces(start + moved, end + moved, centres_of(on_line))
+        with_the_value = np.isclose(lines[on_line][:, None], lumen[None, :], atol=1e-4)
+        assert (with_the_value & (away <= HALF_DIAGONAL_PX + 1e-9)).any(axis=1).all()
+    # the lines of the scan without motion, read three pixels to the right and two up,
+    # are the lines of the run but for its first and last rows, where a thinning sees
+    # what lies beyond
+    inner = (slice(42, 58), slice(5, 90))
+    read_there = (slice(40, 56), slice(8, 93))
+    assert np.array_equal(lines[inner] > 0, still["centreline_superficial"][read_there] > 0)
+    for name in ("calibre", "large", "centreline_kind"):
+        assert np.array_equal(found[name][inner], still[name][read_there]), name
+        assert np.array_equal(found[name][:39], still[name][:39]), name
+        assert not np.array_equal(found[name][rows], still[name][rows]), name
+    # the artery runs down and to the left through the picture: its line breaks where
+    # the run begins, by three pixels and more to the left, and where it ends, to the
+    # right. The thinning takes the end of a line that is two pixels wide there: the
+    # first row below a break has no line
+    artery = lines == 30.0
+    at_the_break = [float(np.flatnonzero(artery[row]).mean()) for row in (38, 41, 58, 61)]
+    assert at_the_break[1] < at_the_break[0] - 3.0 and at_the_break[3] > at_the_break[2] + 2.0
+    assert not lines[40].any() and not lines[60].any()
+    assert (found["calibre"][40] == 30.0).sum() == (found["calibre"][60] == 30.0).sum() == 3
+    # two rows of the eye are shown twice, above the run and in it, and two are shown
+    # by no row below it: the picture has as many rows as the eye
+    assert (found["displacement_um"][rows] == np.float32(2.5 * math.hypot(12, 8))).all()
+    assert not found["displacement_um"][~in_the_run].any()
+
+
+@pytest.mark.parametrize(
+    "step_um, shown_px",
+    [((30.0, 20.0), (-3, 2)), ((-30.0, -20.0), (3, -2)), ((20.0, 0.0), (-2, 0))],
+)
+def test_a_displaced_run_shows_what_the_scan_without_motion_shows_where_it_read(
+    step_um: tuple[float, float], shown_px: tuple[int, int]
+) -> None:
+    """Twenty B-scans of a device with one volume read the eye a whole number of
+    A-scans beside their place, in its nominal scan with static noise, with strong
+    tails whose weight follows the calibre of the vessel above, and with the removal
+    of projections in the deep slab. Away from the two breaks, every label of the run
+    is the label of the same scan without motion at the place that the run read, to
+    the pixel: what the scan can show, with the kinds, the lines, the strokes and
+    every policy, also one that asks every piece for its level where the scan shows
+    it. And above the run, a label that asks nothing of a whole vessel is the label
+    of the scan without motion where it lies."""
+    device = small("triton_3mm", tail_by_calibre_um=37.5)
+    tables = network(
+        [
+            vessel((0.0, 0.2), 0.0, 44.0, 40.0, kind=ARTERY),
+            vessel((0.1, 0.0), 80.0, 20.0, 45.0, kind=ARTERY),
+            vessel((0.0, 0.33), 5.0, 6.5, 55.0),
+            vessel((0.0, 0.27), -4.0, 6.5, 150.0, bed=3),
+            vessel((-0.2, 0.0), 95.0, 6.5, 152.0, bed=3),
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+    scan = Acquisition(tails=1.5)
+    by_piece = Policy(
+        slab="deep",
+        kinds=(3,),
+        whole=False,
+        level=1.0,
+        draw="stroke",
+        stroke=(15.0, 0.0, 0.0),
+    )
+    asked = {**POLICIES, "by_piece": by_piece}
+    moved = scan_with(made, 3, scan, [planted(100, [event(20, step_um, 20)])])
+    still = scan_with(made, 3, scan, [planted(100)])
+    right, down = shown_px
+    assert (moved.record["volumes"][0]["shift_px"][20:40] == (-4 * right, 4 * down)).all()
+
+    found = labels(made, moved, policies=asked)
+    of_still = labels(made, still, policies=asked)
+
+    # six rows from either break, and the same rows and columns of the eye
+    in_the_run = (slice(26, 34), slice(8, 90))
+    in_the_eye = (slice(26 - down, 34 - down), slice(8 - right, 90 - right))
+    held = [
+        name
+        for name in found
+        if name not in OF_THE_RECORD
+        and not name.startswith(("zone", "replica", "removed_flow"))
+    ]
+    assert len(held) == 29 and "by_piece" in held
+    of_whole_vessels = [name for name in held if name in POLICIES and POLICIES[name].whole]
+    assert of_whole_vessels == ["policy_thick", "policy_thin", "policy_deep"]
+    marking = 0
+    for name in held:
+        assert np.array_equal(found[name][in_the_run], of_still[name][in_the_eye]), name
+        marking += bool(found[name][in_the_run].any())
+        if name not in of_whole_vessels:
+            assert np.array_equal(found[name][:14], of_still[name][:14]), name
+    assert marking >= 18
+    for name in ("visible_superficial", "visible_deep", "policy_thin", "by_piece", "calibre"):
+        assert found[name][in_the_run].any(), name
+        assert not np.array_equal(found[name][20:40], of_still[name][20:40]), name
+
+
+def test_a_displaced_b_scan_is_cut_by_the_slab_of_the_place_where_it_stands() -> None:
+    """The layers sink by 60 um over the field, and a level capillary 100 um deep lies
+    below the superficial slab at the left of the picture and in it at the right. The
+    B-scans about it read the eye 60 um further along its course. The slab of an
+    A-scan is cut where the A-scan stands in the picture, in the acquisition and in
+    the labels: displaced along itself, the capillary changes from the deep slab to
+    the superficial one at the columns at which it did, in the pictures and in every
+    label, where a slab that followed the displaced B-scan would have it change six
+    pixels further left."""
+    device = small("triton_3mm")
+    tables = network(
+        [
+            vessel((0.0, 0.2), 0.0, 6.5, 100.0, speed=1.0),
+            vessel((0.0, -0.2), 0.0, 30.0, 96.0, kind=ARTERY, speed=5.0),
+        ]
+    )
+    made = build_scene(*tables, sinking_layers(tables[2], 60.0), device)
+    moved = scan_with(made, 0, QUIET, [planted(100, [event(22, (60.0, 0.0), 16)])])
+    still = scan_with(made, 0, QUIET, [planted(100)])
+    assert (moved.record["volumes"][0]["shift_px"][22:38] == (24, 0)).all()
+    assert moved.record["limited"] == 0
+
+    found = labels(made, moved, fine=True, policies=False)
+    of_still = labels(made, still, fine=True, policies=False)
+
+    rows = slice(25, 35)
+    for slab in ("superficial", "deep"):
+        assert np.array_equal(moved.linear[slab][rows], still.linear[slab][rows]), slab
+        for name in ("lumen", "centreline", "visible", "visible_kind"):
+            label = f"{name}_{slab}"
+            assert found[label][rows].any(), label
+            assert np.array_equal(found[label][rows], of_still[label][rows]), label
+    # the capillary enters the superficial slab between the columns 42 and 53
+    upper = (found["centreline_superficial"][rows] > 0).any(axis=0)
+    assert upper[53:].all() and not upper[:40].any()
+    # the B-scans of the run did read 60 um beside their place, and say so
+    assert (found["displacement_um"][22:38] == 60.0).all()
+    assert not found["displacement_um"][:22].any() and not found["displacement_um"][38:].any()
+
+
+# ----------------------------------------------------------------------------
+# through the scan: lines, blinks, shadows, and where a scan left its marks
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
+def test_the_lines_of_a_picture_that_differ_are_those_that_the_labels_mark(
+    eye: Tables, name: str
+) -> None:
+    """The nominal scan of a device with a blink, and the same scan without motion and
+    without the blink: the lines of a picture that differ between the two are those
+    that ``bright_lines``, ``dark_lines``, ``blink`` or ``displacement_um`` mark. Every
+    B-scan that the labels mark from end to end differs somewhere, and no pixel
+    differs that is further from a marked one than the smoothing of the preset
+    reaches. On an AngioVue, whose display treats every pixel by itself, the grey
+    levels say the same."""
+    made = build_scene(*eye, FLAT, small(name))
+    reach = int(4.0 * made.preset.smooth_px + 0.5)
+    lines_marked = 0
+    for seed in (0, 1, 2):
+        moving = acquire(made, seed, Acquisition(blinks=1))
+        still = acquire(made, seed, Acquisition(motion=0.0))
+        found = labels(made, moving, policies=False)
+        acted = marked_by_the_record(found)
+        assert not marked_by_the_record(labels(made, still, policies=False)).any()
+        assert 0.03 < acted.mean() < 0.9, seed
+        near = ndimage.maximum_filter(acted, size=2 * reach + 1)
+        of_first, of_second = acted.all(axis=1), acted.all(axis=0)
+        # a mark is a whole B-scan: a row in the first volume, a column in the second
+        assert np.array_equal(acted, of_first[:, None] | of_second[None, :])
+        assert made.preset.volumes == 2 or not of_second.any()
+        lines_marked += int(of_first.sum() + of_second.sum())
+        for slab in made.preset.slabs:
+            changed = moving.linear[slab] != still.linear[slab]
+            assert not changed[~near].any(), (seed, slab)
+            assert changed[of_first].any(axis=1).all(), (seed, slab)
+            assert changed[:, of_second].any(axis=0).all(), (seed, slab)
+            if name == "angiovue_3mm":
+                assert np.array_equal(moving.images[slab][~near], still.images[slab][~near])
+    assert reach == 2 and lines_marked > 20
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
+def test_the_labels_of_where_a_scan_left_its_marks_are_the_maps_of_its_record(
+    eye: Tables, name: str
+) -> None:
+    """Nine labels say where an artifact acted, and each is a map of the record of the
+    shot: the three masks of where a tail acted, for every slab of which the shot has
+    a picture, the bright and the dark lines, the blinks, how far an A-scan read from
+    its place and how far apart two volumes read, and the reflectance. A scan with
+    three times the motion of a device whose events have bright lines, dark lines and
+    none, with two blinks, floaters, a tilt and tails."""
+    of_device = dataclasses.replace(
+        preset(name).motion,
+        bright_share=0.4,
+        dark_share=0.4,
+        raise_share=0.2,
+        raise_mean=0.02,
+    )
+    made = build_scene(*eye, FLAT, small(name, motion=of_device))
+    scan = Acquisition(motion=3.0, blinks=2, floaters=3, tilt=0.2, tails=1.5)
+    shot = acquire(made, 2, scan, ["superficial", "deep"])
+    record = shot.record
+
+    found = labels(made, shot, ["deep", "all"], policies=False)
+
+    of_scan = {name: of for name, of in OF_THE_RECORD.items() if "<slab>" not in name}
+    assert len(of_scan) == 6
+    for label, entry in of_scan.items():
+        assert found[label].dtype == record[entry].dtype == np.dtype(LABELS[label]["dtype"])
+        assert np.array_equal(found[label], record[entry]), label
+        assert not np.shares_memory(found[label], record[entry]), label
+    # of the two slabs asked for one has a picture: its masks are in the labels
+    of_tails = [label for label in found if label.startswith(("replica", "removed_flow"))]
+    assert of_tails == ["replica_deep", "replica_left_deep", "removed_flow_deep"]
+    for mask in ("replica", "replica_left", "removed_flow"):
+        assert found[f"{mask}_deep"].dtype == bool
+        assert np.array_equal(found[f"{mask}_deep"], record[mask]["deep"])
+    assert found["replica_deep"].sum() > 100
+    # every one of the six says something of this scan
+    assert found["blink"].any() and (found["dark_lines"] < 1).any()
+    assert (found["bright_lines"] > 0).any() and (found["bright_lines"] <= 1).all()
+    assert found["displacement_um"].max() > 20.0 and found["reflectance_log10"].min() < -0.2
+    assert (found["doubling_um"] > 0).any() == (made.preset.volumes == 2)
+    assert not found["bright_lines"][found["blink"]].any()
+
+    # on another grid than that of the A-scans a map is resampled as a share is, and a
+    # truth value holds from one half on
+    wider = build_scene(*eye, FLAT, small(name, motion=of_device, export_pixels=250))
+    shot = acquire(wider, 2, scan, ["deep"])
+    resampled = labels(wider, shot, policies=False)
+    for label, entry in of_scan.items():
+        of_record = shot.record[entry]
+        assert resampled[label].shape == (250, 250), label
+        assert resampled[label].dtype == of_record.dtype, label
+        values = of_record.astype(np.float64)
+        assert float(resampled[label].mean()) == pytest.approx(
+            float(values.mean()), abs=0.02 * float(np.ptp(values)) + 1e-9
+        ), label
+        assert resampled[label].min() >= values.min() - 1e-6, label
+        assert resampled[label].max() <= values.max() + 1e-6, label
+    # 2.5 pixels of the picture to an A-scan: the band of a blink begins where it begins
+    band = np.flatnonzero(shot.record["blink"][:, 0])
+    rows = np.flatnonzero(resampled["blink"][:, 0])
+    assert abs(rows[0] - 2.5 * band[0]) <= 1.5 and abs(len(rows) - 2.5 * len(band)) <= 4
+    assert resampled["replica_deep"].shape == (250, 250)
+
+
+def test_a_dark_line_and_a_blink_take_a_vessel_out_of_what_the_scan_can_show(
+    eye: Tables,
+) -> None:
+    """A B-scan with a dark line shows what its gain leaves of the flow, and a B-scan
+    that a blink took shows nothing. Six dark B-scans with a gain of 0.01 and a blink
+    over eight, in the nominal scan of a device with one volume: no vessel is in what
+    the scan can show there, and no policy that asks every piece or every pixel
+    whether it is seen marks one, while the lumens and the lines of the network are
+    where they were and the strokes of the large vessels, which are asked for their
+    lumen alone, run through. A policy that keeps or drops whole vessels asks the
+    whole vessel: one that is seen along most of its course is drawn through the
+    lines, as it is drawn through the dark stretches that the speckle leaves. On a
+    device with two volumes the second volume has those B-scans as well, at half
+    their strength: the wide vessels stay. And the band of a blink has no static
+    noise, in the picture and in the level that hides a vessel: what the second
+    volume shows of a capillary there stands many times as high above one grey level
+    as a capillary stands above the noise anywhere else."""
+    dark = [event(line, kind="dark", gain=0.01, width=2) for line in (30, 32, 34)]
+    band = [{"line": 60, "lines": 8}]
+    inside = (slice(32, 34), slice(62, 66))
+    nominal = Acquisition()
+    lines_of_whole_vessels = Policy(slab="superficial", kinds=(1, 2, 3))
+    asked = {
+        **POLICIES,
+        "lines_whole": lines_of_whole_vessels,
+        "lines_by_piece": dataclasses.replace(lines_of_whole_vessels, whole=False),
+        "far_above_the_level": Policy(
+            slab="superficial", kinds=(3,), whole=False, level=10.0, draw="stroke"
+        ),
+    }
+    by_volumes = {}
+    for name in ("triton_3mm", "angiovue_3mm"):
+        made = build_scene(*eye, FLAT, small(name))
+        nothing = [planted() for _ in range(made.preset.volumes)]
+        quiet = scan_with(made, 3, nominal, nothing)
+        shot = scan_with(made, 3, nominal, [planted(100, dark, band), *nothing[1:]])
+        found = labels(made, shot, fine=True, policies=asked)
+        still = labels(made, quiet, fine=True, policies=asked)
+        by_volumes[made.preset.volumes] = (found, still, shot, quiet)
+
+        assert not found["displacement_um"].any() and not found["bright_lines"].any()
+        assert np.array_equal(np.flatnonzero(found["blink"][:, 0]), np.arange(60, 68))
+        gain = 0.01 if made.preset.volumes == 1 else 0.505
+        assert found["dark_lines"][30:36, 7].tolist() == [np.float32(gain)] * 6
+        assert (np.delete(found["dark_lines"], np.arange(30, 36), axis=0) == 1).all()
+        # the network is where it was
+        for label in found:
+            if label.startswith(("lumen", "bed", "calibre", "centreline", "zone_outline")):
+                assert np.array_equal(found[label], still[label]), label
+        assert np.array_equal(found["zone_superficial"], still["zone_superficial"])
+        assert np.array_equal(found["policy_large"], still["policy_large"])
+        assert all(found["policy_large"][rows].sum() > 5 for rows in inside)
+        # and six rows and more away from the lines the scan shows what it showed
+        away = np.ones(100, dtype=bool)
+        away[24:42], away[54:74] = False, False
+        for label in ("visible_superficial", "visible_deep", "visible_all", "policy_all"):
+            assert np.array_equal(found[label][away], still[label][away]), label
+
+    found, still, shot, quiet = by_volumes[1]
+    assert POLICIES["policy_thick"].seen and not POLICIES["policy_large"].seen
+    for rows in inside:
+        for slab in ("superficial", "deep", "all"):
+            assert still[f"visible_{slab}"][rows].sum() > 25, slab
+            assert not found[f"visible_{slab}"][rows].any(), slab
+            assert not found[f"visible_kind_{slab}"][rows].any(), slab
+        for policy in ("policy_all", "policy_thick", "lines_by_piece"):
+            assert still[policy][rows].sum() > 5, policy
+            assert not found[policy][rows].any(), policy
+        # the whole vessels that the scan without the lines shows are shown by this
+        # scan as well, and drawn as wholes
+        through = found["lines_whole"][rows].sum()
+        assert through > 0.8 * still["lines_whole"][rows].sum() > 10
+    # the pictures say the same: a blink leaves nothing of a B-scan, and a dark line
+    # the static noise of its tissue
+    picture, before = shot.linear["superficial"], quiet.linear["superficial"]
+    assert picture[62:66].max() < 0.01 < before[62:66].mean()
+    assert picture[32:34].mean() < 0.6 * before[32:34].mean()
+    assert np.array_equal(picture[:24], before[:24])
+
+    found, still, shot, quiet = by_volumes[2]
+    for rows in inside:
+        wide = np.isin(still["visible_kind_superficial"][rows], (ARTERY, VEIN))
+        kinds = found["visible_kind_superficial"][rows][wide]
+        assert wide.sum() > 15 and np.isin(kinds, (ARTERY, VEIN)).mean() > 0.6
+    in_the_dark = found["visible_superficial"][32:34].sum()
+    assert 0 < in_the_dark < still["visible_superficial"][32:34].sum()
+    # no noise in the band of the blink: a quarter of its pixels and more are as good
+    # as black, where the same scan without the blink has next to no such pixel, and
+    # the capillaries stand ten levels high and more there, and nowhere else
+    picture, before = shot.linear["superficial"], quiet.linear["superficial"]
+    assert (picture[62:66] < 0.001).mean() > 0.25 > 5 * (before[62:66] < 0.001).mean()
+    assert found["far_above_the_level"][62:66].sum() > 20
+    assert not found["far_above_the_level"][:58].any()
+    assert not still["far_above_the_level"].any()
+    # a device with one volume has nothing to show in the band
+    of_one_volume = by_volumes[1][0]["far_above_the_level"]
+    assert not of_one_volume[62:66].any() and not of_one_volume[:58].any()
+
+
+# The policies of the table for the superficial slab, and with them the strokes of the
+# large vessels drawn for that slab: the one rule of the table that does not ask whether
+# a vessel is seen.
+POLICIES_OF_THE_SLAB = {
+    **{name: record for name, record in POLICIES.items() if record.slab == "superficial"},
+    "without_asking": dataclasses.replace(POLICIES["policy_large"], slab="superficial"),
+}
+# A level, in units of the level that hides a vessel, that a capillary of 6.5 um with
+# fast blood passes in a scan without static noise, and does not pass with half of its
+# flow.
+LEVEL_OF_A_CAPILLARY = 60.0
+
+
+def three_bands() -> Tables:
+    """Nine level vessels in a field of 1 mm, three in each third of it from top to
+    bottom: two capillaries and an artery of 30 um, which rise by two degrees along x
+    and by three and a half pixels over the field. Each lies in one third from end to
+    end, so that a whole vessel is under one reflectance."""
+    vessels = []
+    for top in (0.44, 0.10, -0.22):
+        vessels += [
+            vessel((0.0, top), 2.0, 6.5, 50.0, speed=2.0),
+            vessel((0.0, top - 0.08), 2.0, 6.5, 55.0, speed=2.0),
+            vessel((0.0, top - 0.17), 2.0, 30.0, 45.0, kind=ARTERY, speed=5.0),
+        ]
+    return network(vessels)
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
+def test_what_a_scan_can_show_under_a_shadow_is_what_its_pictures_show_there(
+    name: str,
+) -> None:
+    """The reflectance of a scan takes flow away: on every device under a deep shadow,
+    where the signal is masked, and on a device whose flow signal follows the
+    reflectance wherever the reflectance of a place falls below that of the scan. A
+    reflectance of the test's own in three bands from top to bottom, each with two
+    capillaries and an artery of its own: as the median scan, with half of the flow,
+    and with none. The labels mark from a grey level on what the mean of sixteen
+    pictures has from that level on, band by band. A level in units of the noise that
+    a capillary passes with all of its flow, it does not pass with half of it. And
+    where no flow is left, nothing is in what the scan can show and no policy that
+    asks whether a vessel is seen draws a vessel, while the lumens, the lines and the
+    strokes of the large vessels, which are not asked, are where they are in the scan
+    of the median reflectance."""
+    device = small(name)
+    tables = three_bands()
+    made = build_scene(*tables, FLAT, device)
+    # half of the flow: three quarters of a decade below the median scan on a device
+    # that masks its signal from half a decade on, and a factor of two on a device
+    # whose flow signal follows the reflectance
+    half = -0.75 if device.flow_coupling == 0 else -math.log10(2.0)
+    planted_log10 = np.zeros((100, 100))
+    planted_log10[34:67], planted_log10[67:] = half, -1.25
+    bands = {"whole": slice(2, 30), "half": slice(38, 63), "none": slice(71, 98)}
+    left_of_flow = compose.flow_factor(planted_log10, 0.0, device.flow_coupling)
+    assert left_of_flow[[10, 50, 90], 0] == pytest.approx([1.0, 0.5, 0.0])
+
+    shots = [
+        scan_with(made, seed, CORE, slabs=["superficial"], reflectance=planted_log10)
+        for seed in range(16)
+    ]
+    plain = acquire(made, 0, CORE, ["superficial"])
+    of_record = shots[0].record["reflectance_log10"]
+    assert np.array_equal(of_record, planted_log10.astype(np.float32))
+    with np.errstate(under="ignore"):
+        mean = np.mean([shot.linear["superficial"] for shot in shots], axis=0)
+    display, white = device.display, shots[0].record["white"]
+    grey = grey_levels(mean, display.black, white, display.gamma, display.levels)
+    by_grey = {
+        f"from_{cut}": Policy(
+            slab="superficial",
+            kinds=(1, 2, 3),
+            whole=False,
+            seen=False,
+            draw="expected",
+            grey=float(cut),
+        )
+        for cut in (30, 60)
+    }
+    from_a_level = Policy(slab="superficial", kinds=(3,), level=LEVEL_OF_A_CAPILLARY)
+    asked = {**POLICIES_OF_THE_SLAB, **by_grey, "from_a_level": from_a_level}
+
+    found = labels(made, shots[0], ["superficial"], policies=asked)
+    of_plain = labels(made, plain, ["superficial"], policies=asked)
+
+    for cut in (30, 60):
+        marked = found[f"from_{cut}"]
+        for band in ("whole", "half"):
+            rows = bands[band]
+            assert (grey[rows] >= cut).sum() > 250, (cut, band)
+            assert dice(marked[rows], grey[rows] >= cut) > 0.88, (cut, band)
+        assert not marked[bands["none"]].any() and not (grey[bands["none"]] >= cut).any()
+        # with half of the flow fewer pixels reach a grey level
+        assert (
+            marked[bands["half"]].sum() < 0.9 * of_plain[f"from_{cut}"][bands["half"]].sum()
+        )
+        assert np.array_equal(marked[bands["whole"]], of_plain[f"from_{cut}"][bands["whole"]])
+    # a level is a level: the capillaries pass it with all of their flow and not with
+    # half of it
+    assert all(of_plain["from_a_level"][rows].sum() > 150 for rows in bands.values())
+    passed = {band: int(found["from_a_level"][rows].sum()) for band, rows in bands.items()}
+    assert passed["whole"] > 150 and passed["half"] == passed["none"] == 0
+    # where no flow is left: nothing that a scan can show, and no policy that asks
+    lost = bands["none"]
+    assert of_plain["visible_superficial"][lost].sum() > 500
+    assert not found["visible_superficial"][lost].any()
+    assert not found["visible_kind_superficial"][lost].any()
+    for policy, record in POLICIES_OF_THE_SLAB.items():
+        assert of_plain[policy][lost].sum() > 50, policy
+        assert record.seen == (not found[policy][lost].any()), policy
+        assert np.array_equal(found[policy][bands["whole"]], of_plain[policy][bands["whole"]])
+    # the network is where it is, whatever the scan shows of it
+    for label in found:
+        if label.startswith(("lumen", "bed", "calibre", "centreline", "zone_s", "zone_o")):
+            assert np.array_equal(found[label], of_plain[label]), label
+    assert np.array_equal(found["without_asking"], of_plain["without_asking"])
+    assert np.array_equal(found["reflectance_log10"], of_record)
+
+
+def test_a_vessel_under_the_shadow_of_a_floater_is_not_in_what_the_scan_can_show(
+    eye: Tables,
+) -> None:
+    """The shadows that the chain draws, in its nominal scan with static noise: twelve
+    floaters over the little eye on a device whose flow signal follows the
+    reflectance. Under the deep part of a shadow the scan shows a small share of the
+    vessels that the same scan shows without floaters, and what it shows there is
+    wide; beside the shadows it shows what it showed."""
+    made = build_scene(*eye, FLAT, small("plex_3mm"))
+    shaded = acquire(made, 5, Acquisition(motion=0.0, floaters=12))
+    clear = acquire(made, 5, Acquisition(motion=0.0))
+    shadow = shaded.record["reflectance_parts"]["floaters"]
+    deep, beside = shadow < -0.5, shadow > -0.002
+    assert deep.sum() > 300 and beside.sum() > 500
+
+    found = labels(made, shaded, ["superficial"])
+    of_clear = labels(made, clear, ["superficial"])
+
+    assert of_clear["visible_superficial"][deep].mean() > 0.25
+    left = (
+        found["visible_superficial"][deep].sum() / of_clear["visible_superficial"][deep].sum()
+    )
+    assert left < 0.4
+    capillaries = of_clear["visible_kind_superficial"] == CAPILLARY
+    assert capillaries[deep].sum() > 100
+    assert (found["visible_kind_superficial"] == CAPILLARY)[deep].sum() < 0.2 * capillaries[
+        deep
+    ].sum()
+    for policy in ("policy_thin", "policy_all"):
+        assert found[policy][deep].sum() < 0.4 * of_clear[policy][deep].sum(), policy
+    assert (
+        dice(found["visible_superficial"][beside], of_clear["visible_superficial"][beside])
+        > 0.97
+    )
+    # the pictures say the same: under the shadow the scan is darker by far
+    assert (
+        shaded.linear["superficial"][deep].mean()
+        < 0.5 * clear.linear["superficial"][deep].mean()
+    )
+    for label in ("lumen_superficial", "centreline_superficial", "calibre"):
+        assert np.array_equal(found[label], of_clear[label]), label
+
+
+# Every label of three shots as the labels were before they followed a scan through
+# its motion and its reflectance: the shots of the little eye, in the small pattern,
+# under the seed 7, in the nominal scan without motion, which has static noise, tails
+# and the removal of projections, with every label on the fine grid as well and with
+# the five policies. For each the count of the labels that were made then, one SHA-256
+# over the digests of all of them in the order of their names, and the count of the
+# pixels of four of them. A scan without motion whose reflectance leaves all of the
+# flow has to have these labels to the last bit: the flow factor of such a scan is 1.
+#
+# A label is a threshold of numbers in floating point, so a numerical library that
+# rounds a last digit otherwise can move a pixel of one. Where a digest moves and the
+# four counts do not, or by a pixel or two, that is what happened, and the digest is
+# then no test for more than one machine; where the counts move, the labels changed.
+LABELS_BEFORE_THE_SCAN = {
+    "angiovue_3mm": (
+        57,
+        "1e7445f53b6b5d493dcb7a8cf57dde7f835392cf906d403c6dcbaabf6e2ddb0d",
+        (3919, 2222, 1590, 108),
+    ),
+    "triton_3mm": (
+        57,
+        "0b9d43d80b44444ad052cab33bf8ceebd60c5464973e8365ac419eb496904f74",
+        (3171, 2480, 161, 108),
+    ),
+    "plex_3mm": (
+        67,
+        "db12a606e70089b87ef97c38d59cd97ee427845ceb8352c8f39a0144648d09e3",
+        (3985, 2582, 1590, 108),
+    ),
+}
+COUNTED_BEFORE_THE_SCAN = ("visible_superficial", "visible_deep", "policy_thin", "zone_all")
+
+
+def digest_of_labels(found: dict[str, np.ndarray]) -> str:
+    """One digest of labels: of their names in rising order, each with the digest of
+    its array."""
+    whole = hashlib.sha256()
+    for name in sorted(found):
+        whole.update(f"{name} {digest(found[name])}\n".encode())
+    return whole.hexdigest()
+
+
+@pytest.mark.parametrize("name", list(LABELS_BEFORE_THE_SCAN))
+def test_a_scan_without_motion_that_keeps_its_flow_has_the_labels_that_it_had(
+    eye: Tables, name: str
+) -> None:
+    """The labels follow a scan through displaced B-scans, dark lines, blinks and what
+    its reflectance leaves of its flow. A scan in which nothing of that happens has
+    the labels that it had before: every array, to the last bit. That is so also on a
+    device whose flow signal follows the reflectance, in a scan whose level lies below
+    that of the median scan: the level is that of the whole scan, which a place is
+    held against."""
+    count, held, counted = LABELS_BEFORE_THE_SCAN[name]
+    made = build_scene(*eye, FLAT, small(name))
+    scan = Acquisition(motion=0.0, signal=-0.3 if name == "plex_3mm" else 0.0)
+    shot = acquire(made, 7, scan)
+
+    found = labels(made, shot, fine=True)
+
+    assert not marked_by_the_record(found).any()
+    of_flow = compose.flow_factor(
+        shot.record["reflectance_log10"], float(np.float32(scan.signal)), 1.0
+    )
+    assert (of_flow == 1.0).all()
+
+    new = {
+        array for pattern in OF_THE_RECORD for array in names_of(pattern, list(made.slabs))
+    }
+    before = {label: array for label, array in found.items() if label not in new}
+    assert len(found) - len(before) == 6 + 3 * len(made.slabs) and len(before) == count
+    assert [int(before[label].sum()) for label in COUNTED_BEFORE_THE_SCAN] == list(counted)
+    assert digest_of_labels(before) == held, (
+        f"The labels of the scan without motion of {name} are not those that it had "
+        "before the labels followed a scan, though four of them mark as many pixels: "
+        "a rule changed, or a numerical library rounds a number to the other side of "
+        "a level (see LABELS_BEFORE_THE_SCAN)."
+    )
 
 
 # ----------------------------------------------------------------------------
@@ -2208,6 +3553,73 @@ def test_a_chain_does_not_read_the_rows_of_the_node_table_and_counts_what_the_fi
     inside = (vessel_of == 1) & (middle[:, 1] < 0.25)
     again = labels_of(segments.assign(speed=np.where(inside, 0.0, segments["speed"])))
     assert again["from_150"].sum() < 0.8 * before["from_150"].sum()
+
+
+def test_two_nodes_at_one_place_are_two_nodes(tree: tuple[Tables, Scene, Shot]) -> None:
+    """A network may hold two nodes at one place and depth: two vessels that pass
+    through one point and do not meet there. Pieces meet at a node where they have its
+    number in the node table, which a scene carries for every piece. Two arteries that
+    cross at the fovea, each with a node of its own there: by the numbers each is one
+    whole vessel, and the first, 30 um wide over more than half of its length and 12
+    um over the rest, is kept as a whole by a cut of 20 um on its median lumen. By the
+    place of the ends of the pieces, which is all that a record of pieces without the
+    numbers has, four pieces would meet at one node, as at a fork: four vessels, of
+    which only the half that is 30 um wide passes the cut."""
+    device = tree[1].preset
+    # the two cross half a pixel of the picture beside the fovea, so that each runs
+    # through the centres of a row or of a column of pixels
+    beside = 0.00125
+    along = beside + 0.010 * np.arange(-30, 31)
+    level = np.full(61, beside)
+    lumen_of_first = np.where(np.arange(60) < 35, 30.0, 12.0)
+    tables = courses(
+        [
+            course(np.column_stack([along, level]), lumen_of_first, kind=ARTERY, speed=5.0),
+            course(np.column_stack([level, along]), 16.0, kind=ARTERY, speed=5.0),
+        ]
+    )
+    nodes, segments, _ = tables
+    place = nodes[["x", "y", "depth"]].to_numpy()
+    assert len(nodes) == 122 and np.array_equal(place[30], place[91])
+    made = build_scene(*tables, FLAT, device)
+    shot = acquire(made, 0, CORE)
+    assert np.array_equal(made.pieces.nodes, segments[["a", "b"]].to_numpy()[made.pieces.row])
+    assert made.pieces.nodes.dtype == np.int64 and not made.pieces.nodes.flags.writeable
+    # the four pieces at the crossing end at one place and one depth
+    pieces = made.pieces
+    at_the_crossing = []
+    for node in (30, 91):
+        (ends_there,) = np.flatnonzero(pieces.nodes[:, 1] == node)
+        (begins_there,) = np.flatnonzero(pieces.nodes[:, 0] == node)
+        at_the_crossing.append((*pieces.end[ends_there], pieces.depth_um[ends_there, 1]))
+        at_the_crossing.append(
+            (*pieces.start[begins_there], pieces.depth_um[begins_there, 0])
+        )
+    assert len(at_the_crossing) == 4 and len(set(at_the_crossing)) == 1
+
+    cut = Policy(slab="superficial", kinds=(1,), lumen_um=20.0, seen=False, draw="stroke")
+    vessel_of = segments["tree_segment"].to_numpy()
+    start, end = ends_on_picture(tables, device)
+
+    def kept_whole(scene: Scene) -> dict[int, float]:
+        marked = labels(scene, shot, ["superficial"], policies={"asked": cut})["asked"]
+        share = share_of_each_piece(marked, start, end)
+        assert np.isin(share[np.isfinite(share)], (0.0, 1.0)).all()
+        return kept(share, vessel_of)
+
+    assert kept_whole(made) == {0: 1.0, 1: 0.0}
+    without_numbers = dataclasses.replace(
+        made.without_cache(), pieces=dataclasses.replace(made.pieces, nodes=None)
+    )
+    by_place = kept_whole(without_numbers)
+    assert 0.45 < by_place[0] < 0.55 and by_place[1] == 0.0
+    # asked piece by piece, the cut is the same with the numbers and without
+    by_piece = dataclasses.replace(cut, whole=False)
+    one, other = (
+        labels(scene, shot, ["superficial"], policies={"asked": by_piece})["asked"]
+        for scene in (made, without_numbers)
+    )
+    assert np.array_equal(one, other) and one.sum() > 100
 
 
 def test_a_whole_vessel_of_a_bed_is_the_pieces_of_one_strand(
@@ -2846,3 +4258,298 @@ def test_the_labels_of_a_whole_field() -> None:
     found = labels(nameless, shot, policies=without)
     assert list(without) == ["policy_all", "policy_large", "policy_thick"]
     assert all(found[name].dtype == bool for name in without)
+
+
+# ----------------------------------------------------------------------------
+# whole fields: what the pictures show above their noise, kinds, and the time
+# ----------------------------------------------------------------------------
+def without_vessels(tables: Tables, surfaces: Surfaces, device: Preset) -> Scene:
+    """The scene of a network with one piece, the one that lies furthest outside the
+    field: the tissue of the network under a device, with no vessel in a picture."""
+    nodes, segments, meta = tables
+    place = nodes[["x", "y"]].to_numpy(dtype=float)
+    middle = (place[segments["a"].to_numpy()] + place[segments["b"].to_numpy()]) / 2.0
+    away = np.abs(middle - np.asarray(meta["field"]["centre"], dtype=float)).max(axis=1)
+    furthest = int(np.argmax(away))
+    assert away[furthest] > device.field_mm / 2.0 + 0.25
+    empty = build_scene(nodes, segments.iloc[[furthest]], meta, surfaces, device)
+    assert not any(empty.counts["lumen_fraction"].values())
+    return empty
+
+
+def kinds_of_what_is_shown(
+    found: dict[str, np.ndarray], slab: str, alone: bool = False
+) -> dict[int, float]:
+    """Of the pixels of what a scan can show of a slab that lie more than half over the
+    lumen of an artery, the share that has the kind of an artery, and the same for the
+    veins; NaN for a kind without such a pixel. With ``alone`` a pixel that lies more
+    than half over the lumen of the other kind as well is left out: where an artery
+    and a vein cross, a pixel lies over both and has the kind of the wider."""
+    shown, kinds = found[f"visible_{slab}"], found[f"visible_kind_{slab}"]
+    over = {ARTERY: found["lumen_artery"] > 0.5, VEIN: found["lumen_vein"] > 0.5}
+    shares = {}
+    for kind, other in ((ARTERY, VEIN), (VEIN, ARTERY)):
+        asked = shown & over[kind] & ~(over[other] & alone)
+        shares[kind] = float((kinds[asked] == kind).mean()) if asked.any() else math.nan
+    return shares
+
+
+# What the labels of a cached network are held to on each device: the least Dice of
+# what a scan can show with the pixels that stand above the noise, in the superficial
+# and in the deep slab, before the display of the device and after what its software
+# takes away.
+ABOVE_THE_NOISE = {
+    "angiovue_3mm": {"linear": (0.90, 0.90), "processed": (0.90, 0.90)},
+    "plex_3mm": {"linear": (0.90, 0.90), "processed": (0.83, 0.90)},
+}
+
+
+@pytest.mark.parametrize("name", list(ABOVE_THE_NOISE))
+def test_what_a_scan_can_show_is_what_stands_above_the_noise_in_half_of_twenty_scans(
+    name: str,
+) -> None:
+    """On a cached network of 87,000 pieces in a field of 3 mm, in the nominal scan
+    without motion: a pixel stands above the noise in a scan when it exceeds the value
+    that 97.5 of 100 pixels of the same slab stay below in the scan of the same seed
+    without vessels, and it is detected when it does so in half of twenty scans or
+    more. The label of what a scan can show is made once, of the network and the
+    record of the first scan, and has a Dice of 0.90 or more with what is detected, in
+    the superficial and in the deep slab.
+
+    The rule of the label ends at the composition of a picture. The software of a
+    PLEX Elite takes the offsets of the rows and a local background away after that,
+    which lowers a picture under and beside its vessels: held against pictures after
+    those two steps, the label of the superficial slab is the wider one. Of the pixels
+    that it marks a quarter does not stand above the noise then, and next to all that
+    stand above it are marked.
+
+    On the same network the kinds: of the pixels of what the scan shows at all depths
+    that lie more than half over the lumen of an artery, 95 of 100 or more have the
+    kind of an artery, and so for the veins, where a pixel that lies as much over the
+    other kind is left out. With those pixels counted, as the target is written, it is
+    91 to 93 of 100: where an artery and a vein lie over each other a pixel has one
+    kind, that of the wider vessel."""
+    nodes, segments, meta, layer_grid = cached("mesh_2001_3")
+    device = preset(name)
+    *tables, surfaces = legacy_network(nodes, segments, meta, layer_grid=layer_grid)
+    made = build_scene(*tables, surfaces, device)
+    empty = without_vessels((tables[0], tables[1], tables[2]), surfaces, device)
+    scan = Acquisition(motion=0.0)
+    slabs = ["superficial", "deep"]
+    shape = (device.a_scans, device.a_scans)
+    above = {
+        part: {slab: np.zeros(shape) for slab in slabs} for part in ABOVE_THE_NOISE[name]
+    }
+    first = None
+    for seed in range(1, 21):
+        shot = acquire(made, seed, scan, slabs)
+        noise = acquire(empty, seed, scan, slabs)
+        first = first or shot
+        for slab in slabs:
+            before = (shot.linear[slab], noise.linear[slab])
+            after = tuple(
+                processed(
+                    picture.astype(np.float64),
+                    device.display,
+                    scan.processing,
+                    made.grid.pitch_um,
+                )
+                for picture in before
+            )
+            for part, (picture, of_noise) in (("linear", before), ("processed", after)):
+                above[part][slab] += picture > float(np.percentile(of_noise, 97.5))
+    assert first is not None
+
+    found = labels(made, first, [*slabs, "all"], policies=False)
+
+    assert made.counts["segments_in_field"] > 80_000
+    for part, least in ABOVE_THE_NOISE[name].items():
+        for slab, least_dice in zip(slabs, least):
+            shown, detected = found[f"visible_{slab}"], above[part][slab] >= 10
+            assert 0.15 < detected.mean() < 0.75 and 0.15 < shown.mean() < 0.75
+            assert dice(shown, detected) >= least_dice, (part, slab, dice(shown, detected))
+    # an artery that the scan shows is labelled an artery, and a vein a vein, in the
+    # picture of all depths, where the lumen of a kind is the lumen that is shown
+    alone = kinds_of_what_is_shown(found, "all", alone=True)
+    assert alone[ARTERY] >= 0.95 and alone[VEIN] >= 0.95, alone
+    as_written = kinds_of_what_is_shown(found, "all")
+    assert 0.90 <= as_written[ARTERY] < 0.95 and 0.90 <= as_written[VEIN] < 0.95, as_written
+    for lumen in ("lumen_artery", "lumen_vein"):
+        assert (found["visible_all"] & (found[lumen] > 0.5)).sum() > 5000, lumen
+    if name == "plex_3mm":
+        shown = found["visible_superficial"]
+        detected = above["processed"]["superficial"] >= 10
+        assert (
+            dice(shown, detected) < dice(shown, above["linear"]["superficial"] >= 10) - 0.05
+        )
+        assert (shown & detected).sum() > 0.98 * detected.sum()
+        assert 0.70 * shown.sum() < (shown & detected).sum() < 0.80 * shown.sum()
+
+
+def test_an_artery_that_a_scan_shows_is_labelled_an_artery_and_a_vein_a_vein(
+    eye: Tables, many_directions: Tables
+) -> None:
+    """Of the pixels of what a scan can show that lie more than half over the lumen of
+    an artery, 95 of 100 or more have the kind of an artery, and so for the veins: a
+    kind is that of the vessel of a pixel and no guess by the nearer lumen. In the
+    little eye, in the nominal scan of each of three devices and in a scan with six
+    times its motion and a blink, where the eye is shown twice in places, and in a
+    field with three arteries and three veins in six directions. In these small
+    fields an artery and a vein cross within a millimetre: the pixels of a crossing
+    lie over both and have the kind of the wider, and are left out here."""
+    moving = Acquisition(motion=6.0, blinks=1)
+    cases = [
+        (eye, PATTERN, name, scan)
+        for name in ("angiovue_3mm", "triton_3mm", "plex_3mm")
+        for scan in (Acquisition(), moving)
+    ]
+    cases += [(many_directions, TWO_MM, "angiovue_3mm", moving)]
+    counted = 0
+    for number, (tables, pattern, name, scan) in enumerate(cases):
+        made = build_scene(*tables, FLAT, preset(name, **pattern))
+        found = labels(made, acquire(made, 2 + number, scan), policies=False)
+        for slab in ("superficial", "all"):
+            shares = kinds_of_what_is_shown(found, slab, alone=True)
+            assert shares[ARTERY] >= 0.95, (name, number, slab, shares)
+            assert shares[VEIN] >= 0.95, (name, number, slab, shares)
+        over = found["visible_all"] & (found["lumen_artery"] > 0.5)
+        assert over.sum() > 150, (name, number)
+        counted += int(over.sum())
+    assert counted > 5000
+
+
+@pytest.mark.parametrize("pixels", [64, 250])
+def test_the_labels_of_a_scan_with_motion_have_the_shape_of_its_picture(
+    eye: Tables, pixels: int
+) -> None:
+    """``export_pixels`` of a preset gives the shape of its pictures and of every label,
+    with fewer pixels than the device has A-scans and with more, in a scan with
+    motion as in one without: a share and a map of the record are resampled, a line
+    and a stroke are drawn on the pixels of the picture, part by part, and the fine
+    grid has four fine pixels to an A-scan whatever the picture has."""
+    device = small(export_pixels=pixels)
+    made = build_scene(*eye, FLAT, device)
+    shot = acquire(made, 3, Acquisition(motion=6.0, blinks=1))
+    assert all(picture.shape == (pixels, pixels) for picture in shot.images.values())
+    assert shot.record["displacement_um"].shape == (100, 100)
+
+    found = labels(made, shot, fine=True)
+
+    for label, array in found.items():
+        side = 400 if label.endswith("_fine") else pixels
+        assert array.shape == (side, side), label
+    for pattern, entry in LABELS.items():
+        for label in names_of(pattern, list(device.slabs), list(POLICIES)):
+            assert found[label].dtype == np.dtype(entry["dtype"]), label
+    assert found["displacement_um"].max() > 10.0 and found["blink"].any()
+    lines = found["centreline_superficial"] > 0
+    assert lines.sum() > 4 * pixels
+    # a line lies on the lumen that the scan acquired: it was drawn where the first
+    # volume read, on the pixels of this picture
+    over_lumen = ndimage.binary_dilation(found["lumen_superficial"] > 0, iterations=1)
+    assert (lines & over_lumen).sum() > 0.97 * lines.sum()
+    still = labels(made, acquire(made, 3, Acquisition(motion=0.0)))
+    assert not np.array_equal(still["centreline_superficial"] > 0, lines)
+
+
+# Builds the network of 90,000 segments that the cost of a scan is measured on, with a
+# strand for every capillary so that every policy can be drawn, scans it as the device
+# does and with three times its motion, and makes the labels of each: of the first for
+# the first time, when the scene keeps what the labels work out for a beam, and a
+# second time, and those of the scan with motion. Prints the pieces of the scene, the
+# seconds of the three calls as the time that the processor worked for the process and
+# then by the clock, the A-scans that the scan with motion read beside their place, the
+# number of the labels, and the peak of the process in MB (nan where the system does
+# not keep it).
+LABEL_COST_SCRIPT = """
+import sys, time
+import numpy as np
+sys.path.insert(0, sys.argv[3])
+import octa_helpers
+from vivarium_eye_vessels.octa.acquire import acquire
+from vivarium_eye_vessels.octa.labels import labels
+from vivarium_eye_vessels.octa.presets import PRESETS
+from vivarium_eye_vessels.octa.randomise import Acquisition
+from vivarium_eye_vessels.octa.scene import build_scene
+
+device = PRESETS[sys.argv[1]]
+nodes, segments, meta = octa_helpers.dense_network(device, float(sys.argv[2]))
+capillary = (segments["kind"] == octa_helpers.CAPILLARY).to_numpy()
+line = np.cumsum(np.diff(segments["a"].to_numpy(), prepend=-2) != 1)
+segments["strand"] = np.where(capillary, line, -1)
+made = build_scene(nodes, segments, meta, octa_helpers.FLAT, device)
+nominal = acquire(made, 2, Acquisition(motion=0.0))
+moving = acquire(made, 2, Acquisition(motion=3.0))
+worked, clock = [time.process_time()], [time.perf_counter()]
+
+def done():
+    worked.append(time.process_time())
+    clock.append(time.perf_counter())
+
+found = labels(made, nominal)
+done()
+labels(made, nominal)
+done()
+labels(made, moving)
+done()
+displaced = int((moving.record["displacement_um"] > 0).sum())
+peak = float("nan")
+try:
+    with open("/proc/self/status") as status:
+        marks = [line.split()[1] for line in status if line.startswith("VmHWM:")]
+    peak = float(marks[0]) / 1024.0
+except (OSError, IndexError):
+    pass
+print(made.counts["segments_in_field"], *np.diff(worked), *np.diff(clock), displaced, len(found), peak)
+"""
+
+
+def test_what_the_labels_of_a_scan_cost(capsys: pytest.CaptureFixture[str]) -> None:
+    """The labels of a scan of 90,000 segments at 3 mm, every label of the three slabs
+    of an AngioVue with the five policies. The seconds are printed, as the time that
+    the processor worked for the process and, in brackets, by the clock. More than 15
+    s of work for the labels of a scan without motion, the first of a scene, is
+    warned of and not failed; the labels of a scan with displaced B-scans take longer
+    by what the displaced A-scans read again. The whole process, the scene and three
+    scans with it, stays under 1.2 GB."""
+    ran = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            LABEL_COST_SCRIPT,
+            "angiovue_3mm",
+            "0.086",
+            str(Path(__file__).parent),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    )
+
+    in_field, *seconds, displaced, count, peak_mb = (
+        float(number) for number in ran.stdout.split()
+    )
+    (first, second, moving), by_clock = seconds[:3], seconds[3:]
+
+    with capsys.disabled():
+        print(
+            f"\nangiovue_3mm, {in_field:,.0f} segments, {count:.0f} labels: those of a scan "
+            f"without motion in {first:.1f} s ({by_clock[0]:.1f} s by the clock; with what "
+            f"the scene keeps for the labels), a second time in {second:.1f} s "
+            f"({by_clock[1]:.1f} s), those of a scan with three times the motion of the "
+            f"device, in which {displaced:,.0f} A-scans read beside their place, in "
+            f"{moving:.1f} s ({by_clock[2]:.1f} s), peak of the process {peak_mb:.0f} MB"
+        )
+    assert 90_000 <= in_field < 99_000 and len(by_clock) == 3
+    assert count == 50 and displaced > 3000
+    if first > 15.0:
+        warnings.warn(
+            f"The labels of a scan of {in_field:,.0f} segments for angiovue_3mm took "
+            f"{first:.1f} s of work on one core, and {moving:.1f} s for a scan with "
+            "displaced B-scans: more than 15 s.",
+            stacklevel=1,
+        )
+    if math.isnan(peak_mb):
+        pytest.skip("This system does not keep the peak of the memory of a process.")
+    assert peak_mb < 1024.0 * 1.2

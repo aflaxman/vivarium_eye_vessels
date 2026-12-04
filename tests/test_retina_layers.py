@@ -39,6 +39,7 @@ from vivarium_eye_vessels.retina import (
     layers,
     plexus,
     tissue,
+    whatever_numpy_reports,
 )
 
 UM = 1e-3
@@ -2350,6 +2351,169 @@ def test_a_thin_vessel_keeps_its_depth_across_the_edge_of_the_disc() -> None:
                 largest_stepping = max(largest_stepping, steps[off_the_centre].max() / UM)
         assert largest < 20.0, f"seed {seed}"
         assert largest_stepping > 60.0, f"seed {seed}"
+
+
+# ------------------------------------------------------------------------- the last digit
+@whatever_numpy_reports
+def what_growth_reads(
+    model: layers.Layers,
+    x: np.ndarray,
+    y: np.ndarray,
+    radius: np.ndarray,
+    vessel: np.ndarray,
+    in_another_order: bool = False,
+) -> dict[str, np.ndarray]:
+    """What the model says that is saved in a network or enters the growth of its beds,
+    computed here of its thicknesses, surfaces, traits and parameters alone, operation
+    for operation as it was computed when the pattern of the beds was measured: the
+    depth of a drawn vessel, the depth of the superficial sheet, how far the two upper
+    beds have left the single sheet, and of the three beds the fall, the fill-in and
+    the length that is asked.
+
+    ``in_another_order`` gives the same rules as they can be written as well: a
+    thickness in um as the thickness over 1e-3 mm, what a wide vessel sinks by as the
+    layer less the radius less the vessel with its cover, the fall of the intermediate
+    bed as one exponential, and the two densities of an eye multiplied first.
+    """
+    p, traits = model.params, model.traits
+    thickness, surfaces = model.thickness(x, y), model.boundaries(x, y)
+    inner, nfl, gcl = model.inner(x, y), thickness["nfl"], thickness["gcl"]
+    if in_another_order:
+        inner_um, gcl_um, lumen_um = inner / 1e-3, gcl / 1e-3, 2.0 * radius / 1e-3
+    else:
+        inner_um, gcl_um, lumen_um = 1e3 * inner, 1e3 * gcl, 2e3 * radius
+    slope_ends, slope_ended = p["foveal_reach"]
+    far = smoothstep((np.hypot(x, y) - slope_ends) / (slope_ended - slope_ends))
+    said = {}
+
+    cover = 1e-3 * p["cover"]
+    above, below = p["boundary_offset"]
+    at_border = surfaces["z_nfl_gcl"] + 1e-3 * np.where(vessel == ARTERY, above, below)
+    room = nfl - radius - (radius + cover) if in_another_order else nfl - 2 * radius - cover
+    riding = radius + cover + p["ride"] * np.clip(room, 0.0, None)
+    wide_from, wide_over = p["large"]
+    wide = smoothstep((lumen_um - wide_from) / wide_over)
+    disc, disc_radius = np.asarray(model.anat["disc"]), model.anat["disc_radius"]
+    from_rim = np.hypot(x - disc[0], y - disc[1]) - disc_radius
+    if p["large_from_disc"] > 0.0:
+        rides = np.maximum(wide, 1.0 - smoothstep(from_rim / p["large_from_disc"]))
+    else:
+        rides = np.where(from_rim < 0.0, 1.0, wide)
+    said["vessel depth"] = np.maximum(
+        radius + cover, (1 - rides) * at_border + rides * riding
+    )
+
+    thin, deeper, from_um, over_um, spread, least_level, most_level = p["svp_level"]
+    usual = thin + deeper * smoothstep((gcl_um - from_um) / over_um)
+    level = np.clip(usual + spread * model.depth_noise(1, x, y), least_level, most_level)
+    own = surfaces["z_nfl_gcl"] + level * gcl
+    one_sheet = 0.5 * (surfaces["z_ipl_inl"] + surfaces["z_inl_opl"])
+    begins, over = p["icp_blend"]
+    left = np.maximum(smoothstep((inner_um - traits["t_crit"]) / p["svp_blend"]), far)
+    said["blend 1"] = left
+    said["blend 2"] = np.maximum(
+        smoothstep((inner_um - traits["t_crit"] - begins) / over), far
+    )
+    said["sheet depth"] = (1 - left) * one_sheet + left * own
+
+    for bed, name in ((1, "svp"), (2, "icp"), (3, "dcp")):
+        least, span, start = p[f"rise_{name}"]
+        share = least + (1.0 - least) * smoothstep(
+            (inner_um - traits["t_crit"] - start) / span
+        )
+        filled = share + (1.0 - share) * far
+        if bed == 2:
+            temporal, nasal, superior, inferior = p["icp_axes"]
+            scale, steepness = p["icp_fade"]
+            e = np.hypot(
+                x / np.where(x < 0, temporal, nasal), y / np.where(y > 0, superior, inferior)
+            )
+            if in_another_order:
+                fall = np.exp(-((e / scale) ** steepness))
+            else:
+                fall = np.sqrt(np.exp(-2.0 * (e / scale) ** steepness))
+        else:
+            table = p[f"{name}_fall"]
+            fall = np.interp(np.hypot(x, y), table[:6], table[6:])
+        plateau, power = p[f"length_{name}"], p["rise_power"][bed - 1]
+        density, of_bed = traits["density"], traits[f"density_bed_{bed}"]
+        if in_another_order:
+            length = density * of_bed * plateau * fall * filled**power
+        else:
+            length = plateau * density * of_bed * fall * filled**power
+        said[f"fall {bed}"], said[f"filled {bed}"], said[f"length {bed}"] = (
+            fall,
+            filled,
+            length,
+        )
+    return said
+
+
+def test_what_growth_reads_is_computed_in_the_order_in_which_the_beds_were_measured() -> None:
+    """Growth turns a last digit of what it reads into another course of a few
+    capillaries, and a depth is saved as it is computed. So the depth of a drawn
+    vessel, the depth of the superficial sheet, the blends of the two upper beds and
+    the fall, the fill-in and the length of the three beds are the numbers of one
+    order of operations, to the last bit, at six thousand places of each of three
+    eyes: the order in which they were computed when the pattern of the beds was
+    measured. The same rules written in another order agree with them to twelve
+    digits and are other numbers at some of the places, which is what this test would
+    not let pass."""
+    differ_by_the_order = {
+        "vessel depth",
+        "sheet depth",
+        "blend 1",
+        "blend 2",
+        "fall 2",
+        *(f"filled {bed}" for bed in (1, 2, 3)),
+        *(f"length {bed}" for bed in (1, 2, 3)),
+    }
+    for seed in (SEED, 3, 2**63):
+        model = layers_of(seed)
+        x, y = places_of(model, 6000)
+        rng = np.random.default_rng(seed % 2**32)
+        radius = rng.uniform(0.003, 0.08, len(x))
+        vessel = np.where(rng.random(len(x)) < 0.5, ARTERY, VEIN)
+
+        asked = {
+            "vessel depth": model.vessel_depth(x, y, radius, vessel),
+            "sheet depth": model.bed_depth(1, x, y),
+            "blend 1": model.blend(1, x, y),
+            "blend 2": model.blend(2, x, y),
+        }
+        for bed in (1, 2, 3):
+            asked[f"fall {bed}"] = model.fall(bed, x, y)
+            asked[f"filled {bed}"] = model.filled(bed, x, y)
+            asked[f"length {bed}"] = model.bed_length(bed, x, y)
+
+        measured = what_growth_reads(model, x, y, radius, vessel)
+        another = what_growth_reads(model, x, y, radius, vessel, in_another_order=True)
+        assert set(asked) == set(measured)
+        for name, ours in asked.items():
+            assert np.array_equal(ours, measured[name]), f"{name}, seed {seed}"
+            np.testing.assert_allclose(ours, another[name], rtol=1e-12, atol=1e-15)
+            other_digits = int((ours != another[name]).sum())
+            if name in differ_by_the_order:
+                assert other_digits >= 5, f"{name}, seed {seed}"
+            else:
+                assert other_digits == 0, f"{name}, seed {seed}"
+        # the places hold what the rules tell apart: the foveal slope, where a bed is
+        # filling in and leaving the single sheet, vessels that ride and vessels that
+        # do not, and the 0.3 mm outside the rim of the disc
+        assert ((asked["filled 1"] > 0.3) & (asked["filled 1"] < 1.0)).sum() > 100
+        assert ((asked["blend 2"] > 0.0) & (asked["blend 2"] < 1.0)).sum() > 50
+        disc, disc_radius = np.asarray(model.anat["disc"]), model.anat["disc_radius"]
+        from_rim = np.hypot(x - disc[0], y - disc[1]) - disc_radius
+        assert ((from_rim > 0.0) & (from_rim < 0.3)).sum() > 100
+
+        # with a step at the rim of the disc in the place of those 0.3 mm, the depth of
+        # a vessel is that of the measured pattern at every place
+        stepping = layers_of(seed, {"large_from_disc": 0.0})
+        stepped = what_growth_reads(stepping, x, y, radius, vessel)["vessel depth"]
+        assert np.array_equal(stepping.vessel_depth(x, y, radius, vessel), stepped)
+        differs = stepped != asked["vessel depth"]
+        assert differs.sum() > 20 and (from_rim[differs] > 0.0).all()
+        assert (from_rim[differs] < 0.3).all()
 
 
 # ------------------------------------------------------------------------- the whole model

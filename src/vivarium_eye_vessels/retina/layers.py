@@ -74,6 +74,21 @@ slope and how far a bed has left it (:meth:`Layers.single_sheet`,
 a bed (:meth:`Layers.ring_noise`, :meth:`Layers.depth_noise`), are methods that a
 subclass can replace by others.
 
+**The last digit.** Four answers of the model are saved in a network or enter the
+growth of its beds: the depth of a drawn vessel (:meth:`Layers.vessel_depth`), the depth
+of the superficial sheet (:meth:`Layers.bed_depth` of bed 1), how far a bed has left the
+single sheet (:meth:`Layers.blend`) and the length that a bed is asked for
+(:meth:`Layers.bed_length` of the beds 1 to 3, with :meth:`Layers.fall` and
+:meth:`Layers.filled`). Growth turns a last digit of one of them into another course of
+a few capillaries. So each is computed operation for operation as it was when the
+pattern of the beds was measured: a thickness in um is 1e3 times the thickness in mm
+and not the thickness over 1e-3; a wide vessel sinks by a share of the nerve fibre layer
+less twice its radius less its cover, in this order; the fall of the intermediate bed is
+the root of exp(-2 (e / first) ** second); and a length is the plateau times the density
+of the eye, times that of the bed, times the fall, times the power of the fill-in, in
+this order. Another order of the same operations is another bed, and a test holds each
+of the four to its order bit for bit.
+
 Places are in mm in the frame of the engine (fovea at the origin, disc at positive x, +y
 superior). Thicknesses and depths are returned in mm; the parameters and the traits are
 written in um where anatomy is. The constants of the mean eye were fitted to the sector
@@ -151,6 +166,10 @@ TRAITS = (
 )
 
 _UM = 1e-3  # mm in one um
+# um in one mm. Where a number of the model is saved in a network or enters the growth of
+# its beds, a length in um is this times the length in mm, as the pattern of the beds was
+# measured: the length over _UM is another number in its last digit.
+_PER_MM = 1e3
 _MACULAR_LAYERS = ("gcl", "ipl", "inl", "opl")
 _BEDS = (0, 1, 2, 3)
 _SHEETS = (0, 1, 2)
@@ -1014,20 +1033,23 @@ class Layers:
         """Share to which a bed has filled in, by the inner retina (mm) at a place and
         its distance from the fovea: a bed fills in outwards from its inner edge."""
         least, span, start = self.params[_RISE[bed]]
-        beyond_um = inner / _UM - self.traits["t_crit"] - start
+        beyond_um = _PER_MM * inner - self.traits["t_crit"] - start
         share = least + (1.0 - least) * _ramp(beyond_um, 0.0, span)
         return share + (1.0 - share) * self._far_from_fovea(r)
 
     def _fall(self, bed: int, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         """Share of its plateau that the superficial, the intermediate or the deep bed
-        has at places, by where they lie towards the periphery."""
+        has at places, by where they lie towards the periphery. That of the
+        intermediate bed is computed as the root of the share of its points per area,
+        the square of the share of its length."""
         p = self.params
         if bed == 2:
             temporal, nasal, superior, inferior = p["icp_axes"]
             horizontal = x / np.where(x < 0.0, temporal, nasal)
             vertical = y / np.where(y > 0.0, superior, inferior)
             scale, steepness = p["icp_fade"]
-            return np.exp(-((np.hypot(horizontal, vertical) / scale) ** steepness))
+            per_area = np.exp(-2.0 * (np.hypot(horizontal, vertical) / scale) ** steepness)
+            return np.sqrt(per_area)
         table = p[_FALL[bed]]
         knots = len(table) // 2
         return np.interp(np.hypot(x, y), table[:knots], table[knots:])
@@ -1037,7 +1059,7 @@ class Layers:
         inner retina (mm) at a place and its distance from the fovea."""
         if bed == 3:
             return np.ones(np.shape(inner))
-        beyond_um = inner / _UM - self.traits["t_crit"]
+        beyond_um = _PER_MM * inner - self.traits["t_crit"]
         start, span = (
             (0.0, self.params["svp_blend"]) if bed == 1 else self.params["icp_blend"]
         )
@@ -1168,15 +1190,15 @@ class Layers:
         bed, p, traits = _bed(bed), self.params, self.traits
         x, y = _places(x, y)
         layers = self._thickness(x, y)
-        of_eye = traits["density"] * traits[f"density_bed_{bed}"]
+        density, of_bed = traits["density"], traits[f"density_bed_{bed}"]
         if bed == 0:
             beyond_um = layers["nfl"] / _UM - p["rpc_from"]
             share = np.clip(1.0 - np.exp(-beyond_um / p["rpc_rise"]), 0.0, None)
-            return of_eye * p[_LENGTH[bed]] * share
+            return density * of_bed * p[_LENGTH[bed]] * share
         inner = self._boundaries(x, y, layers)["z_opl_onl"]
         filled = self._filled(bed, inner, np.hypot(x, y))
         asked = filled ** p["rise_power"][bed - 1]
-        return of_eye * p[_LENGTH[bed]] * self._fall(bed, x, y) * asked
+        return p[_LENGTH[bed]] * density * of_bed * self._fall(bed, x, y) * asked
 
     def _sheet_depth(self, nfl: np.ndarray, sheet: int) -> np.ndarray:
         """Depth (mm) of a sheet of the bed of the nerve fibre layer where that layer
@@ -1229,7 +1251,7 @@ class Layers:
         apart = self._blend(bed, surfaces["z_opl_onl"], np.hypot(x, y))
         if bed == 1:
             thin, deeper, from_um, over_um, spread, least, most = p["svp_level"]
-            level = thin + deeper * _ramp(layers["gcl"] / _UM, from_um, over_um)
+            level = thin + deeper * _ramp(_PER_MM * layers["gcl"], from_um, over_um)
             level = np.clip(level + spread * wave, least, most)
             own = surfaces["z_nfl_gcl"] + level * layers["gcl"]
             return (1.0 - apart) * one_sheet + apart * own
@@ -1283,11 +1305,12 @@ class Layers:
         nfl = self._thickness(x, y)["nfl"]
         above, below = p["boundary_offset"]
         at_border = nfl + _UM * np.where(vtype == ARTERY, above, below)
-        covered = radius + _UM * p["cover"]
-        riding = covered + p["ride"] * np.maximum(nfl - radius - covered, 0.0)
+        cover = _UM * p["cover"]
+        covered = radius + cover
+        riding = covered + p["ride"] * np.maximum(nfl - 2.0 * radius - cover, 0.0)
         outside_disc = np.hypot(x - self._disc[0], y - self._disc[1]) - self._disc_radius
         rides = np.maximum(
-            _ramp(2.0 * radius / _UM, *p["large"]),
+            _ramp(2.0 * _PER_MM * radius, *p["large"]),
             1.0 - _ramp(outside_disc, 0.0, p["large_from_disc"]),
         )
         return np.maximum(covered, (1.0 - rides) * at_border + rides * riding)

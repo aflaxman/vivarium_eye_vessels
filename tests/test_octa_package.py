@@ -23,11 +23,11 @@ takes both. What the two hand it is held here by its rules (``acquire.beam_um``,
 computed, and it ends inside the grid on which the scene has drawn the vessels, also in
 the scan that the randomiser draws furthest out of focus; a depth cell of a scene gives
 the key of its random numbers; the unit of a picture follows the speckle of its scan;
-and the acquisition acts on every setting of a scan or refuses it by its name. And what
-the acquisition hands on: its picture of a network of the bench lies where the bench
-reads it, and the measures take the pictures of a shot as they are, those at equal
-length of line in a region that is found on the superficial picture. None of this loads
-Vivarium or the growth engine.
+and the acquisition acts on every setting of a scan and takes every scan that the
+randomiser draws, as it is drawn. And what the acquisition hands on: its picture of a
+network of the bench lies where the bench reads it, and the measures take the pictures
+of a shot as they are, those at equal length of line in a region that is found on the
+superficial picture. None of this loads Vivarium or the growth engine.
 
 A slab is composed of its flow, of the tail of the vessels above it and of its static
 noise. Which slab has a tail follows from the surface at which its rule begins, which a
@@ -52,15 +52,17 @@ bound that a plan sets to its events lies far beyond any of them; a B-scan that 
 displaced as far as the beam of its scan lets it be still has all of its beam on the
 grid, where one that is displaced as far as a scan in focus may be has not; and the
 shifts of a plan are what the composition reads the weight of a tail through, by the
-one convention of a displacement and within its reach.
+one convention of a displacement and within its reach. The acquisition draws that plan
+for every scan and writes into the record of the shot what it was.
 
 The labels of a shot are a seam of their own. They are made of the scene and of the
-record of the shot, and have to lie where the picture lies, take every shot that the
-acquisition makes, and be read by the measures as the labels of a public data set are.
-What hides a vessel in them has to be what the composition lays into the picture: a
-vessel leaves a label at the background at which the noise of the pictures reaches its
-ridge, and at the tails setting from which the record of a shot marks its flow as
-removed.
+record of the shot, and have to lie where the picture lies, take every shot of a scan
+without motion that the acquisition makes, refuse one of a scan with motion for as long
+as they do not follow a displaced B-scan, and be read by the measures as the labels of a
+public data set are. What hides a vessel in them has to be what the composition lays
+into the picture: a vessel leaves a label at the background at which the noise of the
+pictures reaches its ridge, and at the tails setting from which the record of a shot
+marks its flow as removed.
 
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
@@ -288,7 +290,6 @@ PUBLIC = {
         "grey_levels",
         "exported",
         "acquire",
-        "settings_without_a_step",
     ),
     "labels": (
         "LABELS",
@@ -307,9 +308,12 @@ PUBLIC = {
 # interface has a name for neither. And every Gaussian filter of the instrument, the
 # beam, the smoothing and the local background of the acquisition as the fields of the
 # noise of the composition, is refused beyond one and the same number of pixels, which
-# is also where the labels refuse the smoothing and the beam of a shot.
+# is also where the labels refuse the smoothing and the beam of a shot. And the tissue
+# that a slab holds at an A-scan, by which a bright line of the acquisition raises it,
+# is counted as the composition counts it for the static noise of the slab: between
+# its bounds and not above the inner surface.
 TAKEN_FROM_ANOTHER_MODULE = {
-    ("acquire", "compose"): ("_MOST_SIGMA_PX",),
+    ("acquire", "compose"): ("_MOST_SIGMA_PX", "_inner_surface", "_tissue_between"),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
     ("labels", "compose"): ("_MOST_SIGMA_PX",),
 }
@@ -498,9 +502,10 @@ def test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_li
     same, where two modules have to compute with one and the same thing and the
     interface has no name for it: the speckle of a scan and the unit of its picture
     have one quantile function for a look, and one depth beyond which a speckle is not
-    correlated; and the filters of the acquisition, of the composition and of the
-    labels have one width beyond which a filter is refused. A name more is a decision,
-    as a public name is, and it is made here."""
+    correlated; the filters of the acquisition, of the composition and of the labels
+    have one width beyond which a filter is refused; and the bright lines of the
+    acquisition and the static noise of the composition count the tissue of a slab
+    alike. A name more is a decision, as a public name is, and it is made here."""
     sources = {
         source.stem: source
         for source in (
@@ -1824,14 +1829,16 @@ def test_a_full_cell_of_the_reference_lumen_has_the_looks_that_the_raster_gives_
     assert 0.002 < abs(plateau_gain(device) - plateau_gain(other)) < 0.01
 
 
-def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None:
+def test_the_acquisition_acts_on_every_setting_of_a_scan() -> None:
     """An ``Acquisition`` holds the settings that the randomiser draws, and the
     acquisition makes the picture of them. A setting that it neither acted on nor
     refused would give, without a word, a scan that is not the scan that was asked for.
-    So every setting, changed alone, changes a picture or is refused by its name, for a
-    step that the chain does not have: those are the two settings of motion, and no
-    other. One setting changes nothing by itself: the direction of a tilt, while there
-    is no tilt. The scan has static noise, through which its signal strength acts."""
+    The chain has a step for every setting: each, changed alone, changes a picture, and
+    none is refused. One setting changes nothing by itself: the direction of a tilt,
+    while there is no tilt. The scan has static noise, through which its signal
+    strength acts; and under its seed the plan of the device has an event at the
+    motion of the nominal scan, through which the motion acts on a device that has
+    neither bright lines nor dark ones."""
     device = small_pattern("plex_3mm")
     nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
@@ -1856,16 +1863,12 @@ def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None
     assert list(changed) == settings
 
     as_it_was = acquire(made, 3, as_scanned)
-    acted_on, refused, without_effect = [], [], []
+    acted_on, without_effect = [], []
     for setting in settings:
         scan = dataclasses.replace(as_scanned, **{setting: changed[setting]})
         assert getattr(scan, setting) != getattr(as_scanned, setting), setting
-        try:
-            shot = acquire(made, 3, scan)
-        except NotImplementedError as error:
-            assert f"takes {setting} = " in str(error), setting
-            refused.append(setting)
-            continue
+        shot = acquire(made, 3, scan)
+        assert shot.record["acquisition"] == dataclasses.asdict(scan), setting
         same = all(
             np.array_equal(shot.images[slab], picture)
             for slab, picture in as_it_was.images.items()
@@ -1873,15 +1876,82 @@ def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None
         (without_effect if same else acted_on).append(setting)
 
     assert without_effect == ["tilt_angle"]
-    # the chain has a step for every setting but those of motion, and it says so
-    assert refused == ["blinks", "motion"] == list(chain.settings_without_a_step())
-    assert len(acted_on) == len(settings) - 3
+    assert len(acted_on) == len(settings) - 1
+    # no table of settings without a step is left, and no reader of one
+    assert not hasattr(chain, "settings_without_a_step")
+    assert not hasattr(chain, "_WITHOUT_A_STEP")
+    assert len(motion.plan(device, 3, 0, 1.0, 0).events) == 1
     # with a tilt its direction acts as well
     tilted = dataclasses.replace(as_scanned, tilt=0.2)
     turned = dataclasses.replace(tilted, tilt_angle=1.0)
     assert not np.array_equal(
         acquire(made, 3, turned).images["all"], acquire(made, 3, tilted).images["all"]
     )
+
+
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -> None:
+    """The randomiser draws the settings of a scan and the acquisition makes the scan as
+    it is drawn: it replaces no setting and refuses none, on every preset with the
+    pattern of its device. So for the nominal scan, for scans of a clinic at the full
+    amount and of healthy eyes at half of it, and for a scan with every setting at the
+    end of the range in which the randomiser draws it: the greatest motion that it can
+    draw, with a blink, far out of focus, under a deep shadow. The plan of the motion
+    of a scan is the plan of its seed at its motion and its blinks, and no A-scan is
+    displaced beyond the reach that the beam of the scan leaves it."""
+    shape = PARAMS["motion_shape"]
+    greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
+    furthest = Acquisition(
+        signal=PARAMS["signal_range"][0],
+        speckle=math.exp(4.0 * PARAMS["speckle_sd"]),
+        background=math.exp(4.0 * PARAMS["background_sd"]),
+        black_shift=4.0 * PARAMS["black_shift_sd"],
+        defocus_um=max(PARAMS["defocus_range_um"][1], PARAMS["defocus_strong_range_um"][1]),
+        tilt=PARAMS["tilt_range"][1],
+        tilt_angle=2.0,
+        vignette=PARAMS["vignette_range"][1],
+        floaters=4,
+        blinks=1,
+        motion=greatest,
+        tails=1.0 + 4.0 * PARAMS["tails_sd"],
+    )
+    device = PRESETS[name]
+    nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    scans = [Acquisition(), furthest]
+    scans += [draw(device, seed, 1.0, "clinic") for seed in range(2, 5)]
+    scans += [draw(device, seed, 0.5, "healthy") for seed in range(5, 7)]
+    assert all(scan.motion > 0 for scan in scans) and furthest.motion > 25.0
+
+    displaced, records = 0, []
+    for seed, scan in enumerate(scans):
+        shot = acquire(made, seed, scan, [om.SUPERFICIAL])
+        record = shot.record
+        records.append(record)
+        assert record["acquisition"] == dataclasses.asdict(scan), (name, seed)
+        picture = shot.images[om.SUPERFICIAL]
+        assert picture.shape == shot_shape(device) and picture.max() > 100
+        assert len(record["volumes"]) == device.volumes
+        reach = motion.reach_px(device, record["beam_um"])
+        both = motion.strips(device, seed, scan.motion)
+        cut = 0
+        for volume, of_volume in enumerate(record["volumes"]):
+            one = motion.plan(device, seed, volume, scan.motion, scan.blinks)
+            assert of_volume["events"] == list(one.events), (name, seed)
+            assert of_volume["blinks"] == list(one.blinks)
+            shift, beyond = motion.shifts(made.grid, volume, one.offset_um, both, reach)
+            assert np.array_equal(of_volume["shift_px"], shift)
+            assert np.abs(shift).max() <= reach <= 24
+            cut += int(beyond.sum())
+        assert record["limited"] == cut
+        displaced += int((record["displacement_um"] > 0).any())
+    # the scan at the ends of the ranges is one with many events, whose steps are cut at
+    # the reach of a beam that is far out of focus, and with the band of a blink
+    record = records[scans.index(furthest)]
+    assert sum(len(volume["events"]) for volume in record["volumes"]) >= 3
+    assert record["limited"] > 0 and record["blink"].any()
+    assert (record["displacement_um"] > 0).any() and displaced >= 1
+    assert motion.reach_px(device, record["beam_um"]) < 24
 
 
 def test_a_slab_has_a_tail_unless_it_begins_at_the_inner_surface() -> None:
@@ -2154,10 +2224,11 @@ def test_the_measures_at_equal_length_take_the_pictures_of_a_shot() -> None:
 
 def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> None:
     """The instrument takes a network as tables. A process that has built a scene, drawn
-    a scan and made its picture, with static noise and tails, has loaded no Vivarium, no
-    component and nothing of the growth engine: of its package the exchange format
-    alone, whose lists a scene checks a network against. So nothing of the instrument
-    can read or advance the generator of an eye."""
+    a scan and made its picture as the scan was drawn, with static noise, tails and
+    displaced B-scans, has loaded no Vivarium, no component and nothing of the growth
+    engine: of its package the exchange format alone, whose lists a scene checks a
+    network against. So nothing of the instrument can read or advance the generator of
+    an eye."""
     directory = Path(octa.__file__).parent
     assert all((directory / f"{module}.py").is_file() for module in OF_A_PICTURE)
     script = "\n".join(
@@ -2184,11 +2255,11 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
             "assert made.cell(8).cover.any() and made.pieces.weight[0] > 0.99",
             "scan = randomise.draw(made.preset, 7, 1.0, 'clinic')",
             "randomise.generator(7, 'speckle', 0, 1008).random(3)",
-            "for name, value in acquire.settings_without_a_step().items():",
-            "    scan = dataclasses.replace(scan, **{name: value})",
             "shot = acquire.acquire(made, 7, scan)",
+            "assert shot.record['acquisition'] == dataclasses.asdict(scan)",
             "assert shot.images['superficial'].max() > 100",
             "assert shot.images['deep'].any() and shot.record['replica']['deep'].any()",
+            "assert (shot.record['displacement_um'] > 0).any()",
             "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",
             "print('\\n'.join(loaded))",
         ]
@@ -2221,19 +2292,17 @@ def a_row_of_a_scans(device: Preset, row: int) -> float:
     return device.field_mm / 2 - (row + 0.5) * pitch_um(device) / 1000.0
 
 
-def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
-    """The labels refuse a shot with a setting for which they have no step, and the
-    acquisition refuses a scan with one for which it has none. The labels must not lag
-    behind: a setting that they refuse is one that the acquisition refuses as well, at
-    the same value. Where the acquisition gains a step, the labels gain theirs with it,
-    or this fails: so they did for static noise and tails, for which they ask the
-    composition. And every scan that the acquisition takes gives a shot that has its
-    labels: the nominal scan without its motion, that scan changed in each of its
-    settings alone, and the scans that the randomiser draws."""
-    of_the_chain = chain.settings_without_a_step()
+def test_the_labels_take_every_shot_of_a_scan_without_motion() -> None:
+    """The acquisition has a step for every setting of a scan and takes every scan. The
+    labels lag behind it in two settings, and say so: they refuse the shot of a scan
+    with a motion other than 0 or with a blink, by the name of the setting, for as long
+    as they do not follow a displaced B-scan and the band of a blink. They refuse no
+    other: the nominal scan without its motion, that scan changed in each of its other
+    settings alone, and the scans that the randomiser draws, taken without their motion
+    and their blinks, give shots that have their labels. A shot that the labels took
+    without following what moved in it would have labels that lie beside its picture."""
     of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
-    assert set(of_the_labels) <= set(of_the_chain)
-    assert all(of_the_chain[name] == off for name, off in of_the_labels.items())
+    assert of_the_labels == {"motion": 0.0, "blinks": 0}
     assert all(isinstance(step, str) and step for _, step in lb._WITHOUT_A_STEP.values())
     # a number that the labels and the acquisition each hold, because the labels read
     # the cells under the beam as the acquisition reads them; and the widest filter
@@ -2251,7 +2320,7 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
         ]
     )
     made = scene.build_scene(*tables, flat(FLAT_UM), device)
-    as_scanned = dataclasses.replace(Acquisition(), **of_the_chain)
+    as_scanned = dataclasses.replace(Acquisition(), **of_the_labels)
     changed = {
         "signal": -0.1,
         "display_gain": 1.1,
@@ -2273,15 +2342,23 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
     for setting, value in changed.items():
         assert getattr(as_scanned, setting) != value, setting
         scans.append(dataclasses.replace(as_scanned, **{setting: value}))
-    for seed in range(3):
-        scans.append(dataclasses.replace(draw(device, seed, 1.0, "clinic"), **of_the_chain))
+    as_drawn = [draw(device, seed, 1.0, "clinic") for seed in range(3)]
+    scans += [dataclasses.replace(scan, **of_the_labels) for scan in as_drawn]
+    # and with their motion: the nominal scan, and the scans as they were drawn
+    scans += [Acquisition(), *as_drawn]
     names: list[str] = []
-    taken = 0
+    taken, refused = 0, []
     for scan in scans:
-        try:
-            shot = acquire(made, 5, scan)
-        except NotImplementedError:
-            assert any(getattr(scan, name) != off for name, off in of_the_chain.items())
+        # the acquisition takes every one of them
+        shot = acquire(made, 5, scan)
+        moving = [name for name, off in of_the_labels.items() if getattr(scan, name) != off]
+        if moving:
+            with pytest.raises(
+                NotImplementedError,
+                match=rf"take a shot with {moving[0]} = 0(\.0)? only, and this shot",
+            ):
+                lb.labels(made, shot)
+            refused.append(moving)
             continue
         found = lb.labels(made, shot)
         taken += 1
@@ -2290,8 +2367,17 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
         assert all(label.shape == shot_shape(device) for label in found.values())
         # the wide vessel is drawn in every one of them
         assert found["visible_superficial"].sum() > 300 and found["policy_large"].any()
-    # all but the scans that ask for the motion that the acquisition does not have
-    assert taken == len(scans) - len(of_the_chain) and taken > 12
+    # all but the scans with motion or a blink: each of the two settings alone, the
+    # nominal scan and the three scans as they were drawn, one of them with both
+    assert taken == len(scans) - len(refused) and taken > 12
+    assert refused == [
+        ["blinks"],
+        ["motion"],
+        ["motion"],
+        ["motion"],
+        ["motion"],
+        ["motion", "blinks"],
+    ]
 
 
 @pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])

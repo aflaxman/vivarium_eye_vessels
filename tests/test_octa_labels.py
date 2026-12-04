@@ -33,8 +33,8 @@ weight of a tail: what the labels ask, and what they make of the answers, is hel
 against a stand-in in the place of the composition, whose answers are planted. That
 the answers of the composition itself are those of the pictures is held where the
 parts of the instrument are held against each other (``tests/test_octa_package.py``).
-The chain has no motion yet, and neither have the labels: a shot whose record says
-otherwise is made by hand, to show that it is refused.
+The chain has the motion of a scan and the labels do not follow it yet: a shot whose
+record says that its scan had some is made by hand here, to show that it is refused.
 
 Nothing is downloaded, and the one file that is read is the source of the module.
 """
@@ -619,10 +619,9 @@ def test_a_slab_that_the_preset_does_not_have_is_refused(
 def test_a_shot_with_a_setting_whose_step_the_labels_do_not_have_is_refused(
     scene_of_eye: Scene, shot_of_eye: Shot, setting: str, value: float, step: str
 ) -> None:
-    """The chain takes no scan with motion yet, so no shot has it. The labels have their
-    own list of what they cannot follow: a label that lay beside a displaced B-scan, or
-    in the band of a blink, would be wrong without a word once the chain takes such a
-    scan."""
+    """The chain takes a scan with motion, and the labels do not follow one yet. They
+    have their own list of what they cannot follow: a label that lay beside a displaced
+    B-scan, or in the band of a blink, would be wrong without a word."""
     assert getattr(CORE, setting) == 0
     with pytest.raises(
         NotImplementedError, match=f"no step for {step}.*{setting} = {value!r}"

@@ -48,9 +48,11 @@ because the measures load nothing of the instrument.
 The motion of a scan is drawn from numbers of a preset with two settings of the scan,
 and it is laid on the fine grid of a scene: every number of the motion of a preset acts
 on what is drawn; a plan is drawn for every scan that the randomiser draws, and the
-bound that a plan sets to its events lies far beyond any of them; and a B-scan that is
+bound that a plan sets to its events lies far beyond any of them; a B-scan that is
 displaced as far as the beam of its scan lets it be still has all of its beam on the
-grid, where one that is displaced as far as a scan in focus may be has not.
+grid, where one that is displaced as far as a scan in focus may be has not; and the
+shifts of a plan are what the composition reads the weight of a tail through, by the
+one convention of a displacement and within its reach.
 
 The labels of a shot are a seam of their own. They are made of the scene and of the
 record of the shot, and have to lie where the picture lies, take every shot that the
@@ -1442,6 +1444,99 @@ def test_a_b_scan_displaced_by_its_reach_has_its_beam_on_the_fine_grid_of_a_scen
         assert (too_far[on_the_vessel, :, 0] == towards * 24).all()
         assert read(too_far)[edge] < 0.995 * at_rest[scans // 2]
         assert read(too_far)[scans // 2] == pytest.approx(at_rest[scans // 2], abs=1e-6)
+
+
+def test_the_weight_of_a_tail_is_read_through_the_shifts_of_a_plan() -> None:
+    """A B-scan that is displaced reads everything at the place to which it is displaced:
+    its cells, and with them the weight of the tail of the vessel above, where that
+    weight follows the calibre. The shifts of a volume are one array, which the plan of
+    the motion gives and the composition takes as it is: whole fine pixels along x and
+    along y for every A-scan, by one convention, within a reach that ends inside the
+    fine grid of a scene. Offsets and strips are planted here: a B-scan that is
+    displaced by one A-scan towards greater x has the weights of its right neighbours,
+    one that is displaced by two A-scans towards greater y those of the B-scan two
+    above it, and one that is displaced beyond the reach those at the reach. The
+    B-scans of the first volume are rows, those of the second columns, and a strip
+    displaces a row of both alike. And the shifts of every plan that is drawn, also of
+    a scan with much motion and out of focus, are taken."""
+    device = dataclasses.replace(small_pattern("angiovue_3mm"), tail_by_calibre_um=37.5)
+    crossed = network(
+        [
+            vessel((0.0, 0.2), 0.0, 20.0, 30.0, kind=interchange.ARTERY),
+            vessel((0.1, 0.0), 90.0, 44.0, 60.0, kind=interchange.ARTERY),
+        ]
+    )
+    made = scene.build_scene(*crossed, flat(FLAT_UM), device)
+    grid, scans = made.grid, device.a_scans
+    in_place = compose.tail_weights(made, "deep")
+    assert isinstance(in_place, np.ndarray) and in_place.shape == (scans, scans)
+    assert len(np.unique(in_place)) > 2 and not np.array_equal(in_place, in_place.T)
+    reach = motion.reach_px(device, device.beam_fwhm_um)
+    assert reach == 24 and reach % FINE_PER_A_SCAN == 0
+    a_scan_um = pitch_um(device)
+
+    offset = np.zeros((scans, 2))
+    offset[20:40] = (a_scan_um, 0.0)
+    offset[60:70] = (0.0, 2.0 * a_scan_um)
+    offset[80:90] = (1e4, -1e4)
+    strip_of_rows = np.zeros((scans, 2))
+    strip_of_rows[45:50] = (-3.0 * a_scan_um, 0.0)
+    strips = (strip_of_rows, np.zeros((scans, 2)))
+    beyond = reach // FINE_PER_A_SCAN
+
+    def weights(volume: int) -> np.ndarray:
+        shift, cut = motion.shifts(grid, volume, offset, strips, reach)
+        assert shift.shape == (scans, scans, 2) and shift.dtype == np.int64
+        found = compose.tail_weights(made, "deep", shift)
+        assert isinstance(found, np.ndarray)
+        # the A-scans that the reach cut are those of the B-scans that were planted so
+        of_b_scans = cut.any(axis=1 - volume)
+        assert of_b_scans[80:90].all() and of_b_scans.sum() == 10
+        return found
+
+    # the first volume: its B-scans are the rows of a picture
+    by_rows = weights(0)
+    assert np.array_equal(by_rows[20:40, :-1], in_place[20:40, 1:])
+    assert np.array_equal(by_rows[60:70], in_place[58:68])
+    assert np.array_equal(
+        by_rows[80:90, :-beyond], in_place[80 + beyond : 90 + beyond, beyond:]
+    )
+    assert np.array_equal(by_rows[45:50, 3:], in_place[45:50, :-3])
+    at_rest = np.r_[0:20, 40:45, 50:60, 70:80, 90:100]
+    assert np.array_equal(by_rows[at_rest], in_place[at_rest])
+    # the second volume: its B-scans are the columns, and the strip of the rows 45 to
+    # 49 displaces it as it does the first
+    by_columns = weights(1)
+    off_the_strip = np.r_[0:45, 50:100]
+    assert np.array_equal(by_columns[off_the_strip, 20:40], in_place[off_the_strip, 21:41])
+    below = off_the_strip[off_the_strip >= 2]
+    assert np.array_equal(by_columns[below, 60:70], in_place[below - 2, 60:70])
+    assert np.array_equal(
+        by_columns[:-beyond, 80:90], in_place[beyond:, 80 + beyond : 90 + beyond]
+    )
+    at_rest = np.r_[3:20, 40:60, 70:80, 90:100]
+    assert np.array_equal(by_columns[45:50][:, at_rest], in_place[45:50][:, at_rest - 3])
+    assert np.array_equal(
+        by_columns[off_the_strip][:, at_rest], in_place[off_the_strip][:, at_rest]
+    )
+    assert not np.array_equal(by_rows, by_columns)
+
+    # every plan that is drawn gives shifts that the composition reads, also where
+    # they stand at the reach of a scan that is out of focus
+    blurred_um = beam_um(device, dataclasses.replace(QUIET, defocus_um=20.0))
+    short = motion.reach_px(device, blurred_um)
+    assert 0 < short < reach
+    at_the_reach = 0
+    for seed in range(12):
+        both = motion.strips(device, seed, 6.0)
+        for volume in range(device.volumes):
+            one = motion.plan(device, seed, volume, 6.0, 0)
+            for most in (reach, short):
+                shift, cut = motion.shifts(grid, volume, one.offset_um, both, most)
+                assert np.abs(shift).max() <= most
+                at_the_reach += int(cut.any())
+                assert compose.tail_weights(made, "deep", shift).shape == (scans, scans)
+    assert at_the_reach > 0
 
 
 def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:

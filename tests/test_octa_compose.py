@@ -138,6 +138,24 @@ def pit_grid(meta: dict[str, Any], pit_mm: float, rim_mm: float) -> dict[str, np
     return grid
 
 
+def sinking_grid(
+    meta: dict[str, Any], towards: str, um_per_mm: float
+) -> dict[str, np.ndarray]:
+    """A layer grid over field and margin of a network in which every surface below the
+    inner one lies deeper by ``um_per_mm`` for every mm towards positive x, or y, and
+    as deep as in the flat retina at the centre of the field."""
+    half = meta["field"]["side"] / 2 + meta["field"]["margin"]
+    steps = math.ceil(round(2 * half / GRID_STEP_MM, 6))
+    grid: dict[str, np.ndarray] = {}
+    for axis, centre in zip("xy", meta["field"]["centre"]):
+        grid[axis] = centre - half + GRID_STEP_MM * np.arange(steps + 1)
+    along = np.meshgrid(grid["x"], grid["y"])["xy".index(towards)]
+    for surface, flat_um in FLAT_DEPTHS_UM.items():
+        depth_um = flat_um + (0.0 if surface == "ILM" else um_per_mm) * along
+        grid[f"z_{surface.lower()}"] = (depth_um / 1000.0).astype(np.float32)
+    return grid
+
+
 def empty_with_a_pit(device: Preset, pit_mm: float, rim_mm: float) -> Scene:
     """The scene of a field without vessels for a preset, in a retina with a pit."""
     tables = om.empty_field(device.field_mm)
@@ -995,6 +1013,54 @@ def test_a_vessel_counts_for_the_tail_of_a_slab_when_it_has_lumen_above_it() -> 
     assert at_crossing[50, 50] == pytest.approx(weight_by_calibre(44.0), rel=1e-6)
     assert at_crossing[50, 10] == pytest.approx(weight_by_calibre(20.0), rel=1e-6)
     assert at_crossing[10, 50] == pytest.approx(weight_by_calibre(44.0), rel=1e-6)
+
+
+@pytest.mark.parametrize("towards", ["x", "y"])
+def test_a_vessel_has_lumen_above_a_slab_where_the_slab_begins_below_it(towards: str) -> None:
+    """Under layers that sink across the field by 30 um for every mm, the deep slab
+    begins 102 um deep at the centre of the field and deeper towards positive x, or y.
+    A level vessel of 20 um along that direction, its upper end 95 um deep, has lumen
+    above the slab from the place on where the slab begins below 95 um, 0.233 mm before
+    the centre: it has a weight from there on and none before. (Were the top of the
+    slab read turned or mirrored against the A-scans, the weight would begin
+    elsewhere, or nowhere; under flat surfaces that could not be seen.) The top is
+    that of the A-scan over which the middle of a piece lies: the pieces of this vessel
+    begin 3 um before the edge of an A-scan and have their middle in the next."""
+    device = dataclasses.replace(small(), tail_by_calibre_um=37.5)
+    along_x = towards == "x"
+    tables = network(
+        [
+            vessel(
+                (0.007, -0.005) if along_x else (0.005, 0.007),
+                0.0 if along_x else 90.0,
+                20.0,
+                105.0,
+            )
+        ]
+    )
+    made = build_scene(
+        *tables, from_layer_grid(sinking_grid(tables[2], towards, 30.0)), device
+    )
+    top_um = made.slabs["deep"].top_um
+    assert top_um[50, 50] == pytest.approx(102.15 if along_x else 101.85, abs=1e-3)
+
+    weights = tail_weights(made, "deep")
+
+    assert isinstance(weights, np.ndarray)
+    on_axis = weights[50] if along_x else weights[:, 50]
+    begins_below = (top_um[50] if along_x else top_um[:, 50]) > 95.0
+    # along x from column 27 on, along y in the rows up to 72
+    assert np.flatnonzero(begins_below).tolist() == (
+        list(range(27, 100)) if along_x else list(range(73))
+    )
+    # the lumen of a piece is drawn with round ends, which reach one A-scan further
+    reached = ndimage.binary_dilation(begins_below, iterations=1)
+    assert np.array_equal(on_axis > 0, reached)
+    assert set(on_axis[on_axis > 0]) == {weights[50, 60] if along_x else weights[40, 50]}
+    assert on_axis.max() == pytest.approx(weight_by_calibre(20.0), rel=1e-6)
+    # and beside the vessel there is no weight
+    beside = weights[:, 60] if along_x else weights[40]
+    assert (beside > 0).sum() == 3
 
 
 def test_the_weights_of_a_volume_whose_b_scans_are_displaced() -> None:

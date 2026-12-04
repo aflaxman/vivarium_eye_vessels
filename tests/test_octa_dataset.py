@@ -471,7 +471,7 @@ def test_every_scan_is_rendered_without_the_settings_that_have_no_step(
     )
     # nothing moved in a scan of such a data set, and its row says so
     for column in ("events", "strips", "blink_bands"):
-        assert {text for text in scans[column]} <= {"[[], []]", "[]"}, column
+        assert set(scans[column]) <= {"[[], []]", "[]"}, column
     assert not scans["limited"].any()
 
 
@@ -489,9 +489,9 @@ def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
     events and the blinks of every volume, the strips, and the number of A-scans
     whose shift the reach of the scan cut. They are in the frame of the eye, also for
     an eye whose pictures are written flipped: its row is the record of its shot,
-    and its picture the picture of that shot from left to right. The device of this
-    run moves many times as much as its preset and every scan has a blink, so that
-    the four scans hold everything that a record can."""
+    and its picture the picture of that shot flipped left to right. The device of
+    this run moves many times as much as its preset and every scan has a blink, so
+    that the four scans hold everything that a record can."""
     monkeypatch.setattr(labels, "_WITHOUT_A_STEP", {})
     restless = {
         "event_rate": 3.0,

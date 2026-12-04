@@ -17,7 +17,8 @@ What is held:
   seconds of ``times/``;
 - that every scan is rendered with the settings that the labels have no step for at
   the values at which their steps do nothing, and that rows, ``run.json`` and README
-  say so;
+  say so; and that a data set whose labels refuse nothing holds every scan as it was
+  drawn, with what moved in it;
 - the folders in the layout of the evaluation harness, with whole eyes on either side
   of the cut that the harness makes;
 - that no real picture is read and that Vivarium is not loaded;
@@ -468,6 +469,113 @@ def test_every_scan_is_rendered_without_the_settings_that_have_no_step(
         "Empty where every setting was rendered."
         in described["settings_not_rendered"].meaning
     )
+    # nothing moved in a scan of such a data set, and its row says so
+    for column in ("events", "strips", "blink_bands"):
+        assert {text for text in scans[column]} <= {"[[], []]", "[]"}, column
+    assert not scans["limited"].any()
+
+
+def test_a_data_set_whose_labels_refuse_nothing_holds_what_moved_in_its_scans(
+    networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The acquisition takes a scan with its motion and its blinks, and the record of
+    its shot says what moved. A data set leaves both out of a scan for as long as the
+    labels refuse the shot. Labels that refuse nothing stand in here for labels that
+    follow a displaced B-scan: the rule of the data set then does nothing. Every scan
+    is rendered as it was drawn, no row and no run.json names a setting that was not
+    rendered, and the README does not say that this is no data set of the instrument.
+
+    The row of a scan then holds what the record of its shot holds of its motion: the
+    events and the blinks of every volume, the strips, and the number of A-scans
+    whose shift the reach of the scan cut. They are in the frame of the eye, also for
+    an eye whose pictures are written flipped: its row is the record of its shot,
+    and its picture the picture of that shot from left to right. The device of this
+    run moves many times as much as its preset and every scan has a blink, so that
+    the four scans hold everything that a record can."""
+    monkeypatch.setattr(labels, "_WITHOUT_A_STEP", {})
+    restless = {
+        "event_rate": 3.0,
+        "strip_rate": [2.0, 2.0],
+        "bright_share": 0.4,
+        "dark_share": 0.4,
+        "offset_um": 45.0,
+    }
+    params = {
+        "presets": {"angiovue_3mm": {**PATTERN, "motion": restless}},
+        "randomise": {"blinks_rate": 1.0},
+    }
+
+    out = written(tmp_path / "out", [0, 1], networks, scans_per_scene=2, params=params)
+
+    dataset.check_dictionary(out)
+    settings = read_json(out / "run.json")["settings"]
+    assert dataset._settings_without_a_step() == {} == settings["settings_not_rendered"]
+    assert read_json(out / "dataset.json")["settings_not_rendered"] == {}
+    readme = sentences((out / "README.md").read_text(encoding="utf-8"))
+    assert "not a data set of the instrument" not in readme and "no step yet" not in readme
+    scans = pd.read_parquet(out / "scans.parquet")
+    assert list(scans["settings_not_rendered"]) == [""] * 4
+    assert list(scans["mirrored"]) == [True, True, False, False]
+
+    device, _ = dataset._device("angiovue_3mm", params["presets"]["angiovue_3mm"])
+    randomiser = randomise.parameters(params["randomise"])
+    kinds: set[str] = set()
+    events, bands, strips = [0, 0], [0, 0], [0, 0]
+    for _, row in scans.iterrows():
+        seed = int(row["seed"])
+        drawn = randomise.draw(device, seed, params=randomiser)
+        assert drawn.motion > 0 and drawn.blinks == 1
+        for field in dataclasses.fields(drawn):
+            assert row[field.name] == getattr(drawn, field.name), field.name
+        made, _ = dataset.scene_of(int(row["eye"]), "fovea", device, networks=networks)
+        shot = acquire.acquire(made, seed, drawn)
+        record = shot.record
+        as_written = json.loads(
+            json.dumps(
+                {
+                    "events": [volume["events"] for volume in record["volumes"]],
+                    "strips": record["strips"],
+                    "blink_bands": [volume["blinks"] for volume in record["volumes"]],
+                }
+            )
+        )
+        for column, held in as_written.items():
+            assert json.loads(row[column]) == held, (row["id"], column)
+        assert row["limited"] == record["limited"], row["id"]
+        for slab in SLABS:
+            in_file = picture_of(out / "images" / slab / f"{row['id']}.png")
+            of_shot = shot.images[slab][:, ::-1] if row["mirrored"] else shot.images[slab]
+            assert np.array_equal(in_file, of_shot), (row["id"], slab)
+        # the scan is another than the same scan at rest, which is what a data set
+        # holds while the labels refuse its motion
+        at_rest = acquire.acquire(
+            made, seed, dataclasses.replace(drawn, motion=0.0, blinks=0), ["superficial"]
+        )
+        assert not np.array_equal(at_rest.images["superficial"], shot.images["superficial"])
+        for volume, of_volume in enumerate(as_written["events"]):
+            events[volume] += len(of_volume)
+            kinds |= {event["kind"] for event in of_volume}
+            assert all(
+                list(event)
+                == ["line", "kind", "strength", "gain", "width", "step_um", "hold"]
+                and len(event["step_um"]) == 2
+                for event in of_volume
+            )
+            bands[volume] += len(as_written["blink_bands"][volume])
+        for strip in as_written["strips"]:
+            assert list(strip) == ["axis", "line", "step_um", "hold"]
+            strips[strip["axis"]] += 1
+    # events in both volumes with bright lines, dark lines and none; strips along rows
+    # and along columns; a blink in the first volume of every scan; and A-scans whose
+    # displacement the reach of the scan cut, in a row of an eye that is written
+    # flipped as in one that is written as it is
+    assert min(events) >= 4 and kinds == {"bright", "dark", "none"}
+    assert min(strips) >= 2 and bands == [4, 0]
+    cut = scans["limited"] > 0
+    assert cut[scans["mirrored"]].any() and cut[~scans["mirrored"]].any()
+    described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
+    assert "before an eye is mirrored" in described["events"].meaning
+    assert "counted in every volume of the scan" in described["limited"].meaning
 
 
 # ----------------------------------------------------------------------------

@@ -563,21 +563,29 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "The events of residual motion, a list for each volume of the scan: "
                 "for each event the B-scan at which it begins, the kind of its line, "
                 "the strength or the gain of that line, its width, its step in um "
-                "along x and y, and the B-scans for which it is held.",
+                "along x and y, and the B-scans for which it is held. The B-scans of "
+                "the first volume are the rows of A-scans, counted from 0 at the "
+                "superior edge, and those of the second the columns of A-scans, "
+                "counted from 0 at the edge of the smallest x. B-scans and steps are "
+                "in the frame of the eye, before an eye is mirrored.",
             ),
             Column(
                 "strips",
                 _JSON,
                 "",
                 "The strips of the merged picture of a device with two volumes: for "
-                "each its axis, its first line, its step in um and its hold.",
+                "each its axis (0: rows of A-scans, 1: columns), its first line, its "
+                "step in um along x and y, and the lines for which it is held. Lines "
+                "and steps are counted as those of the events.",
             ),
             Column(
                 "blink_bands",
                 _JSON,
                 "",
                 "The bands of B-scans that blinks took, a list for each volume: for "
-                "each band its first B-scan and its B-scans.",
+                "each band its first B-scan and the B-scans that it was drawn to "
+                "cover, of which those within the scan are lost. B-scans are counted "
+                "as those of the events.",
             ),
             Column(
                 "plateau_gain",
@@ -603,8 +611,8 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "limited",
                 _WHOLE,
                 "count",
-                "A-scan lines whose displacement was cut to what the beam of the scan "
-                "lets a line be displaced by.",
+                "A-scans, counted in every volume of the scan, whose displacement was "
+                "cut to what the beam of the scan lets an A-scan be displaced by.",
             ),
             Column("network_nodes", _WHOLE, "count", "Nodes of the network of the scene."),
             Column(
@@ -2380,8 +2388,7 @@ def _row(
         "plateau_gain": float(record["plateau_gain"]),
         "white": float(record["white"]),
         "beam_um": float(record["beam_um"]),
-        # the record of a shot counts them once B-scans are displaced
-        "limited": int(record.get("limited", 0)),
+        "limited": int(record["limited"]),
         "network_nodes": len(made.network.nodes),
         "network_segments": len(made.network.segments),
         **{column.name: int(scene.counts[column.name]) for column in _COUNTS_OF_SCENE},

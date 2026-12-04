@@ -1,0 +1,27 @@
+{
+ "timestamp": "2026-12-04T01:24:00Z (about)",
+ "scriptPath": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/tools/wf/few-labels-dev.js",
+ "resumeFromRunId": "None",
+ "args": {
+  "scratch": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad",
+  "notes": "Written at 01:24 UTC on 4 December; stamp your own log by the clock (date -u +%H:%M), not by this note.\n1. THE MACHINE WAS RESTARTED at 00:58 UTC on 4 December; every process was cut and started again. If it happens again, a stage continues from its log and its records. Expect a load of 6 to 9 on four processors.\n2. THE OTHER TRAINING QUEUES HAVE ENDED: the transfer stage's queue earlier, the grader stage's queue at 01:20 UTC (30 of 30 trainings have a record; octa/grader/runs/logs/queue.log). No other queue of trainings is planned while yours runs. The independent check of the grader stage is still running and may read saved networks (it loads PyTorch for readings of a few seconds to a minute): your queue waits for such a process as its rule says and goes on.\n3. WHERE THE SETS CAME FROM. The coordinator chose them from the tables of the grader stage as they stood at 01:20 UTC (octa/grader/runs/out/tables.md; runs_answer.md beside it is that stage's own reading of the first 14 trainings) and from the transfer stage (octa/round2/judging/transfer/results.md, checked: octa/round2/judging/transfer/verify/). The grader stage's tables are NOT yet independently checked. Two things in them are known to be wrong and are not results: for the two deep variants of block C (g1s_units_dvc, g1l_units_dvc) the reading 'at the graders' fraction' is 0.000 because that reading failed (octa/grader/runs/logs/post__rescore_g1.log, 01:19 UTC); none of your sets is one of them. Why these sets: OCTA-500: the best simulated row (large vessels cut by lumen, g1lumen_units_inner, Dice 0.878 with nothing but simulated data) beside the same pictures with the label read from the picture (g1_units_inner, 0.839): does the label rule of the start still matter once real labels are added? Giarratano: the new label rule on the two patterns (both 0.864). ROSE-1 superficial: the stricter variant (the best row at its own threshold, one training) beside the old label on the same kind of pictures (the best at the graders' fraction). ROSE-1 deep: the new rule beside the old label on the same pictures; the two trainings of g1_units_dvc lie 6.6 points apart at their own thresholds, so say which saved network (which seed) each start is, and do not read a difference between these two starts that is smaller than that.\n4. SAVED NETWORKS: list, before the addendum is fixed, the weight file of every start of the plan (experiments.weights_path(tag, test, net, seed)); a start whose network is missing is left out of the plan and named, not trained by you.\n5. ORDER OF THE QUEUE, so that the first tables come early: Giarratano, then OCTA-500, then ROSE-1 superficial, then ROSE-1 deep; within a test k = 5, then k = 1, then k = 20.\n6. ROSE-1: three of its test images (01, 05, 08 of the test folder) stood on a contact sheet that was made on 2 December, before the splits were fixed; the sheet was moved aside unopened (octa/eval/NOTE_FROM_THE_COORDINATOR_2329.md). Nothing of yours reads a test part, so this changes nothing for you; do not open the folder octa/restricted/_sheets/_test_part_do_not_open.",
+  "sets": {
+   "octa500_3m": [
+    "g1lumen_units_inner",
+    "g1_units_inner"
+   ],
+   "giarratano": [
+    "g1_units_svc",
+    "g1_sprouts_svc"
+   ],
+   "rose1_svc": [
+    "g1s_units_svc",
+    "r2_units_all_svc"
+   ],
+   "rose1_dvc": [
+    "g1_units_dvc",
+    "g1old_units_dvc"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1102 @@
+{
+ "6001_disc45_halo0.6_vs_default_saved": {
+  "halo": 0.6,
+  "pieces": 317414,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 4,
+    "farthest_inside_um": 214.40271228587272
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    4.379850336481855,
+    0.5168442525091866
+   ],
+   "side": 4.5,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 214.40271228587272,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.814,
+  "in_the_field_proper": false
+ },
+ "6001_disc45_halo1.5_vs_default_saved": {
+  "halo": 1.5,
+  "pieces": 317414,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    4.379850336481855,
+    0.5168442525091866
+   ],
+   "side": 4.5,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6001_halo0.2_vs_default_saved": {
+  "halo": 0.2,
+  "pieces": 164760,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 14,
+    "farthest_inside_um": 106.01236391123669
+   },
+   "intermediate": {
+    "without": 30,
+    "another_lumen": 28,
+    "farthest_inside_um": 66.61059894989063
+   },
+   "deep": {
+    "without": 1212,
+    "another_lumen": 440,
+    "farthest_inside_um": 259.62573390551523
+   },
+   "connecting": {
+    "without": 92,
+    "another_lumen": 0,
+    "farthest_inside_um": 198.66897087483525
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 259.62573390551523,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.46,
+  "in_the_field_proper": false
+ },
+ "6001_halo0.4_vs_default_saved": {
+  "halo": 0.4,
+  "pieces": 164880,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 232,
+    "another_lumen": 124,
+    "farthest_inside_um": 195.4009093578124
+   },
+   "connecting": {
+    "without": 24,
+    "another_lumen": 0,
+    "farthest_inside_um": 93.20168693277387
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 195.4009093578124,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.595,
+  "in_the_field_proper": false
+ },
+ "6001_halo0.6_vs_default_saved": {
+  "halo": 0.6,
+  "pieces": 164885,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 25,
+    "another_lumen": 0,
+    "farthest_inside_um": 123.78733604177982
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 123.78733604177982,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.724,
+  "in_the_field_proper": false
+ },
+ "6001_halo0.8_vs_default_saved": {
+  "halo": 0.8,
+  "pieces": 164860,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6001_halo1.5_vs_default_saved": {
+  "halo": 1.5,
+  "pieces": 164860,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6001_nasal3_halo0.4_vs_default_saved": {
+  "halo": 0.4,
+  "pieces": 177867,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 26,
+    "another_lumen": 40,
+    "farthest_inside_um": 87.94706361212401
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 87.94706361212401,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.488,
+  "in_the_field_proper": false
+ },
+ "6001_nasal3_halo0.6_vs_default_saved": {
+  "halo": 0.6,
+  "pieces": 177881,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 2,
+    "farthest_inside_um": 3.277738668331587
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 3.277738668331587,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.603,
+  "in_the_field_proper": false
+ },
+ "6001_nasal3_halo0.8_vs_default_saved": {
+  "halo": 0.8,
+  "pieces": 177881,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6001_nasal3_halo1.5_vs_default_saved": {
+  "halo": 1.5,
+  "pieces": 177881,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6002_nasal3_halo0.4_vs_default_saved": {
+  "halo": 0.4,
+  "pieces": 163804,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 339,
+    "another_lumen": 144,
+    "farthest_inside_um": 282.0597848203654
+   },
+   "connecting": {
+    "without": 30,
+    "another_lumen": 0,
+    "farthest_inside_um": 79.09734306543514
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 282.0597848203654,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.682,
+  "in_the_field_proper": false
+ },
+ "6002_nasal3_halo0.6_vs_default_saved": {
+  "halo": 0.6,
+  "pieces": 163783,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6002_nasal3_halo0.8_vs_default_saved": {
+  "halo": 0.8,
+  "pieces": 163783,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6002_nasal3_halo1.5_vs_default_saved": {
+  "halo": 1.5,
+  "pieces": 163783,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    1.45,
+    0.45
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6003_halo0.2_vs_default_saved": {
+  "halo": 0.2,
+  "pieces": 146994,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 66,
+    "another_lumen": 80,
+    "farthest_inside_um": 160.74730551979476
+   },
+   "intermediate": {
+    "without": 71,
+    "another_lumen": 20,
+    "farthest_inside_um": 128.68511998820108
+   },
+   "deep": {
+    "without": 1032,
+    "another_lumen": 486,
+    "farthest_inside_um": 523.423845278689
+   },
+   "connecting": {
+    "without": 82,
+    "another_lumen": 0,
+    "farthest_inside_um": 367.88415489954104
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 24,
+  "farthest_difference_inside_the_saved_edge_um": 523.423845278689,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.723,
+  "in_the_field_proper": true
+ },
+ "6003_halo0.4_vs_default_saved": {
+  "halo": 0.4,
+  "pieces": 146972,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 137,
+    "another_lumen": 72,
+    "farthest_inside_um": 155.3865340996916
+   },
+   "connecting": {
+    "without": 2,
+    "another_lumen": 0,
+    "farthest_inside_um": 3.535641694262903
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 155.3865340996916,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.555,
+  "in_the_field_proper": false
+ },
+ "6003_halo0.6_vs_default_saved": {
+  "halo": 0.6,
+  "pieces": 146972,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 129,
+    "another_lumen": 48,
+    "farthest_inside_um": 155.3865340996916
+   },
+   "connecting": {
+    "without": 2,
+    "another_lumen": 0,
+    "farthest_inside_um": 3.535641694262903
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 155.3865340996916,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.755,
+  "in_the_field_proper": false
+ },
+ "6003_halo0.8_vs_default_saved": {
+  "halo": 0.8,
+  "pieces": 146941,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6003_halo1.5_vs_default_saved": {
+  "halo": 1.5,
+  "pieces": 146941,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6007_halo0.2_vs_default_saved": {
+  "halo": 0.2,
+  "pieces": 140273,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 48,
+    "farthest_inside_um": 104.44535568037927
+   },
+   "intermediate": {
+    "without": 56,
+    "another_lumen": 46,
+    "farthest_inside_um": 75.8876251905971
+   },
+   "deep": {
+    "without": 1976,
+    "another_lumen": 632,
+    "farthest_inside_um": 336.9829677290372
+   },
+   "connecting": {
+    "without": 142,
+    "another_lumen": 0,
+    "farthest_inside_um": 277.9339769680573
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 336.9829677290372,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.537,
+  "in_the_field_proper": false
+ },
+ "6007_halo0.4_vs_default_saved": {
+  "halo": 0.4,
+  "pieces": 140318,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 446,
+    "another_lumen": 280,
+    "farthest_inside_um": 267.37139723590883
+   },
+   "connecting": {
+    "without": 25,
+    "another_lumen": 0,
+    "farthest_inside_um": 94.8412641706633
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 267.37139723590883,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.667,
+  "in_the_field_proper": false
+ },
+ "6007_halo0.6_vs_default_saved": {
+  "halo": 0.6,
+  "pieces": 140400,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 150,
+    "another_lumen": 110,
+    "farthest_inside_um": 267.37139723590883
+   },
+   "connecting": {
+    "without": 9,
+    "another_lumen": 0,
+    "farthest_inside_um": 77.40431655203328
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": 267.37139723590883,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": 0.867,
+  "in_the_field_proper": false
+ },
+ "6007_halo0.8_vs_default_saved": {
+  "halo": 0.8,
+  "pieces": 140407,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ },
+ "6007_halo1.5_vs_default_saved": {
+  "halo": 1.5,
+  "pieces": 140407,
+  "by_bed": {
+   "nerve fibre layer": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "superficial": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "intermediate": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "deep": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   },
+   "connecting": {
+    "without": 0,
+    "another_lumen": 0,
+    "farthest_inside_um": null
+   }
+  },
+  "field": {
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "side": 3.0,
+   "margin": 0.4
+  },
+  "drawn_without": 0,
+  "labels": 0,
+  "farthest_difference_inside_the_saved_edge_um": null,
+  "reach_from_the_edge_of_the_smaller_built_box_mm": null,
+  "in_the_field_proper": false
+ }
+}

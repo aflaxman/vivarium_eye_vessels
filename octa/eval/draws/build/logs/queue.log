@@ -1,0 +1,612 @@
+2026-12-04 11:50:23 queue started (pid 21131): 165 jobs, 0 have a record, 165 to run; load average 2.83; addendum SHA-256 a1f381caf6b2a68a956889b0ffd339c536c01fb4ca31c0e5db9772c6551881f0
+2026-12-04 11:50:23 the planted tests hold on this code and addendum: 71 of 71 checks in the sections ['guards', 'plan', 'queue'] (last ended 2026-12-04 11:45:40 UTC)
+2026-12-04 11:50:23 scheduling group of this queue: /autogroup-6687 nice -5
+2026-12-04 11:50:23 waiting before planted_tests_with_pytorch: a queue with priority is alive: [(19716, 'ssels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 10')]
+2026-12-04 11:51:30 waited 66 s before planted_tests_with_pytorch; load average now 2.28
+2026-12-04 11:51:30 start  planted_tests_with_pytorch; load average 2.28
+2026-12-04 11:51:38 done   planted_tests_with_pytorch: wall 8 s, cpu 7 s, peak 360 MB, peak load seen 2.34, exit 0, records written
+2026-12-04 11:51:39 tables written after the block planted tests: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 11:51:39 block  'z: the eight saved networks with no label (no training)': 1 jobs planned at 0.7 min; 0.1 min of jobs so far; budget 150 min
+2026-12-04 11:51:39 waiting before zero__octa500_3m__8_readings__z: a queue with priority is alive: [(21760, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 11:52:47 waited 68 s before zero__octa500_3m__8_readings__z; load average now 2.48
+2026-12-04 11:52:47 start  zero__octa500_3m__8_readings__z; load average 2.48
+2026-12-04 11:52:58 done   zero__octa500_3m__8_readings__z: wall 11 s, cpu 10 s, peak 344 MB, peak load seen 2.56, exit 0, records written
+2026-12-04 11:52:59 tables written after the block z: the eight saved networks with no label (no training): /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 11:52:59 waiting before fast__octa500_3m__unet__k5__d0__scratch: a queue with priority is alive: [(22040, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 11:53:59 waited 60 s before fast__octa500_3m__unet__k5__d0__scratch; load average now 2.59
+2026-12-04 11:53:59 start  fast__octa500_3m__unet__k5__d0__scratch; load average 2.59
+2026-12-04 11:54:35 done   fast__octa500_3m__unet__k5__d0__scratch: wall 36 s, cpu 34 s, peak 490 MB, peak load seen 2.89, exit 0, records written
+2026-12-04 11:54:35 start  planted_cell_against_the_third_and_the_first_experiment; load average 2.57
+2026-12-04 11:54:36 done   planted_cell_against_the_third_and_the_first_experiment: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 2.57, exit 0, records written
+2026-12-04 11:54:37 tables written after the block planted: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 11:54:37 block  'a5: k=5, scratch and trainings s0 and s1 of U and of the null set, both rates': 29 jobs planned at 18.4 min; 0.9 min of jobs so far; budget 150 min
+2026-12-04 11:54:37 waiting before slow__octa500_3m__unet__k5__d0__scratch: a queue with priority is alive: [(22296, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 11:55:38 waited 61 s before slow__octa500_3m__unet__k5__d0__scratch; load average now 1.96
+2026-12-04 11:55:38 start  slow__octa500_3m__unet__k5__d0__scratch; load average 1.96
+2026-12-04 11:56:24 done   slow__octa500_3m__unet__k5__d0__scratch: wall 46 s, cpu 44 s, peak 488 MB, peak load seen 2.02, exit 0, records written
+2026-12-04 11:56:24 waiting before fast__octa500_3m__unet__k5__d0__U_s0: a queue with priority is alive: [(22635, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 11:57:37 waited 73 s before fast__octa500_3m__unet__k5__d0__U_s0; load average now 2.73
+2026-12-04 11:57:37 start  fast__octa500_3m__unet__k5__d0__U_s0; load average 2.73
+2026-12-04 11:58:22 done   fast__octa500_3m__unet__k5__d0__U_s0: wall 44 s, cpu 42 s, peak 489 MB, peak load seen 2.73, exit 0, records written
+2026-12-04 11:58:22 waiting before slow__octa500_3m__unet__k5__d0__U_s0: a queue with priority is alive: [(23099, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 11:59:24 waited 62 s before slow__octa500_3m__unet__k5__d0__U_s0; load average now 1.72
+2026-12-04 11:59:24 start  slow__octa500_3m__unet__k5__d0__U_s0; load average 1.72
+2026-12-04 12:00:05 done   slow__octa500_3m__unet__k5__d0__U_s0: wall 41 s, cpu 37 s, peak 493 MB, peak load seen 1.92, exit 0, records written
+2026-12-04 12:00:05 waiting before fast__octa500_3m__unet__k5__d0__U_s1: a queue with priority is alive: [(23385, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:01:29 waited 84 s before fast__octa500_3m__unet__k5__d0__U_s1; load average now 2.58
+2026-12-04 12:01:29 start  fast__octa500_3m__unet__k5__d0__U_s1; load average 2.58
+2026-12-04 12:02:17 done   fast__octa500_3m__unet__k5__d0__U_s1: wall 48 s, cpu 47 s, peak 488 MB, peak load seen 2.58, exit 0, records written
+2026-12-04 12:02:17 waiting before slow__octa500_3m__unet__k5__d0__U_s1: a queue with priority is alive: [(23653, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:03:40 waited 83 s before slow__octa500_3m__unet__k5__d0__U_s1; load average now 2.57
+2026-12-04 12:03:40 start  slow__octa500_3m__unet__k5__d0__U_s1; load average 2.57
+2026-12-04 12:04:29 done   slow__octa500_3m__unet__k5__d0__U_s1: wall 49 s, cpu 48 s, peak 493 MB, peak load seen 2.57, exit 0, records written
+2026-12-04 12:04:29 waiting before fast__octa500_3m__unet__k5__d0__null_s0: a queue with priority is alive: [(23841, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:05:36 waited 66 s before fast__octa500_3m__unet__k5__d0__null_s0; load average now 1.67
+2026-12-04 12:05:36 start  fast__octa500_3m__unet__k5__d0__null_s0; load average 1.67
+2026-12-04 12:06:16 done   fast__octa500_3m__unet__k5__d0__null_s0: wall 40 s, cpu 37 s, peak 492 MB, peak load seen 1.67, exit 0, records written
+2026-12-04 12:06:16 waiting before slow__octa500_3m__unet__k5__d0__null_s0: a queue with priority is alive: [(24053, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:07:25 waited 69 s before slow__octa500_3m__unet__k5__d0__null_s0; load average now 1.50
+2026-12-04 12:07:25 start  slow__octa500_3m__unet__k5__d0__null_s0; load average 1.50
+2026-12-04 12:08:09 done   slow__octa500_3m__unet__k5__d0__null_s0: wall 44 s, cpu 42 s, peak 489 MB, peak load seen 1.93, exit 0, records written
+2026-12-04 12:08:09 waiting before fast__octa500_3m__unet__k5__d0__null_s1: a queue with priority is alive: [(24276, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:09:26 waited 77 s before fast__octa500_3m__unet__k5__d0__null_s1; load average now 2.09
+2026-12-04 12:09:26 start  fast__octa500_3m__unet__k5__d0__null_s1; load average 2.09
+2026-12-04 12:10:11 done   fast__octa500_3m__unet__k5__d0__null_s1: wall 45 s, cpu 44 s, peak 489 MB, peak load seen 2.32, exit 0, records written
+2026-12-04 12:10:11 waiting before slow__octa500_3m__unet__k5__d0__null_s1: a queue with priority is alive: [(24746, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:10:54 waited 43 s before slow__octa500_3m__unet__k5__d0__null_s1; load average now 2.11
+2026-12-04 12:10:54 start  slow__octa500_3m__unet__k5__d0__null_s1; load average 2.11
+2026-12-04 12:11:37 done   slow__octa500_3m__unet__k5__d0__null_s1: wall 43 s, cpu 40 s, peak 488 MB, peak load seen 2.11, exit 0, records written
+2026-12-04 12:11:37 waiting before fast__octa500_3m__unet__k5__d1__scratch: a queue with priority is alive: [(25052, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:12:18 waited 40 s before fast__octa500_3m__unet__k5__d1__scratch; load average now 2.01
+2026-12-04 12:12:18 start  fast__octa500_3m__unet__k5__d1__scratch; load average 2.01
+2026-12-04 12:13:03 done   fast__octa500_3m__unet__k5__d1__scratch: wall 45 s, cpu 42 s, peak 491 MB, peak load seen 2.34, exit 0, records written
+2026-12-04 12:13:03 waiting before slow__octa500_3m__unet__k5__d1__scratch: a queue with priority is alive: [(25294, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:13:47 waited 44 s before slow__octa500_3m__unet__k5__d1__scratch; load average now 2.67
+2026-12-04 12:13:47 start  slow__octa500_3m__unet__k5__d1__scratch; load average 2.67
+2026-12-04 12:14:29 done   slow__octa500_3m__unet__k5__d1__scratch: wall 42 s, cpu 41 s, peak 484 MB, peak load seen 3.08, exit 0, records written
+2026-12-04 12:14:29 waiting before fast__octa500_3m__unet__k5__d1__U_s0: a queue with priority is alive: [(25742, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:15:06 waited 37 s before fast__octa500_3m__unet__k5__d1__U_s0; load average now 3.61
+2026-12-04 12:15:06 start  fast__octa500_3m__unet__k5__d1__U_s0; load average 3.61
+2026-12-04 12:15:49 done   fast__octa500_3m__unet__k5__d1__U_s0: wall 43 s, cpu 42 s, peak 490 MB, peak load seen 3.98, exit 0, records written
+2026-12-04 12:15:49 waiting before slow__octa500_3m__unet__k5__d1__U_s0: a queue with priority is alive: [(26151, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:16:27 waited 38 s before slow__octa500_3m__unet__k5__d1__U_s0; load average now 4.00
+2026-12-04 12:16:27 start  slow__octa500_3m__unet__k5__d1__U_s0; load average 4.00
+2026-12-04 12:17:06 done   slow__octa500_3m__unet__k5__d1__U_s0: wall 39 s, cpu 37 s, peak 488 MB, peak load seen 4.08, exit 0, records written
+2026-12-04 12:17:06 waiting before fast__octa500_3m__unet__k5__d1__U_s1: a queue with priority is alive: [(26538, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:17:49 waited 42 s before fast__octa500_3m__unet__k5__d1__U_s1; load average now 3.77
+2026-12-04 12:17:49 start  fast__octa500_3m__unet__k5__d1__U_s1; load average 3.77
+2026-12-04 12:18:34 done   fast__octa500_3m__unet__k5__d1__U_s1: wall 45 s, cpu 43 s, peak 493 MB, peak load seen 4.44, exit 0, records written
+2026-12-04 12:18:34 waiting before slow__octa500_3m__unet__k5__d1__U_s1: a queue with priority is alive: [(26834, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:19:19 waited 45 s before slow__octa500_3m__unet__k5__d1__U_s1; load average now 4.27
+2026-12-04 12:19:19 start  slow__octa500_3m__unet__k5__d1__U_s1; load average 4.27
+2026-12-04 12:20:04 done   slow__octa500_3m__unet__k5__d1__U_s1: wall 45 s, cpu 44 s, peak 488 MB, peak load seen 4.29, exit 0, records written
+2026-12-04 12:20:04 waiting before fast__octa500_3m__unet__k5__d1__null_s0: a queue with priority is alive: [(27278, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:20:52 waited 48 s before fast__octa500_3m__unet__k5__d1__null_s0; load average now 3.79
+2026-12-04 12:20:52 start  fast__octa500_3m__unet__k5__d1__null_s0; load average 3.79
+2026-12-04 12:21:35 done   fast__octa500_3m__unet__k5__d1__null_s0: wall 43 s, cpu 41 s, peak 489 MB, peak load seen 3.85, exit 0, records written
+2026-12-04 12:21:35 waiting before slow__octa500_3m__unet__k5__d1__null_s0: a queue with priority is alive: [(27659, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:22:20 waited 45 s before slow__octa500_3m__unet__k5__d1__null_s0; load average now 3.63
+2026-12-04 12:22:20 start  slow__octa500_3m__unet__k5__d1__null_s0; load average 3.63
+2026-12-04 12:23:06 done   slow__octa500_3m__unet__k5__d1__null_s0: wall 45 s, cpu 43 s, peak 490 MB, peak load seen 3.74, exit 0, records written
+2026-12-04 12:23:06 waiting before fast__octa500_3m__unet__k5__d1__null_s1: a queue with priority is alive: [(28086, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:23:55 waited 49 s before fast__octa500_3m__unet__k5__d1__null_s1; load average now 3.72
+2026-12-04 12:23:55 start  fast__octa500_3m__unet__k5__d1__null_s1; load average 3.72
+2026-12-04 12:24:40 done   fast__octa500_3m__unet__k5__d1__null_s1: wall 45 s, cpu 43 s, peak 492 MB, peak load seen 3.76, exit 0, records written
+2026-12-04 12:24:40 waiting before slow__octa500_3m__unet__k5__d1__null_s1: a queue with priority is alive: [(28619, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:25:26 waited 46 s before slow__octa500_3m__unet__k5__d1__null_s1; load average now 3.76
+2026-12-04 12:25:26 start  slow__octa500_3m__unet__k5__d1__null_s1; load average 3.76
+2026-12-04 12:26:11 done   slow__octa500_3m__unet__k5__d1__null_s1: wall 45 s, cpu 44 s, peak 491 MB, peak load seen 3.98, exit 0, records written
+2026-12-04 12:26:11 waiting before fast__octa500_3m__unet__k5__d2__scratch: a queue with priority is alive: [(29050, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:27:00 waited 49 s before fast__octa500_3m__unet__k5__d2__scratch; load average now 3.73
+2026-12-04 12:27:00 start  fast__octa500_3m__unet__k5__d2__scratch; load average 3.73
+2026-12-04 12:27:47 done   fast__octa500_3m__unet__k5__d2__scratch: wall 46 s, cpu 44 s, peak 492 MB, peak load seen 3.97, exit 0, records written
+2026-12-04 12:27:47 waiting before slow__octa500_3m__unet__k5__d2__scratch: a queue with priority is alive: [(29540, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:29:04 waited 77 s before slow__octa500_3m__unet__k5__d2__scratch; load average now 4.04
+2026-12-04 12:29:04 start  slow__octa500_3m__unet__k5__d2__scratch; load average 4.04
+2026-12-04 12:29:52 done   slow__octa500_3m__unet__k5__d2__scratch: wall 48 s, cpu 46 s, peak 493 MB, peak load seen 4.17, exit 0, records written
+2026-12-04 12:29:52 waiting before fast__octa500_3m__unet__k5__d2__U_s0: a queue with priority is alive: [(30014, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:31:15 waited 83 s before fast__octa500_3m__unet__k5__d2__U_s0; load average now 4.08
+2026-12-04 12:31:15 start  fast__octa500_3m__unet__k5__d2__U_s0; load average 4.08
+2026-12-04 12:32:07 done   fast__octa500_3m__unet__k5__d2__U_s0: wall 52 s, cpu 50 s, peak 489 MB, peak load seen 4.08, exit 0, records written
+2026-12-04 12:32:07 waiting before slow__octa500_3m__unet__k5__d2__U_s0: a queue with priority is alive: [(30479, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:33:30 waited 82 s before slow__octa500_3m__unet__k5__d2__U_s0; load average now 3.99
+2026-12-04 12:33:30 start  slow__octa500_3m__unet__k5__d2__U_s0; load average 3.99
+2026-12-04 12:34:21 done   slow__octa500_3m__unet__k5__d2__U_s0: wall 51 s, cpu 50 s, peak 495 MB, peak load seen 4.08, exit 0, records written
+2026-12-04 12:34:21 waiting before fast__octa500_3m__unet__k5__d2__U_s1: a queue with priority is alive: [(30908, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:35:33 waited 72 s before fast__octa500_3m__unet__k5__d2__U_s1; load average now 4.05
+2026-12-04 12:35:33 start  fast__octa500_3m__unet__k5__d2__U_s1; load average 4.05
+2026-12-04 12:36:23 done   fast__octa500_3m__unet__k5__d2__U_s1: wall 50 s, cpu 49 s, peak 487 MB, peak load seen 4.11, exit 0, records written
+2026-12-04 12:36:23 waiting before slow__octa500_3m__unet__k5__d2__U_s1: a queue with priority is alive: [(31375, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:37:39 waited 75 s before slow__octa500_3m__unet__k5__d2__U_s1; load average now 4.12
+2026-12-04 12:37:39 start  slow__octa500_3m__unet__k5__d2__U_s1; load average 4.12
+2026-12-04 12:38:23 done   slow__octa500_3m__unet__k5__d2__U_s1: wall 44 s, cpu 43 s, peak 491 MB, peak load seen 4.12, exit 0, records written
+2026-12-04 12:38:23 waiting before fast__octa500_3m__unet__k5__d2__null_s0: a queue with priority is alive: [(31916, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:39:40 waited 77 s before fast__octa500_3m__unet__k5__d2__null_s0; load average now 4.01
+2026-12-04 12:39:40 start  fast__octa500_3m__unet__k5__d2__null_s0; load average 4.01
+2026-12-04 12:40:26 done   fast__octa500_3m__unet__k5__d2__null_s0: wall 46 s, cpu 45 s, peak 488 MB, peak load seen 4.01, exit 0, records written
+2026-12-04 12:40:26 waiting before slow__octa500_3m__unet__k5__d2__null_s0: a queue with priority is alive: [(32340, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:40:37 waited 11 s before slow__octa500_3m__unet__k5__d2__null_s0; load average now 4.00
+2026-12-04 12:40:37 start  slow__octa500_3m__unet__k5__d2__null_s0; load average 4.00
+2026-12-04 12:41:26 done   slow__octa500_3m__unet__k5__d2__null_s0: wall 48 s, cpu 46 s, peak 492 MB, peak load seen 4.49, exit 0, records written
+2026-12-04 12:41:26 waiting before fast__octa500_3m__unet__k5__d2__null_s1: a queue with priority is alive: [(32521, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:42:17 waited 51 s before fast__octa500_3m__unet__k5__d2__null_s1; load average now 4.35
+2026-12-04 12:42:17 start  fast__octa500_3m__unet__k5__d2__null_s1; load average 4.35
+2026-12-04 12:43:06 done   fast__octa500_3m__unet__k5__d2__null_s1: wall 49 s, cpu 48 s, peak 490 MB, peak load seen 4.40, exit 0, records written
+2026-12-04 12:43:06 waiting before slow__octa500_3m__unet__k5__d2__null_s1: a queue with priority is alive: [(514, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:43:54 waited 48 s before slow__octa500_3m__unet__k5__d2__null_s1; load average now 4.13
+2026-12-04 12:43:54 start  slow__octa500_3m__unet__k5__d2__null_s1; load average 4.13
+2026-12-04 12:44:38 done   slow__octa500_3m__unet__k5__d2__null_s1: wall 44 s, cpu 42 s, peak 489 MB, peak load seen 4.19, exit 0, records written
+2026-12-04 12:44:39 tables written after the block a5: k=5, scratch and trainings s0 and s1 of U and of the null set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 12:44:39 block  'a1: k=1, scratch and trainings s0 and s1 of U and of the null set, both rates': 30 jobs planned at 16.0 min; 22.9 min of jobs so far; budget 150 min
+2026-12-04 12:44:39 waiting before fast__octa500_3m__unet__k1__d0__scratch: a queue with priority is alive: [(1209, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:45:22 waited 43 s before fast__octa500_3m__unet__k1__d0__scratch; load average now 4.60
+2026-12-04 12:45:22 start  fast__octa500_3m__unet__k1__d0__scratch; load average 4.60
+2026-12-04 12:46:02 done   fast__octa500_3m__unet__k1__d0__scratch: wall 39 s, cpu 38 s, peak 484 MB, peak load seen 4.64, exit 0, records written
+2026-12-04 12:46:02 waiting before slow__octa500_3m__unet__k1__d0__scratch: a queue with priority is alive: [(1629, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:46:50 waited 48 s before slow__octa500_3m__unet__k1__d0__scratch; load average now 3.79
+2026-12-04 12:46:50 start  slow__octa500_3m__unet__k1__d0__scratch; load average 3.79
+2026-12-04 12:47:28 done   slow__octa500_3m__unet__k1__d0__scratch: wall 38 s, cpu 37 s, peak 488 MB, peak load seen 3.80, exit 0, records written
+2026-12-04 12:47:28 waiting before fast__octa500_3m__unet__k1__d0__U_s0: a queue with priority is alive: [(1940, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:48:13 waited 45 s before fast__octa500_3m__unet__k1__d0__U_s0; load average now 3.32
+2026-12-04 12:48:13 start  fast__octa500_3m__unet__k1__d0__U_s0; load average 3.32
+2026-12-04 12:48:47 done   fast__octa500_3m__unet__k1__d0__U_s0: wall 34 s, cpu 33 s, peak 489 MB, peak load seen 4.34, exit 0, records written
+2026-12-04 12:48:47 waiting before slow__octa500_3m__unet__k1__d0__U_s0: a queue with priority is alive: [(2390, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:49:28 waited 41 s before slow__octa500_3m__unet__k1__d0__U_s0; load average now 4.15
+2026-12-04 12:49:28 start  slow__octa500_3m__unet__k1__d0__U_s0; load average 4.15
+2026-12-04 12:50:07 done   slow__octa500_3m__unet__k1__d0__U_s0: wall 39 s, cpu 37 s, peak 484 MB, peak load seen 4.15, exit 0, records written
+2026-12-04 12:50:07 waiting before fast__octa500_3m__unet__k1__d0__U_s1: a queue with priority is alive: [(2816, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:50:55 waited 47 s before fast__octa500_3m__unet__k1__d0__U_s1; load average now 3.95
+2026-12-04 12:50:55 start  fast__octa500_3m__unet__k1__d0__U_s1; load average 3.95
+2026-12-04 12:51:34 done   fast__octa500_3m__unet__k1__d0__U_s1: wall 39 s, cpu 37 s, peak 482 MB, peak load seen 3.97, exit 0, records written
+2026-12-04 12:51:34 waiting before slow__octa500_3m__unet__k1__d0__U_s1: a queue with priority is alive: [(3070, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:52:23 waited 49 s before slow__octa500_3m__unet__k1__d0__U_s1; load average now 3.80
+2026-12-04 12:52:23 start  slow__octa500_3m__unet__k1__d0__U_s1; load average 3.80
+2026-12-04 12:53:05 done   slow__octa500_3m__unet__k1__d0__U_s1: wall 42 s, cpu 41 s, peak 489 MB, peak load seen 3.81, exit 0, records written
+2026-12-04 12:53:05 waiting before fast__octa500_3m__unet__k1__d0__null_s0: a queue with priority is alive: [(3446, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:53:52 waited 47 s before fast__octa500_3m__unet__k1__d0__null_s0; load average now 3.27
+2026-12-04 12:53:52 start  fast__octa500_3m__unet__k1__d0__null_s0; load average 3.27
+2026-12-04 12:54:31 done   fast__octa500_3m__unet__k1__d0__null_s0: wall 39 s, cpu 37 s, peak 484 MB, peak load seen 3.27, exit 0, records written
+2026-12-04 12:54:31 waiting before slow__octa500_3m__unet__k1__d0__null_s0: a queue with priority is alive: [(3892, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:55:14 waited 43 s before slow__octa500_3m__unet__k1__d0__null_s0; load average now 3.04
+2026-12-04 12:55:14 start  slow__octa500_3m__unet__k1__d0__null_s0; load average 3.04
+2026-12-04 12:55:58 done   slow__octa500_3m__unet__k1__d0__null_s0: wall 43 s, cpu 41 s, peak 482 MB, peak load seen 3.04, exit 0, records written
+2026-12-04 12:55:58 waiting before fast__octa500_3m__unet__k1__d0__null_s1: a queue with priority is alive: [(4214, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:56:46 waited 48 s before fast__octa500_3m__unet__k1__d0__null_s1; load average now 3.05
+2026-12-04 12:56:46 start  fast__octa500_3m__unet__k1__d0__null_s1; load average 3.05
+2026-12-04 12:57:24 done   fast__octa500_3m__unet__k1__d0__null_s1: wall 38 s, cpu 36 s, peak 483 MB, peak load seen 3.05, exit 0, records written
+2026-12-04 12:57:24 waiting before slow__octa500_3m__unet__k1__d0__null_s1: a queue with priority is alive: [(4484, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:58:11 waited 47 s before slow__octa500_3m__unet__k1__d0__null_s1; load average now 2.99
+2026-12-04 12:58:11 start  slow__octa500_3m__unet__k1__d0__null_s1; load average 2.99
+2026-12-04 12:58:49 done   slow__octa500_3m__unet__k1__d0__null_s1: wall 38 s, cpu 35 s, peak 487 MB, peak load seen 3.08, exit 0, records written
+2026-12-04 12:58:49 waiting before fast__octa500_3m__unet__k1__d1__scratch: a queue with priority is alive: [(4865, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 12:59:37 waited 48 s before fast__octa500_3m__unet__k1__d1__scratch; load average now 3.23
+2026-12-04 12:59:37 start  fast__octa500_3m__unet__k1__d1__scratch; load average 3.23
+2026-12-04 13:00:16 done   fast__octa500_3m__unet__k1__d1__scratch: wall 39 s, cpu 37 s, peak 486 MB, peak load seen 3.23, exit 0, records written
+2026-12-04 13:00:16 waiting before slow__octa500_3m__unet__k1__d1__scratch: a queue with priority is alive: [(5586, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:01:06 waited 49 s before slow__octa500_3m__unet__k1__d1__scratch; load average now 3.51
+2026-12-04 13:01:06 start  slow__octa500_3m__unet__k1__d1__scratch; load average 3.51
+2026-12-04 13:01:44 done   slow__octa500_3m__unet__k1__d1__scratch: wall 38 s, cpu 36 s, peak 488 MB, peak load seen 3.73, exit 0, records written
+2026-12-04 13:01:44 waiting before fast__octa500_3m__unet__k1__d1__U_s0: a queue with priority is alive: [(5901, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:02:31 waited 47 s before fast__octa500_3m__unet__k1__d1__U_s0; load average now 3.99
+2026-12-04 13:02:31 start  fast__octa500_3m__unet__k1__d1__U_s0; load average 3.99
+2026-12-04 13:03:12 done   fast__octa500_3m__unet__k1__d1__U_s0: wall 41 s, cpu 40 s, peak 484 MB, peak load seen 4.00, exit 0, records written
+2026-12-04 13:03:12 waiting before slow__octa500_3m__unet__k1__d1__U_s0: a queue with priority is alive: [(6070, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:04:03 waited 51 s before slow__octa500_3m__unet__k1__d1__U_s0; load average now 4.11
+2026-12-04 13:04:03 start  slow__octa500_3m__unet__k1__d1__U_s0; load average 4.11
+2026-12-04 13:04:39 done   slow__octa500_3m__unet__k1__d1__U_s0: wall 36 s, cpu 34 s, peak 482 MB, peak load seen 4.11, exit 0, records written
+2026-12-04 13:04:39 waiting before fast__octa500_3m__unet__k1__d1__U_s1: a queue with priority is alive: [(6374, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:05:27 waited 48 s before fast__octa500_3m__unet__k1__d1__U_s1; load average now 3.37
+2026-12-04 13:05:27 start  fast__octa500_3m__unet__k1__d1__U_s1; load average 3.37
+2026-12-04 13:06:01 done   fast__octa500_3m__unet__k1__d1__U_s1: wall 34 s, cpu 33 s, peak 485 MB, peak load seen 3.37, exit 0, records written
+2026-12-04 13:06:01 waiting before slow__octa500_3m__unet__k1__d1__U_s1: a queue with priority is alive: [(6631, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:06:52 waited 50 s before slow__octa500_3m__unet__k1__d1__U_s1; load average now 3.23
+2026-12-04 13:06:52 start  slow__octa500_3m__unet__k1__d1__U_s1; load average 3.23
+2026-12-04 13:07:31 done   slow__octa500_3m__unet__k1__d1__U_s1: wall 39 s, cpu 38 s, peak 486 MB, peak load seen 3.23, exit 0, records written
+2026-12-04 13:07:31 waiting before fast__octa500_3m__unet__k1__d1__null_s0: a queue with priority is alive: [(6888, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:08:23 waited 52 s before fast__octa500_3m__unet__k1__d1__null_s0; load average now 3.57
+2026-12-04 13:08:23 start  fast__octa500_3m__unet__k1__d1__null_s0; load average 3.57
+2026-12-04 13:09:01 done   fast__octa500_3m__unet__k1__d1__null_s0: wall 38 s, cpu 36 s, peak 484 MB, peak load seen 3.86, exit 0, records written
+2026-12-04 13:09:01 waiting before slow__octa500_3m__unet__k1__d1__null_s0: a queue with priority is alive: [(7193, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:09:47 waited 46 s before slow__octa500_3m__unet__k1__d1__null_s0; load average now 3.76
+2026-12-04 13:09:47 start  slow__octa500_3m__unet__k1__d1__null_s0; load average 3.76
+2026-12-04 13:10:25 done   slow__octa500_3m__unet__k1__d1__null_s0: wall 38 s, cpu 38 s, peak 483 MB, peak load seen 3.81, exit 0, records written
+2026-12-04 13:10:25 waiting before fast__octa500_3m__unet__k1__d1__null_s1: a queue with priority is alive: [(7388, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:11:12 waited 47 s before fast__octa500_3m__unet__k1__d1__null_s1; load average now 3.39
+2026-12-04 13:11:12 start  fast__octa500_3m__unet__k1__d1__null_s1; load average 3.39
+2026-12-04 13:11:50 done   fast__octa500_3m__unet__k1__d1__null_s1: wall 37 s, cpu 35 s, peak 483 MB, peak load seen 3.39, exit 0, records written
+2026-12-04 13:11:50 waiting before slow__octa500_3m__unet__k1__d1__null_s1: a queue with priority is alive: [(7883, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:12:33 waited 43 s before slow__octa500_3m__unet__k1__d1__null_s1; load average now 3.19
+2026-12-04 13:12:33 start  slow__octa500_3m__unet__k1__d1__null_s1; load average 3.19
+2026-12-04 13:13:10 done   slow__octa500_3m__unet__k1__d1__null_s1: wall 37 s, cpu 36 s, peak 486 MB, peak load seen 3.19, exit 0, records written
+2026-12-04 13:13:10 waiting before fast__octa500_3m__unet__k1__d2__scratch: a queue with priority is alive: [(8264, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:13:56 waited 46 s before fast__octa500_3m__unet__k1__d2__scratch; load average now 2.82
+2026-12-04 13:13:56 start  fast__octa500_3m__unet__k1__d2__scratch; load average 2.82
+2026-12-04 13:14:40 done   fast__octa500_3m__unet__k1__d2__scratch: wall 44 s, cpu 43 s, peak 484 MB, peak load seen 2.86, exit 0, records written
+2026-12-04 13:14:40 waiting before slow__octa500_3m__unet__k1__d2__scratch: a queue with priority is alive: [(9081, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:15:30 waited 50 s before slow__octa500_3m__unet__k1__d2__scratch; load average now 2.62
+2026-12-04 13:15:30 start  slow__octa500_3m__unet__k1__d2__scratch; load average 2.62
+2026-12-04 13:16:10 done   slow__octa500_3m__unet__k1__d2__scratch: wall 40 s, cpu 38 s, peak 486 MB, peak load seen 3.00, exit 0, records written
+2026-12-04 13:16:10 waiting before fast__octa500_3m__unet__k1__d2__U_s0: a queue with priority is alive: [(9466, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:16:54 waited 44 s before fast__octa500_3m__unet__k1__d2__U_s0; load average now 3.04
+2026-12-04 13:16:54 start  fast__octa500_3m__unet__k1__d2__U_s0; load average 3.04
+2026-12-04 13:17:31 done   fast__octa500_3m__unet__k1__d2__U_s0: wall 37 s, cpu 36 s, peak 485 MB, peak load seen 3.10, exit 0, records written
+2026-12-04 13:17:31 waiting before slow__octa500_3m__unet__k1__d2__U_s0: a queue with priority is alive: [(10009, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:18:18 waited 46 s before slow__octa500_3m__unet__k1__d2__U_s0; load average now 3.48
+2026-12-04 13:18:18 start  slow__octa500_3m__unet__k1__d2__U_s0; load average 3.48
+2026-12-04 13:19:01 done   slow__octa500_3m__unet__k1__d2__U_s0: wall 43 s, cpu 42 s, peak 484 MB, peak load seen 3.86, exit 0, records written
+2026-12-04 13:19:01 waiting before fast__octa500_3m__unet__k1__d2__U_s1: a queue with priority is alive: [(10494, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:19:50 waited 49 s before fast__octa500_3m__unet__k1__d2__U_s1; load average now 3.86
+2026-12-04 13:19:50 start  fast__octa500_3m__unet__k1__d2__U_s1; load average 3.86
+2026-12-04 13:20:28 done   fast__octa500_3m__unet__k1__d2__U_s1: wall 38 s, cpu 37 s, peak 483 MB, peak load seen 4.18, exit 0, records written
+2026-12-04 13:20:28 waiting before slow__octa500_3m__unet__k1__d2__U_s1: a queue with priority is alive: [(10912, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:21:16 waited 48 s before slow__octa500_3m__unet__k1__d2__U_s1; load average now 3.43
+2026-12-04 13:21:16 start  slow__octa500_3m__unet__k1__d2__U_s1; load average 3.43
+2026-12-04 13:21:57 done   slow__octa500_3m__unet__k1__d2__U_s1: wall 41 s, cpu 39 s, peak 485 MB, peak load seen 3.57, exit 0, records written
+2026-12-04 13:21:57 waiting before fast__octa500_3m__unet__k1__d2__null_s0: a queue with priority is alive: [(11308, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:22:47 waited 49 s before fast__octa500_3m__unet__k1__d2__null_s0; load average now 3.79
+2026-12-04 13:22:47 start  fast__octa500_3m__unet__k1__d2__null_s0; load average 3.79
+2026-12-04 13:23:27 done   fast__octa500_3m__unet__k1__d2__null_s0: wall 40 s, cpu 39 s, peak 485 MB, peak load seen 3.82, exit 0, records written
+2026-12-04 13:23:27 waiting before slow__octa500_3m__unet__k1__d2__null_s0: a queue with priority is alive: [(11643, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:24:16 waited 49 s before slow__octa500_3m__unet__k1__d2__null_s0; load average now 3.71
+2026-12-04 13:24:16 start  slow__octa500_3m__unet__k1__d2__null_s0; load average 3.71
+2026-12-04 13:24:55 done   slow__octa500_3m__unet__k1__d2__null_s0: wall 39 s, cpu 38 s, peak 490 MB, peak load seen 3.79, exit 0, records written
+2026-12-04 13:24:55 waiting before fast__octa500_3m__unet__k1__d2__null_s1: a queue with priority is alive: [(12239, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:25:02 waited 7 s before fast__octa500_3m__unet__k1__d2__null_s1; load average now 3.45
+2026-12-04 13:25:02 start  fast__octa500_3m__unet__k1__d2__null_s1; load average 3.45
+2026-12-04 13:25:38 done   fast__octa500_3m__unet__k1__d2__null_s1: wall 36 s, cpu 35 s, peak 486 MB, peak load seen 3.45, exit 0, records written
+2026-12-04 13:25:38 waiting before slow__octa500_3m__unet__k1__d2__null_s1: a queue with priority is alive: [(12556, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:26:22 waited 44 s before slow__octa500_3m__unet__k1__d2__null_s1; load average now 4.08
+2026-12-04 13:26:22 start  slow__octa500_3m__unet__k1__d2__null_s1; load average 4.08
+2026-12-04 13:27:00 done   slow__octa500_3m__unet__k1__d2__null_s1: wall 38 s, cpu 36 s, peak 485 MB, peak load seen 4.49, exit 0, records written
+2026-12-04 13:27:01 tables written after the block a1: k=1, scratch and trainings s0 and s1 of U and of the null set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 13:27:01 block  'a20: k=20, scratch and trainings s0 and s1 of U and of the null set, both rates': 30 jobs planned at 31.0 min; 42.3 min of jobs so far; budget 150 min
+2026-12-04 13:27:01 waiting before fast__octa500_3m__unet__k20__d0__scratch: a queue with priority is alive: [(12838, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:27:47 waited 45 s before fast__octa500_3m__unet__k20__d0__scratch; load average now 5.03
+2026-12-04 13:27:47 start  fast__octa500_3m__unet__k20__d0__scratch; load average 5.03
+2026-12-04 13:29:12 done   fast__octa500_3m__unet__k20__d0__scratch: wall 85 s, cpu 84 s, peak 507 MB, peak load seen 5.03, exit 0, records written
+2026-12-04 13:29:12 waiting before slow__octa500_3m__unet__k20__d0__scratch: a queue with priority is alive: [(13179, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:30:06 waited 54 s before slow__octa500_3m__unet__k20__d0__scratch; load average now 4.49
+2026-12-04 13:30:06 start  slow__octa500_3m__unet__k20__d0__scratch; load average 4.49
+2026-12-04 13:31:21 done   slow__octa500_3m__unet__k20__d0__scratch: wall 75 s, cpu 74 s, peak 508 MB, peak load seen 4.49, exit 0, records written
+2026-12-04 13:31:21 waiting before fast__octa500_3m__unet__k20__d0__U_s0: a queue with priority is alive: [(13686, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:32:11 waited 49 s before fast__octa500_3m__unet__k20__d0__U_s0; load average now 4.60
+2026-12-04 13:32:11 start  fast__octa500_3m__unet__k20__d0__U_s0; load average 4.60
+2026-12-04 13:33:27 done   fast__octa500_3m__unet__k20__d0__U_s0: wall 76 s, cpu 74 s, peak 505 MB, peak load seen 5.04, exit 0, records written
+2026-12-04 13:33:27 waiting before slow__octa500_3m__unet__k20__d0__U_s0: a queue with priority is alive: [(14155, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:34:16 waited 49 s before slow__octa500_3m__unet__k20__d0__U_s0; load average now 4.86
+2026-12-04 13:34:16 start  slow__octa500_3m__unet__k20__d0__U_s0; load average 4.86
+2026-12-04 13:35:28 done   slow__octa500_3m__unet__k20__d0__U_s0: wall 72 s, cpu 70 s, peak 508 MB, peak load seen 4.87, exit 0, records written
+2026-12-04 13:35:28 waiting before fast__octa500_3m__unet__k20__d0__U_s1: a queue with priority is alive: [(14639, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:36:16 waited 48 s before fast__octa500_3m__unet__k20__d0__U_s1; load average now 4.46
+2026-12-04 13:36:16 start  fast__octa500_3m__unet__k20__d0__U_s1; load average 4.46
+2026-12-04 13:37:27 done   fast__octa500_3m__unet__k20__d0__U_s1: wall 70 s, cpu 68 s, peak 506 MB, peak load seen 4.46, exit 0, records written
+2026-12-04 13:37:27 waiting before slow__octa500_3m__unet__k20__d0__U_s1: a queue with priority is alive: [(15169, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:38:15 waited 48 s before slow__octa500_3m__unet__k20__d0__U_s1; load average now 3.70
+2026-12-04 13:38:15 start  slow__octa500_3m__unet__k20__d0__U_s1; load average 3.70
+2026-12-04 13:39:29 done   slow__octa500_3m__unet__k20__d0__U_s1: wall 74 s, cpu 72 s, peak 507 MB, peak load seen 3.70, exit 0, records written
+2026-12-04 13:39:29 waiting before fast__octa500_3m__unet__k20__d0__null_s0: a queue with priority is alive: [(15766, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:40:12 waited 43 s before fast__octa500_3m__unet__k20__d0__null_s0; load average now 3.30
+2026-12-04 13:40:12 start  fast__octa500_3m__unet__k20__d0__null_s0; load average 3.30
+2026-12-04 13:41:22 done   fast__octa500_3m__unet__k20__d0__null_s0: wall 70 s, cpu 68 s, peak 507 MB, peak load seen 3.35, exit 0, records written
+2026-12-04 13:41:22 waiting before slow__octa500_3m__unet__k20__d0__null_s0: a queue with priority is alive: [(16284, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:42:03 waited 41 s before slow__octa500_3m__unet__k20__d0__null_s0; load average now 3.57
+2026-12-04 13:42:03 start  slow__octa500_3m__unet__k20__d0__null_s0; load average 3.57
+2026-12-04 13:43:08 done   slow__octa500_3m__unet__k20__d0__null_s0: wall 64 s, cpu 61 s, peak 509 MB, peak load seen 3.84, exit 0, records written
+2026-12-04 13:43:08 waiting before fast__octa500_3m__unet__k20__d0__null_s1: a queue with priority is alive: [(16800, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:43:47 waited 39 s before fast__octa500_3m__unet__k20__d0__null_s1; load average now 3.49
+2026-12-04 13:43:47 start  fast__octa500_3m__unet__k20__d0__null_s1; load average 3.49
+2026-12-04 13:44:50 done   fast__octa500_3m__unet__k20__d0__null_s1: wall 63 s, cpu 60 s, peak 506 MB, peak load seen 3.83, exit 0, records written
+2026-12-04 13:44:50 waiting before slow__octa500_3m__unet__k20__d0__null_s1: a queue with priority is alive: [(17353, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:45:35 waited 45 s before slow__octa500_3m__unet__k20__d0__null_s1; load average now 4.16
+2026-12-04 13:45:35 start  slow__octa500_3m__unet__k20__d0__null_s1; load average 4.16
+2026-12-04 13:46:41 done   slow__octa500_3m__unet__k20__d0__null_s1: wall 66 s, cpu 64 s, peak 510 MB, peak load seen 4.68, exit 0, records written
+2026-12-04 13:46:41 waiting before fast__octa500_3m__unet__k20__d1__scratch: a queue with priority is alive: [(17908, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:47:24 waited 43 s before fast__octa500_3m__unet__k20__d1__scratch; load average now 3.62
+2026-12-04 13:47:24 start  fast__octa500_3m__unet__k20__d1__scratch; load average 3.62
+2026-12-04 13:48:31 done   fast__octa500_3m__unet__k20__d1__scratch: wall 66 s, cpu 64 s, peak 506 MB, peak load seen 3.62, exit 0, records written
+2026-12-04 13:48:31 waiting before slow__octa500_3m__unet__k20__d1__scratch: a queue with priority is alive: [(18370, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:49:16 waited 45 s before slow__octa500_3m__unet__k20__d1__scratch; load average now 3.22
+2026-12-04 13:49:16 start  slow__octa500_3m__unet__k20__d1__scratch; load average 3.22
+2026-12-04 13:50:26 done   slow__octa500_3m__unet__k20__d1__scratch: wall 70 s, cpu 68 s, peak 507 MB, peak load seen 3.22, exit 0, records written
+2026-12-04 13:50:26 waiting before fast__octa500_3m__unet__k20__d1__U_s0: a queue with priority is alive: [(18910, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:51:09 waited 43 s before fast__octa500_3m__unet__k20__d1__U_s0; load average now 3.52
+2026-12-04 13:51:09 start  fast__octa500_3m__unet__k20__d1__U_s0; load average 3.52
+2026-12-04 13:52:13 done   fast__octa500_3m__unet__k20__d1__U_s0: wall 64 s, cpu 62 s, peak 512 MB, peak load seen 3.59, exit 0, records written
+2026-12-04 13:52:13 waiting before slow__octa500_3m__unet__k20__d1__U_s0: a queue with priority is alive: [(19646, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:52:54 waited 41 s before slow__octa500_3m__unet__k20__d1__U_s0; load average now 3.61
+2026-12-04 13:52:54 start  slow__octa500_3m__unet__k20__d1__U_s0; load average 3.61
+2026-12-04 13:54:04 done   slow__octa500_3m__unet__k20__d1__U_s0: wall 70 s, cpu 68 s, peak 510 MB, peak load seen 3.89, exit 0, records written
+2026-12-04 13:54:04 waiting before fast__octa500_3m__unet__k20__d1__U_s1: a queue with priority is alive: [(20224, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:54:49 waited 44 s before fast__octa500_3m__unet__k20__d1__U_s1; load average now 3.56
+2026-12-04 13:54:49 start  fast__octa500_3m__unet__k20__d1__U_s1; load average 3.56
+2026-12-04 13:55:57 done   fast__octa500_3m__unet__k20__d1__U_s1: wall 68 s, cpu 65 s, peak 508 MB, peak load seen 3.56, exit 0, records written
+2026-12-04 13:55:57 waiting before slow__octa500_3m__unet__k20__d1__U_s1: a queue with priority is alive: [(20923, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:56:41 waited 44 s before slow__octa500_3m__unet__k20__d1__U_s1; load average now 3.23
+2026-12-04 13:56:41 start  slow__octa500_3m__unet__k20__d1__U_s1; load average 3.23
+2026-12-04 13:57:54 done   slow__octa500_3m__unet__k20__d1__U_s1: wall 73 s, cpu 71 s, peak 507 MB, peak load seen 3.28, exit 0, records written
+2026-12-04 13:57:54 waiting before fast__octa500_3m__unet__k20__d1__null_s0: a queue with priority is alive: [(21408, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 13:58:39 waited 45 s before fast__octa500_3m__unet__k20__d1__null_s0; load average now 3.14
+2026-12-04 13:58:39 start  fast__octa500_3m__unet__k20__d1__null_s0; load average 3.14
+2026-12-04 13:59:47 done   fast__octa500_3m__unet__k20__d1__null_s0: wall 68 s, cpu 65 s, peak 509 MB, peak load seen 3.20, exit 0, records written
+2026-12-04 13:59:47 A NOTE FROM THE COORDINATOR lies in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws: NOTE_FROM_THE_COORDINATOR_1357.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 13:59:47 waiting before slow__octa500_3m__unet__k20__d1__null_s0: a queue with priority is alive: [(21858, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:00:31 waited 43 s before slow__octa500_3m__unet__k20__d1__null_s0; load average now 3.43
+2026-12-04 14:00:31 start  slow__octa500_3m__unet__k20__d1__null_s0; load average 3.43
+2026-12-04 14:01:48 done   slow__octa500_3m__unet__k20__d1__null_s0: wall 77 s, cpu 73 s, peak 507 MB, peak load seen 3.91, exit 0, records written
+2026-12-04 14:01:48 waiting before fast__octa500_3m__unet__k20__d1__null_s1: a queue with priority is alive: [(22846, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:02:35 waited 47 s before fast__octa500_3m__unet__k20__d1__null_s1; load average now 3.81
+2026-12-04 14:02:35 start  fast__octa500_3m__unet__k20__d1__null_s1; load average 3.81
+2026-12-04 14:03:49 done   fast__octa500_3m__unet__k20__d1__null_s1: wall 74 s, cpu 72 s, peak 508 MB, peak load seen 3.81, exit 0, records written
+2026-12-04 14:03:49 waiting before slow__octa500_3m__unet__k20__d1__null_s1: a queue with priority is alive: [(24092, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:04:39 waited 50 s before slow__octa500_3m__unet__k20__d1__null_s1; load average now 3.26
+2026-12-04 14:04:39 start  slow__octa500_3m__unet__k20__d1__null_s1; load average 3.26
+2026-12-04 14:05:56 done   slow__octa500_3m__unet__k20__d1__null_s1: wall 76 s, cpu 74 s, peak 506 MB, peak load seen 5.07, exit 0, records written
+2026-12-04 14:05:56 waiting before fast__octa500_3m__unet__k20__d2__scratch: a queue with priority is alive: [(25071, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:06:45 waited 49 s before fast__octa500_3m__unet__k20__d2__scratch; load average now 4.97
+2026-12-04 14:06:45 start  fast__octa500_3m__unet__k20__d2__scratch; load average 4.97
+2026-12-04 14:07:56 done   fast__octa500_3m__unet__k20__d2__scratch: wall 71 s, cpu 68 s, peak 509 MB, peak load seen 5.44, exit 0, records written
+2026-12-04 14:07:56 waiting before slow__octa500_3m__unet__k20__d2__scratch: a queue with priority is alive: [(25847, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:08:40 waited 44 s before slow__octa500_3m__unet__k20__d2__scratch; load average now 4.49
+2026-12-04 14:08:40 start  slow__octa500_3m__unet__k20__d2__scratch; load average 4.49
+2026-12-04 14:09:53 done   slow__octa500_3m__unet__k20__d2__scratch: wall 73 s, cpu 71 s, peak 511 MB, peak load seen 4.49, exit 0, records written
+2026-12-04 14:09:53 waiting before fast__octa500_3m__unet__k20__d2__U_s0: a queue with priority is alive: [(26588, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:10:36 waited 42 s before fast__octa500_3m__unet__k20__d2__U_s0; load average now 4.79
+2026-12-04 14:10:36 start  fast__octa500_3m__unet__k20__d2__U_s0; load average 4.79
+2026-12-04 14:11:41 done   fast__octa500_3m__unet__k20__d2__U_s0: wall 65 s, cpu 63 s, peak 508 MB, peak load seen 5.16, exit 0, records written
+2026-12-04 14:11:41 waiting before slow__octa500_3m__unet__k20__d2__U_s0: a queue with priority is alive: [(27335, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:12:21 waited 40 s before slow__octa500_3m__unet__k20__d2__U_s0; load average now 5.03
+2026-12-04 14:12:21 start  slow__octa500_3m__unet__k20__d2__U_s0; load average 5.03
+2026-12-04 14:13:29 done   slow__octa500_3m__unet__k20__d2__U_s0: wall 68 s, cpu 65 s, peak 507 MB, peak load seen 5.03, exit 0, records written
+2026-12-04 14:13:29 waiting before fast__octa500_3m__unet__k20__d2__U_s1: a queue with priority is alive: [(27867, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:14:11 waited 42 s before fast__octa500_3m__unet__k20__d2__U_s1; load average now 4.00
+2026-12-04 14:14:11 start  fast__octa500_3m__unet__k20__d2__U_s1; load average 4.00
+2026-12-04 14:15:15 done   fast__octa500_3m__unet__k20__d2__U_s1: wall 64 s, cpu 61 s, peak 506 MB, peak load seen 4.00, exit 0, records written
+2026-12-04 14:15:15 waiting before slow__octa500_3m__unet__k20__d2__U_s1: a queue with priority is alive: [(28454, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:15:55 waited 39 s before slow__octa500_3m__unet__k20__d2__U_s1; load average now 3.62
+2026-12-04 14:15:55 start  slow__octa500_3m__unet__k20__d2__U_s1; load average 3.62
+2026-12-04 14:16:58 done   slow__octa500_3m__unet__k20__d2__U_s1: wall 63 s, cpu 60 s, peak 509 MB, peak load seen 3.68, exit 0, records written
+2026-12-04 14:16:58 waiting before fast__octa500_3m__unet__k20__d2__null_s0: a queue with priority is alive: [(29088, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:17:38 waited 40 s before fast__octa500_3m__unet__k20__d2__null_s0; load average now 3.99
+2026-12-04 14:17:38 start  fast__octa500_3m__unet__k20__d2__null_s0; load average 3.99
+2026-12-04 14:18:56 done   fast__octa500_3m__unet__k20__d2__null_s0: wall 78 s, cpu 76 s, peak 506 MB, peak load seen 4.48, exit 0, records written
+2026-12-04 14:18:56 waiting before slow__octa500_3m__unet__k20__d2__null_s0: a queue with priority is alive: [(29873, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:19:37 waited 41 s before slow__octa500_3m__unet__k20__d2__null_s0; load average now 3.67
+2026-12-04 14:19:37 start  slow__octa500_3m__unet__k20__d2__null_s0; load average 3.67
+2026-12-04 14:20:42 done   slow__octa500_3m__unet__k20__d2__null_s0: wall 65 s, cpu 63 s, peak 509 MB, peak load seen 4.35, exit 0, records written
+2026-12-04 14:20:42 waiting before fast__octa500_3m__unet__k20__d2__null_s1: a queue with priority is alive: [(30752, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:21:23 waited 40 s before fast__octa500_3m__unet__k20__d2__null_s1; load average now 3.79
+2026-12-04 14:21:23 start  fast__octa500_3m__unet__k20__d2__null_s1; load average 3.79
+2026-12-04 14:22:26 done   fast__octa500_3m__unet__k20__d2__null_s1: wall 63 s, cpu 59 s, peak 506 MB, peak load seen 4.51, exit 0, records written
+2026-12-04 14:22:26 waiting before slow__octa500_3m__unet__k20__d2__null_s1: a queue with priority is alive: [(31473, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:23:02 waited 36 s before slow__octa500_3m__unet__k20__d2__null_s1; load average now 4.63
+2026-12-04 14:23:02 start  slow__octa500_3m__unet__k20__d2__null_s1; load average 4.63
+2026-12-04 14:24:03 done   slow__octa500_3m__unet__k20__d2__null_s1: wall 61 s, cpu 59 s, peak 507 MB, peak load seen 4.66, exit 0, records written
+2026-12-04 14:24:04 tables written after the block a20: k=20, scratch and trainings s0 and s1 of U and of the null set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 14:24:04 block  'b5: k=5, the two networks of the earlier set, both rates': 12 jobs planned at 7.6 min; 77.3 min of jobs so far; budget 150 min
+2026-12-04 14:24:04 waiting before fast__octa500_3m__unet__k5__d0__earlier_s0: a queue with priority is alive: [(32090, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:24:36 waited 32 s before fast__octa500_3m__unet__k5__d0__earlier_s0; load average now 4.17
+2026-12-04 14:24:36 start  fast__octa500_3m__unet__k5__d0__earlier_s0; load average 4.17
+2026-12-04 14:25:12 done   fast__octa500_3m__unet__k5__d0__earlier_s0: wall 36 s, cpu 35 s, peak 488 MB, peak load seen 4.25, exit 0, records written
+2026-12-04 14:25:12 waiting before slow__octa500_3m__unet__k5__d0__earlier_s0: a queue with priority is alive: [(377, '-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 1 --no-turn-wait')]
+2026-12-04 14:25:48 waited 36 s before slow__octa500_3m__unet__k5__d0__earlier_s0; load average now 4.79
+2026-12-04 14:25:48 start  slow__octa500_3m__unet__k5__d0__earlier_s0; load average 4.79
+2026-12-04 14:26:27 done   slow__octa500_3m__unet__k5__d0__earlier_s0: wall 38 s, cpu 37 s, peak 495 MB, peak load seen 5.26, exit 0, records written
+2026-12-04 14:26:27 start  fast__octa500_3m__unet__k5__d0__earlier_s1; load average 5.06
+2026-12-04 14:27:09 done   fast__octa500_3m__unet__k5__d0__earlier_s1: wall 42 s, cpu 40 s, peak 490 MB, peak load seen 5.06, exit 0, records written
+2026-12-04 14:27:09 start  slow__octa500_3m__unet__k5__d0__earlier_s1; load average 4.72
+2026-12-04 14:27:47 done   slow__octa500_3m__unet__k5__d0__earlier_s1: wall 38 s, cpu 36 s, peak 487 MB, peak load seen 4.96, exit 0, records written
+2026-12-04 14:27:47 start  fast__octa500_3m__unet__k5__d1__earlier_s0; load average 4.96
+2026-12-04 14:28:27 done   fast__octa500_3m__unet__k5__d1__earlier_s0: wall 40 s, cpu 38 s, peak 491 MB, peak load seen 4.97, exit 0, records written
+2026-12-04 14:28:27 start  slow__octa500_3m__unet__k5__d1__earlier_s0; load average 4.79
+2026-12-04 14:29:06 done   slow__octa500_3m__unet__k5__d1__earlier_s0: wall 39 s, cpu 38 s, peak 488 MB, peak load seen 4.79, exit 0, records written
+2026-12-04 14:29:06 start  fast__octa500_3m__unet__k5__d1__earlier_s1; load average 4.47
+2026-12-04 14:29:50 done   fast__octa500_3m__unet__k5__d1__earlier_s1: wall 44 s, cpu 43 s, peak 487 MB, peak load seen 4.64, exit 0, records written
+2026-12-04 14:29:50 start  slow__octa500_3m__unet__k5__d1__earlier_s1; load average 4.49
+2026-12-04 14:30:32 done   slow__octa500_3m__unet__k5__d1__earlier_s1: wall 42 s, cpu 41 s, peak 487 MB, peak load seen 4.62, exit 0, records written
+2026-12-04 14:30:32 start  fast__octa500_3m__unet__k5__d2__earlier_s0; load average 4.33
+2026-12-04 14:31:16 done   fast__octa500_3m__unet__k5__d2__earlier_s0: wall 44 s, cpu 42 s, peak 490 MB, peak load seen 4.33, exit 0, records written
+2026-12-04 14:31:16 start  slow__octa500_3m__unet__k5__d2__earlier_s0; load average 4.30
+2026-12-04 14:31:59 done   slow__octa500_3m__unet__k5__d2__earlier_s0: wall 42 s, cpu 40 s, peak 489 MB, peak load seen 5.02, exit 0, records written
+2026-12-04 14:31:59 start  fast__octa500_3m__unet__k5__d2__earlier_s1; load average 5.18
+2026-12-04 14:32:40 done   fast__octa500_3m__unet__k5__d2__earlier_s1: wall 41 s, cpu 38 s, peak 489 MB, peak load seen 5.95, exit 0, records written
+2026-12-04 14:32:40 start  slow__octa500_3m__unet__k5__d2__earlier_s1; load average 5.95
+2026-12-04 14:33:21 done   slow__octa500_3m__unet__k5__d2__earlier_s1: wall 41 s, cpu 39 s, peak 487 MB, peak load seen 6.45, exit 0, records written
+2026-12-04 14:33:22 tables written after the block b5: k=5, the two networks of the earlier set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 14:33:22 block  'b1: k=1, the two networks of the earlier set, both rates': 12 jobs planned at 6.4 min; 85.4 min of jobs so far; budget 150 min
+2026-12-04 14:33:22 start  fast__octa500_3m__unet__k1__d0__earlier_s0; load average 6.45
+2026-12-04 14:34:00 done   fast__octa500_3m__unet__k1__d0__earlier_s0: wall 38 s, cpu 36 s, peak 483 MB, peak load seen 6.96, exit 0, records written
+2026-12-04 14:34:00 start  slow__octa500_3m__unet__k1__d0__earlier_s0; load average 6.96
+2026-12-04 14:34:37 done   slow__octa500_3m__unet__k1__d0__earlier_s0: wall 37 s, cpu 35 s, peak 489 MB, peak load seen 6.96, exit 0, records written
+2026-12-04 14:34:37 start  fast__octa500_3m__unet__k1__d0__earlier_s1; load average 6.41
+2026-12-04 14:35:14 done   fast__octa500_3m__unet__k1__d0__earlier_s1: wall 36 s, cpu 35 s, peak 489 MB, peak load seen 6.43, exit 0, records written
+2026-12-04 14:35:14 start  slow__octa500_3m__unet__k1__d0__earlier_s1; load average 6.06
+2026-12-04 14:35:50 done   slow__octa500_3m__unet__k1__d0__earlier_s1: wall 36 s, cpu 34 s, peak 488 MB, peak load seen 6.41, exit 0, records written
+2026-12-04 14:35:50 start  fast__octa500_3m__unet__k1__d1__earlier_s0; load average 6.30
+2026-12-04 14:36:24 done   fast__octa500_3m__unet__k1__d1__earlier_s0: wall 34 s, cpu 32 s, peak 484 MB, peak load seen 6.30, exit 0, records written
+2026-12-04 14:36:24 start  slow__octa500_3m__unet__k1__d1__earlier_s0; load average 5.94
+2026-12-04 14:36:57 done   slow__octa500_3m__unet__k1__d1__earlier_s0: wall 33 s, cpu 31 s, peak 483 MB, peak load seen 5.94, exit 0, records written
+2026-12-04 14:36:57 start  fast__octa500_3m__unet__k1__d1__earlier_s1; load average 5.48
+2026-12-04 14:37:31 done   fast__octa500_3m__unet__k1__d1__earlier_s1: wall 34 s, cpu 32 s, peak 484 MB, peak load seen 5.49, exit 0, records written
+2026-12-04 14:37:31 start  slow__octa500_3m__unet__k1__d1__earlier_s1; load average 4.90
+2026-12-04 14:38:06 done   slow__octa500_3m__unet__k1__d1__earlier_s1: wall 35 s, cpu 34 s, peak 485 MB, peak load seen 4.90, exit 0, records written
+2026-12-04 14:38:06 start  fast__octa500_3m__unet__k1__d2__earlier_s0; load average 4.63
+2026-12-04 14:38:43 done   fast__octa500_3m__unet__k1__d2__earlier_s0: wall 37 s, cpu 35 s, peak 491 MB, peak load seen 4.63, exit 0, records written
+2026-12-04 14:38:43 start  slow__octa500_3m__unet__k1__d2__earlier_s0; load average 4.24
+2026-12-04 14:39:18 done   slow__octa500_3m__unet__k1__d2__earlier_s0: wall 35 s, cpu 34 s, peak 482 MB, peak load seen 4.24, exit 0, records written
+2026-12-04 14:39:18 start  fast__octa500_3m__unet__k1__d2__earlier_s1; load average 3.74
+2026-12-04 14:39:52 done   fast__octa500_3m__unet__k1__d2__earlier_s1: wall 34 s, cpu 33 s, peak 486 MB, peak load seen 3.79, exit 0, records written
+2026-12-04 14:39:52 start  slow__octa500_3m__unet__k1__d2__earlier_s1; load average 3.60
+2026-12-04 14:40:26 done   slow__octa500_3m__unet__k1__d2__earlier_s1: wall 34 s, cpu 32 s, peak 482 MB, peak load seen 3.81, exit 0, records written
+2026-12-04 14:40:27 tables written after the block b1: k=1, the two networks of the earlier set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 14:40:27 block  'b20: k=20, the two networks of the earlier set, both rates': 12 jobs planned at 12.4 min; 92.5 min of jobs so far; budget 150 min
+2026-12-04 14:40:27 start  fast__octa500_3m__unet__k20__d0__earlier_s0; load average 3.81
+2026-12-04 14:41:35 done   fast__octa500_3m__unet__k20__d0__earlier_s0: wall 67 s, cpu 64 s, peak 507 MB, peak load seen 4.51, exit 0, records written
+2026-12-04 14:41:35 start  slow__octa500_3m__unet__k20__d0__earlier_s0; load average 4.47
+2026-12-04 14:42:41 done   slow__octa500_3m__unet__k20__d0__earlier_s0: wall 66 s, cpu 64 s, peak 505 MB, peak load seen 4.47, exit 0, records written
+2026-12-04 14:42:41 start  fast__octa500_3m__unet__k20__d0__earlier_s1; load average 4.18
+2026-12-04 14:43:42 done   fast__octa500_3m__unet__k20__d0__earlier_s1: wall 61 s, cpu 59 s, peak 509 MB, peak load seen 4.22, exit 0, records written
+2026-12-04 14:43:42 start  slow__octa500_3m__unet__k20__d0__earlier_s1; load average 4.10
+2026-12-04 14:44:44 done   slow__octa500_3m__unet__k20__d0__earlier_s1: wall 62 s, cpu 60 s, peak 506 MB, peak load seen 4.32, exit 0, records written
+2026-12-04 14:44:44 start  fast__octa500_3m__unet__k20__d1__earlier_s0; load average 4.19
+2026-12-04 14:45:48 done   fast__octa500_3m__unet__k20__d1__earlier_s0: wall 64 s, cpu 61 s, peak 507 MB, peak load seen 4.47, exit 0, records written
+2026-12-04 14:45:48 start  slow__octa500_3m__unet__k20__d1__earlier_s0; load average 4.40
+2026-12-04 14:46:53 done   slow__octa500_3m__unet__k20__d1__earlier_s0: wall 64 s, cpu 61 s, peak 510 MB, peak load seen 4.66, exit 0, records written
+2026-12-04 14:46:54 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 14:46:54 waiting before fast__octa500_3m__unet__k20__d1__earlier_s1: another process has PyTorch loaded: [(8975, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:47:26 waited 33 s before fast__octa500_3m__unet__k20__d1__earlier_s1; load average now 4.50
+2026-12-04 14:47:26 start  fast__octa500_3m__unet__k20__d1__earlier_s1; load average 4.50
+2026-12-04 14:48:30 done   fast__octa500_3m__unet__k20__d1__earlier_s1: wall 64 s, cpu 61 s, peak 510 MB, peak load seen 4.50, exit 0, records written
+2026-12-04 14:48:31 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 14:48:31 waiting before slow__octa500_3m__unet__k20__d1__earlier_s1: another process has PyTorch loaded: [(9702, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:49:04 waited 33 s before slow__octa500_3m__unet__k20__d1__earlier_s1; load average now 4.92
+2026-12-04 14:49:04 start  slow__octa500_3m__unet__k20__d1__earlier_s1; load average 4.92
+2026-12-04 14:50:08 done   slow__octa500_3m__unet__k20__d1__earlier_s1: wall 64 s, cpu 62 s, peak 506 MB, peak load seen 5.15, exit 0, records written
+2026-12-04 14:50:09 turn   waited 2 s after the end of mine for another queue's job
+2026-12-04 14:50:09 waiting before fast__octa500_3m__unet__k20__d2__earlier_s0: another process has PyTorch loaded: [(10485, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:50:45 waited 36 s before fast__octa500_3m__unet__k20__d2__earlier_s0; load average now 5.10
+2026-12-04 14:50:45 start  fast__octa500_3m__unet__k20__d2__earlier_s0; load average 5.10
+2026-12-04 14:51:54 done   fast__octa500_3m__unet__k20__d2__earlier_s0: wall 69 s, cpu 67 s, peak 506 MB, peak load seen 5.65, exit 0, records written
+2026-12-04 14:51:55 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 14:51:55 waiting before slow__octa500_3m__unet__k20__d2__earlier_s0: another process has PyTorch loaded: [(11271, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:52:30 waited 35 s before slow__octa500_3m__unet__k20__d2__earlier_s0; load average now 5.76
+2026-12-04 14:52:30 start  slow__octa500_3m__unet__k20__d2__earlier_s0; load average 5.76
+2026-12-04 14:53:35 done   slow__octa500_3m__unet__k20__d2__earlier_s0: wall 65 s, cpu 62 s, peak 508 MB, peak load seen 6.10, exit 0, records written
+2026-12-04 14:53:35 turn   waited 0 s after the end of mine for another queue's job
+2026-12-04 14:53:35 waiting before fast__octa500_3m__unet__k20__d2__earlier_s1: another process has PyTorch loaded: [(11953, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:54:36 waited 61 s before fast__octa500_3m__unet__k20__d2__earlier_s1; load average now 5.62
+2026-12-04 14:54:36 start  fast__octa500_3m__unet__k20__d2__earlier_s1; load average 5.62
+2026-12-04 14:55:36 done   fast__octa500_3m__unet__k20__d2__earlier_s1: wall 60 s, cpu 58 s, peak 509 MB, peak load seen 6.11, exit 0, records written
+2026-12-04 14:55:37 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 14:55:37 waiting before slow__octa500_3m__unet__k20__d2__earlier_s1: another process has PyTorch loaded: [(12673, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:56:16 waited 39 s before slow__octa500_3m__unet__k20__d2__earlier_s1; load average now 6.01
+2026-12-04 14:56:16 start  slow__octa500_3m__unet__k20__d2__earlier_s1; load average 6.01
+2026-12-04 14:57:17 done   slow__octa500_3m__unet__k20__d2__earlier_s1: wall 61 s, cpu 59 s, peak 506 MB, peak load seen 6.25, exit 0, records written
+2026-12-04 14:57:18 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 14:57:19 tables written after the block b20: k=20, the two networks of the earlier set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 14:57:19 block  'c5: k=5, the third trainings (s2) of U and of the null set, both rates': 12 jobs planned at 7.6 min; 105.3 min of jobs so far; budget 150 min
+2026-12-04 14:57:19 waiting before fast__octa500_3m__unet__k5__d0__U_s2: another process has PyTorch loaded: [(13269, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:57:55 waited 36 s before fast__octa500_3m__unet__k5__d0__U_s2; load average now 5.57
+2026-12-04 14:57:55 start  fast__octa500_3m__unet__k5__d0__U_s2; load average 5.57
+2026-12-04 14:58:34 done   fast__octa500_3m__unet__k5__d0__U_s2: wall 39 s, cpu 38 s, peak 491 MB, peak load seen 5.61, exit 0, records written
+2026-12-04 14:58:35 turn   waited 2 s after the end of mine for another queue's job
+2026-12-04 14:58:35 waiting before slow__octa500_3m__unet__k5__d0__U_s2: another process has PyTorch loaded: [(13702, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:59:07 waited 32 s before slow__octa500_3m__unet__k5__d0__U_s2; load average now 5.61
+2026-12-04 14:59:07 start  slow__octa500_3m__unet__k5__d0__U_s2; load average 5.61
+2026-12-04 14:59:47 done   slow__octa500_3m__unet__k5__d0__U_s2: wall 40 s, cpu 38 s, peak 488 MB, peak load seen 5.74, exit 0, records written
+2026-12-04 14:59:48 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 14:59:48 waiting before fast__octa500_3m__unet__k5__d0__null_s2: another process has PyTorch loaded: [(14153, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:00:53 waited 65 s before fast__octa500_3m__unet__k5__d0__null_s2; load average now 5.68
+2026-12-04 15:00:53 start  fast__octa500_3m__unet__k5__d0__null_s2; load average 5.68
+2026-12-04 15:01:40 done   fast__octa500_3m__unet__k5__d0__null_s2: wall 46 s, cpu 44 s, peak 488 MB, peak load seen 5.77, exit 0, records written
+2026-12-04 15:01:41 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:01:41 waiting before slow__octa500_3m__unet__k5__d0__null_s2: another process has PyTorch loaded: [(14928, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:02:50 waited 69 s before slow__octa500_3m__unet__k5__d0__null_s2; load average now 5.27
+2026-12-04 15:02:50 start  slow__octa500_3m__unet__k5__d0__null_s2; load average 5.27
+2026-12-04 15:03:31 done   slow__octa500_3m__unet__k5__d0__null_s2: wall 41 s, cpu 40 s, peak 491 MB, peak load seen 5.33, exit 0, records written
+2026-12-04 15:03:32 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:03:32 waiting before fast__octa500_3m__unet__k5__d1__U_s2: another process has PyTorch loaded: [(15527, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:04:44 waited 72 s before fast__octa500_3m__unet__k5__d1__U_s2; load average now 4.46
+2026-12-04 15:04:44 start  fast__octa500_3m__unet__k5__d1__U_s2; load average 4.46
+2026-12-04 15:05:29 done   fast__octa500_3m__unet__k5__d1__U_s2: wall 45 s, cpu 43 s, peak 490 MB, peak load seen 4.87, exit 0, records written
+2026-12-04 15:05:29 start  slow__octa500_3m__unet__k5__d1__U_s2; load average 4.69
+2026-12-04 15:06:17 done   slow__octa500_3m__unet__k5__d1__U_s2: wall 48 s, cpu 46 s, peak 489 MB, peak load seen 4.83, exit 0, records written
+2026-12-04 15:06:17 start  fast__octa500_3m__unet__k5__d1__null_s2; load average 4.83
+2026-12-04 15:07:06 done   fast__octa500_3m__unet__k5__d1__null_s2: wall 49 s, cpu 49 s, peak 492 MB, peak load seen 4.90, exit 0, records written
+2026-12-04 15:07:06 start  slow__octa500_3m__unet__k5__d1__null_s2; load average 4.64
+2026-12-04 15:07:53 done   slow__octa500_3m__unet__k5__d1__null_s2: wall 46 s, cpu 45 s, peak 494 MB, peak load seen 4.64, exit 0, records written
+2026-12-04 15:07:53 turn   waited 0 s after the end of mine for another queue's job
+2026-12-04 15:07:53 waiting before fast__octa500_3m__unet__k5__d2__U_s2: another process has PyTorch loaded: [(16998, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:09:01 waited 68 s before fast__octa500_3m__unet__k5__d2__U_s2; load average now 5.49
+2026-12-04 15:09:01 start  fast__octa500_3m__unet__k5__d2__U_s2; load average 5.49
+2026-12-04 15:09:44 done   fast__octa500_3m__unet__k5__d2__U_s2: wall 43 s, cpu 41 s, peak 486 MB, peak load seen 5.50, exit 0, records written
+2026-12-04 15:09:44 turn   waited 0 s after the end of mine for another queue's job
+2026-12-04 15:09:44 waiting before slow__octa500_3m__unet__k5__d2__U_s2: another process has PyTorch loaded: [(17970, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:10:47 waited 63 s before slow__octa500_3m__unet__k5__d2__U_s2; load average now 6.28
+2026-12-04 15:10:47 start  slow__octa500_3m__unet__k5__d2__U_s2; load average 6.28
+2026-12-04 15:11:32 done   slow__octa500_3m__unet__k5__d2__U_s2: wall 44 s, cpu 42 s, peak 488 MB, peak load seen 6.47, exit 0, records written
+2026-12-04 15:11:32 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:11:32 waiting before fast__octa500_3m__unet__k5__d2__null_s2: another process has PyTorch loaded: [(18626, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:12:41 waited 69 s before fast__octa500_3m__unet__k5__d2__null_s2; load average now 7.01
+2026-12-04 15:12:41 start  fast__octa500_3m__unet__k5__d2__null_s2; load average 7.01
+2026-12-04 15:13:21 done   fast__octa500_3m__unet__k5__d2__null_s2: wall 40 s, cpu 38 s, peak 491 MB, peak load seen 7.19, exit 0, records written
+2026-12-04 15:13:22 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:13:22 waiting before slow__octa500_3m__unet__k5__d2__null_s2: another process has PyTorch loaded: [(19187, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:14:34 waited 72 s before slow__octa500_3m__unet__k5__d2__null_s2; load average now 7.10
+2026-12-04 15:14:34 start  slow__octa500_3m__unet__k5__d2__null_s2; load average 7.10
+2026-12-04 15:15:23 done   slow__octa500_3m__unet__k5__d2__null_s2: wall 49 s, cpu 47 s, peak 487 MB, peak load seen 7.42, exit 0, records written
+2026-12-04 15:15:24 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:15:25 tables written after the block c5: k=5, the third trainings (s2) of U and of the null set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 15:15:25 block  'c1: k=1, the third trainings (s2) of U and of the null set, both rates': 12 jobs planned at 6.4 min; 114.2 min of jobs so far; budget 150 min
+2026-12-04 15:15:25 waiting before fast__octa500_3m__unet__k1__d0__U_s2: another process has PyTorch loaded: [(19864, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:16:48 waited 84 s before fast__octa500_3m__unet__k1__d0__U_s2; load average now 7.86
+2026-12-04 15:16:48 start  fast__octa500_3m__unet__k1__d0__U_s2; load average 7.86
+2026-12-04 15:17:29 done   fast__octa500_3m__unet__k1__d0__U_s2: wall 40 s, cpu 38 s, peak 487 MB, peak load seen 7.86, exit 0, records written
+2026-12-04 15:17:30 turn   waited 2 s after the end of mine for another queue's job
+2026-12-04 15:17:30 waiting before slow__octa500_3m__unet__k1__d0__U_s2: another process has PyTorch loaded: [(20480, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:18:15 waited 45 s before slow__octa500_3m__unet__k1__d0__U_s2; load average now 6.42
+2026-12-04 15:18:15 start  slow__octa500_3m__unet__k1__d0__U_s2; load average 6.42
+2026-12-04 15:18:52 done   slow__octa500_3m__unet__k1__d0__U_s2: wall 37 s, cpu 36 s, peak 485 MB, peak load seen 6.58, exit 0, records written
+2026-12-04 15:18:53 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:18:53 waiting before fast__octa500_3m__unet__k1__d0__null_s2: another process has PyTorch loaded: [(21040, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:19:27 waited 34 s before fast__octa500_3m__unet__k1__d0__null_s2; load average now 6.04
+2026-12-04 15:19:27 start  fast__octa500_3m__unet__k1__d0__null_s2; load average 6.04
+2026-12-04 15:20:01 done   fast__octa500_3m__unet__k1__d0__null_s2: wall 34 s, cpu 32 s, peak 486 MB, peak load seen 6.15, exit 0, records written
+2026-12-04 15:20:01 turn   waited 0 s after the end of mine for another queue's job
+2026-12-04 15:20:01 waiting before slow__octa500_3m__unet__k1__d0__null_s2: another process has PyTorch loaded: [(21447, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:20:34 waited 34 s before slow__octa500_3m__unet__k1__d0__null_s2; load average now 6.17
+2026-12-04 15:20:34 start  slow__octa500_3m__unet__k1__d0__null_s2; load average 6.17
+2026-12-04 15:21:15 done   slow__octa500_3m__unet__k1__d0__null_s2: wall 40 s, cpu 38 s, peak 485 MB, peak load seen 7.26, exit 0, records written
+2026-12-04 15:21:15 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:21:15 waiting before fast__octa500_3m__unet__k1__d1__U_s2: another process has PyTorch loaded: [(22040, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:21:53 waited 38 s before fast__octa500_3m__unet__k1__d1__U_s2; load average now 7.92
+2026-12-04 15:21:53 start  fast__octa500_3m__unet__k1__d1__U_s2; load average 7.92
+2026-12-04 15:22:33 done   fast__octa500_3m__unet__k1__d1__U_s2: wall 39 s, cpu 37 s, peak 490 MB, peak load seen 8.01, exit 0, records written
+2026-12-04 15:22:33 turn   waited 0 s after the end of mine for another queue's job
+2026-12-04 15:22:33 waiting before slow__octa500_3m__unet__k1__d1__U_s2: another process has PyTorch loaded: [(22356, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:23:12 waited 39 s before slow__octa500_3m__unet__k1__d1__U_s2; load average now 8.19
+2026-12-04 15:23:12 start  slow__octa500_3m__unet__k1__d1__U_s2; load average 8.19
+2026-12-04 15:23:52 done   slow__octa500_3m__unet__k1__d1__U_s2: wall 40 s, cpu 36 s, peak 486 MB, peak load seen 8.19, exit 0, records written
+2026-12-04 15:23:53 turn   waited 1 s after the end of mine for another queue's job
+2026-12-04 15:23:53 waiting before fast__octa500_3m__unet__k1__d1__null_s2: another process has PyTorch loaded: [(22755, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:24:10 waited 16 s before fast__octa500_3m__unet__k1__d1__null_s2; load average now 7.89
+2026-12-04 15:24:10 start  fast__octa500_3m__unet__k1__d1__null_s2; load average 7.89
+2026-12-04 15:24:52 done   fast__octa500_3m__unet__k1__d1__null_s2: wall 42 s, cpu 41 s, peak 483 MB, peak load seen 7.89, exit 0, records written
+2026-12-04 15:24:52 start  slow__octa500_3m__unet__k1__d1__null_s2; load average 7.41
+2026-12-04 15:25:33 done   slow__octa500_3m__unet__k1__d1__null_s2: wall 41 s, cpu 39 s, peak 484 MB, peak load seen 7.94, exit 0, records written
+2026-12-04 15:25:33 start  fast__octa500_3m__unet__k1__d2__U_s2; load average 7.94
+2026-12-04 15:26:17 done   fast__octa500_3m__unet__k1__d2__U_s2: wall 43 s, cpu 41 s, peak 483 MB, peak load seen 8.19, exit 0, records written
+2026-12-04 15:26:17 start  slow__octa500_3m__unet__k1__d2__U_s2; load average 8.16
+2026-12-04 15:26:58 done   slow__octa500_3m__unet__k1__d2__U_s2: wall 41 s, cpu 39 s, peak 491 MB, peak load seen 8.58, exit 0, records written
+2026-12-04 15:26:58 start  fast__octa500_3m__unet__k1__d2__null_s2; load average 8.58
+2026-12-04 15:27:42 done   fast__octa500_3m__unet__k1__d2__null_s2: wall 44 s, cpu 42 s, peak 483 MB, peak load seen 8.77, exit 0, records written
+2026-12-04 15:27:42 start  slow__octa500_3m__unet__k1__d2__null_s2; load average 8.77
+2026-12-04 15:28:22 done   slow__octa500_3m__unet__k1__d2__null_s2: wall 40 s, cpu 38 s, peak 484 MB, peak load seen 8.83, exit 0, records written
+2026-12-04 15:28:23 tables written after the block c1: k=1, the third trainings (s2) of U and of the null set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 15:28:23 block  'c20: k=20, the third trainings (s2) of U and of the null set, both rates': 12 jobs planned at 12.4 min; 122.2 min of jobs so far; budget 150 min
+2026-12-04 15:28:24 start  fast__octa500_3m__unet__k20__d0__U_s2; load average 8.36
+2026-12-04 15:29:38 done   fast__octa500_3m__unet__k20__d0__U_s2: wall 74 s, cpu 69 s, peak 507 MB, peak load seen 8.36, exit 0, records written
+2026-12-04 15:29:38 start  slow__octa500_3m__unet__k20__d0__U_s2; load average 7.51
+2026-12-04 15:30:54 done   slow__octa500_3m__unet__k20__d0__U_s2: wall 76 s, cpu 74 s, peak 510 MB, peak load seen 7.68, exit 0, records written
+2026-12-04 15:30:54 start  fast__octa500_3m__unet__k20__d0__null_s2; load average 7.01
+2026-12-04 15:31:53 done   fast__octa500_3m__unet__k20__d0__null_s2: wall 59 s, cpu 57 s, peak 505 MB, peak load seen 7.01, exit 0, records written
+2026-12-04 15:31:53 start  slow__octa500_3m__unet__k20__d0__null_s2; load average 6.67
+2026-12-04 15:33:06 done   slow__octa500_3m__unet__k20__d0__null_s2: wall 72 s, cpu 69 s, peak 509 MB, peak load seen 7.35, exit 0, records written
+2026-12-04 15:33:06 start  fast__octa500_3m__unet__k20__d1__U_s2; load average 7.24
+2026-12-04 15:34:18 done   fast__octa500_3m__unet__k20__d1__U_s2: wall 72 s, cpu 70 s, peak 510 MB, peak load seen 7.43, exit 0, records written
+2026-12-04 15:34:18 start  slow__octa500_3m__unet__k20__d1__U_s2; load average 7.13
+2026-12-04 15:35:37 done   slow__octa500_3m__unet__k20__d1__U_s2: wall 78 s, cpu 76 s, peak 506 MB, peak load seen 7.13, exit 0, records written
+2026-12-04 15:35:37 start  fast__octa500_3m__unet__k20__d1__null_s2; load average 6.71
+2026-12-04 15:37:02 done   fast__octa500_3m__unet__k20__d1__null_s2: wall 85 s, cpu 84 s, peak 506 MB, peak load seen 7.44, exit 0, records written
+2026-12-04 15:37:02 start  slow__octa500_3m__unet__k20__d1__null_s2; load average 7.36
+2026-12-04 15:38:16 done   slow__octa500_3m__unet__k20__d1__null_s2: wall 74 s, cpu 71 s, peak 509 MB, peak load seen 7.62, exit 0, records written
+2026-12-04 15:38:16 start  fast__octa500_3m__unet__k20__d2__U_s2; load average 7.57
+2026-12-04 15:39:26 done   fast__octa500_3m__unet__k20__d2__U_s2: wall 69 s, cpu 67 s, peak 508 MB, peak load seen 8.14, exit 0, records written
+2026-12-04 15:39:26 start  slow__octa500_3m__unet__k20__d2__U_s2; load average 8.10
+2026-12-04 15:40:36 done   slow__octa500_3m__unet__k20__d2__U_s2: wall 70 s, cpu 66 s, peak 509 MB, peak load seen 10.19, exit 0, records written
+2026-12-04 15:40:36 start  fast__octa500_3m__unet__k20__d2__null_s2; load average 10.19
+2026-12-04 15:41:43 done   fast__octa500_3m__unet__k20__d2__null_s2: wall 66 s, cpu 63 s, peak 507 MB, peak load seen 11.19, exit 0, records written
+2026-12-04 15:41:43 start  slow__octa500_3m__unet__k20__d2__null_s2; load average 9.99
+2026-12-04 15:42:53 done   slow__octa500_3m__unet__k20__d2__null_s2: wall 70 s, cpu 67 s, peak 510 MB, peak load seen 9.99, exit 0, records written
+2026-12-04 15:42:54 tables written after the block c20: k=20, the third trainings (s2) of U and of the null set, both rates: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 15:42:55 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md
+2026-12-04 15:42:55 queue ended (every job has a record): 165 jobs run in this call in 232.5 min, 0 failed , 0 jobs of the plan without a record; waited 95.3 min for the machine in all; 136.7 min of jobs in all calls

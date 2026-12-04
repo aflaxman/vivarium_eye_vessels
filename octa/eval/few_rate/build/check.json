@@ -1,0 +1,1757 @@
+{
+ "written_utc": "2026-12-04 06:38:41",
+ "addendum_sha256": "0df52a6dc423f4b83f8d86eceacc6ae8dd3231bbbc20908c554cf5177daf6794",
+ "first_addendum_sha256": "83fdcc91976573661a42b2820d7e011448468e20cfe5a6aaf0f288628fb4c20b",
+ "plan_names_the_first_addendum": true,
+ "records": {
+  "files": 83,
+  "sound": 83,
+  "cells_of_the_plan": 83,
+  "missing": [],
+  "not_sound": [],
+  "versions_of_the_code": 1
+ },
+ "base_cells": {
+  "made": 14,
+  "identical_to_the_first_tests_record": 14,
+  "different": []
+ },
+ "second_computation": {
+  "scores": 49,
+  "scores_agree": 49,
+  "differences": 121,
+  "differences_agree": 121,
+  "readings_agree": 121,
+  "disagreements": [],
+  "tables_written_utc": "2026-12-04 06:33:09",
+  "rows": [
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     -0.012131354513616466,
+     -0.012300599448633709,
+     -0.011223920277092736
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     0.0024703386007278727,
+     0.002568899202081365,
+     0.0018674805778439163
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     -0.009587797679695975,
+     -0.01077355464780505,
+     -0.010559921211011236
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     -0.0007349319714284874,
+     -0.002153092532941492,
+     -0.003337056951674744
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     -0.005677296372938789,
+     -0.00696533217101003,
+     -0.004812848373032419
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.0040323985456066636,
+     0.003700780981796159,
+     0.005059906023050731
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     -0.004020315814678765,
+     -0.005773939477597745,
+     -0.0043069339932273465
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.005719126169249189,
+     0.003182174744682187,
+     0.003074014952385573
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "g1s_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.018091622447059086,
+     -0.0183176991092866,
+     -0.017990655985630655
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.001636705597248711,
+     -0.0006243503478113865,
+     -0.0012286634983733613
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "g1s_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.010278167012544803,
+     -0.012020732303907655,
+     -0.011402538669100792
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "g1s_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.0066951999048711075,
+     -0.008170192193594383,
+     -0.010103792660212663
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.007850201970576176,
+     -0.008931306203205036,
+     -0.007521607818828935
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.0021395287291530174,
+     0.00281533208704543,
+     0.0008587844163917557
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "r2_units_all_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.007829927157827488,
+     -0.008315510629465228,
+     -0.008324408981401632
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "r2_units_all_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.0035462205716118023,
+     0.001216200712487181,
+     0.00036525550658905725
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "scratch",
+    "b": null,
+    "per_draw": [
+     0.013349565014960652,
+     0.014675402102096724,
+     0.01489842839497757
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "slow",
+    "a": "scratch",
+    "b": null,
+    "per_draw": [
+     -0.011396422542187978,
+     -0.010147506915692217,
+     -0.007886863325417992
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": null,
+    "per_draw": [
+     0.014601693114344338,
+     0.014869498650715074,
+     0.013091400854936652
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "nullcurves",
+    "b": null,
+    "per_draw": [
+     0.015893121848881142,
+     0.016202446902925383,
+     0.01556242746105907
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": null,
+    "per_draw": [
+     0.009709694918545453,
+     0.01066611315280619,
+     0.00987275439608315
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "kreitner",
+    "b": null,
+    "per_draw": [
+     0.015006545573220675,
+     0.01586679479550901,
+     0.015404342774782642
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": null,
+    "per_draw": [
+     0.016454916849810375,
+     0.017693348761475214,
+     0.016761992487257293
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "g1s_units_svc",
+    "b": null,
+    "per_draw": [
+     0.021163020449474934,
+     0.02097236890747567,
+     0.021486545711507432
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": null,
+    "per_draw": [
+     0.009989730699729193,
+     0.011746638290250466,
+     0.00838039223522069
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "r2_units_all_svc",
+    "b": null,
+    "per_draw": [
+     0.01336983982770934,
+     0.015291197675836532,
+     0.014095627232404873
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0064540581406776765,
+     0.005335267277623679,
+     0.006411071904060317
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0015620599448787909,
+     0.001131881779714794,
+     0.0031924254452068146
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     0.00556748186501721,
+     0.0049996151702073055,
+     0.00625298721778389
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "g1s_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.00596026793344262,
+     -0.0060170996606528915,
+     -0.006766735708537919
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.004107044197976584,
+     -0.0031932495498927516,
+     -0.0030961440762172776
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "g1s_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.0006903693328488281,
+     -0.001247177656102605,
+     -0.0008426174580895562
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.00428115254304029,
+     0.003369293245428673,
+     0.003702312458263801
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.0003308098715748553,
+     0.0002464328849640651,
+     -0.0010086961614521606
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "r2_units_all_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0017578705218684876,
+     0.0024580440183398222,
+     0.002235512229609604
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "g1s_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.012414326074120297,
+     -0.01135236693827657,
+     -0.013177807612598236
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0056691041428553746,
+     -0.0043251313296075455,
+     -0.006288569521424092
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "g1s_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.006257851197866038,
+     -0.00624679282630991,
+     -0.007095604675873446
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0021729055976373868,
+     -0.001965974032195006,
+     -0.002708759445796516
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0018928698164536462,
+     -0.0008854488947507289,
+     -0.004201121606658975
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "r2_units_all_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.003809611343148722,
+     -0.0025415711518674833,
+     -0.0040174749881742855
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "g1s_units_svc",
+    "per_draw": [
+     0.01024142047648291,
+     0.009386392906081564,
+     0.01046904816680172
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "g1s_units_svc",
+    "per_draw": [
+     0.0037762343264017284,
+     0.0034396824348568167,
+     0.002087447914765117
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 20,
+    "variant": "long",
+    "a": "r2_units_all_svc",
+    "b": "g1s_units_svc",
+    "per_draw": [
+     0.0024482398547173156,
+     0.003705221674442427,
+     0.0030781296876991604
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     -0.009224481328545031,
+     -0.0069884740542168755,
+     -0.010184722375565336
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     0.0068440712903926615,
+     0.0076010434571099905,
+     0.002848857566799756
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.0006898853099374103,
+     -0.0007849585021508787,
+     -0.0032140275808895113
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.010512788462852307,
+     0.009586923354467092,
+     0.0073709731804267875
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "g1s_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.01706923343249689,
+     -0.02021943390573444,
+     -0.01976592169317537
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.0012461173987690088,
+     0.0002237871506056699,
+     -0.0018966966351582348
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.006081398036450247,
+     -0.0009136270286456138,
+     -0.008242005120074891
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.007487599453208427,
+     0.007368697792550005,
+     0.0039016100295127254
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": null,
+    "per_draw": [
+     0.016068552618937693,
+     0.014589517511326866,
+     0.013033579942365092
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": null,
+    "per_draw": [
+     0.009822903152914897,
+     0.01037188185661797,
+     0.010585000761316299
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": null,
+    "per_draw": [
+     0.018315350831265897,
+     0.02044322105634011,
+     0.017869225058017135
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "effect",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": null,
+    "per_draw": [
+     0.013568997489658674,
+     0.008282324821195619,
+     0.012143615149587617
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     0.009914366638482441,
+     0.006203515552065997,
+     0.006970694794675825
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0036687171724596457,
+     0.0019858798973571012,
+     0.004522115613627031
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "g1s_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.007844752103951858,
+     -0.013230959851517565,
+     -0.009581199317610034
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.005597953891623653,
+     -0.007377256306504321,
+     -0.004745554201957991
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0031430832920947838,
+     0.006074847025571262,
+     0.0019427172554904448
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0006435281628157652,
+     -0.0002323456645599853,
+     0.0010527524627129692
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "g1s_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0177591187424343,
+     -0.019434475403583562,
+     -0.01655189411228586
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1s_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.009266671064083298,
+     -0.009363136203861422,
+     -0.009267669815585022
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.006771283346387658,
+     -0.00012866852649473515,
+     -0.00502797753918538
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0030251890096438805,
+     -0.0022182255619170865,
+     -0.003469363150914062
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "first",
+    "a": "r2_units_all_svc",
+    "b": "g1s_units_svc",
+    "per_draw": [
+     0.010987835396046641,
+     0.019305806877088827,
+     0.011523916573100479
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "rose1_svc",
+    "k": 1,
+    "variant": "rate",
+    "a": "r2_units_all_svc",
+    "b": "g1s_units_svc",
+    "per_draw": [
+     0.006241482054439418,
+     0.007144910641944335,
+     0.00579830666467096
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     -0.0036748667933805823,
+     -0.007365144859643236,
+     -0.007041711323059641
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     0.000901851230823647,
+     -0.0012046023448915033,
+     -0.0011934627062570868
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     0.006653482062036198,
+     -0.0004297041075038699,
+     0.0050543622276773
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     -0.003930823166308661,
+     -0.0057353120850551775,
+     -0.00739367509359512
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.0005836613003503688,
+     -0.0017783900319853219,
+     -0.0009014212552032053
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.006397525689108119,
+     0.0012001286670841882,
+     0.004702398457141821
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.006163338896363779,
+     -0.009111881208128003,
+     -0.010473643431703428
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.00011573229655437167,
+     -0.005147682940119136,
+     -0.006619443050171925
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "g1_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.004165009959053001,
+     -0.0021764404559886374,
+     0.0016224301190335133
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "scratch",
+    "per_draw": [
+     -0.0019532237245437623,
+     -0.0038359146657277465,
+     -0.005046604303648783
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.00017757729165346348,
+     -0.002554932910333374,
+     -0.002909428293682903
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "equal_low_rate",
+    "a": "g1_sprouts_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.008375125130873018,
+     0.003099526086411619,
+     0.007049469247088158
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "slow",
+    "a": "scratch",
+    "b": null,
+    "per_draw": [
+     -0.01032834885541678,
+     -0.006935440752139366,
+     -0.012096073550736941
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": null,
+    "per_draw": [
+     0.004576718024204229,
+     0.006160542514751732,
+     0.005848248616802554
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": null,
+    "per_draw": [
+     0.00451448446665903,
+     0.003956922053069856,
+     0.006492253838391915
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": null,
+    "per_draw": [
+     0.0060476065998094075,
+     0.003964198268008867,
+     0.003854200381531503
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": null,
+    "per_draw": [
+     0.0021308010161972257,
+     0.0012809817553943725,
+     0.00213717600996588
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.00025595637292807893,
+     0.001629832774588058,
+     -0.00035196377053547945
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.00031818993047327826,
+     -0.0005737876870938186,
+     0.0002920414510538816
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.002488472102983197,
+     -0.0017467363484847676,
+     -0.003431932108643787
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.0010175835273780187,
+     -0.003943080595227633,
+     -0.005425980343914838
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.00172164306883682,
+     0.003529230193915489,
+     0.0019951070194108578
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.0007242739391701836,
+     -0.0013503305654418707,
+     -0.0017159655874258162
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.002232515730055118,
+     -0.0033765691230728256,
+     -0.0030799683381083076
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0006993935969047405,
+     -0.003369292908133814,
+     -0.0057180217949687195
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "kreitner",
+    "per_draw": [
+     0.001977599441764899,
+     0.001899397419327431,
+     0.0023470707899463372
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "kreitner",
+    "per_draw": [
+     -0.0004060840086969053,
+     -0.0007765428783480521,
+     -0.0020080070384796977
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "g1_units_svc",
+    "per_draw": [
+     0.004210115171820017,
+     0.005275966542400257,
+     0.005427039128054645
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 20,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "g1_units_svc",
+    "per_draw": [
+     0.00029330958820783515,
+     0.002592750029785762,
+     0.003710014756489022
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     0.016992833047926315,
+     -0.007263229966181783,
+     0.00820856318011276
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": "scratch",
+    "per_draw": [
+     0.01678961149667879,
+     -0.01767472409420945,
+     0.0024554400600462767
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     0.09315532399685578,
+     0.01987647473094112,
+     0.01810497168620606
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "scratch",
+    "per_draw": [
+     -0.01919921696574023,
+     -0.006125090105369879,
+     -0.013509871410749663
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.11432390470638276,
+     0.03542637372945434,
+     0.024761838971623207
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.03663274288841023,
+     0.015061400542970338,
+     0.003589947812197347
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.09844194234545778,
+     0.041286349968520764,
+     0.036117060696048586
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "to_scratch",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "scratch",
+    "per_draw": [
+     0.03781213909846759,
+     0.002048901251102242,
+     -0.007528778816201287
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "nullcurves",
+    "b": null,
+    "per_draw": [
+     -0.00020322155124752328,
+     -0.010411494128027665,
+     -0.005753123120066483
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": null,
+    "per_draw": [
+     -0.112354540962596,
+     -0.026001564836310997,
+     -0.031614843096955725
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": null,
+    "per_draw": [
+     -0.07769116181797253,
+     -0.020364973186484003,
+     -0.02117189115942586
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "effect",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": null,
+    "per_draw": [
+     -0.06062980324699019,
+     -0.03923744871741852,
+     -0.04364583951224987
+    ],
+    "reading": "down"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     0.07616249094892946,
+     0.0271397046971229,
+     0.009896408506093302
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "kreitner",
+    "b": "nullcurves",
+    "per_draw": [
+     -0.03598882846241902,
+     0.01154963398883957,
+     -0.01596531147079594
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.09733107165845645,
+     0.042689603695636125,
+     0.016553275791510447
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.01984313139173144,
+     0.032736124637179786,
+     0.0011345077521510705
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.08144910929753146,
+     0.04854957993470255,
+     0.027908497515935826
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "nullcurves",
+    "per_draw": [
+     0.0210225276017888,
+     0.01972362534531169,
+     -0.009984218876247564
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     0.021168580709526985,
+     0.015549898998513223,
+     0.006656867285417145
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_units_svc",
+    "b": "kreitner",
+    "per_draw": [
+     0.05583195985415046,
+     0.021186490648340217,
+     0.01709981922294701
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "kreitner",
+    "per_draw": [
+     0.005286618348602001,
+     0.021409875237579645,
+     0.018012089009842525
+    ],
+    "reading": "up"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "kreitner",
+    "per_draw": [
+     0.05701135606420782,
+     0.008173991356472121,
+     0.005981092594548376
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "first",
+    "a": "g1_sprouts_svc",
+    "b": "g1_units_svc",
+    "per_draw": [
+     -0.015881962360924984,
+     0.005859976239066422,
+     0.01135522172442538
+    ],
+    "reading": "nothing"
+   },
+   {
+    "kind": "pair",
+    "test": "giarratano",
+    "k": 1,
+    "variant": "rate",
+    "a": "g1_sprouts_svc",
+    "b": "g1_units_svc",
+    "per_draw": [
+     0.0011793962100573596,
+     -0.013012499291868096,
+     -0.011118726628398634
+    ],
+    "reading": "nothing"
+   }
+  ]
+ },
+ "queue": {
+  "jobs_run": 80,
+  "ok": 80,
+  "failed": [],
+  "gave_way": 3,
+  "busy": 0,
+  "wall_minutes_of_the_jobs": 93.2,
+  "jobs_with_another_pytorch_process_seen_beside": [],
+  "started": [
+   "2026-12-04 04:53:11 queue started (pid 18874): 83 jobs, 3 have a record, 80 to run; load average 4.05; addendum SHA-256 0df52a6dc423f4b83f8d86eceacc6ae8dd3231bbbc20908c554cf5177daf6794"
+  ],
+  "ended": [
+   "2026-12-04 06:33:10 queue ended (every job has a record): 80 jobs run in this call in 100.0 min, 0 failed , 0 jobs of the plan without a record; waited 6.2 min for the machine in all"
+  ],
+  "waits": [
+   "2026-12-04 04:57:27 waiting before base__rose1_svc__unet__k20__d1__scratch: another process has PyTorch loaded: [(20036, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_zero.py')]",
+   "2026-12-04 04:57:45 waited 18 s before base__rose1_svc__unet__k20__d1__scratch; load average now 4.47",
+   "2026-12-04 05:00:20 waiting before rate__rose1_svc__unet__k20__d1__g1s_units_svc: another process has PyTorch loaded: [(20188, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_retrain.py giarratano 1 0 g1_sprouts_svc')]",
+   "2026-12-04 05:03:48 waited 208 s before rate__rose1_svc__unet__k20__d1__g1s_units_svc; load average now 5.00",
+   "2026-12-04 05:07:42 waiting before rate__rose1_svc__unet__k20__d2__nullcurves: another process has PyTorch loaded: [(22156, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py giarratano 1 0 scratch')]",
+   "2026-12-04 05:08:18 waited 36 s before rate__rose1_svc__unet__k20__d2__nullcurves; load average now 6.16",
+   "2026-12-04 05:09:19 waiting before rate__rose1_svc__unet__k20__d2__kreitner: another process has PyTorch loaded: [(22665, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py octa500_3m 1 1 scratch')]",
+   "2026-12-04 05:09:55 waited 36 s before rate__rose1_svc__unet__k20__d2__kreitner; load average now 6.24",
+   "2026-12-04 05:11:00 waiting before rate__rose1_svc__unet__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(23205, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py rose1_svc 1 0 g1s_units_svc')]",
+   "2026-12-04 05:11:21 waited 21 s before rate__rose1_svc__unet__k20__d2__g1s_units_svc; load average now 5.07",
+   "2026-12-04 05:12:22 waiting before rate__rose1_svc__unet__k20__d2__r2_units_all_svc: another process has PyTorch loaded: [(23681, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py rose1_dvc 1 1 g1_units_dvc')]",
+   "2026-12-04 05:12:55 waited 33 s before rate__rose1_svc__unet__k20__d2__r2_units_all_svc; load average now 6.55",
+   "2026-12-04 05:13:49 waiting before slow__rose1_svc__unet__k20__d2__scratch: another process has PyTorch loaded: [(24178, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_zero_seeds.py')]",
+   "2026-12-04 05:14:10 waited 21 s before slow__rose1_svc__unet__k20__d2__scratch; load average now 5.74",
+   "2026-12-04 06:33:10 queue ended (every job has a record): 80 jobs run in this call in 100.0 min, 0 failed , 0 jobs of the plan without a record; waited 6.2 min for the machine in all"
+  ]
+ },
+ "files_that_could_hold_a_network_or_a_picture": []
+}

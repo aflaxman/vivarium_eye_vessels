@@ -25,6 +25,7 @@ opts = dict(a.split("=") for a in sys.argv[4:])
 device = fl.DEVICE[name]
 whole = name != "giarratano"
 beams = [float(b) for b in opts.get("beams", "8.6,12,16").split(",")]
+more_smooth = float(opts["smooth"]) if "smooth" in opts else None  # one more column: the preset's beam with this much more smoothing (px), for the price of width in beading either way
 seeds = int(opts.get("seeds", 1))
 entry = json.loads((fl.OUT / f"check_forms__{device}.json").read_text())[label]
 display = C.display_of(name)
@@ -46,11 +47,20 @@ with path.open("w") as handle:
                 row = {"key": item["key"], "beam_um": beam, "seed": seed, **stats.measure(shot["image"], item["um"], device, whole)}
                 rows.append(row)
                 handle.write(json.dumps(row, default=float) + "\n")
+                if more_smooth is not None and beam == preset_beam:
+                    from dataclasses import replace
+
+                    shot = F.acquire(scene, form, seed, replace(shown, smooth_px=shown.smooth_px + more_smooth), gain_v=fl.gain_of(form, scene.slab[1]))
+                    row = {"key": item["key"], "beam_um": -more_smooth, "seed": seed, **stats.measure(shot["image"], item["um"], device, whole)}
+                    rows.append(row)
+                    handle.write(json.dumps(row, default=float) + "\n")
         F.R.BEAM_FWHM_UM = preset_beam
         print(f"{name} {item['key']}: {time.time() - start:.0f} s", flush=True)
 keys = sorted({r["key"] for r in rows})
 text = [f"# Beam probe: {name} {kind}, {len(keys)} fit pictures, form {label} ({entry['form']}); mean over the pictures; in brackets the miss against the real pictures in SDs between real pictures", "",
-        "| statistic | real | " + " | ".join(f"beam {b:g} um" for b in beams) + " |", "|---|---|" + "---|" * len(beams)]
+        "| statistic | real | " + " | ".join(f"beam {b:g} um" for b in beams) + (f" | beam {preset_beam:g} um, smoothing + {more_smooth:g} px |" if more_smooth is not None else " |"), "|---|---|" + "---|" * (len(beams) + (more_smooth is not None))]
+if more_smooth is not None:
+    beams = beams + [-more_smooth]
 table = {}
 for stat in SHOWN:
     have = [k for k in keys if real.get(k, {}).get(stat) is not None]

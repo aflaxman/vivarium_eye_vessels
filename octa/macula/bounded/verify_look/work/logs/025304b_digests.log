@@ -1,0 +1,52 @@
+| eye | variant | leaves of their node table that are equal in mine | leaves of the state: equal / mine / theirs | leaves that differ |
+|---|---|---|---|---|
+| 2002 | U | 48 of 48 | 591 / 591 / 591 | none |
+| 2002 | S | 48 of 48 | 677 / 677 / 677 | none |
+| 2002 | Bm | 48 of 48 | 763 / 763 / 763 | none |
+| 2002 | B0 | 48 of 48 | 763 / 763 / 763 | none |
+| 2002 | Bs | 48 of 48 | 763 / 763 / 763 | none |
+| 2004 | U | 48 of 48 | 530 / 530 / 530 | none |
+| 2004 | S | 48 of 48 | 616 / 616 / 616 | none |
+| 2004 | Bm | 48 of 48 | 702 / 702 / 702 | none |
+| 2004 | B0 | 48 of 48 | 702 / 702 / 702 | none |
+| 2004 | Bs | 48 of 48 | 702 / 702 / 702 | none |
+| 2008 | U | 48 of 48 | 556 / 556 / 556 | none |
+| 2008 | S | 48 of 48 | 642 / 642 / 642 | none |
+| 2008 | Bm | 48 of 48 | 728 / 728 / 728 | none |
+| 2008 | B0 | 48 of 48 | 728 / 728 / 728 | none |
+| 2008 | Bs | 48 of 48 | 728 / 728 / 728 | none |
+| 2009 | U | 48 of 48 | 549 / 549 / 549 | none |
+| 2009 | S | 48 of 48 | 635 / 635 / 635 | none |
+| 2009 | Bm | 48 of 48 | 721 / 721 / 721 | none |
+| 2009 | B0 | 48 of 48 | 721 / 721 / 721 | none |
+| 2009 | Bs | 48 of 48 | 721 / 721 / 721 | none |
+| 2011 | U | 48 of 48 | 555 / 555 / 555 | none |
+| 2011 | S | 48 of 48 | 641 / 641 / 641 | none |
+| 2011 | Bm | 48 of 48 | 727 / 727 / 727 | none |
+| 2011 | B0 | 48 of 48 | 727 / 727 / 727 | none |
+| 2011 | Bs | 48 of 48 | 727 / 727 / 727 | none |
+| 104 | U | 48 of 48 | 589 / 589 / 589 | none |
+| 104 | S | 48 of 48 | 675 / 675 / 675 | none |
+| 104 | Bm | 48 of 48 | 761 / 761 / 761 | none |
+| 104 | B0 | 48 of 48 | 761 / 761 / 761 | none |
+| 104 | Bs | 48 of 48 | 761 / 761 / 761 | none |
+| 101 | U | 48 of 48 | 603 / 603 / 603 | none |
+| 101 | Bs | 48 of 48 | 775 / 775 / 775 | none |
+| 102 | U | 48 of 48 | 579 / 579 / 579 | none |
+| 102 | Bs | 48 of 48 | 751 / 751 / 751 | none |
+| 103 | U | 48 of 48 | 554 / 554 / 554 | none |
+| 103 | Bs | 48 of 48 | 726 / 726 / 726 | none |
+| 2001 | U | 48 of 48 | 543 / 543 / 543 | none |
+| 2001 | Bs | 48 of 48 | 715 / 715 / 715 | none |
+
+rows: 38; every leaf equal in every row: True
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_look/code/count.py", line 366, in <module>
+    selftest()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_look/code/count.py", line 351, in selftest
+    got = count(nodes, static)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_look/code/count.py", line 301, in count
+    out["density_macula_over_surround"] = out["density_0.8_2.0"] / out["density_2.4_4.0"]
+                                          ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero

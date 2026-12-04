@@ -1,0 +1,80 @@
+{
+ "seed": 6002,
+ "centre": [
+  0.0,
+  0.0
+ ],
+ "side": 3.0,
+ "params": {
+  "dead_wide": "leave",
+  "prune_reach": 1.0
+ },
+ "halo": 1.0,
+ "seconds_build": 12.6,
+ "peak_mb_after_build": 356.5,
+ "segments": 127655,
+ "wiring": {
+  "reach_mm": 1.0,
+  "vessels_on_no_way_taken_out": 412,
+  "widest_branch_taken_out_mm": 0.5972315913803831,
+  "their_length_mm": 52.598673863391184,
+  "share_of_the_length_not_drawn": 0.019251976689905987,
+  "by_bed_mm": {
+   "0": 0.0,
+   "1": 25.186405510892286,
+   "2": 18.4998179977024,
+   "3": 8.681647399758763,
+   "4": 0.2308029550377388
+  },
+  "ring_pieces_taken_out": 0,
+  "left_standing_on_no_way_in_the_built_box": {
+   "vessels": 0,
+   "mm": 0.0
+  },
+  "taken_out_of_what_is_saved_mm": 10.432153979282033,
+  "share_of_the_length_not_drawn_in_what_is_saved": 0.009651877235507483,
+  "left_standing_on_no_way_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "what_is_saved_decided_otherwise_with_a_box_smaller_by_mm": {
+   "0.3": {
+    "pieces": 0,
+    "mm": 0.0,
+    "by_bed": {},
+    "where": []
+   }
+  },
+  "seconds": 1.19,
+  "tips": 421,
+  "tips_bare": 44,
+  "tips_tied": 43,
+  "tips_left_bare": 1
+ },
+ "length_mm_in_what_is_saved": {
+  "0": 0.0,
+  "1": 405.862,
+  "2": 402.025,
+  "3": 352.823,
+  "4": 62.386
+ },
+ "length_mm_in_the_field_proper": {
+  "0": 0.0,
+  "1": 253.26,
+  "2": 250.312,
+  "3": 213.758,
+  "4": 42.76
+ },
+ "mended_in_the_files": {
+  "made_live_pieces": 0,
+  "made_live_mm": 0.0,
+  "made_live_mm_field": 0.0,
+  "made_live_by_bed_mm": {},
+  "join_pieces": 0,
+  "join_mm": 0.0,
+  "joins_by_bed_mm": {}
+ },
+ "peak_mb": 356.5,
+ "seconds_all": 12.6
+}

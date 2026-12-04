@@ -1,0 +1,50 @@
+eye6001_3mm_fovea {'field proper': 10.1, 'ring 0.5 to 1.4 mm': 7.59, 'ring 0.50 to 0.75 mm': 0.17} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:40:56 exit 0 before_6001_fovea3.json load 6.96
+6001_fovea3 {'field proper': 9.32, 'ring 0.5 to 1.4 mm': 7.7, 'ring 0.50 to 0.75 mm': 0.06} links {'ring 0.5 to 1.4 mm': 1.51, 'ring 0.50 to 0.75 mm': 0.07}
+00:41:19 exit 0 now_6001_fovea3.json load 6.63
+eye6002_3mm_fovea {'field proper': 8.2, 'ring 0.5 to 1.4 mm': 5.54, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:41:43 exit 0 before_6002_fovea3.json load 6.42
+6002_fovea3 {'field proper': 7.33, 'ring 0.5 to 1.4 mm': 4.92, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 1.03, 'ring 0.50 to 0.75 mm': 0.0}
+00:42:11 exit 0 now_6002_fovea3.json load 6.50
+eye6003_3mm_fovea {'field proper': 5.58, 'ring 0.5 to 1.4 mm': 3.0, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:42:43 exit 0 before_6003_fovea3.json load 7.18
+6003_fovea3 {'field proper': 6.09, 'ring 0.5 to 1.4 mm': 4.53, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 1.09, 'ring 0.50 to 0.75 mm': 0.0}
+00:43:17 exit 0 now_6003_fovea3.json load 6.78
+eye6004_3mm_fovea {'field proper': 3.99, 'ring 0.5 to 1.4 mm': 2.36, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:43:48 exit 0 before_6004_fovea3.json load 6.43
+6004_fovea3 {'field proper': 4.26, 'ring 0.5 to 1.4 mm': 2.89, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.63, 'ring 0.50 to 0.75 mm': 0.0}
+00:44:17 exit 0 now_6004_fovea3.json load 6.49
+eye6005_3mm_fovea {'field proper': 7.94, 'ring 0.5 to 1.4 mm': 5.92, 'ring 0.50 to 0.75 mm': 0.28} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:45:24 exit 0 before_6005_fovea3.json load 6.70
+6005_fovea3 {'field proper': 6.54, 'ring 0.5 to 1.4 mm': 5.11, 'ring 0.50 to 0.75 mm': 0.16} links {'ring 0.5 to 1.4 mm': 1.44, 'ring 0.50 to 0.75 mm': 0.21}
+00:46:22 exit 0 now_6005_fovea3.json load 6.36
+eye6006_3mm_fovea {'field proper': 7.62, 'ring 0.5 to 1.4 mm': 6.42, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:46:58 exit 0 before_6006_fovea3.json load 5.54
+6006_fovea3 {'field proper': 6.9, 'ring 0.5 to 1.4 mm': 5.2, 'ring 0.50 to 0.75 mm': 0.11} links {'ring 0.5 to 1.4 mm': 1.34, 'ring 0.50 to 0.75 mm': 0.07}
+00:47:33 exit 0 now_6006_fovea3.json load 5.56
+eye6007_3mm_fovea {'field proper': 6.77, 'ring 0.5 to 1.4 mm': 5.45, 'ring 0.50 to 0.75 mm': 0.06} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:50:25 exit 0 before_6007_fovea3.json load 4.31
+6007_fovea3 {'field proper': 6.36, 'ring 0.5 to 1.4 mm': 4.97, 'ring 0.50 to 0.75 mm': 0.36} links {'ring 0.5 to 1.4 mm': 1.13, 'ring 0.50 to 0.75 mm': 0.13}
+00:53:06 exit 0 now_6007_fovea3.json load 3.45
+eye6008_3mm_fovea {'field proper': 3.04, 'ring 0.5 to 1.4 mm': 1.39, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:55:48 exit 0 before_6008_fovea3.json load 3.04
+01:08:10 --- restarted by the second judge
+6002_fovea3 {'field proper': 7.33, 'ring 0.5 to 1.4 mm': 4.92, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 1.03, 'ring 0.50 to 0.75 mm': 0.0}
+01:08:45 exit 0 now_6002_fovea3.json load 5.00
+eye6003_3mm_fovea {'field proper': 5.58, 'ring 0.5 to 1.4 mm': 3.0, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+01:09:30 exit 0 before_6003_fovea3.json load 4.05
+6003_fovea3 {'field proper': 6.09, 'ring 0.5 to 1.4 mm': 4.53, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 1.09, 'ring 0.50 to 0.75 mm': 0.0}
+01:10:06 exit 0 now_6003_fovea3.json load 4.46
+eye6004_3mm_fovea {'field proper': 3.99, 'ring 0.5 to 1.4 mm': 2.36, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+01:10:38 exit 0 before_6004_fovea3.json load 4.32
+6004_fovea3 {'field proper': 4.26, 'ring 0.5 to 1.4 mm': 2.89, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.63, 'ring 0.50 to 0.75 mm': 0.0}
+01:11:09 exit 0 now_6004_fovea3.json load 4.35
+eye6005_3mm_fovea {'field proper': 7.94, 'ring 0.5 to 1.4 mm': 5.92, 'ring 0.50 to 0.75 mm': 0.28} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+01:11:41 exit 0 before_6005_fovea3.json load 4.43
+6008_fovea3 {'field proper': 4.1, 'ring 0.5 to 1.4 mm': 2.44, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.75, 'ring 0.50 to 0.75 mm': 0.0}
+01:13:02 exit 0 now_6008_fovea3.json load 4.29
+eye6001_6mm_fovea {'field proper': 14.16, 'ring 0.5 to 1.4 mm': 7.59, 'ring 0.50 to 0.75 mm': 0.17} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+01:13:36 exit 0 before_6001_fovea6.json load 4.16
+6001_fovea6 {'field proper': 15.62, 'ring 0.5 to 1.4 mm': 7.7, 'ring 0.50 to 0.75 mm': 0.06} links {'ring 0.5 to 1.4 mm': 1.51, 'ring 0.50 to 0.75 mm': 0.07}
+01:14:16 exit 0 now_6001_fovea6.json load 4.24
+01:14:16 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_M1.txt done

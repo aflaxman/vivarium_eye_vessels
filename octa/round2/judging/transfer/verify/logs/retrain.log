@@ -1,3 +1,10 @@
 2026-12-03 22:17:31 UTC start  r2_sprouts_loss_inner_large2__octa500_3m__s0 (tag vfy_r2_sprouts_loss_inner_large2); load average 6.24
 2026-12-03 22:23:58 UTC done   r2_sprouts_loss_inner_large2__octa500_3m__s0: wall 387 s, cpu 258 s, peak 661 MB, exit 0, record written; other PyTorch processes seen beside it: 0
 2026-12-03 22:23:58 UTC ended: 0 failed 
+2026-12-03 23:08:03 UTC wait   1 other process(es) with PyTorch: ['30863: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye']
+2026-12-03 23:09:03 UTC wait   1 other process(es) with PyTorch: ['30863: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye']
+2026-12-03 23:10:03 UTC wait   1 other process(es) with PyTorch: ['30863: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye']
+2026-12-03 23:11:04 UTC wait   1 other process(es) with PyTorch: ['30863: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye']
+2026-12-03 23:11:44 UTC start  r2_lobules_loss_svc__octa500_3m__s0 (tag vfy_r2_lobules_loss_svc); load average 3.97
+2026-12-03 23:15:39 UTC done   r2_lobules_loss_svc__octa500_3m__s0: wall 235 s, cpu 227 s, peak 665 MB, exit 0, record written; other PyTorch processes seen beside it: 1
+2026-12-03 23:15:39 UTC ended: 0 failed 

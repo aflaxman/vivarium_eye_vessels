@@ -1,0 +1,1 @@
+{"seed": 6004, "side": 3.0, "params": {"bed0": "none"}, "s": 8.44, "mb": 346.6, "seg": 124182, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 8.016, "tips": [66, 64, 2], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "ea6c4650"}

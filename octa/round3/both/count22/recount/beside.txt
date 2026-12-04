@@ -1,0 +1,190 @@
+=== 1. the three eyes: mine / the colleague's ===
+eye 6930  fovea [0.0, 0.0]
+   state D bed0 {'bed0': 'before', 'order': None, 'in_graph': None, 'revive': None} wiring {'rule': None, 'reach_mm': 0.5, 'wide_reach_mm': None, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 0}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   state A bed0 {'bed0': 'mended', 'order': 'after', 'in_graph': None, 'revive': False} wiring {'rule': 'remove', 'reach_mm': 0.5, 'wide_reach_mm': 1.0, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 0}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   state G bed0 {'bed0': 'mended', 'order': 'first', 'in_graph': 'may_go', 'revive': False} wiring {'rule': 'remove', 'reach_mm': 0.5, 'wide_reach_mm': 1.0, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 169365, 'mm': 1407.2787729677793, 'of_these_taken_out': {'pieces': 224, 'mm': 1.8454319425906824, 'in_what_is_saved': {'pieces': 224, 'mm': 1.8454319425906824}}, 'of_the_bed_on_no_way_after_the_removal': {'pieces': 0, 'mm': 0.0, 'widest_branch_mm': 0.0, 'in_what_is_saved': {'pieces': 0, 'mm': 0.0}}, 'of_the_other_beds_on_no_way_after_the_removal': {'pieces': 0, 'mm': 0.0, 'widest_branch_mm': 0.0, 'in_what_is_saved': {'pieces': 0, 'mm': 0.0}}}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   bed 1 of D: mine 1497.971 mm (capillaries only 1173.502) / colleague 1179.438; within 1 mm mine 112.981; kinds {'1': 15283, '2': 15202, '3': 111442}; twice-held ends 0; no length 0; farthest middle 3.4000
+   bed 1 of A: mine 1487.177 mm (capillaries only 1162.632) / colleague 1168.645; within 1 mm mine 112.236; kinds {'1': 15283, '2': 15210, '3': 110398}; twice-held ends 0; no length 0; farthest middle 3.4000
+   bed 1 of G: mine 1500.626 mm (capillaries only 1176.591) / colleague 1182.094; within 1 mm mine 112.779; kinds {'1': 15283, '2': 15166, '3': 111727}; twice-held ends 0; no length 0; farthest middle 3.4000
+   G_not_A:
+      total_mm         mine 13.9583  colleague 13.9583  difference 1e-05
+      within_1mm_mm    mine 0.5426  colleague 0.5426  difference 2e-05
+      within_1_5mm_mm  mine 0.9456  colleague 0.9456  difference 3e-05
+      nearest_mm       mine 0.8912  colleague 0.8912  difference 1e-05
+      pieces           mine 1329.0000  colleague 1329  difference 0
+      parts            mine 32.0000  colleague 32  difference 0
+      cut at 1.0       mine 0.5435  colleague 0.5435  difference 1e-05
+      cut at 1.5       mine 0.9456  colleague 0.9456  difference 3e-05
+      in the plane total 12.9512 nearest middle 0.8936 kinds {'3': 1329} roles {'3': 1329}
+      variant: partner must be of bed 1: total 13.9583 within1 0.5426 within1.5 0.9456 nearest 0.8912 pieces 1329
+      variant: ends matched in x and y only: total 13.9583 within1 0.5426 within1.5 0.9456 nearest 0.8912 pieces 1329
+      variant: capillaries of bed 1 only (kind 3): total 13.9583 within1 0.5426 within1.5 0.9456 nearest 0.8912 pieces 1329
+      second look: {'mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other': 0.0, 'mm_within_0.1um': 0.0, 'mm_within_1um': 0.0083, 'mm_farther_than_1um': 13.9499, 'mm_farther_than_5um': 13.9028, 'within_1mm_of_the_fovea: mm_farther_than_1um': 0.5426, 'within_1mm_of_the_fovea: mm_within_1um': 0.0, 'within_1.5mm_of_the_fovea: mm_farther_than_1um': 0.9456, 'median_distance_um': 36.2201, 'least_distance_um': 0.9909}
+      part within 1 mm: {'mm': 0.3606, 'pieces': 33, 'x': -0.1508, 'y': -0.9306, 'nearest_point_mm': 0.8912, 'mm_within_1mm': 0.3606, 'mm_within_1_5mm': 0.3606, 'across_mm (largest distance of two of its nodes, in the plane)': 0.1052}
+      part within 1 mm: {'mm': 0.3898, 'pieces': 36, 'x': -1.0051, 'y': 0.0288, 'nearest_point_mm': 0.9284, 'mm_within_1mm': 0.182, 'mm_within_1_5mm': 0.3898, 'across_mm (largest distance of two of its nodes, in the plane)': 0.1606}
+      the colleague's parts within 1 mm: [{'mm': 0.3606, 'pieces': 33, 'across_mm': 0.1052, 'x': -0.1508, 'y': -0.9306, 'nearest_to_fovea_mm': 0.8912, 'mm_within_1mm (middle of the piece)': 0.3606}, {'mm': 0.3898, 'pieces': 36, 'across_mm': 0.1606, 'x': -1.0051, 'y': 0.0288, 'nearest_to_fovea_mm': 0.9284, 'mm_within_1mm (middle of the piece)': 0.182}]
+   D_not_A:
+      total_mm         mine 10.8697  colleague 10.8697  difference 3e-05
+      within_1mm_mm    mine 0.7449  colleague 0.7449  difference 0.0
+      within_1_5mm_mm  mine 0.8445  colleague 0.8445  difference 0.0
+      nearest_mm       mine 0.7291  colleague 0.7291  difference 5e-05
+      pieces           mine 1044.0000  colleague 1044  difference 0
+      parts            mine 23.0000  colleague 23  difference 0
+      cut at 1.0       mine 0.7429  colleague 0.7429  difference 3e-05
+      cut at 1.5       mine 0.8445  colleague 0.8445  difference 0.0
+      in the plane total 10.1274 nearest middle 0.7309 kinds {'3': 1044} roles {'3': 1044}
+      variant: partner must be of bed 1: total 10.8697 within1 0.7449 within1.5 0.8445 nearest 0.7291 pieces 1044
+      variant: ends matched in x and y only: total 10.8697 within1 0.7449 within1.5 0.8445 nearest 0.7291 pieces 1044
+      variant: capillaries of bed 1 only (kind 3): total 10.8697 within1 0.7449 within1.5 0.8445 nearest 0.7291 pieces 1044
+      second look: {'mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other': 0.0, 'mm_within_0.1um': 0.0, 'mm_within_1um': 0.0083, 'mm_farther_than_1um': 10.8613, 'mm_farther_than_5um': 10.8344, 'within_1mm_of_the_fovea: mm_farther_than_1um': 0.7449, 'within_1mm_of_the_fovea: mm_within_1um': 0.0, 'within_1.5mm_of_the_fovea: mm_farther_than_1um': 0.8445, 'median_distance_um': 37.248, 'least_distance_um': 0.9909}
+      part within 1 mm: {'mm': 0.8324, 'pieces': 82, 'x': 0.3169, 'y': -0.8594, 'nearest_point_mm': 0.7291, 'mm_within_1mm': 0.7449, 'mm_within_1_5mm': 0.8324, 'across_mm (largest distance of two of its nodes, in the plane)': 0.2922}
+      the colleague's parts within 1 mm: [{'mm': 0.8324, 'pieces': 82, 'across_mm': 0.2919, 'x': 0.3169, 'y': -0.8594, 'nearest_to_fovea_mm': 0.7291, 'mm_within_1mm (middle of the piece)': 0.7449}]
+   A_not_G: mine total 0.5090 within 1 mm 0.0000 within 1.5 0.2496 / colleague within 1 mm 0.0
+   A_not_D: mine total 0.0762 within 1 mm 0.0000 within 1.5 0.0000 / colleague within 1 mm 0.0
+   D_not_G: mine total 1.7470 within 1 mm 0.7449 within 1.5 1.0820 / colleague within 1 mm 0.7449
+eye 6934  fovea [0.0, 0.0]
+   state D bed0 {'bed0': 'before', 'order': None, 'in_graph': None, 'revive': None} wiring {'rule': None, 'reach_mm': 0.5, 'wide_reach_mm': None, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 0}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 18, 'mm': 3.6205825636088713}}
+   state A bed0 {'bed0': 'mended', 'order': 'after', 'in_graph': None, 'revive': False} wiring {'rule': 'remove', 'reach_mm': 0.5, 'wide_reach_mm': 1.0, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 0}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   state G bed0 {'bed0': 'mended', 'order': 'first', 'in_graph': 'may_go', 'revive': False} wiring {'rule': 'remove', 'reach_mm': 0.5, 'wide_reach_mm': 1.0, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 142129, 'mm': 1209.458014167865, 'of_these_taken_out': {'pieces': 361, 'mm': 3.0798194330938355, 'in_what_is_saved': {'pieces': 252, 'mm': 2.0923093575479075}}, 'of_the_bed_on_no_way_after_the_removal': {'pieces': 0, 'mm': 0.0, 'widest_branch_mm': 0.0, 'in_what_is_saved': {'pieces': 0, 'mm': 0.0}}, 'of_the_other_beds_on_no_way_after_the_removal': {'pieces': 0, 'mm': 0.0, 'widest_branch_mm': 0.0, 'in_what_is_saved': {'pieces': 0, 'mm': 0.0}}}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   bed 1 of D: mine 1820.480 mm (capillaries only 1497.581) / colleague 1508.939; within 1 mm mine 119.281; kinds {'1': 15193, '2': 15263, '3': 144296}; twice-held ends 0; no length 0; farthest middle 3.4000
+   bed 1 of A: mine 1807.189 mm (capillaries only 1484.332) / colleague 1495.649; within 1 mm mine 119.281; kinds {'1': 15193, '2': 15261, '3': 143031}; twice-held ends 0; no length 0; farthest middle 3.4000
+   bed 1 of G: mine 1822.125 mm (capillaries only 1499.559) / colleague 1510.584; within 1 mm mine 119.281; kinds {'1': 15193, '2': 15236, '3': 144505}; twice-held ends 0; no length 0; farthest middle 3.4000
+   G_not_A:
+      total_mm         mine 15.3006  colleague 15.3006  difference 4e-05
+      within_1mm_mm    mine 0.0000  colleague 0.0  difference 0.0
+      within_1_5mm_mm  mine 0.0000  colleague 0.0  difference 0.0
+      nearest_mm       mine 1.5983  colleague 1.5983  difference 4e-05
+      pieces           mine 1480.0000  colleague 1480  difference 0
+      parts            mine 36.0000  colleague 36  difference 0
+      cut at 1.0       mine 0.0000  colleague 0.0  difference 0.0
+      cut at 1.5       mine 0.0000  colleague 0.0  difference 0.0
+      in the plane total 14.7147 nearest middle 1.599 kinds {'2': 6, '3': 1474} roles {'2': 6, '3': 1474}
+      variant: partner must be of bed 1: total 15.3006 within1 0.0000 within1.5 0.0000 nearest 1.5983 pieces 1480
+      variant: ends matched in x and y only: total 15.3006 within1 0.0000 within1.5 0.0000 nearest 1.5983 pieces 1480
+      variant: capillaries of bed 1 only (kind 3): total 15.2279 within1 0.0000 within1.5 0.0000 nearest 1.5983 pieces 1474
+      second look: {'mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other': 0.0, 'mm_within_0.1um': 0.0, 'mm_within_1um': 0.0, 'mm_farther_than_1um': 15.3006, 'mm_farther_than_5um': 15.2174, 'within_1mm_of_the_fovea: mm_farther_than_1um': 0.0, 'within_1mm_of_the_fovea: mm_within_1um': 0.0, 'within_1.5mm_of_the_fovea: mm_farther_than_1um': 0.0, 'median_distance_um': 32.452, 'least_distance_um': 1.465}
+      the colleague's parts within 1 mm: []
+   D_not_A:
+      total_mm         mine 13.3930  colleague 13.393  difference 5e-05
+      within_1mm_mm    mine 0.0000  colleague 0.0  difference 0.0
+      within_1_5mm_mm  mine 0.0000  colleague 0.0  difference 0.0
+      nearest_mm       mine 1.8964  colleague 1.8964  difference 3e-05
+      pieces           mine 1276.0000  colleague 1276  difference 0
+      parts            mine 29.0000  colleague 29  difference 0
+      cut at 1.0       mine 0.0000  colleague 0.0  difference 0.0
+      cut at 1.5       mine 0.0000  colleague 0.0  difference 0.0
+      in the plane total 12.7577 nearest middle 1.8965 kinds {'2': 11, '3': 1265} roles {'2': 11, '3': 1265}
+      variant: partner must be of bed 1: total 13.3930 within1 0.0000 within1.5 0.0000 nearest 1.8964 pieces 1276
+      variant: ends matched in x and y only: total 13.3930 within1 0.0000 within1.5 0.0000 nearest 1.8964 pieces 1276
+      variant: capillaries of bed 1 only (kind 3): total 13.2490 within1 0.0000 within1.5 0.0000 nearest 1.8964 pieces 1265
+      second look: {'mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other': 0.0, 'mm_within_0.1um': 0.0, 'mm_within_1um': 0.0, 'mm_farther_than_1um': 13.393, 'mm_farther_than_5um': 13.3537, 'within_1mm_of_the_fovea: mm_farther_than_1um': 0.0, 'within_1mm_of_the_fovea: mm_within_1um': 0.0, 'within_1.5mm_of_the_fovea: mm_farther_than_1um': 0.0, 'median_distance_um': 33.9766, 'least_distance_um': 2.6334}
+      the colleague's parts within 1 mm: []
+   A_not_G: mine total 0.3652 within 1 mm 0.0000 within 1.5 0.1105 / colleague within 1 mm 0.0
+   A_not_D: mine total 0.1028 within 1 mm 0.0000 within 1.5 0.0000 / colleague within 1 mm 0.0
+   D_not_G: mine total 2.4420 within 1 mm 0.0000 within 1.5 0.1105 / colleague within 1 mm 0.0
+eye 6935  fovea [0.0, 0.0]
+   state D bed0 {'bed0': 'before', 'order': None, 'in_graph': None, 'revive': None} wiring {'rule': None, 'reach_mm': 0.5, 'wide_reach_mm': None, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 0}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 48, 'mm': 0.47421745580482916, 'by_bed': {'1': 0.26, '2': 0.2142, '4': 0.0}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 10, 'mm': 2.4168369006992405}}
+   state A bed0 {'bed0': 'mended', 'order': 'after', 'in_graph': None, 'revive': False} wiring {'rule': 'remove', 'reach_mm': 0.5, 'wide_reach_mm': 1.0, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 0}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   state G bed0 {'bed0': 'mended', 'order': 'first', 'in_graph': 'may_go', 'revive': False} wiring {'rule': 'remove', 'reach_mm': 0.5, 'wide_reach_mm': 1.0, 'bed0_in_the_graph': {'pieces_of_the_mended_bed': 121773, 'mm': 1044.8055900769343, 'of_these_taken_out': {'pieces': 697, 'mm': 6.099413488860228, 'in_what_is_saved': {'pieces': 611, 'mm': 5.2825975455912495}}, 'of_the_bed_on_no_way_after_the_removal': {'pieces': 0, 'mm': 0.0, 'widest_branch_mm': 0.0, 'in_what_is_saved': {'pieces': 0, 'mm': 0.0}}, 'of_the_other_beds_on_no_way_after_the_removal': {'pieces': 0, 'mm': 0.0, 'widest_branch_mm': 0.0, 'in_what_is_saved': {'pieces': 0, 'mm': 0.0}}}, 'left_standing_on_no_way_in_what_is_saved': {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, 'left_standing_on_no_way_in_the_built_box': {'vessels': 0, 'mm': 0.0}}
+   bed 1 of D: mine 1315.430 mm (capillaries only 987.769) / colleague 992.058; within 1 mm mine 91.098; kinds {'1': 15257, '2': 15522, '3': 93857}; twice-held ends 0; no length 0; farthest middle 3.4000
+   bed 1 of A: mine 1306.376 mm (capillaries only 978.499) / colleague 983.003; within 1 mm mine 90.337; kinds {'1': 15257, '2': 15540, '3': 92989}; twice-held ends 0; no length 0; farthest middle 3.4000
+   bed 1 of G: mine 1310.837 mm (capillaries only 983.684) / colleague 987.464; within 1 mm mine 90.337; kinds {'1': 15257, '2': 15479, '3': 93481}; twice-held ends 0; no length 0; farthest middle 3.4000
+   G_not_A:
+      total_mm         mine 5.1851  colleague 5.1851  difference 0.0
+      within_1mm_mm    mine 0.0000  colleague 0.0  difference 0.0
+      within_1_5mm_mm  mine 0.0000  colleague 0.0  difference 0.0
+      nearest_mm       mine 1.7401  colleague 1.7401  difference 5e-05
+      pieces           mine 492.0000  colleague 492  difference 0
+      parts            mine 17.0000  colleague 17  difference 0
+      cut at 1.0       mine 0.0000  colleague 0.0  difference 0.0
+      cut at 1.5       mine 0.0000  colleague 0.0  difference 0.0
+      in the plane total 4.7962 nearest middle 1.7422 kinds {'3': 492} roles {'3': 492}
+      variant: partner must be of bed 1: total 5.1851 within1 0.0000 within1.5 0.0000 nearest 1.7401 pieces 492
+      variant: ends matched in x and y only: total 5.1851 within1 0.0000 within1.5 0.0000 nearest 1.7401 pieces 492
+      variant: capillaries of bed 1 only (kind 3): total 5.1851 within1 0.0000 within1.5 0.0000 nearest 1.7401 pieces 492
+      second look: {'mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other': 0.0, 'mm_within_0.1um': 0.0, 'mm_within_1um': 0.0, 'mm_farther_than_1um': 5.1851, 'mm_farther_than_5um': 5.1609, 'within_1mm_of_the_fovea: mm_farther_than_1um': 0.0, 'within_1mm_of_the_fovea: mm_within_1um': 0.0, 'within_1.5mm_of_the_fovea: mm_farther_than_1um': 0.0, 'median_distance_um': 32.837, 'least_distance_um': 1.682}
+      the colleague's parts within 1 mm: []
+   D_not_A:
+      total_mm         mine 9.3209  colleague 9.3209  difference 4e-05
+      within_1mm_mm    mine 0.7614  colleague 0.7614  difference 5e-05
+      within_1_5mm_mm  mine 0.7614  colleague 0.7614  difference 5e-05
+      nearest_mm       mine 0.8228  colleague 0.8228  difference 3e-05
+      pieces           mine 872.0000  colleague 872  difference 0
+      parts            mine 14.0000  colleague 14  difference 0
+      cut at 1.0       mine 0.7614  colleague 0.7614  difference 5e-05
+      cut at 1.5       mine 0.7614  colleague 0.7614  difference 5e-05
+      in the plane total 8.9918 nearest middle 0.8233 kinds {'2': 4, '3': 868} roles {'2': 4, '3': 868}
+      variant: partner must be of bed 1: total 9.3209 within1 0.7614 within1.5 0.7614 nearest 0.8228 pieces 872
+      variant: ends matched in x and y only: total 9.3209 within1 0.7614 within1.5 0.7614 nearest 0.8228 pieces 872
+      variant: capillaries of bed 1 only (kind 3): total 9.2703 within1 0.7614 within1.5 0.7614 nearest 0.8228 pieces 868
+      second look: {'mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other': 0.0, 'mm_within_0.1um': 0.0, 'mm_within_1um': 0.0, 'mm_farther_than_1um': 9.3209, 'mm_farther_than_5um': 9.288, 'within_1mm_of_the_fovea: mm_farther_than_1um': 0.7614, 'within_1mm_of_the_fovea: mm_within_1um': 0.0, 'within_1.5mm_of_the_fovea: mm_farther_than_1um': 0.7614, 'median_distance_um': 36.4144, 'least_distance_um': 1.682}
+      part within 1 mm: {'mm': 0.7614, 'pieces': 73, 'x': 0.318, 'y': 0.8419, 'nearest_point_mm': 0.8228, 'mm_within_1mm': 0.7614, 'mm_within_1_5mm': 0.7614, 'across_mm (largest distance of two of its nodes, in the plane)': 0.2026}
+      the colleague's parts within 1 mm: [{'mm': 0.7614, 'pieces': 73, 'across_mm': 0.2026, 'x': 0.318, 'y': 0.8419, 'nearest_to_fovea_mm': 0.8228, 'mm_within_1mm (middle of the piece)': 0.7614}]
+   A_not_G: mine total 0.7244 within 1 mm 0.0000 within 1.5 0.2362 / colleague within 1 mm 0.0
+   A_not_D: mine total 0.2667 within 1 mm 0.0000 within 1.5 0.0000 / colleague within 1 mm 0.0
+   D_not_G: mine total 6.5309 within 1 mm 0.7614 within 1.5 0.9976 / colleague within 1 mm 0.7614
+largest difference of a length or distance, mm: 4.9423083485988784e-05
+
+=== 2. the rows of the table beside the records ===
+rows found: 22 [6701, 6702, 6801, 6802, 6803, 6804, 6921, 6922, 6923, 6924, 6925, 6926, 6927, 6928, 6929, 6930, 6931, 6932, 6933, 6934, 6935, 6936]
+cells of the 22 rows that differ from the records: 0
+
+=== 3. the summary, recomputed from the 22 records (4 decimals as they stand) ===
+eyes: 22 [6701, 6702, 6801, 6802, 6803, 6804, 6921, 6922, 6923, 6924, 6925, 6926, 6927, 6928, 6929, 6930, 6931, 6932, 6933, 6934, 6935, 6936]
+built by the colleague: 17 checker's: [6802, 6804, 6929, 6931, 6932]
+G_not_A
+   total: mean 14.3719 least 5.1851 most 21.4639
+   share %: mean 1.2066 least 0.5251 most 1.8185
+   share % recomputed (total / bed of the holder): mean 1.2066 least 0.5251 most 1.8185
+   parts: mean 33.7273 least 17.0000 most 48.0000
+   within 1.0: mean 0.0476 least 0.0000 most 0.5426 | eyes with any: [(6701, 0.0716), (6702, 0.2433), (6925, 0.1297), (6930, 0.5426), (6933, 0.0607)]
+      the most: (6930, 0.5426)
+   within 1.5: mean 1.0538 least 0.0000 most 2.8223 | eyes with any: 18 none in [6802, 6804, 6934, 6935]
+      the most: (6924, 2.8223)
+   nearest: mean 1.2030 least 0.8252 most 1.9364 | the nearest: (6702, 0.8252)
+   eyes whose nearest piece is nearer than 0.7/0.8/0.9/1.0/1.1/1.2/1.5: [0, 0, 2, 5, 11, 14, 18]
+   eyes nearer than 1.0 by the nearest point: [6701, 6702, 6925, 6930, 6933]
+   most share of the bed within 1 mm, %: (0.575, 6930) | eyes without that number: []
+   parts with a piece within 1 mm: 6 across: [0.0989, 0.1052, 0.1466, 0.1606, 0.1888, 0.2563]
+   their lengths within 1 mm: [(0.0607, 6933), (0.0716, 6701), (0.1297, 6925), (0.182, 6930), (0.2433, 6702), (0.3606, 6930)]
+   cut at the circle, largest change of a length within 1.0: 0.008099999999999996 | eyes that change sides: [] | eyes without a cut number: []
+   cut at the circle of 1.5: eyes with a number 17 largest change 0.011099999999999888 | change sides: []
+D_not_A
+   total: mean 13.5254 least 8.1333 most 21.4873
+   share %: mean 1.1460 least 0.6805 most 1.7992
+   share % recomputed (total / bed of the holder): mean 1.1460 least 0.6805 most 1.7992
+   parts: mean 27.4091 least 14.0000 most 39.0000
+   within 1.0: mean 0.0815 least 0.0000 most 0.7614 | eyes with any: [(6701, 0.0716), (6924, 0.0865), (6925, 0.1297), (6930, 0.7449), (6935, 0.7614)]
+      the most: (6935, 0.7614)
+   within 1.5: mean 1.0551 least 0.0000 most 4.7873 | eyes with any: 19 none in [6804, 6922, 6934]
+      the most: (6924, 4.7873)
+   nearest: mean 1.2540 least 0.7291 most 1.8964 | the nearest: (6930, 0.7291)
+   eyes whose nearest piece is nearer than 0.7/0.8/0.9/1.0/1.1/1.2/1.5: [0, 1, 2, 5, 5, 11, 19]
+   eyes nearer than 1.0 by the nearest point: [6701, 6924, 6925, 6930, 6935]
+   most share of the bed within 1 mm, %: (1.064, 6935) | eyes without that number: []
+   parts with a piece within 1 mm: 5 across: [0.0989, 0.2026, 0.2563, 0.2919, 0.3256]
+   their lengths within 1 mm: [(0.0716, 6701), (0.0865, 6924), (0.1297, 6925), (0.7449, 6930), (0.7614, 6935)]
+   cut at the circle, largest change of a length within 1.0: 0.008099999999999996 | eyes that change sides: [] | eyes without a cut number: []
+   cut at the circle of 1.5: eyes with a number 17 largest change 0.012199999999999989 | change sides: []
+either within 1.0: 7 [6701, 6702, 6924, 6925, 6930, 6933, 6935] | both: 3 [6701, 6925, 6930]
+either within 1.5: 20 | neither: [6804, 6934] | both: 17
+mean within 1.5 over 22: G 1.053759090909091 D 1.0550681818181815
+left standing under A: 0 in all 22
+left standing, build records A: [(6701, {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, {'vessels': 0, 'mm': 0.0}), (6702, {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, {'vessels': 0, 'mm': 0.0}), (6801, {'pieces': 0, 'mm': 0.0, 'by_bed': {}}, {'vessels': 0, 'mm': 0.0})]
+   any nonzero in built box under A: []
+bound of A and G: [(1.0, 1.0, None)]
+params: ['[{"bed0": "before", "dead_wide": "leave"}, {}, {"bed0_order": "first", "bed0_in_graph": "may_go"}]']
+bed0 of the builds: ['[{"bed0": "before", "order": null, "in_graph": null, "revive": null}, {"bed0": "mended", "order": "after", "in_graph": null, "revive": false}, {"bed0": "mended", "order": "first", "in_graph": "may_go", "revive": false}]']
+D lacks nothing that both G and A... the three of five against D that G lacks too:
+   eye 6701 D not A within 1: 0.0716 | D not G within 1: 0.0 | G not A within 1: 0.0716 | G not D: 0.0
+   eye 6924 D not A within 1: 0.0865 | D not G within 1: 0.0865 | G not A within 1: 0.0 | G not D: 0.0
+   eye 6925 D not A within 1: 0.1297 | D not G within 1: 0.0783 | G not A within 1: 0.1297 | G not D: 0.0
+   eye 6930 D not A within 1: 0.7449 | D not G within 1: 0.7449 | G not A within 1: 0.5426 | G not D: 0.5426
+   eye 6935 D not A within 1: 0.7614 | D not G within 1: 0.7614 | G not A within 1: 0.0 | G not D: 0.0
+A holds and G does not within 1 mm, by eye: {6801: 0.0688, 6802: 0.1301, 6923: 0.0756, 6925: 0.0783}
+A holds and D does not within 1 mm, by eye: {}
+the same vessel cut otherwise / drawn pieces without a partner, any eye: none
+summary block of the records:
+   G_not_A {'total_mm': {'mean': 14.371886363636362, 'least': 5.1851, 'most': 21.4639, 'n': 22}, 'share_%': {'mean': 1.2065954545454547, 'least': 0.5251, 'most': 1.8185, 'n': 22}, 'parts': {'mean': 33.72727272727273, 'least': 17, 'most': 48, 'n': 22}, 'within_1mm_mm': {'mean': 0.047631818181818185, 'least': 0.0, 'most': 0.5426, 'n': 22}, 'within_1_5mm_mm': {'mean': 1.053759090909091, 'least': 0.0, 'most': 2.8223, 'n': 22}, 'nearest_mm': {'mean': 1.2029863636363634, 'least': 0.8252, 'most': 1.9364, 'n': 22}}
+   D_not_A {'total_mm': {'mean': 13.52544090909091, 'least': 8.1333, 'most': 21.4873, 'n': 22}, 'share_%': {'mean': 1.1459863636363636, 'least': 0.6805, 'most': 1.7992, 'n': 22}, 'parts': {'mean': 27.40909090909091, 'least': 14, 'most': 39, 'n': 22}, 'within_1mm_mm': {'mean': 0.08155, 'least': 0.0, 'most': 0.7614, 'n': 22}, 'within_1_5mm_mm': {'mean': 1.0550681818181815, 'least': 0.0, 'most': 4.7873, 'n': 22}, 'nearest_mm': {'mean': 1.2540272727272728, 'least': 0.7291, 'most': 1.8964, 'n': 22}}
+sentence: Within 1 mm of the fovea the order of the two steps costs little, in about one eye in four: against the order with the bed of the nerve fibre layer first, superficial capillary is missing there in 5 of 22 simulated eyes, at most 0.54 mm in one eye (about 0.6 % of the superficial bed within 1 mm), in parts 0.10 to 0.26 mm across, none of it nearer to the fovea than 0.83 mm. Against the pattern as first delivered it is also 5 of 22 eyes (7 of 22 by one count or the other), at most 0.76 mm (about 1 %), none nearer than 0.73 mm; from 1 mm outward such parts are common (within 1.5 mm in 20 of 22 eyes, about 1 mm of capillary per eye).

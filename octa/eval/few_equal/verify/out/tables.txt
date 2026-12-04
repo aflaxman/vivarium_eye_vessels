@@ -1,0 +1,225 @@
+# The tables again, 2026-12-04 14:51:42 UTC
+the colleague's results.json: written 2026-12-04 14:26:21, 243 trainings, 17 readings, problems [], versions of the code 1
+leaves of results.json held against my own computation: {'numbers': 8668, 'counts': 1083, 'readings of a cell': 518, 'marks of a cell': 518, 'ranges without one image': 980, 'words': 27, 'readings of a set or pair at a rate': 171, 'marks of a set or pair': 171, 'statements': 72, 'carried': 102, 'sources (which experiment a number is of)': 132}; total 12442
+that differ: 1
+  DIFFERS ["octa500_3m/k/20/pairs[8]/pairings/fast[1]/image_draws_with_the_sign_of_the_mean", 21, 20]
+leaves of results.json that I did not compute again (by key): {'end_of_grid': 17, 'largest_difference_to_its_own_record': 17, 'the_first_tests_reading_again': 17, 'why': 518, 'floor': 518, 'sources (branch not computed)': 445, 'dagger': 518, 'labels_or_time': 9, 'a': 261, 'b': 261, '1': 24, '5': 34, '20': 14, 'per_draw': 28, 'per_draw_wide': 28, 'scratch (branch not computed)': 1, 'statement_if_read': 24, 'slow (branch not computed)': 4}
+
+## octa500_3m
+before any label: nullcurves 0.6040 (thr 0.45), nullcurves_t2 0.5873 (thr 0.45), kreitner 0.7869 (thr 0.55), kreitner_t2 0.7900 (thr 0.55), g1lumen_units_inner 0.8737 (thr 0.5), g1lumen_units_inner_t2 0.8764 (thr 0.5), g1_units_inner 0.8329 (thr 0.15), g1_units_inner_t2 0.8322 (thr 0.15), kreitnerstroke 0.8253 (thr 0.5)
+### k = 1
+  arm scratch                    fast: 0.8673 thr [0.5, 0.5, 0.5] fit 0.8963 loss 0.251 marked 0.0634 ceil 0  slow: 0.8507 thr [0.45, 0.5, 0.55] fit 0.8782 loss 0.796 marked 0.0685 ceil 1
+  arm nullcurves                 fast: 0.8874 thr [0.5, 0.5, 0.5] fit 0.9102 loss 0.181 marked 0.0633 ceil 0  slow: 0.8702 thr [0.5, 0.5, 0.45] fit 0.8882 loss 0.243 marked 0.0628 ceil 0
+  arm nullcurves_t2              fast: 0.8931 thr [0.5, 0.5, 0.5] fit 0.9134 loss 0.174 marked 0.0632 ceil 0  slow: 0.8742 thr [0.5, 0.5, 0.4] fit 0.8893 loss 0.230 marked 0.0639 ceil 0
+  arm kreitner                   fast: 0.8933 thr [0.5, 0.5, 0.5] fit 0.9150 loss 0.170 marked 0.0643 ceil 0  slow: 0.8849 thr [0.5, 0.6, 0.5] fit 0.9004 loss 0.198 marked 0.0655 ceil 0
+  arm kreitner_t2                fast: 0.8938 thr [0.5, 0.5, 0.5] fit 0.9159 loss 0.171 marked 0.0640 ceil 0  slow: 0.8837 thr [0.5, 0.5, 0.5] fit 0.8999 loss 0.201 marked 0.0658 ceil 0
+  arm g1lumen_units_inner        fast: 0.8950 thr [0.35, 0.4, 0.45] fit 0.9169 loss 0.164 marked 0.0617 ceil 0  slow: 0.8923 thr [0.45, 0.5, 0.25] fit 0.9094 loss 0.184 marked 0.0609 ceil 0
+  arm g1lumen_units_inner_t2     fast: 0.8978 thr [0.25, 0.45, 0.4] fit 0.9213 loss 0.158 marked 0.0620 ceil 0  slow: 0.8938 thr [0.35, 0.5, 0.3] fit 0.9112 loss 0.178 marked 0.0613 ceil 0
+  arm g1_units_inner             fast: 0.8901 thr [0.25, 0.35, 0.4] fit 0.9116 loss 0.173 marked 0.0614 ceil 0  slow: 0.8816 thr [0.4, 0.3, 0.2] fit 0.8985 loss 0.202 marked 0.0595 ceil 0
+  arm g1_units_inner_t2          fast: 0.8917 thr [0.4, 0.4, 0.3] fit 0.9148 loss 0.173 marked 0.0619 ceil 0  slow: 0.8832 thr [0.45, 0.4, 0.2] fit 0.9010 loss 0.203 marked 0.0610 ceil 0
+  arm kreitnerstroke             fast: 0.8938 thr [0.5, 0.5, 0.45] fit 0.9155 loss 0.172 marked 0.0629 ceil 0  slow: 0.8833 thr [0.5, 0.5, 0.5] fit 0.8990 loss 0.208 marked 0.0636 ceil 0
+  nullcurves                 fast: +0.0200±0.0122 [+0.0190,+0.0211] up | slow: +0.0195±0.0089 [+0.0160,+0.0211] up | chosen: +0.0200±0.0122 [+0.0190,+0.0211] up | first_test_unequal: +0.0029±0.0124 [+0.0004,+0.0057] nothing
+  nullcurves_t2              fast: +0.0258±0.0113 [+0.0242,+0.0267] up | slow: +0.0235±0.0098 [+0.0204,+0.0259] up | chosen: +0.0258±0.0113 [+0.0242,+0.0267] up
+  kreitner                   fast: +0.0259±0.0123 [+0.0246,+0.0265] up | slow: +0.0342±0.0038 [+0.0325,+0.0353] up | chosen: +0.0259±0.0123 [+0.0246,+0.0265] up | first_test_unequal: +0.0176±0.0106 [+0.0167,+0.0186] up
+  kreitner_t2                fast: +0.0265±0.0118 [+0.0259,+0.0273] up | slow: +0.0330±0.0008 [+0.0316,+0.0337] up | chosen: +0.0265±0.0118 [+0.0259,+0.0273] up
+  g1lumen_units_inner        fast: +0.0277±0.0095 [+0.0260,+0.0282] up | slow: +0.0416±0.0071 [+0.0383,+0.0436] up | chosen: +0.0277±0.0095 [+0.0260,+0.0282] up | first_test_unequal: +0.0250±0.0101 [+0.0226,+0.0256] up
+  g1lumen_units_inner_t2     fast: +0.0305±0.0099 [+0.0289,+0.0311] up | slow: +0.0430±0.0066 [+0.0399,+0.0445] up | chosen: +0.0305±0.0099 [+0.0289,+0.0311] up
+  g1_units_inner             fast: +0.0228±0.0090 [+0.0213,+0.0237] up | slow: +0.0309±0.0102 [+0.0276,+0.0334] up | chosen: +0.0228±0.0090 [+0.0213,+0.0237] up | first_test_unequal: +0.0143±0.0125 [+0.0119,+0.0154] up
+  g1_units_inner_t2          fast: +0.0244±0.0098 [+0.0235,+0.0253] up | slow: +0.0325±0.0096 [+0.0302,+0.0346] up | chosen: +0.0244±0.0098 [+0.0235,+0.0253] up
+  kreitnerstroke             fast: +0.0265±0.0105 [+0.0254,+0.0270] up | slow: +0.0326±0.0045 [+0.0303,+0.0337] up | chosen: +0.0265±0.0105 [+0.0254,+0.0270] up
+  SET nullcurves             fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0058 slow -0.0040 before +0.0167
+  SET kreitner               fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0006 slow +0.0013 before -0.0031
+  SET g1lumen_units_inner    fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0028 slow -0.0015 before -0.0026
+  SET g1_units_inner         fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0017 slow -0.0016 before +0.0008
+  SET kreitnerstroke         fast up[] slow up[] chosen up -> helps; no more than a saving of training time
+  PAIR g1lumen_units_inner minus kreitner: fast +0.0012..+0.0046 {'nothing': 4} -> nothing[]; slow +0.0074..+0.0101 {'nothing': 3, 'up': 1} -> differ['THIN']; it depends on the training
+  PAIR g1_units_inner minus kreitner: fast -0.0038..-0.0015 {'nothing': 4} -> nothing[]; slow -0.0033..-0.0004 {'nothing': 4} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus nullcurves: fast +0.0019..+0.0105 {'nothing': 3, 'up': 1} -> differ['THIN']; slow +0.0181..+0.0235 {'up': 4} -> up[]; it depends on the training
+  PAIR g1_units_inner minus nullcurves: fast -0.0031..+0.0044 {'nothing': 4} -> nothing[]; slow +0.0074..+0.0130 {'up': 2, 'nothing': 2} -> differ['NEAR THE FLOOR', 'THIN']; it depends on the training
+  PAIR g1lumen_units_inner minus g1_units_inner: fast +0.0033..+0.0077 {'nothing': 4} -> nothing[]; slow +0.0090..+0.0121 {'up': 3, 'nothing': 1} -> differ['THIN']; it depends on the training
+  PAIR kreitner minus nullcurves: fast +0.0001..+0.0065 {'nothing': 4} -> nothing[]; slow +0.0095..+0.0147 {'up': 3, 'nothing': 1} -> differ['THIN']; it depends on the training
+  PAIR kreitnerstroke minus kreitner: fast -0.0000..+0.0005 {'nothing': 2} -> nothing[]; slow -0.0016..-0.0004 {'nothing': 2} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus kreitnerstroke: fast +0.0013..+0.0040 {'nothing': 2} -> nothing[]; slow +0.0090..+0.0104 {'nothing': 1, 'up': 1} -> differ['THIN']; it depends on the training
+  PAIR g1_units_inner minus kreitnerstroke: fast -0.0037..-0.0020 {'nothing': 2} -> nothing[]; slow -0.0017..-0.0001 {'nothing': 2} -> nothing[]; no difference shown
+  RATE scratch                    0.002 minus 0.0003: +0.0166±0.0102 [+0.0152,+0.0180] up
+  RATE nullcurves                 0.002 minus 0.0003: +0.0171±0.0035 [+0.0154,+0.0186] up
+  RATE nullcurves_t2              0.002 minus 0.0003: +0.0189±0.0055 [+0.0162,+0.0201] up
+  RATE kreitner                   0.002 minus 0.0003: +0.0083±0.0018 [+0.0076,+0.0092] nothing
+  RATE kreitner_t2                0.002 minus 0.0003: +0.0102±0.0034 [+0.0091,+0.0109] up THIN
+  RATE g1lumen_units_inner        0.002 minus 0.0003: +0.0027±0.0026 [+0.0022,+0.0034] nothing
+  RATE g1lumen_units_inner_t2     0.002 minus 0.0003: +0.0041±0.0010 [+0.0035,+0.0048] nothing
+  RATE g1_units_inner             0.002 minus 0.0003: +0.0084±0.0035 [+0.0078,+0.0093] nothing
+  RATE g1_units_inner_t2          0.002 minus 0.0003: +0.0085±0.0040 [+0.0078,+0.0094] nothing
+  RATE kreitnerstroke             0.002 minus 0.0003: +0.0105±0.0020 [+0.0097,+0.0110] up THIN
+  chosen: {"scratch": [3, 3], "nullcurves": [3, 3], "nullcurves_t2": [3, 3], "kreitner": [3, 3], "kreitner_t2": [3, 3], "g1lumen_units_inner": [3, 2], "g1lumen_units_inner_t2": [3, 3], "g1_units_inner": [3, 3], "g1_units_inner_t2": [3, 3], "kreitnerstroke": [3, 3]}
+### k = 5
+  arm scratch                    fast: 0.8777 thr [0.5, 0.5, 0.5] fit 0.8920 loss 0.253 marked 0.0594 ceil 0  slow: 0.8665 thr [0.45, 0.5, 0.6] fit 0.8825 loss 0.755 marked 0.0636 ceil 1
+  arm nullcurves                 fast: 0.8948 thr [0.5, 0.5, 0.5] fit 0.9057 loss 0.197 marked 0.0607 ceil 0  slow: 0.8753 thr [0.45, 0.5, 0.45] fit 0.8889 loss 0.239 marked 0.0593 ceil 0
+  arm nullcurves_t2              fast: 0.8998 thr [0.5, 0.5, 0.5] fit 0.9091 loss 0.192 marked 0.0603 ceil 0  slow: 0.8804 thr [0.4, 0.5, 0.45] fit 0.8923 loss 0.231 marked 0.0604 ceil 0
+  arm kreitner                   fast: 0.8986 thr [0.5, 0.5, 0.5] fit 0.9094 loss 0.184 marked 0.0620 ceil 0  slow: 0.8902 thr [0.5, 0.5, 0.5] fit 0.8993 loss 0.202 marked 0.0630 ceil 0
+  arm kreitner_t2                fast: 0.9001 thr [0.5, 0.5, 0.5] fit 0.9097 loss 0.187 marked 0.0613 ceil 0  slow: 0.8894 thr [0.5, 0.5, 0.5] fit 0.8989 loss 0.207 marked 0.0622 ceil 0
+  arm g1lumen_units_inner        fast: 0.8992 thr [0.4, 0.35, 0.3] fit 0.9109 loss 0.183 marked 0.0591 ceil 0  slow: 0.8940 thr [0.35, 0.4, 0.3] fit 0.9058 loss 0.192 marked 0.0587 ceil 0
+  arm g1lumen_units_inner_t2     fast: 0.8997 thr [0.4, 0.45, 0.45] fit 0.9115 loss 0.179 marked 0.0585 ceil 0  slow: 0.8947 thr [0.35, 0.45, 0.45] fit 0.9066 loss 0.187 marked 0.0580 ceil 0
+  arm g1_units_inner             fast: 0.8925 thr [0.4, 0.3, 0.25] fit 0.9053 loss 0.191 marked 0.0585 ceil 0  slow: 0.8842 thr [0.2, 0.25, 0.15] fit 0.8963 loss 0.209 marked 0.0583 ceil 0
+  arm g1_units_inner_t2          fast: 0.8951 thr [0.5, 0.45, 0.4] fit 0.9077 loss 0.190 marked 0.0587 ceil 0  slow: 0.8846 thr [0.35, 0.45, 0.4] fit 0.8980 loss 0.209 marked 0.0578 ceil 0
+  arm kreitnerstroke             fast: 0.8985 thr [0.5, 0.5, 0.5] fit 0.9091 loss 0.187 marked 0.0603 ceil 0  slow: 0.8875 thr [0.5, 0.5, 0.5] fit 0.8981 loss 0.213 marked 0.0608 ceil 0
+  nullcurves                 fast: +0.0172±0.0078 [+0.0161,+0.0189] up | slow: +0.0088±0.0030 [+0.0049,+0.0113] nothing NEAR THE FLOOR | chosen: +0.0172±0.0078 [+0.0161,+0.0189] up | first_test_unequal: -0.0024±0.0075 [-0.0047,+0.0005] nothing
+  nullcurves_t2              fast: +0.0221±0.0068 [+0.0211,+0.0233] up | slow: +0.0139±0.0035 [+0.0103,+0.0172] up | chosen: +0.0221±0.0068 [+0.0211,+0.0233] up
+  kreitner                   fast: +0.0209±0.0077 [+0.0198,+0.0225] up | slow: +0.0237±0.0045 [+0.0217,+0.0254] up | chosen: +0.0209±0.0077 [+0.0198,+0.0225] up | first_test_unequal: +0.0125±0.0083 [+0.0109,+0.0146] up
+  kreitner_t2                fast: +0.0224±0.0079 [+0.0214,+0.0233] up | slow: +0.0229±0.0042 [+0.0213,+0.0244] up | chosen: +0.0224±0.0079 [+0.0214,+0.0233] up
+  g1lumen_units_inner        fast: +0.0215±0.0064 [+0.0197,+0.0227] up | slow: +0.0275±0.0036 [+0.0235,+0.0287] up | chosen: +0.0215±0.0064 [+0.0197,+0.0227] up | first_test_unequal: +0.0164±0.0068 [+0.0140,+0.0176] up
+  g1lumen_units_inner_t2     fast: +0.0221±0.0064 [+0.0203,+0.0234] up | slow: +0.0282±0.0045 [+0.0245,+0.0297] up | chosen: +0.0221±0.0064 [+0.0203,+0.0234] up
+  g1_units_inner             fast: +0.0148±0.0063 [+0.0133,+0.0162] up | slow: +0.0177±0.0053 [+0.0144,+0.0189] up | chosen: +0.0148±0.0063 [+0.0133,+0.0162] up | first_test_unequal: +0.0065±0.0052 [+0.0048,+0.0080] nothing
+  g1_units_inner_t2          fast: +0.0174±0.0087 [+0.0162,+0.0187] up | slow: +0.0181±0.0043 [+0.0148,+0.0199] up | chosen: +0.0174±0.0087 [+0.0162,+0.0187] up
+  kreitnerstroke             fast: +0.0208±0.0065 [+0.0201,+0.0216] up | slow: +0.0209±0.0033 [+0.0187,+0.0219] up | chosen: +0.0208±0.0065 [+0.0201,+0.0216] up
+  SET nullcurves             fast up[] slow differ['NEAR THE FLOOR'] chosen up -> it depends on the training; apart fast -0.0050 slow -0.0051 before +0.0167
+  SET kreitner               fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0015 slow +0.0008 before -0.0031
+  SET g1lumen_units_inner    fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0005 slow -0.0007 before -0.0026
+  SET g1_units_inner         fast up[] slow up[] chosen up -> helps; no more than a saving of training time; apart fast -0.0025 slow -0.0004 before +0.0008
+  SET kreitnerstroke         fast up[] slow up[] chosen up -> helps; no more than a saving of training time
+  PAIR g1lumen_units_inner minus kreitner: fast -0.0009..+0.0011 {'nothing': 4} -> nothing[]; slow +0.0039..+0.0053 {'nothing': 4} -> nothing[]; no difference shown
+  PAIR g1_units_inner minus kreitner: fast -0.0076..-0.0035 {'nothing': 4} -> nothing[]; slow -0.0059..-0.0048 {'nothing': 4} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus nullcurves: fast -0.0006..+0.0049 {'nothing': 4} -> nothing[]; slow +0.0136..+0.0194 {'up': 4} -> up[]; it depends on the rate
+  PAIR g1_units_inner minus nullcurves: fast -0.0073..+0.0002 {'nothing': 4} -> nothing[]; slow +0.0038..+0.0093 {'nothing': 4} -> nothing['NEAR THE FLOOR']; no difference shown
+  PAIR g1lumen_units_inner minus g1_units_inner: fast +0.0041..+0.0072 {'nothing': 4} -> nothing[]; slow +0.0094..+0.0105 {'nothing': 2, 'up': 2} -> differ['NEAR THE FLOOR', 'THIN']; it depends on the training
+  PAIR kreitner minus nullcurves: fast -0.0012..+0.0053 {'nothing': 4} -> nothing[]; slow +0.0090..+0.0149 {'up': 2, 'nothing': 2} -> differ['NEAR THE FLOOR']; it depends on the training
+  PAIR kreitnerstroke minus kreitner: fast -0.0016..-0.0001 {'nothing': 2} -> nothing[]; slow -0.0027..-0.0019 {'nothing': 2} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus kreitnerstroke: fast +0.0007..+0.0012 {'nothing': 2} -> nothing[]; slow +0.0066..+0.0072 {'nothing': 2} -> nothing[]; no difference shown
+  PAIR g1_units_inner minus kreitnerstroke: fast -0.0060..-0.0034 {'nothing': 2} -> nothing[]; slow -0.0032..-0.0028 {'nothing': 2} -> nothing[]; no difference shown
+  RATE scratch                    0.002 minus 0.0003: +0.0112±0.0104 [+0.0096,+0.0124] up THIN
+  RATE nullcurves                 0.002 minus 0.0003: +0.0195±0.0003 [+0.0185,+0.0213] up
+  RATE nullcurves_t2              0.002 minus 0.0003: +0.0194±0.0003 [+0.0169,+0.0204] up
+  RATE kreitner                   0.002 minus 0.0003: +0.0084±0.0007 [+0.0080,+0.0090] nothing
+  RATE kreitner_t2                0.002 minus 0.0003: +0.0107±0.0008 [+0.0096,+0.0112] up THIN
+  RATE g1lumen_units_inner        0.002 minus 0.0003: +0.0052±0.0013 [+0.0047,+0.0057] nothing
+  RATE g1lumen_units_inner_t2     0.002 minus 0.0003: +0.0050±0.0010 [+0.0046,+0.0055] nothing
+  RATE g1_units_inner             0.002 minus 0.0003: +0.0083±0.0012 [+0.0078,+0.0087] nothing
+  RATE g1_units_inner_t2          0.002 minus 0.0003: +0.0105±0.0026 [+0.0095,+0.0111] up THIN
+  RATE kreitnerstroke             0.002 minus 0.0003: +0.0111±0.0009 [+0.0105,+0.0116] up
+  chosen: {"scratch": [3, 3], "nullcurves": [3, 3], "nullcurves_t2": [3, 3], "kreitner": [3, 3], "kreitner_t2": [3, 3], "g1lumen_units_inner": [3, 3], "g1lumen_units_inner_t2": [3, 3], "g1_units_inner": [3, 3], "g1_units_inner_t2": [3, 3], "kreitnerstroke": [3, 3]}
+### k = 20
+  arm scratch                    fast: 0.8953 thr [0.5, 0.5, 0.45] fit 0.8987 loss 0.204 marked 0.0586 ceil 0  slow: 0.8851 thr [0.45, 0.5, 0.5] fit 0.8905 loss 0.575 marked 0.0618 ceil 1
+  arm nullcurves                 fast: 0.9015 thr [0.5, 0.5, 0.5] fit 0.9057 loss 0.187 marked 0.0598 ceil 0  slow: 0.8851 thr [0.45, 0.5, 0.5] fit 0.8921 loss 0.219 marked 0.0591 ceil 0
+  arm nullcurves_t2              fast: 0.9039 thr [0.4, 0.5, 0.35] fit 0.9070 loss 0.183 marked 0.0592 ceil 0  slow: 0.8901 thr [0.5, 0.5, 0.5] fit 0.8949 loss 0.216 marked 0.0588 ceil 0
+  arm kreitner                   fast: 0.9036 thr [0.5, 0.5, 0.5] fit 0.9072 loss 0.180 marked 0.0594 ceil 0  slow: 0.8982 thr [0.5, 0.5, 0.5] fit 0.9001 loss 0.198 marked 0.0622 ceil 0
+  arm kreitner_t2                fast: 0.9036 thr [0.5, 0.5, 0.5] fit 0.9066 loss 0.183 marked 0.0595 ceil 0  slow: 0.8971 thr [0.5, 0.5, 0.5] fit 0.8988 loss 0.205 marked 0.0617 ceil 0
+  arm g1lumen_units_inner        fast: 0.9021 thr [0.25, 0.3, 0.3] fit 0.9068 loss 0.180 marked 0.0589 ceil 0  slow: 0.8966 thr [0.35, 0.35, 0.35] fit 0.9022 loss 0.188 marked 0.0582 ceil 0
+  arm g1lumen_units_inner_t2     fast: 0.9033 thr [0.35, 0.35, 0.4] fit 0.9076 loss 0.176 marked 0.0583 ceil 0  slow: 0.8994 thr [0.35, 0.35, 0.4] fit 0.9038 loss 0.184 marked 0.0583 ceil 0
+  arm g1_units_inner             fast: 0.8978 thr [0.25, 0.3, 0.25] fit 0.9037 loss 0.185 marked 0.0581 ceil 0  slow: 0.8900 thr [0.2, 0.2, 0.2] fit 0.8963 loss 0.200 marked 0.0579 ceil 0
+  arm g1_units_inner_t2          fast: 0.9006 thr [0.3, 0.35, 0.35] fit 0.9048 loss 0.184 marked 0.0589 ceil 0  slow: 0.8901 thr [0.3, 0.35, 0.35] fit 0.8960 loss 0.202 marked 0.0578 ceil 0
+  arm kreitnerstroke             fast: 0.9023 thr [0.5, 0.5, 0.45] fit 0.9061 loss 0.184 marked 0.0588 ceil 0  slow: 0.8948 thr [0.5, 0.5, 0.5] fit 0.8976 loss 0.207 marked 0.0598 ceil 0
+  nullcurves                 fast: +0.0063±0.0011 [+0.0056,+0.0077] nothing | slow: +0.0000±0.0023 [-0.0010,+0.0015] nothing | chosen: +0.0063±0.0011 [+0.0056,+0.0077] nothing | first_test_unequal: -0.0102±0.0028 [-0.0109,-0.0083] down THIN
+  nullcurves_t2              fast: +0.0087±0.0023 [+0.0082,+0.0097] nothing | slow: +0.0050±0.0019 [+0.0032,+0.0068] nothing | chosen: +0.0087±0.0023 [+0.0082,+0.0097] nothing
+  kreitner                   fast: +0.0083±0.0019 [+0.0075,+0.0098] nothing | slow: +0.0131±0.0010 [+0.0121,+0.0143] up | chosen: +0.0083±0.0019 [+0.0075,+0.0098] nothing | first_test_unequal: +0.0029±0.0028 [+0.0017,+0.0044] nothing
+  kreitner_t2                fast: +0.0084±0.0015 [+0.0076,+0.0093] nothing | slow: +0.0120±0.0010 [+0.0112,+0.0131] up | chosen: +0.0084±0.0015 [+0.0076,+0.0093] nothing
+  g1lumen_units_inner        fast: +0.0068±0.0008 [+0.0062,+0.0079] nothing | slow: +0.0116±0.0022 [+0.0103,+0.0126] up | chosen: +0.0068±0.0008 [+0.0062,+0.0079] nothing | first_test_unequal: +0.0014±0.0007 [+0.0006,+0.0023] nothing
+  g1lumen_units_inner_t2     fast: +0.0080±0.0013 [+0.0075,+0.0090] nothing | slow: +0.0143±0.0014 [+0.0133,+0.0152] up | chosen: +0.0080±0.0013 [+0.0075,+0.0090] nothing
+  g1_units_inner             fast: +0.0026±0.0017 [+0.0019,+0.0039] nothing | slow: +0.0049±0.0011 [+0.0039,+0.0059] nothing | chosen: +0.0026±0.0017 [+0.0019,+0.0039] nothing | first_test_unequal: -0.0052±0.0018 [-0.0065,-0.0042] nothing
+  g1_units_inner_t2          fast: +0.0053±0.0011 [+0.0048,+0.0066] nothing | slow: +0.0051±0.0018 [+0.0040,+0.0065] nothing | chosen: +0.0053±0.0011 [+0.0048,+0.0066] nothing
+  kreitnerstroke             fast: +0.0070±0.0015 [+0.0066,+0.0075] nothing | slow: +0.0097±0.0007 [+0.0089,+0.0105] nothing NEAR THE FLOOR | chosen: +0.0070±0.0015 [+0.0066,+0.0075] nothing
+  SET nullcurves             fast nothing[] slow nothing[] chosen nothing -> no difference shown; apart fast -0.0024 slow -0.0050 before +0.0167
+  SET kreitner               fast nothing[] slow up[] chosen nothing -> it depends on the rate; apart fast -0.0000 slow +0.0011 before -0.0031
+  SET g1lumen_units_inner    fast nothing[] slow up[] chosen nothing -> it depends on the rate; apart fast -0.0012 slow -0.0028 before -0.0026
+  SET g1_units_inner         fast nothing[] slow nothing[] chosen nothing -> no difference shown; apart fast -0.0027 slow -0.0001 before +0.0008
+  SET kreitnerstroke         fast nothing[] slow nothing['NEAR THE FLOOR'] chosen nothing -> no difference shown
+  PAIR g1lumen_units_inner minus kreitner: fast -0.0015..-0.0003 {'nothing': 4} -> nothing[]; slow -0.0015..+0.0023 {'nothing': 4} -> nothing[]; no difference shown
+  PAIR g1_units_inner minus kreitner: fast -0.0058..-0.0030 {'nothing': 4} -> nothing[]; slow -0.0081..-0.0070 {'nothing': 4} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus nullcurves: fast -0.0018..+0.0017 {'nothing': 4} -> nothing[]; slow +0.0066..+0.0143 {'up': 2, 'nothing': 2} -> differ['NEAR THE FLOOR']; it depends on the training
+  PAIR g1_units_inner minus nullcurves: fast -0.0061..-0.0010 {'nothing': 4} -> nothing[]; slow -0.0000..+0.0050 {'nothing': 4} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus g1_units_inner: fast +0.0015..+0.0055 {'nothing': 4} -> nothing[]; slow +0.0065..+0.0094 {'nothing': 4} -> nothing['NEAR THE FLOOR']; no difference shown
+  PAIR kreitner minus nullcurves: fast -0.0004..+0.0021 {'nothing': 4} -> nothing[]; slow +0.0071..+0.0131 {'up': 2, 'nothing': 2} -> differ[]; it depends on the training
+  PAIR kreitnerstroke minus kreitner: fast -0.0013..-0.0013 {'nothing': 2} -> nothing[]; slow -0.0034..-0.0023 {'nothing': 2} -> nothing[]; no difference shown
+  PAIR g1lumen_units_inner minus kreitnerstroke: fast -0.0002..+0.0010 {'nothing': 2} -> nothing[]; slow +0.0019..+0.0046 {'nothing': 2} -> nothing[]; no difference shown
+  PAIR g1_units_inner minus kreitnerstroke: fast -0.0044..-0.0017 {'nothing': 2} -> nothing[]; slow -0.0048..-0.0046 {'nothing': 2} -> nothing[]; no difference shown
+  RATE scratch                    0.002 minus 0.0003: +0.0102±0.0029 [+0.0091,+0.0111] up THIN
+  RATE nullcurves                 0.002 minus 0.0003: +0.0164±0.0028 [+0.0157,+0.0170] up
+  RATE nullcurves_t2              0.002 minus 0.0003: +0.0139±0.0021 [+0.0127,+0.0145] up
+  RATE kreitner                   0.002 minus 0.0003: +0.0054±0.0016 [+0.0045,+0.0061] nothing
+  RATE kreitner_t2                0.002 minus 0.0003: +0.0065±0.0012 [+0.0057,+0.0072] nothing
+  RATE g1lumen_units_inner        0.002 minus 0.0003: +0.0055±0.0001 [+0.0051,+0.0059] nothing
+  RATE g1lumen_units_inner_t2     0.002 minus 0.0003: +0.0039±0.0011 [+0.0035,+0.0041] nothing
+  RATE g1_units_inner             0.002 minus 0.0003: +0.0078±0.0007 [+0.0072,+0.0084] nothing
+  RATE g1_units_inner_t2          0.002 minus 0.0003: +0.0104±0.0006 [+0.0096,+0.0111] up THIN
+  RATE kreitnerstroke             0.002 minus 0.0003: +0.0075±0.0009 [+0.0068,+0.0080] nothing
+  chosen: {"scratch": [3, 3], "nullcurves": [3, 3], "nullcurves_t2": [3, 3], "kreitner": [3, 3], "kreitner_t2": [3, 3], "g1lumen_units_inner": [3, 3], "g1lumen_units_inner_t2": [3, 3], "g1_units_inner": [3, 3], "g1_units_inner_t2": [3, 3], "kreitnerstroke": [3, 3]}
+  over k, sets: {"nullcurves": {"statements": {"1": "helps", "5": "it depends on the training", "20": "no difference shown"}, "carried": "at one k only", "carried_at_0.002": "carried, up", "carried_at_0.0003": "at one k only"}, "kreitner": {"statements": {"1": "helps", "5": "helps", "20": "it depends on the rate"}, "carried": "carried, up", "carried_at_0.002": "carried, up", "carried_at_0.0003": "carried, up"}, "g1lumen_units_inner": {"statements": {"1": "helps", "5": "helps", "20": "it depends on the rate"}, "carried": "carried, up", "carried_at_0.002": "carried, up", "carried_at_0.0003": "carried, up"}, "g1_units_inner": {"statements": {"1": "helps", "5": "helps", "20": "no difference shown"}, "carried": "carried, up", "carried_at_0.002": "carried, up", "carried_at_0.0003": "carried, up"}, "kreitnerstroke": {"statements": {"1": "helps", "5": "helps", "20": "no difference shown"}, "carried": "carried, up", "carried_at_0.002": "carried, up", "carried_at_0.0003": "carried, up"}}
+  over k, pairs: {"g1lumen_units_inner minus kreitner": ["nothing", "nothing", "nothing"], "g1_units_inner minus kreitner": ["nothing", "nothing", "nothing"], "g1lumen_units_inner minus nullcurves": ["nothing", "nothing", "carried, up"], "g1_units_inner minus nullcurves": ["nothing", "nothing", "nothing"], "g1lumen_units_inner minus g1_units_inner": ["nothing", "nothing", "nothing"], "kreitner minus nullcurves": ["nothing", "nothing", "nothing"], "kreitnerstroke minus kreitner": ["nothing", "nothing", "nothing"], "g1lumen_units_inner minus kreitnerstroke": ["nothing", "nothing", "nothing"], "g1_units_inner minus kreitnerstroke": ["nothing", "nothing", "nothing"]}
+
+## rose1_svc
+before any label: nullcurves 0.4991 (thr 0.45), kreitner 0.6676 (thr 0.5), g1s_units_svc 0.6725 (thr 0.25), r2_units_all_svc 0.6517 (thr 0.45)
+### k = 1
+  arm scratch                    slow: 0.7343 thr [0.5, 0.55, 0.5] fit 0.7482 loss 0.725 marked 0.1759 ceil 0
+  nullcurves                 
+  kreitner                   
+  g1s_units_svc              
+  r2_units_all_svc           
+  SET nullcurves             fast incomplete[] slow incomplete[] chosen incomplete -> incomplete
+  SET kreitner               fast incomplete[] slow incomplete[] chosen incomplete -> incomplete
+  SET g1s_units_svc          fast incomplete[] slow incomplete[] chosen incomplete -> incomplete
+  SET r2_units_all_svc       fast incomplete[] slow incomplete[] chosen incomplete -> incomplete
+  PAIR g1s_units_svc minus kreitner: fast incomplete -> incomplete[]; slow incomplete -> incomplete[]; incomplete
+  PAIR r2_units_all_svc minus kreitner: fast incomplete -> incomplete[]; slow incomplete -> incomplete[]; incomplete
+  PAIR g1s_units_svc minus nullcurves: fast incomplete -> incomplete[]; slow incomplete -> incomplete[]; incomplete
+  PAIR r2_units_all_svc minus nullcurves: fast incomplete -> incomplete[]; slow incomplete -> incomplete[]; incomplete
+  PAIR g1s_units_svc minus r2_units_all_svc: fast incomplete -> incomplete[]; slow incomplete -> incomplete[]; incomplete
+  PAIR kreitner minus nullcurves: fast incomplete -> incomplete[]; slow incomplete -> incomplete[]; incomplete
+  chosen: {}
+### k = 5
+  arm scratch                    fast: 0.7535 thr [0.5, 0.5, 0.5] fit 0.7741 loss 0.551 marked 0.1830 ceil 0  slow: 0.7413 thr [0.5, 0.5, 0.5] fit 0.7611 loss 0.688 marked 0.1866 ceil 0
+  arm nullcurves                 fast: 0.7587 thr [0.5, 0.5, 0.5] fit 0.7784 loss 0.539 marked 0.1791 ceil 0  slow: 0.7440 thr [0.5, 0.5, 0.5] fit 0.7644 loss 0.567 marked 0.1798 ceil 0
+  arm kreitner                   fast: 0.7613 thr [0.5, 0.5, 0.5] fit 0.7821 loss 0.533 marked 0.1800 ceil 0  slow: 0.7510 thr [0.5, 0.5, 0.5] fit 0.7706 loss 0.553 marked 0.1815 ceil 0
+  arm g1s_units_svc              fast: 0.7534 thr [0.5, 0.5, 0.5] fit 0.7737 loss 0.545 marked 0.1805 ceil 0  slow: 0.7337 thr [0.5, 0.5, 0.5] fit 0.7558 loss 0.581 marked 0.1811 ceil 0
+  arm r2_units_all_svc           fast: 0.7576 thr [0.5, 0.5, 0.5] fit 0.7779 loss 0.538 marked 0.1807 ceil 0  slow: 0.7465 thr [0.5, 0.5, 0.5] fit 0.7655 loss 0.563 marked 0.1775 ceil 0
+  nullcurves                 fast: +0.0051±0.0011 [Left out of this copy: the range without one picture of ROSE-1.] nothing | slow: +0.0027±0.0016 [Left out of this copy: the range without one picture of ROSE-1.] nothing | chosen: +0.0051±0.0011 [Left out of this copy: the range without one picture of ROSE-1.] nothing | first_test_unequal: -0.0096±0.0008 [Left out of this copy: the range without one picture of ROSE-1.] nothing NEAR THE FLOOR
+  kreitner                   fast: +0.0078±0.0016 [Left out of this copy: the range without one picture of ROSE-1.] nothing | slow: +0.0097±0.0028 [Left out of this copy: the range without one picture of ROSE-1.] nothing NEAR THE FLOOR | chosen: +0.0078±0.0016 [Left out of this copy: the range without one picture of ROSE-1.] nothing | first_test_unequal: -0.0025±0.0022 [Left out of this copy: the range without one picture of ROSE-1.] nothing
+  g1s_units_svc              fast: -0.0001±0.0020 [Left out of this copy: the range without one picture of ROSE-1.] nothing | slow: -0.0076±0.0027 [Left out of this copy: the range without one picture of ROSE-1.] nothing | chosen: -0.0001±0.0020 [Left out of this copy: the range without one picture of ROSE-1.] nothing | first_test_unequal: -0.0198±0.0014 [Left out of this copy: the range without one picture of ROSE-1.] down
+  r2_units_all_svc           fast: +0.0041±0.0018 [Left out of this copy: the range without one picture of ROSE-1.] nothing | slow: +0.0052±0.0035 [Left out of this copy: the range without one picture of ROSE-1.] nothing | chosen: +0.0041±0.0018 [Left out of this copy: the range without one picture of ROSE-1.] nothing | first_test_unequal: -0.0070±0.0023 [Left out of this copy: the range without one picture of ROSE-1.] nothing
+  SET nullcurves             fast nothing[] slow nothing[] chosen nothing -> no difference shown
+  SET kreitner               fast nothing[] slow nothing['NEAR THE FLOOR'] chosen nothing -> no difference shown
+  SET g1s_units_svc          fast nothing[] slow nothing[] chosen nothing -> no difference shown
+  SET r2_units_all_svc       fast nothing[] slow nothing[] chosen nothing -> no difference shown
+  PAIR g1s_units_svc minus kreitner: fast -0.0079..-0.0079 {'nothing': 1} -> nothing[]; slow -0.0173..-0.0173 {'down': 1} -> down[]; it depends on the rate
+  PAIR r2_units_all_svc minus kreitner: fast -0.0038..-0.0038 {'nothing': 1} -> nothing[]; slow -0.0045..-0.0045 {'nothing': 1} -> nothing[]; no difference shown
+  PAIR g1s_units_svc minus nullcurves: fast -0.0052..-0.0052 {'nothing': 1} -> nothing[]; slow -0.0103..-0.0103 {'down': 1} -> down['THIN']; it depends on the rate
+  PAIR r2_units_all_svc minus nullcurves: fast -0.0011..-0.0011 {'nothing': 1} -> nothing[]; slow +0.0025..+0.0025 {'nothing': 1} -> nothing[]; no difference shown
+  PAIR g1s_units_svc minus r2_units_all_svc: fast -0.0041..-0.0041 {'nothing': 1} -> nothing[]; slow -0.0128..-0.0128 {'down': 1} -> down[]; it depends on the rate
+  PAIR kreitner minus nullcurves: fast +0.0027..+0.0027 {'nothing': 1} -> nothing[]; slow +0.0070..+0.0070 {'nothing': 1} -> nothing[]; no difference shown
+  RATE scratch                    0.002 minus 0.0003: +0.0123±0.0016 [Left out of this copy: the range without one picture of ROSE-1.] up
+  RATE nullcurves                 0.002 minus 0.0003: +0.0147±0.0004 [Left out of this copy: the range without one picture of ROSE-1.] up
+  RATE kreitner                   0.002 minus 0.0003: +0.0103±0.0011 [Left out of this copy: the range without one picture of ROSE-1.] up THIN
+  RATE g1s_units_svc              0.002 minus 0.0003: +0.0198±0.0009 [Left out of this copy: the range without one picture of ROSE-1.] up
+  RATE r2_units_all_svc           0.002 minus 0.0003: +0.0111±0.0018 [Left out of this copy: the range without one picture of ROSE-1.] up
+  chosen: {"scratch": [3, 3], "nullcurves": [3, 3], "kreitner": [3, 3], "g1s_units_svc": [3, 3], "r2_units_all_svc": [3, 3]}
+  over k, sets: {"nullcurves": {"statements": {"1": "incomplete", "5": "no difference shown"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}, "kreitner": {"statements": {"1": "incomplete", "5": "no difference shown"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}, "g1s_units_svc": {"statements": {"1": "incomplete", "5": "no difference shown"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}, "r2_units_all_svc": {"statements": {"1": "incomplete", "5": "no difference shown"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}}
+  over k, pairs: {"g1s_units_svc minus kreitner": ["incomplete", "incomplete", "incomplete"], "r2_units_all_svc minus kreitner": ["incomplete", "incomplete", "incomplete"], "g1s_units_svc minus nullcurves": ["incomplete", "incomplete", "incomplete"], "r2_units_all_svc minus nullcurves": ["incomplete", "incomplete", "incomplete"], "g1s_units_svc minus r2_units_all_svc": ["incomplete", "incomplete", "incomplete"], "kreitner minus nullcurves": ["incomplete", "incomplete", "incomplete"]}
+
+## giarratano
+before any label: nullcurves 0.8261 (thr 0.5), kreitner 0.8226 (thr 0.5), g1_units_svc 0.8434 (thr 0.2), g1_sprouts_svc 0.8421 (thr 0.3)
+### k = 5
+  arm scratch                    fast: 0.8356 thr [0.5, 0.45, 0.5] fit 0.8952 loss 0.402 marked 0.4575 ceil 0  slow: 0.8266 thr [0.5, 0.5, 0.5] fit 0.8865 loss 0.539 marked 0.4597 ceil 0
+  arm nullcurves                 fast: 0.8408 thr [0.5, 0.5, 0.5] fit 0.8993 loss 0.385 marked 0.4488 ceil 0  slow: 0.8402 thr [0.5, 0.45, 0.5] fit 0.8895 loss 0.412 marked 0.4475 ceil 0
+  arm kreitner                   fast: 0.8329 thr [0.5, 0.45, 0.5] fit 0.8970 loss 0.378 marked 0.4575 ceil 0  slow: 0.8472 thr [0.5, 0.4, 0.5] fit 0.8902 loss 0.401 marked 0.4441 ceil 0
+  arm g1_units_svc               fast: 0.8378 thr [0.5, 0.35, 0.5] fit 0.8937 loss 0.391 marked 0.4579 ceil 0  slow: 0.8470 thr [0.5, 0.35, 0.5] fit 0.8894 loss 0.406 marked 0.4373 ceil 0
+  arm g1_sprouts_svc             fast: 0.8406 thr [0.5, 0.5, 0.5] fit 0.8984 loss 0.389 marked 0.4515 ceil 0  slow: 0.8658 thr [0.5, 0.4, 0.5] fit 0.8915 loss 0.405 marked 0.4260 ceil 0
+  nullcurves                 fast: +0.0052±0.0033 [+0.0034,+0.0060] nothing | slow: +0.0136±0.0104 [+0.0092,+0.0154] up THIN | chosen: +0.0052±0.0033 [+0.0034,+0.0060] nothing | first_test_unequal: +0.0047±0.0090 [-0.0000,+0.0066] nothing
+  kreitner                   fast: -0.0027±0.0061 [-0.0039,-0.0011] nothing | slow: +0.0206±0.0264 [+0.0122,+0.0232] nothing | chosen: -0.0027±0.0061 [-0.0039,-0.0011] nothing | first_test_unequal: +0.0116±0.0251 [+0.0030,+0.0143] nothing
+  g1_units_svc               fast: +0.0023±0.0074 [+0.0010,+0.0029] nothing | slow: +0.0204±0.0277 [+0.0106,+0.0226] nothing | chosen: +0.0023±0.0074 [+0.0010,+0.0029] nothing | first_test_unequal: +0.0114±0.0268 [+0.0013,+0.0135] nothing
+  g1_sprouts_svc             fast: +0.0051±0.0041 [+0.0029,+0.0058] nothing | slow: +0.0392±0.0316 [+0.0249,+0.0437] up | chosen: +0.0051±0.0041 [+0.0029,+0.0058] nothing | first_test_unequal: +0.0303±0.0302 [+0.0156,+0.0345] nothing
+  SET nullcurves             fast nothing[] slow up['THIN'] chosen nothing -> it depends on the rate
+  SET kreitner               fast nothing[] slow nothing[] chosen nothing -> no difference shown
+  SET g1_units_svc           fast nothing[] slow nothing[] chosen nothing -> no difference shown
+  SET g1_sprouts_svc         fast nothing[] slow up[] chosen nothing -> it depends on the rate
+  PAIR g1_units_svc minus kreitner: fast +0.0050..+0.0050 {'nothing': 1} -> nothing[]; slow -0.0002..-0.0002 {'nothing': 1} -> nothing[]; no difference shown
+  PAIR g1_sprouts_svc minus kreitner: fast +0.0078..+0.0078 {'nothing': 1} -> nothing[]; slow +0.0186..+0.0186 {'up': 1} -> up[]; it depends on the rate
+  PAIR g1_units_svc minus nullcurves: fast -0.0029..-0.0029 {'nothing': 1} -> nothing[]; slow +0.0067..+0.0067 {'nothing': 1} -> nothing[]; no difference shown
+  PAIR g1_sprouts_svc minus nullcurves: fast -0.0001..-0.0001 {'nothing': 1} -> nothing[]; slow +0.0256..+0.0256 {'up': 1} -> up[]; it depends on the rate
+  PAIR g1_units_svc minus g1_sprouts_svc: fast -0.0028..-0.0028 {'nothing': 1} -> nothing[]; slow -0.0188..-0.0188 {'down': 1} -> down[]; it depends on the rate
+  PAIR kreitner minus nullcurves: fast -0.0079..-0.0079 {'nothing': 1} -> nothing[]; slow +0.0069..+0.0069 {'nothing': 1} -> nothing[]; no difference shown
+  RATE scratch                    0.002 minus 0.0003: +0.0090±0.0016 [+0.0079,+0.0093] nothing
+  RATE nullcurves                 0.002 minus 0.0003: +0.0005±0.0074 [-0.0007,+0.0034] nothing
+  RATE kreitner                   0.002 minus 0.0003: -0.0143±0.0193 [-0.0168,-0.0066] nothing
+  RATE g1_units_svc               0.002 minus 0.0003: -0.0091±0.0198 [-0.0109,+0.0001] nothing
+  RATE g1_sprouts_svc             0.002 minus 0.0003: -0.0252±0.0277 [-0.0290,-0.0112] nothing
+  chosen: {"scratch": [3, 3], "nullcurves": [3, 1], "kreitner": [3, 1], "g1_units_svc": [3, 1], "g1_sprouts_svc": [3, 1]}
+  over k, sets: {"nullcurves": {"statements": {"5": "it depends on the rate"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}, "kreitner": {"statements": {"5": "no difference shown"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}, "g1_units_svc": {"statements": {"5": "no difference shown"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}, "g1_sprouts_svc": {"statements": {"5": "it depends on the rate"}, "carried": "incomplete", "carried_at_0.002": "incomplete", "carried_at_0.0003": "incomplete"}}
+  over k, pairs: {"g1_units_svc minus kreitner": ["incomplete", "incomplete", "incomplete"], "g1_sprouts_svc minus kreitner": ["incomplete", "incomplete", "incomplete"], "g1_units_svc minus nullcurves": ["incomplete", "incomplete", "incomplete"], "g1_sprouts_svc minus nullcurves": ["incomplete", "incomplete", "incomplete"], "g1_units_svc minus g1_sprouts_svc": ["incomplete", "incomplete", "incomplete"], "kreitner minus nullcurves": ["incomplete", "incomplete", "incomplete"]}

@@ -1,0 +1,6 @@
+SAME  N_e6004_f3_vs_dead | eye6004_3mm_fovea
+   _nodes.parquet: 118360 rows, 4 columns in both: EQUAL
+      bytes equal
+   _segments.parquet: 124182 rows, 11 columns in both: EQUAL
+      bytes equal
+   _layers.npz: EQUAL

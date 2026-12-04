@@ -1,0 +1,157 @@
+{
+ "findings_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/both/check_numbers/findings.md",
+ "what_is_mine": "CODE (all written in this run, in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/both/check_numbers/code/, importing nothing of the stage or of an earlier judge): cn_lib.py (reader; pieces matched between networks by their two ends rounded to 1 nm, a second pass by geometry that found 0 pieces anywhere; parts), cn_take.py (task 1), cn_holes.py (task 2: largest circle by true distances; the slab by depth against the layer file; my own rasteriser, lumen + 15 um; closed spaces by a graph of pixels), cn_blood.py (task 3: my own Poiseuille solve with the Pries and Secomb law written from the published formula, my own tree pressures, demand field and sparse solve; conservation checked at every free node, imbalance below 1e-7 of the throughput), cn_cut.py (task 4), cn_why.py (which bed makes order first's surplus of spaces), cn_sum.py, cn_hold.py, cn_final.py, cn_findings.py, cn_text.py (tables and the findings, assembled from the records; no number of my eyes is typed by hand).\nEYES AND FIELDS OF MINE: six judging eyes that the stage had not built with the probe (6929, 6802, 6930, 6804, 6931, 6932; grown eyes copied read-only from the removal judge's cache), each at 6 mm and 3 mm at the fovea under D (as delivered), A (order after) and G (order first, the bed's pieces may go); eye 6929 also 4 mm about (0.5, 0) under D, A, G; eye 6802 also 6 mm under F; one eye of the stage, 6803 at 4 mm about (0.5, 0) under G and A, for the part by hand. 46 builds, no failure. No fresh eye (7119 to 7124) was grown.\nUSED OF THE STAGE OR EARLIER JUDGES: the probe copy itself (copied, every .py the same md5; run, not read: its diffs are the other checker's task; nfl.py and hashing.py are the mended bed's by checksum and were not opened, nor assemble.py, nor the mended bed's design.md); jb_build.py as a wrapper of assemble.make (measures nothing); jb_holes.py unchanged ONCE on my three networks of eye 6802, to hold my counter against the stage's; the second judge's flow_solve.py unchanged ONCE on my G network of eye 6803, to say what that solve gives the joining pieces; read only: jb_flowstat.py, jd_holes.py, jd_gaps.py, the findings of the stage and of the removal's judge (which appeared at 15:29), and the removal judge's gap records for eyes 6802 and 6804 as a third counter.",
+ "claims": [
+  {
+   "claim": "Order A takes about 15 mm of superficial bed per 6 mm field (10 to 21 mm; 1.3 % of that bed) that order first holds; 13.6 mm (1.14 %) that the delivered pattern holds",
+   "verdict": "stands with a limit",
+   "evidence": "cn_take.py, eyes 6929, 6802, 6930, 6804, 6931, 6932, 6 mm at the fovea, what is saved. G against A: mine 12.42 mm (8.06 to 16.81), 1.10 % (0.81 to 1.41), 10.44 mm in the field proper; the stage 15.42 (10.38 to 21.46), 1.29 %. D against A: mine 12.07 mm (8.13 to 15.29), 1.09 %; the stage 13.59, 1.14 %. About a fifth less on my eyes. On the stage's own field (eye 6803, 4 mm) my matching gives its numbers (16.72 mm, 26 parts, widest 0.7781 mm). Where: 8.1 mm at 1.5 to 3 mm from the fovea, 3.6 mm beyond 3 mm, 0.66 mm within 1.5 mm. Does not matter for the choice: A costs what was said or less."
+  },
+  {
+   "claim": "It goes in about 32 parts per 6 mm field, 0.6 of them per field wider than 0.5 mm (in 3 of 8 eyes; the widest 0.78 mm)",
+   "verdict": "stands with a limit",
+   "evidence": "Six eyes, G against A: 29.8 parts (21 to 39); ONE part wider than 0.5 mm in six fields (eye 6804, 0.50 mm by the stage's width, the diagonal of the bounding box); parts wider than 0.3 mm 3.0 per field (the stage 2.9). Narrower on my eyes; no weight for the choice."
+  },
+  {
+   "claim": "Per 3 mm field A takes about 5 mm (2.0 mm of it in the field proper) in about 12 parts, none wider than 0.45 mm",
+   "verdict": "stands",
+   "evidence": "Six eyes, 3 mm at the fovea, G against A: 4.00 mm (0.54 to 7.62), 1.49 mm in the field proper (0 to 2.74; nothing in the field proper in eyes 6802 and 6804), 1.01 % of the bed, 10.8 parts, the widest 0.45 mm. The stage: 5.27 mm, 2.01 mm, 12.5 parts."
+  },
+  {
+   "claim": "NONE of the superficial bed that goes lies within 1 mm of the fovea, in any eye",
+   "verdict": "does not stand",
+   "evidence": "Eye 6930, in its 6 mm and its 3 mm field alike: A takes 0.54 mm of superficial bed within 1 mm of the fovea that order first holds (a part of 0.36 mm at (-0.151, -0.931) mm, nearest piece 0.89 mm out; most of a part of 0.39 mm at (-1.005, 0.029), nearest 0.93 mm) and 0.74 mm that the delivered pattern holds (a part of 0.83 mm at (0.317, -0.859), nearest 0.73 mm; order first does not hold it either). Other five eyes: nearest piece that goes at 1.06 to 1.94 mm. The bed of the nerve fibre layer reaches to 0.62 to 0.98 mm from the fovea in five eyes asked, so nothing keeps such parts beyond 1 mm. One eye of six, half a millimetre: it changes the sentence for users, not the choice (under G those two parts run at 0.04 of the bed's mean speed)."
+  },
+  {
+   "claim": "With the superficial bed, A also loses about 12 mm of the bed of the nerve fibre layer per 6 mm field and 3 mm per 3 mm field",
+   "verdict": "stands",
+   "evidence": "Six eyes, G against A: 9.55 mm (6.54 to 13.77) per 6 mm field in 45.5 parts, none wider than 0.50 mm, none nearer than 1.17 mm to the fovea, 1.73 % of that bed; links and ties 9.25 mm (the stage 10.72); 3 mm field: 1.86 mm (0.29 to 3.77; the stage 3.09)."
+  },
+  {
+   "claim": "What A holds and order first does not is 0.44 mm of superficial bed per 6 mm field; within 1 mm of the fovea the superficial bed is the same under the delivered pattern, A and order first",
+   "verdict": "stands with a limit",
+   "evidence": "0.45 mm (0.38 to 0.55) in parts under 0.1 mm across (ties of bare tips by their size): the amount stands. Not the same piece for piece within 1 mm: eye 6802 has a tie of 0.08 mm at 0.86 mm from the fovea that A and D hold and G does not; eye 6930 as in the claim above. No weight for the choice."
+  },
+  {
+   "claim": "Largest hole of the superficial bed in a 6 mm field: 270 um under A (208 to 311) against 226 (200 to 276) as delivered; it is the order's own hole in 7 eyes of 8",
+   "verdict": "stands",
+   "evidence": "cn_holes.py (true distances to the pieces, drawn lumens and barred places; refined to 0.5 um), six eyes: A 302.2 um (255.0 to 352.5), D 239.7 (213.9 to 255.8); in the ring 1.5 to 3 mm only: 289.3 against 230.7; A's largest lies 2.2 to 3.3 mm from the fovea and is a hole that only A has in 5 of 6 eyes (D and G hold 0.25 to 1.37 mm of bed inside it). Held against the stage's counter on my own networks of eye 6802: mine 245.9 / 335.4 / 288.2 um (D / A / G), the stage's 240.0 / 331.5 / 282.8 at the same places; against the removal judge's records: eye 6802 331.5, eye 6804 305.7 where I have 335.4 and 311.3. Mine read 4 to 6 um more (true distance against pixel centres of a 4 um raster). A's holes are a little larger on my eyes; supports the stage."
+  },
+  {
+   "claim": "A device's superficial slab holds 11.8 closed spaces above 0.03 mm2 per 6 mm field under A where the delivered pattern has 7.4; 0.25 within 1 mm of the fovea under every order",
+   "verdict": "stands with a limit",
+   "evidence": "My rasteriser (pixel of 4 um is vessel within lumen radius + 7.5 um of an axis), the stage's cut of the slab, six eyes: A 14.2 (7 to 20), D 7.7 (2 to 12); with the stage's 21 um mask 14.8 and 8.3. The stage's counter on my networks of eye 6802 gives 12 / 18 / 15 (D / A / G) where mine gives 12 / 19 / 17: the same spaces, one or two near the cut of 0.03 mm2 fall under it because its mask is in effect a little wider than 21 um. Within 1 mm: D [0, 2, 0, 1, 0, 0], A and G both [0, 2, 1, 1, 0, 0]: the same under the two orders in every eye, one more than as delivered in eye 6930. LIMIT: a number of one cut and one mask. The stage cuts at the IPL/INL boundary, which runs through the intermediate bed (45 to 46 % of it falls in); cut 10 um higher the same fields hold 27.0 / 32.3 / 29.2 (D / A / G). I would give both cuts. A's surplus over D persists under both (+6.5 and +5.3)."
+  },
+  {
+   "claim": "Order first keeps the look of the delivered pattern: 7.8 such spaces against 7.4, largest circle 224 um against 226",
+   "verdict": "does not stand",
+   "evidence": "Six eyes: slab spaces G 10.8 (3 to 18) against D 7.7; by eye G over D +5, +5, 0, -1, +9, +1 (the stage: +0.4 for F, range -2 to +3). Largest circle G 263.6 um (213.9 to 352.5) against D 239.7; in 3 of 6 eyes G's largest hole is one the delivered pattern does not have; in eye 6931 it is the very circle A has (352.5 um, where D leaves a dead part 0.72 mm across standing). Not the counter (held on eye 6802) and not F against G (eye 6802 under F: the same superficial bed to the piece, the same circle, 16 spaces against 17). CAUSE separated on two eyes by laying one network's beds over the other's (cn_why.py): with D's own superficial bed under the mended bed the slab has 9 spaces where D has 4 (eye 6929) and 15 where D has 12 (eye 6802): most of the surplus is the mended bed itself, the rest superficial bed that G lacks (3.2 mm per field that D holds). MATTERS: the gain of G over A is 3.3 spaces and about 39 um, and G is halfway between D and A, not at D."
+  },
+  {
+   "claim": "Piece by piece, 53 to 56 % of the length that only order first keeps runs below a tenth of its bed's mean speed, where the bed around has 14 to 17 %",
+   "verdict": "stands",
+   "evidence": "cn_blood.py, my own solve, six eyes under G, 6 mm. T1 (the second judge's treatment in my program): 49.2 % pooled (39 to 59 % by eye), the bed 16.5 % (14.4 to 18.0), in the field proper alone 48 %. T2 (pressure of the arterial tree at the arterial roots, no inflow given): 53.7 % (41 to 60 %), although T1 and T2 give a piece quite different speeds (correlation of log speed 0.53 to 0.73). Below a hundredth: 12 %. My T1 reproduces the second judge's flows in every piece that is not drawn of the one field where I ran both (eye 6803, 4 mm: correlation of log flow 1.0000, median ratio 1.0000). 3 mm fields: 38.5 % (T1), 56.0 % (T2); the stage 53.4 %. The claim does not hang on the inflows."
+  },
+  {
+   "claim": "37 to 46 % of what only order first keeps lies in parts whose mean speed is below a tenth of their bed's mean; another two fifths at a tenth to a half",
+   "verdict": "stands",
+   "evidence": "All 179 parts of my six 6 mm fields, by length: T1 40.6 % in parts below a tenth (36 to 49 % by eye), 35.6 % at a tenth to a half, 23.7 % at half or faster; T2 43.6 / 39.0 / 17.5 %. The stage's 43 / 44 / 13 % are of the twelve largest parts of a field. Mean speed of what is kept over the bed's mean: 0.58 (T1), 0.28 (T2); the stage 0.42. So: about half of it all but stands, the other half runs."
+  },
+  {
+   "claim": "Every such part hangs on links of the mended bed (613 of 626), and half of the blood at the parts passes through links",
+   "verdict": "stands",
+   "evidence": "179 of 179 parts in my six 6 mm fields have a link (59 of 65 in the 3 mm fields, where a part can be cut from its links by the edge of what is saved). Share of the blood at the parts through links: 0.47 (0.31 to 0.61) under T1, 0.39 under T2; the stage 0.49."
+  },
+  {
+   "claim": "About a third of that length (28 to 37 %) lies in parts that hang on links of the bed and on NOTHING ELSE",
+   "verdict": "does not stand",
+   "evidence": "The stage's count comes out again (34.8 % of the length, 58 parts), but jb_flowstat.py does not look at drawn vessels (t_drawn is an empty array; what joins a part is counted among pieces that are not drawn only). With drawn vessels looked at: 6.6 % of the length (9 parts) hangs on links alone; 38.9 % (72 of 179 parts) sits on a drawn vessel: 198 pieces of drawn veins and 55 of drawn arteries at their nodes. Mostly superficial bed about a venule with a drain and no arterial feed of its own; less often on an arteriole with a feed and no drain. Does not change the choice; changes the account of the cause."
+  },
+  {
+   "claim": "The patch of eye 6803 about (1.5, 2.0) mm: 5.99 mm of superficial bed, 0.78 mm across, on 39 links, at 0.24 of its bed's mean speed (0.4291 of its length below a tenth)",
+   "verdict": "stands with a limit",
+   "evidence": "Built by me: eye 6803, 4 mm about (0.5, 0), G and A. The part: 5.9937 mm in 568 pieces at (1.495, 2.014), bounding box 0.7781 mm in the diagonal (0.69 mm across). Joined to the rest by 39 links (role 11, lumens 5.4 to 9.0 um) AND by 23 pieces of a drawn venule at 12 of its nodes; no piece of its own bed, none of bed 0. Second judge's solve (run unchanged) and my T1 alike: 31 links carry 271.8 pL/s in, 8 carry 20.5 pL/s out, 251 pL/s leave into the venule; the patch runs at 0.241 of the bed's mean, 42.9 % of its length below a tenth; T2: 0.254 and 40.5 %. The numbers stand; the words 'hangs on links' are half of it: it is a venule's bed fed only from the bed above, carrying the flow of about 23 median capillaries."
+  },
+  {
+   "claim": "The blood numbers rest on the second judge's inflows and on how it treats the edge of a field (the stage asked for this to be checked)",
+   "verdict": "stands with a limit",
+   "evidence": "Read flow_solve.py: venous roots hold the venous tree's pressure; every arterial root is given the demand of its nearest tissue as an inflow whatever lies behind it; a vessel cut by the edge of what is saved ends blind; a part with no venous root is not solved. The forced inflow gives pressures no eye has: up to 538 mmHg at arterial roots in my 6 mm fields, 888 mmHg in the 4 mm field of eye 6803 (the tree: 45 to 57). The 6 mm number does not hang on it (T2) nor on the edge (field proper alone 48 %). The EDGE matters for small fields: reading the pieces of a 3 mm field from the 6 mm solve (T3) leaves the field proper as it was (speed ratio 0.98 to 1.00 at the quartiles) but moves per-eye shares of the kept pieces, most of which lie in the margin: eye 6802 0.56 to 0.00, eye 6804 0.46 to 0.26, eye 6930 0.42 to 0.53; pooled 0.385 to 0.362; 2.0 mm in six 3 mm fields are not solved at all."
+  },
+  {
+   "claim": "F and G hold the same superficial bed to the piece (so F's holes may be given as G's)",
+   "verdict": "stands",
+   "evidence": "One eye, one field: eye 6802 at 6 mm built under F as well: 0 superficial pieces either way; F holds 0.25 mm of bed 0 that G takes (dead pieces of the bed, F's fault; the F build record names 6.4 mm of the bed on no way after the removal in what is saved)."
+  },
+  {
+   "claim": "What is taken does not depend on how a field is cut (rule A1; task 4)",
+   "verdict": "stands",
+   "evidence": "Eye 6929 built by itself at 6 mm, at 4 mm about (0.5, 0) and at 3 mm, each under D, A, G (cn_cut.py). Every piece of the smaller field is a piece of the larger with the same lumen and labels and the reverse: D 218,240 and 135,697 pieces, A 238,872 and 144,283, G 240,698 and 145,377; 0 differ. What A takes is the same set: against D 436 pieces, 4.5937 mm, 10 parts in the 4 mm field both ways and 205 pieces, 2.1512 mm, 7 parts in the 3 mm field; against G 707 pieces, 7.4203 mm, 14 parts and 417 pieces, 4.3759 mm, 10 parts; bed 0 and links the same too. One eye."
+  },
+  {
+   "claim": "The bound of 1.0 mm leaves nothing standing on no way under either order; the delivered pattern (0.5 mm) does",
+   "verdict": "stands with a limit",
+   "evidence": "From the build records, not a counter of mine: 0 pieces left standing in what is saved in all 28 builds of mine under A and G; D of eye 6931 at 6 mm: 280 pieces, 2.97 mm left standing (a dead part 0.72 mm across in a corner), the fault the bound was raised for, on an eye the stage did not build; both orders take it. In my solve every piece of the field proper of every 6 mm field under G reaches a root (0.0 mm not solved). I did not test the bound apart from the order."
+  }
+ ],
+ "faults": [
+  {
+   "severity": "B",
+   "fault": "The sentence that the findings hand on as text for users, 'NONE of the superficial bed that goes lies within 1 mm of the fovea, in any eye', is false.",
+   "evidence": "Eye 6930, 6 mm and 3 mm field alike: 0.54 mm within 1 mm against order first (parts at (-0.151, -0.931) and (-1.005, 0.029) mm, nearest pieces 0.89 and 0.93 mm from the fovea), 0.74 mm against the delivered pattern (a part of 0.83 mm at (0.317, -0.859), nearest 0.73 mm). One of my six eyes; the stage had none in eight. The bed of the nerve fibre layer reaches to 0.62 mm from the fovea in that eye.",
+   "remedy": "Say 'little and rarely within 1 mm (half a millimetre in one eye of six, none nearer than 0.7 mm)'. Count it on all 22 judging eyes before the text is fixed."
+  },
+  {
+   "severity": "B",
+   "fault": "Order first is shown as keeping the look of the delivered pattern in a device's slab (7.8 against 7.4 large spaces per field, largest circle 224 against 226 um). On six eyes the stage did not build it does not, and most of the reason is the mended bed itself.",
+   "evidence": "Slab, spaces above 0.03 mm2: D 7.7, G 10.8, A 14.2; by eye D [4, 12, 8, 11, 9, 2], G [9, 17, 8, 10, 18, 3], A [12, 19, 14, 13, 20, 7]. Largest circle D 240, G 264, A 302 um. Not the counter (the stage's own counter on my networks of eye 6802: 12 / 15 / 18) and not F against G (16 against 17 on eye 6802). cn_why.py, eyes 6929 and 6802: the delivered pattern's own superficial bed under the mended bed gives 9 spaces where D has 4, and 15 where D has 12.",
+   "remedy": "For the choice: G's gain over A is 3.3 spaces and 39 um, not 4.0 and 46. For 6 mm fields under EITHER order: show the mended bed's judge that in a slab the bed leaves more of the cells of the outer ring open than round 1's bed did (ring 1.5 to 3 mm: D 3.0, G 5.7, A 8.0 spaces per field); that judge saw it laid after the delivered removal only."
+  },
+  {
+   "severity": "B",
+   "fault": "'About a third hang on NOTHING ELSE' than links of the bed rests on a count that does not look at drawn vessels, and with it the account of the cause of the dead parts is too narrow.",
+   "evidence": "jb_flowstat.py: t_drawn is empty, joining pieces are taken among pieces that are not drawn. The patch of eye 6803: 39 links and 23 pieces of a drawn venule at 12 of its nodes; 272 pL/s in through links, 251 pL/s out into the venule. My six eyes: 35 % of the kept length by the stage's count, 7 % with drawn vessels looked at; 39 % sits on a drawn vessel (198 pieces of veins, 55 of arteries). The removal's judge lists four of ten wide dead parts as 'on drawn veins only'.",
+   "remedy": "Reword. Give the plan of the blood solve both kinds of dead part: tissue cut off inside the sleeves of arteries (the builder's cause, which I did not check) and superficial bed about a venule (or arteriole) that has a drain (or a feed) and not the other in its own bed."
+  },
+  {
+   "severity": "C",
+   "fault": "'11.8 against 7.4 spaces above 0.03 mm2' is a number of one cut of the slab and one mask, printed without either.",
+   "evidence": "The cut is exactly at the IPL/INL boundary, which runs through the intermediate bed: 45 to 46 % of that bed falls into the 'superficial' slab. Cut 10 um higher, the same six fields hold 27.0 / 32.3 / 29.2 spaces (D / A / G). The mask makes every vessel that is not drawn 21 um wide whatever its lumen, and in effect a little wider (0 to 2 spaces per field fewer than a mask of lumen + 15 um).",
+   "remedy": "Give both cuts wherever the number is used; do not hold the count of a whole 6 mm field against the one published cut, whose region is the central 2 mm."
+  },
+  {
+   "severity": "C",
+   "fault": "The blood number for 3 mm fields (0.534 below a tenth) is less certain than the one for 6 mm fields and, per eye, hangs on where the field is cut.",
+   "evidence": "Most of what only order first keeps in a 3 mm field lies in the margin (nothing in the field proper in 2 of 6 eyes). The same pieces read from the 6 mm solve: eye 6802 0.00 against 0.56, eye 6804 0.26 against 0.46, eye 6930 0.53 against 0.42; pooled 0.36 against 0.38. 2.0 mm are not solved at all in the small fields. The treatment of the arterial side moves it too: 0.38 (T1) against 0.56 (T2).",
+   "remedy": "Quote the 6 mm number, which stands in the field proper and under both treatments (49 and 54 %); of 3 mm fields say 'a third to a half'."
+  },
+  {
+   "severity": "C",
+   "fault": "The second judge's solve forces the tissue's demand through every arterial root, whatever lies behind it.",
+   "evidence": "Solved pressure at arterial roots up to 538 mmHg in my 6 mm fields and 888 mmHg in the 4 mm field of eye 6803 (95th centile 78 to 148 mmHg), where the arterial tree has 45 to 57 mmHg. My independent program gives the same.",
+   "remedy": "None for this decision: the claim holds with pressures given instead (T2). Whoever uses that solve's speeds for anything else, a rendered picture among them, should know."
+  },
+  {
+   "severity": "C",
+   "fault": "'Within 1 mm of the fovea the superficial bed is the same under the delivered pattern, order A and order first in all eyes' is not exact.",
+   "evidence": "Eye 6802: a tie of 0.08 mm at 0.86 mm from the fovea that A and D hold and G does not. Eye 6930: the first fault, and one slab space above 0.03 mm2 within 1 mm under A and G (0.0306 mm2 at (0.32, -0.82) mm) and none under D.",
+   "remedy": "Reword: the same under A and order first but for a tie; not the same as the delivered pattern in one eye of six."
+  }
+ ],
+ "order_after_for_a_first_data_set": "nothing found against it",
+ "for_the_coordinator": "Order after (A) can be decided on these numbers. I built six judging eyes that the stage had not built (6929, 6802, 6930, 6804, 6931, 6932), each at 6 mm and 3 mm in three states, and measured the three deciding numbers with code of my own.\n\n1. What A costs is what the stage says or a little less: 12.4 mm of superficial bed per 6 mm field (1.10 %; the stage 15.4 mm, 1.29 %) in about 30 parts, one of them in six fields wider than 0.5 mm; 4.0 mm per 3 mm field, 1.5 mm of it in the field proper. The largest hole of the superficial bed is about 302 um under A against 240 as delivered, 2.2 to 3.3 mm from the fovea.\n\n2. One sentence for users is false: 'nothing within 1 mm of the fovea'. In eye 6930 A takes half a millimetre of superficial bed between 0.9 and 1 mm from the fovea. Say 'little and rarely', and count it on all 22 judging eyes first.\n\n3. What order first would buy is less than the stage's table shows. In a device's slab G lies halfway between the delivered pattern and A (7.7, 10.8, 14.2 large spaces per field; the stage 7.4, 7.8, 11.8). On the two eyes where I separated the cause, most of G's surplus over the delivered pattern is the mended bed itself, which leaves more of the slab's cells open than round 1's bed did. That holds under either order and should go to the mended bed's judge before 6 mm fields are read in a slab.\n\n4. The cost of order first is as stated. Half of the superficial bed it keeps runs below a tenth of its bed's speed: 49 % by my own solve with the second judge's boundary, 54 % with pressures instead of inflows at the arterial roots, where the bed has 16 %. My program and the second judge's agree in every piece of the one field where I ran both.\n\n5. The root is two things, not one. 39 % of what only order first keeps sits on a drawn vessel, mostly a venule that drains it while its only feed is the bed above; only 7 % hangs on links alone. The stage's 'a third on nothing else' comes from a script that does not look at drawn vessels. I did not check the builder's account of the sleeves.\n\n6. Which vessels go does not depend on how a field is cut (eye 6929, three fields, to the piece). How fast the blood runs near the edge of a 3 mm field does: quote the 6 mm blood number, not the 3 mm one.\n\n7. The count '11.8 against 7.4 spaces' belongs to one cut of the slab, through the middle of the intermediate bed. Ten um higher the fields hold 27 to 32. Give both.\n\nThe removal judge's findings appeared at 15:29 and I read them: same verdict, reached with round 1's bed; they name the parts 'on drawn veins only' that my hand check found.",
+ "not_checked": [
+  "The probe's own lines (its diffs against the two stages): not read; I ran the copy. nfl.py, assemble.py and the mended bed's design.md were not opened; nfl.py and hashing.py are the mended bed's files by checksum.",
+  "Fresh eyes 7119 to 7124: none grown; all six eyes are judging eyes (6929, 6802, 6930, 6804, 6931, 6932). Eyes 6933 to 6936 not built.",
+  "Order F on one eye and one field only (6802, 6 mm). The 4 mm field on one eye only (6929). The cause of order first's slab surplus separated on two eyes only (6929, 6802).",
+  "Holes: not the deficits beyond 30 um (Jeremic, Chen), not the measures of Krawitz and of Schottenhamml; nothing on a rendered picture; no drawing looked at; no paper read (the yardsticks are the coordinator's note).",
+  "Blood: my solve is an independent program of the SAME law and boundary as the second judge's, with one other treatment of what drives the blood (T2) and one other treatment of the edge (T3). Not tried: a solve with the drawn vessels in it, other haematocrit or viscosity, the prototype's or the package's solve. The edge of a 6 mm field itself was not moved (no 8 mm field); its field-proper number is given instead.",
+  "The blood under G on eyes of the stage other than the one field of eye 6803.",
+  "The cause of the dead parts as the removal's builder gives it (the capillary-free sleeves of arteries): not checked; I can only say what the parts hang on.",
+  "Rules A1 to A5 were not measured again, except A1 on the three fields of eye 6929. What is left on no way was read from the build records and from my solve, not counted by a counter of my own. The bound of 1.0 mm was not tested apart from the order.",
+  "Rule A2: D and G of eyes 6929 and 6802 built twice gave the same md5, but with the same hash seed, so this says nothing about A2.",
+  "The nerve head, the tips of bare terminals, cost on an idle machine (my 6 mm builds took 23 to 74 s and 585 to 776 MB under the afternoon's load).",
+  "The stage's jc_blood.py and its table scripts were not read; I rely on the findings' own words that its part shares are of the twelve largest parts of a field."
+ ],
+ "refused_or_stopped": "One command of mine was refused by a built-in safety check of the tool: a removal of my own scratch folder work/keep written with shell variables (rm -rf of a path made of two variables). I did not work round it; the sixteen hard links in it were removed later by their literal file names, which the refusal itself named as the safe form. Nothing else was refused and the service stopped nothing.",
+ "folder_mb": 97
+}

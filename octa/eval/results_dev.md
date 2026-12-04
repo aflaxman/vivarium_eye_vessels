@@ -1,6 +1,6 @@
 # Development mode: simulated sets on the real training and validation parts
 
-Written 2026-12-03 22:00:11 by `code/report_dev.py` from the records in `runs_dev/`. These are NOT the test tables
+Written 2026-12-04 01:19:05 by `code/report_dev.py` from the records in `runs_dev/`. These are NOT the test tables
 (`results.md`): every row here was scored on the real training and validation parts of its set, and no test image
 was read for it. A network trained on simulated images has seen no real label, so these parts are unseen data for
 it; they serve while a simulator is being built and its sets are compared. The test parts are kept for the final
@@ -42,6 +42,21 @@ Primary score on the whole development part (a set with several seeds: mean over
 | NULL SET 'nullcurves' (no anatomy) | unet | 2000 | 0.836 +- 0.004 (3 seeds) | 0.521 +- 0.016 (2 seeds) | 0.190 | 0.611 +- 0.012 (3 seeds) |
 | simulated set 'kreitner' | frnet | 2000 | 0.838 | - | - | 0.798 |
 | simulated set 'kreitner' | unet | 2000 | 0.839 +- 0.002 (3 seeds) | 0.687 +- 0.001 (2 seeds) | 0.168 | 0.791 +- 0.002 (3 seeds) |
+| simulated set 'g1_sprouts_dvc' | unet | 2000 | - | - | 0.703 +- 0.019 (2 seeds) | - |
+| simulated set 'g1_sprouts_inner' | unet | 2000 | - | - | - | 0.845 +- 0.003 (2 seeds) |
+| simulated set 'g1_sprouts_svc' | unet | 2000 | 0.864 +- 0.005 (2 seeds) | 0.675 +- 0.002 (2 seeds) | - | - |
+| simulated set 'g1_units_dvc' | unet | 2000 | - | - | 0.701 +- 0.046 (2 seeds) | - |
+| simulated set 'g1_units_inner' | unet | 2000 | - | - | - | 0.839 +- 0.000 (2 seeds) |
+| simulated set 'g1_units_svc' | unet | 2000 | 0.864 +- 0.001 (2 seeds) | 0.682 +- 0.001 (2 seeds) | - | - |
+| simulated set 'g1l_units_dvc' | unet | 2000 | - | - | 0.477 | - |
+| simulated set 'g1l_units_svc' | unet | 2000 | - | 0.641 | - | - |
+| simulated set 'g1lumen_sprouts_inner' | unet | 2000 | - | - | - | 0.879 +- 0.001 (2 seeds) |
+| simulated set 'g1lumen_units_inner' | unet | 2000 | - | - | - | 0.878 +- 0.001 (2 seeds) |
+| simulated set 'g1old_sprouts_dvc' | unet | 2000 | - | - | 0.688 +- 0.030 (2 seeds) | - |
+| simulated set 'g1old_units_dvc' | unet | 2000 | - | - | 0.604 +- 0.016 (2 seeds) | - |
+| simulated set 'g1s_units_dvc' | unet | 2000 | - | - | 0.702 | - |
+| simulated set 'g1s_units_svc' | unet | 2000 | 0.853 | 0.692 | - | - |
+| simulated set 'g1w_units_svc' | unet | 2000 | - | 0.686 | - | - |
 | simulated set 'kreitnerstroke' | unet | 2000 | - | - | - | 0.831 |
 | simulated set 'pilot_mesh_physics_svc' | unet | 2000 | - | 0.638 | - | 0.656 |
 | simulated set 'pilot_meshnotwigs_physics_svc' | unet | 2000 | - | 0.642 | - | 0.644 |
@@ -83,6 +98,9 @@ Dice by part (the primary score of this set):
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0, 1, 2 | 0.836 +- 0.004 [0.036] | 0.843 +- 0.004 [0.016] | 0.821 +- 0.005 [0.061] |
 | frnet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.838 +- 0.032 | 0.843 +- 0.011 | 0.826 +- 0.055 |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1, 2 | 0.839 +- 0.002 [0.031] | 0.845 +- 0.001 [0.012] | 0.826 +- 0.003 [0.053] |
+| unet: simulated set 'g1_sprouts_svc' only, no real label | 2000 | 0, 1 | 0.864 +- 0.005 [0.049] | 0.876 +- 0.005 [0.016] | 0.837 +- 0.007 [0.083] |
+| unet: simulated set 'g1_units_svc' only, no real label | 2000 | 0, 1 | 0.864 +- 0.001 [0.040] | 0.873 +- 0.000 [0.014] | 0.843 +- 0.001 [0.068] |
+| unet: simulated set 'g1s_units_svc' only, no real label | 2000 | 0 | 0.853 +- 0.034 | 0.860 +- 0.013 | 0.839 +- 0.058 |
 | unet: simulated set 'pilot_trees_export_svc' only, no real label | 2000 | 0 | 0.573 +- 0.152 | 0.561 +- 0.147 | 0.602 +- 0.168 |
 | unet: simulated set 'pilot_units_export_svc' only, no real label | 2000 | 0 | 0.837 +- 0.039 | 0.848 +- 0.024 | 0.812 +- 0.054 |
 | unet: simulated set 'r2_fitted_loss_svc' only, no real label | 2000 | 0, 1 | 0.828 +- 0.007 [0.060] | 0.839 +- 0.004 [0.026] | 0.802 +- 0.012 [0.102] |
@@ -103,6 +121,9 @@ All scores on the whole development part:
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0, 1, 2 | 0.836 +- 0.004 [0.036] | 0.871 +- 0.006 [0.050] | 0.979 +- 0.004 [0.046] | 0.964 +- 0.007 [0.078] | 0.998 +- 0.000 [0.002] | 0.921 +- 0.004 [0.048] | 0.445 +- 0.010 [0.082] | 0.415 +- 0.000 [0.102] | 30 images |
 | frnet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.838 +- 0.032 | 0.869 +- 0.045 | 0.986 +- 0.035 | 0.977 +- 0.060 | 0.998 +- 0.002 | 0.923 +- 0.046 | 0.400 +- 0.071 | 0.415 +- 0.102 | 30 images |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1, 2 | 0.839 +- 0.002 [0.031] | 0.871 +- 0.002 [0.044] | 0.986 +- 0.000 [0.033] | 0.977 +- 0.001 [0.058] | 0.997 +- 0.000 [0.003] | 0.923 +- 0.001 [0.043] | 0.403 +- 0.002 [0.067] | 0.415 +- 0.000 [0.102] | 30 images |
+| unet: simulated set 'g1_sprouts_svc' only, no real label | 2000 | 0, 1 | 0.864 +- 0.005 [0.049] | 0.893 +- 0.004 [0.058] | 0.984 +- 0.002 [0.041] | 0.972 +- 0.004 [0.068] | 0.999 +- 0.000 [0.001] | 0.924 +- 0.004 [0.050] | 0.483 +- 0.021 [0.099] | 0.415 +- 0.000 [0.102] | 30 images |
+| unet: simulated set 'g1_units_svc' only, no real label | 2000 | 0, 1 | 0.864 +- 0.001 [0.040] | 0.894 +- 0.000 [0.047] | 0.988 +- 0.000 [0.031] | 0.981 +- 0.000 [0.053] | 0.997 +- 0.000 [0.002] | 0.925 +- 0.001 [0.040] | 0.451 +- 0.004 [0.094] | 0.415 +- 0.000 [0.102] | 30 images |
+| unet: simulated set 'g1s_units_svc' only, no real label | 2000 | 0 | 0.853 +- 0.034 | 0.877 +- 0.041 | 0.988 +- 0.030 | 0.983 +- 0.052 | 0.995 +- 0.003 | 0.915 +- 0.037 | 0.402 +- 0.083 | 0.415 +- 0.102 | 30 images |
 | unet: simulated set 'pilot_trees_export_svc' only, no real label | 2000 | 0 | 0.573 +- 0.152 | 0.566 +- 0.171 | 0.794 +- 0.108 | 0.997 +- 0.011 | 0.675 +- 0.167 | 0.597 +- 0.168 | 0.179 +- 0.038 | 0.415 +- 0.102 | 30 images |
 | unet: simulated set 'pilot_units_export_svc' only, no real label | 2000 | 0 | 0.837 +- 0.039 | 0.881 +- 0.036 | 0.990 +- 0.022 | 0.983 +- 0.039 | 0.998 +- 0.002 | 0.922 +- 0.027 | 0.540 +- 0.117 | 0.415 +- 0.102 | 30 images |
 | unet: simulated set 'r2_fitted_loss_svc' only, no real label | 2000 | 0, 1 | 0.828 +- 0.007 [0.060] | 0.864 +- 0.008 [0.067] | 0.978 +- 0.003 [0.057] | 0.962 +- 0.004 [0.090] | 1.000 +- 0.000 [0.000] | 0.908 +- 0.007 [0.065] | 0.506 +- 0.011 [0.105] | 0.415 +- 0.000 [0.102] | 30 images |
@@ -119,6 +140,9 @@ Details of each row:
 - unet: NULL SET 'nullcurves' (no anatomy) only, no real label: 2000 steps on 270 simulated images, seeds 0, 1, 2, label policy all (simulated label fraction 0.436), thresholds 0.5, 0.5, 0.5 from simulated validation images; per seed Dice 0.842, 0.834, 0.834; device of the set is generic, of the test set optovue_rtvue_xr.
 - frnet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seed 0, label policy all (simulated label fraction 0.416), threshold 0.5 from simulated validation images; slab of the set is inner_retina, of the test set svc.
 - unet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seeds 0, 1, 2, label policy all (simulated label fraction 0.416), thresholds 0.5, 0.5, 0.5 from simulated validation images; per seed Dice 0.837, 0.839, 0.841; slab of the set is inner_retina, of the test set svc.
+- unet: simulated set 'g1_sprouts_svc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy all (simulated label fraction 0.516), thresholds 0.3, 0.15 from simulated validation images; per seed Dice 0.868, 0.861.
+- unet: simulated set 'g1_units_svc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy all (simulated label fraction 0.449), thresholds 0.2, 0.15 from simulated validation images; per seed Dice 0.865, 0.864.
+- unet: simulated set 'g1s_units_svc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy all (simulated label fraction 0.418), threshold 0.25 from simulated validation images.
 - unet: simulated set 'pilot_trees_export_svc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy all (simulated label fraction 0.186), threshold 0.5 from simulated validation images.
 - unet: simulated set 'pilot_units_export_svc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy all (simulated label fraction 0.572), threshold 0.5 from simulated validation images.
 - unet: simulated set 'r2_fitted_loss_svc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy all (simulated label fraction 0.501), thresholds 0.45, 0.5 from simulated validation images; per seed Dice 0.824, 0.833.
@@ -139,6 +163,15 @@ Differences on the same development images (a minus b, Dice; mean +- standard de
 | frnet, simulated set 'kreitner' | best filter (multi-scale vesselness; optimistic on the training part) | -0.023 +- 0.013 (2 of 30) |
 | unet, simulated set 'kreitner' | NULL SET 'nullcurves' | +0.002 +- 0.016 (15 of 30) |
 | unet, simulated set 'kreitner' | best filter (multi-scale vesselness; optimistic on the training part) | -0.023 +- 0.013 (3 of 30) |
+| unet, simulated set 'g1_sprouts_svc' | NULL SET 'nullcurves' | +0.028 +- 0.017 (29 of 30) |
+| unet, simulated set 'g1_sprouts_svc' | earlier simulator | +0.026 +- 0.024 (27 of 30) |
+| unet, simulated set 'g1_sprouts_svc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.003 +- 0.023 (21 of 30) |
+| unet, simulated set 'g1_units_svc' | NULL SET 'nullcurves' | +0.028 +- 0.015 (30 of 30) |
+| unet, simulated set 'g1_units_svc' | earlier simulator | +0.025 +- 0.016 (27 of 30) |
+| unet, simulated set 'g1_units_svc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.003 +- 0.016 (17 of 30) |
+| unet, simulated set 'g1s_units_svc' | NULL SET 'nullcurves' | +0.017 +- 0.015 (27 of 30) |
+| unet, simulated set 'g1s_units_svc' | earlier simulator | +0.014 +- 0.007 (29 of 30) |
+| unet, simulated set 'g1s_units_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.008 +- 0.013 (6 of 30) |
 | unet, simulated set 'pilot_trees_export_svc' | NULL SET 'nullcurves' | -0.263 +- 0.173 (5 of 30) |
 | unet, simulated set 'pilot_trees_export_svc' | earlier simulator | -0.266 +- 0.160 (5 of 30) |
 | unet, simulated set 'pilot_trees_export_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.288 +- 0.168 (4 of 30) |
@@ -174,6 +207,11 @@ Dice by part (the primary score of this set):
 | filter: multi-scale vesselness | - | - | 0.740 +- 0.035 (optimistic) | 0.744 +- 0.031 (optimistic) | 0.719 +- 0.048 |
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0, 1 | 0.521 +- 0.016 [0.050] | 0.523 +- 0.017 [0.045] | 0.508 +- 0.012 [0.078] |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1 | 0.687 +- 0.001 [0.025] | 0.691 +- 0.001 [0.023] | 0.668 +- 0.001 [0.028] |
+| unet: simulated set 'g1_sprouts_svc' only, no real label | 2000 | 0, 1 | 0.675 +- 0.002 [0.024] | 0.680 +- 0.001 [0.022] | 0.652 +- 0.002 [0.028] |
+| unet: simulated set 'g1_units_svc' only, no real label | 2000 | 0, 1 | 0.682 +- 0.001 [0.024] | 0.687 +- 0.001 [0.021] | 0.659 +- 0.001 [0.028] |
+| unet: simulated set 'g1l_units_svc' only, no real label | 2000 | 0 | 0.641 +- 0.028 | 0.646 +- 0.025 | 0.619 +- 0.034 |
+| unet: simulated set 'g1s_units_svc' only, no real label | 2000 | 0 | 0.692 +- 0.032 | 0.696 +- 0.030 | 0.673 +- 0.040 |
+| unet: simulated set 'g1w_units_svc' only, no real label | 2000 | 0 | 0.686 +- 0.031 | 0.690 +- 0.028 | 0.665 +- 0.037 |
 | unet: simulated set 'pilot_mesh_physics_svc' only, no real label | 2000 | 0 | 0.638 +- 0.023 | 0.642 +- 0.021 | 0.620 +- 0.025 |
 | unet: simulated set 'pilot_meshnotwigs_physics_svc' only, no real label | 2000 | 0 | 0.642 +- 0.024 | 0.646 +- 0.022 | 0.624 +- 0.027 |
 | unet: simulated set 'pilot_trees_export_svc' only, no real label | 2000 | 0, 1 | 0.665 +- 0.011 [0.025] | 0.670 +- 0.011 [0.023] | 0.641 +- 0.013 [0.027] |
@@ -196,6 +234,11 @@ All scores on the whole development part:
 | filter: multi-scale vesselness | - | - | 0.740 +- 0.035 | 0.633 +- 0.068 | 0.814 +- 0.050 | 0.895 +- 0.066 | 0.758 +- 0.096 | 0.635 +- 0.073 | 0.188 +- 0.034 | 0.197 +- 0.029 | 30 images |
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0, 1 | 0.521 +- 0.016 [0.050] | 0.416 +- 0.022 [0.076] | 0.575 +- 0.046 [0.052] | 0.874 +- 0.040 [0.071] | 0.439 +- 0.062 [0.073] | 0.429 +- 0.029 [0.071] | 0.093 +- 0.013 [0.010] | 0.197 +- 0.000 [0.029] | 30 images |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1 | 0.687 +- 0.001 [0.025] | 0.616 +- 0.001 [0.049] | 0.855 +- 0.000 [0.044] | 0.832 +- 0.002 [0.101] | 0.893 +- 0.003 [0.053] | 0.653 +- 0.000 [0.065] | 0.222 +- 0.003 [0.011] | 0.197 +- 0.000 [0.029] | 30 images |
+| unet: simulated set 'g1_sprouts_svc' only, no real label | 2000 | 0, 1 | 0.675 +- 0.002 [0.024] | 0.586 +- 0.003 [0.042] | 0.858 +- 0.001 [0.068] | 0.785 +- 0.002 [0.115] | 0.962 +- 0.001 [0.024] | 0.653 +- 0.001 [0.072] | 0.230 +- 0.000 [0.012] | 0.197 +- 0.000 [0.029] | 30 images |
+| unet: simulated set 'g1_units_svc' only, no real label | 2000 | 0, 1 | 0.682 +- 0.001 [0.024] | 0.593 +- 0.001 [0.044] | 0.864 +- 0.001 [0.059] | 0.807 +- 0.003 [0.109] | 0.943 +- 0.001 [0.032] | 0.658 +- 0.002 [0.066] | 0.217 +- 0.004 [0.013] | 0.197 +- 0.000 [0.029] | 30 images |
+| unet: simulated set 'g1l_units_svc' only, no real label | 2000 | 0 | 0.641 +- 0.028 | 0.553 +- 0.040 | 0.828 +- 0.090 | 0.722 +- 0.129 | 0.990 +- 0.007 | 0.621 +- 0.085 | 0.273 +- 0.015 | 0.197 +- 0.029 | 30 images |
+| unet: simulated set 'g1s_units_svc' only, no real label | 2000 | 0 | 0.692 +- 0.032 | 0.595 +- 0.067 | 0.843 +- 0.030 | 0.891 +- 0.075 | 0.810 +- 0.072 | 0.646 +- 0.060 | 0.166 +- 0.010 | 0.197 +- 0.029 | 30 images |
+| unet: simulated set 'g1w_units_svc' only, no real label | 2000 | 0 | 0.686 +- 0.031 | 0.609 +- 0.064 | 0.785 +- 0.039 | 0.908 +- 0.068 | 0.702 +- 0.085 | 0.593 +- 0.063 | 0.177 +- 0.010 | 0.197 +- 0.029 | 30 images |
 | unet: simulated set 'pilot_mesh_physics_svc' only, no real label | 2000 | 0 | 0.638 +- 0.023 | 0.534 +- 0.039 | 0.845 +- 0.078 | 0.756 +- 0.121 | 0.974 +- 0.014 | 0.642 +- 0.072 | 0.197 +- 0.010 | 0.197 +- 0.029 | 30 images |
 | unet: simulated set 'pilot_meshnotwigs_physics_svc' only, no real label | 2000 | 0 | 0.642 +- 0.024 | 0.538 +- 0.042 | 0.853 +- 0.071 | 0.774 +- 0.116 | 0.964 +- 0.019 | 0.649 +- 0.067 | 0.184 +- 0.009 | 0.197 +- 0.029 | 30 images |
 | unet: simulated set 'pilot_trees_export_svc' only, no real label | 2000 | 0, 1 | 0.665 +- 0.011 [0.025] | 0.647 +- 0.004 [0.043] | 0.853 +- 0.002 [0.043] | 0.832 +- 0.015 [0.095] | 0.886 +- 0.022 [0.045] | 0.640 +- 0.009 [0.060] | 0.239 +- 0.021 [0.019] | 0.197 +- 0.000 [0.029] | 30 images |
@@ -215,6 +258,11 @@ Details of each row:
 - filter: multi-scale vesselness: parameters {'sigmas': [1.0, 2.0, 3.0], 'beta': 0.5, 'c_rel': 0.5}, cut 0.1, min size 20 px, from the record filter__rose1_svc__vesselness; parameters searched on 25 images of the training part: optimistic there, clean on the validation part.
 - unet: NULL SET 'nullcurves' (no anatomy) only, no real label: 2000 steps on 270 simulated images, seeds 0, 1, label policy thick_thin (simulated label fraction 0.193), thresholds 0.45, 0.4 from simulated validation images; per seed Dice 0.509, 0.532; device of the set is generic, of the test set optovue_rtvue_xr.
 - unet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seeds 0, 1, label policy thick_thin (simulated label fraction 0.227), thresholds 0.5, 0.5 from simulated validation images; per seed Dice 0.687, 0.688; slab of the set is inner_retina, of the test set svc.
+- unet: simulated set 'g1_sprouts_svc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy thick_thin (simulated label fraction 0.240), thresholds 0.3, 0.35 from simulated validation images; per seed Dice 0.674, 0.677.
+- unet: simulated set 'g1_units_svc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy thick_thin (simulated label fraction 0.251), thresholds 0.3, 0.35 from simulated validation images; per seed Dice 0.681, 0.683.
+- unet: simulated set 'g1l_units_svc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy thick_thin (simulated label fraction 0.315), threshold 0.4 from simulated validation images.
+- unet: simulated set 'g1s_units_svc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy thick_thin (simulated label fraction 0.190), threshold 0.25 from simulated validation images.
+- unet: simulated set 'g1w_units_svc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy thick_thin (simulated label fraction 0.252), threshold 0.3 from simulated validation images.
 - unet: simulated set 'pilot_mesh_physics_svc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy thick_thin (simulated label fraction 0.202), threshold 0.4 from simulated validation images.
 - unet: simulated set 'pilot_meshnotwigs_physics_svc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy thick_thin (simulated label fraction 0.197), threshold 0.45 from simulated validation images.
 - unet: simulated set 'pilot_trees_export_svc' only, no real label: 2000 steps on 116 simulated images, seeds 0, 1, label policy thick_thin (simulated label fraction 0.192), thresholds 0.5, 0.5 from simulated validation images; per seed Dice 0.673, 0.657.
@@ -237,6 +285,21 @@ Differences on the same development images (a minus b, Dice; mean +- standard de
 | unet, NULL SET 'nullcurves' (no anatomy) | best filter (multi-scale vesselness; optimistic on the training part) | -0.219 +- 0.033 (0 of 30) |
 | unet, simulated set 'kreitner' | NULL SET 'nullcurves' | +0.167 +- 0.046 (30 of 30) |
 | unet, simulated set 'kreitner' | best filter (multi-scale vesselness; optimistic on the training part) | -0.052 +- 0.025 (0 of 30) |
+| unet, simulated set 'g1_sprouts_svc' | NULL SET 'nullcurves' | +0.155 +- 0.049 (30 of 30) |
+| unet, simulated set 'g1_sprouts_svc' | earlier simulator | -0.012 +- 0.008 (3 of 30) |
+| unet, simulated set 'g1_sprouts_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.064 +- 0.029 (0 of 30) |
+| unet, simulated set 'g1_units_svc' | NULL SET 'nullcurves' | +0.162 +- 0.045 (30 of 30) |
+| unet, simulated set 'g1_units_svc' | earlier simulator | -0.005 +- 0.007 (6 of 30) |
+| unet, simulated set 'g1_units_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.058 +- 0.025 (0 of 30) |
+| unet, simulated set 'g1l_units_svc' | NULL SET 'nullcurves' | +0.121 +- 0.059 (30 of 30) |
+| unet, simulated set 'g1l_units_svc' | earlier simulator | -0.046 +- 0.018 (0 of 30) |
+| unet, simulated set 'g1l_units_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.098 +- 0.040 (0 of 30) |
+| unet, simulated set 'g1s_units_svc' | NULL SET 'nullcurves' | +0.171 +- 0.031 (30 of 30) |
+| unet, simulated set 'g1s_units_svc' | earlier simulator | +0.005 +- 0.021 (16 of 30) |
+| unet, simulated set 'g1s_units_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.048 +- 0.010 (0 of 30) |
+| unet, simulated set 'g1w_units_svc' | NULL SET 'nullcurves' | +0.166 +- 0.033 (30 of 30) |
+| unet, simulated set 'g1w_units_svc' | earlier simulator | -0.001 +- 0.020 (14 of 30) |
+| unet, simulated set 'g1w_units_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.054 +- 0.012 (0 of 30) |
 | unet, simulated set 'pilot_mesh_physics_svc' | NULL SET 'nullcurves' | +0.118 +- 0.040 (30 of 30) |
 | unet, simulated set 'pilot_mesh_physics_svc' | earlier simulator | -0.049 +- 0.012 (0 of 30) |
 | unet, simulated set 'pilot_mesh_physics_svc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.102 +- 0.023 (0 of 30) |
@@ -284,6 +347,12 @@ cl-F1@3 by part (the primary score of this set):
 | filter: multi-scale vesselness | - | - | 0.367 +- 0.096 (optimistic) | 0.369 +- 0.092 (optimistic) | 0.353 +- 0.126 |
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0 | 0.190 +- 0.061 | 0.192 +- 0.066 | 0.177 +- 0.030 |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.168 +- 0.051 | 0.170 +- 0.054 | 0.157 +- 0.027 |
+| unet: simulated set 'g1_sprouts_dvc' only, no real label | 2000 | 0, 1 | 0.703 +- 0.019 [0.119] | 0.718 +- 0.018 [0.077] | 0.626 +- 0.023 [0.243] |
+| unet: simulated set 'g1_units_dvc' only, no real label | 2000 | 0, 1 | 0.701 +- 0.046 [0.134] | 0.717 +- 0.044 [0.090] | 0.622 +- 0.057 [0.268] |
+| unet: simulated set 'g1l_units_dvc' only, no real label | 2000 | 0 | 0.477 +- 0.102 | 0.486 +- 0.097 | 0.437 +- 0.132 |
+| unet: simulated set 'g1old_sprouts_dvc' only, no real label | 2000 | 0, 1 | 0.688 +- 0.030 [0.129] | 0.706 +- 0.029 [0.083] | 0.598 +- 0.033 [0.261] |
+| unet: simulated set 'g1old_units_dvc' only, no real label | 2000 | 0, 1 | 0.604 +- 0.016 [0.140] | 0.618 +- 0.018 [0.111] | 0.534 +- 0.005 [0.248] |
+| unet: simulated set 'g1s_units_dvc' only, no real label | 2000 | 0 | 0.702 +- 0.135 | 0.714 +- 0.096 | 0.641 +- 0.266 |
 | unet: simulated set 'pilot_units_export_dvc' only, no real label | 2000 | 0 | 0.213 +- 0.149 | 0.223 +- 0.142 | 0.161 +- 0.187 |
 | unet: simulated set 'pilot_units_physics_dvc' only, no real label | 2000 | 0 | 0.444 +- 0.119 | 0.457 +- 0.114 | 0.379 +- 0.135 |
 | unet: simulated set 'r2_fitted_loss_dvc' only, no real label | 2000 | 0 | 0.620 +- 0.130 | 0.635 +- 0.093 | 0.548 +- 0.251 |
@@ -300,6 +369,12 @@ All scores on the whole development part:
 | filter: multi-scale vesselness | - | - | 0.367 +- 0.096 | 0.454 +- 0.158 | 0.357 +- 0.144 | 0.927 +- 0.067 | 0.593 +- 0.155 | 0.364 +- 0.137 | 0.331 +- 0.086 | 0.208 +- 0.061 | 0.272 +- 0.079 | 0.062 +- 0.026 | 0.021 +- 0.013 | 0.035 +- 0.012 | 30 images |
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0 | 0.190 +- 0.061 | 0.870 +- 0.055 | 0.108 +- 0.038 | 0.870 +- 0.085 | 0.866 +- 0.050 | 0.675 +- 0.073 | 0.133 +- 0.047 | 0.152 +- 0.052 | 0.165 +- 0.055 | 0.260 +- 0.036 | 0.247 +- 0.019 | 0.035 +- 0.012 | 30 images |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.168 +- 0.051 | 0.942 +- 0.046 | 0.093 +- 0.030 | 0.869 +- 0.092 | 0.900 +- 0.059 | 0.769 +- 0.064 | 0.106 +- 0.035 | 0.129 +- 0.041 | 0.141 +- 0.044 | 0.396 +- 0.051 | 0.423 +- 0.012 | 0.035 +- 0.012 | 30 images |
+| unet: simulated set 'g1_sprouts_dvc' only, no real label | 2000 | 0, 1 | 0.703 +- 0.019 [0.119] | 0.803 +- 0.004 [0.148] | 0.648 +- 0.025 [0.146] | 0.910 +- 0.000 [0.107] | 0.847 +- 0.004 [0.114] | 0.650 +- 0.002 [0.156] | 0.602 +- 0.021 [0.114] | 0.541 +- 0.016 [0.102] | 0.607 +- 0.017 [0.113] | 0.208 +- 0.002 [0.053] | 0.032 +- 0.001 [0.007] | 0.035 +- 0.000 [0.012] | 30 images |
+| unet: simulated set 'g1_units_dvc' only, no real label | 2000 | 0, 1 | 0.701 +- 0.046 [0.134] | 0.778 +- 0.048 [0.170] | 0.674 +- 0.123 [0.156] | 0.900 +- 0.012 [0.123] | 0.825 +- 0.025 [0.132] | 0.631 +- 0.043 [0.172] | 0.600 +- 0.054 [0.122] | 0.546 +- 0.014 [0.118] | 0.608 +- 0.040 [0.129] | 0.221 +- 0.029 [0.061] | 0.033 +- 0.008 [0.007] | 0.035 +- 0.000 [0.012] | 30 images |
+| unet: simulated set 'g1l_units_dvc' only, no real label | 2000 | 0 | 0.477 +- 0.102 | 0.797 +- 0.159 | 0.350 +- 0.096 | 0.899 +- 0.111 | 0.834 +- 0.119 | 0.659 +- 0.163 | 0.394 +- 0.092 | 0.398 +- 0.090 | 0.418 +- 0.092 | 0.239 +- 0.062 | 0.064 +- 0.013 | 0.035 +- 0.012 | 30 images |
+| unet: simulated set 'g1old_sprouts_dvc' only, no real label | 2000 | 0, 1 | 0.688 +- 0.030 [0.129] | 0.819 +- 0.014 [0.150] | 0.621 +- 0.058 [0.155] | 0.843 +- 0.007 [0.131] | 0.824 +- 0.005 [0.124] | 0.670 +- 0.010 [0.153] | 0.526 +- 0.024 [0.117] | 0.548 +- 0.019 [0.116] | 0.594 +- 0.029 [0.124] | 0.336 +- 0.007 [0.065] | 0.052 +- 0.004 [0.014] | 0.035 +- 0.000 [0.012] | 30 images |
+| unet: simulated set 'g1old_units_dvc' only, no real label | 2000 | 0, 1 | 0.604 +- 0.016 [0.140] | 0.767 +- 0.019 [0.180] | 0.521 +- 0.008 [0.154] | 0.851 +- 0.005 [0.142] | 0.796 +- 0.011 [0.144] | 0.613 +- 0.020 [0.172] | 0.466 +- 0.011 [0.117] | 0.486 +- 0.014 [0.121] | 0.520 +- 0.012 [0.131] | 0.315 +- 0.006 [0.076] | 0.056 +- 0.000 [0.013] | 0.035 +- 0.000 [0.012] | 30 images |
+| unet: simulated set 'g1s_units_dvc' only, no real label | 2000 | 0 | 0.702 +- 0.135 | 0.803 +- 0.156 | 0.647 +- 0.158 | 0.895 +- 0.104 | 0.840 +- 0.115 | 0.671 +- 0.159 | 0.584 +- 0.125 | 0.554 +- 0.118 | 0.615 +- 0.128 | 0.242 +- 0.063 | 0.037 +- 0.007 | 0.035 +- 0.012 | 30 images |
 | unet: simulated set 'pilot_units_export_dvc' only, no real label | 2000 | 0 | 0.213 +- 0.149 | 0.431 +- 0.338 | 0.153 +- 0.116 | 0.800 +- 0.275 | 0.495 +- 0.323 | 0.326 +- 0.275 | 0.164 +- 0.116 | 0.159 +- 0.115 | 0.172 +- 0.121 | 0.134 +- 0.121 | 0.071 +- 0.035 | 0.035 +- 0.012 | 30 images |
 | unet: simulated set 'pilot_units_physics_dvc' only, no real label | 2000 | 0 | 0.444 +- 0.119 | 0.742 +- 0.218 | 0.353 +- 0.139 | 0.839 +- 0.128 | 0.769 +- 0.174 | 0.544 +- 0.177 | 0.337 +- 0.115 | 0.344 +- 0.108 | 0.363 +- 0.108 | 0.304 +- 0.094 | 0.086 +- 0.041 | 0.035 +- 0.012 | 30 images |
 | unet: simulated set 'r2_fitted_loss_dvc' only, no real label | 2000 | 0 | 0.620 +- 0.130 | 0.826 +- 0.155 | 0.513 +- 0.140 | 0.847 +- 0.135 | 0.831 +- 0.131 | 0.680 +- 0.154 | 0.474 +- 0.116 | 0.501 +- 0.116 | 0.538 +- 0.122 | 0.332 +- 0.067 | 0.060 +- 0.011 | 0.035 +- 0.012 | 30 images |
@@ -313,6 +388,12 @@ Details of each row:
 - filter: multi-scale vesselness: parameters {'sigmas': [1.0], 'beta': 1.0, 'c_rel': 0.5}, cut 0.2, min size 40 px, from the record filter__rose1_dvc__vesselness; parameters searched on 10 images of the training part: optimistic there, clean on the validation part.
 - unet: NULL SET 'nullcurves' (no anatomy) only, no real label: 2000 steps on 270 simulated images, seed 0, label policy thin (simulated label fraction 0.288), threshold 0.5 from simulated validation images; device of the set is generic, of the test set optovue_rtvue_xr; slab of the set is svc, of the test set dvc.
 - unet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seed 0, label policy thin (simulated label fraction 0.382), threshold 0.5 from simulated validation images; slab of the set is inner_retina, of the test set dvc.
+- unet: simulated set 'g1_sprouts_dvc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy thin (simulated label fraction 0.049), thresholds 0.95, 0.95 from simulated validation images; per seed cl-F1@3 0.689, 0.716.
+- unet: simulated set 'g1_units_dvc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy thin (simulated label fraction 0.042), thresholds 0.85, 0.95 from simulated validation images; per seed cl-F1@3 0.669, 0.734.
+- unet: simulated set 'g1l_units_dvc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy thin (simulated label fraction 0.053), threshold 0.75 from simulated validation images.
+- unet: simulated set 'g1old_sprouts_dvc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy thin (simulated label fraction 0.076), thresholds 0.95, 0.95 from simulated validation images; per seed cl-F1@3 0.667, 0.709.
+- unet: simulated set 'g1old_units_dvc' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy thin (simulated label fraction 0.066), thresholds 0.95, 0.95 from simulated validation images; per seed cl-F1@3 0.615, 0.593.
+- unet: simulated set 'g1s_units_dvc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy thin (simulated label fraction 0.032), threshold 0.8 from simulated validation images.
 - unet: simulated set 'pilot_units_export_dvc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy thin (simulated label fraction 0.057), threshold 0.95 from simulated validation images.
 - unet: simulated set 'pilot_units_physics_dvc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy thin (simulated label fraction 0.057), threshold 0.7 from simulated validation images.
 - unet: simulated set 'r2_fitted_loss_dvc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy thin (simulated label fraction 0.068), threshold 0.95 from simulated validation images.
@@ -329,6 +410,24 @@ Differences on the same development images (a minus b, cl-F1@3; mean +- standard
 | unet, NULL SET 'nullcurves' (no anatomy) | best filter (multi-scale vesselness; optimistic on the training part) | -0.177 +- 0.074 (0 of 30) |
 | unet, simulated set 'kreitner' | NULL SET 'nullcurves' | -0.022 +- 0.021 (5 of 30) |
 | unet, simulated set 'kreitner' | best filter (multi-scale vesselness; optimistic on the training part) | -0.199 +- 0.072 (0 of 30) |
+| unet, simulated set 'g1_sprouts_dvc' | NULL SET 'nullcurves' | +0.513 +- 0.117 (30 of 30) |
+| unet, simulated set 'g1_sprouts_dvc' | earlier simulator | +0.535 +- 0.110 (30 of 30) |
+| unet, simulated set 'g1_sprouts_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.336 +- 0.117 (30 of 30) |
+| unet, simulated set 'g1_units_dvc' | NULL SET 'nullcurves' | +0.512 +- 0.136 (30 of 30) |
+| unet, simulated set 'g1_units_dvc' | earlier simulator | +0.534 +- 0.129 (30 of 30) |
+| unet, simulated set 'g1_units_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.335 +- 0.134 (30 of 30) |
+| unet, simulated set 'g1l_units_dvc' | NULL SET 'nullcurves' | +0.288 +- 0.108 (30 of 30) |
+| unet, simulated set 'g1l_units_dvc' | earlier simulator | +0.310 +- 0.096 (30 of 30) |
+| unet, simulated set 'g1l_units_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.111 +- 0.119 (23 of 30) |
+| unet, simulated set 'g1old_sprouts_dvc' | NULL SET 'nullcurves' | +0.498 +- 0.130 (30 of 30) |
+| unet, simulated set 'g1old_sprouts_dvc' | earlier simulator | +0.520 +- 0.123 (30 of 30) |
+| unet, simulated set 'g1old_sprouts_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.322 +- 0.126 (30 of 30) |
+| unet, simulated set 'g1old_units_dvc' | NULL SET 'nullcurves' | +0.415 +- 0.149 (30 of 30) |
+| unet, simulated set 'g1old_units_dvc' | earlier simulator | +0.437 +- 0.140 (30 of 30) |
+| unet, simulated set 'g1old_units_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.238 +- 0.148 (28 of 30) |
+| unet, simulated set 'g1s_units_dvc' | NULL SET 'nullcurves' | +0.512 +- 0.136 (30 of 30) |
+| unet, simulated set 'g1s_units_dvc' | earlier simulator | +0.534 +- 0.128 (30 of 30) |
+| unet, simulated set 'g1s_units_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | +0.335 +- 0.133 (30 of 30) |
 | unet, simulated set 'pilot_units_export_dvc' | NULL SET 'nullcurves' | +0.023 +- 0.178 (18 of 30) |
 | unet, simulated set 'pilot_units_export_dvc' | earlier simulator | +0.045 +- 0.164 (18 of 30) |
 | unet, simulated set 'pilot_units_export_dvc' | best filter (multi-scale vesselness; optimistic on the training part) | -0.154 +- 0.194 (7 of 30) |
@@ -359,6 +458,10 @@ Dice by part (the primary score of this set):
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0, 1, 2 | 0.611 +- 0.012 [0.060] | 0.612 +- 0.013 [0.060] | 0.600 +- 0.011 [0.068] |
 | frnet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.798 +- 0.026 | 0.798 +- 0.025 | 0.798 +- 0.033 |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1, 2 | 0.791 +- 0.002 [0.026] | 0.791 +- 0.002 [0.025] | 0.789 +- 0.002 [0.032] |
+| unet: simulated set 'g1_sprouts_inner' only, no real label | 2000 | 0, 1 | 0.845 +- 0.003 [0.023] | 0.846 +- 0.003 [0.022] | 0.838 +- 0.005 [0.031] |
+| unet: simulated set 'g1_units_inner' only, no real label | 2000 | 0, 1 | 0.839 +- 0.000 [0.023] | 0.839 +- 0.000 [0.022] | 0.833 +- 0.001 [0.031] |
+| unet: simulated set 'g1lumen_sprouts_inner' only, no real label | 2000 | 0, 1 | 0.879 +- 0.001 [0.019] | 0.880 +- 0.001 [0.018] | 0.876 +- 0.002 [0.025] |
+| unet: simulated set 'g1lumen_units_inner' only, no real label | 2000 | 0, 1 | 0.878 +- 0.001 [0.018] | 0.879 +- 0.001 [0.017] | 0.875 +- 0.002 [0.023] |
 | unet: simulated set 'kreitnerstroke' only, no real label | 2000 | 0 | 0.831 +- 0.020 | 0.832 +- 0.020 | 0.825 +- 0.017 |
 | unet: simulated set 'pilot_mesh_physics_svc' only, no real label | 2000 | 0 | 0.656 +- 0.041 | 0.657 +- 0.039 | 0.641 +- 0.071 |
 | unet: simulated set 'pilot_meshnotwigs_physics_svc' only, no real label | 2000 | 0 | 0.644 +- 0.041 | 0.644 +- 0.038 | 0.637 +- 0.066 |
@@ -391,6 +494,10 @@ All scores on the whole development part:
 | unet: NULL SET 'nullcurves' (no anatomy) only, no real label | 2000 | 0, 1, 2 | 0.611 +- 0.012 [0.060] | 0.610 +- 0.013 [0.071] | 0.657 +- 0.016 [0.069] | 0.912 +- 0.018 [0.048] | 0.518 +- 0.025 [0.077] | 0.621 +- 0.016 [0.070] | 0.033 +- 0.001 [0.005] | 0.065 +- 0.000 [0.009] | 150 images |
 | frnet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.798 +- 0.026 | 0.869 +- 0.028 | 0.912 +- 0.024 | 0.947 +- 0.036 | 0.881 +- 0.038 | 0.880 +- 0.027 | 0.079 +- 0.010 | 0.065 +- 0.009 | 150 images |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1, 2 | 0.791 +- 0.002 [0.026] | 0.870 +- 0.005 [0.027] | 0.912 +- 0.005 [0.023] | 0.934 +- 0.003 [0.039] | 0.893 +- 0.011 [0.036] | 0.879 +- 0.005 [0.027] | 0.082 +- 0.001 [0.010] | 0.065 +- 0.000 [0.009] | 150 images |
+| unet: simulated set 'g1_sprouts_inner' only, no real label | 2000 | 0, 1 | 0.845 +- 0.003 [0.023] | 0.845 +- 0.006 [0.032] | 0.882 +- 0.005 [0.028] | 0.989 +- 0.000 [0.017] | 0.798 +- 0.008 [0.046] | 0.848 +- 0.006 [0.033] | 0.059 +- 0.001 [0.007] | 0.065 +- 0.000 [0.009] | 150 images |
+| unet: simulated set 'g1_units_inner' only, no real label | 2000 | 0, 1 | 0.839 +- 0.000 [0.023] | 0.851 +- 0.004 [0.031] | 0.887 +- 0.004 [0.027] | 0.988 +- 0.000 [0.017] | 0.805 +- 0.006 [0.044] | 0.853 +- 0.004 [0.032] | 0.063 +- 0.001 [0.007] | 0.065 +- 0.000 [0.009] | 150 images |
+| unet: simulated set 'g1lumen_sprouts_inner' only, no real label | 2000 | 0, 1 | 0.879 +- 0.001 [0.019] | 0.904 +- 0.000 [0.024] | 0.936 +- 0.001 [0.021] | 0.973 +- 0.002 [0.022] | 0.903 +- 0.001 [0.033] | 0.913 +- 0.001 [0.023] | 0.067 +- 0.000 [0.007] | 0.065 +- 0.000 [0.009] | 150 images |
+| unet: simulated set 'g1lumen_units_inner' only, no real label | 2000 | 0, 1 | 0.878 +- 0.001 [0.018] | 0.896 +- 0.003 [0.025] | 0.927 +- 0.004 [0.022] | 0.986 +- 0.002 [0.014] | 0.876 +- 0.008 [0.037] | 0.904 +- 0.003 [0.024] | 0.063 +- 0.001 [0.007] | 0.065 +- 0.000 [0.009] | 150 images |
 | unet: simulated set 'kreitnerstroke' only, no real label | 2000 | 0 | 0.831 +- 0.020 | 0.872 +- 0.026 | 0.911 +- 0.023 | 0.930 +- 0.038 | 0.894 +- 0.036 | 0.882 +- 0.025 | 0.060 +- 0.005 | 0.065 +- 0.009 | 150 images |
 | unet: simulated set 'pilot_mesh_physics_svc' only, no real label | 2000 | 0 | 0.656 +- 0.041 | 0.689 +- 0.054 | 0.735 +- 0.051 | 0.996 +- 0.009 | 0.585 +- 0.064 | 0.698 +- 0.054 | 0.033 +- 0.004 | 0.065 +- 0.009 | 150 images |
 | unet: simulated set 'pilot_meshnotwigs_physics_svc' only, no real label | 2000 | 0 | 0.644 +- 0.041 | 0.676 +- 0.054 | 0.724 +- 0.051 | 0.994 +- 0.010 | 0.572 +- 0.063 | 0.685 +- 0.054 | 0.032 +- 0.004 | 0.065 +- 0.009 | 150 images |
@@ -419,6 +526,10 @@ Details of each row:
 - unet: NULL SET 'nullcurves' (no anatomy) only, no real label: 2000 steps on 270 simulated images, seeds 0, 1, 2, label policy large (simulated label fraction 0.067), thresholds 0.45, 0.45, 0.5 from simulated validation images; per seed Dice 0.615, 0.598, 0.622; device of the set is generic, of the test set optovue_rtvue_xr; slab of the set is svc, of the test set inner_retina.
 - frnet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seed 0, label policy large (simulated label fraction 0.091), threshold 0.55 from simulated validation images.
 - unet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seeds 0, 1, 2, label policy large (simulated label fraction 0.091), thresholds 0.55, 0.55, 0.55 from simulated validation images; per seed Dice 0.788, 0.791, 0.793.
+- unet: simulated set 'g1_sprouts_inner' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy large (simulated label fraction 0.060), thresholds 0.35, 0.25 from simulated validation images; per seed Dice 0.843, 0.848.
+- unet: simulated set 'g1_units_inner' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy large (simulated label fraction 0.061), thresholds 0.15, 0.15 from simulated validation images; per seed Dice 0.839, 0.838.
+- unet: simulated set 'g1lumen_sprouts_inner' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy large (simulated label fraction 0.085), thresholds 0.5, 0.5 from simulated validation images; per seed Dice 0.878, 0.880.
+- unet: simulated set 'g1lumen_units_inner' only, no real label: 2000 steps on 87 simulated images, seeds 0, 1, label policy large (simulated label fraction 0.083), thresholds 0.5, 0.5 from simulated validation images; per seed Dice 0.878, 0.879.
 - unet: simulated set 'kreitnerstroke' only, no real label: 2000 steps on 450 simulated images, seed 0, label policy large (simulated label fraction 0.067), threshold 0.5 from simulated validation images.
 - unet: simulated set 'pilot_mesh_physics_svc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy large (simulated label fraction 0.057), threshold 0.5 from simulated validation images; slab of the set is svc, of the test set inner_retina.
 - unet: simulated set 'pilot_meshnotwigs_physics_svc' only, no real label: 2000 steps on 116 simulated images, seed 0, label policy large (simulated label fraction 0.057), threshold 0.5 from simulated validation images; slab of the set is svc, of the test set inner_retina.
@@ -451,6 +562,18 @@ Differences on the same development images (a minus b, Dice; mean +- standard de
 | frnet, simulated set 'kreitner' | best filter (adaptive threshold; optimistic on the training part) | -0.014 +- 0.026 (41 of 150) |
 | unet, simulated set 'kreitner' | NULL SET 'nullcurves' | +0.179 +- 0.055 (150 of 150) |
 | unet, simulated set 'kreitner' | best filter (adaptive threshold; optimistic on the training part) | -0.021 +- 0.025 (24 of 150) |
+| unet, simulated set 'g1_sprouts_inner' | NULL SET 'nullcurves' | +0.234 +- 0.047 (150 of 150) |
+| unet, simulated set 'g1_sprouts_inner' | earlier simulator | +0.054 +- 0.022 (148 of 150) |
+| unet, simulated set 'g1_sprouts_inner' | best filter (adaptive threshold; optimistic on the training part) | +0.033 +- 0.017 (149 of 150) |
+| unet, simulated set 'g1_units_inner' | NULL SET 'nullcurves' | +0.227 +- 0.047 (150 of 150) |
+| unet, simulated set 'g1_units_inner' | earlier simulator | +0.048 +- 0.018 (149 of 150) |
+| unet, simulated set 'g1_units_inner' | best filter (adaptive threshold; optimistic on the training part) | +0.027 +- 0.019 (138 of 150) |
+| unet, simulated set 'g1lumen_sprouts_inner' | NULL SET 'nullcurves' | +0.268 +- 0.051 (150 of 150) |
+| unet, simulated set 'g1lumen_sprouts_inner' | earlier simulator | +0.089 +- 0.014 (150 of 150) |
+| unet, simulated set 'g1lumen_sprouts_inner' | best filter (adaptive threshold; optimistic on the training part) | +0.067 +- 0.018 (150 of 150) |
+| unet, simulated set 'g1lumen_units_inner' | NULL SET 'nullcurves' | +0.267 +- 0.051 (150 of 150) |
+| unet, simulated set 'g1lumen_units_inner' | earlier simulator | +0.088 +- 0.018 (150 of 150) |
+| unet, simulated set 'g1lumen_units_inner' | best filter (adaptive threshold; optimistic on the training part) | +0.066 +- 0.019 (150 of 150) |
 | unet, simulated set 'kreitnerstroke' | NULL SET 'nullcurves' | +0.220 +- 0.056 (150 of 150) |
 | unet, simulated set 'kreitnerstroke' | earlier simulator | +0.041 +- 0.019 (148 of 150) |
 | unet, simulated set 'kreitnerstroke' | best filter (adaptive threshold; optimistic on the training part) | +0.019 +- 0.019 (125 of 150) |

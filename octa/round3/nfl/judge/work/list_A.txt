@@ -1,0 +1,52 @@
+0 nfl 6001 3.0 6001_fovea3
+0 nfl 6002 3.0 6002_fovea3
+0 nfl 6003 3.0 6003_fovea3
+0 nfl 6004 3.0 6004_fovea3
+0 nfl 6005 3.0 6005_fovea3
+0 nfl 6006 3.0 6006_fovea3
+0 nfl 6007 3.0 6007_fovea3
+0 nfl 6008 3.0 6008_fovea3
+4242 nfl 6001 3.0 6001_fovea3_h4242
+977 nfl 6003 3.0 6003_fovea3_h977
+625 nfl 6001 6.0 6001_fovea6
+18 nfl 6001 4.0 6001_m4 --centre 0.5 0.0
+25 nfl 6002 4.0 6002_m4 --centre 0.5 0.0
+32 nfl 6003 4.0 6003_m4 --centre 0.5 0.0
+39 nfl 6004 4.0 6004_m4 --centre 0.5 0.0
+46 nfl 6005 4.0 6005_m4 --centre 0.5 0.0
+53 nfl 6006 4.0 6006_m4 --centre 0.5 0.0
+60 nfl 6007 4.0 6007_m4 --centre 0.5 0.0
+67 nfl 6008 4.0 6008_m4 --centre 0.5 0.0
+74 nfl 6101 4.0 6101_m4 --centre 0.5 0.0
+81 nfl 6102 4.0 6102_m4 --centre 0.5 0.0
+88 nfl 6701 4.0 6701_m4 --centre 0.5 0.0
+95 nfl 6702 4.0 6702_m4 --centre 0.5 0.0
+102 nfl 6101 3.0 6101_fovea3
+109 nfl 6102 3.0 6102_fovea3
+116 nfl 6103 3.0 6103_fovea3
+123 nfl 6104 3.0 6104_fovea3
+130 nfl 6701 3.0 6701_fovea3
+137 nfl 6702 3.0 6702_fovea3
+144 nfl 6002 6.0 6002_fovea6
+151 nfl 6003 6.0 6003_fovea6
+158 nfl 6004 6.0 6004_fovea6
+165 nfl 6005 6.0 6005_fovea6
+172 nfl 6006 6.0 6006_fovea6
+179 nfl 6007 6.0 6007_fovea6
+186 nfl 6008 6.0 6008_fovea6
+193 nfl 6101 6.0 6101_fovea6
+200 nfl 6102 6.0 6102_fovea6
+207 nfl 6701 6.0 6701_fovea6
+214 nfl 6702 6.0 6702_fovea6
+221 nfl 6001 3.0 6001_odd3 --centre 0.137 -0.291
+228 nfl 6002 3.0 6002_odd3 --centre 0.137 -0.291
+235 nfl 6003 3.0 6003_odd3 --centre 0.137 -0.291
+242 nfl 6004 3.0 6004_odd3 --centre 0.137 -0.291
+249 nfl 6005 3.0 6005_odd3 --centre 0.137 -0.291
+256 nfl 6006 3.0 6006_odd3 --centre 0.137 -0.291
+263 nfl 6007 3.0 6007_odd3 --centre 0.137 -0.291
+270 nfl 6008 3.0 6008_odd3 --centre 0.137 -0.291
+277 nfl 6101 3.0 6101_odd3 --centre 0.137 -0.291
+284 nfl 6102 3.0 6102_odd3 --centre 0.137 -0.291
+291 nfl 6701 3.0 6701_odd3 --centre 0.137 -0.291
+298 nfl 6702 3.0 6702_odd3 --centre 0.137 -0.291

@@ -1,0 +1,1 @@
+| `tail_by_calibre_um` | 0 | 0 | 0 | 0 | 0 | 0 | new in version 3 (package C adds the field, package 6 the step): 0 is one weight for every vessel; above 0, the weight by calibre below, whose number no picture has fitted |

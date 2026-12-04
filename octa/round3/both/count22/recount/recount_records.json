@@ -1,0 +1,2638 @@
+{
+ "6930": {
+  "fovea_read_from_the_description": [
+   0.0,
+   0.0
+  ],
+  "states": {
+   "D": {
+    "seed": 6930,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "before",
+     "order": null,
+     "in_graph": null,
+     "revive": null
+    },
+    "wiring": {
+     "rule": null,
+     "reach_mm": 0.5,
+     "wide_reach_mm": null,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 0
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   },
+   "A": {
+    "seed": 6930,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "mended",
+     "order": "after",
+     "in_graph": null,
+     "revive": false
+    },
+    "wiring": {
+     "rule": "remove",
+     "reach_mm": 0.5,
+     "wide_reach_mm": 1.0,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 0
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   },
+   "G": {
+    "seed": 6930,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "mended",
+     "order": "first",
+     "in_graph": "may_go",
+     "revive": false
+    },
+    "wiring": {
+     "rule": "remove",
+     "reach_mm": 0.5,
+     "wide_reach_mm": 1.0,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 169365,
+      "mm": 1407.2787729677793,
+      "of_these_taken_out": {
+       "pieces": 224,
+       "mm": 1.8454319425906824,
+       "in_what_is_saved": {
+        "pieces": 224,
+        "mm": 1.8454319425906824
+       }
+      },
+      "of_the_bed_on_no_way_after_the_removal": {
+       "pieces": 0,
+       "mm": 0.0,
+       "widest_branch_mm": 0.0,
+       "in_what_is_saved": {
+        "pieces": 0,
+        "mm": 0.0
+       }
+      },
+      "of_the_other_beds_on_no_way_after_the_removal": {
+       "pieces": 0,
+       "mm": 0.0,
+       "widest_branch_mm": 0.0,
+       "in_what_is_saved": {
+        "pieces": 0,
+        "mm": 0.0
+       }
+      }
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   }
+  },
+  "bed": {
+   "D": {
+    "segments": 438572,
+    "nodes": 419298,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 141927,
+    "bed1_mm": 1497.9706017893955,
+    "bed1_mm_capillaries_only": 1173.5019045586573,
+    "bed1_mm_within_1mm": 112.98112931838288,
+    "bed1_mm_within_1_5mm": 261.386485062709,
+    "bed1_pieces_by_kind": {
+     "1": 15283,
+     "2": 15202,
+     "3": 111442
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.399991577898042
+   },
+   "A": {
+    "segments": 475366,
+    "nodes": 452413,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 140891,
+    "bed1_mm": 1487.1771464440315,
+    "bed1_mm_capillaries_only": 1162.6322384509053,
+    "bed1_mm_within_1mm": 112.23622749778036,
+    "bed1_mm_within_1_5mm": 260.54198570343493,
+    "bed1_pieces_by_kind": {
+     "1": 15283,
+     "2": 15210,
+     "3": 110398
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.399992367576651
+   },
+   "G": {
+    "segments": 478252,
+    "nodes": 455150,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 142176,
+    "bed1_mm": 1500.626402223837,
+    "bed1_mm_capillaries_only": 1176.5905287851424,
+    "bed1_mm_within_1mm": 112.77880882819673,
+    "bed1_mm_within_1_5mm": 261.2379764784463,
+    "bed1_pieces_by_kind": {
+     "1": 15283,
+     "2": 15166,
+     "3": 111727
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.3999978779111006
+   }
+  },
+  "G_not_A": {
+   "which": "G holds and A does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 1329,
+    "total_mm": 13.958290334237116,
+    "total_mm_in_the_plane": 12.951207037440124,
+    "within_1mm_mm": 0.5425813304163747,
+    "within_1_5mm_mm": 0.9455652980621374,
+    "within_1mm_mm_cut_at_the_circle": 0.5434939200328649,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9455652980621374,
+    "pieces_within_1mm": 52,
+    "nearest_point_mm": 0.8912123098873889,
+    "nearest_middle_mm": 0.8936207352358184,
+    "by_kind_pieces": {
+     "3": 1329
+    },
+    "by_role_pieces": {
+     "3": 1329
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 1329,
+    "total_mm": 13.958290334237116,
+    "total_mm_in_the_plane": 12.951207037440124,
+    "within_1mm_mm": 0.5425813304163747,
+    "within_1_5mm_mm": 0.9455652980621374,
+    "within_1mm_mm_cut_at_the_circle": 0.5434939200328649,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9455652980621374,
+    "pieces_within_1mm": 52,
+    "nearest_point_mm": 0.8912123098873889,
+    "nearest_middle_mm": 0.8936207352358184,
+    "by_kind_pieces": {
+     "3": 1329
+    },
+    "by_role_pieces": {
+     "3": 1329
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 1329,
+    "total_mm": 13.958290334237116,
+    "total_mm_in_the_plane": 12.951207037440124,
+    "within_1mm_mm": 0.5425813304163747,
+    "within_1_5mm_mm": 0.9455652980621374,
+    "within_1mm_mm_cut_at_the_circle": 0.5434939200328649,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9455652980621374,
+    "pieces_within_1mm": 52,
+    "nearest_point_mm": 0.8912123098873889,
+    "nearest_middle_mm": 0.8936207352358184,
+    "by_kind_pieces": {
+     "3": 1329
+    },
+    "by_role_pieces": {
+     "3": 1329
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 1329,
+    "total_mm": 13.958290334237116,
+    "total_mm_in_the_plane": 12.951207037440124,
+    "within_1mm_mm": 0.5425813304163747,
+    "within_1_5mm_mm": 0.9455652980621374,
+    "within_1mm_mm_cut_at_the_circle": 0.5434939200328649,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9455652980621374,
+    "pieces_within_1mm": 52,
+    "nearest_point_mm": 0.8912123098873889,
+    "nearest_middle_mm": 0.8936207352358184,
+    "by_kind_pieces": {
+     "3": 1329
+    },
+    "by_role_pieces": {
+     "3": 1329
+    }
+   },
+   "parts": 32,
+   "parts_with_a_piece_within_1mm": [
+    {
+     "mm": 0.36062942445143886,
+     "pieces": 33,
+     "x": -0.1508127163920466,
+     "y": -0.9306407468458043,
+     "nearest_point_mm": 0.8912123098873889,
+     "mm_within_1mm": 0.36062942445143886,
+     "mm_within_1_5mm": 0.36062942445143886,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.10523483662720338
+    },
+    {
+     "mm": 0.3897996661718939,
+     "pieces": 36,
+     "x": -1.0051268893907013,
+     "y": 0.0288402673752923,
+     "nearest_point_mm": 0.9283935791218164,
+     "mm_within_1mm": 0.18195190596493585,
+     "mm_within_1_5mm": 0.3897996661718939,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.16056138506450807
+    }
+   ],
+   "parts_whose_nearest_point_is_within_1mm": 2,
+   "nearest_parts": [
+    {
+     "mm": 0.36062942445143886,
+     "pieces": 33,
+     "x": -0.1508127163920466,
+     "y": -0.9306407468458043,
+     "nearest_point_mm": 0.8912123098873889,
+     "mm_within_1mm": 0.36062942445143886,
+     "mm_within_1_5mm": 0.36062942445143886,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.10523483662720338
+    },
+    {
+     "mm": 0.3897996661718939,
+     "pieces": 36,
+     "x": -1.0051268893907013,
+     "y": 0.0288402673752923,
+     "nearest_point_mm": 0.9283935791218164,
+     "mm_within_1mm": 0.18195190596493585,
+     "mm_within_1_5mm": 0.3897996661718939,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.16056138506450807
+    },
+    {
+     "mm": 0.1951362074388048,
+     "pieces": 21,
+     "x": 0.9969773297941499,
+     "y": 0.5892629025314177,
+     "nearest_point_mm": 1.1420368256412006,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.1951362074388048,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.10084668099202604
+    },
+    {
+     "mm": 1.1244106062271513,
+     "pieces": 111,
+     "x": -1.5125158313672526,
+     "y": 0.7864862269896019,
+     "nearest_point_mm": 1.6447493918528808,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.19747375676891943
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.008345581844186033,
+    "mm_farther_than_1um": 13.94994475239293,
+    "mm_farther_than_5um": 13.902754674094174,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.5425813304163747,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.9455652980621374,
+    "median_distance_um": 36.22006918470704,
+    "least_distance_um": 0.9908554430020983
+   }
+  },
+  "D_not_A": {
+   "which": "D holds and A does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 1044,
+    "total_mm": 10.869666107751863,
+    "total_mm_in_the_plane": 10.127444255293899,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 0.8444993592741186,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 0.8444993592741185,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "3": 1044
+    },
+    "by_role_pieces": {
+     "3": 1044
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 1044,
+    "total_mm": 10.869666107751863,
+    "total_mm_in_the_plane": 10.127444255293899,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 0.8444993592741186,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 0.8444993592741185,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "3": 1044
+    },
+    "by_role_pieces": {
+     "3": 1044
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 1044,
+    "total_mm": 10.869666107751863,
+    "total_mm_in_the_plane": 10.127444255293899,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 0.8444993592741186,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 0.8444993592741185,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "3": 1044
+    },
+    "by_role_pieces": {
+     "3": 1044
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 1044,
+    "total_mm": 10.869666107751863,
+    "total_mm_in_the_plane": 10.127444255293899,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 0.8444993592741186,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 0.8444993592741185,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "3": 1044
+    },
+    "by_role_pieces": {
+     "3": 1044
+    }
+   },
+   "parts": 23,
+   "parts_with_a_piece_within_1mm": [
+    {
+     "mm": 0.8324247537501727,
+     "pieces": 82,
+     "x": 0.3168816422629287,
+     "y": -0.8593768702931762,
+     "nearest_point_mm": 0.729052875601083,
+     "mm_within_1mm": 0.7449018206025233,
+     "mm_within_1_5mm": 0.8324247537501727,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.29222283401201826
+    }
+   ],
+   "parts_whose_nearest_point_is_within_1mm": 1,
+   "nearest_parts": [
+    {
+     "mm": 0.8324247537501727,
+     "pieces": 82,
+     "x": 0.3168816422629287,
+     "y": -0.8593768702931762,
+     "nearest_point_mm": 0.729052875601083,
+     "mm_within_1mm": 0.7449018206025233,
+     "mm_within_1_5mm": 0.8324247537501727,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.29222283401201826
+    },
+    {
+     "mm": 0.012074605523945951,
+     "pieces": 2,
+     "x": 1.0086445744470807,
+     "y": 0.5373922181862285,
+     "nearest_point_mm": 1.1420368256412006,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.012074605523945951,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.008761183581817615
+    },
+    {
+     "mm": 1.1244106062271513,
+     "pieces": 111,
+     "x": -1.5125158313672526,
+     "y": 0.7864862269896019,
+     "nearest_point_mm": 1.6447493918528808,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.19747375676891943
+    },
+    {
+     "mm": 0.742950428434428,
+     "pieces": 74,
+     "x": 1.3643236185594403,
+     "y": 1.1025677043031046,
+     "nearest_point_mm": 1.6719089510132152,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.22169413178740852
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.008345581844186033,
+    "mm_farther_than_1um": 10.861320525907676,
+    "mm_farther_than_5um": 10.83438297532671,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.7449018206025233,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.8444993592741186,
+    "median_distance_um": 37.248011786604664,
+    "least_distance_um": 0.9908554430020983
+   }
+  },
+  "A_not_G": {
+   "which": "A holds and G does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 44,
+    "total_mm": 0.5090345544316776,
+    "total_mm_in_the_plane": 0.41184655239698703,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.2495745230507506,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.24957452305075056,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.0652688825136685,
+    "nearest_middle_mm": 1.0674292007466846,
+    "by_kind_pieces": {
+     "2": 44
+    },
+    "by_role_pieces": {
+     "2": 44
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 44,
+    "total_mm": 0.5090345544316776,
+    "total_mm_in_the_plane": 0.41184655239698703,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.2495745230507506,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.24957452305075056,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.0652688825136685,
+    "nearest_middle_mm": 1.0674292007466846,
+    "by_kind_pieces": {
+     "2": 44
+    },
+    "by_role_pieces": {
+     "2": 44
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 44,
+    "total_mm": 0.5090345544316776,
+    "total_mm_in_the_plane": 0.41184655239698703,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.2495745230507506,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.24957452305075056,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.0652688825136685,
+    "nearest_middle_mm": 1.0674292007466846,
+    "by_kind_pieces": {
+     "2": 44
+    },
+    "by_role_pieces": {
+     "2": 44
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 0,
+    "total_mm": 0.0,
+    "total_mm_in_the_plane": 0.0,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": null,
+    "nearest_middle_mm": null,
+    "by_kind_pieces": {},
+    "by_role_pieces": {}
+   },
+   "parts": 9,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.057175428959855855,
+     "pieces": 5,
+     "x": -1.0755747400332867,
+     "y": 0.008290278839849695,
+     "nearest_point_mm": 1.0652688825136685,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.057175428959855855,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.03208351291197378
+    },
+    {
+     "mm": 0.05213824360705312,
+     "pieces": 5,
+     "x": -0.9763186950325192,
+     "y": 0.505276457190852,
+     "nearest_point_mm": 1.0830001433923861,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.05213824360705312,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.036176094672352443
+    },
+    {
+     "mm": 0.08827606816252319,
+     "pieces": 7,
+     "x": -0.7788145994878809,
+     "y": 1.0294864476613184,
+     "nearest_point_mm": 1.2764666648703369,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.08827606816252319,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07829149803862945
+    },
+    {
+     "mm": 0.051984782321318396,
+     "pieces": 4,
+     "x": 1.4804216096625982,
+     "y": 0.050189721022331414,
+     "nearest_point_mm": 1.480283051492035,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.051984782321318396,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.03394002984000102
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 0.5090345544316776,
+    "mm_farther_than_5um": 0.4605809752249227,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.2495745230507506,
+    "median_distance_um": 12.891095728366873,
+    "least_distance_um": 1.9558953060616118
+   }
+  },
+  "A_not_D": {
+   "which": "A holds and D does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 8,
+    "total_mm": 0.0762107623879911,
+    "total_mm_in_the_plane": 0.06106911900940571,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.7077977633011472,
+    "nearest_middle_mm": 1.710327703226455,
+    "by_kind_pieces": {
+     "2": 8
+    },
+    "by_role_pieces": {
+     "2": 8
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 8,
+    "total_mm": 0.0762107623879911,
+    "total_mm_in_the_plane": 0.06106911900940571,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.7077977633011472,
+    "nearest_middle_mm": 1.710327703226455,
+    "by_kind_pieces": {
+     "2": 8
+    },
+    "by_role_pieces": {
+     "2": 8
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 8,
+    "total_mm": 0.0762107623879911,
+    "total_mm_in_the_plane": 0.06106911900940571,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.7077977633011472,
+    "nearest_middle_mm": 1.710327703226455,
+    "by_kind_pieces": {
+     "2": 8
+    },
+    "by_role_pieces": {
+     "2": 8
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 0,
+    "total_mm": 0.0,
+    "total_mm_in_the_plane": 0.0,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": null,
+    "nearest_middle_mm": null,
+    "by_kind_pieces": {},
+    "by_role_pieces": {}
+   },
+   "parts": 2,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.051478171355980776,
+     "pieces": 5,
+     "x": -0.516922699825296,
+     "y": 1.6404023679203217,
+     "nearest_point_mm": 1.7077977633011472,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.0398941158667488
+    },
+    {
+     "mm": 0.024732591032010316,
+     "pieces": 3,
+     "x": 3.1206934658222876,
+     "y": 1.8964632907166123,
+     "nearest_point_mm": 3.644782553476164,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.021112560648617096
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 0.0762107623879911,
+    "mm_farther_than_5um": 0.06664747170916291,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "median_distance_um": 7.219939753789041,
+    "least_distance_um": 4.945832409169499
+   }
+  },
+  "D_not_G": {
+   "which": "D holds and G does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 164,
+    "total_mm": 1.747032660279751,
+    "total_mm_in_the_plane": 1.5525370881726595,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 1.0819992768009234,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 1.0819992768009232,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "2": 39,
+     "3": 125
+    },
+    "by_role_pieces": {
+     "2": 39,
+     "3": 125
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 164,
+    "total_mm": 1.747032660279751,
+    "total_mm_in_the_plane": 1.5525370881726595,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 1.0819992768009234,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 1.0819992768009232,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "2": 39,
+     "3": 125
+    },
+    "by_role_pieces": {
+     "2": 39,
+     "3": 125
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 164,
+    "total_mm": 1.747032660279751,
+    "total_mm_in_the_plane": 1.5525370881726595,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 1.0819992768009234,
+    "within_1mm_mm_cut_at_the_circle": 0.742931427822567,
+    "within_1_5mm_mm_cut_at_the_circle": 1.0819992768009232,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "2": 39,
+     "3": 125
+    },
+    "by_role_pieces": {
+     "2": 39,
+     "3": 125
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 125,
+    "total_mm": 1.2894762772040542,
+    "total_mm_in_the_plane": 1.1806435750643367,
+    "within_1mm_mm": 0.7449018206025233,
+    "within_1_5mm_mm": 0.8324247537501727,
+    "within_1mm_mm_cut_at_the_circle": 0.7429314278225672,
+    "within_1_5mm_mm_cut_at_the_circle": 0.8324247537501726,
+    "pieces_within_1mm": 75,
+    "nearest_point_mm": 0.729052875601083,
+    "nearest_middle_mm": 0.7309433015676483,
+    "by_kind_pieces": {
+     "3": 125
+    },
+    "by_role_pieces": {
+     "3": 125
+    }
+   },
+   "parts": 11,
+   "parts_with_a_piece_within_1mm": [
+    {
+     "mm": 0.8324247537501727,
+     "pieces": 82,
+     "x": 0.3168816422629287,
+     "y": -0.8593768702931762,
+     "nearest_point_mm": 0.729052875601083,
+     "mm_within_1mm": 0.7449018206025233,
+     "mm_within_1_5mm": 0.8324247537501727,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.29222283401201826
+    }
+   ],
+   "parts_whose_nearest_point_is_within_1mm": 1,
+   "nearest_parts": [
+    {
+     "mm": 0.8324247537501727,
+     "pieces": 82,
+     "x": 0.3168816422629287,
+     "y": -0.8593768702931762,
+     "nearest_point_mm": 0.729052875601083,
+     "mm_within_1mm": 0.7449018206025233,
+     "mm_within_1_5mm": 0.8324247537501727,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.29222283401201826
+    },
+    {
+     "mm": 0.057175428959855855,
+     "pieces": 5,
+     "x": -1.0755747400332867,
+     "y": 0.008290278839849695,
+     "nearest_point_mm": 1.0652688825136685,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.057175428959855855,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.03208351291197378
+    },
+    {
+     "mm": 0.05213824360705312,
+     "pieces": 5,
+     "x": -0.9763186950325192,
+     "y": 0.505276457190852,
+     "nearest_point_mm": 1.0830001433923861,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.05213824360705312,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.036176094672352443
+    },
+    {
+     "mm": 0.08827606816252319,
+     "pieces": 7,
+     "x": -0.7788145994878809,
+     "y": 1.0294864476613184,
+     "nearest_point_mm": 1.2764666648703369,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.08827606816252319,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07829149803862945
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 1.747032660279751,
+    "mm_farther_than_5um": 1.7081423717518245,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.7449018206025233,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 1.0819992768009234,
+    "median_distance_um": 38.210058261314245,
+    "least_distance_um": 1.9558953060616118
+   }
+  }
+ },
+ "6934": {
+  "fovea_read_from_the_description": [
+   0.0,
+   0.0
+  ],
+  "states": {
+   "D": {
+    "seed": 6934,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "before",
+     "order": null,
+     "in_graph": null,
+     "revive": null
+    },
+    "wiring": {
+     "rule": null,
+     "reach_mm": 0.5,
+     "wide_reach_mm": null,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 0
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 18,
+      "mm": 3.6205825636088713
+     }
+    }
+   },
+   "A": {
+    "seed": 6934,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "mended",
+     "order": "after",
+     "in_graph": null,
+     "revive": false
+    },
+    "wiring": {
+     "rule": "remove",
+     "reach_mm": 0.5,
+     "wide_reach_mm": 1.0,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 0
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   },
+   "G": {
+    "seed": 6934,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "mended",
+     "order": "first",
+     "in_graph": "may_go",
+     "revive": false
+    },
+    "wiring": {
+     "rule": "remove",
+     "reach_mm": 0.5,
+     "wide_reach_mm": 1.0,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 142129,
+      "mm": 1209.458014167865,
+      "of_these_taken_out": {
+       "pieces": 361,
+       "mm": 3.0798194330938355,
+       "in_what_is_saved": {
+        "pieces": 252,
+        "mm": 2.0923093575479075
+       }
+      },
+      "of_the_bed_on_no_way_after_the_removal": {
+       "pieces": 0,
+       "mm": 0.0,
+       "widest_branch_mm": 0.0,
+       "in_what_is_saved": {
+        "pieces": 0,
+        "mm": 0.0
+       }
+      },
+      "of_the_other_beds_on_no_way_after_the_removal": {
+       "pieces": 0,
+       "mm": 0.0,
+       "widest_branch_mm": 0.0,
+       "in_what_is_saved": {
+        "pieces": 0,
+        "mm": 0.0
+       }
+      }
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   }
+  },
+  "bed": {
+   "D": {
+    "segments": 464316,
+    "nodes": 441879,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 174752,
+    "bed1_mm": 1820.479658460122,
+    "bed1_mm_capillaries_only": 1497.5805478593159,
+    "bed1_mm_within_1mm": 119.28075089733898,
+    "bed1_mm_within_1_5mm": 307.9496209041837,
+    "bed1_pieces_by_kind": {
+     "1": 15193,
+     "2": 15263,
+     "3": 144296
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.3999978143934233
+   },
+   "A": {
+    "segments": 484881,
+    "nodes": 459529,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 173485,
+    "bed1_mm": 1807.1893881677197,
+    "bed1_mm_capillaries_only": 1484.331500698177,
+    "bed1_mm_within_1mm": 119.28075089733898,
+    "bed1_mm_within_1_5mm": 307.9496209041837,
+    "bed1_pieces_by_kind": {
+     "1": 15193,
+     "2": 15261,
+     "3": 143031
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.3999988780712256
+   },
+   "G": {
+    "segments": 487525,
+    "nodes": 462022,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 174934,
+    "bed1_mm": 1822.1247117988244,
+    "bed1_mm_capillaries_only": 1499.5593692289044,
+    "bed1_mm_within_1mm": 119.28075089733898,
+    "bed1_mm_within_1_5mm": 307.83913302388277,
+    "bed1_pieces_by_kind": {
+     "1": 15193,
+     "2": 15236,
+     "3": 144505
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.3999988780712256
+   }
+  },
+  "G_not_A": {
+   "which": "G holds and A does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 1480,
+    "total_mm": 15.300561318273356,
+    "total_mm_in_the_plane": 14.71473716332807,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.598343529642872,
+    "nearest_middle_mm": 1.5989784869463373,
+    "by_kind_pieces": {
+     "2": 6,
+     "3": 1474
+    },
+    "by_role_pieces": {
+     "2": 6,
+     "3": 1474
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 1480,
+    "total_mm": 15.300561318273356,
+    "total_mm_in_the_plane": 14.71473716332807,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.598343529642872,
+    "nearest_middle_mm": 1.5989784869463373,
+    "by_kind_pieces": {
+     "2": 6,
+     "3": 1474
+    },
+    "by_role_pieces": {
+     "2": 6,
+     "3": 1474
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 1480,
+    "total_mm": 15.300561318273356,
+    "total_mm_in_the_plane": 14.71473716332807,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.598343529642872,
+    "nearest_middle_mm": 1.5989784869463373,
+    "by_kind_pieces": {
+     "2": 6,
+     "3": 1474
+    },
+    "by_role_pieces": {
+     "2": 6,
+     "3": 1474
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 1474,
+    "total_mm": 15.22786853072753,
+    "total_mm_in_the_plane": 14.64848237221994,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.598343529642872,
+    "nearest_middle_mm": 1.5989784869463373,
+    "by_kind_pieces": {
+     "3": 1474
+    },
+    "by_role_pieces": {
+     "3": 1474
+    }
+   },
+   "parts": 36,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.4146535532088162,
+     "pieces": 40,
+     "x": -0.7654665198965864,
+     "y": -1.4417044554578893,
+     "nearest_point_mm": 1.598343529642872,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.15077590281726752
+    },
+    {
+     "mm": 0.17933330649836843,
+     "pieces": 24,
+     "x": 1.6034864212242244,
+     "y": -0.30698831149338396,
+     "nearest_point_mm": 1.6098495622890712,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.06780911755182759
+    },
+    {
+     "mm": 0.202247368694365,
+     "pieces": 20,
+     "x": 0.26060072263758244,
+     "y": 1.6539088956964187,
+     "nearest_point_mm": 1.645609703234099,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.06621457676204649
+    },
+    {
+     "mm": 0.41809487166976095,
+     "pieces": 41,
+     "x": 0.5083464487137241,
+     "y": 1.867428726854424,
+     "nearest_point_mm": 1.8964274608865102,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.16996063891278798
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 15.300561318273356,
+    "mm_farther_than_5um": 15.217438704184586,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "median_distance_um": 32.451982170509034,
+    "least_distance_um": 1.465004540037561
+   }
+  },
+  "D_not_A": {
+   "which": "D holds and A does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 1276,
+    "total_mm": 13.393045172118663,
+    "total_mm_in_the_plane": 12.757680190959002,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.8964274608865102,
+    "nearest_middle_mm": 1.8964964687946533,
+    "by_kind_pieces": {
+     "2": 11,
+     "3": 1265
+    },
+    "by_role_pieces": {
+     "2": 11,
+     "3": 1265
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 1276,
+    "total_mm": 13.393045172118663,
+    "total_mm_in_the_plane": 12.757680190959002,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.8964274608865102,
+    "nearest_middle_mm": 1.8964964687946533,
+    "by_kind_pieces": {
+     "2": 11,
+     "3": 1265
+    },
+    "by_role_pieces": {
+     "2": 11,
+     "3": 1265
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 1276,
+    "total_mm": 13.393045172118663,
+    "total_mm_in_the_plane": 12.757680190959002,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.8964274608865102,
+    "nearest_middle_mm": 1.8964964687946533,
+    "by_kind_pieces": {
+     "2": 11,
+     "3": 1265
+    },
+    "by_role_pieces": {
+     "2": 11,
+     "3": 1265
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 1265,
+    "total_mm": 13.249047161138849,
+    "total_mm_in_the_plane": 12.624114646427415,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.8964274608865102,
+    "nearest_middle_mm": 1.8964964687946533,
+    "by_kind_pieces": {
+     "3": 1265
+    },
+    "by_role_pieces": {
+     "3": 1265
+    }
+   },
+   "parts": 29,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.41809487166976095,
+     "pieces": 41,
+     "x": 0.5083464487137241,
+     "y": 1.867428726854424,
+     "nearest_point_mm": 1.8964274608865102,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.16996063891278798
+    },
+    {
+     "mm": 0.022702124246784507,
+     "pieces": 2,
+     "x": 0.4046839966747356,
+     "y": 1.9209245553995766,
+     "nearest_point_mm": 1.9542108655179966,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.019073435027817227
+    },
+    {
+     "mm": 1.6963976768996354,
+     "pieces": 155,
+     "x": 1.7857671613140969,
+     "y": -1.1051767066483813,
+     "nearest_point_mm": 1.972387812786211,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.2651375192468207
+    },
+    {
+     "mm": 1.1341810349169723,
+     "pieces": 109,
+     "x": -0.9442527929289014,
+     "y": -2.0117481103426624,
+     "nearest_point_mm": 2.0530343077833875,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.3233237343486089
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 13.393045172118663,
+    "mm_farther_than_5um": 13.35368149502944,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "median_distance_um": 33.976633581731576,
+    "least_distance_um": 2.633433990217823
+   }
+  },
+  "A_not_G": {
+   "which": "A holds and G does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 31,
+    "total_mm": 0.365237687168574,
+    "total_mm_in_the_plane": 0.31245759801905904,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.11048788030092216,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.11048788030092216,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.3108724921115984,
+    "nearest_middle_mm": 1.311890440378611,
+    "by_kind_pieces": {
+     "2": 31
+    },
+    "by_role_pieces": {
+     "2": 31
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 31,
+    "total_mm": 0.365237687168574,
+    "total_mm_in_the_plane": 0.31245759801905904,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.11048788030092216,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.11048788030092216,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.3108724921115984,
+    "nearest_middle_mm": 1.311890440378611,
+    "by_kind_pieces": {
+     "2": 31
+    },
+    "by_role_pieces": {
+     "2": 31
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 31,
+    "total_mm": 0.365237687168574,
+    "total_mm_in_the_plane": 0.31245759801905904,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.11048788030092216,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.11048788030092216,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.3108724921115984,
+    "nearest_middle_mm": 1.311890440378611,
+    "by_kind_pieces": {
+     "2": 31
+    },
+    "by_role_pieces": {
+     "2": 31
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 0,
+    "total_mm": 0.0,
+    "total_mm_in_the_plane": 0.0,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": null,
+    "nearest_middle_mm": null,
+    "by_kind_pieces": {},
+    "by_role_pieces": {}
+   },
+   "parts": 7,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.05343539359414183,
+     "pieces": 5,
+     "x": 0.1909745651257599,
+     "y": 1.303239869223824,
+     "nearest_point_mm": 1.3108724921115984,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.05343539359414183,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.041406686169437636
+    },
+    {
+     "mm": 0.05705248670678033,
+     "pieces": 5,
+     "x": 1.1618757044482229,
+     "y": 0.7993588629949425,
+     "nearest_point_mm": 1.4016647594158176,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.05705248670678033,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.03419861941684197
+    },
+    {
+     "mm": 0.05277463956339747,
+     "pieces": 4,
+     "x": 1.2746903989831735,
+     "y": -1.2619749433588594,
+     "nearest_point_mm": 1.7771975794808108,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.04294508188363774
+    },
+    {
+     "mm": 0.06723335345465514,
+     "pieces": 5,
+     "x": 1.845695787741995,
+     "y": 0.732870253410227,
+     "nearest_point_mm": 1.973603966514313,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.06427896291784585
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 0.365237687168574,
+    "mm_farther_than_5um": 0.35689034710614775,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.11048788030092216,
+    "median_distance_um": 14.42649924782603,
+    "least_distance_um": 3.721190105285151
+   }
+  },
+  "A_not_D": {
+   "which": "A holds and D does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 9,
+    "total_mm": 0.1027748797162595,
+    "total_mm_in_the_plane": 0.095569415208487,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 2.6144001319314962,
+    "nearest_middle_mm": 2.620498244988292,
+    "by_kind_pieces": {
+     "2": 9
+    },
+    "by_role_pieces": {
+     "2": 9
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 9,
+    "total_mm": 0.1027748797162595,
+    "total_mm_in_the_plane": 0.095569415208487,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 2.6144001319314962,
+    "nearest_middle_mm": 2.620498244988292,
+    "by_kind_pieces": {
+     "2": 9
+    },
+    "by_role_pieces": {
+     "2": 9
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 9,
+    "total_mm": 0.1027748797162595,
+    "total_mm_in_the_plane": 0.095569415208487,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 2.6144001319314962,
+    "nearest_middle_mm": 2.620498244988292,
+    "by_kind_pieces": {
+     "2": 9
+    },
+    "by_role_pieces": {
+     "2": 9
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 0,
+    "total_mm": 0.0,
+    "total_mm_in_the_plane": 0.0,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": null,
+    "nearest_middle_mm": null,
+    "by_kind_pieces": {},
+    "by_role_pieces": {}
+   },
+   "parts": 2,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.07780882152305045,
+     "pieces": 6,
+     "x": -0.6094523886169726,
+     "y": 2.580274882902529,
+     "nearest_point_mm": 2.6144001319314962,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07649332764519627
+    },
+    {
+     "mm": 0.024966058193209045,
+     "pieces": 3,
+     "x": 2.6238770588650895,
+     "y": 1.2637374364013032,
+     "nearest_point_mm": 2.9110525800250584,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.017719066909436712
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 0.1027748797162595,
+    "mm_farther_than_5um": 0.09442753965383327,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "median_distance_um": 15.504906373188495,
+    "least_distance_um": 3.721190105285151
+   }
+  },
+  "D_not_G": {
+   "which": "D holds and G does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 226,
+    "total_mm": 2.44198803251418,
+    "total_mm_in_the_plane": 2.139788730343837,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.11048788030092216,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.11048788030092216,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.3108724921115984,
+    "nearest_middle_mm": 1.311890440378611,
+    "by_kind_pieces": {
+     "2": 27,
+     "3": 199
+    },
+    "by_role_pieces": {
+     "2": 27,
+     "3": 199
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 226,
+    "total_mm": 2.44198803251418,
+    "total_mm_in_the_plane": 2.139788730343837,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.11048788030092216,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.11048788030092216,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.3108724921115984,
+    "nearest_middle_mm": 1.311890440378611,
+    "by_kind_pieces": {
+     "2": 27,
+     "3": 199
+    },
+    "by_role_pieces": {
+     "2": 27,
+     "3": 199
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 226,
+    "total_mm": 2.44198803251418,
+    "total_mm_in_the_plane": 2.139788730343837,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.11048788030092216,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.11048788030092216,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.3108724921115984,
+    "nearest_middle_mm": 1.311890440378611,
+    "by_kind_pieces": {
+     "2": 27,
+     "3": 199
+    },
+    "by_role_pieces": {
+     "2": 27,
+     "3": 199
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 199,
+    "total_mm": 2.1082200016278776,
+    "total_mm_in_the_plane": 1.85558979410981,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.972387812786211,
+    "nearest_middle_mm": 1.9759322310446306,
+    "by_kind_pieces": {
+     "3": 199
+    },
+    "by_role_pieces": {
+     "3": 199
+    }
+   },
+   "parts": 10,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.05343539359414183,
+     "pieces": 5,
+     "x": 0.1909745651257599,
+     "y": 1.303239869223824,
+     "nearest_point_mm": 1.3108724921115984,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.05343539359414183,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.041406686169437636
+    },
+    {
+     "mm": 0.05705248670678033,
+     "pieces": 5,
+     "x": 1.1618757044482229,
+     "y": 0.7993588629949425,
+     "nearest_point_mm": 1.4016647594158176,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.05705248670678033,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.03419861941684197
+    },
+    {
+     "mm": 0.05277463956339747,
+     "pieces": 4,
+     "x": 1.2746903989831735,
+     "y": -1.2619749433588594,
+     "nearest_point_mm": 1.7771975794808108,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.04294508188363774
+    },
+    {
+     "mm": 1.6963976768996354,
+     "pieces": 155,
+     "x": 1.7857671613140969,
+     "y": -1.1051767066483813,
+     "nearest_point_mm": 1.972387812786211,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.2651375192468207
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 2.44198803251418,
+    "mm_farther_than_5um": 2.44198803251418,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.11048788030092216,
+    "median_distance_um": 39.898231545702366,
+    "least_distance_um": 6.47838156595788
+   }
+  }
+ },
+ "6935": {
+  "fovea_read_from_the_description": [
+   0.0,
+   0.0
+  ],
+  "states": {
+   "D": {
+    "seed": 6935,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "before",
+     "order": null,
+     "in_graph": null,
+     "revive": null
+    },
+    "wiring": {
+     "rule": null,
+     "reach_mm": 0.5,
+     "wide_reach_mm": null,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 0
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 48,
+      "mm": 0.47421745580482916,
+      "by_bed": {
+       "1": 0.26,
+       "2": 0.2142,
+       "4": 0.0
+      }
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 10,
+      "mm": 2.4168369006992405
+     }
+    }
+   },
+   "A": {
+    "seed": 6935,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "mended",
+     "order": "after",
+     "in_graph": null,
+     "revive": false
+    },
+    "wiring": {
+     "rule": "remove",
+     "reach_mm": 0.5,
+     "wide_reach_mm": 1.0,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 0
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   },
+   "G": {
+    "seed": 6935,
+    "field": {
+     "centre": [
+      0.0,
+      0.0
+     ],
+     "side": 6.0,
+     "margin": 0.4
+    },
+    "fovea": [
+     0.0,
+     0.0
+    ],
+    "bed0": {
+     "bed0": "mended",
+     "order": "first",
+     "in_graph": "may_go",
+     "revive": false
+    },
+    "wiring": {
+     "rule": "remove",
+     "reach_mm": 0.5,
+     "wide_reach_mm": 1.0,
+     "bed0_in_the_graph": {
+      "pieces_of_the_mended_bed": 121773,
+      "mm": 1044.8055900769343,
+      "of_these_taken_out": {
+       "pieces": 697,
+       "mm": 6.099413488860228,
+       "in_what_is_saved": {
+        "pieces": 611,
+        "mm": 5.2825975455912495
+       }
+      },
+      "of_the_bed_on_no_way_after_the_removal": {
+       "pieces": 0,
+       "mm": 0.0,
+       "widest_branch_mm": 0.0,
+       "in_what_is_saved": {
+        "pieces": 0,
+        "mm": 0.0
+       }
+      },
+      "of_the_other_beds_on_no_way_after_the_removal": {
+       "pieces": 0,
+       "mm": 0.0,
+       "widest_branch_mm": 0.0,
+       "in_what_is_saved": {
+        "pieces": 0,
+        "mm": 0.0
+       }
+      }
+     },
+     "left_standing_on_no_way_in_what_is_saved": {
+      "pieces": 0,
+      "mm": 0.0,
+      "by_bed": {}
+     },
+     "left_standing_on_no_way_in_the_built_box": {
+      "vessels": 0,
+      "mm": 0.0
+     }
+    }
+   }
+  },
+  "bed": {
+   "D": {
+    "segments": 400244,
+    "nodes": 382898,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 124636,
+    "bed1_mm": 1315.4300391248566,
+    "bed1_mm_capillaries_only": 987.7691091979013,
+    "bed1_mm_within_1mm": 91.09816776249399,
+    "bed1_mm_within_1_5mm": 226.66632838687278,
+    "bed1_pieces_by_kind": {
+     "1": 15257,
+     "2": 15522,
+     "3": 93857
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.399997343618139
+   },
+   "A": {
+    "segments": 420252,
+    "nodes": 400397,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 123786,
+    "bed1_mm": 1306.3758452490665,
+    "bed1_mm_capillaries_only": 978.4988218341925,
+    "bed1_mm_within_1mm": 90.33681718557747,
+    "bed1_mm_within_1_5mm": 225.90497780995628,
+    "bed1_pieces_by_kind": {
+     "1": 15257,
+     "2": 15540,
+     "3": 92989
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.399997343618139
+   },
+   "G": {
+    "segments": 421523,
+    "nodes": 401603,
+    "all_coordinates_finite": true,
+    "bed1_pieces": 124217,
+    "bed1_mm": 1310.8365246726069,
+    "bed1_mm_capillaries_only": 983.6839231823743,
+    "bed1_mm_within_1mm": 90.33681718557747,
+    "bed1_mm_within_1_5mm": 225.66875759319453,
+    "bed1_pieces_by_kind": {
+     "1": 15257,
+     "2": 15479,
+     "3": 93481
+    },
+    "bed1_pieces_with_the_ends_of_another_piece": 0,
+    "bed1_pieces_of_no_length": 0,
+    "largest_distance_of_a_middle_from_the_field_centre_along_an_axis_mm": 3.399997343618139
+   }
+  },
+  "G_not_A": {
+   "which": "G holds and A does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 492,
+    "total_mm": 5.185101348181746,
+    "total_mm_in_the_plane": 4.7961974389697275,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.740052259809456,
+    "nearest_middle_mm": 1.7421786089755416,
+    "by_kind_pieces": {
+     "3": 492
+    },
+    "by_role_pieces": {
+     "3": 492
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 492,
+    "total_mm": 5.185101348181746,
+    "total_mm_in_the_plane": 4.7961974389697275,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.740052259809456,
+    "nearest_middle_mm": 1.7421786089755416,
+    "by_kind_pieces": {
+     "3": 492
+    },
+    "by_role_pieces": {
+     "3": 492
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 492,
+    "total_mm": 5.185101348181746,
+    "total_mm_in_the_plane": 4.7961974389697275,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.740052259809456,
+    "nearest_middle_mm": 1.7421786089755416,
+    "by_kind_pieces": {
+     "3": 492
+    },
+    "by_role_pieces": {
+     "3": 492
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 492,
+    "total_mm": 5.185101348181746,
+    "total_mm_in_the_plane": 4.7961974389697275,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.740052259809456,
+    "nearest_middle_mm": 1.7421786089755416,
+    "by_kind_pieces": {
+     "3": 492
+    },
+    "by_role_pieces": {
+     "3": 492
+    }
+   },
+   "parts": 17,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.2143913990786707,
+     "pieces": 21,
+     "x": -0.9330234642459826,
+     "y": -1.5034801231366108,
+     "nearest_point_mm": 1.740052259809456,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.08690291195910378
+    },
+    {
+     "mm": 0.24182543293287626,
+     "pieces": 25,
+     "x": 1.1026352846793155,
+     "y": 1.761550784297313,
+     "nearest_point_mm": 2.0521172174458058,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.10833179878769934
+    },
+    {
+     "mm": 0.0862224942423441,
+     "pieces": 9,
+     "x": 1.5636857269379791,
+     "y": 1.6069343083577168,
+     "nearest_point_mm": 2.2311646378100725,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.024336833492293392
+    },
+    {
+     "mm": 0.2482336675868599,
+     "pieces": 23,
+     "x": 0.4496879673949631,
+     "y": 2.338340952962312,
+     "nearest_point_mm": 2.366010472440384,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.11963120315377666
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 5.185101348181746,
+    "mm_farther_than_5um": 5.160916954502245,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "median_distance_um": 32.83702232463664,
+    "least_distance_um": 1.6819559352365212
+   }
+  },
+  "D_not_A": {
+   "which": "D holds and A does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 872,
+    "total_mm": 9.320942187381704,
+    "total_mm_in_the_plane": 8.991803831965148,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.761350576916514,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.761350576916514,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "2": 4,
+     "3": 868
+    },
+    "by_role_pieces": {
+     "2": 4,
+     "3": 868
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 872,
+    "total_mm": 9.320942187381704,
+    "total_mm_in_the_plane": 8.991803831965148,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.761350576916514,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.761350576916514,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "2": 4,
+     "3": 868
+    },
+    "by_role_pieces": {
+     "2": 4,
+     "3": 868
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 872,
+    "total_mm": 9.320942187381704,
+    "total_mm_in_the_plane": 8.991803831965148,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.761350576916514,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.761350576916514,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "2": 4,
+     "3": 868
+    },
+    "by_role_pieces": {
+     "2": 4,
+     "3": 868
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 868,
+    "total_mm": 9.270287363708857,
+    "total_mm_in_the_plane": 8.942589652284115,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.761350576916514,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.761350576916514,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "3": 868
+    },
+    "by_role_pieces": {
+     "3": 868
+    }
+   },
+   "parts": 14,
+   "parts_with_a_piece_within_1mm": [
+    {
+     "mm": 0.761350576916514,
+     "pieces": 73,
+     "x": 0.31801128355142555,
+     "y": 0.8418537263442465,
+     "nearest_point_mm": 0.8228308029046706,
+     "mm_within_1mm": 0.761350576916514,
+     "mm_within_1_5mm": 0.761350576916514,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.20257696444814566
+    }
+   ],
+   "parts_whose_nearest_point_is_within_1mm": 1,
+   "nearest_parts": [
+    {
+     "mm": 0.761350576916514,
+     "pieces": 73,
+     "x": 0.31801128355142555,
+     "y": 0.8418537263442465,
+     "nearest_point_mm": 0.8228308029046706,
+     "mm_within_1mm": 0.761350576916514,
+     "mm_within_1_5mm": 0.761350576916514,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.20257696444814566
+    },
+    {
+     "mm": 0.3020632908102512,
+     "pieces": 27,
+     "x": 0.899125684861225,
+     "y": 1.4885611912353207,
+     "nearest_point_mm": 1.686448532626088,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.11546547530274036
+    },
+    {
+     "mm": 0.3495229085164462,
+     "pieces": 34,
+     "x": 0.6590624023230459,
+     "y": 1.7703435723523115,
+     "nearest_point_mm": 1.7966641097705398,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.16063128901734194
+    },
+    {
+     "mm": 0.24182543293287626,
+     "pieces": 25,
+     "x": 1.1026352846793155,
+     "y": 1.761550784297313,
+     "nearest_point_mm": 2.0521172174458058,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.10833179878769934
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 9.320942187381704,
+    "mm_farther_than_5um": 9.287952767015831,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.761350576916514,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.761350576916514,
+    "median_distance_um": 36.41443101812687,
+    "least_distance_um": 1.6819559352365212
+   }
+  },
+  "A_not_G": {
+   "which": "A holds and G does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 61,
+    "total_mm": 0.724421924641483,
+    "total_mm_in_the_plane": 0.6890365286955514,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.23622021676175703,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.23622021676175703,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.2273899417597078,
+    "nearest_middle_mm": 1.2327214213053146,
+    "by_kind_pieces": {
+     "2": 61
+    },
+    "by_role_pieces": {
+     "2": 61
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 61,
+    "total_mm": 0.724421924641483,
+    "total_mm_in_the_plane": 0.6890365286955514,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.23622021676175703,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.23622021676175703,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.2273899417597078,
+    "nearest_middle_mm": 1.2327214213053146,
+    "by_kind_pieces": {
+     "2": 61
+    },
+    "by_role_pieces": {
+     "2": 61
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 61,
+    "total_mm": 0.724421924641483,
+    "total_mm_in_the_plane": 0.6890365286955514,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.23622021676175703,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.23622021676175703,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.2273899417597078,
+    "nearest_middle_mm": 1.2327214213053146,
+    "by_kind_pieces": {
+     "2": 61
+    },
+    "by_role_pieces": {
+     "2": 61
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 0,
+    "total_mm": 0.0,
+    "total_mm_in_the_plane": 0.0,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": null,
+    "nearest_middle_mm": null,
+    "by_kind_pieces": {},
+    "by_role_pieces": {}
+   },
+   "parts": 11,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.08700109350255218,
+     "pieces": 7,
+     "x": 1.2272825957651754,
+     "y": 0.287045912560295,
+     "nearest_point_mm": 1.2273899417597078,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.08700109350255218,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07554898541991198
+    },
+    {
+     "mm": 0.06501673606755061,
+     "pieces": 6,
+     "x": -0.10552073778437727,
+     "y": -1.2992874740533698,
+     "nearest_point_mm": 1.274438201380931,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.06501673606755061,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.05890737546788756
+    },
+    {
+     "mm": 0.08420238719165427,
+     "pieces": 7,
+     "x": 1.3194090384899226,
+     "y": 0.6174122455676093,
+     "nearest_point_mm": 1.417603774164907,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.08420238719165427,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07994740257688865
+    },
+    {
+     "mm": 0.08399773144282428,
+     "pieces": 7,
+     "x": 0.7346472207347069,
+     "y": 1.359100248064765,
+     "nearest_point_mm": 1.5409401497954973,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07911206405767453
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 0.724421924641483,
+    "mm_farther_than_5um": 0.70007760449322,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.23622021676175703,
+    "median_distance_um": 14.802010024606508,
+    "least_distance_um": 4.572360600786651
+   }
+  },
+  "A_not_D": {
+   "which": "A holds and D does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 22,
+    "total_mm": 0.2667483115915874,
+    "total_mm_in_the_plane": 0.24926457056759302,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.9012454120132671,
+    "nearest_middle_mm": 1.9013708900013802,
+    "by_kind_pieces": {
+     "2": 22
+    },
+    "by_role_pieces": {
+     "2": 22
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 22,
+    "total_mm": 0.2667483115915874,
+    "total_mm_in_the_plane": 0.24926457056759302,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.9012454120132671,
+    "nearest_middle_mm": 1.9013708900013802,
+    "by_kind_pieces": {
+     "2": 22
+    },
+    "by_role_pieces": {
+     "2": 22
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 22,
+    "total_mm": 0.2667483115915874,
+    "total_mm_in_the_plane": 0.24926457056759302,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": 1.9012454120132671,
+    "nearest_middle_mm": 1.9013708900013802,
+    "by_kind_pieces": {
+     "2": 22
+    },
+    "by_role_pieces": {
+     "2": 22
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 0,
+    "total_mm": 0.0,
+    "total_mm_in_the_plane": 0.0,
+    "within_1mm_mm": 0.0,
+    "within_1_5mm_mm": 0.0,
+    "within_1mm_mm_cut_at_the_circle": 0.0,
+    "within_1_5mm_mm_cut_at_the_circle": 0.0,
+    "pieces_within_1mm": 0,
+    "nearest_point_mm": null,
+    "nearest_middle_mm": null,
+    "by_kind_pieces": {},
+    "by_role_pieces": {}
+   },
+   "parts": 4,
+   "parts_with_a_piece_within_1mm": [],
+   "parts_whose_nearest_point_is_within_1mm": 0,
+   "nearest_parts": [
+    {
+     "mm": 0.03793730188387098,
+     "pieces": 4,
+     "x": 1.0215553683630654,
+     "y": 1.6046521136452598,
+     "nearest_point_mm": 1.9012454120132671,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.023892910902274554
+    },
+    {
+     "mm": 0.07552854745604626,
+     "pieces": 6,
+     "x": -1.0213874180240794,
+     "y": 1.902763134172729,
+     "nearest_point_mm": 2.1270061614506393,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07248847850060318
+    },
+    {
+     "mm": 0.07773768812313403,
+     "pieces": 6,
+     "x": 1.430688081506689,
+     "y": 1.7705267902802064,
+     "nearest_point_mm": 2.2630726843351865,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07440284832611982
+    },
+    {
+     "mm": 0.07554477412853614,
+     "pieces": 6,
+     "x": 1.1846765380456443,
+     "y": -2.8753498441373724,
+     "nearest_point_mm": 3.0945571176820312,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.0,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07241353321344496
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 0.2667483115915874,
+    "mm_farther_than_5um": 0.2667483115915874,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.0,
+    "median_distance_um": 17.339427973192997,
+    "least_distance_um": 5.962099090843334
+   }
+  },
+  "D_not_G": {
+   "which": "D holds and G does not",
+   "main (bed 1, no partner among all pieces, ends x y depth)": {
+    "pieces": 604,
+    "total_mm": 6.530883706438671,
+    "total_mm_in_the_plane": 6.329342762028693,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.9975707936782711,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9975707936782711,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "2": 49,
+     "3": 555
+    },
+    "by_role_pieces": {
+     "2": 49,
+     "3": 555
+    }
+   },
+   "variant: partner must be of bed 1": {
+    "pieces": 604,
+    "total_mm": 6.530883706438671,
+    "total_mm_in_the_plane": 6.329342762028693,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.9975707936782711,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9975707936782711,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "2": 49,
+     "3": 555
+    },
+    "by_role_pieces": {
+     "2": 49,
+     "3": 555
+    }
+   },
+   "variant: ends matched in x and y only": {
+    "pieces": 604,
+    "total_mm": 6.530883706438671,
+    "total_mm_in_the_plane": 6.329342762028693,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.9975707936782711,
+    "within_1mm_mm_cut_at_the_circle": 0.761350576916514,
+    "within_1_5mm_mm_cut_at_the_circle": 0.9975707936782711,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "2": 49,
+     "3": 555
+    },
+    "by_role_pieces": {
+     "2": 49,
+     "3": 555
+    }
+   },
+   "variant: capillaries of bed 1 only (kind 3)": {
+    "pieces": 555,
+    "total_mm": 5.947026722259883,
+    "total_mm_in_the_plane": 5.765202000380902,
+    "within_1mm_mm": 0.761350576916514,
+    "within_1_5mm_mm": 0.761350576916514,
+    "within_1mm_mm_cut_at_the_circle": 0.7613505769165141,
+    "within_1_5mm_mm_cut_at_the_circle": 0.7613505769165141,
+    "pieces_within_1mm": 73,
+    "nearest_point_mm": 0.8228308029046706,
+    "nearest_middle_mm": 0.8233047403417086,
+    "by_kind_pieces": {
+     "3": 555
+    },
+    "by_role_pieces": {
+     "3": 555
+    }
+   },
+   "parts": 13,
+   "parts_with_a_piece_within_1mm": [
+    {
+     "mm": 0.761350576916514,
+     "pieces": 73,
+     "x": 0.31801128355142555,
+     "y": 0.8418537263442465,
+     "nearest_point_mm": 0.8228308029046706,
+     "mm_within_1mm": 0.761350576916514,
+     "mm_within_1_5mm": 0.761350576916514,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.20257696444814566
+    }
+   ],
+   "parts_whose_nearest_point_is_within_1mm": 1,
+   "nearest_parts": [
+    {
+     "mm": 0.761350576916514,
+     "pieces": 73,
+     "x": 0.31801128355142555,
+     "y": 0.8418537263442465,
+     "nearest_point_mm": 0.8228308029046706,
+     "mm_within_1mm": 0.761350576916514,
+     "mm_within_1_5mm": 0.761350576916514,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.20257696444814566
+    },
+    {
+     "mm": 0.08700109350255218,
+     "pieces": 7,
+     "x": 1.2272825957651754,
+     "y": 0.287045912560295,
+     "nearest_point_mm": 1.2273899417597078,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.08700109350255218,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07554898541991198
+    },
+    {
+     "mm": 0.06501673606755061,
+     "pieces": 6,
+     "x": -0.10552073778437727,
+     "y": -1.2992874740533698,
+     "nearest_point_mm": 1.274438201380931,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.06501673606755061,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.05890737546788756
+    },
+    {
+     "mm": 0.08420238719165427,
+     "pieces": 7,
+     "x": 1.3194090384899226,
+     "y": 0.6174122455676093,
+     "nearest_point_mm": 1.417603774164907,
+     "mm_within_1mm": 0.0,
+     "mm_within_1_5mm": 0.08420238719165427,
+     "across_mm (largest distance of two of its nodes, in the plane)": 0.07994740257688865
+    }
+   ],
+   "second look: distance of what is gone from the nearest piece of the other state": {
+    "mm_of_pieces_lying_within_1nm_of_a_piece_of_the_other": 0.0,
+    "mm_within_0.1um": 0.0,
+    "mm_within_1um": 0.0,
+    "mm_farther_than_1um": 6.530883706438671,
+    "mm_farther_than_5um": 6.4977343596040384,
+    "within_1mm_of_the_fovea: mm_farther_than_1um": 0.761350576916514,
+    "within_1mm_of_the_fovea: mm_within_1um": 0.0,
+    "within_1.5mm_of_the_fovea: mm_farther_than_1um": 0.9975707936782711,
+    "median_distance_um": 38.81400123279562,
+    "least_distance_um": 2.5131288986880085
+   }
+  }
+ }
+}

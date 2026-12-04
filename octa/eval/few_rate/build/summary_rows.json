@@ -1,0 +1,209 @@
+[
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "null set (random curves); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.750 ± 0.000 (0.749 / 0.750 / 0.750) at 0.0003; minus scratch -0.012 ± 0.001 -> down",
+  "this_test": "0.764 ± 0.001 (0.764 / 0.765 / 0.763); minus the first test's run of the same start +0.014 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.002 ± 0.000 (+0.002 / +0.003 / +0.002) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.008, score on its training images minus scratch +0.003"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "earlier simulator (Kreitner et al. 2024); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.756 ± 0.001 (0.756 / 0.755 / 0.756) at 0.0003; minus scratch -0.006 ± 0.001 -> nothing",
+  "this_test": "0.766 ± 0.000 (0.765 / 0.766 / 0.766); minus the first test's run of the same start +0.010 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.004 ± 0.001 (+0.004 / +0.004 / +0.005) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.011, score on its training images minus scratch +0.005"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "g1s_units_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.743 ± 0.000 (0.743 / 0.744 / 0.743) at 0.0003; minus scratch -0.018 ± 0.000 -> down",
+  "this_test": "0.760 ± 0.001 (0.760 / 0.761 / 0.760); minus the first test's run of the same start +0.017 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.001 ± 0.001 (-0.002 / -0.001 / -0.001) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.004, score on its training images minus scratch -0.001 (lower in every draw)"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "r2_units_all_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.753 ± 0.000 (0.754 / 0.753 / 0.753) at 0.0003; minus scratch -0.008 ± 0.001 -> nothing",
+  "this_test": "0.763 ± 0.002 (0.764 / 0.765 / 0.762); minus the first test's run of the same start +0.010 ± 0.002 (between the two experiments)",
+  "from_scratch": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.002 ± 0.001 (+0.002 / +0.003 / +0.001) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.007, score on its training images minus scratch +0.002"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "null set (random curves); variant LONG (first test's rates, 4 x steps)",
+  "first_test": "0.750 ± 0.000 (0.749 / 0.750 / 0.750) at 0.0003; minus scratch -0.012 ± 0.001 -> down",
+  "this_test": "0.766 ± 0.000 (0.765 / 0.766 / 0.765); minus the first test's run of the same start +0.016 ± 0.000 (between the two experiments)",
+  "from_scratch": "0.776 ± 0.001 (0.775 / 0.777 / 0.776) (4000 steps at 0.002)",
+  "minus_scratch_reads": "-0.010 ± 0.001 (-0.010 / -0.011 / -0.011) -> down; end loss minus scratch +0.015, score on its training images minus scratch -0.008 (lower in every draw)"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "earlier simulator (Kreitner et al. 2024); variant LONG (first test's rates, 4 x steps)",
+  "first_test": "0.756 ± 0.001 (0.756 / 0.755 / 0.756) at 0.0003; minus scratch -0.006 ± 0.001 -> nothing",
+  "this_test": "0.771 ± 0.000 (0.771 / 0.771 / 0.772); minus the first test's run of the same start +0.015 ± 0.000 (between the two experiments)",
+  "from_scratch": "0.776 ± 0.001 (0.775 / 0.777 / 0.776) (4000 steps at 0.002)",
+  "minus_scratch_reads": "-0.005 ± 0.001 (-0.004 / -0.006 / -0.004) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch +0.008, score on its training images minus scratch -0.005 (lower in every draw)"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "g1s_units_svc ‡; variant LONG (first test's rates, 4 x steps)",
+  "first_test": "0.743 ± 0.000 (0.743 / 0.744 / 0.743) at 0.0003; minus scratch -0.018 ± 0.000 -> down",
+  "this_test": "0.765 ± 0.000 (0.764 / 0.765 / 0.764); minus the first test's run of the same start +0.021 ± 0.000 (between the two experiments)",
+  "from_scratch": "0.776 ± 0.001 (0.775 / 0.777 / 0.776) (4000 steps at 0.002)",
+  "minus_scratch_reads": "-0.011 ± 0.001 (-0.010 / -0.012 / -0.011) -> down; end loss minus scratch +0.015, score on its training images minus scratch -0.010 (lower in every draw)"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "r2_units_all_svc ‡; variant LONG (first test's rates, 4 x steps)",
+  "first_test": "0.753 ± 0.000 (0.754 / 0.753 / 0.753) at 0.0003; minus scratch -0.008 ± 0.001 -> nothing",
+  "this_test": "0.768 ± 0.001 (0.767 / 0.768 / 0.768); minus the first test's run of the same start +0.014 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.776 ± 0.001 (0.775 / 0.777 / 0.776) (4000 steps at 0.002)",
+  "minus_scratch_reads": "-0.008 ± 0.000 (-0.008 / -0.008 / -0.008) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch +0.013, score on its training images minus scratch -0.008 (lower in every draw)"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "from scratch; variant SLOW (the control: 0.0003, first test's steps)",
+  "first_test": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) at 0.002",
+  "this_test": "0.752 ± 0.002 (0.750 / 0.752 / 0.753)",
+  "from_scratch": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) (base: 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.010 ± 0.002 (-0.011 / -0.010 / -0.008) -> nothing [the mean is under the floor of 0.010]; end loss +0.076, score on its training images -0.009"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "from scratch; variant LONG (0.002, 4 x steps)",
+  "first_test": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) at 0.002, first test's steps",
+  "this_test": "0.776 ± 0.001 (0.775 / 0.777 / 0.776)",
+  "from_scratch": "0.762 ± 0.001 (0.761 / 0.762 / 0.761) (base: the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.014 ± 0.001 (+0.013 / +0.015 / +0.015) -> up; end loss -0.029, score on its training images +0.012"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "null set (random curves); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.735 ± 0.002 (0.737 / 0.734 / 0.734) at 0.0003; minus scratch -0.009 ± 0.002 -> nothing",
+  "this_test": "0.750 ± 0.003 (0.753 / 0.748 / 0.747); minus the first test's run of the same start +0.015 ± 0.002 (between the two experiments)",
+  "from_scratch": "0.744 ± 0.003 (0.746 / 0.741 / 0.744) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.006 ± 0.003 (+0.007 / +0.008 / +0.003) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.026, score on its training images minus scratch +0.008"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "earlier simulator (Kreitner et al. 2024); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.743 ± 0.004 (0.747 / 0.740 / 0.741) at 0.0003; minus scratch -0.001 ± 0.002 -> nothing",
+  "this_test": "0.753 ± 0.003 (0.757 / 0.750 / 0.752); minus the first test's run of the same start +0.010 ± 0.000 (between the two experiments)",
+  "from_scratch": "0.744 ± 0.003 (0.746 / 0.741 / 0.744) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.009 ± 0.002 (+0.011 / +0.010 / +0.007) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.036, score on its training images minus scratch +0.012"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "g1s_units_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.725 ± 0.004 (0.729 / 0.721 / 0.725) at 0.0003; minus scratch -0.019 ± 0.002 -> down",
+  "this_test": "0.744 ± 0.004 (0.748 / 0.741 / 0.742); minus the first test's run of the same start +0.019 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.744 ± 0.003 (0.746 / 0.741 / 0.744) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.000 ± 0.002 (+0.001 / +0.000 / -0.002) -> nothing [the draws do not agree in sign]; end loss minus scratch -0.018, score on its training images minus scratch +0.002"
+ },
+ {
+  "test": "ROSE-1 superficial (Dice, 5 validation images; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "r2_units_all_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.739 ± 0.002 (0.740 / 0.740 / 0.736) at 0.0003; minus scratch -0.005 ± 0.004 -> nothing",
+  "this_test": "0.750 ± 0.003 (0.754 / 0.748 / 0.748); minus the first test's run of the same start +0.011 ± 0.003 (between the two experiments)",
+  "from_scratch": "0.744 ± 0.003 (0.746 / 0.741 / 0.744) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.006 ± 0.002 (+0.007 / +0.007 / +0.004) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.029, score on its training images minus scratch +0.007"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "null set (random curves); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.878 ± 0.000 (0.879 / 0.879 / 0.878) at 0.0003; minus scratch -0.006 ± 0.002 -> nothing",
+  "this_test": "0.884 ± 0.001 (0.883 / 0.885 / 0.884); minus the first test's run of the same start +0.006 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.884 ± 0.002 (0.882 / 0.886 / 0.885) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.000 ± 0.001 (+0.001 / -0.001 / -0.001) -> nothing [the draws do not agree in sign]; end loss minus scratch -0.011, score on its training images minus scratch +0.002"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "earlier simulator (Kreitner et al. 2024); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.879 ± 0.001 (0.878 / 0.880 / 0.878) at 0.0003; minus scratch -0.006 ± 0.002 -> nothing",
+  "this_test": "0.884 ± 0.001 (0.883 / 0.884 / 0.884); minus the first test's run of the same start +0.005 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.884 ± 0.002 (0.882 / 0.886 / 0.885) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.001 ± 0.001 (+0.001 / -0.002 / -0.001) -> nothing [the draws do not agree in sign]; end loss minus scratch -0.013, score on its training images minus scratch +0.003"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "g1_units_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.876 ± 0.001 (0.876 / 0.877 / 0.875) at 0.0003; minus scratch -0.009 ± 0.002 -> nothing",
+  "this_test": "0.881 ± 0.002 (0.882 / 0.881 / 0.879); minus the first test's run of the same start +0.005 ± 0.001 (between the two experiments)",
+  "from_scratch": "0.884 ± 0.002 (0.882 / 0.886 / 0.885) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.004 ± 0.003 (-0.000 / -0.005 / -0.007) -> nothing [the mean is under the floor of 0.010]; end loss minus scratch -0.013, score on its training images minus scratch -0.005 (lower in every draw)"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "g1_sprouts_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.881 ± 0.001 (0.880 / 0.882 / 0.880) at 0.0003; minus scratch -0.004 ± 0.002 -> nothing",
+  "this_test": "0.883 ± 0.001 (0.883 / 0.883 / 0.882); minus the first test's run of the same start +0.002 ± 0.000 (between the two experiments)",
+  "from_scratch": "0.884 ± 0.002 (0.882 / 0.886 / 0.885) (1000 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.002 ± 0.002 (+0.000 / -0.003 / -0.003) -> nothing [the draws do not agree in sign]; end loss minus scratch -0.014, score on its training images minus scratch +0.003"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "20",
+  "start": "from scratch; variant SLOW (the control: 0.0003, first test's steps)",
+  "first_test": "0.884 ± 0.002 (0.882 / 0.886 / 0.885) at 0.002",
+  "this_test": "0.875 ± 0.004 (0.872 / 0.879 / 0.873)",
+  "from_scratch": "0.884 ± 0.002 (0.882 / 0.886 / 0.885) (base: 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.010 ± 0.003 (-0.010 / -0.007 / -0.012) -> nothing [the mean is under the floor of 0.010]; end loss +0.068, score on its training images -0.005"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "null set (random curves); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.780 ± 0.060 (0.710 / 0.814 / 0.815) at 0.0003; minus scratch +0.006 ± 0.012 -> nothing",
+  "this_test": "0.774 ± 0.055 (0.710 / 0.803 / 0.809); minus the first test's run of the same start -0.005 ± 0.005 (between the two experiments)",
+  "from_scratch": "0.774 ± 0.070 (0.693 / 0.821 / 0.806) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.001 ± 0.017 (+0.017 / -0.018 / +0.002) -> nothing [the draws do not agree in sign]; end loss minus scratch -0.061, score on its training images minus scratch +0.020"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "earlier simulator (Kreitner et al. 2024); variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.817 ± 0.028 (0.787 / 0.841 / 0.824) at 0.0003; minus scratch +0.044 ± 0.043 -> up",
+  "this_test": "0.761 ± 0.076 (0.674 / 0.815 / 0.793); minus the first test's run of the same start -0.057 ± 0.048 (between the two experiments)",
+  "from_scratch": "0.774 ± 0.070 (0.693 / 0.821 / 0.806) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "-0.013 ± 0.007 (-0.019 / -0.006 / -0.014) -> nothing [it does not hold with the wider grid]; end loss minus scratch -0.047, score on its training images minus scratch +0.007"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "g1_units_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.832 ± 0.024 (0.808 / 0.856 / 0.831) at 0.0003; minus scratch +0.058 ± 0.049 -> up",
+  "this_test": "0.792 ± 0.055 (0.730 / 0.836 / 0.810); minus the first test's run of the same start -0.040 ± 0.033 (between the two experiments)",
+  "from_scratch": "0.774 ± 0.070 (0.693 / 0.821 / 0.806) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.018 ± 0.017 (+0.037 / +0.015 / +0.004) -> up; end loss minus scratch +0.003, score on its training images minus scratch +0.001"
+ },
+ {
+  "test": "Giarratano (Dice, 9 validation regions; validation part NOT clean for the project's pictures)",
+  "k": "1",
+  "start": "g1_sprouts_svc ‡; variant RATE (start at 0.002, first test's steps)",
+  "first_test": "0.832 ± 0.036 (0.792 / 0.862 / 0.842) at 0.0003; minus scratch +0.059 ± 0.035 -> up",
+  "this_test": "0.784 ± 0.048 (0.731 / 0.823 / 0.799); minus the first test's run of the same start -0.048 ± 0.011 (between the two experiments)",
+  "from_scratch": "0.774 ± 0.070 (0.693 / 0.821 / 0.806) (500 steps at 0.002; the first test's cell made again, identical)",
+  "minus_scratch_reads": "+0.011 ± 0.024 (+0.038 / +0.002 / -0.008) -> nothing [the draws do not agree in sign]; end loss minus scratch +0.006, score on its training images minus scratch -0.005"
+ }
+]

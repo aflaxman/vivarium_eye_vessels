@@ -1,0 +1,1 @@
+p96_w48: params 1059937 (8.96x) crop 96 threads 1 steps 300 s/step mean 0.5793 median 0.5620 sd 0.0652 min 0.4973 max 0.9012 peak 701 MB loss first20 1.2438913851976394 last20 0.4127695694565773 load 2.94->2.15

@@ -1,0 +1,3 @@
+{"seed": 6803, "side": 4.0, "params": {}, "rounds": 0, "peeled_pieces": 0, "peeled_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed_and_role": {}}}
+{"seed": 6803, "side": 4.0, "params": {"bed0_order": "first"}, "rounds": 54, "peeled_pieces": 265, "peeled_mm": 2.558, "in_what_is_saved": {"pieces": 125, "mm": 1.226, "by_bed_and_role": {"bed0_role9": [67, 0.668], "bed4_role11": [58, 0.559]}}}
+{"seed": 6803, "side": 4.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "rounds": 0, "peeled_pieces": 0, "peeled_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0, "by_bed_and_role": {}}}

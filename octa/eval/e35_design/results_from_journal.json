@@ -1,0 +1,390 @@
+[
+ {
+  "facts_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/scout/facts.md",
+  "harness": "NETWORK: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/code/models.py, SmallUNet(channels=(16, 32, 64)), name \"unet\": three levels, two poolings, double 3x3 convolutions with group normalisation (4 groups), bilinear up-sampling, no dropout; with widths (c, 2c, 4c) it has 459 c^2 + 50 c + 1 parameters, 118,305 at c = 16. WIDTH is the only number of the class (each width a multiple of 4): 32 gives 471,617 (3.99 x), 48 gives 1,059,937 (8.96 x), 52 gives 1,243,737 (10.51 x), 80 gives 2,941,601 (24.86 x). DEPTH is not a number: the two poolings are written out in forward(); one more is a new class of about 15 lines (4.12 x at widths 16..128). models.build(name) takes no number, so a wider network needs a name of its own in models.NETWORKS (the experiment's code can add it in its process); the cell's copy holds the small one in fd_plan.NET, two checks of fd_core._check_numbers and the record names. Every saved network on the machine is the small one, so each (size, set, test, seed) needs its own pre-training.\nCELL (/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/code/fd_core.py, few_labels_draws): k real training images of a fixed draw (datasets.few_label_draw; splits.json lists draws 0-2, the guard allows only those), windows of 64 px, batch 4, 500/600/1,000 steps for k = 1/5/20, AdamW with 5 % warm-up and cosine, peak 0.002 ('fast') or 0.0003 ('slow') for every arm, seed 100 + draw (one initialisation of the from-scratch arm per draw; no argument and no place in the record name for another seed), one thread, one process per cell from a queue at nice 5 (600 s and 6 GB per job).\nTHRESHOLD RULE: on the k trained images, grid 0.05..0.95, best mean Dice (cl-F1 for ROSE-1 deep), of those within 0.002 of the best the one nearest 0.5; a second reading on a wider grid. Scored: the validation part exactly.\nRECORD: the harness's fields (steps, lr, seed, threshold, losses first/last, per-image scores, summary) plus variant, k, draw, init, trained and scored ids, addendum SHA-256, start (file, SHA-256, seed, set), code hashes, the loss of every step, output check (ceiling), wider grid. NOT in it: scores at every threshold, another seed, the table maker's hash. No fine-tuned network is written.\nA START is named in the plan block of the addendum by set, seed, file, SHA-256, record and threshold, and reaches the training as init_weights (load_state_dict); pre-training recipe 2,000 steps at 0.002, windows of 96 px (88 for Giarratano). Careful: train.run_and_score writes its record into eval/runs unless save_record is replaced, and experiments.simulated opens the records of its tag in eval/runs.\nGUARD (fd_guards.py): refuses any load but train/val of the four tests, any file of a real set that is not a train/val file (test folders, ROSE-2, ROSE-O, 6 mm), trained images outside the training part, scored images that are not exactly the validation part or share a unit or a picture with the trained ones, a moved split; fd_core adds: cells outside the plan, numbers that are not the harness's, records of another addendum, a start with another SHA-256.",
+  "sets_and_starts": [
+   {
+    "name": "U (tbt_U_g1lumen_units_inner)",
+    "kind": "this project: engine as it is, bed design 'units', round 2 renderer, eyes 6501-6524; the unchanged set of the tree experiment",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/g1lumen_units_inner",
+    "pictures": "96 of 24 eyes (87 training + 9 threshold)",
+    "label_rule": "large: cut by LUMEN from the truth (arteries and veins with a lumen of 18.2 um or more, drawn by a width formula); not a rule of the picture",
+    "saved_networks": "OCTA-500: seeds 0, 1, 2 in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s{0,1,2}.pt (small U-Net only)",
+    "second_draw": "YES: the null set (next entry)"
+   },
+   {
+    "name": "null (null2_U_g1lumen_units_inner)",
+    "kind": "the second draw of U: same eyes and trees, capillary bed and noise drawn again (also the traits the bed generator adds and the threshold pictures); large label agrees with U's by Dice 0.966",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/null2/sets/U/g1lumen_units_inner",
+    "pictures": "96 (eyes numbered 7501-7524)",
+    "label_rule": "as U",
+    "saved_networks": "OCTA-500: seeds 0, 1, 2 in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s{0,1,2}.pt",
+    "second_draw": "it is one. A third draw exists only as a script (verify/code/v_null3.sh, numbers 8501-8524); the one that was made took 30.5 minutes for 24 eyes (56-112 s per eye, one process at nice 15, load 3.5-6) and writes all four label kinds"
+   },
+   {
+    "name": "U and null, the other three label kinds (g1_units_svc, g1s_units_svc, g1_units_dvc)",
+    "kind": "this project, same eyes as U; superficial and deep slabs",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/<name> and .../macula/transfer_by_trees/verify/work/null2/sets/U/<name>",
+    "pictures": "96 each",
+    "label_rule": "grader-model labels: all (Giarratano), thick+thin (ROSE-1 superficial, stricter rule), thin (ROSE-1 deep)",
+    "saved_networks": "U: seeds 0, 1, 2 for Giarratano, ROSE-1 superficial and ROSE-1 deep (build/weights/tbt__tbt_U_<name>__<test>__unet__s{0,1,2}.pt). Null: ROSE-1 deep seeds 0, 1, 2 only (verify/work/trainings/null2_rose1_dvc_s{0,1,2}.pt); none for Giarratano or ROSE-1 superficial",
+    "second_draw": "YES as pictures for all three; networks on the second draw exist for ROSE-1 deep only"
+   },
+   {
+    "name": "earlier (g1lumen_units_inner)",
+    "kind": "this project, the same recipe as U on other eyes (6301-6324), by the grader stage; the first test's lumen-label start",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1lumen_units_inner",
+    "pictures": "96 of 24 eyes",
+    "label_rule": "large cut by lumen, as U (label fraction 0.0833 against 0.0768)",
+    "saved_networks": "OCTA-500: seeds 0, 1 in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/g1lumen_units_inner__octa500_3m__unet__s{0,1}.pt",
+    "second_draw": "no re-draw of these eyes; U and null are the same recipe on other eyes. Could be made by the null route on these eyes (not done for them by anyone; about half an hour)"
+   },
+   {
+    "name": "g1_units_inner (picture label)",
+    "kind": "this project, same pictures as the earlier set's, label made from the PICTURE by the grader model",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/g1_units_inner",
+    "pictures": "96",
+    "label_rule": "large: ridges of the picture 1.61 SD above its mean, drawn at their apparent width",
+    "saved_networks": "OCTA-500: seeds 0, 1 in eval/weights",
+    "second_draw": "NONE, and no form of it on the U or null eyes. As the label is a rule of the picture it could be made from the U and null pictures that exist with the grader stage's rule code, without rendering; command not looked up, not timed"
+   },
+   {
+    "name": "g1_units_svc, g1_sprouts_svc, g1s_units_svc, g1_units_dvc, g1old_units_dvc, r2_units_all_svc (eyes 6301-6324)",
+    "kind": "this project: the first test's starts for Giarratano, ROSE-1 superficial and ROSE-1 deep",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets/<name> and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round2/judging/sets/{r2_units_all_svc,r2_units_all_dvc}",
+    "pictures": "96 each",
+    "label_rule": "all / thick+thin / thin by the grader model (g1, g1s stricter) or by the renderer's and pilot's rules (r2)",
+    "saved_networks": "seeds 0 and 1 for each test they serve, in eval/weights; g1s_units_svc has seed 0 only",
+    "second_draw": "none of these eyes (for g1_units_svc, g1s_units_svc and g1_units_dvc the U/null pair above is the same recipe on other eyes)"
+   },
+   {
+    "name": "S and Bs (tree experiment)",
+    "kind": "this project: the 24 eyes of U with two other closing stages of the trees",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/{S,Bs}/<four names>",
+    "pictures": "96 each",
+    "label_rule": "as U's four kinds",
+    "saved_networks": "seeds 0, 1, 2 for each of the four tests in macula/transfer_by_trees/build/weights",
+    "second_draw": "none"
+   },
+   {
+    "name": "kreitner (kreitner2024)",
+    "kind": "the earlier simulator of another group, pictures as shipped (after the authors' GAN)",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024",
+    "pictures": "500 (450 + 50): every shipped picture",
+    "label_rule": "large: vessels of radius above 9.9 um, own raster; all, thick, thin by radius cuts",
+    "saved_networks": "eval/weights/kreitner__<test>__unet__s*.pt: OCTA-500 and Giarratano seeds 0, 1, 2; ROSE-1 superficial 0, 1; ROSE-1 deep 0",
+    "second_draw": "NONE and none can be drawn with the harness: prepare_kreitner.py only relabels the 500 shipped pictures; new pictures would mean running the authors' generator and GAN, which no stage has run. From what is there: two halves of 250 pictures that share none (other eyes of one simulator, a smaller set each), at no rendering cost"
+   },
+   {
+    "name": "kreitnerstroke (kreitner2024_strokes)",
+    "kind": "the same 500 pictures with stroke labels",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/kreitner2024_strokes",
+    "pictures": "500",
+    "label_rule": "large only: centre lines of vessels of radius above 9.9 um drawn 2.3 px wide",
+    "saved_networks": "OCTA-500 seed 0",
+    "second_draw": "as kreitner"
+   },
+   {
+    "name": "nullcurves (null_curves)",
+    "kind": "random bright curves on noise, no anatomy; seed 20261203",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves",
+    "pictures": "300 (270 + 30)",
+    "label_rule": "all four policies from the curves' classes; large: centre lines of the class 'large' 2.3 px wide",
+    "saved_networks": "eval/weights/nullcurves__<test>__unet__s*.pt: OCTA-500 and Giarratano seeds 0, 1, 2; ROSE-1 superficial 0, 1; ROSE-1 deep 0",
+    "second_draw": "NONE; can be made: make_null_set.make(out, n, seed) takes a seed (the command line does not), picture i depends on seed and i alone. Timed here on four pictures in memory: 0.43-0.61 s each, so about 2.5 minutes for 300 plus writing. Not made"
+   },
+   {
+    "name": "other sets that lie ready (grader g1_sprouts_*, g1lumen_sprouts_inner, g1l_*, g1w_*; round 2 r2_*; pilot_*)",
+    "kind": "this project, earlier rounds; in no few-label table",
+    "where": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/sets, .../octa/round2/judging/sets, .../octa/pilot/sets",
+    "pictures": "96 each (pilot: 128)",
+    "label_rule": "by set; see each meta.json",
+    "saved_networks": "seeds 0 and mostly 1 in eval/weights (125 files there in all, all the small U-Net but two frnet)",
+    "second_draw": "none"
+   }
+  ],
+  "spreads_so_far": "All on validation parts, small network, one thread. Full tables with a file beside every number: facts.md section 3; numbers marked (records) I computed from the experiments' own records with /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/scout/spreads.py (lists in spreads.txt).\n(a) REPEATED TRAININGS OF ONE START: none. The checks trained 4 + 5 + 21 + 39 cells again and got each record to the last digit. What another seed of the further training does with the images held was never measured (seed = 100 + draw); the from-scratch arm is three trainings, one initialisation per draw, the same at every k and rate (few_equal/verify_result_from_journal.json).\nOCTA-500 3 mm (Dice, 10 eyes), k = 1 / 5 / 20:\n- from scratch at 0.002: mean 0.8673 / 0.8777 / 0.8953, SD over the three draws 0.0099 / 0.0089 / 0.0028; at 0.0003: 0.8507 / 0.8665 / 0.8851, SD 0.0084 / 0.0032 / 0.0014, end loss 0.47-0.92 against 0.19-0.29 (not trained out; draw 0 has a ceiling) (records; draws/build/answer.md table 4).\n- (b) two seeds of one pre-training: difference of means over the draws 0.0004-0.0051 (k=1), 0.0001-0.0037 (k=5), 0.0003-0.0038 (k=20) (draws/build/answer.md table 3); largest single difference 0.0053-0.0086 (records); root mean square of single differences 0.0016-0.0029 (draws/verify_result_from_journal.json); SD of one training 0.0012-0.0021. Other kinds (E27c, two trainings): earlier simulator 0.0000-0.0015, lumen label 0.0005-0.0028, picture label 0.0001-0.0027, random curves 0.0024-0.0058. Seed 0 ended below seed 1 in 18 of 18 cases.\n- (c) draws of the labelled images: SD of a pre-trained arm's score over the three draws 0.0006-0.0077 / 0.0010-0.0058 / 0.0004-0.0036; SD of 'start minus scratch' 0.001-0.013 / 0.002-0.009 / 0.001-0.003 (records). Gain of the lumen-label sets at 0.002: +0.028 to +0.032 / +0.020 to +0.023 / +0.006 to +0.010.\n- (d) two draws of one set (null minus U): +0.0041 with no label; -0.0010 and -0.0016 / +0.0005 and -0.0004 / -0.0002 and +0.0002 at 0.002 and 0.0003 (draws/build/answer.md table 1); standard error 0.0010-0.0017, resolution about 0.004; one pair, one kind of set.\n- threshold rule: pre-trained runs lose 0.0002-0.0073 (mean 0.0032) at k = 5 and 0.002, at most 0.0010 at k = 1 and 0.0003; from scratch at k = 1 loses 0.0001 / 0.0021 / 0.0007 at 0.002 and 0.0001 / 0.0172 / 0.0015 at 0.0003 (the two verify_result_from_journal.json files). Not measured for other cells.\nGIARRATANO (Dice, 9 regions): from scratch at 0.002: 0.7736 / 0.8356 / 0.8845 with SD 0.0698 / 0.0320 / 0.0019; pre-trained arms SD 0.024-0.076 / 0.010-0.031 / 0.0003-0.0018; (b) and (d) not measured after labels; labelled share 0.434 in training regions against 0.371 in validation, Dice follows the marked share; one threshold check: +0.0615 at chosen thresholds, +0.0500 at each arm's best.\nROSE-1 SUPERFICIAL (Dice, 5 images): from scratch at 0.002: 0.7438 / 0.7535 / 0.7615 with SD 0.0028 / 0.0015 / 0.0006; pre-trained arms SD 0.0002-0.0044; differences read there are all near the floor of 0.010; (b), (d) not measured.\nROSE-1 DEEP (cl-F1, 5 images): from scratch does not train (0.51 / 0.44 / 0.43, SD 0.14-0.22, ceilings); pre-trained arms SD 0.025-0.052 / 0.020-0.033 / 0.003-0.008; before labels two seeds of one set lie up to 8.1 points apart and the re-draw moved the score by 0.076-0.082.",
+  "timings": [
+   {
+    "network": "as it is: SmallUNet((16, 32, 64))",
+    "parameters": 118305,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 0.107,
+    "peak_mb": 557,
+    "how_measured": "295 steps of the pre-training recipe on the 87 simulated pictures of set U, one process, one thread, nice 5; SD over steps 0.014, 10th-90th percentile 0.092-0.126; load 1.8-1.9. Same as the saved pre-trainings (198-255 s per 2,000 steps)."
+   },
+   {
+    "network": "as it is: SmallUNet((16, 32, 64))",
+    "parameters": 118305,
+    "window_px": 64,
+    "batch": 4,
+    "seconds_per_step": 0.055,
+    "peak_mb": 517,
+    "how_measured": "295 steps, one thread, nice 5; SD 0.012, 10th-90th percentile 0.045-0.077; load 3.5-3.7. A short run of 40 steps read 0.082; the experiments' records give 0.043-0.075."
+   },
+   {
+    "network": "about 4 times: SmallUNet((32, 64, 128))",
+    "parameters": 471617,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 0.285,
+    "peak_mb": 622,
+    "how_measured": "295 steps of the probe, one thread, nice 5; SD 0.030, 10th-90th percentile 0.257-0.324; load 1.8-2.9."
+   },
+   {
+    "network": "about 4 times: SmallUNet((32, 64, 128))",
+    "parameters": 471617,
+    "window_px": 64,
+    "batch": 4,
+    "seconds_per_step": 0.15,
+    "peak_mb": 550,
+    "how_measured": "145 steps, one thread, nice 5; SD 0.024, 10th-90th percentile 0.126-0.187; load 3.3-3.5."
+   },
+   {
+    "network": "about 10 times: SmallUNet((48, 96, 192))",
+    "parameters": 1059937,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 0.579,
+    "peak_mb": 701,
+    "how_measured": "295 steps of the probe, one thread, nice 5; SD 0.065, 10th-90th percentile 0.516-0.661; load 2.2-2.9. Three later runs of 25-40 steps under a load of 3.1-3.7: 0.691, 0.617, 0.555."
+   },
+   {
+    "network": "about 10 times: SmallUNet((48, 96, 192))",
+    "parameters": 1059937,
+    "window_px": 64,
+    "batch": 4,
+    "seconds_per_step": 0.287,
+    "peak_mb": 586,
+    "how_measured": "145 steps, one thread, nice 5; SD 0.049, 10th-90th percentile 0.236-0.361; load 3.3-3.4. Short runs of 40 steps: 0.347 and 0.326."
+   },
+   {
+    "network": "about 25 times: SmallUNet((80, 160, 320))",
+    "parameters": 2941601,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 1.575,
+    "peak_mb": 844,
+    "how_measured": "148 steps of the probe (all it reached in 4 minutes), one thread, nice 5; SD 0.285, 10th-90th percentile 1.32-2.05; the first 80 steps took 1.36-1.45 s, later ones more as other work on the machine grew; load 2.2-2.4."
+   },
+   {
+    "network": "about 25 times: SmallUNet((80, 160, 320))",
+    "parameters": 2941601,
+    "window_px": 64,
+    "batch": 4,
+    "seconds_per_step": 0.689,
+    "peak_mb": 671,
+    "how_measured": "95 steps, one thread, nice 5; SD 0.098, 10th-90th percentile 0.589-0.846; load 3.4-3.5. A short run of 30 steps: 0.756."
+   },
+   {
+    "network": "about 10 times, TWO THREADS: SmallUNet((48, 96, 192))",
+    "parameters": 1059937,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 0.502,
+    "peak_mb": 693,
+    "how_measured": "40 steps with two threads, back to back with a one-thread run of 0.691 s (factor 1.38); load 3.6-3.9 with two or three other busy processes on 4 processors. An earlier pair six minutes apart: 0.481 against 0.579 (factor 1.20). One step took 2.2 s."
+   },
+   {
+    "network": "about 10 times, TWO THREADS: SmallUNet((48, 96, 192))",
+    "parameters": 1059937,
+    "window_px": 64,
+    "batch": 4,
+    "seconds_per_step": 0.201,
+    "peak_mb": 587,
+    "how_measured": "40 steps with two threads, back to back with a one-thread run of 0.326 s (factor 1.62); load 3.6-3.8. An earlier pair: 0.189 against 0.347 (factor 1.83). Two threads give other losses than one thread (sixth digit)."
+   },
+   {
+    "network": "nearer to 10 times, timed only: SmallUNet((52, 104, 208))",
+    "parameters": 1243737,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 0.828,
+    "peak_mb": 705,
+    "how_measured": "mean of two runs of 25 steps (0.823, 0.833), each back to back with width 48 (0.617, 0.555): 1.3 to 1.5 times the time for 1.17 times the parameters; load 3.1-3.5. At 64 px one run of 25 steps: 0.437."
+   },
+   {
+    "network": "depth instead of width, timed only: one more pooling, widths 16, 32, 64, 128 (a class of the scout's probe.py, not of the harness)",
+    "parameters": 487713,
+    "window_px": 96,
+    "batch": 4,
+    "seconds_per_step": 0.174,
+    "peak_mb": 565,
+    "how_measured": "40 steps, one thread, nice 5; SD 0.040; load 3.4-3.6. At 64 px: 0.102 s (40 steps, peak 522 MB). Width 32 with about the same parameters: 0.285 and 0.150."
+   }
+  ],
+  "larger_network_notes": "HOW IT IS MADE LARGER: by the widths of the harness's own class, models.SmallUNet((c, 2c, 4c)) with c a multiple of 4: c = 32 (3.99 x), 48 (8.96 x), 80 (24.86 x). Width 48 is the cheaper 'about ten times': width 52 (10.51 x) took 1.3 to 1.5 times the time of 48 back to back. One more pooling (4.12 x) needs a new class and costs less time than double width. The design has to give each size a name in models.NETWORKS and change fd_plan.NET, two checks of fd_core and the record names; no saved network fits a larger size.\nTHE PROBE (recipe as used: 2,000 steps planned at 0.002, warm-up 100 steps, seed 0, 87 pictures of set U, same windows for every size; my loop gives the small network's recorded first loss 1.3323130071163178 to the last digit): the loss FALLS for every size and faster at the start the wider the network. Mean loss over steps 121-140: 0.705 (as it is), 0.548 (4 x), 0.487 (9 x), 0.463 (25 x); the three that reached 300 steps are level there (0.40-0.42, 0.42-0.47, 0.40-0.41). NOTHING UNSTABLE: no loss that is not finite, largest rise between blocks of 20 steps 0.026, gradient norms 0.7-1.6 after the warm-up. The 25 x network reached only 153 steps in its 4 minutes (53 at the full rate); its higher loss in the last 13 steps (0.526) is those windows (0.652, 0.546, 0.538 for the others on the same steps). Same seed gives the same losses in a second process for the 9 x network too.\nWHAT IT COSTS (products of the measured means, one thread, this shared machine): one pre-training of 2,000 steps: 3.6 / 9.5 / 19.3 / 52.5 minutes for 1 x / 4 x / 9 x / 25 x; training of one cell at k = 1, 5, 20: 28, 33, 55 s / 75, 90, 150 s / 143, 172, 287 s / 344, 413, 689 s. The 25 x cell at k = 20 passes the queues' limit of 600 s per job. Memory is no limit (peak 0.52-0.85 GB).\nWHAT BREAKS OR IS OPEN: nothing broke. Not known from this: where each size ends after 2,000 steps on 87 pictures, how it scores, the scoring time of a cell for a larger network, and anything about training further on real images (only simulated pictures were used). TWO THREADS bought 1.2 to 1.8 times while other work used two or three of the four processors, and a two-thread run is another training than the one-thread run of the same seed (losses differ in the sixth digit); the cell demands one thread as it stands.\nTHE MACHINE: 4 processors; load average 1.5-1.9 before, 1.8-2.9 during the probes, 2.3-3.9 during the timing runs, 3.5 after (another stage's test runs, one to three busy processes); no queue of trainings was seen. Step times scatter with it (90th percentile 11-71 % above the 10th within a run) and short runs read high.",
+  "tests_available": "Four tests have a validation part, draws in splits.json and a place in the guard's white list (facts.md section 5).\nOCTA-500 3 mm (octa500_3m): 140 training / 10 validation / 50 test eyes, 304 px; label: LARGE vessels as hand-drawn strokes (labelled share 0.062); Dice. The only validation part that is clean for the project's pictures; provisional copy, about a fifth of the eyes diseased. Used by E27, E27c (in full) and E27d (alone).\nGiarratano (giarratano): 21 / 9 / 25 regions of 91 px (7 / 4 / 8 scans); label: EVERY visible vessel as pixels, one rater (labelled share 0.434 in training, 0.371 in validation); Dice. Not clean for the project's pictures (renderer fitted on regions 1-30); largest spread between draws; the checks ask for ten draws and the labelled and marked share beside every number. Used by E27, E27b (k = 1, 20), E27c (k = 5 only; k = 1 at the slow rate cut by its budget); left out of E27d.\nROSE-1 superficial (rose1_svc, restricted): 25 / 5 / 9 images of 304 px; label: wide vessels as pixels plus centre lines of all labelled vessels (0.190); Dice. Not clean (renderer fitted on all 30 scans of the training folder); 5 validation images and differences near the floor. Used by E27, E27b, E27c (k = 5).\nROSE-1 deep (rose1_dvc, restricted): same split; label: centre lines only around the avascular zone; centre-line F1 at 3 px, floor 0.030. Training from scratch does not train there in 500-1,000 steps and a re-draw moved the no-label score by 8 points; used by E27 only (left out of E27b by the coordinator's cut, not taken up by E27c and E27d).\nLoaders without any run, refused by the guard as it stands or without draws: ROSE-1 on both complexes, ROSE-1 wide vessels alone, ROSE-2 (80 / 10 / test folder), OCTA-500 6 mm (180 / 20 / 100).\nFor scale (validation parts, small U-Net): on all real training labels 0.884 Giarratano, 0.909 OCTA-500, 0.772 ROSE-1 superficial, 0.591 ROSE-1 deep; from scratch with 20 labels at 0.002: 0.8845, 0.895, 0.7615, 0.43.",
+  "not_done": [
+   "No second draw of any set was made (as the task says); for the picture-label set on the U and null eyes I did not look up the grader stage's command or time it, and I did not examine the earlier simulator's own generator.",
+   "The probes used simulated pictures only: nothing was trained on a real image, so how a larger network behaves when trained further on 1, 5 or 20 real images at 0.002 or 0.0003 (stability, thresholds, ceilings) is not known from this stage.",
+   "The probes stop at 300 steps or 4 minutes: the end of the 2,000 steps, the score of a larger pre-trained network and whether 2,000 steps on 87 pictures suit a network of 1 to 3 million parameters were not measured; the 25-times network got 153 steps.",
+   "The scoring part of a cell (whole pictures through the network at 19 thresholds) was not timed for the larger networks; the cell times given are training alone.",
+   "Two threads were not measured on a free machine: the machine was shared the whole time (load 1.8 to 3.9), so every time per step is a time on a shared machine, and the 64 px figures for the two largest widths rest on runs of 95 and 145 steps.",
+   "Sections 8 to 11 of protocol.md were not read (they hold the baselines' test-part tables), so the protocol's own timing section was not used; eval/runs, eval/results*.json and results*.md were not opened and check_protocol.py was not run.",
+   "Spread (a) under another seed of the further training, the spread of the from-scratch arm over initialisations, spreads (b) and (d) after labels on Giarratano, ROSE-1 superficial and ROSE-1 deep, and the loss to the threshold rule outside a few OCTA-500 cells: no experiment has measured them, so there is nothing to report.",
+   "The numbers of section 3 that are marked (records) are my own computation from the experiments' records and were not checked by a second computation; where an answer or a check prints the same number they agree.",
+   "Whether the other work on the machine had PyTorch loaded was not looked at."
+  ],
+  "refused_or_stopped": "Nothing was refused or stopped by a safeguard, and nothing of mine was killed: all 30 measurement runs ended with exit status 0 under the limits (one process at a time, nice 5, ulimit -v 6000000, timeout 300), no process of mine is left, no file was written outside /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/scout, and no network, array or picture was written at all. One thing to disclose: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/protocol.md, section 7, which the task names as a source, states in its prose a few test-part scores of the harness's earliest runs (six from-scratch pilot runs on the OCTA-500 test eyes; the earlier simulator on Giarratano's test regions), and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/verify/few_verify.md (3.1 b) quotes the pilot numbers. I read those lines; none of those numbers is used in facts.md or passed on here. The development records in eval/runs_dev (training and validation parts only) were read for their training-side fields (set folder, pictures, steps, seed, time). While my measurements ran (16:48:47 to 17:07:29 UTC) a process with PyTorch was on the machine almost without a gap, which would have held up any queue that waits for a machine without one; none was seen."
+ },
+ {
+  "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/design_b/design.md",
+  "question": "Two questions, each read per number of labels, at the rate 0.002, on the OCTA-500 3 mm validation part. Q1 (the gain): with a network of four times the parameters, the gain of a start pre-trained on this project's pictures over training from scratch is the small network's gain to within one point of Dice; contradicted where the difference of the two gains is 0.010 or more, has one sign in the three draws of the labelled images and is more than two standard errors. Q2 (whose gain): with the wider network, as with the small one, a start pre-trained on this project's pictures does not end a point or more above a start pre-trained on random curves; contradicted where all four differences between a project set and a curve set have one sign, the smallest is larger than both differences between two draws of one kind, the mean is 0.010 or more, and the sign holds at each seed for each draw of the labelled images. The difference that matters is one point: it is the floor of all four addenda, the rate alone moves scratch by 1.0 to 1.7 points, 5 to 20 real labels buy 1.8 points from scratch, so a smaller advantage is cheaper to get by labelling a few more eyes.",
+  "network": "The harness's own SmallUNet by width only. Width 16 (118,305 parameters) is run again as the reference under the same rules, because the question is a difference of two gains. Width 32 (471,617; 3.99 times) is the replicated larger size: the largest whose replicates fit 6 hours (8 pre-trainings in 80 minutes, cells of 90 to 165 s). Width 48 (1,059,937; 8.96 times) is a third size in the 12-hour size only, at 5 labels: in 6 hours its 8 pre-trainings alone take 160 minutes, so it could have neither two seeds nor a null set per kind. Not width 80 (52 minutes per pre-training, 7 hours for the 8; its cell at 20 labels passes 600 s). Not one more pooling (not a class of the harness; it widens what the network sees together with its size). Not width 52 (1.3 to 1.5 times the time of 48). The names unet_w32 and unet_w48 are added to models.NETWORKS in the experiment's own process; no saved network fits a wider size, so every wide start is pre-trained anew; the saved small networks serve the reference arm.",
+  "tests": "OCTA-500 3 mm, validation part only (eyes 10441 to 10450), in both sizes of the design. It gives the most information per hour by a wide margin: the smallest spreads, all four of them measured, ten validation eyes, and the only validation part that is clean for the project's pictures. Left out with reasons in section 2.2 of the design: Giarratano (4 to 47 draws needed at one label, ten asked by the checks, seeds and set draws never measured after labels, and its validation regions were used to fit the renderer, so an advantage of the project's pictures there could be that fit); ROSE-1 superficial (the draws scatter little, but five validation images set a floor of a point, not clean, restricted); ROSE-1 deep (scratch does not train: 75 to 235 draws for half its floor). The price: the OCTA-500 label is of large vessels, so nothing in the design asks a network for capillaries.",
+  "arms": "Starts: from scratch, and two kinds of simulated set with two draws each: this project's (U = tbt_U_g1lumen_units_inner and its null set null2_U_g1lumen_units_inner) and random curves (A = eval/simsets/null_curves and B, a second draw to be made with make_null_set.make(out, 300, 20261204), about 3 minutes, no PyTorch). Seeds of the pre-training: 0 and 1 for every set at every size (the same seeds for all). Pre-trainings to make first: small network on B (2), width 32 on all four sets (8), width 48 on all four (8, 12-hour size); plus the small network U seed 0 made again, which must be the saved file bit for bit. Recipe unchanged: 2,000 steps at 0.002, windows of 96 px; the experiment's own caller, which does not call experiments.simulated and writes nothing into eval/runs. From scratch per size, number of labels and draw: three initialisations (the cell's own, and untrained networks built under seeds 200 + draw and 300 + draw with the windows held at seed 100 + draw) and one run with twice the steps. Labels: 5 and 1 in the core, 20 after it (20: scratch and the project's four starts, no curves). Draws of the labelled images: 0, 1, 2 of splits.json. Rate: 0.002 for every arm, no other. Steps: 500 / 600 / 1,000 for 1 / 5 / 20 labels, windows of 64 px, batch 4, one thread. Left out: the earlier simulator (no second draw can be made), the picture-label set, the slow rate.",
+  "trainings": 188,
+  "budget_minutes": 359,
+  "budget_basis": "Products of the scout's times on the shared machine, one process, one thread; no training was run for the design. Small network: 38 / 44 / 69 s a job (measured medians). Width 32: 90 / 105 / 165 s (training 75 / 90 / 150 s from 0.150 s a step, plus 15 s for start and scoring, which is my estimate: nobody has timed the scoring of a wider network). Width 48: 170 / 200 / 315 s. A pre-training 3.9 / 10 / 20 minutes. 6-hour size: a core of 155 trainings (11 pre-trainings and 144 cells) in 272 planned minutes, then 20 labels (33 trainings, 87 minutes), which fits the 360 by one minute and is therefore what a busy machine cuts first: 188 trainings, 359 minutes. 12-hour size: 247 trainings in 667 planned minutes (the core, width 48 at 5 labels with 8 pre-trainings and 36 cells in 291 minutes, 20 labels in full in 104). A second thread is not worth it: it bought 1.2 to 1.8 times, takes a processor from the other work, and a two-thread training is another training than the one-thread run, so the saved small starts and the check 'made again to the last digit' would no longer bind the reference arm.",
+  "resolution": "Expected from the small network's measured spreads; the wider network's are not known and are measured by the design. (1) Gain over scratch at one size, two standard errors: 0.011 to 0.015 at one label, 0.006 to 0.011 at five, 0.002 to 0.003 at twenty (from the SD of 'start minus scratch' over three draws of the labelled images, 0.009 to 0.013 / 0.005 to 0.009 / 0.001 to 0.002, and 0.002 between starts). (2) Q1, the change of the gain with size: 0.015 to 0.021 / 0.009 to 0.015 / 0.003 to 0.005 if the draws act independently on the two sizes, tighter if they act alike. So a change of a point can be told at twenty labels, is at the edge at five, and cannot be told at one, where only about two points would show. With two degrees of freedom a 95 % interval is 2.1 times wider than two standard errors. (3) Q2, project against random curves: 0.002 to 0.006 at one and five labels (two draws of the project's set lie at most 0.0016 apart, two seeds of the curves 0.0024 to 0.0058), on the assumption that the curves' draws scatter like their seeds, which nobody has measured. Counts behind this: a standard error of 0.0035 for the gain would take 7 to 14 draws of the labelled images at one label, 3 to 7 at five, 1 at twenty; the comparison of kinds needs seeds and set draws instead, and three draws of the labelled images are plenty there.",
+  "rules_of_reading": "Section 5 of the design, written to be fixed before the first training; tables print the words, a second code computes them again, no composite. Gain at a size: per draw the mean of the project's four starts minus the mean of the three from-scratch initialisations; 'up' or 'down' only where the three draws have one sign, the mean is 0.010 or more and more than two standard errors (draws of the labelled images and starts, mean against standard error of a mean), AND the gain against scratch with twice the steps has the same sign and is 0.010 or more; where only the first holds: 'a gain over scratch at the same steps that twice the steps close'; otherwise 'no difference shown' with the resolution beside it. Trained out: the from-scratch arm is called so where twice the steps add under 0.005 or under twice the spread of its initialisations; otherwise a fixed sentence stands beside every reading of that cell. Q1: the paired difference of the two sizes' gains by the same rule: 'larger', 'smaller', or 'no change of the gain shown' with 'a change of a point is excluded' or 'is not excluded'. Q2: one number per set (mean over seeds and draws); four differences across kinds against two inside a kind, one set against one set; 'the kinds differ' by the four conditions in the question, otherwise 'no difference shown between the kinds' with the resolution. Never 'washed out', 'does not differ', 'one draw is enough'. Gains of two kinds against the same from-scratch runs are one finding. Marks that decide nothing: THRESHOLD (another word at each run's best threshold, from the kept counts), THIN (the word fails with one validation eye left out). Kept per cell: the loss of every step, and for each of 31 thresholds and each trained and validation image the counts marked, labelled and both. Items 10, 12, 13, 15 and 16 are met, item 10 in its least form (one null set per kind, not three). Item 7 (both rates) is not met.",
+  "what_it_cannot_say": [
+   "Nothing about capillaries: the label is of large vessels, and the tests with capillary-level labels are not clean, have five validation images or have no from-scratch arm that trains.",
+   "One test and ten validation eyes of a provisional copy with about a fifth diseased eyes, seen by four experiments before: a further look, not a replication, and nothing of a test part.",
+   "A network of 0.47 million parameters (1.06 million at five labels in the 12-hour size), larger by width only: not the networks of several millions that the field uses, and not depth.",
+   "One rate (0.002): whether a slower fine-tuning, which keeps more of a pre-training, changes with size is not asked; scratch is tested at twice the steps, not at four times.",
+   "One pre-training recipe (2,000 steps at 0.002), not tuned to the width.",
+   "Three draws of the labelled images: at one label that is three images; a change of the gain under about two points at one label and under about one at five is not resolved.",
+   "Two draws per kind: the word 'the kinds differ' stands by chance about once in eleven before its other conditions (three draws per kind: once in 130; simulated in chance.py), and the scatter between draws has one degree of freedom per kind.",
+   "The two kinds differ in more than anatomy: 87 pictures against 270 and another label rule.",
+   "Not the earlier simulator (no second draw exists), so 'as good to within about a point' is not tested at a wider size; not the picture label; with twenty labels not the curves.",
+   "The expected resolutions rest on the small network's spreads and, for the curves, on an assumption; the 15 s for scoring a wider network is an estimate."
+  ],
+  "order_and_cut": "One order per budget, both written before the first training; the coordinator picks the budget. Core (both): B0 tests and the small network U seed 0 made again (must be the saved file); B1 curve set B made and the small network pre-trained on it; B2 small network at 5 labels (its cells that earlier experiments hold must give those records again, or the queue ends before any wide hour is spent); B3 width 32, the eight pre-trainings, seed 0 of all four sets before seed 1; B4 width 32 at 5 labels; B5 small network at 1 label; B6 width 32 at 1 label. 6 hours: then 20 labels (small network's new from-scratch runs, then width 32). 12 hours: then width 48 (pre-trainings, then 5 labels), then 20 labels at both smaller sizes. The cut: before the first job of a block its planned minutes are added to the minutes spent (wall seconds of the queue's processes with PyTorch loaded); if the sum is over the budget the queue ends and that block and all after it are not run; the width 48 pre-trainings start only if they and their cells fit together; nothing is run in another order, nothing added; within a block draw by draw, and a size and number of labels with fewer than three draws gets no reading. The order is the order of what is kept: 5 labels first (serves both questions), then 1 label (largest gain, cheapest cell, best chance to see the kinds apart), then the third size or 20 labels. One job at a time, one thread, nice 5, only while no other process has PyTorch loaded.",
+  "open_decisions": [
+   "The budget, 6 or 12 hours, before the first training: the two orders differ after the core.",
+   "In the 12-hour size: a third size at five labels (as written) or replication instead (a third seed of every set, 74 minutes at five labels; or draws 3 to 5 of the labelled images, which need the guard's list of draws widened). I chose the third size because an effect that grows with size is told sooner by a longer step than by a third seed.",
+   "A third draw per kind (about 110 minutes of trainings at the two smaller sizes plus 30 minutes of rendering for the project's set): it brings the chance of a false 'the kinds differ' from one in eleven to one in 130. Not in either size.",
+   "Whether one point is the difference that matters: the owner's call; every count in the design follows from it.",
+   "Whether a second one-thread process may run beside the first (pre-trainings beside cells): it leaves every number as it is and about halves the clock, but needs the rule 'no other process with PyTorch' lifted for the experiment's own second process and the times per step measured again.",
+   "Whether the small network's cells that E27c and E27d hold are made again throughout (as written for 1 and 5 labels) or stand in from those records (as written for 20 labels in the 6-hour size).",
+   "The seed of the second curve set (20261204 proposed) and its 300 pictures.",
+   "Leaving out the earlier simulator, the slow rate and the three tests with capillary-level labels: the design says nothing about capillaries, and the coordinator may hold that this misses the owner's question."
+  ]
+ },
+ {
+  "design_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/design_a/design.md",
+  "question": "Q1 (the 6 hours): 'After five real labels (and after one) the gain of a network pre-trained on this project's set over the same network trained from scratch at the same rate (0.002) is the same for a network nine times as large as for the small one.' Contradicted when the difference of the two gains, taken on the same labelled images, lies outside its interval over the draws of the labelled images and is a point or more: then the small network hid the gain (worth more) or inflated it (worth less). Q2 (added with 12 hours): 'After five real labels a large network pre-trained on this project's eyes ends where one pre-trained on random curves ends.' Contradicted when the difference between the kinds is larger than what two draws of ONE kind lie apart (each kind has its second draw), is a point or more, and holds at 0.002 and at 0.0003. By-products with rules of their own and no extra training: whether two draws of this project's set differ after labels at the large size; the score with no real label at the large size (the one claim the earlier experiments leave to the project's eyes); whether training from scratch is trained out at 0.002 (never tested on OCTA-500 by more steps); what two initialisations of the from-scratch arm lie apart (never measured). Left out, with reasons in section 2 of the design: the earlier simulator (no second draw of it can be made, so only 'one draw of each set' and no ranking), twenty labels, Giarratano and ROSE-1, a gain at 0.0003, a second larger size.",
+  "network": "models.SmallUNet((48, 96, 192)): the harness's own class with three times the widths, 1,059,937 parameters (8.96 times; I checked 459 c^2 + 50 c + 1), name unet_w48 added to models.NETWORKS in the experiment's process. Not larger: widths 80 cost 52.5 minutes per pre-training, so the least the checks ask (two seeds, two draws of a set) is 3.5 hours before the first label, and its cell at twenty labels passes 600 s. Not smaller: widths 32 are a factor of four, and 'no change shown' over a factor of four leaves the limit nearly where it was; under one budget it buys about 1.4 times the resolution, while a factor of nine shows 1.6 times as much if the effect grows with the logarithm of size. Not widths 52 (1.3 to 1.5 times the time for 1.17 times the parameters), not one more pooling (another architecture). The SMALL network (118,305) runs beside it in every cell under the same text, because Q1 is a difference between sizes, the earlier records have one from-scratch initialisation per draw and no scores per threshold, and records of another addendum are not pooled; its cells that E27d holds must come out to the last digit. All 125 saved networks are the small one: none fits the large network. For the small network six saved ones are used by SHA-256 (U s0, s1; null s0, s1; random curves s0, s1); their seed 2 is not used.",
+  "tests": "One: OCTA-500 3 mm (octa500_3m), Dice against the large-vessel strokes, scored on the ten validation eyes 10441 to 10450 exactly. It is the only validation part that is clean for the project's pictures and the only test with all four spreads measured. The first test's guard fd_guards.py unchanged; no test part opened, listed or scored; no ROSE image loaded at all; no network that saw a real label written to disk. Not used: Giarratano (needs ten draws, not clean), ROSE-1 superficial (five images, differences at the floor), ROSE-1 deep (training from scratch does not train, so there is no gain to compare between sizes).",
+  "arms": "KINDS, each with its second draw: this project's set U and its null set (same 24 eyes and trees, bed, added traits and noise drawn again; label large by lumen); with 12 hours random curves (null_curves, seed 20261203) and a second draw to be made with make_null_set.make(out, 300, seed=20261204), about 3 minutes, no training. PRE-TRAINING SEEDS 0 and 1 for every set and both sizes; recipe unchanged (2,000 steps, 0.002, windows 96 px, one thread), made through train.run_and_score with save_record replaced, not through experiments.simulated (which opens records in eval/runs). To make first: large U_s0, null_s0, U_s1, null_s1 (6 hours); large curves_s0, curvesB_s0, curves_s1, curvesB_s1 and small curvesB_s0, curvesB_s1 (12 hours). FROM SCRATCH: two initialisations per draw of the labelled images: 'scratch' (the harness's own under seed 100 + draw) and 'scratch_b' (an untrained network built under seed 7000 + draw, saved with its SHA-256 and handed in as a start; windows stay those of the draw). LABELS: k = 5 on six draws of the labelled images (0 to 5); k = 1 on four draws in 6 hours, six in 12. Draws 3 to 5 are the harness's few_label_draw with those numbers; I computed them from splits.json alone (draw_ids.json): my copy of the rule gives draws 0 to 2 as the splits file lists them, k = 1 gives six different eyes, k = 5 gives 26 different of 30, all in the training part. The cell's check 'draws 0 to 2' must be replaced by 'the plan's draws and identifiers'. RATES AND STEPS: every arm read against scratch at 0.002 with 500 (k = 1) and 600 (k = 5) steps; from scratch also with twice the steps on draws 0 to 2 (the test for 'trained out'); with 12 hours the eight pre-trained starts also at 0.0003 at k = 5, no from-scratch run at that rate. One thread, batch 4, windows 64 px, seed 100 + draw.",
+  "trainings": 130,
+  "budget_minutes": 360,
+  "budget_basis": "6 hours: 4 pre-trainings + 126 trainings on real labels = 130, 343 planned minutes of a budget of 360. 12 hours: 10 pre-trainings + 252 trainings = 262, 692 planned minutes of 720. Planned seconds per job, one thread at nice 5 on the shared machine: large network 165 s (k = 1) and 195 s (k = 5), with twice the steps 305 and 365 s, a pre-training 21 minutes; small network 40 and 46 s, twice the steps 68 and 80 s, a pre-training 4 minutes. From the scout: 0.579 s per step at 96 px and 0.287 s at 64 px for widths 48 (load 2.2 to 3.5), E27d's job medians for the small network. NOT measured by anyone: the scoring time of the large network; the 15 to 23 s per job I add are my estimate (a whole picture costs about two steps' worth of time). The margin is thin (5 % and 4 %); the cut rule takes the last blocks if the machine is slower. A second thread: NO. It bought 1.2 to 1.8 times under load (1.2 to 1.4 at 96 px, where the pre-trainings are), takes a processor from the other work on a machine of four, makes the small network's cells another training than the earlier experiments' records (so the planted cell could no longer tie this code to them), and whether a two-thread run repeats itself to the last digit was not measured. The budget counts wall seconds of every process of the queue with PyTorch loaded; the clock runs longer.",
+  "resolution": "All from the small network's measured spreads on this validation part; what the large network scatters is not known. Q1 at five labels, six draws: 'start minus scratch' has a standard deviation over draws of 0.005 to 0.009 at 0.002; for the difference of two such gains on the same images I take 0.005 to 0.013, so a half width (2.571 standard errors) of 0.005 to 0.014 against a gain of 0.020 to 0.023: a halving, or a gain half as large again, can be told from none; a change by a quarter cannot. Q1 at one label: four draws (6 hours) give 0.014 to 0.029 against a gain of 0.028 to 0.032, so only a change of half the gain or more; six draws (12 hours) 0.009 to 0.019. Two draws of one set at the large size: the interval over six draws is narrow, the floor of 0.010 binds: a point is seen, 0.4 of a point (E27d's limit) is not. Q2: the spread comes from one null pair per kind, h = 2.15 x root(N_P^2 + N_C^2) with two degrees of freedom at most; with N_P of 0.0005 to 0.0016 (E27d) and N_C guessed at 0.003 to 0.006 that is 0.007 to 0.013, about a point. For scale (E27c, small network, one label): this project's set minus random curves was +0.002 to +0.010 at 0.002 (under the resolution) and about +0.02 at 0.0003 (above it).",
+  "rules_of_reading": "The unit of every interval is the DRAW of the labelled images; seeds are averaged inside a draw; mean m, standard error s/sqrt(n), half width h = t x standard error (t = 2.571 for six draws, 3.182 for four, 4.303 for three); floor 0.010; words printed by the table maker and computed a second time by separate code; no number across k, no composite. R1, gain at one size: G = mean of the four project starts minus mean of the two from-scratch initialisations, both at 0.002; 'gain' if m - h > 0 and m >= 0.010, 'cost' if the reverse, else 'no gain or cost shown' with the interval; the four starts against the same scratch runs are ONE finding. R2, Q1: DD = G(large) - G(small) per draw; 'worth more with the large network' if m - h > 0, m >= 0.010, each of the four starts by itself has that sign, and R6 does not speak against it; 'worth less' with the signs turned; else 'no change of the gain shown' with the interval and 'this design could tell a change of h (or a point, whichever is larger) from none'. R3, two draws of one set: null minus first draw (means of two trainings); 'the draws differ' if the interval excludes zero, |m| >= 0.010 and the two seed-by-seed differences have one sign and lie closer to each other than their mean to zero; else 'no difference shown between the draws' with the resolution; never 'washed out' or 'one draw is enough'. R4, Q2, per rate: K = project minus curves (four starts each) held like against like against the two null differences (standard error half the root of N_P^2 + N_C^2); 'the kinds differ' if |m| exceeds that half width, the half width over the draws of the labelled images and 0.010, with seed 0 alone and seed 1 alone agreeing in sign; 'after five labels' needs both rates, one rate gives 'it depends on the rate'; every sentence carries 'one second draw of each kind'. R5, no label: one number per pre-trained network at its own threshold and at a threshold from the 140 real training eyes; 'stands apart with no label' only if the lowest of this project's four lies 0.010 above the highest of the curves' four in both readings. R6, trained out: every large from-scratch run ends with a loss at most 0.05 above the small network's run on the same windows, and twice the steps give less than 0.005; otherwise every gain there carries 'AGAINST A FROM-SCRATCH ARM THAT IS NOT TRAINED OUT', and if what twice the steps give differs between the sizes by half of |DD| or more, Q1's word becomes 'not told apart'. Marks that decide nothing: other word on the wider grid; other word at each run's best threshold (from the kept counts); THIN and NEAR from leaving one validation eye out. Kept: true and false positives and false negatives per image at every threshold of both grids and of 0.01 to 0.99, the loss of every step, both initialisations, seconds per step; the table maker's own SHA-256. Nothing is mended after the fact; no rate chosen by a validation score. Decision table for a README and for the final comparison: section 1 of the design.",
+  "what_it_cannot_say": [
+   "Anything about networks of the size the field uses (ten to thirty million parameters), another architecture, or a size between: it is one step in width, a factor of nine.",
+   "Anything about capillaries: the one clean test asks for LARGE vessels only, so whether this project's capillary beds are worth anything to a network is asked by no clean validation part.",
+   "Whether the small network's pre-training recipe (2,000 steps on 87 pictures at 0.002) suits a network nine times as large: 'worth less' can be the recipe's doing; nothing is tuned, the loss and the no-label reading stand beside.",
+   "A gain at the rate 0.0003: a gain is read with both arms at 0.002 only (item 7 of the coordinator's list is not met for gains); Q2, which needs no from-scratch arm, is read at both rates.",
+   "Anything at twenty labels, on Giarratano, ROSE-1 superficial or ROSE-1 deep, or about the earlier simulator of the other group (it cannot have a null set).",
+   "The scatter between draws of a set: one null pair per kind (item 10's 'better three' is not met), so Q2 resolves about a point on two degrees of freedom at most; and this project's null keeps the eyes while the curves' second draw is all new pictures, so the two floors are not the same kind of re-draw.",
+   "With 6 hours: nothing about WHICH pictures (Q2), and at one label only a change of half the gain or more.",
+   "More than ten validation eyes of a provisional copy with a fifth diseased eyes give; draws 0 to 2 and these ten eyes have been looked at by four experiments; it is the validation part, to be confirmed once on the test part.",
+   "Anything about time: the large network costs about five times the small one per step and no arm is matched for it.",
+   "Two from-scratch initialisations per draw, not three."
+  ],
+  "order_and_cut": "One order for both sizes; the 6-hour run is the first eight blocks of the 12-hour run. B0 planted tests and one planted cell that must be E27d's record again (2 min) -> P1 pre-train the large network on U and the null set, seeds 0 and 1 (84) -> Z1 readings with no label (8) -> A5a k = 5, draws 0-2, both sizes, six arms (72) -> L5 from scratch with twice the steps, k = 5, draws 0-2 (22) -> A5b k = 5, draws 3-5 (72) -> A1a k = 1, draws 0-2 (62) -> A1b k = 1, draw 3 (21): 343 minutes, the 6 hours end. Then P2 make the second curve set and pre-train on both curve sets (96) -> Z2 (8) -> C5 curves at k = 5, 0.002 (48) -> S5 all eight starts at k = 5, 0.0003 (96) -> A1c k = 1, draws 4 and 5 (41) -> L1 twice the steps at k = 1 (19) -> C1 curves at k = 1 (41): 692 minutes. THE CUT, fixed in advance: before a block starts its planned minutes are added to the minutes spent; over the budget (360 or 720), that block and every later one are NOT RUN; nothing is run in another order to mend a cut and nothing is added. Within a block the cells of one draw run together, large and small side by side. A reading at a k needs three whole draws at both sizes, and the number of draws stands beside every number. So a slow machine costs A1b, then A1a (6 hours) or C1, then L1 (12 hours); Q1 at five labels is complete after 261 minutes. If the first large from-scratch cell has a loss that is not finite, the queue ends and the coordinator is told; no rate is changed inside the experiment. One process at a time at nice 5, 600 s per cell and 30 minutes per pre-training, nothing killed that is not its own, scheduling weights left alone.",
+  "open_decisions": [
+   "6 hours (Q1 alone: does size change the gain) or 12 hours (Q1 and Q2: which pictures): a budget of 360 or 720 minutes of jobs written into the addendum.",
+   "Twenty labels for Q1 (118 planned minutes, both sizes, three draws) in place of the blocks S5 and C1 (137 minutes)? Then Q2 is read at 0.002 only and its sentence carries 'at one rate'. As written, nothing is said about twenty labels.",
+   "The numbers that are mine and could be others: the floor 0.010; 'trained out' as less than 0.005 from twice the steps and an end loss within 0.05 of the small network's; the seeds 7000 + draw and 20261204; six draws of the labelled images.",
+   "The earlier set (eyes 6301 to 6324) as a third draw of this project's kind with OTHER eyes at the large size: two pre-trainings (42 minutes) and about 48 minutes of cells at five labels; in neither size as written, so the project's floor comes from a re-draw that keeps the eyes.",
+   "One thread, as proposed; if two are wanted, then for every training of both sizes or for none, after a check that one two-thread cell gives its record twice.",
+   "Whether the new draws 3 to 5 of the labelled images may be used: they need one check of the cell's copy changed and are listed by identifier (draw_ids.json in the design folder).",
+   "Whether the earlier simulator is wanted in spite of having no null set (four more pre-trainings, 84 minutes, and its cells; its sentences could only carry 'one draw of each set' and no ranking). I left it out.",
+   "The margin of 5 % (6 hours) and 4 % (12 hours) rests on timings from a shared machine and on my estimate of the large network's scoring time, which nobody measured: a ten-minute timing of one large cell's scoring before the text is fixed would settle it."
+  ]
+ },
+ {
+  "synthesis_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/e35_design/judge/design.md",
+  "verdict": "run the design I wrote",
+  "reasons": "Run it now, in the six-hour size. A result can change three things that must be fixed before the final comparison and that do not hang on which prototype rendered the pictures.\n\n1. Which network the final comparison is planned with. Whether size changes the few-label gain is mostly a fact about the from-scratch arm and about pre-training on any curve-like picture, so the answer keeps.\n2. Whether 'this project's pictures end above random curves at the low rate' survives a second draw of each kind. E27c read it at five labels and 0.0003 (+0.0136 to +0.0194 in all four pairings, nothing at 0.002) with one draw of each set. The curves have never had a second draw. The small network's half of this costs about 35 minutes.\n3. The words 'one small network' beside every README sentence.\n\nWhat will not keep: the numbers of the comparison of kinds and of the no-label readings, because the final pictures are other pictures.\n\nWhy neither design as it stands:\n- Design A's six hours ask the gain alone at nine times and nothing about which pictures. Its gate comes after 84 minutes of pre-training.\n- Design B asks about the kinds only at 0.002, where the small network shows +0.0015 between them, and not at 0.0003, where it shows +0.0165. It reads the gain on three draws by two standard errors.\n\nBoth rates and both kinds fit six hours only at four times the parameters, so the design uses B's size with A's statistics. I trained nothing. I measured only forward time on random numbers. No test part, eval/runs or results file was opened, and no safeguard of the service refused anything.",
+  "design_in_short": "**Network.** The harness's U-Net with widths 32, 64, 128 (471,617 parameters, 3.99 times), name unet_w32, with the small network (118,305) beside it in every cell. One thread, one process.\n\n**Test.** OCTA-500 3 mm, validation eyes 10441 to 10450 exactly, guard fd_guards.py unchanged. Five labels and no other number of labels.\n\n**Sets.** Two kinds, each with a second draw: this project's U and its null set; random curves and a second draw to be made with make_null_set.make(out, 300, seed=20261204).\n\n**Starts.** Pre-training seeds 0 and 1 for every set at both sizes.\n- Small network: six saved networks by SHA-256 (verified now) and two to make on the second curve set.\n- Wider network: all eight to make, by the harness's recipe through train.run_and_score with save_record replaced.\n\n**From scratch.** Two initialisations per draw: the harness's own under seed 100 + draw, and an untrained network built under seed 7000 + draw and handed in as a file.\n\n**Questions.**\n- Q1: the gain over scratch at 0.002 on six draws of the labelled images (draws 0 to 5 by the harness's rule, identifiers listed). The difference of the two sizes' gains is read with a 95 % interval over draws and a floor of 0.010.\n- Q2: this project's kind against curves at 0.002 and 0.0003 on draws 0 to 2, one set against one set (four differences across against two inside a kind).\n- By-products with rules of their own: two draws of one set, the no-label reading at both sizes, 'trained out' by twice the steps, and the gain at 0.0003 as a description.\n\n**Order.** A gate comes first: planted tests, three identity checks against earlier records and the saved file, two wider from-scratch cells with stop rules on training losses. Then pre-trainings, no-label readings, fast cells on draws 0-2, twice the steps, fast cells on draws 3-5, the eight starts at the slow rate, scratch at the slow rate.\n\n**Size.** 174 trainings (11 pre-trainings, 163 on real labels), 321 planned minutes of a budget of 360. Blocks are cut from the end when planned plus spent minutes pass the budget. The clock will run about 5.5 to 10 hours.\n\n**Twelve hours** (budget 720, 646 planned, 259 trainings) add the nine-times network for Q1 at five labels on six draws with a trend rule, and twenty labels at four times. They do not add the kinds at nine times.",
+  "taken_from_a": [
+   "Six draws of the labelled images (draws 3 to 5 by the harness's own rule) and 95 % intervals with the draw as the unit. I checked that these draws lie in the training part and that only one check of the cell's copy changes, not the guard.",
+   "Two initialisations of the from-scratch arm, the second an untrained network handed in as a file so that the windows stay those of the draw.",
+   "The rule that Q1's word falls ('not told apart') where what twice the steps give training from scratch differs between the sizes by half the change or more.",
+   "Both rates for the comparison of kinds: its block S5, moved from the twelve-hour part into the six-hour core.",
+   "The planted cell that must be E27d's record again, and small-network cells made again under the new addendum instead of pooled.",
+   "Counts at every threshold on a fine grid (0.01 to 0.99 plus both of the harness's grids), per validation eye and per trained image.",
+   "The no-label reading with a second threshold from the 140 real training eyes, and its 'stands apart' rule.",
+   "The table of what follows from each outcome, fixed beforehand; one order whose first part is the six hours; the cut by whole blocks.",
+   "The marks that decide nothing: other word on the wider grid, other word at each run's best threshold, THIN, NEAR.",
+   "The refusal of a second thread, with its reasons."
+  ],
+  "taken_from_b": [
+   "The four-times network (widths 32, 64, 128) as the size whose replicates fit six hours with both kinds and two seeds each; nine times only as a further size with more hours.",
+   "The comparison of kinds read one set against one set: four differences across kinds against the two inside a kind. Its chance computation is confirmed (0.0917 by my simulation).",
+   "'Trained out' tested by more steps alone, since the end loss cannot say it under a cosine schedule; and the gain read against scratch with twice the steps as well ('a gain that twice the steps close').",
+   "The small network pre-trained on U with seed 0 again, which must be the saved file bit for bit, as the test of the pre-training route.",
+   "The development record in eval/runs_dev as the reference of the small curve starts, never the record of that tag in eval/runs.",
+   "The second curve set with seed 20261204 and 300 pictures.",
+   "Twenty labels as the place where a change of the gain is resolved best; it is put into the twelve-hour part with its own twice-the-steps check.",
+   "The sentence that every reading carries (rate, validation part, large-vessel label)."
+  ],
+  "faults_of_a": [
+   "Six hours ask nothing about which pictures: the comparison with random curves comes only with twelve hours, though the earlier finding is that the gain is not shown to be this project's eyes'.",
+   "The gate comes late and is narrow: four pre-trainings (84 minutes) run before the first large from-scratch cell, and the only stop is a loss that is not finite. A network that trains badly but finitely spends the whole budget.",
+   "One label is not resolved and takes a fifth of the budget. Recomputed from E27d's records, the half width for the difference of two gains is 0.018 to 0.025 with four draws and 0.027 to 0.039 with three, against a gain of 0.030. The 5 % margin makes three draws likely. Twenty labels, which three draws resolve to under half a point, are left out.",
+   "R6 (a) cannot fail where it matters: a wider network has the lower end loss on the same windows, and every run is flat at the end of a cosine schedule.",
+   "R2 condition (3), 'each of the four starts by itself has that sign', is not a second witness: the four share the from-scratch runs at both sizes.",
+   "R4's interval (2.15 x root(N_P^2 + N_C^2), two degrees of freedom) is too narrow when the kinds scatter unequally. With curves three times as scattered, the degrees of freedom are 1.2 and the factor is about 4.2.",
+   "The record that serves the small curve starts with no label is not named. A builder who took the record of that tag in eval/runs would open test-part scores (the slip of item 11).",
+   "Budget: 343 of 360 planned minutes on times from a shared machine, and no clock time given. E27d's jobs ran about 15 % over their planned seconds, and its queue took 232.5 minutes of clock for 136.7 of jobs.",
+   "Items of FOR_THE_FINAL_COMPARISON: 7 is not met for a gain, 10 only in its least form, and the earlier set does not stand beside U. The design says all three itself."
+  ],
+  "faults_of_b": [
+   "The kinds are compared at 0.002 only, where the small network shows +0.0015 between them at five labels, and not at 0.0003, where it shows +0.0165. A comparison of kinds has no from-scratch arm, so its reason for leaving 0.0003 out does not apply.",
+   "The gain is read on three draws, with the word formed by 'two standard errors' on two degrees of freedom. My simulation gives a false 'larger' or 'smaller' in 0.6 to 3.8 % of cases at five labels and 7 to 13 % at one label. A true change of 1.5 points is found in 74 to 89 % of cases, against 87 to 97 % for six draws with a 95 % interval.",
+   "The reading that Q1 resolves best (twenty labels) is the first to be cut: the six-hour size is planned at 359 of 360 minutes.",
+   "The twenty-label block lets E27d's records stand in for the small network's cells. That pools records of another addendum, which the cell refuses, and those records hold no counts per threshold.",
+   "No stop rule for the wider network at all, and its eight pre-trainings (81 minutes) run before its first cell.",
+   "'Trained out' also passes where twice the steps add less than twice the spread of the initialisations, so a widely scattering from-scratch arm would be called trained out.",
+   "It says draws 3 to 5 need 'the guard's list of draws widened'. The guard has no rule on draws; it is one check in fd_core._check_numbers.",
+   "On draws 0 to 2 at 0.002, every small-network number except the new curve set and the new initialisations is a record made again. No labelled image is new.",
+   "'Grows with size' in the twelve-hour size is formed from two means without an interval, the nine-times one on three draws.",
+   "Items of FOR_THE_FINAL_COMPARISON: 7 is not met at all, 10 only in its least form. The design says both itself."
+  ],
+  "trainings": 174,
+  "budget_minutes": 360,
+  "what_each_outcome_would_mean": "**Q1, the gain after five labels at 0.002, wider against small network**\n- 'Worth less with the wider network': a README names the network beside every few-label gain. If the wider network's own gain is 'not shown', 'pre-training helps with few labels' is limited to the small one. The final comparison plans both sizes and confirms the wider network's gain. Next experiment: the nine-times step.\n- 'Worth more': the few-label tables understate the gain. The final comparison runs with the wider network or both. Next: nine times.\n- 'No change of the gain shown' (with its interval, expected about 0.7 to 0.9 of a point): the tables stand for 0.12 and 0.47 million parameters to within that. The small network carries the final comparison, with one block at the wider size.\n- 'Not told apart': what more steps give training from scratch differs between the sizes. The next experiment is scratch with more steps, and the final comparison gives scratch more steps or carries the sentence.\n\n**Q2, this project's pictures against random curves, each kind with a second draw**\n- Small network at 0.0003, 'the kinds differ': E27c's one-draw reading holds. A README may say that at the low rate this project's pictures are the better start after five labels (validation part, large vessels). The final comparison gets that claim to confirm and must fix its rate beforehand.\n- Small network at 0.0003, 'no difference shown': E27c's reading was one draw of the curves. No README says the project's pictures beat curves after labels, and curves stay the yardstick.\n- Wider network, same word as the small one: four times does not change the picture of the kinds, and the small network can carry that comparison.\n- Wider network, 'the kinds differ' at 0.002 too: the first sign at the fast rate that the eyes matter to a network with more room. The wider network goes into the final plan, and nine times with both kinds is next.\n- Wider network, 'no difference shown' where the small one has one: the low-rate advantage shrinks with size, and a README limits it to the small network.\n\n**No label**\n- 'Stands apart at the wider size': the no-label claim against curves holds at both sizes.\n- The wider network scores lower: the number names its network, and the recipe (2,000 steps on 87 pictures) becomes the next question.\n\n**The gate ends the queue**\n- The wider network does not train with the small network's numbers. Nothing is planned with it until a rate is fixed on training-side data.\n\nIn every case the comparison of kinds and the no-label readings are of prototype sets and are asked again with the final pictures.",
+  "risks": [
+   "The wider network's scatter is unknown: every stated resolution is the small network's.",
+   "The pre-training recipe (2,000 steps at 0.002 on 87 or 270 pictures) is not tuned to the size, so 'worth less' can be the recipe's doing.",
+   "The gate can end the experiment in its first ten minutes or after the first wide pre-training; the result is then only that sentence.",
+   "A slower shared machine cuts from the end: first the from-scratch arm at 0.0003, then the eight starts at 0.0003, which carry half of Q2. Planned 321 of 360 minutes, with 8 % for load already in the wider network's planned seconds.",
+   "The clock runs about 5.5 hours alone and up to about 10 beside another queue.",
+   "Four times may be too small a step: 'no change shown' leaves 'small networks only' standing.",
+   "One second draw per kind, and of two different kinds of re-draw (the project's keeps eyes and trees, the curves' is all new pictures). The kinds also differ in picture count (87 against 270) and label rule.",
+   "It is a fifth look at the same ten validation eyes. Draws 0 to 2 are known cells for the small network, and the six draws share four eyes, so the interval is a little too narrow.",
+   "Seven declared changes to the cell's copy can hide a slip; the planted tests and the comparison with earlier records are the guard against it.",
+   "Twelve-hour size: the nine-times recipe is the least tested thing (the probe saw 300 of its 2,000 steps), and it leaves the kinds at nine times unasked."
+  ],
+  "decisions_for_the_coordinator": [
+   "Whether to run it now (my verdict: yes), and with which budget: 360 minutes of jobs as written, or 720. The clock is about 5.5 to 10 hours, or 11 to 20, on a machine that other work shares.",
+   "The size for the six hours: four times with both questions (as written), or nine times with the gain alone (design A's blocks, which I would then run under this design's gate and rules, with twenty labels in place of one label). This is the one real choice between the two designs.",
+   "Whether draws 3 to 5 of the labelled images may be used. They are new draws by the harness's own rule, all in the training part; one check of the cell's copy changes and the guard is untouched. Without them Q1 stands on three draws and resolves only 1.6 to 2.2 points.",
+   "Whether the second six hours are fixed now (nine times for Q1 at five labels on six draws, plus twenty labels at four times) or decided as a new experiment with its own addendum once the first six are read. I advise the latter.",
+   "The numbers that are mine: 'trained out' as under 0.005 from twice the steps; the gate's limits of 0.45 (end loss of a wide from-scratch cell) and 0.31 (end loss of the first wide pre-training); the seeds 7000 + draw and 20261204; 95 % intervals with the draw as the unit. The floor of 0.010 is the earlier addenda's; whether a point is the difference that matters is the owner's call.",
+   "What is left out, to be confirmed: the earlier simulator (it can have no null set; two halves of 250 pictures as two draws would cost about two hours); the earlier set of other eyes at the wider size (about 50 minutes); one label and twenty labels in the six hours; Giarratano and ROSE-1, so nothing about capillaries.",
+   "Whether a result may be quoted in a README before the final comparison; if so, with 'validation part' and the network size beside it."
+  ],
+  "not_checked": [
+   "Nothing was trained: how the wider network trains from scratch or further on real labels, and how it scatters, is unknown.",
+   "The scout's times per step were taken as they are. My only timing is the forward pass of one 304 px picture on random numbers (0.071, 0.223 and 0.456 s for the three widths, one thread, load 1.3), from which the scoring time of a wider cell is inferred.",
+   "No file of a test part, nothing in eval/runs, and no eval/results file was opened; check_protocol.py was not run.",
+   "E27c's records were not read: its numbers for random curves come from the tables of few_equal/build/answer.md. E27d's numbers I recomputed from its validation-part records.",
+   "That tt_core.py's pre-training route opens nothing in eval/runs is the scout's reading. I saw only its lines that call train.run_and_score inside fd_core.harness_call and its own save_record.",
+   "The plan-block format a builder needs was not written out; E27d's addendum is the model, and I verified only its start entries and hashes.",
+   "What the overlap of four eyes among the six draws does to the interval was not quantified.",
+   "The untrained-file route for the second initialisation was read in train.py but not run; the design's gate tests it before anything else.",
+   "The simulated sets were checked by picture count only (96, 96, 300) and the curve maker by its seeding line; no second curve set was made.",
+   "Whether another queue or PyTorch process will be on the machine when this runs.",
+   "The twelve-hour blocks rest on fewer measurements than the six-hour ones: the nine-times cell times come from runs of 145 steps, and the pre-training time from a probe of 295 steps."
+  ]
+ }
+]

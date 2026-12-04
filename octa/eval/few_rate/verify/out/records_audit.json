@@ -1,0 +1,265 @@
+{
+ "records": 83,
+ "first_test_training_records": 180,
+ "problems": [],
+ "checks": {
+  "addendum": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "own_code_now": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "harness_now": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "numbers": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "seed_threads_window_batch": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "trained_on": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "scored": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "weights": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "losses": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "no_network_kept": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "threshold_from_grid": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "after_the_addendum": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "wider_grid_never_worse_on_the_k_images": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  },
+  "summary_is_mean_of_rows": {
+   "holds_in": 83,
+   "of": 83,
+   "not": []
+  }
+ },
+ "cells": {
+  "in_the_plan_block": 83,
+  "typed_by_the_checker_from_section_4": 83,
+  "the_two_agree": true,
+  "records_that_are_no_cell": [],
+  "cells_without_a_record": [],
+  "by_variant": {
+   "base": 14,
+   "rate": 48,
+   "long": 15,
+   "slow": 6
+  }
+ },
+ "code": {
+  "versions_of_the_experiments_code_among_the_records": 1,
+  "versions_of_the_harness_among_the_records": 1,
+  "versions_of_the_harness_among_the_first_tests_records": 1,
+  "harness_of_the_first_test_is_the_harness_of_the_second": true,
+  "guards_file_is_the_first_tests": true,
+  "guards_file_in_the_first_tests_records": true
+ },
+ "times": {
+  "addendum_fixed": "2026-12-04 04:50:02",
+  "first_record_started": "2026-12-04 04:50:21",
+  "first_record": "base__rose1_svc__20__0__scratch",
+  "last_record_ended": "2026-12-04 06:33:07",
+  "records_that_overlap_in_time": [],
+  "records_started_before_the_queue_0453": [
+   "base__rose1_svc__20__0__scratch",
+   "base__rose1_svc__20__0__g1s_units_svc",
+   "base__giarratano__1__0__kreitner"
+  ]
+ },
+ "thresholds_seen": [
+  0.05,
+  0.4,
+  0.45,
+  0.5,
+  0.55
+ ],
+ "records_whose_wider_grid_takes_another_threshold": [
+  "rate__giarratano__1__0__kreitner: 0.05 -> 0.01; validation 0.6742 -> 0.7333"
+ ],
+ "records_with_a_ceiling_or_an_empty_picture": [],
+ "base_cells": {
+  "n": 14,
+  "identical_to_the_first_tests_record": 14,
+  "rows": [
+   {
+    "cell": "base__giarratano__1__0__kreitner",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.786599418168639,
+    "first_test_score": 0.786599418168639,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__giarratano__1__0__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.6934440941717832,
+    "first_test_score": 0.6934440941717832,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__giarratano__1__1__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.820913837491084,
+    "first_test_score": 0.820913837491084,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__giarratano__1__2__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.8063491044094607,
+    "first_test_score": 0.8063491044094607,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__giarratano__20__0__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.8823693943187702,
+    "first_test_score": 0.8823693943187702,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__giarratano__20__1__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.8858937037037848,
+    "first_test_score": 0.8858937037037848,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__giarratano__20__2__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.8851987547152003,
+    "first_test_score": 0.8851987547152003,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__1__0__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.7463580901638727,
+    "first_test_score": 0.7463580901638727,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__1__1__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.7407281598331321,
+    "first_test_score": 0.7407281598331321,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__1__2__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.7442681412975968,
+    "first_test_score": 0.7442681412975968,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__20__0__g1s_units_svc",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.743321018421333,
+    "first_test_score": 0.743321018421333,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__20__0__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.7614126408683921,
+    "first_test_score": 0.7614126408683921,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__20__1__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.7620948618588035,
+    "first_test_score": 0.7620948618588035,
+    "fields_compared": 37
+   },
+   {
+    "cell": "base__rose1_svc__20__2__scratch",
+    "identical": true,
+    "fields_that_differ": [],
+    "score": 0.7609967993527342,
+    "first_test_score": 0.7609967993527342,
+    "fields_compared": 37
+   }
+  ],
+  "fields_not_compared_because_clock_path_or_new": [
+   "addendum",
+   "addendum_sha256",
+   "code_sha256",
+   "ended_utc",
+   "eval_time_s",
+   "load_average",
+   "loss_by_twentieth",
+   "losses",
+   "name",
+   "stage",
+   "started_utc",
+   "steps_factor",
+   "steps_of_the_first_test",
+   "train_time_s",
+   "variant",
+   "wall_s",
+   "written",
+   "written_utc"
+  ]
+ },
+ "agreement_with_the_builders_results_json": {
+  "scores": "49 of 49",
+  "differences": "121 of 121",
+  "readings": "121 of 121"
+ },
+ "mismatches": []
+}

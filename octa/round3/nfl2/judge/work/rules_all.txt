@@ -1,0 +1,73 @@
+SAME TISSUE: 140 comparisons, 31569466 pieces; eyes [6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6101, 6102, 6103, 6104, 6701, 6702, 6801, 6802, 6803, 6804]
+   3 mm at the fovea in the 6 mm field (concentric) | 24 comparisons | 5526408 pieces | not the same: 0 | eyes [6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6101, 6102, 6701, 6702]
+   3 mm at the fovea in the 4 mm field about (0.5, 0) (shifted) | 28 comparisons | 6435264 pieces | not the same: 0 | eyes [6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6103, 6104, 6801, 6802, 6803, 6804]
+   the dense nasal 3 mm field about (1.45, 0.45) in the 6 mm field | 12 comparisons | 3007270 pieces | not the same: 0 | eyes [6001, 6003, 6005, 6007, 6101, 6701]
+   a 3 mm field whose edge cuts the head (edge 0.2 mm inside the centre) in the 6 mm field beside the head | 12 comparisons | 2965608 pieces | not the same: 0 | eyes [6002, 6004, 6801, 6802, 6803, 6804]
+   a 3 mm field whose lower edge cuts the head in the 6 mm field beside the head | 12 comparisons | 2462272 pieces | not the same: 0 | eyes [6002, 6004, 6801, 6802, 6803, 6804]
+   the same in a 6 mm field beside the head | 12 comparisons | 2506528 pieces | not the same: 0 | eyes [6002, 6004, 6801, 6802, 6803, 6804]
+   a 3 mm field moved on the nerve head in the disc field | 14 comparisons | 2971578 pieces | not the same: 1 | eyes [6002, 6003, 6004, 6801, 6802, 6803, 6804]
+   a 3 mm field about (0.137, -0.291) in a larger field (odd) | 24 comparisons | 5460686 pieces | not the same: 0 | eyes [6002, 6004, 6006, 6008, 6102, 6103, 6104, 6702, 6801, 6802, 6803, 6804]
+   two 3 mm fields at the temporal edge | 2 comparisons | 233852 pieces | not the same: 0 | eyes [6802]
+   NOT THE SAME: {'file': '6003_hs3_in_disc45_saved.json', 'way': 'a_in_b', 'region': 'saved', 'without': 0, 'another_lumen': 2, 'another_label': 0, 'by_bed': {'deep': {'another_lumen': 2}}}
+   NOT THE SAME: {'file': '6003_hs3_in_disc45_saved.json', 'way': 'b_in_a', 'region': 'saved', 'without': 0, 'another_lumen': 2, 'another_label': 0, 'by_bed': {'deep': {'another_lumen': 2}}}
+REACH (a build with another halo against the reference): name | the bed: only here / only there / other lumen | links | other beds | farthest inside (um)
+   6002_fovea3_halo0.2 | 0 / 0 / 0 | 0 / 0 / 0 | 1164 / 1155 / 524 (superficial 0 / 0 / 23 intermediate 7 / 2 / 15 deep 1049 / 1052 / 486 between beds 108 / 101 / 0 ) | None
+   6002_fovea3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 268 / 278 / 148 (superficial 0 / 0 / 8 intermediate 0 / 0 / 0 deep 247 / 254 / 140 between beds 21 / 24 / 0 ) | None
+   6002_fovea3_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6002_fovea3_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6002_fovea3_halo1.5 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6003_disc45_halo0.2 | 3 / 16 / 44 | 51 / 45 / 6 | 3028 / 2960 / 811 (superficial 105 / 161 / 87 intermediate 273 / 270 / 22 deep 2480 / 2320 / 702 between beds 170 / 209 / 0 ) | 121.2
+   6003_disc45_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 503 / 451 / 341 (superficial 0 / 1 / 5 intermediate 29 / 23 / 2 deep 435 / 392 / 334 between beds 39 / 35 / 0 ) | None
+   6003_disc45_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 112 / 130 / 55 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 109 / 117 / 55 between beds 3 / 13 / 0 ) | None
+   6003_disc45_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6003_disc45_halo1.5 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6003_fovea3_halo0.2 | 0 / 0 / 6 | 10 / 10 / 0 | 649 / 596 / 293 (superficial 38 / 28 / 40 intermediate 40 / 31 / 10 deep 525 / 507 / 243 between beds 46 / 30 / 0 ) | 120.8
+   6003_fovea3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 85 / 54 / 36 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 83 / 54 / 36 between beds 2 / 0 / 0 ) | None
+   6003_patch3_halo0.2 | 16 / 21 / 40 | 8 / 20 / 1 | 1496 / 1484 / 426 (superficial 6 / 8 / 61 intermediate 11 / 11 / 15 deep 1443 / 1399 / 350 between beds 36 / 66 / 0 ) | 169.2
+   6003_patch3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 71 / 113 / 67 (superficial 0 / 0 / 0 intermediate 0 / 0 / 5 deep 70 / 107 / 62 between beds 1 / 6 / 0 ) | None
+   6003_patch3_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 25 / 25 / 25 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 25 / 25 / 25 between beds 0 / 0 / 0 ) | None
+   6003_patch3_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6003_patch3_halo1.0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6005_fovea3_halo0.2 | 0 / 0 / 12 | 0 / 0 / 0 | 743 / 697 / 327 (superficial 0 / 0 / 43 intermediate 42 / 27 / 34 deep 661 / 625 / 250 between beds 40 / 45 / 0 ) | 50.1
+   6005_fovea3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 102 / 107 / 64 (superficial 0 / 0 / 1 intermediate 0 / 0 / 0 deep 97 / 107 / 63 between beds 5 / 0 / 0 ) | None
+   6005_fovea3_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 9 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 9 between beds 0 / 0 / 0 ) | None
+   6005_fovea3_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6005_fovea3_halo1.5 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6005_nasal3_halo0.2 | 60 / 15 / 22 | 7 / 14 / 0 | 1292 / 1374 / 559 (superficial 0 / 2 / 19 intermediate 11 / 11 / 15 deep 1210 / 1225 / 525 between beds 71 / 136 / 0 ) | 98.8
+   6005_nasal3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 250 / 361 / 116 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 241 / 310 / 116 between beds 9 / 51 / 0 ) | None
+   6005_nasal3_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6005_nasal3_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6801_fovea3_halo0.2 | 98 / 0 / 8 | 54 / 0 / 11 | 1884 / 1837 / 431 (superficial 53 / 4 / 12 intermediate 4 / 4 / 2 deep 1731 / 1697 / 417 between beds 96 / 132 / 0 ) | 178.4
+   6801_fovea3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 372 / 368 / 162 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 363 / 357 / 162 between beds 9 / 11 / 0 ) | None
+   6801_fovea3_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 2 / 1 / 7 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 2 / 1 / 7 between beds 0 / 0 / 0 ) | None
+   6801_fovea3_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6801_fovea3_halo1.5 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6802_disc45_halo0.2 | 8 / 83 / 91 | 109 / 120 / 0 | 3914 / 4128 / 1085 (superficial 227 / 294 / 144 intermediate 588 / 532 / 102 deep 2789 / 2926 / 839 between beds 310 / 376 / 0 ) | 246.7
+   6802_disc45_halo0.4 | 0 / 18 / 0 | 0 / 13 / 0 | 447 / 441 / 189 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 422 / 421 / 189 between beds 25 / 20 / 0 ) | 184.7
+   6802_disc45_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6802_disc45_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6802_disc45_halo1.5 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6804_nasal3_halo0.2 | 0 / 0 / 25 | 0 / 0 / 0 | 1061 / 1249 / 373 (superficial 1 / 1 / 11 intermediate 8 / 10 / 1 deep 969 / 1113 / 361 between beds 83 / 125 / 0 ) | 77.3
+   6804_nasal3_halo0.4 | 0 / 0 / 0 | 0 / 0 / 0 | 345 / 401 / 119 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 302 / 352 / 119 between beds 43 / 49 / 0 ) | None
+   6804_nasal3_halo0.6 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+   6804_nasal3_halo0.8 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 (superficial 0 / 0 / 0 intermediate 0 / 0 / 0 deep 0 / 0 / 0 between beds 0 / 0 / 0 ) | None
+OTHER BEDS (first network against second): name | drawn and the three beds: pieces; not the same | superficial only in first (mm) / only in second | intermediate | deep | between beds without the links: only in first / only in second
+   6002_disc45_now_vs_no_bed0 | 174050 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 7861 (32.145 mm) / 0 (0.000 mm) / lumen 0
+   6002_fovea6_now_vs_no_bed0 | 365728 ; 6 | 6 (0.059 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6004_fovea3_now_vs_no_bed0 | 118669 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6005_fovea6_now_vs_no_bed0 | 347683 ; 15 | 15 (0.157 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6006_fovea3_now_vs_no_bed0 | 111375 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6102_fovea6_now_vs_no_bed0 | 359930 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6104_fovea3_now_vs_no_bed0 | 116470 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6701_fovea6_now_vs_no_bed0 | 355779 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6801_fovea3_now_vs_no_bed0 | 123057 ; 1 | 1 (0.009 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 3 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6801_m4_now_vs_no_bed0 | 194216 ; 1 | 1 (0.009 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 3 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6802_disc45_now_vs_no_bed0 | 155435 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 5134 (26.325 mm) / 0 (0.000 mm) / lumen 0
+   6803_fovea3_now_vs_no_bed0 | 118823 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   6803_m4_now_vs_no_bed0 | 185378 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   probe_revive_off_6002_fovea6_vs_no_bed0 | 365722 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   probe_revive_off_6005_fovea6_vs_no_bed0 | 347668 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   probe_text_6001_disc45 | 193686 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 38 (0.056 mm) / lumen 41
+   probe_text_6001_fovea3 | 132354 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0
+   probe_text_6002_disc45 | 174050 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 29 (0.121 mm) / lumen 60
+   probe_text_6002_fovea3 | 122352 ; 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0 | 0 (0.000 mm) / 0 (0.000 mm) / lumen 0

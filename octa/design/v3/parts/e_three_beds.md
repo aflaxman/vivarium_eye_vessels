@@ -1,11 +1,13 @@
 
 ### 3.2 Superficial, intermediate and deep bed: what each is given, step by step
 
-Steps 1 to 9 are functions of `fields.BedFields`; the others are in `wiring` and
+Steps 1 to 9 are functions of `fields.BedFields`; the others are in `places` and
 `capillaries`. E is the key of the eye. A noise "of a to b mm (stream s, component c)" is
-`tissue.noise` of `tissue.waves(E, s, (a, b), component=c)`; R_1, R_2, R_3 are the declared
-outline and the inner edges of beds 2 and 3, read as lines (2.4, item 3), and o_b(p) is how far
-p lies outside R_b.
+`tissue.noise` of `tissue.waves(K, s, (a, b), component=c)` with the key K that is named, E
+where none is. A noise for which no component is named has component 0. No noise of the
+pattern is made with `component=None`, which draws the other keys of the layer model (1.1).
+R_1, R_2, R_3 are the declared outline and the inner edges of beds 2 and 3, read as lines
+(2.4, item 3), and o_b(p) is how far p lies outside R_b.
 
 1. **The rules of the fovea, and where they act.** Everything in this section that reads R_1,
    R_2 or R_3 is a *rule of the fovea*: the barrier of the ring and the chain itself, the dip,
@@ -17,14 +19,17 @@ p lies outside R_b.
    + 0.75 mm. A field that does not apply them is the same tissue as one that does, because no
    place of its box is touched by them. (The prototype has the constant 1.3 mm for rho. The
    two give the same tissue in every eye whose declared outline stays within 0.55 mm and
-   whose deep bed begins within 0.60 mm of the fovea: eyes 6001 to 6003 have 0.35, 0.41 and
-   0.41 mm, and 0.48, 0.54 and 0.56 mm, in their widest direction. In an eye with a larger
-   zone the constant lets the dip, or the pull round the fovea of the deep bed, act in one
-   field and not in another; the rule here is the same for both. No field of the reference
-   test is touched by the difference.) One rule needs more: the
+   whose deep bed begins within 0.60 mm of the fovea. Of the eyes 6001 to 6003 only the
+   first is such an eye: their declared outlines reach 0.39, 0.47 and 0.41 mm and the inner
+   edges of their deep beds 0.53, 0.62 and 0.66 mm in the widest direction, so rho is 1.28,
+   1.37 and 1.41 mm. In eyes 6002 and 6003, as in every eye with a larger zone, the constant
+   lets the pull round the fovea of the deep bed, which reaches 1.32 and 1.36 mm, act in
+   one field and not in another; the rule here is the same for both, and it is one of the
+   places where the port departs from the code (9.0). No field of the reference test is
+   touched by the difference: all three lie at the fovea.) One rule needs more: the
    innermost vessels (3.1, step 9h) are marked only when the fovea itself lies in the built
    box. That is so for every field that saves such a vessel as long as the halo is at least
-   the largest radius of R_3 + `ring_depth` (0.08 mm): 0.64 mm in the widest of the three
+   the largest radius of R_3 + `ring_depth` (0.08 mm): 0.74 mm in the widest of the three
    eyes, with a halo of 1.0 mm.
 2. **The depth of the superficial bed.** z = `Layers.bed_depth(1)`. The sheet is lowered under
    a drawn vessel: with j the nearest node of a drawn piece within 0.08 mm, at the distance d
@@ -49,19 +54,23 @@ p lies outside R_b.
      depth (R_b + 0.15 band - r) / band + (rough / band) x clip(n, -2, 2), with band =
      `edge_band` (0.020, 0.045), rough = `edge_rough` (0.020, 0.022) and n a noise of 0.06 to
      0.18 mm (stream `edge`, component b - 2): a ragged edge that lies up to 40 um nearer or
-     farther from place to place.
+     farther from place to place; out: away from the fovea.
    - *The zone, for a deeper bed*: depth (R_1 + `zone_keep_deep` + 0.012 - r) / 0.012,
      `zone_keep_deep` = 0.015: whatever its own ragged edge does, no deeper bed comes nearer
      to the declared outline than 15 um (target D3; set after an eye in which a ragged edge
-     lay 11 um inside the outline).
+     lay 11 um inside the outline); out: away from the fovea.
+   The inner edge and the zone are parts of a barrier only when the rules of the fovea
+   apply.
    The barrier of bed 1 is the deepest of nerve head, sleeves and zone; that of beds 2 and 3
    the deepest of nerve head, inner edge and zone.
 4. **The terminal ring** (bed 1; laid before growth, when the rules of the fovea apply). With
-   U the perimeter of the polygon of the declared outline: n = max(24, round(U / 0.010));
+   U the perimeter of the polygon of the declared outline (the sum of its sides): n = max(24,
+   round(U / 0.010)), with Python's `round`;
    theta_k = -pi + 2 pi (k + 0.5) / n for k = 0 to n - 1; node k stands at the radius
    R_1(theta_k) + `ring_offset` (1.5 um). The nodes within the built box widened by 0.07 mm
    are places of the bed (passing, ports). Between two neighbours k and k + 1 (the last and
-   the first too) that both stand runs a fixed capillary of role 8 with the radius 0.5 x lumen
+   the first too) that both stand runs a fixed capillary of role 8, from node k to node k + 1,
+   with the radius 0.5 x lumen
    x `lumen_base` x clip(exp(0.10 x normal(E, ring, floor(k / 6))), 0.62, 1.45): six nodes
    share one lumen (`ring_arc_nodes`). Tips that arrive fuse with the chain; nothing of any
    bed stands inside it. A vessel leaves the ring outward where hash(E, ring, k, 1) < 0.010 /
@@ -84,6 +93,9 @@ p lies outside R_b.
      out (25.1 / 26.4 / 25.8 / 25.0 / 25.6 / 25.6 mm/mm2 in rings to 1.4 mm). Its cost: the
      bed holds together a little less (target H5; eye 6004: 0.919 with the dip, 0.964
      without, by the builders).
+   - Every number of this step and of the drive (3.1, step 1) was set with every row of the
+     node table drawn. With the drawn table of section 4 the superficial bed fills the room
+     that the thin rows leave, and its length has to be set again (4).
 6. **The axis** of a bed is a weighted mean of directions whose sign does not matter: for
    parts (u_k, w_k), c = sum w_k (u_kx^2 - u_ky^2), s = sum w_k 2 u_kx u_ky, W = sum w_k; the
    axis has the angle atan2(s, c) / 2 and the coherence clip(hypot(c, s) / max(W, 1e-9) x
@@ -114,7 +126,7 @@ p lies outside R_b.
    |---|---|---|---|
    | seam | the sleeves | - | - |
    | rim (3.1, 7.5) | - | its ragged inner edge | its ragged inner edge |
-   | a bed above in reach | - | a node of bed 1 within 0.05 mm | a node of bed 2 or 1 within 0.05 mm |
+   | a bed above in reach | - | a node of bed 1 (3.0: no place) within 0.05 mm | a node of bed 2 or 1 within 0.05 mm |
    | tips may leave the plane | where bed 2 stands | where bed 3 stands | no |
    | depth of a node | step 2 | step 8 | step 9 |
    | share of the waviness | step 13 | 0.15 on the edge, else 1 | 0.15 on the edge, else 1 |
@@ -143,10 +155,11 @@ p lies outside R_b.
    thickness that the layer model gives and the widest lumens (9 to 12 um).
 9. **The depth of the deep bed**: `Layers.bed_depth(3)`.
 10. **Growth**, bed after bed (3.0), each as 3.1 with the places of 5.1.
-11. **What lies on no way goes, by a rule with a bound** (`wiring.dead_branches`; after step 9
+11. **What lies on no way goes, by a rule with a bound** (`places.dead_branches`; after step 9
     of 3.0). The graph is every piece that is not drawn, at the places of growth (before the
     waviness). The pieces of the bed of the nerve fibre layer are part of the graph and never
-    go. A node of a drawn vessel is a junction.
+    go (`stays`); every other piece that is not drawn may go (`may_go`). A node of a drawn
+    vessel is a junction.
     - Every strand with two different junctions is an edge between them. One more node, the
       *source*, is joined to every junction that is a node of a drawn artery, and one, the
       *sink*, to every junction on a drawn vein; an edge joins source and sink.
@@ -168,12 +181,17 @@ p lies outside R_b.
     them with a graph library that the package does not require; the port has its own
     function for them, an iterative search by low points, and test 31 holds it against that
     library where it is installed.)
-    `meta["removed"]` holds: the reach; the strands taken out, their length in all and by
-    bed, and the widest branch among them; the pieces of the ring among them; what was left
-    standing on no way, in the built box and in what is saved (pieces, mm, by bed); the
-    length taken out of what is saved and its share of the length not drawn there; and the
-    result of the rule run again on the graph of a box that is `prune_check_shrink` = 0.3 mm
-    smaller on every side: the pieces of what is saved that it decides otherwise.
+    `meta["removed"]` holds, under the keys of 1.3: the reach; the strands taken out, their
+    length in all and by bed, and the widest branch among them; the pieces of the ring among
+    them; what was left standing on no way, in the built box and in what is saved (pieces,
+    mm, by bed, and for what is saved the place and the width of every branch); the length
+    taken out of what is saved and its share of the length not drawn there; and the result
+    of the rule run again on the graph of a box that is `prune_check_shrink` = 0.3 mm smaller
+    on every side (the pieces both of whose ends lie in that box): the pieces of what is
+    saved that it decides otherwise. `dead_branches` itself returns the pieces that go and a
+    record of its own (the strands taken out, the widest branch among them, a mask of what is
+    left standing and its length); `capillaries` makes the record of the description of it,
+    and calls the function a second time for the smaller box.
     Measured: nothing left standing in what is saved in 49 of 50 fields (one vessel of 0.22
     mm in the 6 mm field of eye 6004); 0.46 % of the length not drawn taken out of what is
     saved (0.16 to 0.78 % by field); the check against the smaller box: 0 pieces in every
@@ -188,29 +206,47 @@ p lies outside R_b.
       (1 - `ring_warp`) smoothstep((o_1 - 0.004) / 0.030), 0.15 at the ring and 1 from 34 um
       outside the declared outline (`ring_warp_reach`), so that the waviness carries nothing
       into the zone; in a deeper bed 0.15 on the edge and 1 elsewhere; 0.35 in the bed of the
-      nerve fibre layer.
+      nerve fibre layer. `EyePlan.warp(x, y)` is called with the place to which the waviness
+      is added: a node as grown; a point between two nodes after bow and swing.
     - *Pieces.* A drawn piece is written as it is. Every other vessel between two nodes is
-      cut into max(1, ceil(l / 0.0125)) pieces, l its length in space (`piece`). A step of a
-      tip (10 um in the plane) is therefore one piece unless it is steep. A longer vessel (a
-      vessel between beds, a tie, a fixed vessel of a place) gets points between its ends:
-      on its straight line at the shares t = k / pieces, moved sideways by (bow + swing) x
-      its length in the plane, then displaced by the waviness with the share interpolated
-      between its ends; depth is interpolated linearly.
-    - *Bow* (only vessels of bed labels 0 and 4): 0.16 x (2 h_1 - 1) x sin(pi t), times
-      clip((o_1 - 0.004) / 0.030, 0, 1) of the middle of the vessel, so that a vessel that
-      joins the ring does not bow into the zone.
-    - *Swing*: `sinuous` (0.05) x (0.5 + h_3) x sin(pi t) x sin(2 pi ((0.7 + 0.8 h_2) t + h_4))
-      x min(1, the sum of the shares of its two ends).
+      cut into max(1, ceil(l / 0.0125)) pieces, l its length in space between its two nodes
+      as grown, before the waviness (`piece`). A step of a tip (10 um in the plane) is one
+      piece unless it is steep: the superficial sheet where it is lowered under a drawn
+      vessel, the intermediate bed between its two levels. Every longer vessel gets points
+      between its ends: a fused piece of a grown bed (up to 24 um, `reach`), a steep step, a
+      vessel of the ring where the outline turns (up to about 15 um), a vessel between beds,
+      a tie, the join of a radial capillary. In the 3 mm field of eye 6001 that is one vessel
+      in six of the three beds in what is saved (16,489 of 101,501: 11,350 longer than 12.5
+      um in the plane, 4,826 steep steps). The points lie on its straight line at the shares
+      t = k / pieces from its first node, moved sideways by (bow + swing) x its length in
+      the plane, then displaced by the waviness with the share interpolated between its
+      ends; depth is interpolated linearly.
+    - *Bow* (only vessels of bed labels 0 and 4 that name no node before or after them on a
+      smooth course: joins and ties, not the pieces of a radial capillary): 0.16 x (2 h_1 -
+      1) x sin(pi t), times clip((o_1 - 0.004) / 0.030, 0, 1) of the middle of the vessel, so
+      that a vessel that joins the ring does not bow into the zone (this factor is read in
+      every field, also in one that does not apply the rules of the fovea: it is 1 from 34 um
+      outside the declared outline).
+    - *Swing* (every vessel that is not drawn): `sinuous` (0.05) x (0.5 + h_3) x sin(pi t) x
+      sin(2 pi ((0.7 + 0.8 h_2) t + h_4)) x min(1, the sum of the shares of the waviness of
+      its two ends).
     - *Sideways* is to the left of the vessel seen from its first node to its second, and t
-      runs that way. The first node is: of an arteriole, the end from which its blood comes
-      (the terminal, or the upper place); of a venule, the end that it drains (the place, or
-      the lower place); of a capillary between beds, its node in the upper bed; of the
-      capillary that joins a radial capillary to a bed or to a drawn vessel, the end of the
-      radial capillary on a join to a bed and the arterial end on a tie to a drawn vessel.
+      runs that way. The first node is: of a piece of a grown bed, whatever its role (a
+      step, a fusion, an arm step, a fixed vessel of a place), the first node with which the
+      bed hands it on (3.1, step 9j); of an arteriole between beds or a tie, the end from
+      which its blood comes (the terminal, or the upper place); of a venule, the end that it
+      drains (the place, or the lower place); of a capillary between beds, its node in the
+      upper bed; of the capillary that joins a radial capillary to a bed, the end of the
+      radial capillary; of its tie to a drawn vessel, the drawn node on an arteriole and the
+      end of the radial capillary on a venule. With the two ends of the grown vessels
+      exchanged nearly every point between two nodes lies elsewhere, by up to 7 um in eye
+      6001, where the reference test asks 1e-9 mm.
     - h_1 to h_4 are four numbers in [0, 1) of the vessel (`EyePlan.course_draws`): in the
-      package hash(E, course, the 1 um cell of the middle of its straight line, k). A radial
-      capillary of the nerve fibre layer is a smooth curve through its points (3.6) and takes
-      swing and waviness, no bow.
+      package hash(E, course, the 1 um cell of the middle of its straight line, k).
+      `course_draws(x, y)` is called with that middle, 0.5 x (x_a + x_b) and 0.5 x (y_a +
+      y_b) of the two ends as grown, before the waviness, not rounded; the package makes the
+      cell of it inside the method. A radial capillary of the nerve fibre layer is a smooth
+      curve through its points (3.6) and takes swing and waviness, no bow.
     Measured: length over chord per strand 1.17 / 1.16 / 1.11 (at least 1.10 asked), which
     for a grown bed comes from the turns of its tips and the waviness.
 14. **Blind ends once more, and the cut.** A piece that is not drawn and ends at a node with
@@ -242,11 +278,25 @@ in um and its depth z:
       150 um. An artery that comes that near the zone is a terminal arteriole, whatever its
       lumen.
 
-A node has a sleeve when sleeve > r + 2 um (`sleeve_least_um`). A place p lies in a sleeve
-when it is nearer than the sleeve of the *nearest* node with a sleeve (looked for within 0.2
-mm): the barrier of 3.2, step 3, is (sleeve + 0.002 - d) / 0.002 with d the distance to that
-node and the direction away from it (`sleeve_band`). The nodes *on a twig* are, for every row
-of a twig other than its topmost: the node of the row and the points between on its segment.
+The number (r + c) x a x b x f is the **sleeve number** of a node; it is 0 on a vein. A node
+*has a sleeve* when its sleeve number exceeds r + 2 um (`sleeve_least_um`). A place p lies in
+a sleeve when it is nearer than the sleeve of the *nearest* node with a sleeve (looked for
+within 0.2 mm): the barrier of 3.2, step 3, is (sleeve + 0.002 - d) / 0.002 with d the
+distance to that node and the direction away from it (`sleeve_band`). A node that has a
+sleeve lies in its own. The sleeve number of a node without a sleeve is still read: by the
+free steps of a tip that leaves a place on it (5.1, item 4). The nodes *on a twig* are, for
+every row of a twig other than its topmost: the node of the row and the points between on its
+segment.
+
+The rule reads the drawn table (4) and nothing of the label cut: a stem is a drawn vessel of
+its lumen, its last unbranched stretch is a twig, and what it has of a sleeve follows from
+these two alone, as for any other drawn vessel. That is what was measured with the drawn
+table: in the prototype that section 4 takes no rule of the beds was changed. (The text
+written there for version 2 words it by the label cut: a sleeve by the rule of a kept artery
+on the part of a stem above 0.205 mm2 and none below. The two agree under 12 um and from 20
+um; between, this rule goes by the lumen and the twig.) Measured with it on the snapshot: no
+place of a bed stands on a kept artery of 20 um or more, and 73 % of the places on arteries
+stand on pieces under 15 um; the targets I1 to I4 were not measured with the drawn table.
 
 What follows from the rule of the seam (3.1, 7.4): a tip that would step into a sleeve joins a
 vessel within reach or ends, and what it leaves regresses to its last junction. So the border
@@ -274,13 +324,16 @@ bed (target H5).
 
 ### 3.4 Depth of drawn vessels and their crossings (from units, as the prototype carries it)
 
-1. **Pieces** (`fields.drawn`). The rows of the drawn table (4) within the built box widened
-   by 0.25 mm, and the segments both of whose rows are; every segment in max(1, ceil(length /
-   0.012)) pieces on its straight line (`tree_piece`). The nodes of the box are these rows, in
-   the order of their numbers, then the points between, segment after segment. A node has the
-   radius and the type of the segment that it lies on (a row: of its own segment). In a
-   network a row of the node table carries `tree_node`, a piece `tree_segment`, and a piece
-   runs from the side of the parent to the side of its row.
+1. **Pieces** (`fields.drawn`). The segments of the drawn table (4) both of whose rows lie
+   within the built box widened by 0.25 mm, kept segments and stems alike; every segment in
+   max(1, ceil(length / 0.012)) pieces on its straight line (`tree_piece`). The nodes of the
+   box are the rows that are an end of such a segment, in the order of their numbers, then
+   the points between, segment after segment in the order of the rows and on a segment from
+   its row towards the parent. A node has the radius and the type of the segment that it
+   lies on (a row: of its own segment). In a network a node carries the `tree_node` and a
+   piece the `tree_segment` of 1.3, and a piece runs from the side of the parent to the side
+   of its row. (The rule of section 4 lays the rows of a stem at most 25 um apart before
+   this.)
 2. **Depth before crossings** (`Layers.vessel_depth`, built), radius R, nfl thickness N at the
    place, d_c the distance from the disc centre in disc radii:
    boundary = z_nfl_gcl - 3 um (artery) or + 8 um (vein);
@@ -296,12 +349,16 @@ bed (target H5).
    the disc centre and 0.62 nasal of it (x of the crossing above that of the disc centre;
    `artery_on_top`; it gives 0.73 and 0.64 on the graph; Feist 1992: 0.74 and 0.60), by
    `EyePlan.artery_on_top`: in the package hash(E, crossing, the cell of 20 um that holds the
-   crossing point rounded to 1 nm) below that probability.
-4. **Lowering.** Near a crossing with the vein on top, the nodes of veins and of arteries
-   within 0.020 mm + 1.5 x (both radii) of the crossing point change roles: there the artery
-   goes under. Elsewhere a vein goes under an artery. "X goes under Y", for a node of X and
-   each of the three nodes of Y nearest to it within 0.3 mm, at the distance d in the plane,
-   where both nodes are of the same kind of place (both near such a crossing, or both not):
+   crossing point rounded to 1 nm) below that probability. `artery_on_top(x, y)` is called
+   with the crossing point as it is computed on the arterial segment, not rounded; the
+   package rounds it inside the method.
+4. **Lowering.** Near a crossing with the vein on top, every node of a vein and every node
+   of an artery (of any vessel, not of the two that cross alone) within 0.020 mm + 1.5 x
+   (both radii of the two segments that cross) of the crossing point changes roles: there the
+   artery goes under. Elsewhere a vein goes under an artery. "X goes under Y", for a node of
+   X and each of the three nodes of Y nearest to it within 0.3 mm, at the distance d in the
+   plane, as far as both nodes are of the same kind of place (both near such a crossing, or
+   both not; the three nearest are taken first, and the test follows):
    depth_X = max(depth_X, depth_Y + (r_X + r_Y + 2 um) x smoothstep(1 - (d - r_X - r_Y) / 0.03))
    wherever that smoothstep is above 0. Two passes of: veins under arteries, then arteries
    under veins.
@@ -316,7 +373,13 @@ bed (target H5).
 6. `meta["crossings"]` lists place and order.
 
 Measured: lumens of an artery and a vein of the node table through each other in 6 of 623
-crossings (eight eyes; target G4 asks 0), as in every design that carries this rule.
+crossings (eight eyes; target G4 asks 0), as in every design that carries this rule. With the
+drawn table of section 4 the rules of this section hold for stems as for any thin drawn
+vessel: at the top of the ganglion cell layer, arterioles in front of venules, and nothing
+dives. Measured for it on the snapshot (six eyes): 10 +- 3 crossings of an arterial and a
+venous drawn piece per 3 mm field where every row drawn gives 72 +- 10; pairs whose lumens
+overlap in depth: 0 in five eyes and 1 in one, under both rules alike; no drawn length of the
+ring 0.5 to 1.4 mm below the superficial slab in any of 18 networks.
 
 ### 3.5 What is not modelled in depth
 

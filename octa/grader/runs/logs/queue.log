@@ -21,3 +21,113 @@
 2026-12-03 22:25:52 check  g1old_units_dvc on rose1_dvc: exit 0
 2026-12-03 22:25:57 check  g1old_sprouts_dvc on rose1_dvc: exit 0
 2026-12-03 22:25:57 waiting before the check of g1lumen_units_inner: another process with PyTorch: [(16463, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v4_rescore.py ')]
+2026-12-03 22:55:19 waited 1761 s before the check of g1lumen_units_inner; load average now 5.50
+2026-12-03 22:55:24 check  g1lumen_units_inner on octa500_3m: exit 0
+2026-12-03 22:55:29 check  g1s_units_svc on rose1_svc,giarratano: exit 0
+2026-12-03 22:55:34 check  g1s_units_dvc on rose1_dvc: exit 0
+2026-12-03 22:55:39 check  g1w_units_svc on rose1_svc: exit 0
+2026-12-03 22:55:44 check  g1lumen_sprouts_inner on octa500_3m: exit 0
+2026-12-03 22:55:49 check  g1l_units_svc on rose1_svc,giarratano: exit 0
+2026-12-03 22:55:54 check  g1l_units_dvc on rose1_dvc: exit 0
+2026-12-03 22:55:59 check  g1s_sprouts_svc on rose1_svc: exit 0
+2026-12-03 22:56:04 check  g1s_sprouts_dvc on rose1_dvc: exit 0
+2026-12-03 22:56:09 check  g1w_sprouts_svc on rose1_svc: exit 0
+2026-12-03 22:56:09 harness check: 18 of 18 sets pass; 0 with a warning
+2026-12-03 22:56:09 queue started (pid 14254): 30 jobs, 0 have a record; 0 trainings started so far (limit 30); load average 5.48
+2026-12-03 22:56:09 scheduling group of this queue: /autogroup-11700 nice -5
+2026-12-03 22:56:29 start  A g1_units_dvc__rose1_dvc__s0; load average 6.00
+2026-12-03 23:00:14 done   g1_units_dvc__rose1_dvc__s0: wall 225 s, cpu 214 s, peak 588 MB, peak load seen 7.28, exit 0, record written; OTHER PYTORCH PROCESSES SEEN BESIDE IT: ['27742: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v8_wrong.py ']
+2026-12-03 23:00:14 waiting before g1old_units_dvc__rose1_dvc__s0: another process with PyTorch: [(27742, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v8_wrong.py ')]
+2026-12-03 23:05:15 waited 301 s before g1old_units_dvc__rose1_dvc__s0; load average now 5.16
+2026-12-03 23:06:00 post step rescore_g1.py: 45 s, peak 412 MB
+2026-12-03 23:06:10 waiting before g1old_units_dvc__rose1_dvc__s0: another process with PyTorch: [(30063, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I v8_wrong.py ')]
+2026-12-03 23:07:58 waited 108 s before g1old_units_dvc__rose1_dvc__s0; load average now 5.39
+2026-12-03 23:07:58 start  A2 g1old_units_dvc__rose1_dvc__s0; load average 5.39
+2026-12-03 23:11:43 signal 15: the queue stops; the running job is ended and will be run again from its start
+2026-12-03 23:11:44 queue started (pid 32148): 30 jobs, 2 have a record; 1 trainings started so far (limit 30); load average 3.97
+2026-12-03 23:11:44 scheduling group of this queue: /autogroup-12611 nice -5
+2026-12-03 23:11:44 start  A g1_units_inner__octa500_3m__s0; load average 3.97
+2026-12-03 23:11:49 gave way: g1_units_inner__octa500_3m__s0 was ended in its first seconds because another process with PyTorch had started at the same moment; trying again in 6 s or later
+2026-12-03 23:11:54 waiting before g1_units_inner__octa500_3m__s0: another process with PyTorch: [(699, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I /tmp/claude-0/-home-user-vivarium-eye')]
+2026-12-03 23:15:40 waiting before g1_units_inner__octa500_3m__s0: a known reading of another session has PyTorch loaded ([2259]); the queue's own readings run beside it meanwhile
+2026-12-03 23:16:30 post step rescore_g1.py: 50 s, peak 380 MB
+2026-12-03 23:16:35 post step report_g1.py FAILED (exit 1); see logs/post__report_g1.log; the queue goes on
+2026-12-03 23:16:40 waited 286 s before g1_units_inner__octa500_3m__s0; load average now 4.87
+2026-12-03 23:16:40 start  A g1_units_inner__octa500_3m__s0; load average 4.87
+2026-12-03 23:20:40 done   g1_units_inner__octa500_3m__s0: wall 240 s, cpu 230 s, peak 664 MB, peak load seen 5.45, exit 0, record written
+2026-12-03 23:21:20 post step rescore_g1.py: 40 s, peak 500 MB
+2026-12-03 23:21:30 start  A g1lumen_units_inner__octa500_3m__s0; load average 4.10
+2026-12-03 23:25:26 done   g1lumen_units_inner__octa500_3m__s0: wall 235 s, cpu 228 s, peak 662 MB, peak load seen 5.91, exit 0, record written
+2026-12-03 23:26:21 post step rescore_g1.py: 55 s, peak 485 MB
+2026-12-03 23:26:31 start  A g1_units_svc__rose1_svc__s0; load average 4.69
+2026-12-03 23:30:11 done   g1_units_svc__rose1_svc__s0: wall 220 s, cpu 215 s, peak 588 MB, peak load seen 5.18, exit 0, record written
+2026-12-03 23:30:41 post step rescore_g1.py: 30 s, peak 510 MB
+2026-12-03 23:30:51 start  A g1_units_svc__giarratano__s0; load average 3.75
+2026-12-03 23:33:56 done   g1_units_svc__giarratano__s0: wall 185 s, cpu 179 s, peak 564 MB, peak load seen 4.62, exit 0, record written
+2026-12-03 23:34:21 post step rescore_g1.py: 25 s, peak 497 MB
+2026-12-03 23:34:31 start  A g1_sprouts_dvc__rose1_dvc__s0; load average 4.80
+2026-12-03 23:38:11 done   g1_sprouts_dvc__rose1_dvc__s0: wall 220 s, cpu 215 s, peak 589 MB, peak load seen 5.01, exit 0, record written
+2026-12-03 23:39:11 post step rescore_g1.py: 60 s, peak 509 MB
+2026-12-03 23:39:21 start  A2 g1old_sprouts_dvc__rose1_dvc__s0; load average 4.47
+2026-12-03 23:43:01 done   g1old_sprouts_dvc__rose1_dvc__s0: wall 220 s, cpu 216 s, peak 588 MB, peak load seen 5.01, exit 0, record written
+2026-12-03 23:43:51 post step rescore_g1.py: 50 s, peak 384 MB
+2026-12-03 23:44:01 start  A g1_sprouts_inner__octa500_3m__s0; load average 2.97
+2026-12-03 23:47:52 done   g1_sprouts_inner__octa500_3m__s0: wall 230 s, cpu 224 s, peak 660 MB, peak load seen 3.15, exit 0, record written
+2026-12-03 23:48:37 post step rescore_g1.py: 45 s, peak 500 MB
+2026-12-03 23:48:47 start  A g1lumen_sprouts_inner__octa500_3m__s0; load average 2.90
+2026-12-03 23:52:27 done   g1lumen_sprouts_inner__octa500_3m__s0: wall 220 s, cpu 216 s, peak 661 MB, peak load seen 5.22, exit 0, record written
+2026-12-03 23:53:07 post step rescore_g1.py: 40 s, peak 487 MB
+2026-12-03 23:53:17 start  A g1_sprouts_svc__rose1_svc__s0; load average 4.80
+2026-12-03 23:56:52 done   g1_sprouts_svc__rose1_svc__s0: wall 215 s, cpu 211 s, peak 599 MB, peak load seen 5.50, exit 0, record written
+2026-12-03 23:57:17 start  A g1_sprouts_svc__giarratano__s0; load average 4.35
+2026-12-04 00:00:22 done   g1_sprouts_svc__giarratano__s0: wall 185 s, cpu 180 s, peak 553 MB, peak load seen 6.18, exit 0, record written
+2026-12-04 00:00:52 start  B g1_units_dvc__rose1_dvc__s1; load average 6.34
+2026-12-04 00:04:33 done   g1_units_dvc__rose1_dvc__s1: wall 220 s, cpu 213 s, peak 590 MB, peak load seen 8.57, exit 0, record written
+2026-12-04 00:05:18 post step rescore_g1.py: 45 s, peak 392 MB
+2026-12-04 00:05:28 start  B g1_units_inner__octa500_3m__s1; load average 8.42
+2026-12-04 00:09:23 done   g1_units_inner__octa500_3m__s1: wall 235 s, cpu 224 s, peak 661 MB, peak load seen 9.97, exit 0, record written
+2026-12-04 00:10:08 post step rescore_g1.py: 45 s, peak 502 MB
+2026-12-04 00:10:18 start  B2 g1old_units_dvc__rose1_dvc__s1; load average 9.35
+2026-12-04 00:14:03 done   g1old_units_dvc__rose1_dvc__s1: wall 225 s, cpu 216 s, peak 588 MB, peak load seen 9.35, exit 0, record written
+2026-12-04 00:14:48 post step rescore_g1.py: 45 s, peak 387 MB
+2026-12-04 00:14:58 start  B g1lumen_units_inner__octa500_3m__s1; load average 7.44
+2026-12-04 00:18:54 done   g1lumen_units_inner__octa500_3m__s1: wall 235 s, cpu 223 s, peak 660 MB, peak load seen 7.51, exit 0, record written
+2026-12-04 00:19:49 post step rescore_g1.py: 55 s, peak 487 MB
+2026-12-04 00:19:59 start  B g1_units_svc__rose1_svc__s1; load average 4.68
+2026-12-04 00:23:39 done   g1_units_svc__rose1_svc__s1: wall 220 s, cpu 212 s, peak 589 MB, peak load seen 5.79, exit 0, record written
+2026-12-04 00:24:09 start  B g1_units_svc__giarratano__s1; load average 5.77
+2026-12-04 00:27:14 done   g1_units_svc__giarratano__s1: wall 185 s, cpu 177 s, peak 555 MB, peak load seen 8.17, exit 0, record written
+2026-12-04 00:27:29 start  B g1_sprouts_dvc__rose1_dvc__s1; load average 7.97
+2026-12-04 00:31:10 done   g1_sprouts_dvc__rose1_dvc__s1: wall 220 s, cpu 213 s, peak 586 MB, peak load seen 8.99, exit 0, record written
+2026-12-04 00:31:55 post step rescore_g1.py: 45 s, peak 387 MB
+2026-12-04 00:32:05 start  B2 g1old_sprouts_dvc__rose1_dvc__s1; load average 7.58
+2026-12-04 00:35:45 done   g1old_sprouts_dvc__rose1_dvc__s1: wall 220 s, cpu 212 s, peak 586 MB, peak load seen 8.50, exit 0, record written
+2026-12-04 00:36:30 post step rescore_g1.py: 45 s, peak 377 MB
+2026-12-04 00:36:40 start  B g1_sprouts_inner__octa500_3m__s1; load average 7.81
+2026-12-04 00:40:31 done   g1_sprouts_inner__octa500_3m__s1: wall 230 s, cpu 222 s, peak 662 MB, peak load seen 8.57, exit 0, record written
+2026-12-04 00:41:11 post step rescore_g1.py: 40 s, peak 488 MB
+2026-12-04 00:41:21 start  B g1lumen_sprouts_inner__octa500_3m__s1; load average 6.63
+2026-12-04 00:45:06 done   g1lumen_sprouts_inner__octa500_3m__s1: wall 225 s, cpu 220 s, peak 660 MB, peak load seen 7.18, exit 0, record written
+2026-12-04 00:45:46 post step rescore_g1.py: 40 s, peak 501 MB
+2026-12-04 00:45:56 start  B g1_sprouts_svc__rose1_svc__s1; load average 6.72
+2026-12-04 00:49:26 done   g1_sprouts_svc__rose1_svc__s1: wall 210 s, cpu 205 s, peak 589 MB, peak load seen 6.72, exit 0, record written
+2026-12-04 00:49:51 start  B g1_sprouts_svc__giarratano__s1; load average 4.18
+2026-12-04 00:52:46 done   g1_sprouts_svc__giarratano__s1: wall 175 s, cpu 171 s, peak 561 MB, peak load seen 4.41, exit 0, record written
+2026-12-04 00:53:01 start  C g1s_units_svc__rose1_svc__s0; load average 3.49
+2026-12-04 00:56:26 done   g1s_units_svc__rose1_svc__s0: wall 205 s, cpu 201 s, peak 588 MB, peak load seen 3.49, exit 0, record written
+2026-12-04 00:56:46 start  C g1s_units_dvc__rose1_dvc__s0; load average 3.34
+2026-12-04 00:59:46 queue started (pid 287): 30 jobs, 25 have a record; 25 trainings started so far (limit 30); load average 0.49
+2026-12-04 00:59:46 scheduling group of this queue: /autogroup-13 nice -5
+2026-12-04 00:59:46 start  C g1s_units_dvc__rose1_dvc__s0; load average 0.49
+2026-12-04 01:03:51 done   g1s_units_dvc__rose1_dvc__s0: wall 245 s, cpu 193 s, peak 585 MB, peak load seen 2.73, exit 0, record written
+2026-12-04 01:04:31 post step rescore_g1.py: 40 s, peak 377 MB
+2026-12-04 01:04:46 start  C g1w_units_svc__rose1_svc__s0; load average 3.97
+2026-12-04 01:08:31 done   g1w_units_svc__rose1_svc__s0: wall 225 s, cpu 212 s, peak 594 MB, peak load seen 6.16, exit 0, record written
+2026-12-04 01:08:51 start  C g1s_units_svc__giarratano__s0; load average 4.69
+2026-12-04 01:11:41 done   g1s_units_svc__giarratano__s0: wall 170 s, cpu 163 s, peak 558 MB, peak load seen 4.69, exit 0, record written
+2026-12-04 01:11:56 start  C g1l_units_svc__rose1_svc__s0; load average 4.34
+2026-12-04 01:15:22 done   g1l_units_svc__rose1_svc__s0: wall 205 s, cpu 196 s, peak 590 MB, peak load seen 5.01, exit 0, record written
+2026-12-04 01:15:42 start  C g1l_units_dvc__rose1_dvc__s0; load average 4.64
+2026-12-04 01:19:07 done   g1l_units_dvc__rose1_dvc__s0: wall 205 s, cpu 196 s, peak 588 MB, peak load seen 4.64, exit 0, record written
+2026-12-04 01:19:47 post step rescore_g1.py FAILED (exit 1); see logs/post__rescore_g1.log; the queue goes on
+2026-12-04 01:20:12 queue ended: 5 trainings run in this call, 0 failed , 0 jobs without a record; 30 trainings started in all; waited 0 min for the machine in all

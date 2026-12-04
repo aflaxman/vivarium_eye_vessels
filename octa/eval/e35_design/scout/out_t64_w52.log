@@ -1,0 +1,1 @@
+t64_w52: params 1243737 (10.51x) crop 64 threads 1 steps 30 s/step mean 0.4369 median 0.4512 sd 0.0691 min 0.3070 max 0.5420 peak 591 MB loss first20 1.1008996814489365 last20 0.9163100183010101 load 3.18->3.36

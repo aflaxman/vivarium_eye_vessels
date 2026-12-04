@@ -358,3 +358,24 @@ twigs/ratings/rater_1.json
 twigs/ratings/rater_2.json
 twigs/work/renderer/calibration_angiovue_3mm.json
 twigs/work/renderer/calibration_triton_3mm.json
+
+# Added for the second snapshot (4 December 2026): the arguments of the workflow launches since the first snapshot
+# (opened: paths, switches and the notes that the stages were given; the same kind as the arguments above).
+tools/wf/args/call_20261204T0124_few-labels-dev.json
+tools/wf/args/call_20261204T0138_instrument-spec-v3.json
+tools/wf/args/call_20261204T0230_round3-nfl-mend.json
+tools/wf/args/call_20261204T0350_transfer-by-trees.json
+tools/wf/args/call_20261204T0422_few-labels-rate.json
+tools/wf/args/call_20261204T0440_build-packages_instrument_stage2.json
+tools/wf/args/call_20261204T0740_few-labels-equal.json
+tools/wf/args/call_20261204T0838_pattern-dead-patches.json
+tools/wf/args/call_20261204T1126_few-labels-draws.json
+tools/wf/args/call_20261204T1251_pattern-both-mends.json
+tools/wf/args/call_20261204T1507_pattern-both-mends-check.json
+tools/wf/args/prepared_capillary-port_after_checkpoint.json
+tools/wf/args/wrapped_call_20261204T0740_few-labels-equal.json
+tools/wf/args/wrapped_call_20261204T0838_pattern-dead-patches.json
+tools/wf/args/wrapped_call_20261204T1126_few-labels-draws.json
+tools/wf/args/wrapped_call_20261204T1251_pattern-both-mends.json
+tools/wf/args/wrapped_call_20261204T1507_pattern-both-mends-check.json
+tools/wf/args/wrapped_prepared_capillary-port_after_checkpoint.json

@@ -1,0 +1,129 @@
+--- /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/code/fd_plan.py	2026-12-04 02:20:22.064019691 +0000
++++ /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/code/fd_plan.py	2026-12-04 04:33:29.997804308 +0000
+@@ -1,17 +1,22 @@
+ """The plan of the experiment IS a block of the addendum. This module reads it; it loads no PyTorch.
+ 
+-addendum.md holds, between the two marker lines PLAN-JSON-BEGIN and PLAN-JSON-END, one JSON object: the tests in the
+-order of the queue, the starts of each test, k in the order of the queue, the draws, every number of a training, the
+-identifiers of every draw and of every scored image, the SHA-256 of every saved network a run starts from, and the
+-numbers of the reading rule. The queue, the function that runs a cell and the table maker take these things from
+-that block and from nowhere else, so the SHA-256 of the addendum, which every record carries, fixes them.
++A copy of eval/few_dev/code/fd_plan.py, changed for the second experiment: a cell has a VARIANT beside its test, k,
++draw and start, and the jobs come from the plan's blocks (the changes are listed in ../log.md and logs/diff_fd_plan.txt).
++
++addendum.md holds, between the two marker lines PLAN-JSON-BEGIN and PLAN-JSON-END, one JSON object: the variants with
++their numbers, the blocks of the queue in their order (test, k, and per draw the cells as [variant, start]), the three
++planted cells, every number of a training, the identifiers of every draw and of every scored image, the SHA-256 of
++every saved network a run starts from, the SHA-256 of the first test's addendum, and the numbers of the reading rule.
++The queue, the function that runs a cell and the table maker take these things from that block and from nowhere
++else, so the SHA-256 of the addendum, which every record carries, fixes them.
+ 
+     load()            -> (plan, sha256 of the addendum); FileNotFoundError without an addendum
+     code_hashes()     -> the SHA-256 of every file that decides a number of a run (this stage's and the harness's): it
+                          goes into every record, and the queue starts only on the code that the planted tests ran on
+-    jobs(plan)        -> every job in the order of the queue: per test the zero-shot readings, then k by k, draw by
+-                         draw, the starts of one draw together (a cut never leaves a draw with half its starts)
++    jobs(plan)        -> every job in the order of the queue: the planted cells, then block by block, draw by draw,
++                         the cells of one draw together (a cut never leaves a draw with half its cells)
+     record_name(job)  -> the name of the job's record
++    numbers(plan, variant, k, init) -> (steps, learning rate) of a cell
+ """
+ from __future__ import annotations
+ 
+@@ -26,8 +31,10 @@
+ BEGIN, END = "<!-- PLAN-JSON-BEGIN -->", "<!-- PLAN-JSON-END -->"
+ SCRATCH = "scratch"
+ NET = "unet"
+-REQUIRED = ("tests", "inits", "ks", "draws", "net", "steps", "window_px", "batch", "lr_scratch", "lr_finetune", "seed_base", "threads", "pretraining_seed",
+-            "primary", "scored_ids", "draw_ids", "weights_sha256", "zero_shot_threshold", "floors", "pair_floors", "well_above")
++PREFIX = "fewrate__"
++VARIANTS = ("base", "rate", "long", "slow")  # the only names a plan may use; what each is, is fixed by the plan block and checked against the harness in fd_core
++REQUIRED = ("tests", "inits", "draws", "net", "steps", "window_px", "batch", "lr_scratch", "lr_finetune", "seed_base", "threads", "pretraining_seed",
++            "primary", "scored_ids", "draw_ids", "weights_sha256", "floors", "pair_floors", "well_above", "variants", "blocks", "planted", "first_addendum_sha256")
+ 
+ 
+ def sha256_of(path: Path) -> str:
+@@ -35,7 +42,7 @@
+ 
+ 
+ def code_hashes() -> dict[str, dict[str, str]]:
+-    return {"few_dev": {f: sha256_of(fd_paths.HERE / f) for f in OWN_FILES}, "harness": {f: sha256_of(fd_paths.HARNESS / f) for f in HARNESS_FILES}}
++    return {"few_rate": {f: sha256_of(fd_paths.HERE / f) for f in OWN_FILES}, "harness": {f: sha256_of(fd_paths.HARNESS / f) for f in HARNESS_FILES}}
+ 
+ 
+ def parse(text: str) -> dict:
+@@ -53,6 +60,19 @@
+             raise ValueError(f"the first start of {test} must be {SCRATCH!r}: every difference is taken against it")
+         if len(set(plan["inits"][test])) != len(plan["inits"][test]):
+             raise ValueError(f"a start of {test} stands twice in the plan")
++    for name, v in plan["variants"].items():
++        if name not in VARIANTS:
++            raise ValueError(f"{name!r} is no variant of this experiment ({VARIANTS})")
++        if set(v) != {"what", "steps_factor", "lr_scratch", "lr_pretrained"} or not isinstance(v["steps_factor"], int) or v["steps_factor"] < 1:
++            raise ValueError(f"the variant {name!r} must give what, steps_factor (a whole number), lr_scratch and lr_pretrained (a rate, or null where it has no such run)")
++    for block_ in plan["blocks"]:
++        if block_["test"] not in plan["tests"] or str(block_["k"]) not in plan["steps"]:
++            raise ValueError(f"the block {block_.get('name')!r} names a test or a k that the plan does not have")
++        for variant, init in block_["cells"]:
++            if variant not in plan["variants"] or init not in plan["inits"][block_["test"]]:
++                raise ValueError(f"the block {block_.get('name')!r} has a cell [{variant}, {init}] of no variant or no start of its test")
++            if plan["variants"][variant]["lr_scratch" if init == SCRATCH else "lr_pretrained"] is None:
++                raise ValueError(f"the block {block_.get('name')!r} has a cell [{variant}, {init}] for which the variant gives no rate")
+     return plan
+ 
+ 
+@@ -65,28 +85,38 @@
+ 
+ 
+ def record_name(job: dict) -> str:
+-    if job["kind"] == "zero":
+-        return f"fewdev__zero__{job['test']}__{NET}__{job['init']}"
+-    return f"fewdev__{job['test']}__{NET}__k{job['k']}__d{job['draw']}__{job['init']}"
++    return f"{PREFIX}{job['variant']}__{job['test']}__{NET}__k{job['k']}__d{job['draw']}__{job['init']}"
++
++
++def numbers(plan: dict, variant: str, k: int, init: str) -> tuple[int, float]:
++    """(steps, learning rate) of a cell: the first test's steps for k times the variant's factor; the variant's rate for its kind of start."""
++    v = plan["variants"][variant]
++    lr = v["lr_scratch"] if init == SCRATCH else v["lr_pretrained"]
++    if lr is None:
++        raise ValueError(f"the variant {variant!r} has no run {'from scratch' if init == SCRATCH else 'from a saved network'}")
++    return int(plan["steps"][str(k)]) * int(v["steps_factor"]), float(lr)
+ 
+ 
+ def jobs(plan: dict) -> list[dict]:
+     out = []
+-    for test in plan["tests"]:
+-        for init in plan["inits"][test]:
+-            if init != SCRATCH:
+-                out.append({"kind": "zero", "test": test, "init": init})
+-        for k in plan["ks"][test]:
+-            for draw in plan["draws"]:
+-                for init in plan["inits"][test]:
+-                    out.append({"kind": "few", "test": test, "k": k, "draw": draw, "init": init})
++    for variant, test, k, draw, init in plan["planted"]:
++        out.append({"kind": "few", "variant": variant, "test": test, "k": k, "draw": draw, "init": init, "block": "planted"})
++    for block in plan["blocks"]:
++        for draw in plan["draws"]:
++            for variant, init in block["cells"]:
++                out.append({"kind": "few", "variant": variant, "test": block["test"], "k": block["k"], "draw": draw, "init": init, "block": block["name"]})
++    seen: dict[str, dict] = {}
+     for job in out:
+         job["name"] = record_name(job)
+-        job["id"] = job["name"].removeprefix("fewdev__")
+-    names = [j["name"] for j in out]
+-    if len(names) != len(set(names)):
+-        raise ValueError("a job stands twice in the plan")
+-    return out
++        job["id"] = job["name"].removeprefix(PREFIX)
++        if job["name"] not in seen:  # a planted cell that a block names again is one job: the first place in the order holds
++            seen[job["name"]] = job
++    return list(seen.values())
++
++
++def cells(plan: dict) -> set[tuple[str, str, int, int, str]]:
++    """Every cell of the plan as (variant, test, k, draw, start)."""
++    return {(j["variant"], j["test"], j["k"], j["draw"], j["init"]) for j in jobs(plan)}
+ 
+ 
+ def pairs_of(plan: dict, test: str) -> list[tuple[str, str]]:

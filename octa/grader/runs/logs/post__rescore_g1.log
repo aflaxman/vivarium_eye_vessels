@@ -1,0 +1,212 @@
+
+==== started 2026-12-03 22:56:09 UTC, load average 5.48 ====
+marks   dev__sim__r2_units_all_svc__rose1_svc__unet__s0: own threshold: marked 0.2570 (graders 0.1968), missed 0.217, outside 0.405; at the graders' fraction: missed 0.294, outside 0.302 (6 s)
+17 readings still missing
+==== ended 2026-12-03 22:56:19 UTC, exit 0 ====
+
+==== started 2026-12-03 23:05:15 UTC, load average 5.16 ====
+rescore dev__sim__g1_units_dvc__rose1_dvc__unet__s0: threshold chosen again 0.85 (record 0.85); record made again to 0.0e+00 (0.6686 / 0.6686); at the graders' fraction 0.6808 (32 s)
+marks   dev__sim__g1_units_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0388 (graders 0.0352), missed 0.408, outside 0.482; at the graders' fraction: missed 0.438, outside 0.461 (6 s)
+marks   dev__sim__r2_sprouts_all_svc__rose1_svc__unet__s0: own threshold: marked 0.2687 (graders 0.1968), missed 0.204, outside 0.422; at the graders' fraction: missed 0.288, outside 0.297 (3 s)
+16 readings still missing
+==== ended 2026-12-03 23:06:00 UTC, exit 0 ====
+
+==== started 2026-12-03 23:15:40 UTC, load average 5.12 ====
+rescore dev__sim__g1old_units_dvc__rose1_dvc__unet__s0: threshold chosen again 0.95 (record 0.95); record made again to 0.0e+00 (0.6154 / 0.6154); at the graders' fraction 0.6953 (36 s)
+marks   dev__sim__g1old_units_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0553 (graders 0.0352), missed 0.340, outside 0.586; at the graders' fraction: missed 0.434, outside 0.459 (6 s)
+marks   dev__sim__r2_units_all_svc__giarratano__unet__s0: own threshold: marked 0.4660 (graders 0.4150), missed 0.088, outside 0.190; at the graders' fraction: missed 0.141, outside 0.143 (0 s)
+15 readings still missing
+==== ended 2026-12-03 23:16:30 UTC, exit 0 ====
+
+==== started 2026-12-03 23:20:40 UTC, load average 4.05 ====
+rescore dev__sim__g1_units_inner__octa500_3m__unet__s0: threshold chosen again 0.15 (record 0.15); record made again to 1.1e-04 (0.8390 / 0.8390); at the graders' fraction 0.8375 (21 s)
+marks   dev__sim__g1_units_inner__octa500_3m__unet__s0: own threshold: marked 0.0627 (graders 0.0655), missed 0.177, outside 0.142; at the graders' fraction: missed 0.160, outside 0.163 (15 s)
+marks   dev__sim__r2_sprouts_all_svc__giarratano__unet__s0: own threshold: marked 0.4929 (graders 0.4150), missed 0.071, outside 0.223; at the graders' fraction: missed 0.145, outside 0.150 (0 s)
+14 readings still missing
+==== ended 2026-12-03 23:21:20 UTC, exit 0 ====
+
+==== started 2026-12-03 23:25:26 UTC, load average 5.83 ====
+rescore dev__sim__g1lumen_units_inner__octa500_3m__unet__s0: threshold chosen again 0.5 (record 0.5); record made again to 7.7e-05 (0.8778 / 0.8778); at the graders' fraction 0.8775 (20 s)
+marks   dev__sim__g1lumen_units_inner__octa500_3m__unet__s0: own threshold: marked 0.0637 (graders 0.0655), missed 0.132, outside 0.111; at the graders' fraction: missed 0.120, outside 0.123 (15 s)
+marks   dev__sim__r2_units_all_inner__octa500_3m__unet__s0: own threshold: marked 0.0488 (graders 0.0655), missed 0.295, outside 0.058; at the graders' fraction: missed 0.161, outside 0.165 (14 s)
+13 readings still missing
+==== ended 2026-12-03 23:26:21 UTC, exit 0 ====
+
+==== started 2026-12-03 23:30:11 UTC, load average 4.03 ====
+rescore dev__sim__g1_units_svc__rose1_svc__unet__s0: threshold chosen again 0.3 (record 0.3); record made again to 2.0e-05 (0.6812 / 0.6812); at the graders' fraction 0.6869 (6 s)
+marks   dev__sim__g1_units_svc__rose1_svc__unet__s0: own threshold: marked 0.2202 (graders 0.1968), missed 0.272, outside 0.355; at the graders' fraction: missed 0.306, outside 0.314 (3 s)
+marks   dev__sim__r2_sprouts_all_inner__octa500_3m__unet__s0: own threshold: marked 0.0497 (graders 0.0655), missed 0.286, outside 0.064; at the graders' fraction: missed 0.161, outside 0.164 (15 s)
+12 readings still missing
+==== ended 2026-12-03 23:30:41 UTC, exit 0 ====
+
+==== started 2026-12-03 23:33:56 UTC, load average 4.52 ====
+rescore dev__sim__g1_units_svc__giarratano__unet__s0: threshold chosen again 0.2 (record 0.2); record made again to 0.0e+00 (0.8646 / 0.8646); at the graders' fraction 0.8609 (3 s)
+marks   dev__sim__g1_units_svc__giarratano__unet__s0: own threshold: marked 0.4476 (graders 0.4150), missed 0.095, outside 0.167; at the graders' fraction: missed 0.132, outside 0.140 (0 s)
+marks   dev__sim__r2_units_loss_inner_large2__octa500_3m__unet__s0: own threshold: marked 0.0574 (graders 0.0655), missed 0.190, outside 0.078; at the graders' fraction: missed 0.130, outside 0.133 (17 s)
+11 readings still missing
+==== ended 2026-12-03 23:34:21 UTC, exit 0 ====
+
+==== started 2026-12-03 23:38:11 UTC, load average 4.55 ====
+rescore dev__sim__g1_sprouts_dvc__rose1_dvc__unet__s0: threshold chosen again 0.95 (record 0.95); record made again to 3.0e-04 (0.6893 / 0.6893); at the graders' fraction 0.6829 (34 s)
+marks   dev__sim__g1_sprouts_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0332 (graders 0.0352), missed 0.457, outside 0.444; at the graders' fraction: missed 0.441, outside 0.459 (5 s)
+marks   dev__sim__r2_sprouts_loss_inner_large2__octa500_3m__unet__s0: own threshold: marked 0.0587 (graders 0.0655), missed 0.177, outside 0.085; at the graders' fraction: missed 0.130, outside 0.133 (17 s)
+10 readings still missing
+==== ended 2026-12-03 23:39:11 UTC, exit 0 ====
+
+==== started 2026-12-03 23:43:01 UTC, load average 3.44 ====
+rescore dev__sim__g1old_sprouts_dvc__rose1_dvc__unet__s0: threshold chosen again 0.95 (record 0.95); record made again to 4.6e-04 (0.6670 / 0.6671); at the graders' fraction 0.7332 (35 s)
+marks   dev__sim__g1old_sprouts_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0545 (graders 0.0352), missed 0.298, outside 0.548; at the graders' fraction: missed 0.405, outside 0.421 (5 s)
+marks   dev__sim__r2_units_loss_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0377 (graders 0.0352), missed 0.431, outside 0.489; at the graders' fraction: missed 0.444, outside 0.469 (5 s)
+9 readings still missing
+==== ended 2026-12-03 23:43:51 UTC, exit 0 ====
+
+==== started 2026-12-03 23:47:52 UTC, load average 3.13 ====
+rescore dev__sim__g1_sprouts_inner__octa500_3m__unet__s0: threshold chosen again 0.35 (record 0.35); record made again to 1.2e-04 (0.8426 / 0.8426); at the graders' fraction 0.8425 (20 s)
+marks   dev__sim__g1_sprouts_inner__octa500_3m__unet__s0: own threshold: marked 0.0584 (graders 0.0655), missed 0.201, outside 0.106; at the graders' fraction: missed 0.155, outside 0.157 (15 s)
+marks   dev__sim__r2_sprouts_loss_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0516 (graders 0.0352), missed 0.318, outside 0.545; at the graders' fraction: missed 0.410, outside 0.433 (5 s)
+8 readings still missing
+==== ended 2026-12-03 23:48:37 UTC, exit 0 ====
+
+==== started 2026-12-03 23:52:27 UTC, load average 4.45 ====
+rescore dev__sim__g1lumen_sprouts_inner__octa500_3m__unet__s0: threshold chosen again 0.5 (record 0.5); record made again to 0.0e+00 (0.8784 / 0.8784); at the graders' fraction 0.8791 (20 s)
+marks   dev__sim__g1lumen_sprouts_inner__octa500_3m__unet__s0: own threshold: marked 0.0665 (graders 0.0655), missed 0.112, outside 0.129; at the graders' fraction: missed 0.119, outside 0.122 (14 s)
+marks   dev__sim__kreitner__rose1_svc__unet__s0: own threshold: marked 0.2194 (graders 0.1968), missed 0.266, outside 0.349; at the graders' fraction: missed 0.302, outside 0.311 (3 s)
+7 readings still missing
+==== ended 2026-12-03 23:53:07 UTC, exit 0 ====
+
+==== started 2026-12-03 23:56:52 UTC, load average 4.78 ====
+rescore dev__sim__g1_sprouts_svc__rose1_svc__unet__s0: threshold chosen again 0.3 (record 0.3); record made again to 3.3e-05 (0.6743 / 0.6743); at the graders' fraction 0.6845 (6 s)
+marks   dev__sim__g1_sprouts_svc__rose1_svc__unet__s0: own threshold: marked 0.2300 (graders 0.1968), missed 0.262, outside 0.375; at the graders' fraction: missed 0.309, outside 0.317 (3 s)
+marks   dev__sim__kreitner__giarratano__unet__s0: own threshold: marked 0.4022 (graders 0.4150), missed 0.163, outside 0.154; at the graders' fraction: missed 0.148, outside 0.165 (0 s)
+6 readings still missing
+==== ended 2026-12-03 23:57:07 UTC, exit 0 ====
+
+==== started 2026-12-04 00:00:22 UTC, load average 6.16 ====
+rescore dev__sim__g1_sprouts_svc__giarratano__unet__s0: threshold chosen again 0.3 (record 0.3); record made again to 0.0e+00 (0.8682 / 0.8682); at the graders' fraction 0.8662 (3 s)
+marks   dev__sim__g1_sprouts_svc__giarratano__unet__s0: own threshold: marked 0.4678 (graders 0.4150), missed 0.069, outside 0.181; at the graders' fraction: missed 0.127, outside 0.135 (0 s)
+marks   dev__sim__kreitner__octa500_3m__unet__s0: own threshold: marked 0.0806 (graders 0.0655), missed 0.119, outside 0.285; at the graders' fraction: missed 0.196, outside 0.197 (15 s)
+5 readings still missing
+==== ended 2026-12-04 00:00:42 UTC, exit 0 ====
+
+==== started 2026-12-04 00:04:33 UTC, load average 8.60 ====
+rescore dev__sim__g1_units_dvc__rose1_dvc__unet__s1: threshold chosen again 0.95 (record 0.95); record made again to 0.0e+00 (0.7342 / 0.7342); at the graders' fraction 0.7113 (33 s)
+marks   dev__sim__g1_units_dvc__rose1_dvc__unet__s1: own threshold: marked 0.0269 (graders 0.0352), missed 0.482, outside 0.346; at the graders' fraction: missed 0.407, outside 0.420 (5 s)
+marks   dev__sim__kreitner__rose1_dvc__unet__s0: own threshold: marked 0.4228 (graders 0.0352), missed 0.157, outside 0.930; at the graders' fraction: missed 0.801, outside 0.804 (5 s)
+4 readings still missing
+==== ended 2026-12-04 00:05:18 UTC, exit 0 ====
+
+==== started 2026-12-04 00:09:23 UTC, load average 9.74 ====
+rescore dev__sim__g1_units_inner__octa500_3m__unet__s1: threshold chosen again 0.15 (record 0.15); record made again to 1.2e-04 (0.8385 / 0.8385); at the graders' fraction 0.8371 (21 s)
+marks   dev__sim__g1_units_inner__octa500_3m__unet__s1: own threshold: marked 0.0642 (graders 0.0655), missed 0.167, outside 0.154; at the graders' fraction: missed 0.160, outside 0.163 (16 s)
+marks   dev__sim__nullcurves__rose1_svc__unet__s0: own threshold: marked 0.0835 (graders 0.1968), missed 0.634, outside 0.149; at the graders' fraction: missed 0.392, outside 0.397 (4 s)
+3 readings still missing
+==== ended 2026-12-04 00:10:08 UTC, exit 0 ====
+
+==== started 2026-12-04 00:14:03 UTC, load average 7.84 ====
+rescore dev__sim__g1old_units_dvc__rose1_dvc__unet__s1: threshold chosen again 0.95 (record 0.95); record made again to 0.0e+00 (0.5933 / 0.5933); at the graders' fraction 0.6684 (35 s)
+marks   dev__sim__g1old_units_dvc__rose1_dvc__unet__s1: own threshold: marked 0.0560 (graders 0.0352), missed 0.356, outside 0.600; at the graders' fraction: missed 0.443, outside 0.462 (6 s)
+marks   dev__sim__nullcurves__giarratano__unet__s0: own threshold: marked 0.4538 (graders 0.4150), missed 0.113, outside 0.195; at the graders' fraction: missed 0.156, outside 0.162 (0 s)
+2 readings still missing
+==== ended 2026-12-04 00:14:48 UTC, exit 0 ====
+
+==== started 2026-12-04 00:18:54 UTC, load average 5.26 ====
+rescore dev__sim__g1lumen_units_inner__octa500_3m__unet__s1: threshold chosen again 0.5 (record 0.5); record made again to 9.4e-05 (0.8789 / 0.8789); at the graders' fraction 0.8789 (21 s)
+marks   dev__sim__g1lumen_units_inner__octa500_3m__unet__s1: own threshold: marked 0.0630 (graders 0.0655), missed 0.136, outside 0.105; at the graders' fraction: missed 0.119, outside 0.122 (15 s)
+marks   dev__sim__nullcurves__octa500_3m__unet__s0: own threshold: marked 0.0325 (graders 0.0655), missed 0.538, outside 0.072; at the graders' fraction: missed 0.375, outside 0.374 (16 s)
+1 readings still missing
+==== ended 2026-12-04 00:19:49 UTC, exit 0 ====
+
+==== started 2026-12-04 00:23:39 UTC, load average 5.49 ====
+rescore dev__sim__g1_units_svc__rose1_svc__unet__s1: threshold chosen again 0.35 (record 0.35); record made again to 2.0e-05 (0.6831 / 0.6831); at the graders' fraction 0.6873 (6 s)
+marks   dev__sim__g1_units_svc__rose1_svc__unet__s1: own threshold: marked 0.2141 (graders 0.1968), missed 0.281, outside 0.345; at the graders' fraction: missed 0.306, outside 0.314 (4 s)
+marks   dev__sim__nullcurves__rose1_dvc__unet__s0: own threshold: marked 0.2468 (graders 0.0352), missed 0.390, outside 0.912; at the graders' fraction: missed 0.785, outside 0.787 (5 s)
+0 readings still missing
+==== ended 2026-12-04 00:23:59 UTC, exit 0 ====
+
+==== started 2026-12-04 00:27:14 UTC, load average 8.05 ====
+rescore dev__sim__g1_units_svc__giarratano__unet__s1: threshold chosen again 0.15 (record 0.15); record made again to 0.0e+00 (0.8638 / 0.8638); at the graders' fraction 0.8600 (3 s)
+marks   dev__sim__g1_units_svc__giarratano__unet__s1: own threshold: marked 0.4537 (graders 0.4150), missed 0.089, outside 0.174; at the graders' fraction: missed 0.133, outside 0.141 (0 s)
+0 readings still missing
+==== ended 2026-12-04 00:27:19 UTC, exit 0 ====
+
+==== started 2026-12-04 00:31:10 UTC, load average 8.78 ====
+rescore dev__sim__g1_sprouts_dvc__rose1_dvc__unet__s1: threshold chosen again 0.95 (record 0.95); record made again to 0.0e+00 (0.7157 / 0.7157); at the graders' fraction 0.6986 (35 s)
+marks   dev__sim__g1_sprouts_dvc__rose1_dvc__unet__s1: own threshold: marked 0.0312 (graders 0.0352), missed 0.456, outside 0.405; at the graders' fraction: missed 0.423, outside 0.439 (6 s)
+0 readings still missing
+==== ended 2026-12-04 00:31:55 UTC, exit 0 ====
+
+==== started 2026-12-04 00:35:45 UTC, load average 7.93 ====
+rescore dev__sim__g1old_sprouts_dvc__rose1_dvc__unet__s1: threshold chosen again 0.95 (record 0.95); record made again to 0.0e+00 (0.7092 / 0.7092); at the graders' fraction 0.7340 (34 s)
+marks   dev__sim__g1old_sprouts_dvc__rose1_dvc__unet__s1: own threshold: marked 0.0486 (graders 0.0352), missed 0.314, outside 0.500; at the graders' fraction: missed 0.407, outside 0.416 (5 s)
+0 readings still missing
+==== ended 2026-12-04 00:36:30 UTC, exit 0 ====
+
+==== started 2026-12-04 00:40:31 UTC, load average 7.17 ====
+rescore dev__sim__g1_sprouts_inner__octa500_3m__unet__s1: threshold chosen again 0.25 (record 0.25); record made again to 8.7e-05 (0.8475 / 0.8475); at the graders' fraction 0.8452 (22 s)
+marks   dev__sim__g1_sprouts_inner__octa500_3m__unet__s1: own threshold: marked 0.0598 (graders 0.0655), missed 0.187, outside 0.113; at the graders' fraction: missed 0.153, outside 0.155 (14 s)
+0 readings still missing
+==== ended 2026-12-04 00:41:11 UTC, exit 0 ====
+
+==== started 2026-12-04 00:45:06 UTC, load average 6.80 ====
+rescore dev__sim__g1lumen_sprouts_inner__octa500_3m__unet__s1: threshold chosen again 0.5 (record 0.5); record made again to 0.0e+00 (0.8803 / 0.8803); at the graders' fraction 0.8812 (21 s)
+marks   dev__sim__g1lumen_sprouts_inner__octa500_3m__unet__s1: own threshold: marked 0.0669 (graders 0.0655), missed 0.108, outside 0.130; at the graders' fraction: missed 0.117, outside 0.120 (14 s)
+0 readings still missing
+==== ended 2026-12-04 00:45:46 UTC, exit 0 ====
+
+==== started 2026-12-04 00:49:26 UTC, load average 4.20 ====
+rescore dev__sim__g1_sprouts_svc__rose1_svc__unet__s1: threshold chosen again 0.35 (record 0.35); record made again to 0.0e+00 (0.6765 / 0.6765); at the graders' fraction 0.6866 (6 s)
+marks   dev__sim__g1_sprouts_svc__rose1_svc__unet__s1: own threshold: marked 0.2302 (graders 0.1968), missed 0.259, outside 0.373; at the graders' fraction: missed 0.307, outside 0.315 (3 s)
+0 readings still missing
+==== ended 2026-12-04 00:49:41 UTC, exit 0 ====
+
+==== started 2026-12-04 00:52:46 UTC, load average 3.62 ====
+rescore dev__sim__g1_sprouts_svc__giarratano__unet__s1: threshold chosen again 0.15 (record 0.15); record made again to 0.0e+00 (0.8607 / 0.8607); at the graders' fraction 0.8658 (3 s)
+marks   dev__sim__g1_sprouts_svc__giarratano__unet__s1: own threshold: marked 0.4976 (graders 0.4150), missed 0.046, outside 0.211; at the graders' fraction: missed 0.129, outside 0.134 (0 s)
+0 readings still missing
+==== ended 2026-12-04 00:52:51 UTC, exit 0 ====
+
+==== started 2026-12-04 00:56:26 UTC, load average 3.07 ====
+rescore dev__sim__g1s_units_svc__rose1_svc__unet__s0: threshold chosen again 0.25 (record 0.25); record made again to 1.8e-05 (0.6919 / 0.6919); at the graders' fraction 0.6953 (6 s)
+marks   dev__sim__g1s_units_svc__rose1_svc__unet__s0: own threshold: marked 0.1657 (graders 0.1968), missed 0.356, outside 0.245; at the graders' fraction: missed 0.298, outside 0.306 (3 s)
+0 readings still missing
+==== ended 2026-12-04 00:56:36 UTC, exit 0 ====
+
+==== started 2026-12-04 01:03:51 UTC, load average 2.75 ====
+rescore dev__sim__g1s_units_dvc__rose1_dvc__unet__s0: threshold chosen again 0.8 (record 0.8); record made again to 1.5e-03 (0.7021 / 0.7021); at the graders' fraction 0.0000 (30 s)
+marks   dev__sim__g1s_units_dvc__rose1_dvc__unet__s0: own threshold: marked 0.0370 (graders 0.0352), missed 0.405, outside 0.449; at the graders' fraction: missed 0.409, outside 0.449 (6 s)
+0 readings still missing
+==== ended 2026-12-04 01:04:31 UTC, exit 0 ====
+
+==== started 2026-12-04 01:08:31 UTC, load average 5.27 ====
+rescore dev__sim__g1w_units_svc__rose1_svc__unet__s0: threshold chosen again 0.3 (record 0.3); record made again to 4.3e-05 (0.6860 / 0.6860); at the graders' fraction 0.6902 (6 s)
+marks   dev__sim__g1w_units_svc__rose1_svc__unet__s0: own threshold: marked 0.1773 (graders 0.1968), missed 0.341, outside 0.278; at the graders' fraction: missed 0.302, outside 0.311 (3 s)
+0 readings still missing
+==== ended 2026-12-04 01:08:41 UTC, exit 0 ====
+
+==== started 2026-12-04 01:11:41 UTC, load average 4.44 ====
+rescore dev__sim__g1s_units_svc__giarratano__unet__s0: threshold chosen again 0.25 (record 0.25); record made again to 0.0e+00 (0.8534 / 0.8534); at the graders' fraction 0.8569 (3 s)
+marks   dev__sim__g1s_units_svc__giarratano__unet__s0: own threshold: marked 0.4017 (graders 0.4150), missed 0.153, outside 0.133; at the graders' fraction: missed 0.135, outside 0.144 (0 s)
+0 readings still missing
+==== ended 2026-12-04 01:11:46 UTC, exit 0 ====
+
+==== started 2026-12-04 01:15:22 UTC, load average 4.93 ====
+rescore dev__sim__g1l_units_svc__rose1_svc__unet__s0: threshold chosen again 0.4 (record 0.4); record made again to 1.5e-05 (0.6414 / 0.6414); at the graders' fraction 0.6758 (6 s)
+marks   dev__sim__g1l_units_svc__rose1_svc__unet__s0: own threshold: marked 0.2727 (graders 0.1968), missed 0.229, outside 0.447; at the graders' fraction: missed 0.318, outside 0.325 (3 s)
+0 readings still missing
+==== ended 2026-12-04 01:15:32 UTC, exit 0 ====
+
+==== started 2026-12-04 01:19:07 UTC, load average 4.40 ====
+rescore dev__sim__g1l_units_dvc__rose1_dvc__unet__s0: threshold chosen again 0.75 (record 0.75); record made again to 1.8e-04 (0.4774 / 0.4774); at the graders' fraction 0.0000 (31 s)
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/rescore_g1.py", line 254, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/rescore_g1.py", line 246, in main
+    print(f"marks   {rec['name']}: own threshold: marked {o['marked']:.4f} (graders {o['label']:.4f}), missed {o['missed']:.3f}, outside {o['outside']:.3f}; "
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+==== ended 2026-12-04 01:19:47 UTC, exit 1 ====
+
+==== started 2026-12-04 01:19:57 UTC, load average 4.96 ====
+0 readings still missing
+==== ended 2026-12-04 01:20:02 UTC, exit 0 ====

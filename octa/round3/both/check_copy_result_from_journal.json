@@ -1,0 +1,161 @@
+{
+ "findings_path": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/both/check_copy/findings.md",
+ "what_is_mine": "CODE: everything I measured with is my own, in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/both/check_copy/code/: cc_build.py and cc_probe.py (builds; the second lays hooks at run time around nfl.lay, wire.prune_dead, wire._decide, wire._no_blood, wire._bed0_record and wire.tie_bare_tips, copies what is handed over and changes nothing), cc_lib.py (my counters: 'on a way' by blocks on a graph that I build, and a second method without blocks: random conductances, one sparse solve), cc_a4.py (rule A4 on the files and on the built box), cc_same_tissue.py (rule A1), cc_same_files.py (bytes and columns), cc_recount.py, cc_cause.py, cc_revive.py, cc_peelcut.py, cc_tips.py, cc_search.py and cc_search2.py, cc_sum.py. I used none of the stage's measuring scripts (jb_*, jc_*) and none of an earlier judge's (rows, same_tissue.py, flow solve, hole counters).\nWHAT I USED OF THE STAGE OR OF OTHERS: the probe itself, as the thing under test, in a copy (check_copy/proto, md5 of all 25 files equal to both/judge/proto); its function wire.tree_of_blocks as the rule in my SEARCH for the constructed case (to find candidates, not to measure: the candidates were then built and compared with my own comparison); the library networkx for blocks, on graphs that I build, checked against my current solve (0 pieces decided otherwise on three built boxes); the grown eyes of the stage's cache through links (read only); the three stages' reference networks as what the probe is held against; the findings and the text of the steps as the claims.\nEYES AND FIELDS OF MY OWN (none built with the probe by any stage): judging eyes 6929, 6931, 6802 (3 mm at the fovea), 6932 (4 mm about (-0.6, 0.7)), 6804 (4 mm about (0.8, -0.5)), 6933 (6 mm, 3 mm, 3 mm about (1.2, 0.9), two 2 mm fields), 6934 (6 mm, an odd 2.37 mm field), 6930 (nerve head, order G), and the fresh eye 7122 that I grew (3 mm, 6 mm). For the hold against the stages: shaping eyes 6001, 6002, 6003, 6004, 6007 in fields that the stage had not used. For order F and G: the stage's eyes 6701, 6803, 6928 (and 6929). 52 builds in all.\nHARD LIMIT KEPT: nfl.py, assemble.py and nfl2/build/design.md were not opened in full or in long stretches (nfl.py: the list of functions, single lines found by grep and seven short stretches, 72 lines in all; assemble.py: the list of functions, 8 lines of the head of make, single lines found by grep).",
+ "claims": [
+  {
+   "claim": "The probe is the removal's frozen copy + the mended bed's nfl.py and hashing.py + a merge of the rest + switches, and every line that is its own is in the diffs.",
+   "verdict": "stands",
+   "evidence": "My own three-way merge (git merge-file) of dead/build/proto and nfl2/build/proto over combined/proto, then diff against the probe: nfl.py and hashing.py are the mended bed's bytes (md5 51768745..., 901e304e...); assemble.py IS the clean merge (0 lines differ); 17 other .py files are the same bytes in all three copies; the probe's own lines: grow.py 2, beds.py 4 parameters (both stages' blocks kept), field.py 18, wire.py 53. None holds a hash, a generator, a pressure or a flow. The call of nfl.lay stands in two places with the same ten arguments as in the mended bed's field.py."
+  },
+  {
+   "claim": "Point 1 (a): net.bed0_made, set by counting the pieces that nfl.lay appended, flags the bed's pieces and nothing else (nfl.lay appends and never reorders).",
+   "verdict": "stands",
+   "evidence": "Hook around nfl.lay: all 11 columns of every piece that stood before the call, and x, y, z of every old node, are the same bytes in the same rows afterwards. F and G on eye 6929, 3 mm: 257,634 -> 332,132 pieces, appended 74,498 = the bed's own count (49,317 bed 0/role 9; 25,047 bed 4/role 11; 15 + 119 ties bed 4/roles 1 and 2). G at the nerve head of eye 6930: 326,935 -> 504,278 (2,896 + 3,012 tie pieces). The same in all 20 hooked builds under A. Every appended piece has a new node; no piece with role 9 or 11 or label bed 0 exists before the call. The test fails if nfl.lay reorders, inserts, deletes or rewrites a piece."
+  },
+  {
+   "claim": "Point 1 (b): the two 'stays' lines in wire.prune_dead and wire.prune_dead_as_delivered put the right pieces (F: the bed's pieces stay; G: they may go; with no flagged piece: the two stages' own line).",
+   "verdict": "stands",
+   "evidence": "The masks that wire._decide is actually handed, against masks I compute from flag and labels. F, eye 6929 3 mm: stays = 74,498 = every flagged piece = not drawn & (bed 0 or flagged), none among what may go; after the removal 74,498 flagged, each flag on its own piece (rows matched in order by all columns). G, same field: stays empty, all 74,498 flagged among what may go, 70 taken = the record's 70; G at the nerve head of eye 6930: 225 taken = the record. A, every build: stays empty, what may go = every piece not drawn. D and N paths with bed0_in_graph 'may_go' instead of 'stays' (eyes 6003 and 6002, 3 mm): the delivered pattern's and the removal stage's bytes again. A flag out of step with the rows, or the branches exchanged, fails the test."
+  },
+  {
+   "claim": "Point 1 (c): wire._bed0_record counts rightly (a record; nothing is decided by it).",
+   "verdict": "stands",
+   "evidence": "Recount from the arguments the probe handed to it, with my own rule (cc_recount.py). F, eye 6929 3 mm: 70 pieces, 0.56578 mm of the bed on no way after the removal, 47 / 0.36178 mm in what is saved, widest 0.14935 mm, other beds 0: record = recount to 1e-9; by currents 0 pieces decided otherwise. G, same field: 70 taken (47 saved), 0 left: equal. Also equal on F of eye 6803 3 mm (242 pieces, 2.0592 mm), eye 6701 6 mm (1,024, 8.6955 mm), eye 6928 4 mm (666, 5.2201 mm)."
+  },
+  {
+   "claim": "A fourth line of the probe's own, which acts in order A and which no ordinary field can show: net.left_on_no_way after the MENDED removal (the mended bed's stage set the flag in the delivered function only).",
+   "verdict": "stands",
+   "evidence": "With the bound 1.0 mm the flag is False for every piece of every field I built, so I lowered the bound to 0.2 mm (eye 6929, 3 mm, order A; cc_revive.py): of 229,811 pieces that the removal left it flags 1,839 (18.596 mm = the removal's record); by my own count on the graph the removal left exactly these 1,839 lie on no way: 0 flagged on a way, 0 on no way without flag, no flag on a tie or on the bed."
+  },
+  {
+   "claim": "Point 2: with the settings of the pattern as delivered, of the removal's stage and of the mended bed's stage the probe gives their networks again, on fields that the stage did not use.",
+   "verdict": "stands",
+   "evidence": "Eight builds with my own driver, each a fresh process with its own hash seed (411 to 418), compared by my own code (md5, then every column value by value with dtype, every array of the layer file). D {bed0 before, dead_wide leave}: eye 6003 3 mm and eye 6007 3 mm = combined/networks: nodes and layers the same bytes, the 10 shared segment columns equal (138,471 and 134,128 rows; the probe has 'mended' more, 0 everywhere). N {bed0 none}: eye 6002 3 mm and eye 6001 6 mm = dead/build/networks: nodes, segments (127,655 and 404,912 rows, 11 columns) and layers the same bytes. M {mended, after, dead_wide leave, revive true}: eye 6004 3 mm and eye 6001 4.5 mm nerve head = nfl2/build/networks: nodes and layers the same bytes, 10 columns equal (137,783 and 312,880 rows). This says nothing about the paths only the probe has (order A with both mends, order first)."
+  },
+  {
+   "claim": "Point 3, rule A4: order A leaves nothing on no way, no blind end, no island and no bare tip of a drawn vessel in the field proper.",
+   "verdict": "stands with a limit",
+   "evidence": "My counters on the files and on the built box (cc_a4.py). Fifteen fields of nine eyes with the default halo: 3 mm at the fovea of eyes 6929, 6931, 6802, 6933, 7122, 6701; 3 mm about (1.2, 0.9) of 6933; 4 mm about (-0.6, 0.7) of 6932 and about (0.8, -0.5) of 6804; 6 mm at the fovea of 6933, 6934, 7122; 2 mm, 2 mm and 2.37 mm fields of 6933 and 6934; and eye 6931 with halos 1.5, 0.6, 0.3 mm and none. In every one: saved field proper 0 pieces on no way, 0 blind ends, 0 islands, 0 bare tips of 35 to 475 drawn tips; in the whole BUILT box 0 pieces on no way, 0 free ends, 0 pieces flagged as left standing. By currents 0 pieces decided otherwise (eyes 6929, 6931). The counters can fail: under F they find the islands and the bare tip. LIMIT: the rule is a bound; a dead part wider than 1.0 mm would stay and nothing refuses the field (none met). No nerve head and no field at the rim of the tissue under A."
+  },
+  {
+   "claim": "Point 3, rule A1: order A gives the same tissue in every field (concentric, shifted, odd).",
+   "verdict": "stands with a limit",
+   "evidence": "My own comparison (cc_same_tissue.py: every piece with its middle in what both fields save; two ends to 1 nm, lumen bits, kind, bed, role, direction). Eight pairs, 930,882 pieces, none without partner, no other lumen, label or direction: eye 6933: 3 mm in 6 mm (151,929), 3 mm about (1.2, 0.9) in 6 mm (163,357), the two 3 mm fields (80,450), 2 mm about (-2.0, 1.0) in 6 mm (73,878), 2 mm about (1.0, 2.0) in 6 mm (92,112); eye 6934: 2.37 mm about (-0.83, 1.31) in 6 mm (99,727); eye 7122: 3 mm in 6 mm (142,201); eye 6931: halo 1.5 mm against 1.0 mm (127,228). The comparison can fail: with a halo of 0.3 mm or none it reports hundreds to thousands of pieces. LIMIT: four eyes, macular fields only."
+  },
+  {
+   "claim": "Point 3, THE CASE NOBODY HAS CONSTRUCTED: a part that is dead only because the built box ends, near the saved edge, now that the bound (1.0 mm) is as wide as the halo: does rule A1 break there under order A?",
+   "verdict": "could not check",
+   "evidence": "I searched for such a field and could not make one. From the list of pieces of a 6 mm field BEFORE the removal I cut the graph along straight lines, as the edge of a smaller built box would, and ran the removal's rule on the cut graph (cc_search.py, cc_search2.py): 84 lines on the whole half plane and 300 lines on strips, eyes 6933, 6934 and 7122. Per line 2,000 to 3,000 pieces (20 to 32 mm) are dead only because of the line and would go, but the deepest lies 0.61 mm from its line (any bed) and 0.435 mm (superficial bed; median 0.20): at least 0.39 mm (superficial 0.57 mm) outside what the smaller field would save. No line left a part standing (no branch wider than 1.0 mm arose from a cut). The two fields built for real at the worst lines of eye 6933 (box edge at y = 3.4 over the part at (-2.52, 3.02); box edge at x = -1.4 over the part at (-1.05, 3.07)) save the same tissue as the 6 mm field, piece for piece. So where the nearest thing to the case exists the rule held; the case itself did not occur and by the code it can (a branch wider than the bound that a cut leaves is flagged anywhere, and the bed with revive off avoids it)."
+  },
+  {
+   "claim": "Point 3, rule A2: the same bytes from fresh processes with different PYTHONHASHSEED under order A.",
+   "verdict": "stands",
+   "evidence": "Eye 6931, 3 mm: five fresh processes, hash seeds 431, 431, 777, 471 and 511 (two with my hooks, three without; the fifth with revive on): node table 25dd5c63..., segment table e306f725..., layer file 5b902963..., the same md5 in all. The same field with a halo of 0.3 mm (seeds 451, 491) and with none (452, 481): the same md5 each. Eye 7122, 6 mm (seeds 456, 503): the same md5 of all three files."
+  },
+  {
+   "claim": "Point 3, rule A3 (the stage: neither order has a sum for the reach that holds at the halo of 1.0 mm; measured, no difference with halos of 0.6 and 1.5 mm).",
+   "verdict": "stands with a limit",
+   "evidence": "AS A SUM: none holds under A, as the stage says. Growth's reach is measured, not proven; the removal alone holds exactly at the halo (by my reading of wire.py a piece that is dead only because the box ends has the cut end in its own branch and goes only within the bound of the edge); the bed laid afterwards reads a superficial bed that may differ anywhere in the halo and reaches on by its own reach (0.84 mm by its builder's sum, taken over); and a piece left on a branch wider than the bound is flagged with no bound at all. MEASURED with my comparison, 3 mm at the fovea, another halo against the default: halo 1.5 mm, eye 6931: 127,228 pieces, none differs. Halo 0.6 mm, eye 6931: NOT none: 2 + 2 pieces of the deep bed 8 um inside the rim of what is saved and 3 lumens (0.06 um), nothing in the field proper (growth's reach; the removal's judge saw the same with the delivered bound). Halo 0.3 mm, eyes 6931, 6802, 6929: deep bed and vessels between beds only (but 2 + 2 superficial pieces at 0.02 mm), up to 0.33 mm inside the rim (lumens 0.38 mm: reach 0.68 mm). NO halo, same three eyes: farthest change from the built edge: deep 0.65, between beds 0.47, links of the nerve fibre bed 0.41, superficial 0.375, nerve fibre bed 0.37, intermediate 0.33 mm. So everything a box edge changes lay within 0.68 mm of it, and what the two steps of the order touch within 0.41 mm: the halo of 1.0 mm had about 0.3 mm to spare on these eyes. LIMIT: three eyes, 3 mm fields at the fovea."
+  },
+  {
+   "claim": "Point 4: order F breaks rule A4: islands of the bed in the field proper of eyes 6803 and 6928, and a drawn venule of eye 6701 that ends bare at about (0.079, -1.233) mm in its 6 mm field.",
+   "verdict": "stands",
+   "evidence": "My builds under F, my counters on the files (not the earlier judges' rows). Eye 6803, 3 mm: one island, 24 pieces, 0.2261 mm, about (0.638, 1.377), all bed 0/role 9. Eye 6928, 4 mm about (0.5, 0): four islands, 0.3122 + 0.2830 + 0.2610 + 0.1550 = 1.0112 mm (105 pieces). Eye 6701, 6 mm: one bare tip of 398 drawn tips, a vein of 10.88 um at (0.0793, -1.2326); no island in the field proper. Eye 6702 not built by me."
+  },
+  {
+   "claim": "Point 4: the cause is the one given (the bed lands on, or ties a tip to, what the removal then takes; its own pieces stay; the last peel takes blind ends only and comes after the pattern's ties).",
+   "verdict": "stands",
+   "evidence": "cc_cause.py on the lists of pieces before the removal and at the end of field.build. The three built boxes hold 242 / 666 / 1,024 pieces on no way in 6 / 14 / 20 parts: every piece made by the bed; every part touched capillaries not of the bed that the removal took (28 / 82 / 113 pieces), the island parts nothing else; my own peel of free ends takes 218 / 561 / 901 pieces in 54 / 36 / 54 rounds and leaves exactly what the files hold as islands (24 pieces 0.2261 mm; 105 pieces 1.0112 mm; eye 6701: 123 pieces, none in the field proper). The tip of eye 6701: its only piece is a tie of the bed (role 2, bed 4, flagged) whose part (109 pieces, 0.91 mm, all the bed's) hangs on that one drawn node; its 10 neighbours were taken; the tip counts as tied when the pattern ties tips, and the peel takes the part whole. Under A the same tip carries one tie of the pattern. ONE THING SHARPER than the findings: every such part lay on no way ALREADY BEFORE the removal, in the graph with everything in it; the bed laid them dead, they did not become dead."
+  },
+  {
+   "claim": "Order first with the bed's pieces among what may go (G) keeps rule A4, also in the eyes in which F breaks.",
+   "verdict": "stands with a limit",
+   "evidence": "My builds under G, my counters: eye 6803 3 mm, eye 6928 4 mm about (0.5, 0), eye 6701 6 mm: the removal takes exactly the 242 / 666 / 1,024 pieces of the bed that F leaves on no way; saved field proper: nothing on no way, no blind end, no island, no bare tip (0 of 150 / 221 / 398); built box: no dead piece, no free end. Eye 6929 3 mm: 70 taken, clean. Nerve head of eye 6930: nothing on no way, 21 bare tips of 187 (the head's known fault). LIMIT: five fields; rule A1 under G not checked by me."
+  },
+  {
+   "claim": "Point 5: the text of the steps (spec_steps_probe.md) is the code for order A, sentence by sentence.",
+   "verdict": "stands with a limit",
+   "evidence": "Against field.py (net.finish to return), wire.py (read in full), beds.py, and for the bed its call, what it appends and single lines. BORNE, each tested or read: the labels of the bed's pieces; step 8; the removal's graph and 'stays is empty' (masks handed to the decision in every build under A); the order removal, ties, bed (caught by hooks in every build); the ties (read); 'it changes no piece of another bed' (bytes); the tables' peel and 'then the cut' (in two saved networks all 564 and 1,344 nodes that are not drawn and have one piece lie within 0.009 mm of the cut); 'every draw is a hash, the probe adds none'. NOT BORNE OR ONLY IN PART: (1) 'the two flags are kept in step' (see next entry); (2) 'a part that is dead only because the built box ends lies within the bound of the edge and goes': true of what goes, silent on the second case, a wider branch that is left standing and flagged anywhere; (3) the list of what a builder hands the bed says less than the call: the call hands the WHOLE list of pieces and nodes, the eye and key, every parameter, the built box AND the save box, the drawn nodes and tips, and growth's node table of the superficial bed with its lean; which tips are bare is not handed but worked out by the bed, after its ties on the nerve head (in 5 of 19 builds the bed counts 4 to 16 bare tips where the pattern left 14 to 26); the bed hands back nodes with depth and warp, 11 columns per piece, a higher net.strands and the longer flag; (4) the step numbers are not specification v3's. THE CODE DOES AND THE TEXT DOES NOT SAY: the column 'link' of every unnamed piece moves with the number of vessels the bed made in the whole built box (halo 1.5 mm: same tissue, same node bytes, another md5 of the segments); the removal runs its decision twice per build (a box 0.3 mm smaller, for a record); the record says reach_mm 0.5 while 1.0 decides; a branch's width is the diagonal of the box of the piece's block with all that hangs on it, and a way may pass through a place on a drawn vessel; the ties' details (targets read once before any tie, order of equal distances, direction, labels, lumen); the bed is never passed through net.finish."
+  },
+  {
+   "claim": "'The two flags that the probe carries per piece (left_on_no_way, bed0_made) are kept in step with every change of the list of pieces.'",
+   "verdict": "does not stand",
+   "evidence": "Under order A bed0_made is not extended when the bed is laid last: eye 6929 3 mm, 253,428 flags for 325,747 pieces (the stage's own addendum says so; nothing reads it then). A third per-piece array, the removal's net.mended, is not extended either; the tables pad it with 0 (one line found by grep) and so rely on 'what is appended comes last'. left_on_no_way IS kept in step (same length as the list after the removal, the ties and the bed, in every hooked build)."
+  },
+  {
+   "claim": "'revive' off is the right setting under order A: with the bound 1.0 mm it changes no byte where nothing is left standing, and where a part is flagged the bed lands on it only with revive on.",
+   "verdict": "stands",
+   "evidence": "Eye 6931 3 mm built with revive ON: the same md5 of nodes, segments and layers as with it off (0 flagged pieces there). Eye 6929 3 mm with the bound lowered to 0.2 mm (1,839 flagged pieces): revive off: of 24,322 link pieces of the bed none lands on a node of a flagged piece, no piece of the bed touches one, 0 flagged pieces handed to the ears; revive on: 27 links land on flagged nodes, 1,839 handed, 314 brought onto an ear (3.2 mm), other md5. The two places of nfl.py that read the switch (found by grep) act on flagged pieces only."
+  },
+  {
+   "claim": "Under order A the last peel of the tables takes nothing, and with the bound 1.0 mm nothing is left standing.",
+   "verdict": "stands with a limit",
+   "evidence": "Counted, not read: at the end of field.build no node that is not drawn carries exactly one piece anywhere in the built box, and my own peel takes 0 pieces, in all 20 hooked builds under A (nine eyes; 2 mm to 6 mm fields; halos 0 to 1.5 mm); 0 pieces flagged as left standing in any of them. LIMIT: it is a bound, not a property of the rule; macular fields only."
+  }
+ ],
+ "faults": [
+  {
+   "severity": "B",
+   "fault": "Under order A nothing bounds, and nothing refuses, a part that is left standing: a piece on no way on a branch wider than 1.0 mm stays and is flagged, and with revive off the bed does not land on it; in a larger field in which it lies on a way the bed does. The two fields then differ and the smaller holds vessels on no way, without any message.",
+   "evidence": "The code (wire._decide; the two places of nfl.py that read revive). The mechanism at work with a lowered bound on eye 6929: 1,839 flagged pieces; 27 links of the bed and 314 pieces on ears differ between revive on and off. NOT MET at the bound 1.0 mm: 0 flagged pieces in 20 built boxes under A, 0 pieces left by a cut in 84 lines through three eyes.",
+   "remedy": "In the port: the removal returns 'left standing' per piece (the stage asks for this too) AND a field whose record holds a flagged piece within the bed's reach of what is saved is refused or marked; one test on a graph drawn by hand in which a cut leaves a branch wider than the bound."
+  },
+  {
+   "severity": "B",
+   "fault": "The reach of the pattern under order A is measured, not bounded, and my measure is of three eyes in 3 mm fields at the fovea.",
+   "evidence": "No sum holds (bound = halo; the bed reads on from the halo). Measured: farthest change 0.68 mm from the edge of the built box (halo 0.3 mm, eye 6802, a lumen of the deep bed: growth's reach, as before the mends); 0.41 mm for the superficial bed, the nerve fibre bed and its links (no halo, eye 6931).",
+   "remedy": "State the reach as measured, with the halo of 1.0 mm holding by about 0.3 mm on these eyes; keep 'the same field with a halo of 1.5 mm saves the same tissue' among the port's tests."
+  },
+  {
+   "severity": "B",
+   "fault": "A builder who works from the text of the steps alone cannot reproduce the probe under order A: the list of what the bed is handed and hands back says less than the call does, and the second case of 'dead only because the box ends' (left standing and flagged) is missing.",
+   "evidence": "Section 5 of my findings: the call hands the whole list of pieces and nodes, the eye and key, all parameters, the built box and the save box, the drawn nodes and tips, and growth's node table of the superficial bed with its lean; the bed works out the bare tips itself, after its ties on the nerve head; it returns nodes with depth and warp, 11 columns per piece, a higher net.strands, the longer flag.",
+   "remedy": "Amend spec_steps_probe.md by section 5 of my findings before it goes to a builder."
+  },
+  {
+   "severity": "C",
+   "fault": "The column 'link' (the name of a vessel) of every unnamed piece depends on how many vessels the bed made in the whole built box, so it changes with the halo while the tissue does not.",
+   "evidence": "Eye 6931, 3 mm, halo 1.5 mm against 1.0 mm: the node table has the same bytes, every piece, lumen and label is the same, the segment table has another md5. One line of the tables found by grep: an unnamed piece is named net.strands + its row; nfl.lay raises net.strands (36,052 -> 43,458 on eye 6929).",
+   "remedy": "Compare reference networks by bytes only when built with the same halo; leave 'link' out of every comparison of tissue; say so in the note for the port."
+  },
+  {
+   "severity": "C",
+   "fault": "Two per-piece arrays are not kept in step under order A (bed0_made; the removal's mended); the tables rely on 'what is appended comes last'.",
+   "evidence": "Eye 6929 3 mm: 253,428 flags for 325,747 pieces; the tables pad 'mended' with 0.",
+   "remedy": "In the port extend both where pieces are appended, or do not carry bed0_made under order A."
+  },
+  {
+   "severity": "C",
+   "fault": "The record of the removal says reach_mm 0.5 while the bound that decides is 1.0 mm (wide_reach_mm).",
+   "evidence": "Every record of my builds; the removal's judge names it too.",
+   "remedy": "Record the bound that decides."
+  },
+  {
+   "severity": "C",
+   "fault": "'On a way' in the rule's sense lets a way pass through a place on a drawn vessel: a part that joins two places of one kind counts as on a way as soon as one of them also carries a live vessel. Rule A4 as the pattern keeps it is not 'carries blood between an artery and a vein at given pressures'.",
+   "evidence": "873 pieces of the built box of one 3 mm field (eye 6929, of 303,000) carry no current when every arterial place is at one pressure and every venous place at another, and all lie on a way by the rule; with the places as unknowns of the solve my two methods agree to the piece. Not a fault of either mend: the delivered removal has it.",
+   "remedy": "None for the mends. For the plan of the blood solve, and for whoever reads rule A4 as a statement about blood."
+  },
+  {
+   "severity": "C",
+   "fault": "The stage's sentence 'no difference with a halo of 0.6 mm' is true of its eyes, not in general.",
+   "evidence": "Eye 6931, 3 mm, halo 0.6 mm against 1.0 mm: 2 + 2 pieces of the deep bed 8 um inside the rim of what is saved and 3 lumens (0.06 um); nothing in the field proper.",
+   "remedy": "None at the default halo; the sentence should name its eyes."
+  }
+ ],
+ "order_after_for_a_first_data_set": "nothing found against it",
+ "for_the_coordinator": "I checked the probe and order A from outside, with code of my own, on eyes that no stage had built with the probe (seven judging eyes and one fresh eye), and found nothing against order A for a first data set of macular fields.\n\nWhat the decision can rest on:\n1. The probe is sound where I could test it. Its own lines (about 80) are right, each by a test that would fail if the line were wrong, including one line that acts in order A and that ordinary fields cannot show (the flag 'left standing' after the mended removal). Switched to be each of the three stages it gives their networks again on six fields the stage had not used.\n2. Order A kept rule A4 in 15 fields of nine eyes (nothing on no way, no blind end, no island, no bare tip; not one dead piece or free end anywhere in the built boxes), rule A1 in eight pairs of fields (0.93 million pieces, none without its partner), rule A2 in five processes.\n3. The open point 'the bound is now as wide as the halo': I searched for the case and could not make it. In 384 cuts through the 6 mm fields of three eyes the deepest part that is dead only because a box ends stops 0.39 mm outside what the smaller field would save (the superficial bed, on which the nerve fibre bed lands: 0.57 mm), and no cut leaves a part standing. Two fields built at the worst places save the same tissue as the large field. With no halo at all, what the two steps of the order touch changes no farther than 0.41 mm from the edge on three eyes; the pattern's reach is still growth's (0.68 mm measured here). That is a measurement, not a bound: no sum for the reach holds, as the stage says.\n4. Order F is out for the reason the findings give (I found the same islands and the same bare tip with my own counters, and the cause: the bed lays pieces on parts that lie on no way even with the bed counted). Order G takes exactly what F leaves.\n\nWhat should go to the port with the decision:\n- The bound stays a bound. A dead part wider than 1.0 mm is left and flagged, the bed with revive off avoids it, and nothing refuses or marks such a field. I never met one at 1.0 mm, but the port should refuse or mark it and test it on a graph drawn by hand.\n- The text of the steps needs amending before a builder uses it: it says less than the call about what the bed is handed (the whole list of pieces, both boxes, growth's table of the superficial bed with its lean) and hands back, and it leaves out the second case of 'dead only because the box ends'.\n- The column 'link' is no property of the tissue: it changes with the halo. Reference networks compared by bytes must be built with the same halo.\n\nNot done by me: nothing at the nerve head or at the rim of the tissue under order A; the numbers about what the orders cost (lengths, holes, blood) were the other checker's task.",
+ "not_checked": [
+  "No field at the nerve head under order A (one under G, eye 6930: nothing on no way, 21 bare tips of 187), none at the rim of the tissue, no 12 mm field, the 4 mm field only at two places of my own.",
+  "The constructed case itself: searched with straight cuts through three eyes (384 lines) and not found; no proof that it does not exist. The search cuts at the line itself, while a real field is grown 0.08 mm beyond its box (the pad the removal's judge names), so the two fields built at the worst lines are the test, not the search. Corners of boxes are covered only by the pairs of fields built.",
+  "The stage's numbers about what the orders cost (lengths taken per field, holes against healthy eyes, blood, the parts that hang on links): not my task. By-product only, from the removal's own record: eye 6929 at 3 mm, 6.67 mm taken out of what is saved under A against 3.00 mm under F.",
+  "Rule A5 (cost): my builds ran with hooks that copy the list of pieces, at a load of 4.5 to 7. A 3 mm field took 15 to 37 s and 440 to 560 MB with hooks (about 400 MB without), a 6 mm field 33 to 68 s and 785 to 824 MB with hooks. No statement from me.",
+  "Order G beyond five fields; rule A1 under F or G; eye 6702 under F; the variant H; the nerve head under F.",
+  "The inside of nfl.lay beyond what its call is handed, what it appends and 72 lines in seven short stretches; assemble.tables beyond the lines of the peel. That the bed's count of bare tips leaves out tips its ties on the nerve head used is my reading of one name (roots_used), not verified. The ties of bare terminals were read, not counted by me.",
+  "The reach measured on three eyes only (6931, 6802, 6929), 3 mm fields at the fovea; the 0.84 mm of the bed's reach and the 0.87 mm of growth's are taken over, not measured.",
+  "The findings of the removal's judge appeared at about 15:32 UTC; I read its sections 0 and 3 only. They are about the removal without the bed; its sum for the removal and its halo runs agree with mine and change nothing in my verdicts.",
+  "The other checker's folder (check_numbers/) was not read, as told. The records of my eight hold builds were deleted with their networks by a slip of a file pattern; their comparisons (rec/same_hold_*.json) and the build lines (rec/build.out) are kept."
+ ],
+ "refused_or_stopped": "Nothing was refused by a tool or by the service, and I did not work past the hard limit (nfl.py, assemble.py and the mended bed's design.md were not opened in full or in long stretches). One search command was moved to the background by the tool's 120 s limit and ended by itself. By my own doing: I stopped one of my queues once, to put every compute behind one lock; its first build ran on beside the last count of the queue before it, so for about half a minute at 15:28 UTC two of my processes ran side by side instead of one.",
+ "folder_mb": 13
+}

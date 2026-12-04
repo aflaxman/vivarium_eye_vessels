@@ -1,0 +1,1 @@
+seconds per picture of random curves (4 pictures, in memory, nothing written): [0.43, 0.48, 0.61, 0.45] shape (304, 304) labels ['all', 'large', 'thick', 'thin']

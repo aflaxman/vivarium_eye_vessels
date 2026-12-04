@@ -1,0 +1,49 @@
+04:44:58 final eye6001_3mm_fovea exit 0 load 3.88 "seconds_make": 11.86, "seconds_nfl": 2.59, "peak_memory_mb": 517.4
+04:45:10 final eye6002_3mm_fovea exit 0 load 3.67 "seconds_make": 10.84, "seconds_nfl": 2.32, "peak_memory_mb": 501.0
+04:45:21 final eye6003_3mm_fovea exit 0 load 3.60 "seconds_make": 11.0, "seconds_nfl": 2.2, "peak_memory_mb": 490.3
+04:45:32 final eye6004_3mm_fovea exit 0 load 3.89 "seconds_make": 10.2, "seconds_nfl": 1.52, "peak_memory_mb": 419.0
+04:45:44 final eye6005_3mm_fovea exit 0 load 3.91 "seconds_make": 10.6, "seconds_nfl": 2.33, "peak_memory_mb": 484.8
+04:45:55 final eye6006_3mm_fovea exit 0 load 3.93 "seconds_make": 10.21, "seconds_nfl": 1.99, "peak_memory_mb": 432.1
+04:46:05 final eye6007_3mm_fovea exit 0 load 3.79 "seconds_make": 9.73, "seconds_nfl": 1.84, "peak_memory_mb": 468.9
+04:46:16 final eye6008_3mm_fovea exit 0 load 3.67 "seconds_make": 9.99, "seconds_nfl": 1.77, "peak_memory_mb": 473.3
+04:46:34 final eye6001_4p5mm_disc exit 0 load 3.52 "seconds_make": 17.42, "seconds_nfl": 6.65, "peak_memory_mb": 690.0
+04:46:52 final eye6002_4p5mm_disc exit 0 load 3.45 "seconds_make": 16.55, "seconds_nfl": 6.46, "peak_memory_mb": 667.3
+04:47:10 final eye6003_4p5mm_disc exit 0 load 4.03 "seconds_make": 16.26, "seconds_nfl": 5.95, "peak_memory_mb": 636.8
+04:47:24 final eye6004_4p5mm_disc exit 0 load 3.94 "seconds_make": 13.16, "seconds_nfl": 4.56, "peak_memory_mb": 594.7
+04:47:50 final eye6001_6mm_fovea exit 0 load 3.57 "seconds_make": 24.92, "seconds_nfl": 6.36, "peak_memory_mb": 778.7
+04:48:15 final eye6005_6mm_fovea exit 0 load 3.63 "seconds_make": 23.58, "seconds_nfl": 6.14, "peak_memory_mb": 707.3
+04:48:15 q_dev final done
+04:48:16 final wiring_eye6001_3mm_fovea.json exit 0 load 3.66
+04:48:19 final wiring_eye6001_4p5mm_disc.json exit 0 load 3.66
+04:48:22 final wiring_eye6001_6mm_fovea.json exit 0 load 3.60
+04:48:24 final wiring_eye6002_3mm_fovea.json exit 0 load 3.60
+04:48:27 final wiring_eye6002_4p5mm_disc.json exit 0 load 3.55
+04:48:29 final wiring_eye6003_3mm_fovea.json exit 0 load 3.55
+04:48:33 final wiring_eye6003_4p5mm_disc.json exit 0 load 3.59
+04:48:34 final wiring_eye6004_3mm_fovea.json exit 0 load 3.59
+04:48:38 final wiring_eye6004_4p5mm_disc.json exit 0 load 3.94
+04:48:39 final wiring_eye6005_3mm_fovea.json exit 0 load 3.94
+04:48:42 final wiring_eye6005_6mm_fovea.json exit 0 load 3.95
+04:48:43 final wiring_eye6006_3mm_fovea.json exit 0 load 3.95
+04:48:45 final wiring_eye6007_3mm_fovea.json exit 0 load 3.95
+04:48:46 final wiring_eye6008_3mm_fovea.json exit 0 load 3.95
+04:48:47 final saved_eye6001_3mm_fovea.json exit 0 load 3.95
+04:48:52 final saved_eye6001_4p5mm_disc.json exit 0 load 3.88
+04:48:56 final saved_eye6001_6mm_fovea.json exit 0 load 3.81
+04:48:58 final saved_eye6002_3mm_fovea.json exit 0 load 3.81
+04:49:03 final saved_eye6002_4p5mm_disc.json exit 0 load 3.82
+04:49:05 final saved_eye6003_3mm_fovea.json exit 0 load 3.82
+04:49:11 final saved_eye6003_4p5mm_disc.json exit 0 load 3.85
+04:49:16 final saved_eye6004_3mm_fovea.json exit 0 load 3.78
+04:49:33 final saved_eye6004_4p5mm_disc.json exit 0 load 3.61
+04:50:44 final saved_eye6005_3mm_fovea.json exit 0 load 4.12
+04:50:59 final saved_eye6005_6mm_fovea.json exit 0 load 4.09
+04:51:13 final saved_eye6006_3mm_fovea.json exit 0 load 3.85
+04:51:25 final saved_eye6007_3mm_fovea.json exit 0 load 3.66
+04:51:39 final saved_eye6008_3mm_fovea.json exit 0 load 3.56
+04:51:39 final through_eye6001_3mm_fovea.json exit 0 load 3.56
+04:52:27 final through_eye6001_4p5mm_disc.json exit 0 load 4.61
+04:52:33 final through_eye6001_6mm_fovea.json exit 0 load 4.72
+04:52:35 final through_eye6002_3mm_fovea.json exit 0 load 4.72
+04:53:09 final through_eye6002_4p5mm_disc.json exit 0 load 4.23
+04:53:10 final through_eye6003_3mm_fovea.json exit 0 load 4.23

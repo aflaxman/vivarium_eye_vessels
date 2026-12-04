@@ -1,0 +1,7 @@
+{'variant': 'Bs', 'seed': 3004, 'seconds': 8.9, 'peak_memory_mb': 381.8}
+03:23:16 Bs_3004: eye 3004, 116499 pieces (9591 drawn), field 3 mm about (0.0, 0.0)
+03:23:16 pictures of angiovue_3mm: forms VL, seeds (1,)
+03:23:47    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+03:23:48 network: 1 s
+03:23:48 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_look/work/octa/out/Bs_3004.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/verify_look/work/octa/out/Bs_3004.md (32 s, peak 1109 MB)
+done Bs_3004 03:23:48

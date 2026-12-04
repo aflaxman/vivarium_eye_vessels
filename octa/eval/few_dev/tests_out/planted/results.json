@@ -1,0 +1,660 @@
+{
+ "written_utc": "2026-12-04 02:23:38",
+ "addendum_sha256": "92ea54ef60609ceede3c2d60a949664c81f1c7db875ae4e04b3562bfebd1cc6d",
+ "runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/planted/runs",
+ "records_not_used": [],
+ "tests": {
+  "planted": {
+   "primary": "dice",
+   "scored_ids": [
+    "v00",
+    "v01",
+    "v02",
+    "v03"
+   ],
+   "n_scored": 4,
+   "ks": [
+    2,
+    4
+   ],
+   "inits": [
+    "scratch",
+    "noise",
+    "leak"
+   ],
+   "zero_shot": {
+    "noise": {
+     "score": 0.0,
+     "sd_over_images": 0.0,
+     "threshold": 0.5,
+     "threshold_at_end_of_grid": false,
+     "ceiling": false,
+     "highest_output": 0.4381788372993469,
+     "share_at_highest": 2.712673611111111e-05,
+     "beside": {
+      "cldice": 0.0,
+      "cl_f1_t1": 0.0,
+      "pred_fraction": 0.0,
+      "label_fraction": 0.05235460069444445
+     }
+    },
+    "leak": {
+     "score": 0.8991363322999018,
+     "sd_over_images": 0.01593935052659546,
+     "threshold": 0.5,
+     "threshold_at_end_of_grid": false,
+     "ceiling": false,
+     "highest_output": 0.9999957084655762,
+     "share_at_highest": 2.712673611111111e-05,
+     "beside": {
+      "cldice": 0.988630462156941,
+      "cl_f1_t1": 0.9740682727700054,
+      "pred_fraction": 0.054660373263888895,
+      "label_fraction": 0.05235460069444445
+     }
+    }
+   },
+   "scores": [
+    {
+     "init": "scratch",
+     "k": 2,
+     "n": 3,
+     "complete": true,
+     "mean": 0.8220295513900449,
+     "sd": 0.004904530882286023,
+     "per_draw": [
+      0.816642210809489,
+      0.8232109901249324,
+      0.8262354532357133
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.8220295513900449,
+     "wide_sd": 0.004904530882286023,
+     "per_draw_wide": [
+      0.816642210809489,
+      0.8232109901249324,
+      0.8262354532357133
+     ],
+     "thresholds": [
+      0.5,
+      0.55,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.55,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 1,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.5475555658340454,
+      0.7332542538642883,
+      0.5338140726089478
+     ],
+     "share_at_highest": [
+      0.045600043402777776,
+      2.712673611111111e-05,
+      2.712673611111111e-05
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.010708585041352123,
+     "steps": 30,
+     "lr": 0.002,
+     "train_time_s": 1.4753344173332152,
+     "beside": {
+      "cldice": 0.973885362286472,
+      "cl_f1_t1": 0.9557004077511646,
+      "pred_fraction": 0.059642650462962965,
+      "label_fraction": 0.05235460069444445
+     },
+     "minus_zero_shot": null
+    },
+    {
+     "init": "noise",
+     "k": 2,
+     "n": 3,
+     "complete": true,
+     "mean": 0.7291461501387896,
+     "sd": 0.007216207014792722,
+     "per_draw": [
+      0.7225543390868142,
+      0.7280279120364351,
+      0.7368561992931196
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.7291461501387896,
+     "wide_sd": 0.007216207014792722,
+     "per_draw_wide": [
+      0.7225543390868142,
+      0.7280279120364351,
+      0.7368561992931196
+     ],
+     "thresholds": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "thresholds_wide": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 3,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.49061495065689087,
+      0.4893774092197418,
+      0.49038147926330566
+     ],
+     "share_at_highest": [
+      0.03127712673611111,
+      0.026448567708333336,
+      0.030409071180555556
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.0297506374356936,
+     "steps": 30,
+     "lr": 0.0003,
+     "train_time_s": 1.419019944000259,
+     "beside": {
+      "cldice": 0.9323651386801179,
+      "cl_f1_t1": 0.9015008021546054,
+      "pred_fraction": 0.06769024884259259,
+      "label_fraction": 0.05235460069444445
+     },
+     "minus_zero_shot": 0.7291461501387896
+    },
+    {
+     "init": "leak",
+     "k": 2,
+     "n": 3,
+     "complete": true,
+     "mean": 0.895201652472584,
+     "sd": 0.006371876109050216,
+     "per_draw": [
+      0.8880455985298635,
+      0.9002608864266922,
+      0.8972984724611961
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.895201652472584,
+     "wide_sd": 0.006371876109050216,
+     "per_draw_wide": [
+      0.8880455985298635,
+      0.9002608864266922,
+      0.8972984724611961
+     ],
+     "thresholds": [
+      0.55,
+      0.7,
+      0.7
+     ],
+     "thresholds_wide": [
+      0.55,
+      0.7,
+      0.7
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 0,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.9999945163726807,
+      0.9999947547912598,
+      0.9999910593032837
+     ],
+     "share_at_highest": [
+      0.00010850694444444444,
+      8.138020833333333e-05,
+      5.425347222222222e-05
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.019649487901131798,
+     "steps": 30,
+     "lr": 0.0003,
+     "train_time_s": 1.5029303860004195,
+     "beside": {
+      "cldice": 0.9826889070978057,
+      "cl_f1_t1": 0.966450860955145,
+      "pred_fraction": 0.05391890914351852,
+      "label_fraction": 0.05235460069444445
+     },
+     "minus_zero_shot": -0.003934679827317766
+    },
+    {
+     "init": "scratch",
+     "k": 4,
+     "n": 3,
+     "complete": true,
+     "mean": 0.8130547447650436,
+     "sd": 0.017203729212051593,
+     "per_draw": [
+      0.7935682531731991,
+      0.8194549705367469,
+      0.8261410105851847
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.8130547447650436,
+     "wide_sd": 0.017203729212051593,
+     "per_draw_wide": [
+      0.7935682531731991,
+      0.8194549705367469,
+      0.8261410105851847
+     ],
+     "thresholds": [
+      0.5,
+      0.65,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.65,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 1,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.5484437942504883,
+      0.8677688837051392,
+      0.5341308116912842
+     ],
+     "share_at_highest": [
+      2.712673611111111e-05,
+      2.712673611111111e-05,
+      2.712673611111111e-05
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.012453840528404982,
+     "steps": 30,
+     "lr": 0.002,
+     "train_time_s": 1.4708301053336374,
+     "beside": {
+      "cldice": 0.9689282506388553,
+      "cl_f1_t1": 0.9529695848353326,
+      "pred_fraction": 0.059588396990740734,
+      "label_fraction": 0.05235460069444445
+     },
+     "minus_zero_shot": null
+    },
+    {
+     "init": "noise",
+     "k": 4,
+     "n": 3,
+     "complete": true,
+     "mean": 0.7309943826755859,
+     "sd": 0.007183937920221968,
+     "per_draw": [
+      0.7251678702730859,
+      0.7287941489766565,
+      0.7390211287770155
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.7309943826755859,
+     "wide_sd": 0.007183937920221968,
+     "per_draw_wide": [
+      0.7251678702730859,
+      0.7287941489766565,
+      0.7390211287770155
+     ],
+     "thresholds": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "thresholds_wide": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 3,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.4897215664386749,
+      0.49027618765830994,
+      0.4906153976917267
+     ],
+     "share_at_highest": [
+      0.023763020833333336,
+      0.024468315972222224,
+      0.03271484375
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.0303690028782453,
+     "steps": 30,
+     "lr": 0.0003,
+     "train_time_s": 1.3118715183333431,
+     "beside": {
+      "cldice": 0.9252791333727663,
+      "cl_f1_t1": 0.8995032981822529,
+      "pred_fraction": 0.06505895543981481,
+      "label_fraction": 0.05235460069444445
+     },
+     "minus_zero_shot": 0.7309943826755859
+    },
+    {
+     "init": "leak",
+     "k": 4,
+     "n": 3,
+     "complete": true,
+     "mean": 0.8957285037928284,
+     "sd": 0.0016219024943247673,
+     "per_draw": [
+      0.8974502189830964,
+      0.8955058783684576,
+      0.8942294140269311
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.8957285037928284,
+     "wide_sd": 0.0016219024943247673,
+     "per_draw_wide": [
+      0.8974502189830964,
+      0.8955058783684576,
+      0.8942294140269311
+     ],
+     "thresholds": [
+      0.65,
+      0.65,
+      0.65
+     ],
+     "thresholds_wide": [
+      0.65,
+      0.65,
+      0.65
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 0,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.9999872446060181,
+      0.999993085861206,
+      0.999993085861206
+     ],
+     "share_at_highest": [
+      2.712673611111111e-05,
+      5.425347222222222e-05,
+      5.425347222222222e-05
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.01149649809119091,
+     "steps": 30,
+     "lr": 0.0003,
+     "train_time_s": 1.3716513190004964,
+     "beside": {
+      "cldice": 0.9849139074669787,
+      "cl_f1_t1": 0.9690075532217763,
+      "pred_fraction": 0.05464228877314815,
+      "label_fraction": 0.05235460069444445
+     },
+     "minus_zero_shot": -0.0034078285070733294
+    }
+   ],
+   "to_scratch": [
+    {
+     "a": "noise",
+     "b": "scratch",
+     "k": 2,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.09408787172267474,
+      -0.09518307808849724,
+      -0.08937925394259372
+     ],
+     "mean": -0.09288340125125523,
+     "sd": 0.0030836918647190324,
+     "per_draw_wide": [
+      -0.09408787172267474,
+      -0.09518307808849724,
+      -0.08937925394259372
+     ],
+     "wide_mean": -0.09288340125125523,
+     "wide_sd": 0.0030836918647190324,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "runs_with_a_ceiling": 4,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "a": "leak",
+     "b": "scratch",
+     "k": 2,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.07140338772037458,
+      0.07704989630175985,
+      0.07106301922548275
+     ],
+     "mean": 0.07317210108253906,
+     "sd": 0.003362578549229361,
+     "per_draw_wide": [
+      0.07140338772037458,
+      0.07704989630175985,
+      0.07106301922548275
+     ],
+     "wide_mean": 0.07317210108253906,
+     "wide_sd": 0.003362578549229361,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "runs_with_a_ceiling": 1,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "a": "noise",
+     "b": "scratch",
+     "k": 4,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.06840038290011319,
+      -0.09066082156009037,
+      -0.08711988180816921
+     ],
+     "mean": -0.08206036208945759,
+     "sd": 0.011961640237512387,
+     "per_draw_wide": [
+      -0.06840038290011319,
+      -0.09066082156009037,
+      -0.08711988180816921
+     ],
+     "wide_mean": -0.08206036208945759,
+     "wide_sd": 0.011961640237512387,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "runs_with_a_ceiling": 4,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "a": "leak",
+     "b": "scratch",
+     "k": 4,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.10388196580989728,
+      0.07605090783171076,
+      0.06808840344174638
+     ],
+     "mean": 0.0826737590277848,
+     "sd": 0.018793387007792973,
+     "per_draw_wide": [
+      0.10388196580989728,
+      0.07605090783171076,
+      0.06808840344174638
+     ],
+     "wide_mean": 0.0826737590277848,
+     "wide_sd": 0.018793387007792973,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "runs_with_a_ceiling": 1,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "pairs": [
+    {
+     "a": "leak",
+     "b": "noise",
+     "k": 2,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.16549125944304932,
+      0.1722329743902571,
+      0.16044227316807647
+     ],
+     "mean": 0.1660555023337943,
+     "sd": 0.005915567289575876,
+     "per_draw_wide": [
+      0.16549125944304932,
+      0.1722329743902571,
+      0.16044227316807647
+     ],
+     "wide_mean": 0.1660555023337943,
+     "wide_sd": 0.005915567289575876,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "runs_with_a_ceiling": 3,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "a": "leak",
+     "b": "noise",
+     "k": 4,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.17228234871001047,
+      0.16671172939180112,
+      0.1552082852499156
+     ],
+     "mean": 0.1647341211172424,
+     "sd": 0.008707129930438567,
+     "per_draw_wide": [
+      0.17228234871001047,
+      0.16671172939180112,
+      0.1552082852499156
+     ],
+     "wide_mean": 0.1647341211172424,
+     "wide_sd": 0.008707129930438567,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "runs_with_a_ceiling": 3,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "flags": [
+    "CEILING: scratch, k = 2, draw 0: highest output 0.547556 on 4.560% of the pixels",
+    "CEILING: noise, k = 2, draw 0: highest output 0.490615 on 3.128% of the pixels",
+    "CEILING: noise, k = 2, draw 1: highest output 0.489377 on 2.645% of the pixels",
+    "CEILING: noise, k = 2, draw 2: highest output 0.490381 on 3.041% of the pixels",
+    "CEILING: scratch, k = 4, draw 0: highest output 0.548444 on 3.819% of the pixels",
+    "CEILING: noise, k = 4, draw 0: highest output 0.489722 on 2.376% of the pixels",
+    "CEILING: noise, k = 4, draw 1: highest output 0.490276 on 2.447% of the pixels",
+    "CEILING: noise, k = 4, draw 2: highest output 0.490615 on 3.271% of the pixels"
+   ],
+   "to_scratch_carried": [
+    {
+     "a": "noise",
+     "b": "scratch",
+     "over_k": "carried, down",
+     "readings": [
+      "down",
+      "down"
+     ]
+    },
+    {
+     "a": "leak",
+     "b": "scratch",
+     "over_k": "carried, up",
+     "readings": [
+      "up",
+      "up"
+     ]
+    }
+   ],
+   "pairs_carried": [
+    {
+     "a": "leak",
+     "b": "noise",
+     "over_k": "carried, up",
+     "readings": [
+      "up",
+      "up"
+     ]
+    }
+   ],
+   "use_of_labels": [
+    {
+     "init": "noise",
+     "reading": "no more than a saving of training time can be read (no gain that remains at the largest k, none above 0.040)"
+    },
+    {
+     "init": "leak",
+     "reading": "speaks for better use of labels: the gain remains at k = 4 and the gain is well above a point or two at k = [2, 4]"
+    }
+   ]
+  }
+ },
+ "jobs_planned": 20,
+ "note": "development form: scored on the real VALIDATION parts alone; no test image; no composite score",
+ "jobs_with_a_record": 20,
+ "versions_of_the_code_among_the_records": 1
+}

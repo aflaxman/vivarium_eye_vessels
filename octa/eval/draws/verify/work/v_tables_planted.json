@@ -1,0 +1,34 @@
+[
+ {
+  "test": "null planted 0.030 above: every cell reads 'differ' and every k 'the draws differ'",
+  "holds": true
+ },
+ {
+  "test": "... and D is the builder's D plus 0.030 in every cell",
+  "holds": true
+ },
+ {
+  "test": "null planted 0.008 above (over W, under the floor): no cell reads 'differ'",
+  "holds": true
+ },
+ {
+  "test": "null planted 0.030 above at 0.002 only: 'it depends on the rate' at every k",
+  "holds": true
+ },
+ {
+  "test": "a planted difference that changes sign with the draw of the labelled images: no cell reads 'differ'",
+  "holds": true
+ },
+ {
+  "test": "one training of null planted 0.060 above its sisters (D about +0.020, W about 0.060): no cell reads 'differ'",
+  "holds": true
+ },
+ {
+  "test": "0.150 planted on one validation image of the null's runs (0.015 in the mean): 'differ' with the mark THIN in every cell",
+  "holds": true
+ },
+ {
+  "test": "nothing planted: every cell reads 'no difference that can be read'",
+  "holds": true
+ }
+]

@@ -1,0 +1,1 @@
+t64_w48: params 1059937 (8.96x) crop 64 threads 1 steps 45 s/step mean 0.3465 median 0.3583 sd 0.0465 min 0.2350 max 0.4113 peak 581 MB loss first20 1.246053820848465 last20 0.8607169985771179 load 2.63->2.71

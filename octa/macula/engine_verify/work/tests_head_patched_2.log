@@ -1,0 +1,127 @@
+........................................................................ [ 72%]
+............................                                             [100%]
+==================================== PASSES ====================================
+_______ test_a_dataset_holds_its_tables_its_images_and_their_description _______
+---------------------------- Captured stdout setup -----------------------------
+eye_4: 40,630 nodes, 2,814 mm of vessels (10 s)
+eye_3: 40,380 nodes, 2,837 mm of vessels (9 s)
+_______ test_a_dataset_that_its_dictionary_does_not_describe_is_refused ________
+---------------------------- Captured stdout setup -----------------------------
+eye_7: 41,444 nodes, 2,855 mm of vessels (6 s)
+______________________ test_two_runs_give_identical_files ______________________
+----------------------------- Captured stdout call -----------------------------
+eye_7: 41,444 nodes, 2,855 mm of vessels (6 s)
+___ test_the_writing_asks_the_engine_with_its_parameters_and_keeps_its_order ___
+----------------------------- Captured stdout call -----------------------------
+eye_5: 12 nodes, 15 mm of vessels (0 s)
+eye_2: 12 nodes, 15 mm of vessels (0 s)
+eye_9: 12 nodes, 15 mm of vessels (0 s)
+___________ test_a_field_is_drawn_about_its_centre_at_full_precision ___________
+----------------------------- Captured stdout call -----------------------------
+eye_5: 12 nodes, 15 mm of vessels (0 s)
+___________ test_an_eye_that_is_not_finished_is_no_eye_of_a_dataset ____________
+----------------------------- Captured stdout call -----------------------------
+eye_5: 12 nodes, 15 mm of vessels (0 s)
+=========================== short test summary info ============================
+PASSED tests/test_retina_dataset.py::test_the_checks_notice_what_they_look_for
+PASSED tests/test_retina_dataset.py::test_seeds_are_numbers_and_ranges_of_numbers
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[2001,abc-'abc']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[5-3-'5-3']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[-1-'-1']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[1.5-'1.5']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[1-2-3-'1-2-3']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[4--'4-']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[1e3-'1e3']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[\xb2-'\xb2']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[7,3,7-Seed 7 is named twice]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[1-3,2-Seed 2 is named twice]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[-at least one seed]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[ , -at least one seed]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds12-at least one seed]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds13-1.5]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds14-True]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds15--3]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds16-'8']
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[0-100000-at most 100,000 eyes]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds18-at most 251 digits]
+PASSED tests/test_retina_dataset.py::test_what_is_no_seed_is_refused_by_name[seeds19-at most 251 digits]
+PASSED tests/test_retina_dataset.py::test_fields_are_chosen_by_name_and_keep_their_order
+PASSED tests/test_retina_dataset.py::test_row_0_is_superior_and_column_0_has_the_smallest_x
+PASSED tests/test_retina_dataset.py::test_a_vessel_is_drawn_in_the_pixels_it_runs_through
+PASSED tests/test_retina_dataset.py::test_a_pixel_is_vessel_when_half_of_it_is_lumen
+PASSED tests/test_retina_dataset.py::test_a_thin_vessel_is_one_pixel_wide
+PASSED tests/test_retina_dataset.py::test_a_pixel_holds_the_diameter_of_the_widest_lumen_that_touches_it
+PASSED tests/test_retina_dataset.py::test_lumen_diameters_are_written_in_tenths_of_a_micrometre
+PASSED tests/test_retina_dataset.py::test_a_vessel_that_leaves_the_field_is_cut_at_its_edge
+PASSED tests/test_retina_dataset.py::test_drawing_follows_the_rule_on_random_vessels[centre0-3.0-20-1]
+PASSED tests/test_retina_dataset.py::test_drawing_follows_the_rule_on_random_vessels[centre1-1.7-13-2]
+PASSED tests/test_retina_dataset.py::test_drawing_follows_the_rule_on_random_vessels[centre2-0.9-16-3]
+PASSED tests/test_retina_dataset.py::test_where_thin_vessels_of_one_type_share_a_pixel_it_has_the_wider_diameter[1]
+PASSED tests/test_retina_dataset.py::test_where_thin_vessels_of_one_type_share_a_pixel_it_has_the_wider_diameter[2]
+PASSED tests/test_retina_dataset.py::test_where_thin_vessels_of_one_type_share_a_pixel_it_has_the_wider_diameter[3]
+PASSED tests/test_retina_dataset.py::test_every_centreline_pixel_is_one_that_its_vessel_passes_through
+PASSED tests/test_retina_dataset.py::test_a_crossing_carries_both_labels
+PASSED tests/test_retina_dataset.py::test_disc_and_cup_are_drawn_where_they_lie
+PASSED tests/test_retina_dataset.py::test_the_avascular_zone_is_the_one_that_the_engine_planned
+PASSED tests/test_retina_dataset.py::test_an_eye_made_by_hand_is_an_eye_for_the_writing
+PASSED tests/test_retina_dataset.py::test_a_dataset_holds_its_tables_its_images_and_their_description
+PASSED tests/test_retina_dataset.py::test_the_dictionary_describes_every_column_and_every_file
+PASSED tests/test_retina_dataset.py::test_a_dataset_that_its_dictionary_does_not_describe_is_refused
+PASSED tests/test_retina_dataset.py::test_a_file_that_the_writer_did_not_write_is_not_held_against_its_dataset
+PASSED tests/test_retina_dataset.py::test_a_dataset_that_does_not_fit_its_dictionary_is_not_finished
+PASSED tests/test_retina_dataset.py::test_the_codes_of_the_dictionary_are_read_from_its_sentences
+PASSED tests/test_retina_dataset.py::test_the_units_of_the_dictionary_are_those_of_the_names_and_of_the_numbers
+PASSED tests/test_retina_dataset.py::test_the_masks_of_a_field_agree_with_each_other
+PASSED tests/test_retina_dataset.py::test_the_images_of_a_dataset_are_the_rule_applied_to_its_graph
+PASSED tests/test_retina_dataset.py::test_the_tables_of_an_eye_are_its_graph
+PASSED tests/test_retina_dataset.py::test_eyes_csv_is_what_the_files_of_each_eye_hold
+PASSED tests/test_retina_dataset.py::test_windows_csv_is_what_the_images_and_the_graph_hold
+PASSED tests/test_retina_dataset.py::test_the_zone_and_the_disc_are_drawn_at_the_landmarks_of_the_eye
+PASSED tests/test_retina_dataset.py::test_the_readme_is_computed_from_the_run
+PASSED tests/test_retina_dataset.py::test_the_numbers_of_the_readme_follow_the_tables
+PASSED tests/test_retina_dataset.py::test_the_command_that_a_readme_gives_is_the_command_of_the_package
+PASSED tests/test_retina_dataset.py::test_the_formulas_of_the_readme_give_the_pixel_of_a_node
+PASSED tests/test_retina_dataset.py::test_the_lines_of_code_in_the_readme_read_the_files
+PASSED tests/test_retina_dataset.py::test_the_diameter_image_is_in_the_unit_that_the_dictionary_gives
+PASSED tests/test_retina_dataset.py::test_what_the_readme_says_of_the_rule_and_of_the_eye_is_so
+PASSED tests/test_retina_dataset.py::test_the_readme_names_the_version_as_far_as_it_is_known[1.4.0-True]
+PASSED tests/test_retina_dataset.py::test_the_readme_names_the_version_as_far_as_it_is_known[0.1.dev26+g76810c3c6-True]
+PASSED tests/test_retina_dataset.py::test_the_readme_names_the_version_as_far_as_it_is_known[0.1.dev26+g76810c3c6-False]
+PASSED tests/test_retina_dataset.py::test_the_readme_names_the_version_as_far_as_it_is_known[unknown-False]
+PASSED tests/test_retina_dataset.py::test_the_documents_of_a_dataset_name_no_repository_and_no_commit
+PASSED tests/test_retina_dataset.py::test_the_pictures_show_the_masks_in_colour
+PASSED tests/test_retina_dataset.py::test_two_runs_give_identical_files
+PASSED tests/test_retina_dataset.py::test_a_dataset_of_some_of_the_fields
+PASSED tests/test_retina_dataset.py::test_the_vessels_of_a_dataset_are_those_of_its_parameters
+PASSED tests/test_retina_dataset.py::test_the_writing_asks_the_engine_with_its_parameters_and_keeps_its_order
+PASSED tests/test_retina_dataset.py::test_a_field_is_drawn_about_its_centre_at_full_precision
+PASSED tests/test_retina_dataset.py::test_a_file_that_something_else_put_there_does_not_stop_the_dataset
+PASSED tests/test_retina_dataset.py::test_an_eye_that_is_not_finished_is_no_eye_of_a_dataset
+PASSED tests/test_retina_dataset.py::test_an_eye_that_the_step_limit_of_the_engine_cut_short_is_refused
+PASSED tests/test_retina_dataset.py::test_nothing_is_grown_or_written_for_arguments_that_are_wrong
+PASSED tests/test_retina_dataset.py::test_a_directory_that_takes_no_file_is_refused_before_an_eye_is_grown
+PASSED tests/test_retina_dataset.py::test_a_file_that_lands_in_the_directory_after_the_command_looked_is_named_as_before
+PASSED tests/test_retina_dataset.py::test_the_command_writes_a_dataset
+PASSED tests/test_retina_dataset.py::test_the_command_takes_the_seeds_2001_to_2012_and_all_fields_unless_told_otherwise
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments0-'abc']
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments1-'5-3']
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments2-'-1']
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments3-'1.5']
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments4-Seed 7 is named twice]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments5-at least one seed]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments6-Unknown field 'fovea']
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments7-at least one field]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments8---pixels]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments9---no-preview]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments10-more]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments11-OUTPUT_DIRECTORY]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments12-used is not empty: it holds 'table.csv'.]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments13-table.csv]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments14-shown is not empty: it holds '.DS_Store'.]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments15-used/table.csv/eyes cannot be made or written to: Not a directory]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments16-dangling is a link to a place that does not exist]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments17-dangling/eyes cannot be made or written to]
+PASSED tests/test_retina_dataset.py::test_the_command_refuses_what_it_cannot_do_before_an_eye_is_grown[arguments18-cannot be made or written to: File name too long]
+PASSED tests/test_retina_dataset.py::test_the_module_needs_no_simulation_framework
+100 passed in 60.10s (0:01:00)
+exit code 0

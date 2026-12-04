@@ -1,0 +1,19 @@
+Q1, the change of the gain with size, no true change; SD of the paired difference per draw of the labelled images as given
+  SD 0.0045: B's rule on three draws 0.000 (without the floor 0.183); a 95 % interval on three draws with the floor 0.0001; A's rule on six draws 0.0000
+  SD 0.0063: B's rule on three draws 0.006 (without the floor 0.184); a 95 % interval on three draws with the floor 0.0024; A's rule on six draws 0.0001
+  SD 0.0089: B's rule on three draws 0.038 (without the floor 0.183); a 95 % interval on three draws with the floor 0.0131; A's rule on six draws 0.0046
+  SD 0.0110: B's rule on three draws 0.071 (without the floor 0.184); a 95 % interval on three draws with the floor 0.0226; A's rule on six draws 0.0149
+  SD 0.0156: B's rule on three draws 0.126 (without the floor 0.185); a 95 % interval on three draws with the floor 0.0369; A's rule on six draws 0.0360
+  SD 0.0017: B's rule on three draws 0.000 (without the floor 0.184); a 95 % interval on three draws with the floor 0.0000; A's rule on six draws 0.0000
+power: a true change of 0.010, 0.015, 0.020; SD 0.0063 and 0.0089
+  SD 0.0063, true change 0.010: six draws, 95 % interval and floor 0.49; three draws, 95 % interval and floor 0.24; three draws, B's rule 0.47
+  SD 0.0063, true change 0.015: six draws, 95 % interval and floor 0.97; three draws, 95 % interval and floor 0.57; three draws, B's rule 0.89
+  SD 0.0063, true change 0.020: six draws, 95 % interval and floor 1.00; three draws, 95 % interval and floor 0.78; three draws, B's rule 0.99
+  SD 0.0089, true change 0.010: six draws, 95 % interval and floor 0.43; three draws, 95 % interval and floor 0.17; three draws, B's rule 0.41
+  SD 0.0089, true change 0.015: six draws, 95 % interval and floor 0.87; three draws, 95 % interval and floor 0.36; three draws, B's rule 0.74
+  SD 0.0089, true change 0.020: six draws, 95 % interval and floor 0.99; three draws, 95 % interval and floor 0.54; three draws, B's rule 0.92
+Q2, four sets that are four draws of ONE thing (two called project, two called curves): every across difference of one sign and larger than both within differences
+  0.0917 (design B says 0.091)
+  with a scatter between sets of 0.002 and the floor of 0.010 on the mean difference: 0.00000
+  with a scatter between sets of 0.004 and the floor of 0.010 on the mean difference: 0.00711
+  with a scatter between sets of 0.006 and the floor of 0.010 on the mean difference: 0.03517

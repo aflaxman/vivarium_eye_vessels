@@ -140,3 +140,109 @@ answer.)
 - Not done, and said in the text: nothing was run to check the reach of the seed rule in the
   temporal field (computed only); the stage recorder of the reference test is specified, not
   written; no eye of the package has been measured.
+
+## 23:12 UTC. The two reviews are worked in (a new stage; its author did not write the text)
+
+(Clock read: Thu Dec 3 23:12:11 UTC 2026.)
+
+- 23:12 Started. Read the three note files in this folder: `NOTE_FROM_THE_COORDINATOR_2053.md`
+  (worked in by the stage before, as its log says), `NOTE_FROM_THE_COORDINATOR_2204.md` and
+  `NOTE_FROM_THE_COORDINATOR_2306.md` (both newer than the text of 21:52: section 4 has its text
+  from the judge of the two designs, `octa/macula/judge/judge_answer.md`, section 11; the engine
+  does not change and nothing of its closing stage goes into the text). Both are to be worked
+  in beside the reviews. `round3/nfl` is looked for below.
+- 23:33 (clock read 23:33:47) Read in full: the text (all thirteen parts and the five passages of version 2 that
+  are spliced in), `port_map.md`, the log of the stage before; the two reviews (`review_code/log.md` with its
+  outputs under `out/`; `review_builder/review.md`, `first_pass_guesses.md`, `log.md`); the three notes; of
+  the prototype `sprout.py`, `bedgrow.py`, `assemble.py`, `field.py`, `plan.py`, `wire.py`, `hashing.py` in
+  full, of `beds.py` and `tissue.py` what the findings name; of the base (commit 6acab4b, `git status` empty;
+  only read) `tissue.py` (keys, streams, waves), `layers.py` (`bed_length`, `_filled`), the docstring and
+  the constants of `interchange.py`, `network.provenance`, the names of `vnv/capillary_anatomy.py` and its
+  `removed_share`; the measurers' `flow_solve.py` and the definitions of `r2deep.py`; for the note of 22:04
+  the judge's answer (`macula/judge/judge_answer.md`, sections 0, 9, 10, 11 to 14) and the design that it
+  chose (`macula/dissolve/design.md`, `proto/dissolve.py`, the three changed files against the snapshot).
+  The summary of the code review that this stage was given breaks off in its last finding (the port map);
+  that review wrote no report file, so its last proposal is completed here from its log and from the code.
+  `round3/nfl` exists now (a build begun at 22:06, its code frozen at 23:21, pre-tests running; no result and
+  no note for this folder): 3.6 keeps its interface and the mark "under revision".
+  Checks run by this stage (one process at nice 15 each; nothing written outside `design/v3`):
+  - `checks/c05_sites.py`, `c06_segment_names.py` (new; they read the prototype's cached eyes): four rows in
+    five of a node table have no tissue site (48,737 of 61,108 in eye 6001; none of them a terminal, 2,771 of
+    them forks), so the rule of 1.3 "a terminal without a site takes the site of the first row with one on
+    its way to the root" would give 57,483 segments a name that another has; the vessel type with the 1 um
+    cell of the node names every row of six eyes once (6001 to 6004, 6103, 6104). The key of a stem's tip
+    (note of 22:04) is written with that.
+  - the code review's `c06_courses_and_ring.py` again for eyes 6001 and 6006 (`checks/rerun/out/c06_rerun.txt`;
+    33 s for both): its numbers to the last digit (16,489 of 101,501 vessels of the three beds in more than
+    one piece in eye 6001; 44 of 720 bins without a sample of the chain and 27 grown capillaries with the
+    role of the ring in eye 6006). Its `c27_outlines.py` and `k05_ring_role.py` again (`c27_rerun.txt`,
+    `k05_rerun.txt`): the radii 0.386 / 0.468 / 0.412 and 0.531 / 0.617 / 0.664 mm; the pieces of the ring's
+    role are no closed chain in eyes 6006 and 6007, and one node lies 4.11 um outside the outline in eye 6002.
+  - the builder review's `r05_inner_edge.py 0 20` and `r16_smooth_lines.py 0 20` on the base: the three
+    polygons are not nested in 19 of 20 eyes (deepest 17.7 um), the smooth lines are in 20 of 20. Its
+    `r07_sizes.py`: the counts of lines as it gives them.
+  The other findings were held against the lines of the code that they cite; `findings.md` has one row each.
+- 00:00, 4 December (clock read 00:00:44) Looked for notes: none new since 23:06 (20:53, 22:04 and 23:06
+  are the three in the folder; all three read before and worked in). The folder `octa/round3/nfl` has a note
+  of 22:46 for its own builder (memory) and a build in progress, no result and nothing for this text.
+  Since 23:34 edited, each against the code again: parts `a_head`, `b_decisions_and_built`, `c_layers`,
+  `d_growth` (rewritten), `e_three_beds`, `f_nfl_and_twigs` (rewritten; the new section 4 from
+  `macula/judge/judge_answer.md`, section 11, and `macula/dissolve/proto/dissolve.py`), `g_connections`
+  (5.1 items 3 to 7, landings, 5.2 with "a node of a bed", 5.4), `h_randomness` (16 places), `i_targets`
+  (D6, E1, G1 to G4, J1, a kind column, a new table 7.3 of what the drawn table moves, in the words of the
+  comparison). Two things decided while writing, both by what was measured:
+  (1) 5.4 with stems: the stems are solved with the beds and the roots are on kept segments, as the
+  comparison of the macula designs solved them (its section 11, "5.4, touched"); with every row drawn
+  this is the solve that both measurers of the pattern ran. The haematocrit of a stem in the solve is
+  the beds' 0.36, as measured.
+  (2) "capillary" in F3 to F6: by role in the package; the measured numbers are by lumen; both printed.
+  One more check run: `checks/c07_bridge_on_ring.py` on the delivered networks: in eye 6003 one capillary
+  between beds stands on a node of a piece with the ring's role (builder review E2 says so; it holds),
+  none in eyes 6001 and 6002, eight in eye 6006.
+- 00:20, 4 December (clock read 00:20:56) Looked for notes again (at 00:16 and 00:20): none new
+  (the three of 20:53, 22:04, 23:06; `octa/round3/nfl/build` still at work, no result for 3.6). Since the
+  last entry:
+  - `parts/j_tests.md` written anew: the six equalities are Q1 to Q6; what is fed in (the two methods of
+    the plan with their signatures, the places at which the three draws are read, the eye from the
+    cache); Q6 as the code review proposed; the converter `as_format`; tests 5, 13, 14, 15, 17, 18, 21,
+    22, 33, 35, 37, 42 to 44, 47, 50, 59 mended; new tests 66 to 75. Checked again while writing: who
+    makes the tips of a seed (`bedgrow.grow_bed`, not `sprout.grow`: test 14 makes its own tips), and
+    that a box about the origin read in the other order is a valid box (no check can catch the order).
+  - `parts/k_packages.md` written anew: the list of departures from the code under rule 1; waves with
+    every test once; packages A (with `bed_params.py`), B, C, D, E, F, G, L (new: the measuring
+    functions), H1 (`places.py`), H2, K, M (new: the drawn table), I, J; sizes as lower ends; 49 days.
+    Read through once more as a builder; three places mended after that (what A does in
+    `capillary_anatomy`, who calls `set_collecting`, a paragraph of 9.3). Checked on the base while
+    reading: a stem fits the rules of `interchange.validate` as they are (`tree_node` -1 inside a
+    segment; a of a tree piece is never its row; pieces of one `tree_segment` have one role, kind and
+    pathway, which holds because a stem forks only at nodes of the node table).
+  - `parts/l_risks.md`: risks 1, 2, 4, 12 (the declared misses of section 4 in the words of the
+    comparison), 16, 20; new risks 21 (the role of the ring), 22 (two readings), 23 (sizes); questions
+    1 (the default, the labels, one pathway per tip or stem), 6, 10; new questions 16 to 18.
+  - `parts/m_appendix.md`: the dictionary is `bed_params.PARAMS`; a table for the drawn table (source
+    X: start values); `drive`, the arms and the landings marked as to be set again; A.3 (`branch_room`;
+    what of the design of the drawn table is not carried).
+  - `assemble.py`: the trait row 17 mended in the spliced passage of version 2 (one more entry of
+    `MENDED`); `capillaries_spec_v3.md` assembled: 5,166 lines (the text the reviewers read: 3,779,
+    kept in `before_reviews/`).
+  - `port_map.md` written anew: the order of a box; `places.py`, `bed_params.py`; `Net.finish` as a
+    rule; one owner of the lattice reading; a section each for the prototype of the drawn table and for
+    the code of the second measurement.
+  - `findings.md`: one row per finding of the two reviews (16 of the code review, all hold; the labels
+    of the builder's, all hold or are taken but for his remedy for step 9h, one wording of D3 and one
+    name), the two notes, and what I decided beyond them.
+  Read in the second measurement's code for 5.1, 5.4 and package L: `flow_solve.py` in full, the head of
+  `r2deep.py`, the names of the functions of the other files. Not read line by line: `r2fields.py`,
+  `r2graph.py`, `r2wiring.py`, `r3third.py`, `r3planes.py`; the entry of L says that its builder
+  confirms in `r3table.py` which function measures which row.
+  Not done: nothing of the prototype was built again in this stage beyond the reviewers' checks that were
+  re-run before 23:34; the converter of the builder's review and his run with numpy raising were not run
+  again and are marked unverified in the text.
+- 00:21, 4 December (clock read for this entry) End of this stage. Looked for notes once more: none new.
+  `capillaries_spec_v3.md` is assembled from `parts/` (5,166 lines, md5
+  52e1cf80ac63e94f77e5d593c27b095d); `port_map.md` and `findings.md` stand beside it; the text that the
+  reviewers read is in `before_reviews/`. The links to the prototype's cached eyes under
+  `checks/rerun/work/cache` are removed (links only; `checks/rerun/out/` keeps the outputs). Nothing
+  outside `design/v3/` was written; the base worktree is at 6acab4b with nothing uncommitted, as it was.
+  The work packages, the reference test, what is open and the questions for the owner go back to the
+  workflow as data.

@@ -1,0 +1,28 @@
+2026-12-04 01:38:49 queue started (pid 14900, BLIND TIMING): 12 jobs, 0 have a record, 12 to run; load average 3.05
+2026-12-04 01:38:49 scheduling group of this queue: /autogroup-665 nice -5
+2026-12-04 01:38:49 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0133.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 01:38:49 start  blind__giarratano__k1__scratch; load average 3.05
+2026-12-04 01:39:16 done   blind__giarratano__k1__scratch: wall 27 s, cpu 26 s, peak 389 MB, peak load seen 3.66, exit 0
+2026-12-04 01:39:16 start  blind__giarratano__k5__scratch; load average 3.69
+2026-12-04 01:39:48 done   blind__giarratano__k5__scratch: wall 32 s, cpu 31 s, peak 387 MB, peak load seen 3.94, exit 0
+2026-12-04 01:39:48 start  blind__giarratano__k20__scratch; load average 3.87
+2026-12-04 01:40:43 done   blind__giarratano__k20__scratch: wall 55 s, cpu 53 s, peak 390 MB, peak load seen 4.42, exit 0
+2026-12-04 01:40:43 start  blind__octa500_3m__k1__scratch; load average 4.42
+2026-12-04 01:41:11 done   blind__octa500_3m__k1__scratch: wall 27 s, cpu 26 s, peak 484 MB, peak load seen 4.43, exit 0
+2026-12-04 01:41:11 start  blind__octa500_3m__k5__scratch; load average 4.34
+2026-12-04 01:41:45 done   blind__octa500_3m__k5__scratch: wall 34 s, cpu 32 s, peak 489 MB, peak load seen 4.34, exit 0
+2026-12-04 01:41:45 start  blind__octa500_3m__k20__scratch; load average 3.70
+2026-12-04 01:42:38 done   blind__octa500_3m__k20__scratch: wall 53 s, cpu 51 s, peak 505 MB, peak load seen 3.89, exit 0
+2026-12-04 01:42:38 start  blind__rose1_svc__k1__scratch; load average 3.66
+2026-12-04 01:43:06 done   blind__rose1_svc__k1__scratch: wall 28 s, cpu 27 s, peak 437 MB, peak load seen 4.12, exit 0
+2026-12-04 01:43:06 start  blind__rose1_svc__k5__scratch; load average 4.12
+2026-12-04 01:43:39 done   blind__rose1_svc__k5__scratch: wall 33 s, cpu 32 s, peak 445 MB, peak load seen 4.48, exit 0
+2026-12-04 01:43:39 start  blind__rose1_svc__k20__scratch; load average 4.41
+2026-12-04 01:44:33 done   blind__rose1_svc__k20__scratch: wall 54 s, cpu 51 s, peak 458 MB, peak load seen 6.03, exit 0
+2026-12-04 01:44:33 start  blind__rose1_dvc__k1__scratch; load average 5.56
+2026-12-04 01:45:02 done   blind__rose1_dvc__k1__scratch: wall 29 s, cpu 28 s, peak 438 MB, peak load seen 5.56, exit 0
+2026-12-04 01:45:02 start  blind__rose1_dvc__k5__scratch; load average 5.10
+2026-12-04 01:45:39 done   blind__rose1_dvc__k5__scratch: wall 37 s, cpu 35 s, peak 448 MB, peak load seen 5.17, exit 0
+2026-12-04 01:45:39 start  blind__rose1_dvc__k20__scratch; load average 5.15
+2026-12-04 01:46:43 done   blind__rose1_dvc__k20__scratch: wall 64 s, cpu 62 s, peak 458 MB, peak load seen 5.15, exit 0
+2026-12-04 01:46:43 queue ended (every timing run was made): 12 jobs run in this call in 7.9 min, 0 failed , 0 jobs of the plan without a record; waited 0.0 min for the machine in all

@@ -55,34 +55,50 @@ if len(mine):
                 res["crossings_en_face_without_a_node_in_common"][f"{CL[p]} x {CL[q]}"] = int(m.sum())
                 res["at_one_depth"][f"{CL[p]} x {CL[q]}"] = int((m & one).sum())
     res["examples_at_one_depth (x, y, classes)"] = [[round(float(px[k]), 4), round(float(py[k]), 4), CL[cls[si[k]]], CL[cls[sj[k]]]] for k in np.flatnonzero(one)[:12]]
-# two lumens in one place without a crossing: nearest approach in space
+# two lumens in one place without a crossing: nearest approach in space. In parts (the note of the coordinator of 22:46):
+# a few thousand pieces of mine at a time, the other pieces in two classes of lumen so that the wide vessels of the nerve
+# head do not set the search radius of every pair.
 res["lumens_in_one_place"] = {}
-if len(mine):
+if len(mine) and "--crossings-only" not in sys.argv:
     p0 = np.column_stack([x[a], y[a], z[a]]); p1 = np.column_stack([x[b], y[b], z[b]])
     mid = 0.5 * (p0 + p1)
-    tree = cKDTree(mid[rest])
-    reach = 0.5 * 0.0125 * 2 + float(rad[rest].max()) + float(rad[mine].max())
-    found = tree.query_ball_point(mid[mine], reach)
-    cnt = np.fromiter((len(f) for f in found), np.int64, len(found))
-    si = np.repeat(mine, cnt)
-    sj = rest[np.concatenate([np.asarray(f, np.int64) for f in found if len(f)])] if cnt.sum() else np.zeros(0, np.int64)
-    keep = si != sj
-    si, sj = si[keep], sj[keep]
-    dist, _, _ = seg_seg(p0[si], p1[si], p0[sj], p1[sj])
-    hit = dist < rad[si] + rad[sj]
-    si, sj, dist = si[hit], sj[hit], dist[hit]
-    # not counted: pieces that are near each other along the graph (within three pieces: they meet at a junction)
-    n = len(x)
     length3 = np.linalg.norm(p0 - p1, axis=1)
+    n = len(x)
     one = coo_matrix((np.ones(2 * len(a) + n, np.int8), (np.r_[a, b, np.arange(n)], np.r_[b, a, np.arange(n)])), shape=(n, n)).tocsr()
     one.data[:] = 1
-    three = (one @ one @ one).tocsr()
-    near_graph = np.zeros(len(si), bool)
-    for u in (a[si], b[si]):
-        for v in (a[sj], b[sj]):
-            near_graph |= np.asarray(three[u, v]).ravel() > 0
-    far = ~near_graph
-    si, sj = si[far], sj[far]
+    pairs_i, pairs_j = [], []
+    for group in (rest[rad[rest] <= 0.012], rest[rad[rest] > 0.012]):
+        if len(group) == 0:
+            continue
+        tree = cKDTree(mid[group])
+        reach = 0.5 * float(length3[group].max()) + 0.5 * float(length3[mine].max()) + float(rad[group].max()) + float(rad[mine].max())
+        chunk = 500 if float(rad[group].max()) <= 0.012 else 150
+        for start in range(0, len(mine), chunk):
+            part = mine[start:start + chunk]
+            found = tree.query_ball_point(mid[part], reach)
+            cnt = np.fromiter((len(f) for f in found), np.int64, len(found))
+            if cnt.sum() == 0:
+                continue
+            si = np.repeat(part, cnt)
+            sj = group[np.concatenate([np.asarray(f, np.int64) for f in found if len(f)])]
+            keep = si != sj
+            si, sj = si[keep], sj[keep]
+            dist, _, _ = seg_seg(p0[si], p1[si], p0[sj], p1[sj])
+            hit = dist < rad[si] + rad[sj]
+            si, sj = si[hit], sj[hit]
+            if len(si) == 0:
+                continue
+            # not counted: pieces that are near each other along the graph (within three pieces: they meet at a junction)
+            near_graph = np.zeros(len(si), bool)
+            two = one[np.r_[a[si], b[si]]] @ one
+            reached = (two @ one).tocsr()
+            m_ = len(si)
+            for k_, u in enumerate((a[si], b[si])):
+                for v in (a[sj], b[sj]):
+                    near_graph |= np.asarray(reached[k_ * m_ + np.arange(m_), v]).ravel() > 0
+            pairs_i.append(si[~near_graph]); pairs_j.append(sj[~near_graph])
+    si = np.concatenate(pairs_i) if pairs_i else np.zeros(0, np.int64)
+    sj = np.concatenate(pairs_j) if pairs_j else np.zeros(0, np.int64)
     in_field = (np.abs(mx[si] - cx) <= half) & (np.abs(my[si] - cy) <= half)
     si, sj = si[in_field], sj[in_field]
     for p in (0, 1):
@@ -96,3 +112,5 @@ print(prefix.split("/")[-1])
 print("  en face:", res["crossings_en_face_without_a_node_in_common"])
 print("  at one depth:", {k: v for k, v in res["at_one_depth"].items() if v})
 print("  lumens in one place:", res["lumens_in_one_place"])
+import resource
+print("  peak MB", round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024))

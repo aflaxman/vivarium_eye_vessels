@@ -1,0 +1,17 @@
+23:31:23 queue_measures started
+23:39:53 3 mm fields measured
+23:40:49 FAILED work/through.py /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/build/networks/eye6001_4p5mm_disc
+FAILED now_6001_disc
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/build/judge/code/r2wiring.py", line 342, in lumens_side_by_side
+    v = d_idx[np.concatenate([np.asarray(h, int) for h in hits])] if len(u) else np.zeros(0, int)
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 105. MiB for an array with shape (13746149,) and data type int64
+23:41:02 6 mm and disc fields measured
+23:48:58 harness done
+23:57:05 renders done
+23:59:52 picture measures done
+00:13:25 nasal windows measured
+00:13:26 FAILED flow 6001
+00:13:28 FAILED flow 6005
+00:13:28 queue_measures finished

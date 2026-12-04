@@ -1,0 +1,24 @@
+main table, octa500_3m: cells 149 (agree 149), numbers 501: A 486 B 13 T 2 C 0
+against the bar, octa500_3m: cells 79 (agree 79), numbers 155: A 154 B 1 T 0 C 0
+main table, rose1_svc: cells 85 (agree 85), numbers 273: A 264 B 9 T 0 C 0
+against the bar, rose1_svc: cells 36 (agree 36), numbers 69: A 69 B 0 T 0 C 0
+main table, giarratano: cells 77 (agree 77), numbers 263: A 260 B 3 T 0 C 0
+against the bar, giarratano: cells 32 (agree 32), numbers 61: A 61 B 0 T 0 C 0
+ROSE-1 deep, main table: cells 77 (agree 76), numbers 152: A 150 B 0 T 0 C 2
+ROSE-1 deep, over the thresholds: cells 96 (agree 96), numbers 96: A 96 B 0 T 0 C 0
+the yardstick: cells 198 (agree 198), numbers 305: A 305 B 0 T 0 C 0
+Q1 pairs: cells 40 (agree 40), numbers 140: A 138 B 2 T 0 C 0
+Q2 designs, octa500_3m (inner): cells 24 (agree 24), numbers 64: A 64 B 0 T 0 C 0
+Q2 pairs, octa500_3m (inner): cells 48 (agree 48), numbers 168: A 168 B 0 T 0 C 0
+Q2 designs, rose1_svc (svc): cells 24 (agree 24), numbers 64: A 64 B 0 T 0 C 0
+Q2 pairs, rose1_svc (svc): cells 48 (agree 48), numbers 168: A 168 B 0 T 0 C 0
+Q2 designs, giarratano (svc): cells 24 (agree 24), numbers 64: A 64 B 0 T 0 C 0
+Q2 pairs, giarratano (svc): cells 48 (agree 48), numbers 168: A 168 B 0 T 0 C 0
+Q2 designs, octa500_3m (svc): cells 24 (agree 24), numbers 64: A 63 B 1 T 0 C 0
+Q2 pairs, octa500_3m (svc): cells 48 (agree 48), numbers 168: A 161 B 7 T 0 C 0
+Q3 pairs: cells 56 (agree 56), numbers 196: A 196 B 0 T 0 C 0
+Q4 pairs: cells 16 (agree 16), numbers 56: A 56 B 0 T 0 C 0
+Q5 pairs: cells 112 (agree 112), numbers 376: A 376 B 0 T 0 C 0
+TOTAL {'cells': 1341, 'numbers': 3571, 'A': 3531, 'B': 36, 'T': 2, 'C': 2, 'cells_agree': 1340}
+DIFF {'table': 'ROSE-1 deep, main table', 'row': 'pilot_units_physics_dvc', 'col': "at the graders' grown lines (threshold; marks)", 'report': '0.143', 'mine': 0.48439, 'why': '341.4 units of the last digit'}
+DIFF {'table': 'ROSE-1 deep, main table', 'row': 'pilot_units_physics_dvc', 'col': "at the graders' grown lines (threshold; marks)", 'report': '0.001', 'mine': 0.06296, 'why': '62.0 units of the last digit'}

@@ -1,0 +1,52 @@
+
+==== started 2026-12-04 11:51:38 UTC, load average 2.31 ====
+2026-12-04 11:51:38 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 0 of 162 trainings have a record; k = 1: no reading; k = 5: no reading; k = 20: no reading
+==== ended 2026-12-04 11:51:39 UTC, exit 0 ====
+
+==== started 2026-12-04 11:52:58 UTC, load average 2.56 ====
+2026-12-04 11:52:58 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 0 of 162 trainings have a record; k = 1: no reading; k = 5: no reading; k = 20: no reading
+==== ended 2026-12-04 11:52:59 UTC, exit 0 ====
+
+==== started 2026-12-04 11:54:36 UTC, load average 2.44 ====
+2026-12-04 11:54:36 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 1 of 162 trainings have a record; k = 1: no reading; k = 5: no reading; k = 20: no reading
+==== ended 2026-12-04 11:54:37 UTC, exit 0 ====
+
+==== started 2026-12-04 12:44:38 UTC, load average 4.23 ====
+2026-12-04 12:44:38 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 30 of 162 trainings have a record; k = 1: no reading; k = 5: no difference that can be read after 5 labels; k = 20: no reading
+==== ended 2026-12-04 12:44:39 UTC, exit 0 ====
+
+==== started 2026-12-04 13:27:00 UTC, load average 4.53 ====
+2026-12-04 13:27:01 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 60 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no reading
+==== ended 2026-12-04 13:27:01 UTC, exit 0 ====
+
+==== started 2026-12-04 14:24:03 UTC, load average 4.16 ====
+2026-12-04 14:24:03 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 90 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 14:24:04 UTC, exit 0 ====
+
+==== started 2026-12-04 14:33:21 UTC, load average 6.45 ====
+2026-12-04 14:33:21 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 102 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 14:33:22 UTC, exit 0 ====
+
+==== started 2026-12-04 14:40:26 UTC, load average 3.81 ====
+2026-12-04 14:40:27 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 114 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 14:40:27 UTC, exit 0 ====
+
+==== started 2026-12-04 14:57:18 UTC, load average 5.79 ====
+2026-12-04 14:57:18 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 126 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 14:57:19 UTC, exit 0 ====
+
+==== started 2026-12-04 15:15:24 UTC, load average 7.25 ====
+2026-12-04 15:15:24 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 138 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 15:15:25 UTC, exit 0 ====
+
+==== started 2026-12-04 15:28:22 UTC, load average 8.36 ====
+2026-12-04 15:28:23 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 150 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 15:28:23 UTC, exit 0 ====
+
+==== started 2026-12-04 15:42:53 UTC, load average 9.14 ====
+2026-12-04 15:42:53 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 162 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 15:42:54 UTC, exit 0 ====
+
+==== started 2026-12-04 15:42:54 UTC, load average 9.14 ====
+2026-12-04 15:42:54 wrote /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.md and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/results.json: 162 of 162 trainings have a record; k = 1: no difference that can be read after 1 label; k = 5: no difference that can be read after 5 labels; k = 20: no difference that can be read after 20 labels
+==== ended 2026-12-04 15:42:55 UTC, exit 0 ====

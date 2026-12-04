@@ -1,0 +1,40 @@
+1c1
+< """ONE job of the second few-label experiment, in a process of its own.
+---
+> """ONE job of the third few-label experiment, in a process of its own.
+3c3,4
+<     python -I -B fd_run_one.py few --variant base|rate|long|slow --test TEST --k K --draw D --init scratch|TAG
+---
+>     python -I -B fd_run_one.py few  --variant fast|slow --test TEST --k K --draw D --init scratch|START
+>     python -I -B fd_run_one.py zero --test TEST --init START[+START...]      readings before any label, no training
+5,6c6,9
+< A copy of eval/few_dev/code/fd_run_one.py with the argument --variant; the kinds zero, blind and starts of the first
+< test are left out (this experiment has trainings only). The changes are listed in ../log.md and logs/diff_fd_run_one.txt.
+---
+> A copy of eval/few_rate/build/code/fd_run_one.py; the variants are `fast` and `slow`, the function is
+> few_labels_equal(), and the kind `zero` of the first test is back: the readings of saved networks before any label,
+> several in ONE process (so that they cost the machine one turn, not one each). The changes are listed in ../log.md
+> and logs/diff_fd_run_one.txt.
+43,44c46,47
+<     ap.add_argument("kind", choices=("few",))
+<     ap.add_argument("--variant", required=True)
+---
+>     ap.add_argument("kind", choices=("few", "zero"))
+>     ap.add_argument("--variant", default="zero")
+46,47c49,50
+<     ap.add_argument("--k", type=int, required=True)
+<     ap.add_argument("--draw", type=int, required=True)
+---
+>     ap.add_argument("--k", type=int, default=0)
+>     ap.add_argument("--draw", type=int, default=0)
+73c76,83
+<             rec = fd_core.few_labels_variant(args.variant, args.test, args.k, args.draw, args.init)
+---
+>             if args.kind == "zero":
+>                 for init in args.init.split("+"):
+>                     rec = fd_core.zero_shot(args.test, init)
+>                     s, p = rec["summary"], rec["primary"]
+>                     say(f"{rec['name']}: {p} {s[p]['mean']:.4f} +- {s[p]['sd']:.4f} over {rec['n_test']} validation images before any label; thr {rec['threshold']}; "
+>                         f"largest difference to its own record {rec['largest_difference_to_that_record']:.3g}; addendum {rec['addendum_sha256'][:12]}")
+>                 return 0
+>             rec = fd_core.few_labels_equal(args.variant, args.test, args.k, args.draw, args.init)

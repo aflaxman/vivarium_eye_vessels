@@ -1,0 +1,14 @@
+{"probe": "no_bed0", "seed": 6001, "side": 3.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 18.62, "peak_memory_mb": 377.6, "pythonhashseed": "0", "segments": 137809, "md5": {"_nodes.parquet": "d94ca47e1a0683598e4243e4acac6b6c", "_segments.parquet": "7acd66e9cb62dfa514321a513997e1e8", "_layers.npz": "6fea23faeefe38359489f36ea5c789e2"}}
+00:44:41 exit 0 6001_fovea3.build.json load 6.50
+{"probe": "no_bed0", "seed": 6002, "side": 3.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 15.71, "peak_memory_mb": 375.7, "pythonhashseed": "0", "segments": 127655, "md5": {"_nodes.parquet": "3dcbd54fec124166a25227ace2fe72cd", "_segments.parquet": "a930966736ec9c80b4a2fc80275bd1e4", "_layers.npz": "c78d564c4f0e85fd655367670068dc91"}}
+00:45:44 exit 0 6002_fovea3.build.json load 6.58
+{"probe": "no_bed0", "seed": 6003, "side": 3.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 11.14, "peak_memory_mb": 356.9, "pythonhashseed": "0", "segments": 125873, "md5": {"_nodes.parquet": "0df426f819f68ebee5da19b97cbf9e80", "_segments.parquet": "cd18ce0880db5a6c22e1e9a8c2d3c97a", "_layers.npz": "860ec4fbf30c1e175b7231df373d08dd"}}
+00:46:37 exit 0 6003_fovea3.build.json load 6.05
+{"probe": "no_bed0", "seed": 6004, "side": 3.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 11.59, "peak_memory_mb": 350.3, "pythonhashseed": "0", "segments": 124182, "md5": {"_nodes.parquet": "46d947e4649ecf8ef9388e0507d81186", "_segments.parquet": "93799a89c1b8f0e15618ad2fbf02c30f", "_layers.npz": "73d6c93ff4f1c64f5bf5eeff21214bff"}}
+00:47:13 exit 0 6004_fovea3.build.json load 6.09
+{"probe": "wall_end", "seed": 6001, "side": 3.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 11.03, "peak_memory_mb": 477.5, "pythonhashseed": "0", "segments": 156418, "md5": {"_nodes.parquet": "0bf27f138841b59eaa9f67593b84d9be", "_segments.parquet": "197edcfc26488a27313ef648a9f168e5", "_layers.npz": "6fea23faeefe38359489f36ea5c789e2"}}
+00:49:56 exit 0 6001_fovea3.build.json load 4.17
+{"probe": "wall_end", "seed": 6001, "side": 4.0, "centre": [0.5, 0.0], "halo": null, "seconds_make": 14.57, "peak_memory_mb": 545.2, "pythonhashseed": "0", "segments": 261828, "md5": {"_nodes.parquet": "9bf4ae04df36ff98959f03d7cd752cf8", "_segments.parquet": "7be0b1892f91c7d6ee84509d901fcc31", "_layers.npz": "0fc86ab25be7d6ee5c7aed20e4e49f16"}}
+00:52:46 exit 0 6001_m4.build.json load 3.62
+{"probe": "wall_end", "seed": 6004, "side": 3.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 9.5, "peak_memory_mb": 401.6, "pythonhashseed": "0", "segments": 134417, "md5": {"_nodes.parquet": "ecc68071fcafbb2d426c8ae695ccb01c", "_segments.parquet": "353d0bea082f8005bf7684e026b111fd", "_layers.npz": "73d6c93ff4f1c64f5bf5eeff21214bff"}}
+00:55:14 exit 0 6004_fovea3.build.json load 3.11

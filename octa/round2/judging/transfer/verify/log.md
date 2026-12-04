@@ -95,3 +95,99 @@ thought (H), what was run (R), what came out (O). A "point" is 0.01 of a score.
   colleague ran in his closing step (`logs/finish.log`). The harness's 35 code files are unchanged.
 - `/proc/sys/kernel/sched_autogroup_enabled` is 1, as the colleague's log says. I start my processes with `nice -n 5` as told and
   change nothing of the scheduling.
+
+## 22:55 to 23:08 The readings are in; the tables; the sets; the questions
+
+- 22:55:16 the reading of the 82 networks ended (29 minutes). Every record of a round 2 network is made again to the last digit (54 of 54
+  records, 4,740 images, difference 0 in every score), thresholds chosen again are the records' in 54 of 54. Of the 28 networks of the bar
+  and of the pilot, 7 seed 0 networks of the bar to 5e-04 to 8e-04 only (scored by the harness from their files in the default memory
+  format).
+- `v1_tables.py` (22:55, again 23:07 with the tolerance of a threshold stated in logits): 1,341 cells and 3,571 numbers of the report's
+  tables; all agree but one cell. H: that cell is the pilot's thin-volume deep network "at the fraction of the graders' grown lines", which
+  has a flat top. O: yes: the report has 0.143 at 0.001 marked, mine 0.484 at 0.063 marked, the graders' share is 0.035 and no threshold
+  gives it (largest output 0.756). Not defined for this network. `v7_summary.py`: the 29 rows of the summary, 203 cells, all agree.
+- `v5c_slabs.py` (22:55 to 22:58): sprouts 6323 and units 6324 grown again (9 and 13 s), networks built again (the set maker's checksum
+  in both), rendered by version 1 of the renderer through its Python calls: 24 of 24 and 30 of 30 stored pictures identical pixel for
+  pixel, `labels/all` identical to the renderer's own traced label; and by the networks' own beds each picture shows its slab. Note: the
+  renderer under `round2/judging/render/` is version 2 by now (another checksum); version 1, whose checksum the sets carry, lies under
+  `round3/render_v1/`. I used that one.
+- `v5_sets.py` (22:58 to 23:00): 26 sets of 96 pictures under the same names; validation tenth = eyes 6323 and 6324 in every set, no eye
+  on both sides; 4,800 labels, 0 empty, 0 that fit better moved, mirrored, upside down or on the next eye; the large2 pictures are the
+  inner pictures (96 of 96 files); `large` the same file in both forms (96 of 96) and in 19 to 23 of 24 eyes between inner and superficial
+  set and between designs; the second rule's stored measurements hold eyes 10301 to 10440 and give 1.606 SD and 0.505 px again.
+- `v6_effects.py` (23:00): every pair of every question by every reading; all of the report's pair tables come out (they are in v1).
+  New facts for task 5 and 6: (1) what the labels mark on the 87 training pictures against the 9 validation pictures (large: 0.062
+  against 0.051; second rule 0.083 to 0.085 against 0.067 to 0.069): the "own pictures" of the report are two sparse eyes. (2) Room
+  between a set's row and its best single threshold: 0.4 and 0.7 points for the two sets of the second rule, 2.7 and 3.3 for the "all"
+  inner sets, 6.5 to 7.7 for the "loss" inner sets: the form's +4.2 cannot be added to the second label. (3) On ROSE-1 superficial and
+  Giarratano the label changes with the form (Dice 0.93 to 0.95 and 0.98 between the two forms' labels). (4) Pooled, an inner set on
+  OCTA-500 repeats with an SD of 0.22 points in the rows.
+- `v8_wrong.py`: a first start (23:00) was too slow (a k-d tree query of every pixel, five times per image: 4.5 minutes for one network);
+  stopped by me at 23:05, the neighbourhood test replaced by shifted copies of the mask, started again 23:05: 127 cells of the table of
+  what the networks get wrong, all agree (211 numbers at the printed precision, 6 within 1.5 units); the Q1 trial made again (104 against
+  27 pieces, 0.13 against 0.05).
+- Found by the check of the sentences (`v9_part2.py`, 38 pieces with 205 numbers): Q6, "the null set's network has 0.866 there" is that
+  network's F1 inside the zone; its precision inside the zone, which the sentence is about, is 0.870 (the report's own bullet has 0.870).
+
+## 23:08 to 23:18 A second training from scratch: the unsteady set
+
+- H: the lower of the two rows of `r2_lobules_loss_svc` on OCTA-500 (seed 0, 0.594; seed 1 0.652) is what set, seed and code give.
+  R: `retrain.py r2_lobules_loss_svc:octa500_3m:0`. It waited from 23:08:03 to 23:11:44 for a training of another session to end (a
+  development run of a set `g1old_units_dvc` with the same harness, pid 30863; that session has been running such trainings since 22:02 and
+  has written two records `dev__sim__g1*` into `eval/runs_dev/`, not of this test), and started when no process had PyTorch loaded.
+- 23:15:39 it ended (235 s wall, 227 s CPU, 665 MB). O (`v3_compare_retrained.py`, 23:15:44): 150 of 150 images identical in every
+  score, threshold 0.5, score on the simulated validation pictures 0.9154889958, first and last loss identical, 32 of 32 tensors of the
+  weights identical (118,305 values, largest difference 0), mean Dice 0.593624 on both sides. The lower row of the unsteady set is what
+  set, seed and code give; the 5.8 points between its two trainings are the seeds'.
+- `retrain.py` saw one other process with PyTorch beside this training (pid 703). What it was (the other session's log,
+  `grader/runs/logs/queue.log` and `g1_units_inner__octa500_3m__s0.log`, read only): that session's queue started its next training in
+  the very second in which mine began (23:11:44; both had waited for the same training to end), saw my process at its first look and
+  ended its own child at 23:11:49, nothing written. So for 5 of 235 seconds two trainings were on the machine. Not checked further than
+  their log. The first training (22:17 to 22:23) had none beside it.
+
+## 23:16 to 23:27 State after, the report, corrections to my own draft
+
+- `v10_state_after.py` (23:17, again 23:19 and 23:26): against the checksums of 22:17 (`out/state_before/`). Harness code 47 of 47 the same
+  bytes; the 26 sets and their code 7,361 of 7,361; the colleague's files under `transfer/` 294 of 294; the renderer's 20 top files 20 of
+  20; records, weights and tables 388 of 390. What differs is the other session's: `eval/results_dev.json` and `.md` (rewritten with each
+  of its records; last 23:25:22) and, new, four records `dev__sim__g1*` with their four weights files (23:00 to 23:25). No record or weight
+  of round 2 or of the bar changed. First version of the script counted as "new" every file that my lists of 22:17 had not held (the
+  lists did not go into `eval/code/__pycache__`, `sets/work`, the sub-folders of `render/`): mended by counting as new only what was
+  written since the lists were made; the older ones are counted apart (35, 670, 875).
+- By the time of the files (same script): nothing written since 22:13 under the three designers' folders of round 2, `design/units`,
+  `design/kit`, the sets, both renderers, `transfer/` outside my folder, the pilot, `eval/code`, `eval/runs`, the pinned engine: 0 files.
+  H: my use of `python -I` (which does not read PYTHONDONTWRITEBYTECODE) wrote bytecode files into folders I imported from. O: no: no
+  `.pyc` under `octa/` outside my folder is newer than 22:13 (those of the harness's code are of 06:53); the ones in my own folder I removed.
+- Weights kept anywhere under `octa/` (names only): `eval/weights` holds networks of simulated sets only (r2, pilot, the earlier simulator,
+  the null set, and the other session's g1); the pilot's two reverse networks are of Giarratano and OCTA-500 labels (the earlier
+  verification has them); none of ROSE.
+- `work/` deleted (the two eyes grown for section 4.4, 21 MB; the two networks had been deleted when their eyes were done).
+- Corrections to my own draft while proofreading (all in `v9_write_report.py` / `v9_part2.py`):
+  1. H (mine, in the draft of 23:14): "slab and label added up" (+18.4 = +9.0 + 9.3 for units, +21.2 = +11.3 + 9.9 for sprouts).
+     O: WITHDRAWN as a finding. With three corners of the square (superficial + pilot's label, inner + pilot's label, inner + second
+     label) the two steps sum to the whole by arithmetic; the fourth corner (second label on superficial pictures) was not trained, so
+     nothing is said about whether the label's step is the same on both slabs. What stands: the two best sets already hold both, so
+     +9.6 and +11.8 are not gains still to be had over 0.860 to 0.864; of the three only the form is.
+  2. "The form has under a point to add" made exact and marked as an expectation: room to the best single threshold (0.4 and 0.7 points)
+     plus what the form lifts the best single threshold by under the pilot's label (0.5 and 0.7): 1.0 to 1.4 points at the most, against
+     +4.2. That set was not trained.
+  3. A sentence to the coordinator that the other session's records "make the harness's protocol check fail": I had not tested it, and
+     the check reads the test parts, so I did not run it. Sentence replaced by what I saw (the development table is rewritten).
+  4. "A quarter more than the graders mark" for the second label: on its training pictures it is 29 % more (0.084 against 0.065);
+     the 24-eye mean (0.082 to 0.084) had given "a quarter". Now computed.
+  5. The verdict said "four of the six answers stand as written"; exact now: Q1, Q2, Q4, Q6 stand; Q5 stands in sign only, which is the
+     report's own rating; Q3 stands in sign only where the report rates it "yes".
+  6. The check of the sentences reported "0 differ" after I had put the null set's F1 in the zone (0.866) in the place of the precision
+     that the sentence speaks of (0.870): the line now says that one number agrees only as another quantity (section 6, point 6 (e)).
+  7. Verdict: "no weights were written anywhere but the 54" was true at the audit (22:21) and not after the other session's trainings:
+     now "the test wrote no weights but the 54", with what came since named in section 2.
+  8. Added to 4.1 the overlap of the two validation eyes with each other as the yardstick of "unrelated" (0.09, 0.25, 0.25, 0.55 at the
+     most for `large`, `thin`, `thick`, `all`, against 0.12, 0.30, 0.28, 0.59 for the largest of 44 comparisons with training eyes).
+- Found while checking what `kreitnerstroke` carries (it is the pilot's rule: lumen of 19.8 um and more, strokes of 2.3 px, so "one
+  label rule" in section 6, point 5 is right): the protocol says of that stroke that it was measured on all 200 OCTA-500 labels, the 50
+  test eyes among them, and that the 140 training labels alone give the same width (2.735 against 2.730 px). Old, stated, not of this
+  test; not measured again by me. One bullet in section 4.3.
+- 23:27:03 `transfer/verify.md` written (79,334 characters, 438 lines) by `v9_write_report.py` from the outputs. Read through as a
+  draft once in full (23:21) and its changed parts again (23:26) for numbers that do not fit their sentences.
+- The folder: 35 MB when the report was written (out 29, shadow 6, logs 1), 34 MB after the drafts were removed; 10 GB free on the disk.
+- 23:28:02 the report written once more after one more correction ("three smaller wordings" are five, (a) to (e)); state compared again just before (`out/state_after.txt`).

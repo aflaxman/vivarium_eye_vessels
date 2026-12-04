@@ -1,0 +1,712 @@
+"""Invariants of the growth engine, checked at several stages of development.
+
+The engine (``vivarium_eye_vessels.retina.plexus`` and ``.geometry``) is used through
+its interface only: ``init_state``, ``step``, the state entries that the package
+docstring lists, and ``vessel_nodes``. What is asserted here has to hold for any
+version of the engine, so no number below is a property of one. A coarse plexus keeps
+the runs short.
+"""
+
+import copy
+import subprocess
+import sys
+from dataclasses import dataclass
+from typing import Dict, List
+
+import numpy as np
+import pandas as pd
+import pytest
+from scipy.spatial import cKDTree
+
+from vivarium_eye_vessels.retina import (
+    ARTERY,
+    VEIN,
+    VESSEL_TYPES,
+    geometry,
+    network,
+    plexus,
+)
+
+# mm between tissue sites: about a quarter of the sites of the default plexus
+COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
+assert set(COARSE_PLEXUS) <= set(plexus.PARAMS), "the engine no longer has these parameters"
+SEED = 11
+STEPS_BETWEEN_STAGES = 30
+# eyes of the coarse plexus in which, when development closes, a venous vessel lies in
+# the plexus edge of an arterial vessel and cannot leave it: a prescribed vessel of the
+# nerve head in the first, a vessel that was grown in the second
+SHARED_EDGE_SEEDS = (204, 68)
+
+
+@dataclass
+class Stage:
+    """The interface entries of a growth state, copied at one moment of development."""
+
+    step: int
+    time_days: float
+    done: bool
+    root: Dict[int, int]
+    par: Dict[int, np.ndarray]
+    flow: Dict[int, np.ndarray]
+    attached: Dict[int, np.ndarray]
+    nodes: pd.DataFrame
+
+
+@dataclass
+class Growth:
+    """One eye: what it was before its first step, at stages on the way and at the
+    end, and the finished growth state itself."""
+
+    start: Stage
+    stages: List[Stage]
+    state: dict
+
+
+def record(state: dict) -> Stage:
+    trees = state["trees"]
+    return Stage(
+        step=state["step"],
+        time_days=state["time_days"],
+        done=state["done"],
+        root={vessel_type: trees[vessel_type].root for vessel_type in VESSEL_TYPES},
+        par={vessel_type: trees[vessel_type].par.copy() for vessel_type in VESSEL_TYPES},
+        flow={vessel_type: trees[vessel_type].flow.copy() for vessel_type in VESSEL_TYPES},
+        attached={
+            vessel_type: trees[vessel_type].attached.copy() for vessel_type in VESSEL_TYPES
+        },
+        nodes=geometry.vessel_nodes(state),
+    )
+
+
+@pytest.fixture(scope="module")
+def growth() -> Growth:
+    """One eye recorded every few steps from its start to the finished network."""
+    state = plexus.init_state(SEED, COARSE_PLEXUS)
+    start = record(state)
+    recorded = []
+    while plexus.step(state):
+        if state["step"] % STEPS_BETWEEN_STAGES == 0:
+            recorded.append(record(state))
+    recorded.append(record(state))
+    assert len(recorded) >= 4
+    return Growth(start, recorded, state)
+
+
+@pytest.fixture(scope="module")
+def stages(growth: Growth) -> List[Stage]:
+    return growth.stages
+
+
+def own_demand(par: np.ndarray, flow: np.ndarray) -> np.ndarray:
+    """What every site asks for itself: its flow less what it passes on to its children."""
+    has_parent = par >= 0
+    passed_on = np.bincount(par[has_parent], weights=flow[has_parent], minlength=len(par))
+    return flow - passed_on
+
+
+def reaches(parent: np.ndarray) -> np.ndarray:
+    """Where each entry ends up by following ``parent`` (entries below 0 stay put)."""
+    ancestor = np.where(parent >= 0, parent, np.arange(len(parent)))
+    for _ in range(int(np.ceil(np.log2(max(len(parent), 2)))) + 1):
+        ancestor = ancestor[ancestor]
+    return ancestor
+
+
+def same_type_crossings(nodes: pd.DataFrame) -> int:
+    """Pairs of segments of one vessel type that properly cross without sharing a node."""
+    table = network.segments(nodes)
+    crossings = 0
+    for vessel_type in VESSEL_TYPES:
+        of_type = table[table["vtype"] == vessel_type]
+        if len(of_type) < 2:
+            continue
+        start = of_type[["x0", "y0"]].to_numpy()
+        along = of_type[["x1", "y1"]].to_numpy() - start
+        reach = float(of_type["length"].max()) + 1e-9
+        pairs = cKDTree(start + along / 2).query_pairs(reach, output_type="ndarray")
+        i, j = pairs[:, 0], pairs[:, 1]
+        node, parent = of_type["node"].to_numpy(), of_type["parent"].to_numpy()
+        apart = (node[i] != parent[j]) & (node[j] != parent[i]) & (parent[i] != parent[j])
+        i, j = i[apart], j[apart]
+
+        def cross(u: np.ndarray, v: np.ndarray) -> np.ndarray:
+            return u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+
+        denominator = cross(along[i], along[j])
+        skew = np.abs(denominator) > 1e-15
+        safe = np.where(skew, denominator, 1.0)
+        offset = start[j] - start[i]
+        t = cross(offset, along[j]) / safe
+        u = cross(offset, along[i]) / safe
+        inside = (t > 1e-9) & (t < 1 - 1e-9) & (u > 1e-9) & (u < 1 - 1e-9)
+        crossings += int((skew & inside).sum())
+    return crossings
+
+
+def from_disc(state: dict) -> np.ndarray:
+    """Distance of every tissue site from the centre of the optic disc, mm."""
+    return np.hypot(*(state["pts"] - state["anat"]["disc"]).T)
+
+
+def test_the_checks_notice_what_they_look_for() -> None:
+    crossed = pd.DataFrame(
+        {
+            "x": [0.0, 1.0, 0.0, 1.0],
+            "y": [0.0, 1.0, 1.0, 0.0],
+            "z": 0.0,
+            "parent": [-1, 0, -1, 2],
+            "radius": 0.02,
+            "vtype": ARTERY,
+        }
+    )
+    assert same_type_crossings(crossed) == 1
+    # an artery may cross a vein
+    assert same_type_crossings(crossed.assign(vtype=[ARTERY, ARTERY, VEIN, VEIN])) == 0
+
+    perfusing_each_other = np.array([-1, 0, 3, 2])
+    assert (reaches(perfusing_each_other)[[2, 3]] != 0).all()
+    assert (reaches(np.array([-1, 0, 1, 2])) == 0).all()
+
+    # a site that carries less than its children pass to it
+    assert own_demand(np.array([-1, 0, 0]), np.array([1.0, 2.0, 3.0]))[0] < 0
+
+
+def test_each_tree_is_a_forest_without_cycles(growth: Growth) -> None:
+    for stage in [growth.start, *growth.stages]:
+        for vessel_type in VESSEL_TYPES:
+            par, attached = stage.par[vessel_type], stage.attached[vessel_type]
+            root = stage.root[vessel_type]
+            assert attached[root] and par[root] == -1
+            assert (par[~attached] == -1).all()
+            others = attached.copy()
+            others[root] = False
+            assert (par[others] >= 0).all()
+            assert attached[par[others]].all()
+            # a cycle would keep its sites from ever reaching the root
+            assert (reaches(par)[attached] == root).all()
+
+
+def test_an_eye_starts_with_the_vessels_of_its_nerve_head(growth: Growth) -> None:
+    """Before the first step each system has its central vessel and branches on the
+    optic disc. They carry what the nerve head itself asks for, a hundredth of what
+    the grown trees will carry, and the retina has no vessel."""
+    state, start, end = growth.state, growth.start, growth.stages[-1]
+    distance, disc_radius = from_disc(state), state["anat"]["disc_radius"]
+    assert start.step == 0 and start.time_days == 0 and not start.done
+    for vessel_type in VESSEL_TYPES:
+        attached, root = start.attached[vessel_type], start.root[vessel_type]
+        assert attached.sum() > 10
+        assert (distance[attached] <= disc_radius).all()
+        flow = start.flow[vessel_type]
+        assert 0 < flow[root] < 0.02 * end.flow[vessel_type][root]
+        assert flow[root] == pytest.approx(
+            own_demand(start.par[vessel_type], flow)[attached].sum()
+        )
+        # the branches reach the rim of the disc on its nasal and on its temporal side
+        offset = state["pts"][attached, 0] - state["anat"]["disc"][0]
+        assert offset.min() < -0.5 * disc_radius and offset.max() > 0.5 * disc_radius
+    assert start.root[ARTERY] != start.root[VEIN]
+    drawn = network.segments(start.nodes)
+    assert set(drawn["vtype"]) == set(VESSEL_TYPES)
+    ends = drawn[["x1", "y1"]].to_numpy() - state["anat"]["disc"]
+    assert (np.hypot(*ends.T) <= disc_radius).all()
+
+
+@pytest.mark.parametrize("seed", [SEED, 5, 12])
+def test_the_central_vessels_surface_beside_the_cup_of_the_nerve_head(seed: int) -> None:
+    """The cup is the pit of the nerve head, temporal of its centre; the central artery
+    and vein come up side by side on its nasal wall."""
+    state = plexus.init_state(seed, COARSE_PLEXUS)
+    anatomy, sites = state["anat"], state["pts"]
+    disc, disc_radius = anatomy["disc"], anatomy["disc_radius"]
+    cup_radius = anatomy["cup_radius"]
+    assert 0.3 * disc_radius < cup_radius < 0.8 * disc_radius
+    roots = np.array(
+        [sites[state["trees"][vessel_type].root] for vessel_type in VESSEL_TYPES]
+    )
+    assert (np.hypot(*(roots - disc).T) < disc_radius).all()
+    assert np.hypot(*(roots[0] - roots[1])) < 0.5 * disc_radius
+    between = roots.mean(axis=0)
+    assert between[0] > disc[0], "the vessels surface nasal of the centre of the disc"
+    assert anatomy["eye"]["vessel_origin_nasal_rel"] > 0
+    assert anatomy["eye"]["cup_rel"] == pytest.approx(cup_radius / disc_radius)
+
+
+def test_flow_is_the_demand_of_the_perfused_sites(stages: List[Stage]) -> None:
+    for stage in stages:
+        demand = {}
+        for vessel_type in VESSEL_TYPES:
+            flow, attached = stage.flow[vessel_type], stage.attached[vessel_type]
+            demand[vessel_type] = own_demand(stage.par[vessel_type], flow)
+            assert (flow[~attached] == 0).all()
+            assert (demand[vessel_type][attached] > -1e-9).all()
+            assert flow[stage.root[vessel_type]] == pytest.approx(
+                demand[vessel_type][attached].sum()
+            )
+        both = stage.attached[ARTERY] & stage.attached[VEIN]
+        assert both.any()
+        np.testing.assert_allclose(demand[ARTERY][both], demand[VEIN][both], atol=1e-9)
+
+
+def pressures_of_development(state: dict) -> np.ndarray:
+    """The venous pressures that a step of development gives the trees as they are:
+    one more update under the resistances of :func:`plexus.step`, on a copy. This
+    reads the engine beyond its interface, as the test of its closing step has to."""
+    params, mesh, trees = state["params"], state["mesh"], state["trees"]
+    vein = copy.deepcopy(trees[VEIN])
+    resistance = plexus._avoidance(
+        trees[ARTERY].flow, mesh["nbr"], params, params["beta_share"], state["relief"]
+    ) * plexus._couple_lanes(
+        trees[ARTERY].flow, vein.flow, mesh["nbr"], params, state["couple"]
+    )
+    plexus._update(vein, mesh, resistance, params)
+    return vein.pressure
+
+
+@pytest.mark.parametrize("seed", SHARED_EDGE_SEEDS)
+def test_a_vessel_that_cannot_leave_a_shared_edge_keeps_what_it_drains(seed: int) -> None:
+    """Closing development, a venous vessel in the plexus edge of an arterial vessel
+    leaves it if it can. One that cannot stays and is counted: nothing is taken out of
+    the venous tree, and its pressures are those of the rules of development."""
+    state = plexus.run(seed, COARSE_PLEXUS)
+    assert state["shared_edges_left"] >= 1, "choose an eye in which a vessel cannot leave"
+    trees = state["trees"]
+    left = plexus.shared_sites(trees, state["params"])
+    assert len(left) == state["shared_edges_left"]
+    assert trees[VEIN].fixed[left].all() == (seed == SHARED_EDGE_SEEDS[0])
+    demand = {}
+    for vessel_type in VESSEL_TYPES:
+        tree = trees[vessel_type]
+        demand[vessel_type] = own_demand(tree.par, tree.flow)
+        assert (tree.flow[tree.attached] > 0).all()
+        assert tree.flow[tree.root] == pytest.approx(demand[vessel_type][tree.attached].sum())
+    both = trees[ARTERY].attached & trees[VEIN].attached
+    assert both.mean() > 0.9
+    np.testing.assert_allclose(demand[ARTERY][both], demand[VEIN][both], atol=1e-9)
+    drained, supplied = (trees[kind].flow[trees[kind].root] for kind in (VEIN, ARTERY))
+    assert drained == pytest.approx(supplied)
+
+    # the resistance that drove the vessels out of the shared edges is not left in the
+    # venous pressures
+    vein = trees[VEIN]
+    np.testing.assert_allclose(
+        vein.pressure[vein.attached], pressures_of_development(state)[vein.attached]
+    )
+
+    nodes = geometry.vessel_nodes(state)
+    assert nodes.attrs["stats"]["shared_edges_left"] == state["shared_edges_left"]
+    size = network.summary(nodes)
+    assert size["vein_length_mm"] == pytest.approx(size["artery_length_mm"], rel=0.1)
+    assert same_type_crossings(nodes) == 0
+
+
+def test_every_perfused_site_asks_for_its_share_the_nerve_head_too(growth: Growth) -> None:
+    """The nerve head is tissue: its sites ask as much as each other, and more for
+    their area than the retina around the disc."""
+    state, late = growth.state, growth.stages[-1]
+    distance, disc_radius = from_disc(state), state["anat"]["disc_radius"]
+    on_disc = distance < disc_radius
+    around_disc = (distance > 1.5 * disc_radius) & (distance < 3 * disc_radius)
+    for vessel_type in VESSEL_TYPES:
+        attached = late.attached[vessel_type]
+        demand = own_demand(late.par[vessel_type], late.flow[vessel_type])
+        assert (demand[attached] > 0).all()
+        assert attached[on_disc].all() and attached[around_disc].all()
+        np.testing.assert_allclose(demand[on_disc], demand[on_disc][0])
+        per_area = {
+            "disc": demand[on_disc].sum() / (np.pi * disc_radius**2),
+            "retina": demand[around_disc].sum() / (np.pi * (3**2 - 1.5**2) * disc_radius**2),
+        }
+        assert 1.5 * per_area["retina"] < per_area["disc"] < 6 * per_area["retina"]
+
+
+def test_perfused_sites_stay_perfused(growth: Growth) -> None:
+    for vessel_type in VESSEL_TYPES:
+        moments = [growth.start, *growth.stages]
+        for earlier, later in zip(moments, moments[1:]):
+            assert later.attached[vessel_type][earlier.attached[vessel_type]].all()
+        first, last = moments[0].attached[vessel_type], moments[-1].attached[vessel_type]
+        assert last.sum() > first.sum()
+        assert last.mean() > 0.9  # the whole retina is vascularized in the end
+
+
+def test_the_plexus_spreads_from_the_disc_and_reaches_the_macula_last(
+    growth: Growth,
+) -> None:
+    state = growth.state
+    sites, disc = state["pts"], state["anat"]["disc"]
+    distance = from_disc(state)
+    around_the_fovea = np.hypot(*sites.T) < 1.0
+    # tissue as far from the disc as the fovea is, on the other side of it
+    nasal = (sites[:, 0] > disc[0]) & (distance > 3.0) & (distance < 5.0)
+    assert around_the_fovea.any() and nasal.any()
+
+    reached = [stage.attached[ARTERY] | stage.attached[VEIN] for stage in growth.stages]
+    farthest = [float(distance[sites_reached].max()) for sites_reached in reached]
+    assert farthest == sorted(farthest) and farthest[-1] > 3 * farthest[0]
+
+    nasal_done = next(
+        i for i, sites_reached in enumerate(reached) if sites_reached[nasal].mean() > 0.95
+    )
+    assert not reached[nasal_done][around_the_fovea].any()
+    assert reached[-1][around_the_fovea].all()
+
+
+def test_development_ends_once_and_time_follows_the_steps(growth: Growth) -> None:
+    stages, state = growth.stages, growth.state
+    assert [stage.done for stage in stages] == [False] * (len(stages) - 1) + [True]
+    params = {**plexus.PARAMS, **COARSE_PLEXUS}
+    days_per_step = params["dt"] / params["front_speed_mm_per_day"]
+    for stage in stages:
+        assert stage.time_days == pytest.approx(stage.step * days_per_step)
+    steps = [stage.step for stage in stages]
+    assert steps == sorted(set(steps)) and steps[-1] > STEPS_BETWEEN_STAGES
+
+    assert state["done"] and state["step"] == steps[-1]
+    assert plexus.step(state) is False  # a finished eye stays as it is
+    assert state["step"] == steps[-1]
+    pd.testing.assert_frame_equal(geometry.vessel_nodes(state), stages[-1].nodes)
+    # the finished eye says in how many plexus edges a vein is left with an artery
+    assert state["shared_edges_left"] >= 0
+    assert stages[-1].nodes.attrs["stats"]["shared_edges_left"] == state["shared_edges_left"]
+    assert growth.start.nodes.attrs["stats"]["shared_edges_left"] == 0
+
+
+def test_vessel_tables_are_valid_at_every_stage(stages: List[Stage]) -> None:
+    for stage in stages:
+        nodes = stage.nodes
+        assert set(network.NODE_DTYPES) <= set(nodes.columns)
+        assert nodes.index.is_unique and len(nodes) > 0
+        assert set(nodes["vtype"]) <= set(VESSEL_TYPES)
+        assert (nodes["radius"] > 0).all()
+
+        # every node but the roots has a parent, in its own tree, that leads to a root
+        parent = nodes["parent"].to_numpy()
+        has_parent = parent >= 0
+        row_of_parent = nodes.index.get_indexer(parent[has_parent])
+        assert (row_of_parent >= 0).all()
+        vessel_type = nodes["vtype"].to_numpy()
+        assert (vessel_type[row_of_parent] == vessel_type[has_parent]).all()
+        parent_row = np.full(len(nodes), -1)
+        parent_row[has_parent] = row_of_parent
+        assert (parent[reaches(parent_row)] == -1).all()
+        for kind in set(vessel_type):
+            assert ((vessel_type == kind) & ~has_parent).sum() == 1
+
+        assert same_type_crossings(nodes) == 0
+
+
+def test_calibers_follow_the_flow_and_grow_towards_the_disc(stages: List[Stage]) -> None:
+    for stage in stages:
+        nodes = stage.nodes
+        parent = nodes["parent"].to_numpy()
+        has_parent = parent >= 0
+        row_of_parent = nodes.index.get_indexer(parent[has_parent])
+        radius, flow = nodes["radius"].to_numpy(), nodes["flow"].to_numpy()
+        assert (radius[has_parent] <= radius[row_of_parent] * (1 + 1e-9)).all()
+        # what flows into a node is at least what leaves it through its children
+        passed_on = np.bincount(row_of_parent, weights=flow[has_parent], minlength=len(nodes))
+        assert (flow >= passed_on - 1e-9).all()
+
+        for kind in VESSEL_TYPES:
+            of_kind = nodes[nodes["vtype"] == kind]
+            # one caliber for one flow, and more flow never means a thinner vessel
+            by_flow = of_kind.sort_values(["flow", "radius"])
+            assert (np.diff(by_flow["radius"]) >= 0).all()
+            # a node at a tissue site carries the flow of its tree there, less what
+            # leaves through side branches whose feet lie upstream of the site
+            at_site = of_kind[of_kind["site"] >= 0]
+            assert at_site["site"].is_unique
+            of_tree = stage.flow[kind][at_site["site"].to_numpy()]
+            carried = at_site["flow"].to_numpy()
+            assert (carried <= of_tree + 1e-9).all()
+            assert (np.abs(carried - of_tree) < 1e-9).mean() > 0.5
+            root = at_site[at_site["parent"] < 0]
+            assert root["site"].tolist() == [stage.root[kind]]
+            assert root["flow"].iloc[0] == pytest.approx(stage.flow[kind][stage.root[kind]])
+            assert root["radius"].iloc[0] == of_kind["radius"].max()
+
+
+@pytest.mark.parametrize("seed", [SEED, 5])
+def test_a_vessel_table_can_be_had_at_any_step_from_the_start(seed: int) -> None:
+    """From the eye that has the vessels of its nerve head and nothing else."""
+    state = plexus.init_state(seed, COARSE_PLEXUS)
+    segments = []
+    for step in range(13):
+        if step:
+            plexus.step(state)
+        nodes = geometry.vessel_nodes(state)
+        assert set(network.NODE_DTYPES) <= set(nodes.columns)
+        assert set(nodes["vtype"]) <= set(VESSEL_TYPES)
+        # the root of each system is a row of the table, whether or not a vessel leaves it
+        without_parent = nodes[nodes["parent"] < 0]
+        assert sorted(zip(without_parent["vtype"], without_parent["site"])) == [
+            (vessel_type, state["trees"][vessel_type].root) for vessel_type in VESSEL_TYPES
+        ]
+        assert same_type_crossings(nodes) == 0
+        segments.append(len(network.segments(nodes)))
+    assert 0 < segments[0] < segments[-1]
+
+
+def test_a_tree_that_is_its_root_alone_is_drawn_as_its_root() -> None:
+    """With no channel at vessel level there is nothing to draw but the two roots."""
+    state = plexus.init_state(SEED, COARSE_PLEXUS)
+    out_of_reach = 1e9  # mm^2 of tissue
+    for step in range(4):
+        if step:
+            plexus.step(state)
+        nodes = geometry.vessel_nodes(state, {"q_min": out_of_reach})
+        assert sorted(nodes["vtype"]) == list(VESSEL_TYPES)
+        assert (nodes["parent"] == -1).all() and (nodes["radius"] > 0).all()
+        assert sorted(nodes["site"]) == sorted(
+            state["trees"][vessel_type].root for vessel_type in VESSEL_TYPES
+        )
+
+
+def test_drawing_the_vessels_leaves_the_growth_state_as_it_is() -> None:
+    """An eye that is drawn on the way develops as one that is not."""
+    drawn, undrawn = (plexus.init_state(SEED, COARSE_PLEXUS) for _ in range(2))
+    for step in range(1, 21):
+        plexus.step(drawn)
+        plexus.step(undrawn)
+        if step == 12:
+            before = record(drawn)
+            pd.testing.assert_frame_equal(geometry.vessel_nodes(drawn), before.nodes)
+            after = record(drawn)
+            for vessel_type in VESSEL_TYPES:
+                np.testing.assert_array_equal(after.par[vessel_type], before.par[vessel_type])
+                np.testing.assert_array_equal(
+                    after.flow[vessel_type], before.flow[vessel_type]
+                )
+    for vessel_type in VESSEL_TYPES:
+        np.testing.assert_array_equal(
+            drawn["trees"][vessel_type].par, undrawn["trees"][vessel_type].par
+        )
+        np.testing.assert_array_equal(
+            drawn["trees"][vessel_type].flow, undrawn["trees"][vessel_type].flow
+        )
+
+
+def test_vessels_grow_into_two_trees(growth: Growth) -> None:
+    final = growth.stages[-1].nodes
+    assert set(final["vtype"]) == set(VESSEL_TYPES)
+    assert len(final) > len(growth.stages[0].nodes) > len(growth.start.nodes)
+    size = network.summary(final)
+    assert size["roots"] == len(VESSEL_TYPES)
+    assert size["branch_points"] > 100 and size["terminals"] > size["branch_points"]
+    assert size["artery_length_mm"] > 100 and size["vein_length_mm"] > 100
+
+
+def test_a_seed_is_an_eye(growth: Growth) -> None:
+    final = growth.stages[-1].nodes
+    again = network.generate(SEED, COARSE_PLEXUS)
+    pd.testing.assert_frame_equal(again, final)
+    assert again.attrs["anat"] == final.attrs["anat"]
+
+    other = network.generate(SEED + 1, COARSE_PLEXUS)
+    this_eye, other_eye = again.attrs["anat"], other.attrs["anat"]
+    assert other_eye["disc"] != this_eye["disc"]
+    for landmark in ("disc_radius", "cup_radius"):
+        assert other_eye[landmark] != this_eye[landmark]
+    assert set(other_eye["eye"]) == set(this_eye["eye"])
+    for trait in ("caliber", "vein_to_artery", "faz_radius", "couple_reach"):
+        assert other_eye["eye"][trait] != this_eye["eye"][trait], trait
+    assert len(other) != len(again) or not np.allclose(other["x"], again["x"])
+
+
+def test_the_landmarks_and_traits_of_the_eye_travel_with_its_vessels(growth: Growth) -> None:
+    anatomy = growth.state["anat"]
+    for stage in (growth.start, growth.stages[0], growth.stages[-1]):
+        carried = stage.nodes.attrs["anat"]
+        assert carried["disc"] == list(anatomy["disc"])
+        assert carried["fovea"] == list(anatomy["fovea"])
+        assert carried["disc_radius"] == anatomy["disc_radius"]
+        assert carried["cup_radius"] == anatomy["cup_radius"]
+        assert carried["eye"] == anatomy["eye"]
+        assert all(type(value) is float for value in carried["eye"].values())
+    # traits are factors about 1 and lengths in mm, not freaks
+    eye = anatomy["eye"]
+    assert 0.8 < eye["caliber"] < 1.25 and 0.85 < eye["vein_to_artery"] < 1.18
+    assert 0.2 < eye["faz_radius"] < 0.7
+
+
+def test_the_calibers_of_an_eye_carry_its_traits(growth: Growth) -> None:
+    """Every vessel of an eye is wider or narrower by its caliber trait, every vein
+    by its vein-to-artery trait besides; the same two factors can be set for all eyes.
+    How much the two traits differ between eyes changes nothing else about an eye."""
+    state = growth.state
+    eye = state["anat"]["eye"]
+    average_eye = {**geometry.GEOMETRY_PARAMS, "eye_caliber": 1.0, "eye_vein_to_artery": 1.0}
+
+    def factors(nodes: pd.DataFrame) -> Dict[int, float]:
+        """Lumen diameters over those of the average eye at the same flows, per type."""
+        found = {}
+        for vessel_type in VESSEL_TYPES:
+            of_type = nodes[nodes["vtype"] == vessel_type]
+            average = geometry.diameter_um(of_type["flow"], vessel_type, average_eye)
+            ratio = 2000 * of_type["radius"] / average
+            np.testing.assert_allclose(ratio, ratio.iloc[0])
+            found[vessel_type] = float(ratio.iloc[0])
+        return found
+
+    of_this_eye = factors(growth.stages[-1].nodes)
+    assert of_this_eye[ARTERY] == pytest.approx(eye["caliber"])
+    assert of_this_eye[VEIN] == pytest.approx(eye["caliber"] * eye["vein_to_artery"])
+    assert eye["caliber"] != 1 and eye["vein_to_artery"] != 1
+
+    set_for_all = factors(
+        geometry.vessel_nodes(state, {"eye_caliber": 1.1, "eye_vein_to_artery": 0.9})
+    )
+    assert set_for_all[ARTERY] == pytest.approx(1.1 * of_this_eye[ARTERY])
+    assert set_for_all[VEIN] == pytest.approx(1.1 * 0.9 * of_this_eye[VEIN])
+
+    # the same variates are drawn whatever the spread of a trait: half the spread of the
+    # caliber trait is the square root of the factor, in the same eye
+    other_spreads = {
+        **COARSE_PLEXUS,
+        "eye_caliber_sd": 0.5 * plexus.PARAMS["eye_caliber_sd"],
+        "eye_vein_to_artery_sd": 0.0,
+    }
+    same_eye = plexus.init_state(SEED, other_spreads)
+    traits = dict(same_eye["anat"]["eye"])
+    assert traits.pop("caliber") == pytest.approx(eye["caliber"] ** 0.5)
+    assert traits.pop("vein_to_artery") == 1.0
+    assert traits == {name: eye[name] for name in traits}
+    assert np.array_equal(same_eye["pts"], state["pts"])
+
+
+def test_the_breathing_of_couples_is_fixed_in_the_tissue_of_an_eye() -> None:
+    """The gap between an artery and a vein that run side by side opens and closes
+    along their way with a noise that belongs to the eye: the same whenever the eye is
+    drawn and at every step of its development, another in another eye, and without a
+    say in which vessels there are or how wide they are."""
+    state = plexus.init_state(SEED, COARSE_PLEXUS)
+    key = geometry._eye_key(state)
+    for _ in range(40):
+        plexus.step(state)
+    assert geometry._eye_key(state) == key
+    assert geometry._eye_key(plexus.init_state(SEED + 1, COARSE_PLEXUS)) != key
+
+    breathing = geometry.vessel_nodes(state)
+    pd.testing.assert_frame_equal(geometry.vessel_nodes(state), breathing)
+    still = geometry.vessel_nodes(state, {"couple_breath": 0.0})
+    assert breathing.attrs["stats"]["couples_side_by_side"] > 0
+    for column in ("parent", "vtype", "site", "radius", "flow"):
+        np.testing.assert_array_equal(still[column], breathing[column])
+    moved = np.hypot(breathing["x"] - still["x"], breathing["y"] - still["y"])
+    assert 0.005 < moved.max() < 0.3 and (moved > 1e-6).mean() < 0.5
+    assert same_type_crossings(breathing) == same_type_crossings(still) == 0
+
+
+def test_parameters_that_the_engine_does_not_have_are_refused() -> None:
+    """A misspelt name would otherwise grow and draw the eye of the defaults."""
+    with pytest.raises(ValueError, match=r"growth engine.*\['h_macular'\]"):
+        plexus.init_state(SEED, {**COARSE_PLEXUS, "h_macular": 0.3})
+    state = plexus.init_state(SEED, COARSE_PLEXUS)
+    with pytest.raises(ValueError, match=r"vessel geometry.*\['q_minimum', 'twigs'\]"):
+        geometry.vessel_nodes(state, {"twigs": (0.485, 23.5), "q_minimum": 0.1, "q_min": 0.1})
+    assert plexus.parameters() == plexus.PARAMS and plexus.parameters() is not plexus.PARAMS
+    assert geometry.parameters({"q_min": 0.1}) == {**geometry.GEOMETRY_PARAMS, "q_min": 0.1}
+
+
+def test_a_list_of_another_length_than_its_default_is_refused() -> None:
+    """A pair given as one value would be stretched or misread without a word: the disc
+    of ``disc=(4.7,)`` lay four millimetres above the fovea."""
+    with pytest.raises(ValueError, match="'disc' of the growth engine takes 2 values"):
+        plexus.init_state(SEED, {**COARSE_PLEXUS, "disc": (4.7,)})
+    with pytest.raises(ValueError, match="'faz_oval' of the growth engine takes 2 values"):
+        plexus.parameters({"faz_oval": [0.1]})
+    with pytest.raises(ValueError, match="'nasal_fall' of the growth engine takes 3 values"):
+        plexus.parameters({"nasal_fall": 2.2})
+    state = plexus.init_state(SEED, COARSE_PLEXUS)
+    with pytest.raises(ValueError, match="'twig' of the vessel geometry takes 2 values"):
+        geometry.vessel_nodes(state, {"twig": (0.485,)})
+    with pytest.raises(ValueError, match="'fork_from' of the vessel geometry takes 2"):
+        geometry.parameters({"fork_from": [0.45]})
+    assert plexus.parameters({"disc": np.array([4.5, 0.4])})["disc"].tolist() == [4.5, 0.4]
+
+    # the lists whose length is free are lists all the same
+    for module, defaults in ((plexus, plexus.PARAMS), (geometry, geometry.GEOMETRY_PARAMS)):
+        assert module.ANY_LENGTH
+        for name in module.ANY_LENGTH:
+            assert isinstance(defaults[name], tuple)
+            longer = (*defaults[name], defaults[name][0])
+            assert module.parameters({name: longer})[name] == longer
+            assert module.parameters({name: defaults[name][:1]})[name] == defaults[name][:1]
+            with pytest.raises(ValueError, match=f"{name!r}.*takes a list of values"):
+                module.parameters({name: defaults[name][0]})
+    # the look-ahead sweeps may have no level; the noise of the couples needs a length
+    assert plexus.parameters({"carry_levels": ()})["carry_levels"] == ()
+    for nothing in ((), []):
+        with pytest.raises(ValueError, match="'couple_waves'.*takes one value or more"):
+            geometry.parameters({"couple_waves": nothing})
+    with pytest.raises(ValueError, match="'couple_waves'.*takes one value or more"):
+        geometry.vessel_nodes(state, {"couple_waves": ()})
+
+
+def test_lists_given_as_arrays_grow_and_draw_the_same_eye() -> None:
+    """A list of the engine may come as an array, the look-ahead levels too, of which
+    the engine asks whether there are any."""
+
+    def as_arrays(defaults: dict) -> dict:
+        return {
+            name: np.array(value)
+            for name, value in defaults.items()
+            if isinstance(value, tuple)
+        }
+
+    from_tuples = plexus.init_state(SEED, COARSE_PLEXUS)
+    from_arrays = plexus.init_state(SEED, {**as_arrays(plexus.PARAMS), **COARSE_PLEXUS})
+    assert isinstance(from_arrays["params"]["carry_levels"], np.ndarray)
+    for _ in range(2 * len(plexus.PARAMS["carry_levels"])):
+        assert plexus.step(from_tuples) and plexus.step(from_arrays)
+    for vessel_type in VESSEL_TYPES:
+        first, second = from_tuples["trees"][vessel_type], from_arrays["trees"][vessel_type]
+        np.testing.assert_array_equal(second.par, first.par)
+        np.testing.assert_array_equal(second.flow, first.flow)
+    pd.testing.assert_frame_equal(
+        geometry.vessel_nodes(from_arrays, as_arrays(geometry.GEOMETRY_PARAMS)),
+        geometry.vessel_nodes(from_tuples),
+    )
+
+
+def test_a_seed_is_a_whole_number_from_zero_up() -> None:
+    with pytest.raises(ValueError, match="seed of an eye.*-3"):
+        plexus.init_state(-3, COARSE_PLEXUS)
+    assert len(plexus.init_state(0, COARSE_PLEXUS)["pts"]) > 0
+
+
+def test_vessels_of_one_system_never_cross_at_the_default_resolution(
+    default_eye: pd.DataFrame,
+) -> None:
+    assert len(default_eye) > 10_000
+    assert same_type_crossings(default_eye) == 0
+    # the same check finds the crossings that the two systems have with each other
+    as_one_system = default_eye.assign(vtype=ARTERY)
+    assert same_type_crossings(as_one_system) > 10
+
+
+def test_the_engine_needs_no_simulation_framework() -> None:
+    """Eyes can be generated without Vivarium, which also changes numpy's error handling."""
+    script = (
+        "import sys, numpy;"
+        "from vivarium_eye_vessels.retina import geometry, network, plexus;"
+        "assert 'vivarium' not in sys.modules, 'the engine imported vivarium';"
+        "assert numpy.geterr()['under'] == 'ignore'"
+    )
+    subprocess.run([sys.executable, "-c", script], check=True)
+
+
+def test_an_eye_does_not_depend_on_how_numpy_reports_errors() -> None:
+    """Vivarium makes numpy raise where it would otherwise carry on with an infinity
+    or a zero. The engine means the latter, and says so wherever it computes."""
+    ordinary = plexus.init_state(SEED, COARSE_PLEXUS)
+    with np.errstate(all="raise"):
+        strict = plexus.init_state(SEED, COARSE_PLEXUS)
+    for _ in range(25):
+        plexus.step(ordinary)
+        with np.errstate(all="raise"):
+            plexus.step(strict)
+    with np.errstate(all="raise"):
+        drawn = geometry.vessel_nodes(strict)
+    pd.testing.assert_frame_equal(drawn, geometry.vessel_nodes(ordinary))

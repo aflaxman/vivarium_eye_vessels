@@ -1,0 +1,19 @@
+
+**OCTA-500 3 mm, large vessels (Dice, ten validation eyes; floor 0.010):**
+
+| | seed 0 | seed 1 | seed 2 | mean | minus U: mean (SD; the three) | by the addendum's rule |
+|---|---|---|---|---|---|---|
+| U, reading 1 | 0.8663 | 0.8664 | 0.8697 | 0.8675 | | |
+| **NULL (U's trees, another bed), reading 1** | 0.8714 | 0.8715 | 0.8719 | 0.8716 | **+0.0041** (0.0017; +0.0051, +0.0051, +0.0021) | nothing |
+| S, reading 1 | 0.8754 | 0.8775 | 0.8768 | 0.8766 | +0.0091 (0.0020) | nothing |
+| B\*, reading 1 | 0.8753 | 0.8769 | 0.8752 | 0.8758 | +0.0083 (0.0026) | nothing |
+| existing set (unchanged trees, other eyes), reading 1 | 0.8737 | 0.8764 | | 0.8750 | (+0.0076) | |
+| U, reading 2 | 0.8712 | 0.8680 | 0.8713 | 0.8701 | | |
+| **NULL, reading 2** | 0.8730 | 0.8739 | 0.8739 | 0.8736 | **+0.0034** (0.0022; +0.0018, +0.0059, +0.0026) | nothing |
+| S, reading 2 | 0.8750 | 0.8769 | 0.8768 | 0.8762 | +0.0061 (0.0026) | nothing |
+| B\*, reading 2 | 0.8764 | 0.8770 | 0.8760 | 0.8765 | +0.0063 (0.0024) | nothing |
+| existing set, reading 2 | 0.8737 | 0.8764 | | 0.8750 | (+0.0049) | |
+
+**The null pair reads nothing, and it is case (b) of my rule**: its mean is under half the floor in both readings and no single difference reaches the floor. So here another draw of the bed does not give all that the changed trees gave. It gives about half: the null is above U in every seed (28 of 30 cells of image and seed in reading 1), by 0.3 to 0.4 of a point, and S and B\* are above the null in every seed by another 0.3 to 0.5 of a point (S minus NULL +0.0050 and +0.0027; B\* minus NULL +0.0042 and +0.0029; nothing by the rule). That remainder is no larger than what sets of the SAME trees differ by: U and the null 0.4 of a point, the null and the existing set 0.3, U and the existing set 0.76. Three sets of unchanged trees stand at 0.8675, 0.8716 and 0.8750, the two of changed trees at 0.8766 and 0.8758. A reading of trees cannot be made of that, and the floor reads nothing in any case.
+
+**What the null pair says, in one place.** On ROSE-1 deep the experiment's one "better" is given by another draw of the capillary bed on unchanged trees: it is no evidence for the trees. On OCTA-500 half of the steady edge of S and B\* is U's draw and the other half is of the size by which sets of the same trees differ. On both tests the builder's U set is a low draw of the unchanged engine. It is ONE draw of a null: it shows that a re-draw of the bed moves these scores by as much as the experiment's differences; it does not give the scatter between draws, and it cannot show that the trees have NO effect.

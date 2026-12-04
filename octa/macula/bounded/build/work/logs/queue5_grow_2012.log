@@ -1,0 +1,6 @@
+2012 U: 231 steps, 60820 nodes, development 6.09 s, closing 0.0 s, geometry 0.79 s, shared left 0
+2012 S: 231 steps, 60286 nodes, development 6.09 s, closing 1.0 s, geometry 0.7 s, shared left 0, moved in round 1: 834, last round with a move: 18
+2012 S0: 231 steps, 60249 nodes, development 6.09 s, closing 1.13 s, geometry 0.88 s, shared left 0, moved in round 1: 637, last round with a move: 19
+2012 Bm: 231 steps, 60696 nodes, development 6.09 s, closing 2.01 s, geometry 1.0 s, shared left 0, moved in round 1: 245, last round with a move: 8, taken back: 1013
+2012 B0: 231 steps, 60711 nodes, development 6.09 s, closing 2.08 s, geometry 0.69 s, shared left 0, moved in round 1: 162, last round with a move: 12, taken back: 832
+2012 Bs: 231 steps, 60360 nodes, development 6.09 s, closing 2.42 s, geometry 0.77 s, shared left 0, moved in round 1: 511, last round with a move: 24, taken back: 14318

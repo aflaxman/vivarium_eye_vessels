@@ -1,0 +1,4740 @@
+{
+ "6001_disc3shift": {
+  "seed": 6001,
+  "centre": [
+   4.579850336481855,
+   0.6168442525091866
+  ],
+  "side": 3.0,
+  "asked_mm": 464.07,
+  "made_over_asked": 0.906,
+  "capillaries_traced": 3109,
+  "parts": 3293,
+  "without_any_length": 227,
+  "joins": 5139,
+  "links": 6196,
+  "link_points": 9313,
+  "link_points_every_edge_behind_a_lumen": 1059,
+  "link_points_no_edge_in_reach": 462,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.13477513061130486,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 55.03397896367423,
+   "taken_out_mm": 22.373806736045122,
+   "share_taken_out": 0.4065453226780712,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 15,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 6,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 6,
+   "ties": 27
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.82,
+  "processor_seconds_of_the_bed": 3.58
+ },
+ "6001_disc45": {
+  "seed": 6001,
+  "centre": [
+   4.379850336481855,
+   0.5168442525091866
+  ],
+  "side": 4.5,
+  "asked_mm": 853.69,
+  "made_over_asked": 0.929,
+  "capillaries_traced": 4106,
+  "parts": 4499,
+  "without_any_length": 304,
+  "joins": 6751,
+  "links": 8652,
+  "link_points": 12587,
+  "link_points_every_edge_behind_a_lumen": 1336,
+  "link_points_no_edge_in_reach": 469,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10724322558211799,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 55.03397896367423,
+   "taken_out_mm": 22.373806736045122,
+   "share_taken_out": 0.4065453226780712,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 15,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 6,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 6,
+   "ties": 27
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.56,
+  "processor_seconds_of_the_bed": 4.43
+ },
+ "6001_disc45_halo0.6": {
+  "seed": 6001,
+  "centre": [
+   4.379850336481855,
+   0.5168442525091866
+  ],
+  "side": 4.5,
+  "asked_mm": 853.69,
+  "made_over_asked": 0.929,
+  "capillaries_traced": 3624,
+  "parts": 3903,
+  "without_any_length": 266,
+  "joins": 5999,
+  "links": 7458,
+  "link_points": 10979,
+  "link_points_every_edge_behind_a_lumen": 1187,
+  "link_points_no_edge_in_reach": 468,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10724322558211799,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 55.03397896367423,
+   "taken_out_mm": 22.373806736045122,
+   "share_taken_out": 0.4065453226780712,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 15,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 6,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 6,
+   "ties": 27
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.29,
+  "processor_seconds_of_the_bed": 4.21
+ },
+ "6001_disc45_halo1.5": {
+  "seed": 6001,
+  "centre": [
+   4.379850336481855,
+   0.5168442525091866
+  ],
+  "side": 4.5,
+  "asked_mm": 853.69,
+  "made_over_asked": 0.929,
+  "capillaries_traced": 4679,
+  "parts": 5199,
+  "without_any_length": 328,
+  "joins": 7796,
+  "links": 10078,
+  "link_points": 14532,
+  "link_points_every_edge_behind_a_lumen": 1543,
+  "link_points_no_edge_in_reach": 506,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10724322558211799,
+  "widest_branch_taken_out_mm": 0.4799999947326061,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 55.03397896367423,
+   "taken_out_mm": 22.373806736045122,
+   "share_taken_out": 0.4065453226780712,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 15,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 6,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 6,
+   "ties": 27
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 6.74,
+  "processor_seconds_of_the_bed": 5.07
+ },
+ "6001_fovea3": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 1958,
+  "parts": 2581,
+  "without_any_length": 114,
+  "joins": 3182,
+  "links": 4937,
+  "link_points": 6813,
+  "link_points_every_edge_behind_a_lumen": 644,
+  "link_points_no_edge_in_reach": 140,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 34,
+   "mm": 0.3201760094846861
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 6.16,
+  "processor_seconds_of_the_bed": 2.41
+ },
+ "6001_fovea3_h4242": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 1958,
+  "parts": 2581,
+  "without_any_length": 114,
+  "joins": 3182,
+  "links": 4937,
+  "link_points": 6813,
+  "link_points_every_edge_behind_a_lumen": 644,
+  "link_points_no_edge_in_reach": 140,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 34,
+   "mm": 0.3201760094846861
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.58,
+  "processor_seconds_of_the_bed": 2.29
+ },
+ "6001_fovea3_halo0.2": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 1007,
+  "parts": 1500,
+  "without_any_length": 27,
+  "joins": 1685,
+  "links": 2752,
+  "link_points": 3870,
+  "link_points_every_edge_behind_a_lumen": 410,
+  "link_points_no_edge_in_reach": 100,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.31716889425432854,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.23,
+  "processor_seconds_of_the_bed": 1.2
+ },
+ "6001_fovea3_halo0.4": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 1211,
+  "parts": 1723,
+  "without_any_length": 70,
+  "joins": 1958,
+  "links": 3227,
+  "link_points": 4463,
+  "link_points_every_edge_behind_a_lumen": 442,
+  "link_points_no_edge_in_reach": 99,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.4563249063635792,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.41,
+  "processor_seconds_of_the_bed": 1.41
+ },
+ "6001_fovea3_halo0.6": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 1460,
+  "parts": 2020,
+  "without_any_length": 88,
+  "joins": 2345,
+  "links": 3784,
+  "link_points": 5275,
+  "link_points_every_edge_behind_a_lumen": 513,
+  "link_points_no_edge_in_reach": 115,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.42688755633916486,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 46,
+   "mm": 0.4423169786742526
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.66,
+  "processor_seconds_of_the_bed": 1.79
+ },
+ "6001_fovea3_halo0.8": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 1713,
+  "parts": 2323,
+  "without_any_length": 99,
+  "joins": 2789,
+  "links": 4400,
+  "link_points": 6105,
+  "link_points_every_edge_behind_a_lumen": 603,
+  "link_points_no_edge_in_reach": 111,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.3883202487193975,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.44,
+  "processor_seconds_of_the_bed": 2.06
+ },
+ "6001_fovea3_halo1.5": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 184.88,
+  "made_over_asked": 0.909,
+  "capillaries_traced": 2692,
+  "parts": 3395,
+  "without_any_length": 176,
+  "joins": 4367,
+  "links": 6409,
+  "link_points": 9066,
+  "link_points_every_edge_behind_a_lumen": 902,
+  "link_points_no_edge_in_reach": 249,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09343518325326998,
+  "widest_branch_taken_out_mm": 0.4797976006163963,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.07097403768609466,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 9.372703715502077,
+   "taken_out_mm": 4.588068825715027,
+   "share_taken_out": 0.4895139081508087,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 17,
+   "bare_tips_arterial": 0,
+   "tips_left_bare_arterial": 0,
+   "bare_tips_venous": 0,
+   "tips_left_bare_venous": 0,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 2,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 7,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 2
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.25,
+  "processor_seconds_of_the_bed": 3.19
+ },
+ "6001_fovea6": {
+  "seed": 6001,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 809.78,
+  "made_over_asked": 0.912,
+  "capillaries_traced": 4100,
+  "parts": 5012,
+  "without_any_length": 258,
+  "joins": 6879,
+  "links": 9636,
+  "link_points": 13611,
+  "link_points_every_edge_behind_a_lumen": 1343,
+  "link_points_no_edge_in_reach": 414,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08970538718367789,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.0390515072485969,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 39.07156233371762,
+   "taken_out_mm": 17.65516680366381,
+   "share_taken_out": 0.4518674388515024,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 3,
+   "bare_tips_arterial": 15,
+   "tips_left_bare_arterial": 11,
+   "bare_tips_venous": 11,
+   "tips_left_bare_venous": 10,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 25
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 13.7,
+  "processor_seconds_of_the_bed": 5.66
+ },
+ "6001_headcut3": {
+  "seed": 6001,
+  "centre": [
+   1.979850336481855,
+   0.5168442525091866
+  ],
+  "side": 3.0,
+  "asked_mm": 358.8,
+  "made_over_asked": 0.94,
+  "capillaries_traced": 2872,
+  "parts": 3328,
+  "without_any_length": 202,
+  "joins": 4686,
+  "links": 6082,
+  "link_points": 9113,
+  "link_points_every_edge_behind_a_lumen": 922,
+  "link_points_no_edge_in_reach": 527,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10226220951898747,
+  "widest_branch_taken_out_mm": 0.47490101040111943,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 53.65729600546525,
+   "taken_out_mm": 27.471285511520392,
+   "share_taken_out": 0.5119767032002938,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 20,
+   "tips_left_bare_arterial": 16,
+   "bare_tips_venous": 17,
+   "tips_left_bare_venous": 13,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 21,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 5,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 29
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.51,
+  "processor_seconds_of_the_bed": 3.3
+ },
+ "6001_m4": {
+  "seed": 6001,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 415.38,
+  "made_over_asked": 0.953,
+  "capillaries_traced": 3011,
+  "parts": 3716,
+  "without_any_length": 203,
+  "joins": 4922,
+  "links": 6974,
+  "link_points": 10019,
+  "link_points_every_edge_behind_a_lumen": 1009,
+  "link_points_no_edge_in_reach": 375,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08415521059249177,
+  "widest_branch_taken_out_mm": 0.48427537786785585,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.114770501643234,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 26.141002338748773,
+   "taken_out_mm": 14.903225001668222,
+   "share_taken_out": 0.5701091644667806,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 10,
+   "bare_tips_arterial": 6,
+   "tips_left_bare_arterial": 4,
+   "bare_tips_venous": 6,
+   "tips_left_bare_venous": 5,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 12,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 4,
+   "ties": 15
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 8.17,
+  "processor_seconds_of_the_bed": 3.88
+ },
+ "6001_nasal3": {
+  "seed": 6001,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 306.78,
+  "made_over_asked": 0.969,
+  "capillaries_traced": 2695,
+  "parts": 3226,
+  "without_any_length": 192,
+  "joins": 4418,
+  "links": 5955,
+  "link_points": 8765,
+  "link_points_every_edge_behind_a_lumen": 899,
+  "link_points_no_edge_in_reach": 399,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08311911411671073,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 43,
+   "mm": 0.4244134943604464
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 37.227454012915494,
+   "taken_out_mm": 18.38269694332742,
+   "share_taken_out": 0.4937940944591544,
+   "left_standing_on_no_way_mm": 0.4244134943604464
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 4,
+   "bare_tips_arterial": 14,
+   "tips_left_bare_arterial": 9,
+   "bare_tips_venous": 11,
+   "tips_left_bare_venous": 10,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 19,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 25
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.43,
+  "processor_seconds_of_the_bed": 3.31
+ },
+ "6001_nasal3_halo0.4": {
+  "seed": 6001,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 306.78,
+  "made_over_asked": 0.969,
+  "capillaries_traced": 1739,
+  "parts": 2158,
+  "without_any_length": 102,
+  "joins": 2923,
+  "links": 3891,
+  "link_points": 5838,
+  "link_points_every_edge_behind_a_lumen": 606,
+  "link_points_no_edge_in_reach": 294,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08311911411671073,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.070487013236741,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 22.15303630949699,
+   "taken_out_mm": 11.659731476202394,
+   "share_taken_out": 0.5263265636956446,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 13,
+   "bare_tips_arterial": 3,
+   "tips_left_bare_arterial": 3,
+   "bare_tips_venous": 4,
+   "tips_left_bare_venous": 3,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 10,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 11
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.56,
+  "processor_seconds_of_the_bed": 1.98
+ },
+ "6001_nasal3_halo0.6": {
+  "seed": 6001,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 306.78,
+  "made_over_asked": 0.969,
+  "capillaries_traced": 2041,
+  "parts": 2472,
+  "without_any_length": 143,
+  "joins": 3403,
+  "links": 4522,
+  "link_points": 6707,
+  "link_points_every_edge_behind_a_lumen": 698,
+  "link_points_no_edge_in_reach": 314,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08311911411671073,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 27.660588003490666,
+   "taken_out_mm": 13.162884432443533,
+   "share_taken_out": 0.4758714612568043,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 10,
+   "bare_tips_arterial": 6,
+   "tips_left_bare_arterial": 4,
+   "bare_tips_venous": 9,
+   "tips_left_bare_venous": 8,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 11,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 5,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 14
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.31,
+  "processor_seconds_of_the_bed": 2.38
+ },
+ "6001_nasal3_halo0.8": {
+  "seed": 6001,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 306.78,
+  "made_over_asked": 0.969,
+  "capillaries_traced": 2367,
+  "parts": 2856,
+  "without_any_length": 163,
+  "joins": 3928,
+  "links": 5254,
+  "link_points": 7755,
+  "link_points_every_edge_behind_a_lumen": 783,
+  "link_points_no_edge_in_reach": 383,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08311911411671073,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8347040990187151,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 30.751301225870577,
+   "taken_out_mm": 14.911980367439032,
+   "share_taken_out": 0.48492193087731267,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 7,
+   "bare_tips_arterial": 11,
+   "tips_left_bare_arterial": 7,
+   "bare_tips_venous": 11,
+   "tips_left_bare_venous": 8,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 15,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 4,
+   "ties": 22
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.58,
+  "processor_seconds_of_the_bed": 2.97
+ },
+ "6001_nasal3_halo1.5": {
+  "seed": 6001,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 306.78,
+  "made_over_asked": 0.969,
+  "capillaries_traced": 3534,
+  "parts": 4187,
+  "without_any_length": 254,
+  "joins": 5740,
+  "links": 7833,
+  "link_points": 11394,
+  "link_points_every_edge_behind_a_lumen": 1152,
+  "link_points_no_edge_in_reach": 542,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08311911411671073,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 2.622223598333499,
+  "left_standing_in_the_built_box": {
+   "pieces": 55,
+   "mm": 0.5429577700521137
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 53.26507178950192,
+   "taken_out_mm": 26.732793108770284,
+   "share_taken_out": 0.5018822318388217,
+   "left_standing_on_no_way_mm": 0.5429577700521137
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 20,
+   "tips_left_bare_arterial": 16,
+   "bare_tips_venous": 17,
+   "tips_left_bare_venous": 13,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 21,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 5,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 29
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 5.01,
+  "processor_seconds_of_the_bed": 4.71
+ },
+ "6001_odd3": {
+  "seed": 6001,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 197.87,
+  "made_over_asked": 0.92,
+  "capillaries_traced": 2029,
+  "parts": 2651,
+  "without_any_length": 130,
+  "joins": 3254,
+  "links": 5032,
+  "link_points": 6999,
+  "link_points_every_edge_behind_a_lumen": 699,
+  "link_points_no_edge_in_reach": 134,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09374740025300525,
+  "widest_branch_taken_out_mm": 0.47425463944328394,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.12000000000000026,
+   "taken_out_mm": 0.12000000000000026,
+   "share_taken_out": 1.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.19,
+  "processor_seconds_of_the_bed": 2.15
+ },
+ "6002_disc45": {
+  "seed": 6002,
+  "centre": [
+   4.583872236645949,
+   0.6728996794113589
+  ],
+  "side": 4.5,
+  "asked_mm": 866.88,
+  "made_over_asked": 0.94,
+  "capillaries_traced": 4340,
+  "parts": 4719,
+  "without_any_length": 281,
+  "joins": 7315,
+  "links": 8393,
+  "link_points": 13356,
+  "link_points_every_edge_behind_a_lumen": 1541,
+  "link_points_no_edge_in_reach": 727,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1258114618936288,
+  "widest_branch_taken_out_mm": 0.48089037046997,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.8701666263158427,
+  "left_standing_in_the_built_box": {
+   "pieces": 29,
+   "mm": 0.2764750453520325
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 29,
+   "mm": 0.2764750453520325,
+   "where": [
+    [
+     4.131,
+     1.25
+    ],
+    [
+     4.112,
+     1.273
+    ],
+    [
+     4.092,
+     1.296
+    ],
+    [
+     4.172,
+     1.261
+    ],
+    [
+     4.154,
+     1.285
+    ],
+    [
+     4.136,
+     1.309
+    ],
+    [
+     4.092,
+     1.303
+    ],
+    [
+     4.111,
+     1.32
+    ],
+    [
+     4.174,
+     1.243
+    ],
+    [
+     4.147,
+     1.245
+    ]
+   ]
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 64.01745432486027,
+   "taken_out_mm": 30.772658209947412,
+   "share_taken_out": 0.48069168845405474,
+   "left_standing_on_no_way_mm": 0.2764750453520325
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 17,
+   "bare_tips_venous": 16,
+   "tips_left_bare_venous": 13,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 24,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 29
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.54,
+  "processor_seconds_of_the_bed": 4.41
+ },
+ "6002_fovea3": {
+  "seed": 6002,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 163.11,
+  "made_over_asked": 0.918,
+  "capillaries_traced": 1811,
+  "parts": 2252,
+  "without_any_length": 146,
+  "joins": 2943,
+  "links": 4251,
+  "link_points": 6095,
+  "link_points_every_edge_behind_a_lumen": 639,
+  "link_points_no_edge_in_reach": 171,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09813886303315997,
+  "widest_branch_taken_out_mm": 0.45985973376860256,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 4.03,
+  "processor_seconds_of_the_bed": 2.16
+ },
+ "6002_fovea6": {
+  "seed": 6002,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 764.31,
+  "made_over_asked": 0.917,
+  "capillaries_traced": 4103,
+  "parts": 4803,
+  "without_any_length": 265,
+  "joins": 6927,
+  "links": 8915,
+  "link_points": 13267,
+  "link_points_every_edge_behind_a_lumen": 1443,
+  "link_points_no_edge_in_reach": 515,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09548391204199691,
+  "widest_branch_taken_out_mm": 0.4508201668488714,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 2.0071370200713723,
+  "left_standing_in_the_built_box": {
+   "pieces": 29,
+   "mm": 0.2764750453520325
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 35.21363622324361,
+   "taken_out_mm": 20.613210612884444,
+   "share_taken_out": 0.5853758039130931,
+   "left_standing_on_no_way_mm": 0.2764750453520325
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 7,
+   "bare_tips_arterial": 9,
+   "tips_left_bare_arterial": 8,
+   "bare_tips_venous": 10,
+   "tips_left_bare_venous": 8,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 19,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 1,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 22
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 5.03,
+  "processor_seconds_of_the_bed": 4.96
+ },
+ "6002_m4": {
+  "seed": 6002,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 377.12,
+  "made_over_asked": 0.938,
+  "capillaries_traced": 2881,
+  "parts": 3408,
+  "without_any_length": 223,
+  "joins": 4781,
+  "links": 6305,
+  "link_points": 9362,
+  "link_points_every_edge_behind_a_lumen": 966,
+  "link_points_no_edge_in_reach": 399,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08872212193293343,
+  "widest_branch_taken_out_mm": 0.49902880616683987,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 2.0248144069112524,
+  "left_standing_in_the_built_box": {
+   "pieces": 100,
+   "mm": 0.9482931177995048
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 25.537324181217016,
+   "taken_out_mm": 15.354681603605412,
+   "share_taken_out": 0.6012643100211317,
+   "left_standing_on_no_way_mm": 0.9482931177995048
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 12,
+   "bare_tips_arterial": 4,
+   "tips_left_bare_arterial": 4,
+   "bare_tips_venous": 2,
+   "tips_left_bare_venous": 2,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 14,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 1,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 14
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 6.69,
+  "processor_seconds_of_the_bed": 3.22
+ },
+ "6002_nasal3": {
+  "seed": 6002,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 285.9,
+  "made_over_asked": 0.99,
+  "capillaries_traced": 2567,
+  "parts": 2977,
+  "without_any_length": 165,
+  "joins": 4286,
+  "links": 5314,
+  "link_points": 8248,
+  "link_points_every_edge_behind_a_lumen": 912,
+  "link_points_no_edge_in_reach": 445,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08713092833567218,
+  "widest_branch_taken_out_mm": 0.4741572867915334,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 2.3201666263158423,
+  "left_standing_in_the_built_box": {
+   "pieces": 97,
+   "mm": 0.9405975867433236
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 33.940706364568065,
+   "taken_out_mm": 19.510280754208893,
+   "share_taken_out": 0.5748342578567069,
+   "left_standing_on_no_way_mm": 0.2764750453520325
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 7,
+   "bare_tips_arterial": 8,
+   "tips_left_bare_arterial": 7,
+   "bare_tips_venous": 9,
+   "tips_left_bare_venous": 7,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 16,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 4,
+   "ties": 19
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 3.89,
+  "processor_seconds_of_the_bed": 2.83
+ },
+ "6002_nasal3_halo0.4": {
+  "seed": 6002,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 285.9,
+  "made_over_asked": 0.99,
+  "capillaries_traced": 1648,
+  "parts": 1896,
+  "without_any_length": 141,
+  "joins": 2720,
+  "links": 3419,
+  "link_points": 5246,
+  "link_points_every_edge_behind_a_lumen": 583,
+  "link_points_no_edge_in_reach": 280,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08713092833567218,
+  "widest_branch_taken_out_mm": 0.48125628224646433,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.6600000000000003,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 19.097869563092193,
+   "taken_out_mm": 9.97274291611821,
+   "share_taken_out": 0.5221913828226762,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 14,
+   "bare_tips_arterial": 2,
+   "tips_left_bare_arterial": 2,
+   "bare_tips_venous": 0,
+   "tips_left_bare_venous": 0,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 9,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 9
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 1.71,
+  "processor_seconds_of_the_bed": 1.65
+ },
+ "6002_nasal3_halo0.6": {
+  "seed": 6002,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 285.9,
+  "made_over_asked": 0.99,
+  "capillaries_traced": 1952,
+  "parts": 2244,
+  "without_any_length": 177,
+  "joins": 3201,
+  "links": 3977,
+  "link_points": 6194,
+  "link_points_every_edge_behind_a_lumen": 704,
+  "link_points_no_edge_in_reach": 369,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08713092833567218,
+  "widest_branch_taken_out_mm": 0.49902880616683987,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 2.751354730941817,
+  "left_standing_in_the_built_box": {
+   "pieces": 189,
+   "mm": 1.8015698987484368
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 26.401922386639495,
+   "taken_out_mm": 14.69466431145186,
+   "share_taken_out": 0.5565755438660024,
+   "left_standing_on_no_way_mm": 0.9482931177995048
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 11,
+   "bare_tips_arterial": 3,
+   "tips_left_bare_arterial": 3,
+   "bare_tips_venous": 4,
+   "tips_left_bare_venous": 4,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 16,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 0,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 0,
+   "ties": 16
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 2.12,
+  "processor_seconds_of_the_bed": 2.01
+ },
+ "6002_nasal3_halo0.8": {
+  "seed": 6002,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 285.9,
+  "made_over_asked": 0.99,
+  "capillaries_traced": 2250,
+  "parts": 2626,
+  "without_any_length": 151,
+  "joins": 3756,
+  "links": 4662,
+  "link_points": 7276,
+  "link_points_every_edge_behind_a_lumen": 829,
+  "link_points_no_edge_in_reach": 418,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08713092833567218,
+  "widest_branch_taken_out_mm": 0.4911467217685223,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.663937334536256,
+  "left_standing_in_the_built_box": {
+   "pieces": 237,
+   "mm": 2.2409032176691555
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 30.291847347853395,
+   "taken_out_mm": 17.492305537881133,
+   "share_taken_out": 0.5774591868567801,
+   "left_standing_on_no_way_mm": 0.7192903680226461
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 10,
+   "bare_tips_arterial": 4,
+   "tips_left_bare_arterial": 3,
+   "bare_tips_venous": 6,
+   "tips_left_bare_venous": 5,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 15,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 2,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 17
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 2.59,
+  "processor_seconds_of_the_bed": 2.41
+ },
+ "6002_nasal3_halo1.5": {
+  "seed": 6002,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 285.9,
+  "made_over_asked": 0.99,
+  "capillaries_traced": 3429,
+  "parts": 3965,
+  "without_any_length": 241,
+  "joins": 5650,
+  "links": 7016,
+  "link_points": 10961,
+  "link_points_every_edge_behind_a_lumen": 1259,
+  "link_points_no_edge_in_reach": 609,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08713092833567218,
+  "widest_branch_taken_out_mm": 0.4926368055054593,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 3.886781272788049,
+  "left_standing_in_the_built_box": {
+   "pieces": 146,
+   "mm": 1.4097579061793595
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 49.766370670132915,
+   "taken_out_mm": 29.279762541178624,
+   "share_taken_out": 0.5883443407045705,
+   "left_standing_on_no_way_mm": 0.740134117757285
+  },
+  "nerve_head": {
+   "cells": 41,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 14,
+   "tips_left_bare_arterial": 13,
+   "bare_tips_venous": 16,
+   "tips_left_bare_venous": 12,
+   "places": 27,
+   "feeding": 14,
+   "places_tied": 25,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 2,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 30
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 4.52,
+  "processor_seconds_of_the_bed": 4.33
+ },
+ "6002_odd3": {
+  "seed": 6002,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 169.42,
+  "made_over_asked": 0.945,
+  "capillaries_traced": 1865,
+  "parts": 2338,
+  "without_any_length": 114,
+  "joins": 3084,
+  "links": 4401,
+  "link_points": 6335,
+  "link_points_every_edge_behind_a_lumen": 710,
+  "link_points_no_edge_in_reach": 186,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.0986660351788149,
+  "widest_branch_taken_out_mm": 0.4374330053110626,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.03279896762443974,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 13,
+   "mm": 0.1395511143669719,
+   "by_bed": {
+    "1": 0.1396
+   }
+  },
+  "seconds_of_the_bed": 2.0,
+  "processor_seconds_of_the_bed": 1.94
+ },
+ "6003_disc45": {
+  "seed": 6003,
+  "centre": [
+   4.499662133820238,
+   0.1583319890965607
+  ],
+  "side": 4.5,
+  "asked_mm": 790.15,
+  "made_over_asked": 0.939,
+  "capillaries_traced": 3703,
+  "parts": 4179,
+  "without_any_length": 214,
+  "joins": 6262,
+  "links": 7731,
+  "link_points": 11700,
+  "link_points_every_edge_behind_a_lumen": 1241,
+  "link_points_no_edge_in_reach": 534,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12396065778817852,
+  "widest_branch_taken_out_mm": 0.49986144348138456,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8374088167308434,
+  "left_standing_in_the_built_box": {
+   "pieces": 104,
+   "mm": 1.021771294496956
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 104,
+   "mm": 1.021771294496956,
+   "where": [
+    [
+     3.991,
+     0.036
+    ],
+    [
+     3.865,
+     0.007
+    ],
+    [
+     3.955,
+     0.079
+    ],
+    [
+     3.827,
+     0.061
+    ],
+    [
+     3.698,
+     0.043
+    ],
+    [
+     3.569,
+     0.026
+    ],
+    [
+     3.853,
+     0.05
+    ],
+    [
+     3.768,
+     -0.0
+    ]
+   ]
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 54.20993683424013,
+   "taken_out_mm": 26.470834161050906,
+   "share_taken_out": 0.4883022506001404,
+   "left_standing_on_no_way_mm": 0.8398224736000394
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 16,
+   "tips_left_bare_arterial": 14,
+   "bare_tips_venous": 18,
+   "tips_left_bare_venous": 16,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 23,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 27
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 186,
+   "mm": 2.0116967867021884,
+   "by_bed": {
+    "1": 2.0117
+   }
+  },
+  "seconds_of_the_bed": 5.92,
+  "processor_seconds_of_the_bed": 4.09
+ },
+ "6003_fovea3": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 1622,
+  "parts": 2164,
+  "without_any_length": 69,
+  "joins": 2694,
+  "links": 4119,
+  "link_points": 5756,
+  "link_points_every_edge_behind_a_lumen": 567,
+  "link_points_no_edge_in_reach": 140,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.4199561722283991,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.44,
+  "processor_seconds_of_the_bed": 2.06
+ },
+ "6003_fovea3_h977": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 1622,
+  "parts": 2164,
+  "without_any_length": 69,
+  "joins": 2694,
+  "links": 4119,
+  "link_points": 5756,
+  "link_points_every_edge_behind_a_lumen": 567,
+  "link_points_no_edge_in_reach": 140,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.4199561722283991,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.2,
+  "processor_seconds_of_the_bed": 1.99
+ },
+ "6003_fovea3_halo0.2": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 787,
+  "parts": 1150,
+  "without_any_length": 48,
+  "joins": 1258,
+  "links": 2086,
+  "link_points": 2976,
+  "link_points_every_edge_behind_a_lumen": 322,
+  "link_points_no_edge_in_reach": 100,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.39609664166832553,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 0.95,
+  "processor_seconds_of_the_bed": 0.9
+ },
+ "6003_fovea3_halo0.4": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 970,
+  "parts": 1368,
+  "without_any_length": 56,
+  "joins": 1585,
+  "links": 2522,
+  "link_points": 3570,
+  "link_points_every_edge_behind_a_lumen": 395,
+  "link_points_no_edge_in_reach": 111,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.39609664166832553,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.11,
+  "processor_seconds_of_the_bed": 1.08
+ },
+ "6003_fovea3_halo0.6": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 1170,
+  "parts": 1624,
+  "without_any_length": 62,
+  "joins": 1917,
+  "links": 3025,
+  "link_points": 4265,
+  "link_points_every_edge_behind_a_lumen": 429,
+  "link_points_no_edge_in_reach": 116,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.39609664166832553,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.27,
+  "processor_seconds_of_the_bed": 1.26
+ },
+ "6003_fovea3_halo0.8": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 1400,
+  "parts": 1880,
+  "without_any_length": 92,
+  "joins": 2292,
+  "links": 3527,
+  "link_points": 4967,
+  "link_points_every_edge_behind_a_lumen": 530,
+  "link_points_no_edge_in_reach": 136,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.4088831444818391,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.54,
+  "processor_seconds_of_the_bed": 1.54
+ },
+ "6003_fovea3_halo1.5": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 133.71,
+  "made_over_asked": 0.994,
+  "capillaries_traced": 2277,
+  "parts": 2844,
+  "without_any_length": 161,
+  "joins": 3768,
+  "links": 5455,
+  "link_points": 7681,
+  "link_points_every_edge_behind_a_lumen": 728,
+  "link_points_no_edge_in_reach": 211,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10588891606454938,
+  "widest_branch_taken_out_mm": 0.48997275419905206,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 68,
+   "mm": 0.6648655728619703
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 6.504139679379479,
+   "taken_out_mm": 3.9228412624174225,
+   "share_taken_out": 0.6031299227558528,
+   "left_standing_on_no_way_mm": 0.029214202106781547
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 19,
+   "bare_tips_arterial": 0,
+   "tips_left_bare_arterial": 0,
+   "bare_tips_venous": 0,
+   "tips_left_bare_venous": 0,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 4,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 4
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.13,
+  "processor_seconds_of_the_bed": 2.98
+ },
+ "6003_fovea6": {
+  "seed": 6003,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 668.02,
+  "made_over_asked": 0.974,
+  "capillaries_traced": 3499,
+  "parts": 4368,
+  "without_any_length": 168,
+  "joins": 5982,
+  "links": 8070,
+  "link_points": 11880,
+  "link_points_every_edge_behind_a_lumen": 1244,
+  "link_points_no_edge_in_reach": 453,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08653909571246218,
+  "widest_branch_taken_out_mm": 0.499986885800465,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.5200000000000001,
+  "left_standing_in_the_built_box": {
+   "pieces": 104,
+   "mm": 1.021771294496956
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 37.13003010682203,
+   "taken_out_mm": 19.7224042937398,
+   "share_taken_out": 0.5311712443270045,
+   "left_standing_on_no_way_mm": 0.8398224736000394
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 5,
+   "bare_tips_arterial": 11,
+   "tips_left_bare_arterial": 11,
+   "bare_tips_venous": 13,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 16,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 5,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 18
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.63,
+  "processor_seconds_of_the_bed": 4.41
+ },
+ "6003_m4": {
+  "seed": 6003,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 332.26,
+  "made_over_asked": 0.988,
+  "capillaries_traced": 2590,
+  "parts": 3210,
+  "without_any_length": 160,
+  "joins": 4315,
+  "links": 5972,
+  "link_points": 8715,
+  "link_points_every_edge_behind_a_lumen": 855,
+  "link_points_no_edge_in_reach": 372,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08999598705424085,
+  "widest_branch_taken_out_mm": 0.45188305955304797,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.35919586718658675,
+  "left_standing_in_the_built_box": {
+   "pieces": 185,
+   "mm": 1.8001114288294544
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 26.63588743450735,
+   "taken_out_mm": 13.233941357297214,
+   "share_taken_out": 0.4968462714012061,
+   "left_standing_on_no_way_mm": 0.8398224736000394
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 14,
+   "bare_tips_arterial": 1,
+   "tips_left_bare_arterial": 1,
+   "bare_tips_venous": 7,
+   "tips_left_bare_venous": 6,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 10,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 2,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 11
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.93,
+  "processor_seconds_of_the_bed": 2.87
+ },
+ "6003_odd3": {
+  "seed": 6003,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 146.46,
+  "made_over_asked": 0.973,
+  "capillaries_traced": 1702,
+  "parts": 2199,
+  "without_any_length": 93,
+  "joins": 2803,
+  "links": 4194,
+  "link_points": 5892,
+  "link_points_every_edge_behind_a_lumen": 570,
+  "link_points_no_edge_in_reach": 162,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10432003964751742,
+  "widest_branch_taken_out_mm": 0.499764385974304,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.12667963317775094,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.1500000000000004,
+   "taken_out_mm": 0.1500000000000004,
+   "share_taken_out": 1.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.92,
+  "processor_seconds_of_the_bed": 1.83
+ },
+ "6004_disc45": {
+  "seed": 6004,
+  "centre": [
+   5.151671635863851,
+   1.02
+  ],
+  "side": 4.5,
+  "asked_mm": 689.42,
+  "made_over_asked": 0.907,
+  "capillaries_traced": 3191,
+  "parts": 3537,
+  "without_any_length": 203,
+  "joins": 4990,
+  "links": 6611,
+  "link_points": 9901,
+  "link_points_every_edge_behind_a_lumen": 1160,
+  "link_points_no_edge_in_reach": 510,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.13248636546764556,
+  "widest_branch_taken_out_mm": 0.4895341475665896,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.6878749774380764,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 49.72453180228157,
+   "taken_out_mm": 26.592127626181153,
+   "share_taken_out": 0.5347888992081168,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 17,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 12,
+   "places": 27,
+   "feeding": 13,
+   "places_tied": 24,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 28
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.63,
+  "processor_seconds_of_the_bed": 3.42
+ },
+ "6004_fovea3": {
+  "seed": 6004,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 91.35,
+  "made_over_asked": 0.963,
+  "capillaries_traced": 1155,
+  "parts": 1463,
+  "without_any_length": 72,
+  "joins": 1870,
+  "links": 2877,
+  "link_points": 3960,
+  "link_points_every_edge_behind_a_lumen": 434,
+  "link_points_no_edge_in_reach": 119,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08351786709470839,
+  "widest_branch_taken_out_mm": 0.4076453050706162,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.59,
+  "processor_seconds_of_the_bed": 1.45
+ },
+ "6004_fovea6": {
+  "seed": 6004,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 481.73,
+  "made_over_asked": 0.983,
+  "capillaries_traced": 2697,
+  "parts": 3232,
+  "without_any_length": 148,
+  "joins": 4457,
+  "links": 6346,
+  "link_points": 8902,
+  "link_points_every_edge_behind_a_lumen": 887,
+  "link_points_no_edge_in_reach": 303,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08721771275389528,
+  "widest_branch_taken_out_mm": 0.4799312790321054,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.1969353419181605,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 19.172794898508954,
+   "taken_out_mm": 10.539051296672795,
+   "share_taken_out": 0.5496877921273964,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 12,
+   "bare_tips_arterial": 2,
+   "tips_left_bare_arterial": 1,
+   "bare_tips_venous": 1,
+   "tips_left_bare_venous": 1,
+   "places": 27,
+   "feeding": 13,
+   "places_tied": 11,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 12
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 21,
+   "mm": 0.22247200267811182,
+   "by_bed": {
+    "1": 0.2225
+   }
+  },
+  "seconds_of_the_bed": 3.08,
+  "processor_seconds_of_the_bed": 2.96
+ },
+ "6004_headcut3": {
+  "seed": 6004,
+  "centre": [
+   2.751671635863851,
+   1.02
+  ],
+  "side": 3.0,
+  "asked_mm": 327.99,
+  "made_over_asked": 1.001,
+  "capillaries_traced": 2337,
+  "parts": 2624,
+  "without_any_length": 155,
+  "joins": 3667,
+  "links": 4831,
+  "link_points": 7300,
+  "link_points_every_edge_behind_a_lumen": 765,
+  "link_points_no_edge_in_reach": 497,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10275434675040039,
+  "widest_branch_taken_out_mm": 0.46253053880041445,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.6878749774380764,
+  "left_standing_in_the_built_box": {
+   "pieces": 135,
+   "mm": 1.3009641802434255
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 47.385520583967406,
+   "taken_out_mm": 32.691833673224956,
+   "share_taken_out": 0.6899118817381112,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 27,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 21,
+   "tips_left_bare_arterial": 19,
+   "bare_tips_venous": 15,
+   "tips_left_bare_venous": 13,
+   "places": 27,
+   "feeding": 13,
+   "places_tied": 24,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 28
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.57,
+  "processor_seconds_of_the_bed": 2.5
+ },
+ "6004_m4": {
+  "seed": 6004,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 241.35,
+  "made_over_asked": 1.007,
+  "capillaries_traced": 1927,
+  "parts": 2358,
+  "without_any_length": 108,
+  "joins": 3143,
+  "links": 4539,
+  "link_points": 6425,
+  "link_points_every_edge_behind_a_lumen": 684,
+  "link_points_no_edge_in_reach": 210,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.07821737841587753,
+  "widest_branch_taken_out_mm": 0.4798354393155683,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.08003404381911161,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 1.7914279706609508,
+   "taken_out_mm": 1.7914279706609508,
+   "share_taken_out": 1.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 5.05,
+  "processor_seconds_of_the_bed": 2.33
+ },
+ "6004_odd3": {
+  "seed": 6004,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 98.62,
+  "made_over_asked": 0.944,
+  "capillaries_traced": 1201,
+  "parts": 1524,
+  "without_any_length": 52,
+  "joins": 1986,
+  "links": 2988,
+  "link_points": 4150,
+  "link_points_every_edge_behind_a_lumen": 428,
+  "link_points_no_edge_in_reach": 149,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08325967730525637,
+  "widest_branch_taken_out_mm": 0.4076453050706162,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.38,
+  "processor_seconds_of_the_bed": 1.36
+ },
+ "6005_fovea3": {
+  "seed": 6005,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 152.2,
+  "made_over_asked": 0.854,
+  "capillaries_traced": 1632,
+  "parts": 2220,
+  "without_any_length": 79,
+  "joins": 2611,
+  "links": 3935,
+  "link_points": 5856,
+  "link_points_every_edge_behind_a_lumen": 785,
+  "link_points_no_edge_in_reach": 151,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1383307834898786,
+  "widest_branch_taken_out_mm": 0.3976585972928001,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.07280277709232619,
+  "left_standing_in_the_built_box": {
+   "pieces": 78,
+   "mm": 0.7442008445678353
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.71,
+  "processor_seconds_of_the_bed": 2.28
+ },
+ "6005_fovea6": {
+  "seed": 6005,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 674.62,
+  "made_over_asked": 0.918,
+  "capillaries_traced": 3488,
+  "parts": 4298,
+  "without_any_length": 244,
+  "joins": 5548,
+  "links": 7509,
+  "link_points": 11623,
+  "link_points_every_edge_behind_a_lumen": 1605,
+  "link_points_no_edge_in_reach": 438,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.11974184112490185,
+  "widest_branch_taken_out_mm": 0.47510574709829884,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.7938558159495616,
+  "left_standing_in_the_built_box": {
+   "pieces": 44,
+   "mm": 0.43343235479067393
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 44,
+   "mm": 0.43343235479067393,
+   "where": [
+    [
+     3.123,
+     2.799
+    ],
+    [
+     3.088,
+     2.835
+    ],
+    [
+     3.052,
+     2.87
+    ],
+    [
+     3.096,
+     2.789
+    ],
+    [
+     3.061,
+     2.824
+    ],
+    [
+     3.025,
+     2.858
+    ],
+    [
+     3.11,
+     2.781
+    ],
+    [
+     3.003,
+     2.862
+    ],
+    [
+     2.994,
+     2.816
+    ]
+   ]
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 38.615561189281664,
+   "taken_out_mm": 20.6459236046613,
+   "share_taken_out": 0.5346529473820489,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 5,
+   "bare_tips_arterial": 13,
+   "tips_left_bare_arterial": 11,
+   "bare_tips_venous": 13,
+   "tips_left_bare_venous": 13,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 17,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 4,
+   "ties": 19
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 26,
+   "mm": 0.2724986738341685,
+   "by_bed": {
+    "1": 0.2725
+   }
+  },
+  "seconds_of_the_bed": 4.54,
+  "processor_seconds_of_the_bed": 4.49
+ },
+ "6005_m4": {
+  "seed": 6005,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 348.19,
+  "made_over_asked": 0.917,
+  "capillaries_traced": 2549,
+  "parts": 3210,
+  "without_any_length": 175,
+  "joins": 4055,
+  "links": 5568,
+  "link_points": 8635,
+  "link_points_every_edge_behind_a_lumen": 1148,
+  "link_points_no_edge_in_reach": 362,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.11767617180166666,
+  "widest_branch_taken_out_mm": 0.46902495641110187,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.4951086331607033,
+  "left_standing_in_the_built_box": {
+   "pieces": 44,
+   "mm": 0.43343235479067393
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 27.51101223248517,
+   "taken_out_mm": 15.304286820940561,
+   "share_taken_out": 0.5562967546090204,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 12,
+   "bare_tips_arterial": 6,
+   "tips_left_bare_arterial": 6,
+   "bare_tips_venous": 5,
+   "tips_left_bare_venous": 5,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 12,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 2,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 12
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 6.09,
+  "processor_seconds_of_the_bed": 3.4
+ },
+ "6005_nasal3": {
+  "seed": 6005,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 264.42,
+  "made_over_asked": 0.952,
+  "capillaries_traced": 2325,
+  "parts": 2826,
+  "without_any_length": 175,
+  "joins": 3633,
+  "links": 4798,
+  "link_points": 7666,
+  "link_points_every_edge_behind_a_lumen": 1013,
+  "link_points_no_edge_in_reach": 410,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10210834193597382,
+  "widest_branch_taken_out_mm": 0.4865835371698483,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.7938558159495616,
+  "left_standing_in_the_built_box": {
+   "pieces": 44,
+   "mm": 0.43343235479067393
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 38.92020085404138,
+   "taken_out_mm": 20.6638215424238,
+   "share_taken_out": 0.530927926603393,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 4,
+   "bare_tips_arterial": 13,
+   "tips_left_bare_arterial": 10,
+   "bare_tips_venous": 13,
+   "tips_left_bare_venous": 13,
+   "places": 26,
+   "feeding": 13,
+   "places_tied": 17,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 5,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 20
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.47,
+  "processor_seconds_of_the_bed": 2.82
+ },
+ "6005_odd3": {
+  "seed": 6005,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 162.31,
+  "made_over_asked": 0.871,
+  "capillaries_traced": 1672,
+  "parts": 2259,
+  "without_any_length": 71,
+  "joins": 2694,
+  "links": 4003,
+  "link_points": 5994,
+  "link_points_every_edge_behind_a_lumen": 786,
+  "link_points_no_edge_in_reach": 160,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12786453155973498,
+  "widest_branch_taken_out_mm": 0.3976585972928001,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.09999999999999978,
+   "taken_out_mm": 0.09999999999999978,
+   "share_taken_out": 1.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.43,
+  "processor_seconds_of_the_bed": 2.21
+ },
+ "6006_fovea3": {
+  "seed": 6006,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 132.85,
+  "made_over_asked": 0.963,
+  "capillaries_traced": 1409,
+  "parts": 1820,
+  "without_any_length": 68,
+  "joins": 2163,
+  "links": 3506,
+  "link_points": 4898,
+  "link_points_every_edge_behind_a_lumen": 530,
+  "link_points_no_edge_in_reach": 115,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10524947476893226,
+  "widest_branch_taken_out_mm": 0.4757645080203513,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.5100352649460334,
+  "left_standing_in_the_built_box": {
+   "pieces": 70,
+   "mm": 0.6860536094125028
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.0,
+  "processor_seconds_of_the_bed": 1.9
+ },
+ "6006_fovea6": {
+  "seed": 6006,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 580.77,
+  "made_over_asked": 0.969,
+  "capillaries_traced": 2883,
+  "parts": 3558,
+  "without_any_length": 122,
+  "joins": 4507,
+  "links": 6868,
+  "link_points": 9775,
+  "link_points_every_edge_behind_a_lumen": 1010,
+  "link_points_no_edge_in_reach": 354,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09980734716328149,
+  "widest_branch_taken_out_mm": 0.4757645080203513,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.9200000000000003,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 22.605887228609326,
+   "taken_out_mm": 12.83448839298032,
+   "share_taken_out": 0.5677498194690355,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 28,
+   "places_without_a_capillary_in_reach": 4,
+   "bare_tips_arterial": 7,
+   "tips_left_bare_arterial": 6,
+   "bare_tips_venous": 8,
+   "tips_left_bare_venous": 6,
+   "places": 28,
+   "feeding": 13,
+   "places_tied": 21,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 24
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.07,
+  "processor_seconds_of_the_bed": 3.76
+ },
+ "6006_m4": {
+  "seed": 6006,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 302.46,
+  "made_over_asked": 0.987,
+  "capillaries_traced": 2138,
+  "parts": 2656,
+  "without_any_length": 109,
+  "joins": 3239,
+  "links": 5010,
+  "link_points": 7227,
+  "link_points_every_edge_behind_a_lumen": 760,
+  "link_points_no_edge_in_reach": 290,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09782456367756309,
+  "widest_branch_taken_out_mm": 0.4757645080203513,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.03207713175938939,
+  "left_standing_in_the_built_box": {
+   "pieces": 49,
+   "mm": 0.4097333657458615
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 16.442041547600343,
+   "taken_out_mm": 9.367409087651074,
+   "share_taken_out": 0.5697229909395415,
+   "left_standing_on_no_way_mm": 0.321815280413321
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 28,
+   "places_without_a_capillary_in_reach": 10,
+   "bare_tips_arterial": 5,
+   "tips_left_bare_arterial": 5,
+   "bare_tips_venous": 6,
+   "tips_left_bare_venous": 2,
+   "places": 28,
+   "feeding": 13,
+   "places_tied": 14,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 18
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.68,
+  "processor_seconds_of_the_bed": 2.68
+ },
+ "6006_odd3": {
+  "seed": 6006,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 140.6,
+  "made_over_asked": 0.995,
+  "capillaries_traced": 1445,
+  "parts": 1855,
+  "without_any_length": 78,
+  "joins": 2261,
+  "links": 3565,
+  "link_points": 5020,
+  "link_points_every_edge_behind_a_lumen": 518,
+  "link_points_no_edge_in_reach": 121,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10037906135383372,
+  "widest_branch_taken_out_mm": 0.4757645080203513,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.1,
+  "processor_seconds_of_the_bed": 1.91
+ },
+ "6007_fovea3": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 124.04,
+  "made_over_asked": 0.896,
+  "capillaries_traced": 1323,
+  "parts": 1735,
+  "without_any_length": 65,
+  "joins": 1977,
+  "links": 3153,
+  "link_points": 4626,
+  "link_points_every_edge_behind_a_lumen": 593,
+  "link_points_no_edge_in_reach": 176,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12271132255487627,
+  "widest_branch_taken_out_mm": 0.43988206088517334,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.28,
+  "processor_seconds_of_the_bed": 1.79
+ },
+ "6007_fovea3_halo0.2": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 124.04,
+  "made_over_asked": 0.896,
+  "capillaries_traced": 671,
+  "parts": 919,
+  "without_any_length": 46,
+  "joins": 934,
+  "links": 1680,
+  "link_points": 2390,
+  "link_points_every_edge_behind_a_lumen": 303,
+  "link_points_no_edge_in_reach": 76,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12271132255487627,
+  "widest_branch_taken_out_mm": 0.43008240806034853,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.1400000000000005,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.27,
+  "processor_seconds_of_the_bed": 0.83
+ },
+ "6007_fovea3_halo0.4": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 124.04,
+  "made_over_asked": 0.896,
+  "capillaries_traced": 816,
+  "parts": 1127,
+  "without_any_length": 31,
+  "joins": 1193,
+  "links": 2051,
+  "link_points": 2954,
+  "link_points_every_edge_behind_a_lumen": 367,
+  "link_points_no_edge_in_reach": 99,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12271132255487627,
+  "widest_branch_taken_out_mm": 0.47987747141552445,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.84,
+  "processor_seconds_of_the_bed": 1.25
+ },
+ "6007_fovea3_halo0.6": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 124.04,
+  "made_over_asked": 0.896,
+  "capillaries_traced": 972,
+  "parts": 1268,
+  "without_any_length": 79,
+  "joins": 1369,
+  "links": 2352,
+  "link_points": 3340,
+  "link_points_every_edge_behind_a_lumen": 422,
+  "link_points_no_edge_in_reach": 85,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12271132255487627,
+  "widest_branch_taken_out_mm": 0.41994682504601155,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.52,
+  "processor_seconds_of_the_bed": 1.32
+ },
+ "6007_fovea3_halo0.8": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 124.04,
+  "made_over_asked": 0.896,
+  "capillaries_traced": 1142,
+  "parts": 1466,
+  "without_any_length": 88,
+  "joins": 1637,
+  "links": 2699,
+  "link_points": 3890,
+  "link_points_every_edge_behind_a_lumen": 498,
+  "link_points_no_edge_in_reach": 107,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12271132255487627,
+  "widest_branch_taken_out_mm": 0.46891124175789084,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.7025692914658145,
+  "left_standing_in_the_built_box": {
+   "pieces": 38,
+   "mm": 0.3772940161627142
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.03,
+  "processor_seconds_of_the_bed": 1.7
+ },
+ "6007_fovea3_halo1.5": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 124.04,
+  "made_over_asked": 0.896,
+  "capillaries_traced": 1826,
+  "parts": 2269,
+  "without_any_length": 107,
+  "joins": 2761,
+  "links": 4304,
+  "link_points": 6170,
+  "link_points_every_edge_behind_a_lumen": 704,
+  "link_points_no_edge_in_reach": 193,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12271132255487627,
+  "widest_branch_taken_out_mm": 0.45994145362871064,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.887120742971691,
+   "taken_out_mm": 0.887120742971691,
+   "share_taken_out": 1.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.42,
+  "processor_seconds_of_the_bed": 2.2
+ },
+ "6007_fovea6": {
+  "seed": 6007,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 543.04,
+  "made_over_asked": 0.948,
+  "capillaries_traced": 2821,
+  "parts": 3373,
+  "without_any_length": 194,
+  "joins": 4167,
+  "links": 6402,
+  "link_points": 9243,
+  "link_points_every_edge_behind_a_lumen": 1030,
+  "link_points_no_edge_in_reach": 386,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10897983774802243,
+  "widest_branch_taken_out_mm": 0.4526486176837745,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 121,
+   "mm": 1.0156314615526971
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 27.849448005192727,
+   "taken_out_mm": 17.714449642062526,
+   "share_taken_out": 0.6360790217012395,
+   "left_standing_on_no_way_mm": 0.2697865244030657
+  },
+  "nerve_head": {
+   "cells": 49,
+   "cells_where_the_bed_is": 35,
+   "places_without_a_capillary_in_reach": 13,
+   "bare_tips_arterial": 7,
+   "tips_left_bare_arterial": 4,
+   "bare_tips_venous": 10,
+   "tips_left_bare_venous": 6,
+   "places": 35,
+   "feeding": 17,
+   "places_tied": 21,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 1,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 28
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.24,
+  "processor_seconds_of_the_bed": 3.81
+ },
+ "6007_m4": {
+  "seed": 6007,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 284.17,
+  "made_over_asked": 0.944,
+  "capillaries_traced": 2074,
+  "parts": 2528,
+  "without_any_length": 124,
+  "joins": 3110,
+  "links": 4821,
+  "link_points": 6926,
+  "link_points_every_edge_behind_a_lumen": 756,
+  "link_points_no_edge_in_reach": 283,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10542958527644311,
+  "widest_branch_taken_out_mm": 0.4883830685015591,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.8888749190616114,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 17.121305496273322,
+   "taken_out_mm": 9.779345118500455,
+   "share_taken_out": 0.5711798741415518,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 49,
+   "cells_where_the_bed_is": 35,
+   "places_without_a_capillary_in_reach": 19,
+   "bare_tips_arterial": 0,
+   "tips_left_bare_arterial": 0,
+   "bare_tips_venous": 0,
+   "tips_left_bare_venous": 0,
+   "places": 35,
+   "feeding": 17,
+   "places_tied": 13,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 13
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.03,
+  "processor_seconds_of_the_bed": 2.51
+ },
+ "6007_odd3": {
+  "seed": 6007,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 132.37,
+  "made_over_asked": 0.963,
+  "capillaries_traced": 1379,
+  "parts": 1751,
+  "without_any_length": 89,
+  "joins": 2011,
+  "links": 3213,
+  "link_points": 4673,
+  "link_points_every_edge_behind_a_lumen": 579,
+  "link_points_no_edge_in_reach": 156,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10222404248525382,
+  "widest_branch_taken_out_mm": 0.4898317341726091,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 38,
+   "mm": 0.33987192226640744
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.93,
+  "processor_seconds_of_the_bed": 1.81
+ },
+ "6008_fovea3": {
+  "seed": 6008,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 98.52,
+  "made_over_asked": 0.93,
+  "capillaries_traced": 1343,
+  "parts": 1764,
+  "without_any_length": 108,
+  "joins": 2046,
+  "links": 3185,
+  "link_points": 4625,
+  "link_points_every_edge_behind_a_lumen": 470,
+  "link_points_no_edge_in_reach": 127,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09875301717442084,
+  "widest_branch_taken_out_mm": 0.47606928889479183,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.27,
+  "processor_seconds_of_the_bed": 1.7
+ },
+ "6008_fovea6": {
+  "seed": 6008,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 554.61,
+  "made_over_asked": 0.869,
+  "capillaries_traced": 3094,
+  "parts": 3772,
+  "without_any_length": 237,
+  "joins": 4803,
+  "links": 6562,
+  "link_points": 10072,
+  "link_points_every_edge_behind_a_lumen": 1212,
+  "link_points_no_edge_in_reach": 469,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1174697128899912,
+  "widest_branch_taken_out_mm": 0.4786277366886961,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 1.3754825828264892,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 26.21106434001522,
+   "taken_out_mm": 18.014133511724257,
+   "share_taken_out": 0.6872721106644614,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 33,
+   "cells_where_the_bed_is": 23,
+   "places_without_a_capillary_in_reach": 9,
+   "bare_tips_arterial": 6,
+   "tips_left_bare_arterial": 6,
+   "bare_tips_venous": 4,
+   "tips_left_bare_venous": 4,
+   "places": 23,
+   "feeding": 11,
+   "places_tied": 13,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 1,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 13
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.55,
+  "processor_seconds_of_the_bed": 4.09
+ },
+ "6008_m4": {
+  "seed": 6008,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 267.91,
+  "made_over_asked": 0.908,
+  "capillaries_traced": 2234,
+  "parts": 2733,
+  "without_any_length": 196,
+  "joins": 3395,
+  "links": 4711,
+  "link_points": 7248,
+  "link_points_every_edge_behind_a_lumen": 850,
+  "link_points_no_edge_in_reach": 333,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09490707921979398,
+  "widest_branch_taken_out_mm": 0.45289157192814644,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 12.66025606155738,
+   "taken_out_mm": 8.554535757649226,
+   "share_taken_out": 0.6757000582022118,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 33,
+   "cells_where_the_bed_is": 23,
+   "places_without_a_capillary_in_reach": 12,
+   "bare_tips_arterial": 1,
+   "tips_left_bare_arterial": 1,
+   "bare_tips_venous": 1,
+   "tips_left_bare_venous": 1,
+   "places": 23,
+   "feeding": 11,
+   "places_tied": 11,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 0,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 0,
+   "ties": 11
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.71,
+  "processor_seconds_of_the_bed": 2.6
+ },
+ "6008_odd3": {
+  "seed": 6008,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 106.72,
+  "made_over_asked": 0.911,
+  "capillaries_traced": 1399,
+  "parts": 1811,
+  "without_any_length": 111,
+  "joins": 2112,
+  "links": 3263,
+  "link_points": 4757,
+  "link_points_every_edge_behind_a_lumen": 492,
+  "link_points_no_edge_in_reach": 134,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09114776269231095,
+  "widest_branch_taken_out_mm": 0.47606905054409193,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.0,
+  "processor_seconds_of_the_bed": 1.56
+ },
+ "6101_fovea3": {
+  "seed": 6101,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 127.2,
+  "made_over_asked": 0.807,
+  "capillaries_traced": 1343,
+  "parts": 1844,
+  "without_any_length": 50,
+  "joins": 1976,
+  "links": 3275,
+  "link_points": 4824,
+  "link_points_every_edge_behind_a_lumen": 632,
+  "link_points_no_edge_in_reach": 154,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1463153749795034,
+  "widest_branch_taken_out_mm": 0.4698859459013555,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.48,
+  "processor_seconds_of_the_bed": 1.8
+ },
+ "6101_fovea6": {
+  "seed": 6101,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 560.13,
+  "made_over_asked": 0.878,
+  "capillaries_traced": 2995,
+  "parts": 3651,
+  "without_any_length": 265,
+  "joins": 4375,
+  "links": 6455,
+  "link_points": 9804,
+  "link_points_every_edge_behind_a_lumen": 1317,
+  "link_points_no_edge_in_reach": 360,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.11723128160637702,
+  "widest_branch_taken_out_mm": 0.48990714717036277,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.6115466201171056,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 14.986382818366653,
+   "taken_out_mm": 12.336694126538362,
+   "share_taken_out": 0.8231935802026257,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 35,
+   "cells_where_the_bed_is": 25,
+   "places_without_a_capillary_in_reach": 11,
+   "bare_tips_arterial": 3,
+   "tips_left_bare_arterial": 3,
+   "bare_tips_venous": 2,
+   "tips_left_bare_venous": 2,
+   "places": 25,
+   "feeding": 13,
+   "places_tied": 10,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 4,
+   "ties": 10
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 5.54,
+  "processor_seconds_of_the_bed": 3.81
+ },
+ "6101_m4": {
+  "seed": 6101,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 291.05,
+  "made_over_asked": 0.877,
+  "capillaries_traced": 2119,
+  "parts": 2649,
+  "without_any_length": 167,
+  "joins": 3022,
+  "links": 4721,
+  "link_points": 7040,
+  "link_points_every_edge_behind_a_lumen": 915,
+  "link_points_no_edge_in_reach": 240,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1306026254561809,
+  "widest_branch_taken_out_mm": 0.4754842055874028,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.021833671460611666,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 1.622382350378297,
+   "taken_out_mm": 1.622382350378297,
+   "share_taken_out": 1.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 5.65,
+  "processor_seconds_of_the_bed": 2.74
+ },
+ "6101_odd3": {
+  "seed": 6101,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 137.49,
+  "made_over_asked": 0.869,
+  "capillaries_traced": 1384,
+  "parts": 1858,
+  "without_any_length": 72,
+  "joins": 2017,
+  "links": 3304,
+  "link_points": 4869,
+  "link_points_every_edge_behind_a_lumen": 628,
+  "link_points_no_edge_in_reach": 137,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1254506079917683,
+  "widest_branch_taken_out_mm": 0.4704596591360587,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.67,
+  "processor_seconds_of_the_bed": 1.65
+ },
+ "6102_fovea3": {
+  "seed": 6102,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 103.85,
+  "made_over_asked": 0.979,
+  "capillaries_traced": 1294,
+  "parts": 1705,
+  "without_any_length": 65,
+  "joins": 2062,
+  "links": 3174,
+  "link_points": 4531,
+  "link_points_every_edge_behind_a_lumen": 435,
+  "link_points_no_edge_in_reach": 135,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09173914357880751,
+  "widest_branch_taken_out_mm": 0.4180765897129058,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 2.35,
+  "processor_seconds_of_the_bed": 1.61
+ },
+ "6102_fovea6": {
+  "seed": 6102,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 535.07,
+  "made_over_asked": 0.94,
+  "capillaries_traced": 2882,
+  "parts": 3398,
+  "without_any_length": 254,
+  "joins": 4571,
+  "links": 6514,
+  "link_points": 9298,
+  "link_points_every_edge_behind_a_lumen": 865,
+  "link_points_no_edge_in_reach": 358,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09431243122613275,
+  "widest_branch_taken_out_mm": 0.4966487500308143,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.5315583857946272,
+  "left_standing_in_the_built_box": {
+   "pieces": 33,
+   "mm": 0.315762681379658
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 1,
+   "mm": 0.014490369015183753,
+   "where": [
+    [
+     3.395,
+     1.632
+    ]
+   ]
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 26.70155633206864,
+   "taken_out_mm": 13.821395470847179,
+   "share_taken_out": 0.5176250889259083,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 29,
+   "places_without_a_capillary_in_reach": 9,
+   "bare_tips_arterial": 5,
+   "tips_left_bare_arterial": 4,
+   "bare_tips_venous": 6,
+   "tips_left_bare_venous": 4,
+   "places": 29,
+   "feeding": 16,
+   "places_tied": 17,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 20
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.62,
+  "processor_seconds_of_the_bed": 3.28
+ },
+ "6102_m4": {
+  "seed": 6102,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 266.85,
+  "made_over_asked": 0.991,
+  "capillaries_traced": 2120,
+  "parts": 2608,
+  "without_any_length": 149,
+  "joins": 3437,
+  "links": 4927,
+  "link_points": 7108,
+  "link_points_every_edge_behind_a_lumen": 650,
+  "link_points_no_edge_in_reach": 269,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08520352219175434,
+  "widest_branch_taken_out_mm": 0.4799077050576504,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.11999999999999987,
+  "left_standing_in_the_built_box": {
+   "pieces": 33,
+   "mm": 0.315762681379658
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 16.13350105891803,
+   "taken_out_mm": 7.027756001649296,
+   "share_taken_out": 0.43560018225334923,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 38,
+   "cells_where_the_bed_is": 29,
+   "places_without_a_capillary_in_reach": 17,
+   "bare_tips_arterial": 0,
+   "tips_left_bare_arterial": 0,
+   "bare_tips_venous": 1,
+   "tips_left_bare_venous": 1,
+   "places": 29,
+   "feeding": 16,
+   "places_tied": 10,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 2,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 1,
+   "ties": 10
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.6,
+  "processor_seconds_of_the_bed": 2.4
+ },
+ "6102_odd3": {
+  "seed": 6102,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 110.75,
+  "made_over_asked": 0.993,
+  "capillaries_traced": 1328,
+  "parts": 1713,
+  "without_any_length": 81,
+  "joins": 2140,
+  "links": 3278,
+  "link_points": 4590,
+  "link_points_every_edge_behind_a_lumen": 410,
+  "link_points_no_edge_in_reach": 126,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.0896045584262648,
+  "widest_branch_taken_out_mm": 0.4763294747218578,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.15543467324226373,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.66,
+  "processor_seconds_of_the_bed": 1.64
+ },
+ "6103_fovea3": {
+  "seed": 6103,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 115.23,
+  "made_over_asked": 0.928,
+  "capillaries_traced": 1344,
+  "parts": 1772,
+  "without_any_length": 68,
+  "joins": 2101,
+  "links": 3203,
+  "link_points": 4702,
+  "link_points_every_edge_behind_a_lumen": 646,
+  "link_points_no_edge_in_reach": 163,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.1129099752367504,
+  "widest_branch_taken_out_mm": 0.44996776970385555,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.030567176891114156,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.67,
+  "processor_seconds_of_the_bed": 1.66
+ },
+ "6104_fovea3": {
+  "seed": 6104,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 67.12,
+  "made_over_asked": 0.898,
+  "capillaries_traced": 1030,
+  "parts": 1381,
+  "without_any_length": 49,
+  "joins": 1579,
+  "links": 2551,
+  "link_points": 3692,
+  "link_points_every_edge_behind_a_lumen": 476,
+  "link_points_no_edge_in_reach": 112,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.12926591369721907,
+  "widest_branch_taken_out_mm": 0.4411359297571145,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.35,
+  "processor_seconds_of_the_bed": 1.32
+ },
+ "6701_fovea3": {
+  "seed": 6701,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 90.07,
+  "made_over_asked": 0.984,
+  "capillaries_traced": 1224,
+  "parts": 1547,
+  "without_any_length": 91,
+  "joins": 1967,
+  "links": 2872,
+  "link_points": 4124,
+  "link_points_every_edge_behind_a_lumen": 462,
+  "link_points_no_edge_in_reach": 142,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08551929754914314,
+  "widest_branch_taken_out_mm": 0.49928806873653797,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.3055619976247684,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 125,
+   "mm": 1.4227152426713494,
+   "by_bed": {
+    "1": 1.4227
+   }
+  },
+  "seconds_of_the_bed": 1.92,
+  "processor_seconds_of_the_bed": 1.43
+ },
+ "6701_fovea6": {
+  "seed": 6701,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 509.72,
+  "made_over_asked": 0.913,
+  "capillaries_traced": 2822,
+  "parts": 3335,
+  "without_any_length": 229,
+  "joins": 4578,
+  "links": 6263,
+  "link_points": 9088,
+  "link_points_every_edge_behind_a_lumen": 911,
+  "link_points_no_edge_in_reach": 428,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10055686348097033,
+  "widest_branch_taken_out_mm": 0.49943801517678915,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.6759729644058764,
+  "left_standing_in_the_built_box": {
+   "pieces": 199,
+   "mm": 1.8424637628139497
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 29.32495054803465,
+   "taken_out_mm": 18.911263065751115,
+   "share_taken_out": 0.6448864435346351,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 48,
+   "cells_where_the_bed_is": 34,
+   "places_without_a_capillary_in_reach": 15,
+   "bare_tips_arterial": 6,
+   "tips_left_bare_arterial": 6,
+   "bare_tips_venous": 5,
+   "tips_left_bare_venous": 4,
+   "places": 34,
+   "feeding": 17,
+   "places_tied": 16,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 17
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 125,
+   "mm": 1.4227152426713494,
+   "by_bed": {
+    "1": 1.4227
+   }
+  },
+  "seconds_of_the_bed": 4.02,
+  "processor_seconds_of_the_bed": 3.31
+ },
+ "6701_m4": {
+  "seed": 6701,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 249.73,
+  "made_over_asked": 0.929,
+  "capillaries_traced": 2051,
+  "parts": 2435,
+  "without_any_length": 172,
+  "joins": 3284,
+  "links": 4542,
+  "link_points": 6607,
+  "link_points_every_edge_behind_a_lumen": 707,
+  "link_points_no_edge_in_reach": 274,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10586391763243844,
+  "widest_branch_taken_out_mm": 0.46110732925147163,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 111,
+   "mm": 1.0496548748109953
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 12.311851522704004,
+   "taken_out_mm": 7.91468321842763,
+   "share_taken_out": 0.6428507689385584,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 48,
+   "cells_where_the_bed_is": 34,
+   "places_without_a_capillary_in_reach": 22,
+   "bare_tips_arterial": 0,
+   "tips_left_bare_arterial": 0,
+   "bare_tips_venous": 1,
+   "tips_left_bare_venous": 1,
+   "places": 34,
+   "feeding": 17,
+   "places_tied": 5,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 7,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 5,
+   "ties": 5
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 125,
+   "mm": 1.4227152426713494,
+   "by_bed": {
+    "1": 1.4227
+   }
+  },
+  "seconds_of_the_bed": 3.94,
+  "processor_seconds_of_the_bed": 2.39
+ },
+ "6701_nasal3": {
+  "seed": 6701,
+  "centre": [
+   1.45,
+   0.45
+  ],
+  "side": 3.0,
+  "asked_mm": 214.06,
+  "made_over_asked": 0.974,
+  "capillaries_traced": 2001,
+  "parts": 2373,
+  "without_any_length": 159,
+  "joins": 3200,
+  "links": 4234,
+  "link_points": 6447,
+  "link_points_every_edge_behind_a_lumen": 714,
+  "link_points_no_edge_in_reach": 384,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08924733076099714,
+  "widest_branch_taken_out_mm": 0.4718663957578243,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.9748618187937766,
+  "left_standing_in_the_built_box": {
+   "pieces": 199,
+   "mm": 1.8424637628139497
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 27.72634325767125,
+   "taken_out_mm": 17.621063803284784,
+   "share_taken_out": 0.6355350808264063,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 48,
+   "cells_where_the_bed_is": 34,
+   "places_without_a_capillary_in_reach": 16,
+   "bare_tips_arterial": 6,
+   "tips_left_bare_arterial": 6,
+   "bare_tips_venous": 4,
+   "tips_left_bare_venous": 4,
+   "places": 34,
+   "feeding": 17,
+   "places_tied": 15,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 3,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 2,
+   "ties": 15
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 33,
+   "mm": 0.36085689922197317,
+   "by_bed": {
+    "1": 0.3609
+   }
+  },
+  "seconds_of_the_bed": 2.39,
+  "processor_seconds_of_the_bed": 2.14
+ },
+ "6701_odd3": {
+  "seed": 6701,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 98.18,
+  "made_over_asked": 0.974,
+  "capillaries_traced": 1283,
+  "parts": 1564,
+  "without_any_length": 130,
+  "joins": 1981,
+  "links": 2896,
+  "link_points": 4180,
+  "link_points_every_edge_behind_a_lumen": 466,
+  "link_points_no_edge_in_reach": 145,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.08540385521813966,
+  "widest_branch_taken_out_mm": 0.43976834101764356,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 125,
+   "mm": 1.4227152426713494,
+   "by_bed": {
+    "1": 1.4227
+   }
+  },
+  "seconds_of_the_bed": 1.66,
+  "processor_seconds_of_the_bed": 1.55
+ },
+ "6702_fovea3": {
+  "seed": 6702,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 3.0,
+  "asked_mm": 87.57,
+  "made_over_asked": 0.857,
+  "capillaries_traced": 1179,
+  "parts": 1490,
+  "without_any_length": 113,
+  "joins": 1761,
+  "links": 2788,
+  "link_points": 3955,
+  "link_points_every_edge_behind_a_lumen": 430,
+  "link_points_no_edge_in_reach": 123,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.11567888682632253,
+  "widest_branch_taken_out_mm": 0.3629493899134431,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.39,
+  "processor_seconds_of_the_bed": 1.39
+ },
+ "6702_fovea6": {
+  "seed": 6702,
+  "centre": [
+   0.0,
+   0.0
+  ],
+  "side": 6.0,
+  "asked_mm": 500.85,
+  "made_over_asked": 0.895,
+  "capillaries_traced": 2736,
+  "parts": 3288,
+  "without_any_length": 238,
+  "joins": 4183,
+  "links": 6013,
+  "link_points": 8900,
+  "link_points_every_edge_behind_a_lumen": 1025,
+  "link_points_no_edge_in_reach": 395,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09402509247978354,
+  "widest_branch_taken_out_mm": 0.4926630056951116,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.5400000000000004,
+  "left_standing_in_the_built_box": {
+   "pieces": 75,
+   "mm": 0.7139184587122471
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 27.020080246938782,
+   "taken_out_mm": 17.61889012678037,
+   "share_taken_out": 0.6520665359155063,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 6,
+   "bare_tips_arterial": 10,
+   "tips_left_bare_arterial": 5,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 15,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 0,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 0,
+   "ties": 28
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 3.66,
+  "processor_seconds_of_the_bed": 3.3
+ },
+ "6702_m4": {
+  "seed": 6702,
+  "centre": [
+   0.5,
+   0.0
+  ],
+  "side": 4.0,
+  "asked_mm": 240.09,
+  "made_over_asked": 0.892,
+  "capillaries_traced": 1986,
+  "parts": 2406,
+  "without_any_length": 164,
+  "joins": 3037,
+  "links": 4340,
+  "link_points": 6496,
+  "link_points_every_edge_behind_a_lumen": 730,
+  "link_points_no_edge_in_reach": 330,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.09952522361594959,
+  "widest_branch_taken_out_mm": 0.49772973397192555,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.46000000000000046,
+  "left_standing_in_the_built_box": {
+   "pieces": 41,
+   "mm": 0.40115139377488956
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 19.50947481286454,
+   "taken_out_mm": 12.574832038728363,
+   "share_taken_out": 0.6445500024652906,
+   "left_standing_on_no_way_mm": 0.2058263476012273
+  },
+  "nerve_head": {
+   "cells": 40,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 10,
+   "bare_tips_arterial": 2,
+   "tips_left_bare_arterial": 1,
+   "bare_tips_venous": 3,
+   "tips_left_bare_venous": 2,
+   "places": 26,
+   "feeding": 15,
+   "places_tied": 12,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 4,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 3,
+   "ties": 14
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 4.28,
+  "processor_seconds_of_the_bed": 2.34
+ },
+ "6702_odd3": {
+  "seed": 6702,
+  "centre": [
+   0.137,
+   -0.291
+  ],
+  "side": 3.0,
+  "asked_mm": 96.89,
+  "made_over_asked": 0.871,
+  "capillaries_traced": 1240,
+  "parts": 1535,
+  "without_any_length": 121,
+  "joins": 1860,
+  "links": 2919,
+  "link_points": 4088,
+  "link_points_every_edge_behind_a_lumen": 435,
+  "link_points_no_edge_in_reach": 117,
+  "share_of_the_bed_taken_out_in_what_is_saved": 0.10584883968003928,
+  "widest_branch_taken_out_mm": 0.40940528336942317,
+  "blind_ends_beyond_the_bound_taken_out_mm (built box)": 0.0,
+  "left_standing_in_the_built_box": {
+   "pieces": 0,
+   "mm": 0.0
+  },
+  "left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "where": []
+  },
+  "on_the_nerve_head": {
+   "length_of_the_bed_before_mm": 0.0,
+   "taken_out_mm": 0.0,
+   "share_taken_out": 0.0,
+   "left_standing_on_no_way_mm": 0.0
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "prototype_left_standing_in_what_is_saved": {
+   "pieces": 0,
+   "mm": 0.0,
+   "by_bed": {}
+  },
+  "seconds_of_the_bed": 1.46,
+  "processor_seconds_of_the_bed": 1.41
+ }
+}

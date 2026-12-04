@@ -25,3 +25,47 @@ macula/engine_verify/head_check/repo_unpatched/*
 # Printed output of fetches from literature services.
 continuity/reading/notes/*.out
 continuity/reading_check/notes/*.out
+
+# ---------------------------------------------------------------------------------------------------------------
+# Added for the second snapshot (4 December 2026).
+
+# The ten files that the last check of the first snapshot took out (they stood in
+# staging/left_out_after_the_last_check.txt of the first snapshot).
+# One score per image of ROSE-1 in a table with a general name (five tables), one count per picture of ROSE-1 in a log.
+round2/judging/transfer/verify/shadow/eval/results_dev.json
+eval/verify/shadow/eval/results_dev.json
+eval/verify/out/code_as_found/results_dev.json
+pilot/verify/shadow/eval/results_dev.json
+round2/judging/transfer/out/state_before/results_dev.json
+grader/work/border_reading.log
+# The first inventory of the data sets and the files it was built from: remarks on what other people posted, a reading
+# of licences written for the owner, the address of a file on a share. The checked inventory supersedes it.
+data/inventory.md
+data/_logs/inventory_head.md
+data/_logs/final_table.md
+data/_scripts/build_inventory.py
+
+# New since the first snapshot.
+# Scores of single pictures of ROSE-1 (five per test and training) in a table with a general name.
+macula/transfer_by_trees/verify/work/v_tables.json
+# Tables of fits, checks and tests that are documents by their ending and are named after ROSE (statistics over its
+# pictures): left out like the tables of that name which the script leaves out by its own rule.
+forms/fit/out/choose__rose1__self_w__real.md
+forms/fit/out/floor__rose1__self_w.md
+forms/fit/out/kind_bias__rose1__hand.md
+forms/fit/out/kind_bias__rose1__self_w+1um.md
+forms/verify/out/mine__rose1__self_w.md
+forms/verify/out/prop_cost__rose1.md
+macula/transfer_by_trees/build/tests_out/equiv_rose1_dvc_root/addendum.md
+macula/transfer_by_trees/build/tests_out/equiv_rose1_dvc_root/tables.md
+forms/*rose1*.md
+forms/*rose_o*.md
+*/out/*rose1*.md
+*/out/*rose_o*.md
+*/tests_out/*rose1*/*
+*/tests_out/*rose_o*/*
+# Two listings of the processes of the machine: the first names a model, both hold the command lines of the session.
+eval/e35_design/scout/machine_before.txt
+eval/e35_design/scout/machine_after.txt
+
+# Further paths are named in a list that is not published: files that are no part of this work.

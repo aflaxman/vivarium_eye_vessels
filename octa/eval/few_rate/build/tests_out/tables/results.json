@@ -1,0 +1,4456 @@
+{
+ "written_utc": "2026-12-04 04:48:16",
+ "addendum_sha256": "f9402eaead09d1a07cd1efedb259499f420849112d0714060e58c672f6ac0bfe",
+ "first_addendum_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+ "runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/tests_out/tables/runs",
+ "first_runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/tests_out/tables/first/runs",
+ "records_not_used": [
+  "fewrate__foreign.json: made under another addendum (eeeeeeeeeeee)"
+ ],
+ "jobs_planned": 40,
+ "jobs_with_a_record": 40,
+ "versions_of_the_code_among_the_records": 1,
+ "first_records_read": 24,
+ "first_records_of_another_addendum": 1,
+ "first_records_not_a_cell_of_this_plan": 0,
+ "note": "validation parts alone; no test image; no composite score; this experiment's records and the first test's are never pooled",
+ "blocks": [
+  {
+   "test": "giarratano",
+   "k": 20,
+   "primary": "dice",
+   "variants": [
+    "base",
+    "rate",
+    "long",
+    "slow"
+   ],
+   "inits": [
+    "scratch",
+    "nullcurves",
+    "kreitner",
+    "g1_units_svc"
+   ],
+   "n_scored": 2,
+   "scored_ids": [
+    "22",
+    "23"
+   ],
+   "floor": 0.01,
+   "reproduced": [
+    {
+     "init": "kreitner",
+     "draw": 0,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": true,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [],
+     "score": 0.756,
+     "first_test_score": 0.756
+    },
+    {
+     "init": "scratch",
+     "draw": 0,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": true,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [],
+     "score": 0.76,
+     "first_test_score": 0.76
+    },
+    {
+     "init": "scratch",
+     "draw": 1,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": true,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [],
+     "score": 0.762,
+     "first_test_score": 0.762
+    },
+    {
+     "init": "scratch",
+     "draw": 2,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": false,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [
+      "loss_last"
+     ],
+     "score": 0.761,
+     "first_test_score": 0.761
+    }
+   ],
+   "scores": [
+    {
+     "who": "first",
+     "init": "scratch",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.002,
+     "per_draw": [
+      0.76,
+      0.762,
+      0.761
+     ],
+     "mean": 0.761,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.76,
+      0.762,
+      0.761
+     ],
+     "wide_mean": 0.761,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.039000000000000035,
+     "curve": null
+    },
+    {
+     "who": "base",
+     "init": "scratch",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.002,
+     "per_draw": [
+      0.76,
+      0.762,
+      0.761
+     ],
+     "mean": 0.761,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.76,
+      0.762,
+      0.761
+     ],
+     "wide_mean": 0.761,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.4999
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.039000000000000035,
+     "curve": [
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667,
+      0.49996666666666667
+     ]
+    },
+    {
+     "who": "long",
+     "init": "scratch",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 160,
+     "lr": 0.002,
+     "per_draw": [
+      0.77,
+      0.772,
+      0.771
+     ],
+     "mean": 0.771,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.77,
+      0.772,
+      0.771
+     ],
+     "wide_mean": 0.771,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.83,
+      0.83,
+      0.83
+     ],
+     "loss_last": [
+      0.45,
+      0.45,
+      0.45
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.05899999999999994,
+     "curve": [
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ]
+    },
+    {
+     "who": "slow",
+     "init": "scratch",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.0003,
+     "per_draw": [
+      0.7,
+      0.705,
+      0.702
+     ],
+     "mean": 0.7023333333333333,
+     "sd": 0.0025166114784235857,
+     "per_draw_wide": [
+      0.7,
+      0.705,
+      0.702
+     ],
+     "wide_mean": 0.7023333333333333,
+     "wide_sd": 0.0025166114784235857,
+     "fit": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "loss_last": [
+      0.6,
+      0.6,
+      0.6
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": -0.0023333333333333353,
+     "curve": [
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ]
+    },
+    {
+     "who": "first",
+     "init": "nullcurves",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.0003,
+     "per_draw": [
+      0.748,
+      0.75,
+      0.75
+     ],
+     "mean": 0.7493333333333334,
+     "sd": 0.0011547005383792525,
+     "per_draw_wide": [
+      0.748,
+      0.75,
+      0.75
+     ],
+     "wide_mean": 0.7493333333333334,
+     "wide_sd": 0.0011547005383792525,
+     "fit": [
+      0.79,
+      0.79,
+      0.79
+     ],
+     "loss_last": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.040666666666666705,
+     "curve": null
+    },
+    {
+     "who": "rate",
+     "init": "nullcurves",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.002,
+     "per_draw": [
+      0.762,
+      0.765,
+      0.762
+     ],
+     "mean": 0.763,
+     "sd": 0.001732050807568879,
+     "per_draw_wide": [
+      0.762,
+      0.765,
+      0.762
+     ],
+     "wide_mean": 0.763,
+     "wide_sd": 0.001732050807568879,
+     "fit": [
+      0.79,
+      0.79,
+      0.81
+     ],
+     "loss_last": [
+      0.49,
+      0.49,
+      0.49
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.0336666666666667,
+     "curve": [
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49
+     ]
+    },
+    {
+     "who": "long",
+     "init": "nullcurves",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 160,
+     "lr": 0.0003,
+     "per_draw": [
+      0.758,
+      0.759,
+      0.76
+     ],
+     "mean": 0.759,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.758,
+      0.759,
+      0.76
+     ],
+     "wide_mean": 0.759,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.82,
+      0.82,
+      0.82
+     ],
+     "loss_last": [
+      0.46,
+      0.46,
+      0.46
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.06099999999999994,
+     "curve": [
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46
+     ]
+    },
+    {
+     "who": "first",
+     "init": "kreitner",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.0003,
+     "per_draw": [
+      0.756,
+      0.755,
+      0.756
+     ],
+     "mean": 0.7556666666666666,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.756,
+      0.755,
+      0.756
+     ],
+     "wide_mean": 0.7556666666666666,
+     "wide_sd": 0.0005773502691896262,
+     "fit": [
+      0.795,
+      0.795,
+      0.795
+     ],
+     "loss_last": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.039333333333333366,
+     "curve": null
+    },
+    {
+     "who": "base",
+     "init": "kreitner",
+     "draws": [
+      0
+     ],
+     "n": 1,
+     "complete": false,
+     "steps": 40,
+     "lr": 0.0003,
+     "per_draw": [
+      0.756
+     ],
+     "mean": 0.756,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.756
+     ],
+     "wide_mean": 0.756,
+     "wide_sd": 0.0,
+     "fit": [
+      0.795
+     ],
+     "loss_last": [
+      0.52
+     ],
+     "loss_first": [
+      1.0
+     ],
+     "thresholds": [
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.039000000000000035,
+     "curve": [
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52,
+      0.52
+     ]
+    },
+    {
+     "who": "rate",
+     "init": "kreitner",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.002,
+     "per_draw": [
+      0.775,
+      0.778,
+      0.776
+     ],
+     "mean": 0.7763333333333334,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      0.775,
+      0.778,
+      0.776
+     ],
+     "wide_mean": 0.7763333333333334,
+     "wide_sd": 0.0015275252316519481,
+     "fit": [
+      0.81,
+      0.81,
+      0.81
+     ],
+     "loss_last": [
+      0.49,
+      0.49,
+      0.49
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.0336666666666667,
+     "curve": [
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49
+     ]
+    },
+    {
+     "who": "long",
+     "init": "kreitner",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 160,
+     "lr": 0.0003,
+     "per_draw": [
+      0.771,
+      0.77,
+      0.772
+     ],
+     "mean": 0.771,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.771,
+      0.77,
+      0.772
+     ],
+     "wide_mean": 0.771,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.83,
+      0.83,
+      0.83
+     ],
+     "loss_last": [
+      0.46,
+      0.46,
+      0.46
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.05899999999999994,
+     "curve": [
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46
+     ]
+    },
+    {
+     "who": "first",
+     "init": "g1_units_svc",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.0003,
+     "per_draw": [
+      0.75,
+      0.751,
+      0.749
+     ],
+     "mean": 0.75,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.75,
+      0.751,
+      0.749
+     ],
+     "wide_mean": 0.75,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.78,
+      0.78,
+      0.78
+     ],
+     "loss_last": [
+      0.52,
+      0.52,
+      0.52
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.030000000000000027,
+     "curve": null
+    },
+    {
+     "who": "rate",
+     "init": "g1_units_svc",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 40,
+     "lr": 0.002,
+     "per_draw": [
+      0.775,
+      0.778,
+      0.776
+     ],
+     "mean": 0.7763333333333334,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      0.775,
+      0.755,
+      0.776
+     ],
+     "wide_mean": 0.7686666666666667,
+     "wide_sd": 0.011846237095944585,
+     "fit": [
+      0.81,
+      0.81,
+      0.81
+     ],
+     "loss_last": [
+      0.49,
+      0.49,
+      0.49
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.0336666666666667,
+     "curve": [
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49,
+      0.49
+     ]
+    },
+    {
+     "who": "long",
+     "init": "g1_units_svc",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 160,
+     "lr": 0.0003,
+     "per_draw": [
+      0.74,
+      0.742,
+      0.741
+     ],
+     "mean": 0.741,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.74,
+      0.742,
+      0.741
+     ],
+     "wide_mean": 0.741,
+     "wide_sd": 0.0010000000000000009,
+     "fit": [
+      0.82,
+      0.82,
+      0.82
+     ],
+     "loss_last": [
+      0.46,
+      0.46,
+      0.46
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.07899999999999996,
+     "curve": [
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.46
+     ]
+    }
+   ],
+   "to_scratch": [
+    {
+     "variant": "first",
+     "a": "nullcurves",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.01200000000000001,
+      -0.01200000000000001,
+      -0.01100000000000001
+     ],
+     "mean": -0.011666666666666678,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      -0.01200000000000001,
+      -0.01200000000000001,
+      -0.01100000000000001
+     ],
+     "wide_mean": -0.011666666666666678,
+     "wide_sd": 0.0005773502691896262,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "fit_mean": -0.010000000000000009,
+     "loss_per_draw": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018
+     ],
+     "loss_mean": 0.020000000000000018,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "nullcurves",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0020000000000000018,
+      0.0030000000000000027,
+      0.0010000000000000009
+     ],
+     "mean": 0.0020000000000000018,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.0020000000000000018,
+      0.0030000000000000027,
+      0.0010000000000000009
+     ],
+     "wide_mean": 0.0020000000000000018,
+     "wide_sd": 0.0010000000000000009,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the mean is under the floor of 0.010",
+     "fit_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      0.010000000000000009
+     ],
+     "fit_mean": -0.003333333333333336,
+     "loss_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.00990000000000002
+     ],
+     "loss_mean": -0.00996666666666668,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "a": "nullcurves",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.01200000000000001,
+      -0.013000000000000012,
+      -0.01100000000000001
+     ],
+     "mean": -0.01200000000000001,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      -0.01200000000000001,
+      -0.013000000000000012,
+      -0.01100000000000001
+     ],
+     "wide_mean": -0.01200000000000001,
+     "wide_sd": 0.0010000000000000009,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "fit_mean": -0.010000000000000009,
+     "loss_per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "loss_mean": 0.010000000000000009,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "equal_low_rate",
+     "a": "nullcurves",
+     "b": "scratch",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.04800000000000004,
+      0.04500000000000004,
+      0.04800000000000004
+     ],
+     "mean": 0.04700000000000004,
+     "sd": 0.001732050807568879,
+     "per_draw_wide": [
+      0.04800000000000004,
+      0.04500000000000004,
+      0.04800000000000004
+     ],
+     "wide_mean": 0.04700000000000004,
+     "wide_sd": 0.001732050807568879,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.09000000000000008,
+      0.09000000000000008,
+      0.09000000000000008
+     ],
+     "fit_mean": 0.09000000000000008,
+     "loss_per_draw": [
+      -0.07999999999999996,
+      -0.07999999999999996,
+      -0.07999999999999996
+     ],
+     "loss_mean": -0.07999999999999996,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "kreitner",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.0040000000000000036,
+      -0.007000000000000006,
+      -0.0050000000000000044
+     ],
+     "mean": -0.005333333333333338,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      -0.0040000000000000036,
+      -0.007000000000000006,
+      -0.0050000000000000044
+     ],
+     "wide_mean": -0.005333333333333338,
+     "wide_sd": 0.0015275252316519481,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the mean is under the floor of 0.010",
+     "fit_per_draw": [
+      -0.0050000000000000044,
+      -0.0050000000000000044,
+      -0.0050000000000000044
+     ],
+     "fit_mean": -0.0050000000000000044,
+     "loss_per_draw": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018
+     ],
+     "loss_mean": 0.020000000000000018,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "kreitner",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.015000000000000013,
+      0.016000000000000014,
+      0.015000000000000013
+     ],
+     "mean": 0.015333333333333346,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.015000000000000013,
+      0.016000000000000014,
+      0.015000000000000013
+     ],
+     "wide_mean": 0.015333333333333346,
+     "wide_sd": 0.0005773502691896262,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "fit_mean": 0.010000000000000009,
+     "loss_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.00990000000000002
+     ],
+     "loss_mean": -0.00996666666666668,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "a": "kreitner",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0010000000000000009,
+      -0.0020000000000000018,
+      0.0010000000000000009
+     ],
+     "mean": 0.0,
+     "sd": 0.001732050807568879,
+     "per_draw_wide": [
+      0.0010000000000000009,
+      -0.0020000000000000018,
+      0.0010000000000000009
+     ],
+     "wide_mean": 0.0,
+     "wide_sd": 0.001732050807568879,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the draws do not agree in sign",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "loss_mean": 0.010000000000000009,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "equal_low_rate",
+     "a": "kreitner",
+     "b": "scratch",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.05600000000000005,
+      0.050000000000000044,
+      0.05400000000000005
+     ],
+     "mean": 0.05333333333333338,
+     "sd": 0.0030550504633038962,
+     "per_draw_wide": [
+      0.05600000000000005,
+      0.050000000000000044,
+      0.05400000000000005
+     ],
+     "wide_mean": 0.05333333333333338,
+     "wide_sd": 0.0030550504633038962,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.09500000000000008,
+      0.09500000000000008,
+      0.09500000000000008
+     ],
+     "fit_mean": 0.09500000000000008,
+     "loss_per_draw": [
+      -0.07999999999999996,
+      -0.07999999999999996,
+      -0.07999999999999996
+     ],
+     "loss_mean": -0.07999999999999996,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "g1_units_svc",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.010000000000000009,
+      -0.01100000000000001,
+      -0.01200000000000001
+     ],
+     "mean": -0.01100000000000001,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      -0.010000000000000009,
+      -0.01100000000000001,
+      -0.01200000000000001
+     ],
+     "wide_mean": -0.01100000000000001,
+     "wide_sd": 0.0010000000000000009,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      -0.020000000000000018,
+      -0.020000000000000018,
+      -0.020000000000000018
+     ],
+     "fit_mean": -0.020000000000000018,
+     "loss_per_draw": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018
+     ],
+     "loss_mean": 0.020000000000000018,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "g1_units_svc",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.015000000000000013,
+      0.016000000000000014,
+      0.015000000000000013
+     ],
+     "mean": 0.015333333333333346,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.015000000000000013,
+      -0.007000000000000006,
+      0.015000000000000013
+     ],
+     "wide_mean": 0.007666666666666673,
+     "wide_sd": 0.012701705922171779,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "it does not hold with the wider grid",
+     "fit_per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "fit_mean": 0.010000000000000009,
+     "loss_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.00990000000000002
+     ],
+     "loss_mean": -0.00996666666666668,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "a": "g1_units_svc",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.030000000000000027,
+      -0.030000000000000027,
+      -0.030000000000000027
+     ],
+     "mean": -0.030000000000000027,
+     "sd": 0.0,
+     "per_draw_wide": [
+      -0.030000000000000027,
+      -0.030000000000000027,
+      -0.030000000000000027
+     ],
+     "wide_mean": -0.030000000000000027,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "fit_mean": -0.010000000000000009,
+     "loss_per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "loss_mean": 0.010000000000000009,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "equal_low_rate",
+     "a": "g1_units_svc",
+     "b": "scratch",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.050000000000000044,
+      0.04600000000000004,
+      0.04700000000000004
+     ],
+     "mean": 0.04766666666666671,
+     "sd": 0.0020816659994661348,
+     "per_draw_wide": [
+      0.050000000000000044,
+      0.04600000000000004,
+      0.04700000000000004
+     ],
+     "wide_mean": 0.04766666666666671,
+     "wide_sd": 0.0020816659994661348,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.08000000000000007,
+      0.08000000000000007,
+      0.08000000000000007
+     ],
+     "fit_mean": 0.08000000000000007,
+     "loss_per_draw": [
+      -0.07999999999999996,
+      -0.07999999999999996,
+      -0.07999999999999996
+     ],
+     "loss_mean": -0.07999999999999996,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "effects": [
+    {
+     "variant": "long",
+     "init": "scratch",
+     "minus": "from scratch with the first test's constants, made again here (base)",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "mean": 0.010000000000000009,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "wide_mean": 0.010000000000000009,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.029999999999999916,
+      0.029999999999999916,
+      0.029999999999999916
+     ],
+     "fit_mean": 0.029999999999999916,
+     "loss_per_draw": [
+      -0.04999999999999999,
+      -0.04999999999999999,
+      -0.0499
+     ],
+     "loss_mean": -0.04996666666666666,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "slow",
+     "init": "scratch",
+     "minus": "from scratch with the first test's constants, made again here (base)",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.06000000000000005,
+      -0.05700000000000005,
+      -0.05900000000000005
+     ],
+     "mean": -0.05866666666666672,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      -0.06000000000000005,
+      -0.05700000000000005,
+      -0.05900000000000005
+     ],
+     "wide_mean": -0.05866666666666672,
+     "wide_sd": 0.0015275252316519481,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      -0.10000000000000009,
+      -0.10000000000000009,
+      -0.10000000000000009
+     ],
+     "fit_mean": -0.10000000000000009,
+     "loss_per_draw": [
+      0.09999999999999998,
+      0.09999999999999998,
+      0.10009999999999997
+     ],
+     "loss_mean": 0.10003333333333331,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": true,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "init": "nullcurves",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.014000000000000012,
+      0.015000000000000013,
+      0.01200000000000001
+     ],
+     "mean": 0.01366666666666668,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      0.014000000000000012,
+      0.015000000000000013,
+      0.01200000000000001
+     ],
+     "wide_mean": 0.01366666666666668,
+     "wide_sd": 0.0015275252316519481,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.020000000000000018
+     ],
+     "fit_mean": 0.006666666666666672,
+     "loss_per_draw": [
+      -0.030000000000000027,
+      -0.030000000000000027,
+      -0.030000000000000027
+     ],
+     "loss_mean": -0.030000000000000027,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "init": "nullcurves",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.010000000000000009,
+      0.009000000000000008,
+      0.010000000000000009
+     ],
+     "mean": 0.009666666666666676,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.010000000000000009,
+      0.009000000000000008,
+      0.010000000000000009
+     ],
+     "wide_mean": 0.009666666666666676,
+     "wide_sd": 0.0005773502691896262,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the mean is under the floor of 0.010",
+     "fit_per_draw": [
+      0.029999999999999916,
+      0.029999999999999916,
+      0.029999999999999916
+     ],
+     "fit_mean": 0.029999999999999916,
+     "loss_per_draw": [
+      -0.06,
+      -0.06,
+      -0.06
+     ],
+     "loss_mean": -0.06,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "init": "kreitner",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.019000000000000017,
+      0.02300000000000002,
+      0.020000000000000018
+     ],
+     "mean": 0.020666666666666684,
+     "sd": 0.0020816659994661348,
+     "per_draw_wide": [
+      0.019000000000000017,
+      0.02300000000000002,
+      0.020000000000000018
+     ],
+     "wide_mean": 0.020666666666666684,
+     "wide_sd": 0.0020816659994661348,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.015000000000000013,
+      0.015000000000000013,
+      0.015000000000000013
+     ],
+     "fit_mean": 0.015000000000000013,
+     "loss_per_draw": [
+      -0.030000000000000027,
+      -0.030000000000000027,
+      -0.030000000000000027
+     ],
+     "loss_mean": -0.030000000000000027,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "init": "kreitner",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.015000000000000013,
+      0.015000000000000013,
+      0.016000000000000014
+     ],
+     "mean": 0.015333333333333346,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.015000000000000013,
+      0.015000000000000013,
+      0.016000000000000014
+     ],
+     "wide_mean": 0.015333333333333346,
+     "wide_sd": 0.0005773502691896262,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.03499999999999992,
+      0.03499999999999992,
+      0.03499999999999992
+     ],
+     "fit_mean": 0.03499999999999992,
+     "loss_per_draw": [
+      -0.06,
+      -0.06,
+      -0.06
+     ],
+     "loss_mean": -0.06,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "init": "g1_units_svc",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.025000000000000022,
+      0.027000000000000024,
+      0.027000000000000024
+     ],
+     "mean": 0.026333333333333358,
+     "sd": 0.0011547005383792525,
+     "per_draw_wide": [
+      0.025000000000000022,
+      0.0040000000000000036,
+      0.027000000000000024
+     ],
+     "wide_mean": 0.018666666666666682,
+     "wide_sd": 0.01274100990241094,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.030000000000000027,
+      0.030000000000000027,
+      0.030000000000000027
+     ],
+     "fit_mean": 0.030000000000000027,
+     "loss_per_draw": [
+      -0.030000000000000027,
+      -0.030000000000000027,
+      -0.030000000000000027
+     ],
+     "loss_mean": -0.030000000000000027,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "init": "g1_units_svc",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.010000000000000009,
+      -0.009000000000000008,
+      -0.008000000000000007
+     ],
+     "mean": -0.009000000000000008,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      -0.010000000000000009,
+      -0.009000000000000008,
+      -0.008000000000000007
+     ],
+     "wide_mean": -0.009000000000000008,
+     "wide_sd": 0.0010000000000000009,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the mean is under the floor of 0.010",
+     "fit_per_draw": [
+      0.039999999999999925,
+      0.039999999999999925,
+      0.039999999999999925
+     ],
+     "fit_mean": 0.039999999999999925,
+     "loss_per_draw": [
+      -0.06,
+      -0.06,
+      -0.06
+     ],
+     "loss_mean": -0.06,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": true,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "pairs": [
+    {
+     "variant": "first",
+     "a": "kreitner",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.008000000000000007,
+      0.0050000000000000044,
+      0.006000000000000005
+     ],
+     "mean": 0.006333333333333339,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      0.008000000000000007,
+      0.0050000000000000044,
+      0.006000000000000005
+     ],
+     "wide_mean": 0.006333333333333339,
+     "wide_sd": 0.0015275252316519481,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the mean is under the floor of 0.010",
+     "fit_per_draw": [
+      0.0050000000000000044,
+      0.0050000000000000044,
+      0.0050000000000000044
+     ],
+     "fit_mean": 0.0050000000000000044,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "kreitner",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.013000000000000012,
+      0.013000000000000012,
+      0.014000000000000012
+     ],
+     "mean": 0.013333333333333345,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.013000000000000012,
+      0.013000000000000012,
+      0.014000000000000012
+     ],
+     "wide_mean": 0.013333333333333345,
+     "wide_sd": 0.0005773502691896262,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.0
+     ],
+     "fit_mean": 0.013333333333333345,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "a": "kreitner",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.013000000000000012,
+      0.01100000000000001,
+      0.01200000000000001
+     ],
+     "mean": 0.01200000000000001,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      0.013000000000000012,
+      0.01100000000000001,
+      0.01200000000000001
+     ],
+     "wide_mean": 0.01200000000000001,
+     "wide_sd": 0.0010000000000000009,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "fit_mean": 0.010000000000000009,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": true,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "g1_units_svc",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0020000000000000018,
+      0.0010000000000000009,
+      -0.0010000000000000009
+     ],
+     "mean": 0.0006666666666666673,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      0.0020000000000000018,
+      0.0010000000000000009,
+      -0.0010000000000000009
+     ],
+     "wide_mean": 0.0006666666666666673,
+     "wide_sd": 0.0015275252316519481,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the draws do not agree in sign",
+     "fit_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "fit_mean": -0.010000000000000009,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "g1_units_svc",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.013000000000000012,
+      0.013000000000000012,
+      0.014000000000000012
+     ],
+     "mean": 0.013333333333333345,
+     "sd": 0.0005773502691896262,
+     "per_draw_wide": [
+      0.013000000000000012,
+      -0.010000000000000009,
+      0.014000000000000012
+     ],
+     "wide_mean": 0.005666666666666671,
+     "wide_sd": 0.013576941236277546,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "it does not hold with the wider grid",
+     "fit_per_draw": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.0
+     ],
+     "fit_mean": 0.013333333333333345,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "a": "g1_units_svc",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.018000000000000016,
+      -0.017000000000000015,
+      -0.019000000000000017
+     ],
+     "mean": -0.018000000000000016,
+     "sd": 0.0010000000000000009,
+     "per_draw_wide": [
+      -0.018000000000000016,
+      -0.017000000000000015,
+      -0.019000000000000017
+     ],
+     "wide_mean": -0.018000000000000016,
+     "wide_sd": 0.0010000000000000009,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "g1_units_svc",
+     "b": "kreitner",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.006000000000000005,
+      -0.0040000000000000036,
+      -0.007000000000000006
+     ],
+     "mean": -0.005666666666666671,
+     "sd": 0.0015275252316519481,
+     "per_draw_wide": [
+      -0.006000000000000005,
+      -0.0040000000000000036,
+      -0.007000000000000006
+     ],
+     "wide_mean": -0.005666666666666671,
+     "wide_sd": 0.0015275252316519481,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the mean is under the floor of 0.010",
+     "fit_per_draw": [
+      -0.015000000000000013,
+      -0.015000000000000013,
+      -0.015000000000000013
+     ],
+     "fit_mean": -0.015000000000000013,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "g1_units_svc",
+     "b": "kreitner",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.0,
+      -0.02300000000000002,
+      0.0
+     ],
+     "wide_mean": -0.007666666666666673,
+     "wide_sd": 0.013279056191361405,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the draws do not agree in sign",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "long",
+     "a": "g1_units_svc",
+     "b": "kreitner",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.031000000000000028,
+      -0.028000000000000025,
+      -0.031000000000000028
+     ],
+     "mean": -0.030000000000000027,
+     "sd": 0.001732050807568879,
+     "per_draw_wide": [
+      -0.031000000000000028,
+      -0.028000000000000025,
+      -0.031000000000000028
+     ],
+     "wide_mean": -0.030000000000000027,
+     "wide_sd": 0.001732050807568879,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "fit_mean": -0.010000000000000009,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": true,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "statements": [
+    {
+     "init": "nullcurves",
+     "first": {
+      "mean": -0.011666666666666678,
+      "reading": "down",
+      "one_sign_negative": true
+     },
+     "variants": {
+      "rate": {
+       "mean": 0.0020000000000000018,
+       "sd": 0.0010000000000000009,
+       "reading": "nothing",
+       "why": "the mean is under the floor of 0.010",
+       "fit_mean": -0.003333333333333336,
+       "loss_mean": -0.00996666666666668,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": false,
+       "share_of_the_first_tests_deficit_that_is_gone": 1.1714285714285715,
+       "statement": "no difference to from scratch is shown; the cost that the first test read is not read under this variant"
+      },
+      "long": {
+       "mean": -0.01200000000000001,
+       "sd": 0.0010000000000000009,
+       "reading": "down",
+       "why": "",
+       "fit_mean": -0.010000000000000009,
+       "loss_mean": 0.010000000000000009,
+       "fit_lower_in_every_draw": true,
+       "loss_higher_in_every_draw": true,
+       "share_of_the_first_tests_deficit_that_is_gone": -0.02857142857142847,
+       "statement": "STILL BELOW from scratch, and still lower on its own training images in every draw: this variant has not taken the handicap out"
+      }
+     },
+     "variants_agree": false
+    },
+    {
+     "init": "kreitner",
+     "first": {
+      "mean": -0.005333333333333338,
+      "reading": "nothing",
+      "one_sign_negative": true
+     },
+     "variants": {
+      "rate": {
+       "mean": 0.015333333333333346,
+       "sd": 0.0005773502691896262,
+       "reading": "up",
+       "why": "",
+       "fit_mean": 0.010000000000000009,
+       "loss_mean": -0.00996666666666668,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": false,
+       "share_of_the_first_tests_deficit_that_is_gone": 3.8749999999999996,
+       "statement": "HELPS: above from scratch under this variant"
+      },
+      "long": {
+       "mean": 0.0,
+       "sd": 0.001732050807568879,
+       "reading": "nothing",
+       "why": "the draws do not agree in sign",
+       "fit_mean": 0.0,
+       "loss_mean": 0.010000000000000009,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": true,
+       "share_of_the_first_tests_deficit_that_is_gone": 1.0,
+       "statement": "no difference to from scratch is shown"
+      }
+     },
+     "variants_agree": false
+    },
+    {
+     "init": "g1_units_svc",
+     "first": {
+      "mean": -0.01100000000000001,
+      "reading": "down",
+      "one_sign_negative": true
+     },
+     "variants": {
+      "rate": {
+       "mean": 0.015333333333333346,
+       "sd": 0.0005773502691896262,
+       "reading": "nothing",
+       "why": "it does not hold with the wider grid",
+       "fit_mean": 0.010000000000000009,
+       "loss_mean": -0.00996666666666668,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": false,
+       "share_of_the_first_tests_deficit_that_is_gone": 2.3939393939393936,
+       "statement": "no difference to from scratch is shown; the cost that the first test read is not read under this variant"
+      },
+      "long": {
+       "mean": -0.030000000000000027,
+       "sd": 0.0,
+       "reading": "down",
+       "why": "",
+       "fit_mean": -0.010000000000000009,
+       "loss_mean": 0.010000000000000009,
+       "fit_lower_in_every_draw": true,
+       "loss_higher_in_every_draw": true,
+       "share_of_the_first_tests_deficit_that_is_gone": -1.727272727272727,
+       "statement": "STILL BELOW from scratch, and still lower on its own training images in every draw: this variant has not taken the handicap out"
+      }
+     },
+     "variants_agree": false
+    }
+   ],
+   "flags": [],
+   "handicap": {
+    "a": true,
+    "b": true,
+    "starts_mended": 3,
+    "n_starts": 3,
+    "verdict": "THE HANDICAP WAS REAL: the rate alone costs training from scratch more than the floor, and at the rate of training from scratch the starts no longer show what the diagnosis found",
+    "slow": "down",
+    "slow_mean": -0.05866666666666672,
+    "starts": [
+     {
+      "init": "nullcurves",
+      "complete": true,
+      "not_lower_on_its_training_images_in_every_draw": true,
+      "difference_to_scratch_moved_up_in_every_draw": true,
+      "moved_per_draw": [
+       0.014000000000000012,
+       0.015000000000000013,
+       0.01200000000000001
+      ],
+      "mended": true
+     },
+     {
+      "init": "kreitner",
+      "complete": true,
+      "not_lower_on_its_training_images_in_every_draw": true,
+      "difference_to_scratch_moved_up_in_every_draw": true,
+      "moved_per_draw": [
+       0.019000000000000017,
+       0.02300000000000002,
+       0.020000000000000018
+      ],
+      "mended": true
+     },
+     {
+      "init": "g1_units_svc",
+      "complete": true,
+      "not_lower_on_its_training_images_in_every_draw": true,
+      "difference_to_scratch_moved_up_in_every_draw": true,
+      "moved_per_draw": [
+       0.025000000000000022,
+       0.027000000000000024,
+       0.027000000000000024
+      ],
+      "mended": true
+     }
+    ]
+   }
+  },
+  {
+   "test": "giarratano",
+   "k": 1,
+   "primary": "dice",
+   "variants": [
+    "base",
+    "rate"
+   ],
+   "inits": [
+    "scratch",
+    "nullcurves",
+    "kreitner",
+    "g1_units_svc"
+   ],
+   "n_scored": 2,
+   "scored_ids": [
+    "22",
+    "23"
+   ],
+   "floor": 0.01,
+   "reproduced": [
+    {
+     "init": "scratch",
+     "draw": 0,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": true,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [],
+     "score": 0.7,
+     "first_test_score": 0.7
+    },
+    {
+     "init": "scratch",
+     "draw": 1,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": true,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [],
+     "score": 0.72,
+     "first_test_score": 0.72
+    },
+    {
+     "init": "scratch",
+     "draw": 2,
+     "made": true,
+     "first_test_has_it": true,
+     "identical": true,
+     "largest_difference_of_a_score": 0.0,
+     "fields_that_differ": [],
+     "score": 0.71,
+     "first_test_score": 0.71
+    }
+   ],
+   "scores": [
+    {
+     "who": "first",
+     "init": "scratch",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.002,
+     "per_draw": [
+      0.7,
+      0.72,
+      0.71
+     ],
+     "mean": 0.71,
+     "sd": 0.010000000000000009,
+     "per_draw_wide": [
+      0.7,
+      0.72,
+      0.71
+     ],
+     "wide_mean": 0.71,
+     "wide_sd": 0.010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.09000000000000008,
+     "curve": null
+    },
+    {
+     "who": "base",
+     "init": "scratch",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.002,
+     "per_draw": [
+      0.7,
+      0.72,
+      0.71
+     ],
+     "mean": 0.71,
+     "sd": 0.010000000000000009,
+     "per_draw_wide": [
+      0.7,
+      0.72,
+      0.71
+     ],
+     "wide_mean": 0.71,
+     "wide_sd": 0.010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.09000000000000008,
+     "curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "who": "first",
+     "init": "nullcurves",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.0003,
+     "per_draw": [
+      0.75,
+      0.76,
+      0.755
+     ],
+     "mean": 0.755,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      0.75,
+      0.76,
+      0.755
+     ],
+     "wide_mean": 0.755,
+     "wide_sd": 0.0050000000000000044,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.04500000000000004,
+     "curve": null
+    },
+    {
+     "who": "rate",
+     "init": "nullcurves",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.002,
+     "per_draw": [
+      0.69,
+      0.7,
+      0.695
+     ],
+     "mean": 0.695,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      0.69,
+      0.7,
+      0.695
+     ],
+     "wide_mean": 0.695,
+     "wide_sd": 0.0050000000000000044,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.1050000000000001,
+     "curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "who": "first",
+     "init": "kreitner",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.0003,
+     "per_draw": [
+      0.71,
+      0.73,
+      0.72
+     ],
+     "mean": 0.7200000000000001,
+     "sd": 0.010000000000000009,
+     "per_draw_wide": [
+      0.71,
+      0.73,
+      0.72
+     ],
+     "wide_mean": 0.7200000000000001,
+     "wide_sd": 0.010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.08000000000000007,
+     "curve": null
+    },
+    {
+     "who": "rate",
+     "init": "kreitner",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.002,
+     "per_draw": [
+      0.72,
+      0.74,
+      0.73
+     ],
+     "mean": 0.73,
+     "sd": 0.010000000000000009,
+     "per_draw_wide": [
+      0.72,
+      0.74,
+      0.73
+     ],
+     "wide_mean": 0.73,
+     "wide_sd": 0.010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.07000000000000006,
+     "curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "who": "first",
+     "init": "g1_units_svc",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.0003,
+     "per_draw": [
+      0.7,
+      0.72,
+      0.71
+     ],
+     "mean": 0.71,
+     "sd": 0.010000000000000009,
+     "per_draw_wide": [
+      0.7,
+      0.72,
+      0.71
+     ],
+     "wide_mean": 0.71,
+     "wide_sd": 0.010000000000000009,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.09000000000000008,
+     "curve": null
+    },
+    {
+     "who": "rate",
+     "init": "g1_units_svc",
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "n": 3,
+     "complete": true,
+     "steps": 20,
+     "lr": 0.002,
+     "per_draw": [
+      0.705,
+      0.715,
+      0.712
+     ],
+     "mean": 0.7106666666666666,
+     "sd": 0.005131601439446889,
+     "per_draw_wide": [
+      0.705,
+      0.715,
+      0.712
+     ],
+     "wide_mean": 0.7106666666666666,
+     "wide_sd": 0.005131601439446889,
+     "fit": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "loss_last": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "loss_first": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "thresholds": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "marked": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "labelled": 0.21,
+     "ceilings": 0,
+     "empty": 0,
+     "highest_outputs": [
+      0.99,
+      0.99,
+      0.99
+     ],
+     "train_time_s": 1.0,
+     "gap_fit_minus_validation": 0.08933333333333342,
+     "curve": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "to_scratch": [
+    {
+     "variant": "first",
+     "a": "nullcurves",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.050000000000000044,
+      0.040000000000000036,
+      0.04500000000000004
+     ],
+     "mean": 0.04500000000000004,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      0.050000000000000044,
+      0.040000000000000036,
+      0.04500000000000004
+     ],
+     "wide_mean": 0.04500000000000004,
+     "wide_sd": 0.0050000000000000044,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "nullcurves",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.010000000000000009,
+      -0.020000000000000018,
+      -0.015000000000000013
+     ],
+     "mean": -0.015000000000000013,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      -0.010000000000000009,
+      -0.020000000000000018,
+      -0.015000000000000013
+     ],
+     "wide_mean": -0.015000000000000013,
+     "wide_sd": 0.0050000000000000044,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "kreitner",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "mean": 0.010000000000000009,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "wide_mean": 0.010000000000000009,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "kreitner",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018
+     ],
+     "mean": 0.020000000000000018,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018
+     ],
+     "wide_mean": 0.020000000000000018,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "g1_units_svc",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mean": 0.0,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "wide_mean": 0.0,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the draws do not agree in sign",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "g1_units_svc",
+     "b": "scratch",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0050000000000000044,
+      -0.0050000000000000044,
+      0.0020000000000000018
+     ],
+     "mean": 0.0006666666666666673,
+     "sd": 0.005131601439446889,
+     "per_draw_wide": [
+      0.0050000000000000044,
+      -0.0050000000000000044,
+      0.0020000000000000018
+     ],
+     "wide_mean": 0.0006666666666666673,
+     "wide_sd": 0.005131601439446889,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the draws do not agree in sign",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "effects": [
+    {
+     "variant": "rate",
+     "init": "nullcurves",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.06000000000000005,
+      -0.06000000000000005,
+      -0.06000000000000005
+     ],
+     "mean": -0.06000000000000005,
+     "sd": 0.0,
+     "per_draw_wide": [
+      -0.06000000000000005,
+      -0.06000000000000005,
+      -0.06000000000000005
+     ],
+     "wide_mean": -0.06000000000000005,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "init": "kreitner",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "mean": 0.010000000000000009,
+     "sd": 0.0,
+     "per_draw_wide": [
+      0.010000000000000009,
+      0.010000000000000009,
+      0.010000000000000009
+     ],
+     "wide_mean": 0.010000000000000009,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "init": "g1_units_svc",
+     "minus": "the first test's run of the same start",
+     "between_experiments": true,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.0050000000000000044,
+      -0.0050000000000000044,
+      0.0020000000000000018
+     ],
+     "mean": 0.0006666666666666673,
+     "sd": 0.005131601439446889,
+     "per_draw_wide": [
+      0.0050000000000000044,
+      -0.0050000000000000044,
+      0.0020000000000000018
+     ],
+     "wide_mean": 0.0006666666666666673,
+     "wide_sd": 0.005131601439446889,
+     "floor": 0.01,
+     "reading": "nothing",
+     "why": "the draws do not agree in sign",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "pairs": [
+    {
+     "variant": "first",
+     "a": "kreitner",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.040000000000000036,
+      -0.030000000000000027,
+      -0.03500000000000003
+     ],
+     "mean": -0.03500000000000003,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      -0.040000000000000036,
+      -0.030000000000000027,
+      -0.03500000000000003
+     ],
+     "wide_mean": -0.03500000000000003,
+     "wide_sd": 0.0050000000000000044,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "kreitner",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.030000000000000027,
+      0.040000000000000036,
+      0.03500000000000003
+     ],
+     "mean": 0.03500000000000003,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      0.030000000000000027,
+      0.040000000000000036,
+      0.03500000000000003
+     ],
+     "wide_mean": 0.03500000000000003,
+     "wide_sd": 0.0050000000000000044,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "g1_units_svc",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.050000000000000044,
+      -0.040000000000000036,
+      -0.04500000000000004
+     ],
+     "mean": -0.04500000000000004,
+     "sd": 0.0050000000000000044,
+     "per_draw_wide": [
+      -0.050000000000000044,
+      -0.040000000000000036,
+      -0.04500000000000004
+     ],
+     "wide_mean": -0.04500000000000004,
+     "wide_sd": 0.0050000000000000044,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "g1_units_svc",
+     "b": "nullcurves",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.015000000000000013,
+      0.015000000000000013,
+      0.017000000000000015
+     ],
+     "mean": 0.01566666666666668,
+     "sd": 0.0011547005383792525,
+     "per_draw_wide": [
+      0.015000000000000013,
+      0.015000000000000013,
+      0.017000000000000015
+     ],
+     "wide_mean": 0.01566666666666668,
+     "wide_sd": 0.0011547005383792525,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "first",
+     "a": "g1_units_svc",
+     "b": "kreitner",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "mean": -0.010000000000000009,
+     "sd": 0.0,
+     "per_draw_wide": [
+      -0.010000000000000009,
+      -0.010000000000000009,
+      -0.010000000000000009
+     ],
+     "wide_mean": -0.010000000000000009,
+     "wide_sd": 0.0,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    },
+    {
+     "variant": "rate",
+     "a": "g1_units_svc",
+     "b": "kreitner",
+     "between_experiments": false,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      -0.015000000000000013,
+      -0.025000000000000022,
+      -0.018000000000000016
+     ],
+     "mean": -0.01933333333333335,
+     "sd": 0.005131601439446889,
+     "per_draw_wide": [
+      -0.015000000000000013,
+      -0.025000000000000022,
+      -0.018000000000000016
+     ],
+     "wide_mean": -0.01933333333333335,
+     "wide_sd": 0.005131601439446889,
+     "floor": 0.01,
+     "reading": "down",
+     "why": "",
+     "fit_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "fit_mean": 0.0,
+     "loss_per_draw": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "loss_mean": 0.0,
+     "fit_lower_in_every_draw": false,
+     "fit_higher_in_every_draw": false,
+     "loss_higher_in_every_draw": false,
+     "loss_lower_in_every_draw": false,
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "statements": [
+    {
+     "init": "nullcurves",
+     "first": {
+      "mean": 0.04500000000000004,
+      "reading": "up",
+      "one_sign_negative": false
+     },
+     "variants": {
+      "rate": {
+       "mean": -0.015000000000000013,
+       "sd": 0.0050000000000000044,
+       "reading": "down",
+       "why": "",
+       "fit_mean": 0.0,
+       "loss_mean": 0.0,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": false,
+       "share_of_the_first_tests_deficit_that_is_gone": null,
+       "statement": "STILL BELOW from scratch although it is not lower on its own training images in every draw: a worse start, not a slower training"
+      }
+     },
+     "variants_agree": null
+    },
+    {
+     "init": "kreitner",
+     "first": {
+      "mean": 0.010000000000000009,
+      "reading": "up",
+      "one_sign_negative": false
+     },
+     "variants": {
+      "rate": {
+       "mean": 0.020000000000000018,
+       "sd": 0.0,
+       "reading": "up",
+       "why": "",
+       "fit_mean": 0.0,
+       "loss_mean": 0.0,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": false,
+       "share_of_the_first_tests_deficit_that_is_gone": null,
+       "statement": "HELPS: above from scratch under this variant"
+      }
+     },
+     "variants_agree": null
+    },
+    {
+     "init": "g1_units_svc",
+     "first": {
+      "mean": 0.0,
+      "reading": "nothing",
+      "one_sign_negative": false
+     },
+     "variants": {
+      "rate": {
+       "mean": 0.0006666666666666673,
+       "sd": 0.005131601439446889,
+       "reading": "nothing",
+       "why": "the draws do not agree in sign",
+       "fit_mean": 0.0,
+       "loss_mean": 0.0,
+       "fit_lower_in_every_draw": false,
+       "loss_higher_in_every_draw": false,
+       "share_of_the_first_tests_deficit_that_is_gone": null,
+       "statement": "no difference to from scratch is shown"
+      }
+     },
+     "variants_agree": null
+    }
+   ],
+   "flags": [],
+   "handicap": null
+  }
+ ],
+ "over_k": [
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "first",
+   "a": "nullcurves",
+   "b": "scratch",
+   "readings": {
+    "20": "down",
+    "1": "up"
+   },
+   "over_k": "see the first test's tables"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "rate",
+   "a": "nullcurves",
+   "b": "scratch",
+   "readings": {
+    "20": "nothing",
+    "1": "down"
+   },
+   "over_k": "at one k only"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "long",
+   "a": "nullcurves",
+   "b": "scratch",
+   "readings": {
+    "20": "down"
+   },
+   "over_k": "one k only: nothing can be carried"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "first",
+   "a": "kreitner",
+   "b": "scratch",
+   "readings": {
+    "20": "nothing",
+    "1": "up"
+   },
+   "over_k": "see the first test's tables"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "rate",
+   "a": "kreitner",
+   "b": "scratch",
+   "readings": {
+    "20": "up",
+    "1": "up"
+   },
+   "over_k": "carried, up"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "long",
+   "a": "kreitner",
+   "b": "scratch",
+   "readings": {
+    "20": "nothing"
+   },
+   "over_k": "one k only: nothing can be carried"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "first",
+   "a": "g1_units_svc",
+   "b": "scratch",
+   "readings": {
+    "20": "down",
+    "1": "nothing"
+   },
+   "over_k": "see the first test's tables"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "rate",
+   "a": "g1_units_svc",
+   "b": "scratch",
+   "readings": {
+    "20": "nothing",
+    "1": "nothing"
+   },
+   "over_k": "nothing"
+  },
+  {
+   "test": "giarratano",
+   "kind": "to_scratch",
+   "variant": "long",
+   "a": "g1_units_svc",
+   "b": "scratch",
+   "readings": {
+    "20": "down"
+   },
+   "over_k": "one k only: nothing can be carried"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "first",
+   "a": "kreitner",
+   "b": "nullcurves",
+   "readings": {
+    "20": "nothing",
+    "1": "down"
+   },
+   "over_k": "see the first test's tables"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "rate",
+   "a": "kreitner",
+   "b": "nullcurves",
+   "readings": {
+    "20": "up",
+    "1": "up"
+   },
+   "over_k": "carried, up"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "long",
+   "a": "kreitner",
+   "b": "nullcurves",
+   "readings": {
+    "20": "up"
+   },
+   "over_k": "one k only: nothing can be carried"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "first",
+   "a": "g1_units_svc",
+   "b": "nullcurves",
+   "readings": {
+    "20": "nothing",
+    "1": "down"
+   },
+   "over_k": "see the first test's tables"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "rate",
+   "a": "g1_units_svc",
+   "b": "nullcurves",
+   "readings": {
+    "20": "nothing",
+    "1": "up"
+   },
+   "over_k": "at one k only"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "long",
+   "a": "g1_units_svc",
+   "b": "nullcurves",
+   "readings": {
+    "20": "down"
+   },
+   "over_k": "one k only: nothing can be carried"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "first",
+   "a": "g1_units_svc",
+   "b": "kreitner",
+   "readings": {
+    "20": "nothing",
+    "1": "down"
+   },
+   "over_k": "see the first test's tables"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "rate",
+   "a": "g1_units_svc",
+   "b": "kreitner",
+   "readings": {
+    "20": "nothing",
+    "1": "down"
+   },
+   "over_k": "at one k only"
+  },
+  {
+   "test": "giarratano",
+   "kind": "pairs",
+   "variant": "long",
+   "a": "g1_units_svc",
+   "b": "kreitner",
+   "readings": {
+    "20": "down"
+   },
+   "over_k": "one k only: nothing can be carried"
+  }
+ ],
+ "use_of_labels": [
+  {
+   "test": "giarratano",
+   "variant": "rate",
+   "init": "nullcurves",
+   "reading": "no more than a saving of training time can be read (no gain that remains at the largest k, none above 0.040)"
+  },
+  {
+   "test": "giarratano",
+   "variant": "rate",
+   "init": "kreitner",
+   "reading": "speaks for better use of labels: the gain remains at k = 20"
+  },
+  {
+   "test": "giarratano",
+   "variant": "rate",
+   "init": "g1_units_svc",
+   "reading": "no more than a saving of training time can be read (no gain that remains at the largest k, none above 0.040)"
+  },
+  {
+   "test": "giarratano",
+   "variant": "long",
+   "init": "nullcurves",
+   "reading": "no more than a saving of training time can be read (no gain that remains at the largest k, none above 0.040)"
+  },
+  {
+   "test": "giarratano",
+   "variant": "long",
+   "init": "kreitner",
+   "reading": "no more than a saving of training time can be read (no gain that remains at the largest k, none above 0.040)"
+  },
+  {
+   "test": "giarratano",
+   "variant": "long",
+   "init": "g1_units_svc",
+   "reading": "no more than a saving of training time can be read (no gain that remains at the largest k, none above 0.040)"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ reads three things and nothing else:
 * the DRAWN VESSELS through an interface (``drawn_interface``): straight pieces, each with its two ends (x, y, depth,
   the node of the graph), the radius of its lumen, artery or vein, and for each end whether the vessel ends there
   (a tip). It never reads the node table, a flow, a twig, a unit or which rule made the pieces;
-* the SUPERFICIAL BED as it stands (``bed1_interface``): the nodes on its capillaries as they are written, each with
+* the SUPERFICIAL BED as it stands (``standing_interface``): the nodes on its capillaries as they are written, each with
   its depth and whether a link may land on it (it lies on a capillary of the bed, at least a fifth of the length of
   its vessel from both junctions of that vessel, and the vessel is on a way).
 
@@ -46,7 +46,6 @@ import hashing as H
 import layers as L
 import sprout as SP
 import tissue as T
-import wire
 from beds import A1, ARTERY, CAPILLARY, CONNECTING, LINK, MESH, NFL_BED, RPC, STREAMS, SUPERFICIAL, TREE, V1, VEIN
 
 SQRT3 = float(np.sqrt(3.0))
@@ -90,26 +89,42 @@ def drawn_interface(net: Any, tip_node: np.ndarray) -> dict[str, np.ndarray]:
                 radius=links["radius"][k], kind=links["kind"][k], tip_a=tip_node[a], tip_b=tip_node[b])
 
 
-def written_xy(net: Any, seed: int, p: dict[str, Any], nodes: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Where assemble.courses writes a node of the graph: its place displaced by the waviness of the tissue."""
-    warp = T.Noise(seed, STREAMS["warp"], p["warp_lengths"], components=2)
-    amplitude = 1e-3 * p["warp_um"] * net.warp[nodes]
-    x, y = net.x[nodes], net.y[nodes]
-    return x + amplitude * warp(x, y, 0), y + amplitude * warp(x, y, 1)
+def standing_interface(net: Any, seed: int, p: dict[str, Any], keep: float, gap: float) -> dict[str, Any]:
+    """THE SUPERFICIAL BED AND THE VESSELS BETWEEN BEDS AS THE BED READS THEM, when the prototype's own removal has run.
 
-
-def bed1_interface(net: Any, seed: int, p: dict[str, Any], keep: float) -> dict[str, np.ndarray]:
-    """THE SUPERFICIAL BED AS THE BED READS IT. The nodes that lie on a capillary of the superficial bed (two pieces of
-    it meet there and nothing else), as they are written, each with its depth and ``ok``: a link may land here,
-    because the node lies at least ``keep`` (a fifth) of the length of its vessel from both junctions of the vessel
-    and the vessel is not one that the prototype's removal left standing on no way."""
+    ``id, x, y, z, ok``: the nodes that lie on a capillary of the superficial bed (two pieces of it meet there and
+    nothing else), as they are written (assemble.courses displaces a node by the waviness of the tissue), with their
+    depth, and ``ok``: a link may land here, because the node lies at least ``keep`` (a fifth) of the length of its
+    vessel from both junctions of the vessel and the vessel is not one that the removal left standing on no way.
+    ``lumens``: the pieces of the superficial bed and of the vessels between beds as lumens that a link must not pass
+    through (ends in space, radius, the two nodes)."""
     links = net.links
     a, b, role, bed, kind = links["a"], links["b"], links["role"], links["bed"], links["kind"]
     n = net.count
     degree = np.bincount(np.r_[a, b], minlength=n)
+    about = np.flatnonzero((role != TREE) & np.isin(bed, (SUPERFICIAL, CONNECTING)))
+    nodes, inverse = np.unique(np.r_[a[about], b[about]], return_inverse=True)
+    warp = T.Noise(seed, STREAMS["warp"], p["warp_lengths"], components=2)
+    amplitude = 1e-3 * p["warp_um"] * net.warp[nodes]
+    wx = net.x[nodes] + amplitude * warp(net.x[nodes], net.y[nodes], 0)
+    wy = net.y[nodes] + amplitude * warp(net.x[nodes], net.y[nodes], 1)
+    xyz = np.column_stack([wx, wy, net.z[nodes]])
+    a3, b3 = xyz[inverse[: len(about)]], xyz[inverse[len(about) :]]
+    radius = links["radius"][about]
+    # a piece that assemble.courses cuts into several is written with a swing or a bow of up to 0.16 of its length: its lumen
+    # is taken that much wider here, and it is cut into parts of at most 12.5 um so that no part is long
+    span = np.linalg.norm(b3 - a3, axis=1)
+    parts = np.maximum(1, np.ceil(span / p["piece"]).astype(np.int64))
+    radius = radius + np.where(parts > 1, 0.16 * np.hypot(*(b3 - a3)[:, :2].T), 0.0)
+    owner = np.repeat(np.arange(len(about)), parts)
+    i = np.arange(len(owner)) - (np.cumsum(parts) - parts)[owner]
+    t0, t1 = (i / parts[owner])[:, None], ((i + 1) / parts[owner])[:, None]
+    lumens = Lumens(a3[owner] + t0 * (b3 - a3)[owner], a3[owner] + t1 * (b3 - a3)[owner], radius[owner], a[about][owner], b[about][owner], gap)
+    # the nodes of capillaries of the superficial bed
     own = np.flatnonzero((bed == SUPERFICIAL) & (role != TREE))
+    empty = dict(id=np.zeros(0, np.int64), x=np.zeros(0), y=np.zeros(0), z=np.zeros(0), ok=np.zeros(0, bool), lumens=lumens)
     if len(own) == 0:
-        return dict(id=np.zeros(0, np.int64), x=np.zeros(0), y=np.zeros(0), z=np.zeros(0), ok=np.zeros(0, bool))
+        return empty
     ea, eb = a[own], b[own]
     seg = np.hypot(net.x[ea] - net.x[eb], net.y[ea] - net.y[eb])
     chain, count, _, _, _ = SP.chains(n, ea, eb, degree != 2)
@@ -119,7 +134,6 @@ def bed1_interface(net: Any, seed: int, p: dict[str, Any], keep: float) -> dict[
     junction[eb] = True
     junction &= degree != 2
     sources = np.flatnonzero(junction)
-    ok = np.zeros(n, bool)
     near = np.full(n, np.inf)
     if len(sources):
         graph = coo_matrix((np.r_[seg, seg], (np.r_[ea, eb], np.r_[eb, ea])), shape=(n, n)).tocsr()
@@ -127,28 +141,16 @@ def bed1_interface(net: Any, seed: int, p: dict[str, Any], keep: float) -> dict[
     vessel = np.zeros(n)
     vessel[ea] = length[chain]
     vessel[eb] = length[chain]
-    # a node of a capillary: both its pieces are capillaries of the bed that stand on a way
     plain = (kind[own] == CAPILLARY) & (role[own] == MESH)
     left = getattr(net, "left_on_no_way", None)
     if left is not None:
         plain &= ~left[own]
     pieces_plain = np.bincount(np.r_[ea[plain], eb[plain]], minlength=n)
-    ok = (degree == 2) & (pieces_plain == 2) & (near >= keep * vessel - 1e-9)
-    ids = np.flatnonzero((degree == 2) & (pieces_plain == 2))
-    x, y = written_xy(net, seed, p, ids)
-    return dict(id=ids, x=x, y=y, z=net.z[ids], ok=ok[ids])
-
-
-def lumens_about(net: Any, seed: int, p: dict[str, Any], gap: float) -> Lumens:
-    """THE LUMENS A LINK MUST NOT PASS THROUGH, other than drawn ones: the pieces of the superficial bed and of the vessels
-    between beds as they are written (their ends in space, their radius, their two nodes)."""
-    links = net.links
-    k = np.flatnonzero((links["role"] != TREE) & np.isin(links["bed"], (SUPERFICIAL, CONNECTING)))
-    a, b = links["a"][k], links["b"][k]
-    nodes, inverse = np.unique(np.r_[a, b], return_inverse=True)
-    x, y = written_xy(net, seed, p, nodes)
-    xyz = np.column_stack([x, y, net.z[nodes]])
-    return Lumens(xyz[inverse[: len(a)]], xyz[inverse[len(a) :]], links["radius"][k], a, b, gap)
+    on_capillary = (degree == 2) & (pieces_plain == 2)
+    ok = on_capillary & (near >= keep * vessel - 1e-9)
+    ids = np.flatnonzero(on_capillary)
+    pos = np.searchsorted(nodes, ids)
+    return dict(id=ids, x=wx[pos], y=wy[pos], z=net.z[ids], ok=ok[ids], lumens=lumens)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -161,18 +163,23 @@ class Model:
         self.eye, self.q = eye, q
         self.disc = np.asarray(eye["disc"], float)
         self.plateau = q["length"] * eye["density"] * eye["density_bed"][0]
+        self._zone: tuple[np.ndarray, np.ndarray] | None = None
 
     def nfl_um(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         return 1e3 * L.nfl_thickness(x, y, self.eye)
 
     def allowed(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
-        """Outside the cup of the nerve head (0.55 disc radii) and outside the smooth contour of the avascular zone."""
+        """Outside the cup of the nerve head (0.55 disc radii) and outside the smooth contour of the avascular zone (the
+        contour is laid down once in 2880 directions and read between them: a function of the eye alone)."""
         x, y = np.asarray(x, float), np.asarray(y, float)
         out = np.hypot(x - self.disc[0], y - self.disc[1]) > self.q["disc_inner"] * self.eye["disc_radius"]
         r = np.hypot(x, y)
-        close = np.flatnonzero(out & (r < 1.2))  # (the contour is looked for within 1.2 mm of the fovea)
+        close = np.flatnonzero(out & (r < 1.2))  # (the contour lies within 1.2 mm of the fovea)
         if len(close):
-            out[close] = r[close] > L.zone_radius(np.arctan2(y[close], x[close]), self.eye)
+            if self._zone is None:
+                theta = np.linspace(-np.pi, np.pi, 2881)
+                self._zone = (theta, L.zone_radius(theta, self.eye))
+            out[close] = r[close] > np.interp(np.arctan2(y[close], x[close]), self._zone[0], self._zone[1])
         return out
 
     def present(self, x: np.ndarray, y: np.ndarray, nfl: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
@@ -295,78 +302,83 @@ def no_two_side_by_side(c: dict[str, np.ndarray], model: Model) -> np.ndarray:
 
 
 # ------------------------------------------------------------------------------------------------------------------
-# lumens of drawn vessels in the way
+# lumens in the way
 # ------------------------------------------------------------------------------------------------------------------
+def _pairs(mine: np.ndarray, theirs: cKDTree, reach: float) -> tuple[np.ndarray, np.ndarray]:
+    """All pairs (i of ``mine``, j of the tree ``theirs``) of points within ``reach`` of each other, as two arrays."""
+    if len(mine) == 0 or theirs is None or theirs.n == 0:
+        return np.zeros(0, np.int64), np.zeros(0, np.int64)
+    found = cKDTree(mine).sparse_distance_matrix(theirs, reach, output_type="ndarray")
+    return found["i"].astype(np.int64), found["j"].astype(np.int64)
+
+
 class Walls:
     """The drawn pieces as walls: which straight pieces of this bed come nearer to the wall of a drawn vessel than
     ``clear`` in the plane where the lumen of the vessel, widened by the radius of a capillary and a gap, holds
     their depth."""
 
+    CLASSES = (0.010, 0.025, np.inf)  # mm of radius: thin, middle and wide drawn pieces are looked up apart, each with its own reach
+
     def __init__(self, drawn: dict[str, np.ndarray], clear: float, capillary_radius: float, gap: float) -> None:
         self.d = drawn
         self.a = np.column_stack([drawn["ax"], drawn["ay"]])
         self.b = np.column_stack([drawn["bx"], drawn["by"]])
+        self.a3 = np.column_stack([self.a, drawn["az"]])
+        self.b3 = np.column_stack([self.b, drawn["bz"]])
         self.half = 0.5 * np.hypot(*(self.a - self.b).T) if len(self.a) else np.zeros(0)
         self.mid = 0.5 * (self.a + self.b)
         self.clear, self.room = clear, capillary_radius + gap
+        self.groups = []
+        lower = 0.0
+        for upper in self.CLASSES:
+            k = np.flatnonzero((drawn["radius"] > lower) & (drawn["radius"] <= upper))
+            if len(k):
+                self.groups.append((k, cKDTree(self.mid[k]), float(drawn["radius"][k].max()), float(self.half[k].max())))
+            lower = upper
 
-    def hit(self, p0: np.ndarray, p1: np.ndarray, z0: np.ndarray, z1: np.ndarray, exempt_node: np.ndarray | None = None) -> np.ndarray:
-        """For every piece p0-p1 (depths z0, z1): whether a drawn lumen is in its way. ``exempt_node``: per piece
-        the node of a drawn vessel that the piece's vessel hangs on; the drawn pieces at that node do not count."""
+    def _near(self, mid: np.ndarray, half_mine: float, beyond: float) -> tuple[np.ndarray, np.ndarray]:
+        """Pairs (piece of mine, drawn piece) that can be nearer than the radius of the drawn piece plus ``beyond``."""
+        pi, dj = [np.zeros(0, np.int64)], [np.zeros(0, np.int64)]
+        for k, tree, radius, half in self.groups:
+            i, j = _pairs(mid, tree, radius + beyond + half + half_mine + 1e-6)
+            pi.append(i)
+            dj.append(k[j])
+        return np.concatenate(pi), np.concatenate(dj)
+
+    def hit(self, p0: np.ndarray, p1: np.ndarray, z0: np.ndarray, z1: np.ndarray) -> np.ndarray:
+        """For every piece p0-p1 (depths z0, z1) of a capillary or a join, which lie in their sheet: whether a drawn
+        lumen is in its way (item 4: nearer than ``clear`` to the wall in the plane, where the lumen holds the depth)."""
         out = np.zeros(len(p0), bool)
         if len(p0) == 0 or len(self.a) == 0:
             return out
-        mid = 0.5 * (p0 + p1)
-        half_mine = 0.5 * float(np.hypot(*(p1 - p0).T).max())
-        # only the drawn pieces near any piece of mine are asked
-        lo, hi = mid.min(axis=0), mid.max(axis=0)
-        reach_all = float(self.d["radius"].max()) + self.clear + float(self.half.max()) + half_mine + 1e-6
-        near = np.flatnonzero((self.mid[:, 0] >= lo[0] - reach_all) & (self.mid[:, 0] <= hi[0] + reach_all) & (self.mid[:, 1] >= lo[1] - reach_all) & (self.mid[:, 1] <= hi[1] + reach_all))
-        if len(near) == 0:
+        pi, dj = self._near(0.5 * (p0 + p1), 0.5 * float(np.hypot(*(p1 - p0).T).max()), self.clear)
+        if len(pi) == 0:
             return out
-        found = cKDTree(mid).query_ball_point(self.mid[near], self.d["radius"][near] + self.clear + self.half[near] + half_mine + 1e-6)
-        count = np.fromiter((len(f) for f in found), np.int64, len(found))
-        if count.sum() == 0:
-            return out
-        dj = np.repeat(near, count)
-        pi = np.concatenate([np.asarray(f, np.int64) for f in found if len(f)])
         dist, s, t = seg_seg(p0[pi], p1[pi], self.a[dj], self.b[dj])
         radius = self.d["radius"][dj]
         zc = z0[pi] + s * (z1[pi] - z0[pi])
         zv = self.d["az"][dj] + t * (self.d["bz"][dj] - self.d["az"][dj])
-        bad = (dist < radius + self.clear) & (np.abs(zc - zv) < radius + self.room)
-        if exempt_node is not None:
-            bad &= (self.d["a"][dj] != exempt_node[pi]) & (self.d["b"][dj] != exempt_node[pi])
-        out[pi[bad]] = True
+        out[pi[(dist < radius + self.clear) & (np.abs(zc - zv) < radius + self.room)]] = True
         return out
 
-
-    def hit3(self, a3: np.ndarray, b3: np.ndarray, exempt_node: np.ndarray | None = None) -> np.ndarray:
+    def hit3(self, a3: np.ndarray, b3: np.ndarray, own: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None) -> np.ndarray:
         """For every piece a3-b3 in space (arrays (n, 3): x, y, depth) of a vessel that is steep (a link, a tie): whether
         its axis comes nearer to the axis of a drawn piece than the radius of that lumen, the radius of a capillary and the
-        gap. (For a capillary that lies in its sheet ``hit`` asks more: 4 um of clearance in the plane.)"""
+        gap. ``own``: for a tie, per piece the place (n, 3) where it hangs on a drawn vessel, a distance and artery or vein:
+        the drawn pieces of that kind whose middle lies within the distance of the place are the tie's own vessel (it
+        leaves from the axis of that lumen) and do not count."""
         out = np.zeros(len(a3), bool)
         if len(a3) == 0 or len(self.a) == 0:
             return out
-        mid = 0.5 * (a3[:, :2] + b3[:, :2])
-        half_mine = 0.5 * float(np.linalg.norm(b3 - a3, axis=1).max())
-        lo, hi = mid.min(axis=0), mid.max(axis=0)
-        reach_all = float(self.d["radius"].max()) + self.room + float(self.half.max()) + half_mine + 1e-6
-        near = np.flatnonzero((self.mid[:, 0] >= lo[0] - reach_all) & (self.mid[:, 0] <= hi[0] + reach_all) & (self.mid[:, 1] >= lo[1] - reach_all) & (self.mid[:, 1] <= hi[1] + reach_all))
-        if len(near) == 0:
+        pi, dj = self._near(0.5 * (a3[:, :2] + b3[:, :2]), 0.5 * float(np.linalg.norm(b3 - a3, axis=1).max()), self.room)
+        if len(pi) == 0:
             return out
-        found = cKDTree(mid).query_ball_point(self.mid[near], self.d["radius"][near] + self.room + self.half[near] + half_mine + 1e-6)
-        count = np.fromiter((len(f) for f in found), np.int64, len(found))
-        if count.sum() == 0:
-            return out
-        dj = np.repeat(near, count)
-        pi = np.concatenate([np.asarray(f, np.int64) for f in found if len(f)])
-        da = np.column_stack([self.a[dj], self.d["az"][dj]])
-        db = np.column_stack([self.b[dj], self.d["bz"][dj]])
-        dist, _, _ = seg_seg(a3[pi], b3[pi], da, db)
+        dist, _, _ = seg_seg(a3[pi], b3[pi], self.a3[dj], self.b3[dj])
         bad = dist < self.d["radius"][dj] + self.room
-        if exempt_node is not None:
-            bad &= (self.d["a"][dj] != exempt_node[pi]) & (self.d["b"][dj] != exempt_node[pi])
+        if own is not None:
+            place, within, kind = own
+            middle = 0.5 * (self.a3[dj] + self.b3[dj])
+            bad &= ~((self.d["kind"][dj] == kind[pi]) & (np.linalg.norm(middle - place[pi], axis=1) < within[pi]))
         out[pi[bad]] = True
         return out
 
@@ -375,33 +387,56 @@ class Lumens:
     """Vessels that are not drawn, as lumens that a link must not pass through: straight pieces in space with their radius
     and the two nodes each joins (so that the pieces a link meets at its own two ends can be told apart)."""
 
+    THIN = 0.006  # mm of radius: thin and wide lumens are looked up apart, each with its own reach
+
     def __init__(self, a3: np.ndarray, b3: np.ndarray, radius: np.ndarray, node_a: np.ndarray, node_b: np.ndarray, gap: float) -> None:
         self.a3, self.b3, self.radius, self.node_a, self.node_b, self.gap = a3, b3, radius, node_a, node_b, gap
-        self.mid = 0.5 * (a3 + b3)
-        self.half = 0.5 * float(np.linalg.norm(b3 - a3, axis=1).max()) if len(a3) else 0.0
-        self.tree = cKDTree(self.mid) if len(a3) else None
+        self.groups = []
+        mid, half = 0.5 * (a3 + b3), 0.5 * np.linalg.norm(b3 - a3, axis=1)
+        for k in (np.flatnonzero(radius <= self.THIN), np.flatnonzero(radius > self.THIN)):
+            if len(k):
+                self.groups.append((k, cKDTree(mid[k]), float(radius[k].max()), float(half[k].max())))
 
-    def hit(self, a3: np.ndarray, b3: np.ndarray, radius: float, excused: np.ndarray) -> np.ndarray:
-        """For every piece a3-b3: whether its axis comes nearer to the axis of one of these lumens than the two radii and the
-        gap. ``excused`` (n, k): nodes of the lumens' graph whose pieces do not count for the piece (-1: none): the pieces at
-        the junction where the piece's own vessel begins or ends."""
+    def hit(self, a3: np.ndarray, b3: np.ndarray, radius: float, excused: np.ndarray, near: np.ndarray | None = None) -> np.ndarray:
+        """For every piece a3-b3 of a vessel that is laid: whether one of these lumens is in its way.
+
+        ``excused`` (n, k): nodes at which the piece's own vessel begins or ends (-1: none); a lumen piece at such a node
+        meets the vessel there and does not count. ``near`` (n, k): the nodes next to those; a lumen piece at one of them
+        lies within 20 um of the junction along its vessel, where two vessels that meet must come close: it is in the way
+        only when the piece crosses it en face with less than the two radii between the centres in depth. Every other
+        lumen piece is in the way when the two axes come nearer in space than the two radii and the gap."""
         out = np.zeros(len(a3), bool)
-        if len(a3) == 0 or self.tree is None:
+        if len(a3) == 0 or not self.groups:
             return out
-        mid = 0.5 * (a3 + b3)
-        half_mine = 0.5 * float(np.linalg.norm(b3 - a3, axis=1).max())
-        found = self.tree.query_ball_point(mid, float(self.radius.max()) + radius + self.gap + self.half + half_mine + 1e-6)
-        count = np.fromiter((len(f) for f in found), np.int64, len(found))
-        if count.sum() == 0:
-            return out
-        pi = np.repeat(np.arange(len(a3)), count)
-        oj = np.concatenate([np.asarray(f, np.int64) for f in found if len(f)])
-        dist, _, _ = seg_seg(a3[pi], b3[pi], self.a3[oj], self.b3[oj])
-        bad = dist < self.radius[oj] + radius + self.gap
-        for k in range(excused.shape[1]):
-            e = excused[pi, k]
-            bad &= ~((e >= 0) & ((self.node_a[oj] == e) | (self.node_b[oj] == e)))
-        out[pi[bad]] = True
+        mid, half_mine = 0.5 * (a3 + b3), 0.5 * float(np.linalg.norm(b3 - a3, axis=1).max())
+        mine = cKDTree(mid)
+        for k, tree, widest, half in self.groups:
+            found = mine.sparse_distance_matrix(tree, widest + radius + self.gap + half + half_mine + 1e-6, output_type="ndarray")
+            if len(found) == 0:
+                continue
+            pi, oj = found["i"].astype(np.int64), k[found["j"].astype(np.int64)]
+            meets = np.zeros(len(pi), bool)
+            for c in range(excused.shape[1]):
+                e = excused[pi, c]
+                meets |= (e >= 0) & ((self.node_a[oj] == e) | (self.node_b[oj] == e))
+            close = np.zeros(len(pi), bool)
+            if near is not None:
+                for c in range(near.shape[1]):
+                    e = near[pi, c]
+                    close |= (e >= 0) & ((self.node_a[oj] == e) | (self.node_b[oj] == e))
+            close &= ~meets
+            far = ~meets & ~close
+            bad = np.zeros(len(pi), bool)
+            if far.any():
+                f = np.flatnonzero(far)
+                bad[f] = seg_seg(a3[pi[f]], b3[pi[f]], self.a3[oj[f]], self.b3[oj[f]])[0] < self.radius[oj[f]] + radius + self.gap
+            if close.any():
+                f = np.flatnonzero(close)
+                pa, pb, qa, qb = a3[pi[f]], b3[pi[f]], self.a3[oj[f]], self.b3[oj[f]]
+                dist, u, v = seg_seg(pa[:, :2], pb[:, :2], qa[:, :2], qb[:, :2])
+                apart = np.abs(pa[:, 2] + u * (pb[:, 2] - pa[:, 2]) - qa[:, 2] - v * (qb[:, 2] - qa[:, 2]))
+                bad[f] = (dist < 1e-9) & (u > 0) & (u < 1) & (v > 0) & (v < 1) & (apart < self.radius[oj[f]] + radius)
+            out[pi[bad]] = True
         return out
 
 
@@ -474,15 +509,35 @@ def straight(x0, y0, z0, x1, y1, z1, depth_last: bool = False) -> tuple[np.ndarr
 # ------------------------------------------------------------------------------------------------------------------
 # the bed
 # ------------------------------------------------------------------------------------------------------------------
+def _without_short_runs(exists: np.ndarray, least: int) -> tuple[np.ndarray, int]:
+    """``exists`` (m, w): pieces of m capillaries in their order along each. Runs of pieces shorter than ``least`` go.
+    Returns what is left and the number of runs that are left."""
+    m, w = exists.shape
+    padded = np.zeros((m, w + 2), np.int8)
+    padded[:, 1:-1] = exists
+    change = np.diff(padded, axis=1)
+    start, end = np.argwhere(change == 1), np.argwhere(change == -1)
+    length = end[:, 1] - start[:, 1]
+    short = length < least
+    out = exists.copy()
+    if short.any():
+        rows = np.repeat(start[short, 0], length[short])
+        cols = np.repeat(start[short, 1], length[short]) + np.arange(length[short].sum()) - np.repeat(np.cumsum(length[short]) - length[short], length[short])
+        out[rows, cols] = False
+    return out, int((~short).sum())
+
+
 def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str, Any], box: tuple[float, float, float, float],
         save_box: tuple[float, float, float, float], tree_nodes: int, tip_node: np.ndarray) -> dict[str, Any]:
     """Lay the bed of the nerve fibre layer into ``net`` (after net.finish, wire.prune_dead and wire.tie_bare_tips).
     Returns the record of what was made and taken out (the description of the field carries it under growth.nfl)."""
-    start = time.time()
+    start, cpu = time.time(), time.process_time()
     q = p["nfl"]
     stats: dict[str, Any] = dict(rule="specification 3.6 (version 2), as built in round 3, third stage: design.md")
     model = Model(eye, q)
     lumen = 1e-3 * eye["lumen_um"]
+    widest = 0.5 * lumen * 1.45  # the widest lumen a capillary can be given (the clip of its hashed number)
+    gap = 1e-3 * q["depth_gap_um"]
     step, half_step = q["step"], 0.5 * q["step"]
     longest_half = 0.5 * q["length_range"][1]
     disc = model.disc
@@ -520,20 +575,14 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     nfl = np.full((m, width), np.nan)
     nfl[rows, cols] = model.nfl_um(px[rows, cols], py[rows, cols])
     ok = np.zeros((m, width), bool)
-    here = model.allowed(px[rows, cols], py[rows, cols]) & (nfl[rows, cols] >= np.asarray(q["sheets_um"])[cap["sheet"][rows]])
-    ok[rows, cols] = here
+    ok[rows, cols] = model.allowed(px[rows, cols], py[rows, cols]) & (nfl[rows, cols] >= np.asarray(q["sheets_um"])[cap["sheet"][rows]])
     pz = np.full((m, width), np.nan)
     pz[rows, cols] = model.depth(nfl[rows, cols], cap["sheet"][rows])
-
-    def cut(valid: np.ndarray) -> np.ndarray:
-        """A capillary reaches from its starting place as far as every point on the way is valid."""
-        out = valid.copy()
-        out[:, 2 * most :] = np.logical_and.accumulate(valid[:, 2 * most :], axis=1)
-        out[:, : 2 * most + 1] = np.logical_and.accumulate(valid[:, 2 * most :: -1], axis=1)[:, ::-1]
-        return out
-
-    ok = cut(ok)
-    ended_absent = int((inside & ~ok).any(axis=1).sum())
+    # it ends where the sheet is not present: it reaches from its starting place as far as every point on the way is in the sheet
+    sheet_ok = ok.copy()
+    sheet_ok[:, 2 * most :] = np.logical_and.accumulate(ok[:, 2 * most :], axis=1)
+    sheet_ok[:, : 2 * most + 1] = np.logical_and.accumulate(ok[:, 2 * most :: -1], axis=1)[:, ::-1]
+    ended_absent = int((inside & ~sheet_ok).any(axis=1).sum())
 
     def saved_length(pieces: np.ndarray) -> float:
         """Length (mm) of the capillary pieces ``pieces`` (m, width - 1) whose middle lies in what is saved."""
@@ -544,51 +593,86 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     # what rule 2.2 asks for in what is saved (the target on a grid of 20 um), to hold beside what each step leaves
     gx_, gy_ = np.meshgrid(np.arange(save_box[0] + 0.01, save_box[2], 0.02), np.arange(save_box[1] + 0.01, save_box[3], 0.02))
     asked = float(model.target(gx_.ravel(), gy_.ravel())[1].sum() * 0.02 * 0.02)
-    stages = dict(asked_by_rule_2_2_mm=round(asked, 2), capillaries_as_traced_where_the_sheet_is_mm=round(saved_length(ok[:, :-1] & ok[:, 1:]), 2))
-    # ... and it ends before the wall of a drawn vessel whose lumen holds its depth
-    drawn = drawn_interface(net, tip_node)
-    walls = Walls(drawn, 1e-3 * q["wall_um"], 0.5 * lumen, 1e-3 * q["depth_gap_um"])
-    piece_ok = ok[:, :-1] & ok[:, 1:]
-    rows, cols = np.nonzero(piece_ok)
-    p0, p1 = np.column_stack([px[rows, cols], py[rows, cols]]), np.column_stack([px[rows, cols + 1], py[rows, cols + 1]])
-    blocked = walls.hit(p0, p1, pz[rows, cols], pz[rows, cols + 1])
-    # ... and (not in the text of 3.6: design.md, departure 2) before it comes nearer than the least gap to the course of a
-    # capillary of its sheet with a higher priority. The clash rule lets two places stand on one fibre line when they are farther
-    # apart along it than a quarter of the sum of their lengths, so that two capillaries would run in one place for up to half
-    # their length. The other's course is taken as traced where its sheet is present, whatever ends it later: the rule then
-    # reads the layer model only, and no capillary's end hangs on a third capillary.
-    near_own = _near_a_higher_capillary(p0, p1, rows, cap["sheet"], cap["priority"], q["gap_limits"][0])
-    ended_capillary = np.zeros(m, bool)
-    ended_capillary[rows[near_own & ~blocked]] = True
-    blocked |= near_own
-    free_piece = np.zeros((m, width - 1), bool)
-    free_piece[rows, cols] = ~blocked
-    reach = np.zeros((m, width), bool)
-    reach[:, 2 * most] = ok[:, 2 * most]
-    reach[:, 2 * most + 1 :] = np.logical_and.accumulate(free_piece[:, 2 * most :], axis=1)
-    reach[:, : 2 * most] = np.logical_and.accumulate(free_piece[:, 2 * most - 1 :: -1], axis=1)[:, ::-1]
-    ended_wall = int((ok & ~reach).any(axis=1).sum())
-    stages["capillaries_after_the_ends_before_drawn_walls_mm"] = round(saved_length(reach[:, :-1] & reach[:, 1:]), 2)
-    stats["length_in_what_is_saved_step_by_step"] = stages
-    hb = np.where(reach.any(axis=1), np.argmax(reach, axis=1), 2 * most) - 2 * most
-    hf = np.where(reach.any(axis=1), width - 1 - np.argmax(reach[:, ::-1], axis=1), 2 * most) - 2 * most
-    alive = reach.any(axis=1) & (hf > hb)
-    stats["capillaries"] = dict(traced=int(m), end_where_the_sheet_is_not_present=ended_absent, end_before_a_drawn_wall_or_a_capillary_of_higher_priority=ended_wall,
-                                with_a_piece_nearer_than_the_least_gap_to_a_capillary_of_higher_priority=int(ended_capillary.sum()), without_any_length=int((~alive).sum()))
+    piece_sheet = sheet_ok[:, :-1] & sheet_ok[:, 1:]
+    stages = dict(asked_by_rule_2_2_mm=round(asked, 2), capillaries_as_traced_where_the_sheet_is_mm=round(saved_length(piece_sheet), 2))
 
-    # ---- the nodes of the capillaries, in the order of their names (capillary, then the number of the point)
-    count = np.where(alive, hf - hb + 1, 0)
-    base = np.cumsum(count) - count
-    n_cap = np.repeat(np.arange(m), count)
-    n_h = np.arange(count.sum()) - base[n_cap] + hb[n_cap]
-    col = n_h + 2 * most
-    nx_, ny_, nz_ = px[n_cap, col], py[n_cap, col], pz[n_cap, col]
+    # ... and before the wall of a drawn vessel whose lumen holds its depth (item 4), and (departure 2 of design.md) where it
+    # would come nearer than the least gap to a capillary of its sheet with a higher priority
+    drawn = drawn_interface(net, tip_node)
+    walls = Walls(drawn, 1e-3 * q["wall_um"], widest, gap)
+    rows, cols = np.nonzero(piece_sheet)
+    p0, p1 = np.column_stack([px[rows, cols], py[rows, cols]]), np.column_stack([px[rows, cols + 1], py[rows, cols + 1]])
+    at_wall = walls.hit(p0, p1, pz[rows, cols], pz[rows, cols + 1])
+    exists = np.zeros((m, width - 1), bool)
+    if q["at_a_wall"] == "end":
+        # the text of item 4: the capillary ends at the first such place, and what lies beyond is not made. A capillary of
+        # higher priority counts with its whole course in the sheet, whatever ends it, so that no end hangs on a third capillary.
+        near_own = _near_a_higher_capillary(p0, p1, rows, cap["sheet"], cap["priority"], q["gap_limits"][0])
+        free = np.zeros((m, width - 1), bool)
+        free[rows, cols] = ~at_wall
+        after_walls = free.copy()
+        free[rows, cols] &= ~near_own
+        for pieces in (after_walls, free):
+            pieces[:, 2 * most :] = np.logical_and.accumulate(pieces[:, 2 * most :], axis=1)
+            pieces[:, : 2 * most] = np.logical_and.accumulate(pieces[:, 2 * most - 1 :: -1], axis=1)[:, ::-1]
+        exists = free
+    else:
+        # as built (departure 1): the capillary is interrupted there and goes on beyond the vessel
+        after_walls = np.zeros((m, width - 1), bool)
+        after_walls[rows, cols] = ~at_wall
+        clear = np.flatnonzero(~at_wall)
+        near_own = np.zeros(len(rows), bool)
+        near_own[clear] = _near_a_higher_capillary(p0[clear], p1[clear], rows[clear], cap["sheet"], cap["priority"], q["gap_limits"][0])
+        exists[rows, cols] = ~at_wall & ~near_own
+    stages["capillaries_clear_of_drawn_walls_mm"] = round(saved_length(after_walls), 2)
+    stages["capillaries_clear_of_a_capillary_of_higher_priority_too_mm"] = round(saved_length(exists), 2)
+    # ... and (departure 3) off the nerve head a piece is made only where the superficial bed is within the reach of a link:
+    # the bed hangs on bed 1 there and on nothing else, and a piece that no link can reach lies on no way
+    standing = standing_interface(net, seed, p, q["link_keep"], gap)
+    usable = np.flatnonzero(standing["ok"])
+    bx, by, bz, bid = (standing[k][usable] for k in ("x", "y", "z", "id"))
+    bed1_tree = cKDTree(np.column_stack([bx, by])) if len(usable) else None
+    r_, c_ = np.nonzero(exists)
+    mid_x, mid_y = 0.5 * (px[r_, c_] + px[r_, c_ + 1]), 0.5 * (py[r_, c_] + py[r_, c_ + 1])
+    off_head = np.hypot(mid_x - disc[0], mid_y - disc[1]) > q["disc_edge"] * eye["disc_radius"]
+    held = ~off_head
+    if bed1_tree is not None and off_head.any():
+        held[off_head] = np.isfinite(bed1_tree.query(np.column_stack([mid_x[off_head], mid_y[off_head]]), distance_upper_bound=q["link_reach"])[0])
+    exists[r_[~held], c_[~held]] = False
+    stages["capillaries_where_the_superficial_bed_is_within_the_reach_of_a_link_mm"] = round(saved_length(exists), 2)
+    exists, parts = _without_short_runs(exists, int(round(q["least_part"] / half_step)))
+    stages["capillaries_without_parts_under_the_least_length_mm"] = round(saved_length(exists), 2)
+    stats["capillaries"] = dict(traced=int(m), end_where_the_sheet_is_not_present=ended_absent, with_a_piece_at_a_drawn_wall=int(len(np.unique(rows[at_wall]))),
+                                with_a_piece_nearer_than_the_least_gap_to_a_capillary_of_higher_priority=int(len(np.unique(rows[near_own]))),
+                                parts=parts, without_any_length=int((~exists.any(axis=1)).sum()), at_a_wall=q["at_a_wall"])
+    stats["length_in_what_is_saved_step_by_step"] = stages
+
+    # ---- the points of the capillaries, in the order of their names (capillary, then the number of the point)
+    node_exists = np.zeros((m, width), bool)
+    node_exists[:, :-1] |= exists
+    node_exists[:, 1:] |= exists
+    n_cap, n_col = np.nonzero(node_exists)
     n0 = len(n_cap)
     if n0 == 0:
         stats["seconds"] = round(time.time() - start, 2)
         return stats
+    nid = np.full((m, width), -1, np.int64)
+    nid[n_cap, n_col] = np.arange(n0)
+    n_h = n_col - 2 * most
+    nx_, ny_, nz_ = px[n_cap, n_col], py[n_cap, n_col], pz[n_cap, n_col]
     sheet_n = cap["sheet"][n_cap]
-    at_end = (n_h == hb[n_cap]) | (n_h == hf[n_cap])
+    pieces_at = np.zeros((m, width), np.int8)
+    pieces_at[:, :-1] += exists
+    pieces_at[:, 1:] += exists
+    at_end = pieces_at[n_cap, n_col] == 1
+    r_, c_ = np.nonzero(exists)
+    cap_a, cap_b = nid[r_, c_], nid[r_, c_ + 1]
+
+    def along(node: np.ndarray, d: int) -> np.ndarray:
+        """The point ``d`` points on along the capillary of ``node`` (-1 where there is none)."""
+        col = n_col[node] + d
+        return np.where((col >= 0) & (col < width), nid[n_cap[node], np.clip(col, 0, width - 1)], -1)
+
     every_link = int(round(q["link_every"] / half_step))  # in half steps
     every_join = int(round(q["join_every"] / step))  # in steps
     link_point = at_end | (n_h % every_link == 0)
@@ -596,24 +680,20 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     offset = np.floor(every_join * H.hash01(key, H.STREAMS["rpc_join"], cap["sheet"], cap["ci"], cap["cj"])).astype(np.int64)
     join_step = (n_h % 2 == 0) & (((n_h // 2) - offset[n_cap]) % every_join == 0)
     origin = join_step & (at_end | ~link_point)
-    moved = np.flatnonzero(join_step & link_point & ~at_end) + 1  # (the next point exists: the point is not an end)
-    origin[moved] = True
+    moved = np.flatnonzero(join_step & link_point & ~at_end)
+    origin[along(moved, 1)] = True  # (the next point exists: the point is not an end)
     reserved = origin | link_point  # a join that arrives does not land on such a point
-
-    def node_of(c: np.ndarray, h: np.ndarray) -> np.ndarray:
-        return base[c] + h - hb[c]
 
     # ---- item 6: joins
     join_a, join_b = np.zeros(0, np.int64), np.zeros(0, np.int64)
-    made = dict(places=int(origin.sum()), no_neighbour_in_reach=0, landing_taken_by_a_join_or_link=0, through_a_drawn_lumen=0, one_of_two_within_40um=0, same_landing=0)
+    made = dict(places=int(origin.sum()), no_neighbour_in_reach=0, landing_taken_by_a_join_or_link=0, through_a_drawn_lumen=0, through_a_capillary_of_the_bed=0, one_of_two_within_40um=0, same_landing=0)
     for sheet in np.unique(sheet_n):
         members = np.flatnonzero(sheet_n == sheet)
         src = members[origin[members]]
         if len(src) == 0 or len(members) < 2:
             continue
-        tree = cKDTree(np.column_stack([nx_[members], ny_[members]]))
         k = min(40, len(members))
-        dist, idx = tree.query(np.column_stack([nx_[src], ny_[src]]), k=k, distance_upper_bound=q["join_reach"] * (1 + 1e-12))
+        dist, idx = cKDTree(np.column_stack([nx_[members], ny_[members]])).query(np.column_stack([nx_[src], ny_[src]]), k=k, distance_upper_bound=q["join_reach"] * (1 + 1e-12))
         dist, idx = dist.reshape(len(src), -1), idx.reshape(len(src), -1)
         found = np.isfinite(dist)
         target = members[np.where(found, idx, 0)]
@@ -628,22 +708,30 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
         # a point from which a join or a link of that capillary leaves is not landed on: the neighbouring point nearer to the origin
         taken = reserved[land]
         if taken.any():
-            cand_nodes = np.stack([land - 1, land + 1], axis=1)
-            valid = (cand_nodes >= 0) & (cand_nodes < n0)
-            safe = np.clip(cand_nodes, 0, n0 - 1)
-            valid &= (n_cap[safe] == n_cap[land][:, None]) & ~reserved[safe]
+            beside = np.stack([along(land, -1), along(land, 1)], axis=1)
+            safe = np.maximum(beside, 0)
+            valid = (beside >= 0) & ~reserved[safe]
             d = np.where(valid, np.round(np.hypot(nx_[safe] - nx_[src][:, None], ny_[safe] - ny_[src][:, None]), 6), np.inf)
             choice = np.where(d[:, 0] <= d[:, 1], safe[:, 0], safe[:, 1])
-            none = ~np.isfinite(d.min(axis=1))
-            drop = taken & none
+            drop = taken & ~np.isfinite(d.min(axis=1))
             made["landing_taken_by_a_join_or_link"] += int(drop.sum())
             land = np.where(taken, choice, land)
             src, land = src[~drop], land[~drop]
         join_a, join_b = np.r_[join_a, src], np.r_[join_b, land]
-    # a join does not pass through the lumen of a drawn vessel
+    # a join lies in its sheet like a capillary: it keeps as clear of the wall of a drawn vessel
     if len(join_a):
         hit = walls.hit(np.column_stack([nx_[join_a], ny_[join_a]]), np.column_stack([nx_[join_b], ny_[join_b]]), nz_[join_a], nz_[join_b])
         made["through_a_drawn_lumen"] = int(hit.sum())
+        join_a, join_b = join_a[~hit], join_b[~hit]
+    # ... and it does not run through a capillary of the bed (the nearest point of another capillary can lie beyond the end of
+    # its own, on the same fibre line: the join would then run along its own capillary)
+    if len(join_a):
+        capillaries = _own_lumens(nx_, ny_, nz_, cap_a, cap_b, join_a[:0], join_b[:0], widest, gap)
+        a3, b3, v = pieces_of(nx_[join_a], ny_[join_a], nz_[join_a], nx_[join_b], ny_[join_b], nz_[join_b])
+        ends = np.column_stack([join_a, join_b])
+        beside = np.column_stack([along(join_a, -1), along(join_a, 1), along(join_b, -1), along(join_b, 1)])
+        hit = np.bincount(v, capillaries.hit(a3, b3, widest, ends[v], beside[v]), minlength=len(join_a)) > 0
+        made["through_a_capillary_of_the_bed"] = int(hit.sum())
         join_a, join_b = join_a[~hit], join_b[~hit]
     # two joins between the same two capillaries less than 40 um apart are one: the one that leaves the capillary whose name comes first
     if len(join_a):
@@ -651,17 +739,13 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
         first_c, second_c = np.minimum(ca, cb), np.maximum(ca, cb)
         h_first = np.where(ca < cb, n_h[join_a], n_h[join_b])
         h_second = np.where(ca < cb, n_h[join_b], n_h[join_a])
-        leaves_first = ca < cb
-        order_j = np.lexsort((join_a, ~leaves_first, second_c, first_c))
+        order_j = np.lexsort((join_a, ~(ca < cb), second_c, first_c))
         keep_j = np.ones(len(join_a), bool)
         same = int(round(q["join_same"] / half_step))
         start_of = np.flatnonzero(np.r_[True, (first_c[order_j][1:] != first_c[order_j][:-1]) | (second_c[order_j][1:] != second_c[order_j][:-1]), True])
-        for g in range(len(start_of) - 1):
-            group = order_j[start_of[g] : start_of[g + 1]]
-            if len(group) < 2:
-                continue
+        for g in np.flatnonzero(np.diff(start_of) > 1):
             kept: list[int] = []
-            for j in group:
+            for j in order_j[start_of[g] : start_of[g + 1]]:
                 if any(abs(h_first[j] - h_first[i]) < same or abs(h_second[j] - h_second[i]) < same for i in kept):
                     keep_j[j] = False
                 else:
@@ -677,31 +761,27 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
         join_a, join_b = join_a[keep_j], join_b[keep_j]
     made["joins"] = int(len(join_a))
     stats["joins"] = made
+    own = _own_lumens(nx_, ny_, nz_, cap_a, cap_b, join_a, join_b, widest, gap)
 
     # ---- item 7: links to the superficial bed at each end and at every point whose step number is a multiple of 15
-    bed1 = bed1_interface(net, seed, p, q["link_keep"])
     lp = np.flatnonzero(link_point)
     link_from, link_to = np.zeros(0, np.int64), np.zeros(0, np.int64)
-    linked = dict(points=int(len(lp)), of_these_ends=int(at_end[lp].sum()), no_edge_in_reach=0, every_edge_in_reach_behind_a_lumen=0, landing_taken_by_another_link=0)
-    usable = np.flatnonzero(bed1["ok"])
+    linked = dict(points=int(len(lp)), of_these_ends=int(at_end[lp].sum()), no_edge_in_reach=0, every_edge_in_reach_behind_a_lumen=0, landing_taken_by_another_link=0, lumen_through_another_link=0)
     if len(lp) and len(usable):
-        bx, by, bz, bid = bed1["x"][usable], bed1["y"][usable], bed1["z"][usable], bed1["id"][usable]
         k = min(12, len(usable))
-        dist, idx = cKDTree(np.column_stack([bx, by])).query(np.column_stack([nx_[lp], ny_[lp]]), k=k, distance_upper_bound=q["link_reach"] * (1 + 1e-12))
+        dist, idx = bed1_tree.query(np.column_stack([nx_[lp], ny_[lp]]), k=k, distance_upper_bound=q["link_reach"] * (1 + 1e-12))
         dist, idx = dist.reshape(len(lp), -1), idx.reshape(len(lp), -1)
         found = np.isfinite(dist)
         linked["no_edge_in_reach"] = int((~found.any(axis=1)).sum())
         # in the order of distance (to 1 nm), of two equal ones the landing with the smaller coordinates
         safe = np.where(found, idx, 0)
         order_k = np.lexsort((by[safe], bx[safe], np.where(found, np.round(dist, 6), np.inf)), axis=1)
-        rows = np.arange(len(lp))[:, None]
-        found, safe = found[rows, order_k], safe[rows, order_k]
+        rows_ = np.arange(len(lp))[:, None]
+        found, safe = found[rows_, order_k], safe[rows_, order_k]
         # A link is steep: the lumens in its way are asked piece by piece in space (drawn vessels; the superficial bed and
-        # the vessels between beds; the capillaries and joins of this bed). Not counted: the pieces at its own two ends (the
-        # capillary it leaves, within three points of the link; the vessel it lands on, within one piece of the landing).
+        # the vessels between beds; the capillaries and joins of this bed). The pieces that meet the link at its two ends do
+        # not count, and those next to them only when the link crosses them en face at one depth (Lumens.hit).
         # The edges in reach are tried in the order of their distance; the first that can be reached is taken.
-        about = lumens_about(net, seed, p, 1e-3 * q["depth_gap_um"])
-        own = _own_lumens(nx_, ny_, nz_, n_cap, join_a, join_b, 0.5 * lumen, 1e-3 * q["depth_gap_um"])
         first_clear = np.full(len(lp), -1, np.int64)
         for c_ in range(found.shape[1]):
             r_ = np.flatnonzero((first_clear < 0) & found[:, c_])
@@ -710,15 +790,13 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
             node, land = lp[r_], safe[r_, c_]
             a3, b3, v = pieces_of(nx_[node], ny_[node], nz_[node], bx[land], by[land], bz[land])
             bad = walls.hit3(a3, b3)
-            bad |= about.hit(a3, b3, 0.5 * lumen, np.column_stack([bid[land], _neighbours(net, bid[land])])[v])
-            bad |= own.hit(a3, b3, 0.5 * lumen, np.stack([node + d for d in range(-3, 4)], axis=1)[v])
-            hit = np.bincount(v, bad, minlength=len(node)) > 0
-            first_clear[r_[~hit]] = c_
+            bad |= standing["lumens"].hit(a3, b3, widest, bid[land][v][:, None], _neighbours(net, bid[land])[v])
+            bad |= own.hit(a3, b3, widest, node[v][:, None], np.column_stack([along(node, -1), along(node, 1)])[v])
+            first_clear[r_[np.bincount(v, bad, minlength=len(node)) == 0]] = c_
         any_clear = first_clear >= 0
-        first_clear = np.maximum(first_clear, 0)
         linked["every_edge_in_reach_behind_a_lumen"] = int((found.any(axis=1) & ~any_clear).sum())
         link_from = lp[any_clear]
-        link_to = safe[np.arange(len(lp)), first_clear][any_clear]  # index into the usable nodes of the superficial bed
+        link_to = safe[np.arange(len(lp)), np.maximum(first_clear, 0)][any_clear]  # index into the usable nodes of the superficial bed
         # a second link that would land where one already lands is left out: the one whose point comes first by name stays
         order_l = np.lexsort((link_from, link_to))
         firsts = np.r_[True, link_to[order_l][1:] != link_to[order_l][:-1]]
@@ -726,58 +804,55 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
         keep_l[order_l[firsts]] = True
         linked["landing_taken_by_another_link"] = int((~keep_l).sum())
         link_from, link_to = link_from[keep_l], link_to[keep_l]
+        # of two links whose lumens would touch, the one whose point comes first by name is made
+        if len(link_from) > 1:
+            a3, b3, v = pieces_of(nx_[link_from], ny_[link_from], nz_[link_from], bx[link_to], by[link_to], bz[link_to])
+            pairs = cKDTree(0.5 * (a3 + b3)).query_pairs(2 * widest + gap + PIECE + 1e-9, output_type="ndarray")
+            if len(pairs):
+                i, j = pairs[:, 0], pairs[:, 1]
+                other = v[i] != v[j]
+                i, j = i[other], j[other]
+                touch = seg_seg(a3[i], b3[i], a3[j], b3[j])[0] < 2 * widest + gap
+                later = np.unique(np.maximum(v[i[touch]], v[j[touch]]))  # (the links stand in the order of the names of their points)
+                keep_l = np.ones(len(link_from), bool)
+                keep_l[later] = False
+                linked["lumen_through_another_link"] = int(len(later))
+                link_from, link_to = link_from[keep_l], link_to[keep_l]
     elif len(lp):
         linked["no_edge_in_reach"] = int(len(lp))
     linked["links"] = int(len(link_from))
     stats["links"] = linked
 
     # ---- on the nerve head: places of the bed's own and ties to the drawn vessels (specification 5.1 item 4, 5.2 item 9)
-    head = _nerve_head(key, model, drawn, walls, net, p, lumen, nx_, ny_, nz_, n_cap, reserved | np.isin(np.arange(n0), np.r_[join_a, join_b]), box)
+    in_use = reserved.copy()
+    in_use[join_b] = True
+    head = _nerve_head(key, model, drawn, walls, own, along, net, widest, nx_, ny_, nz_, in_use, box)
     stats["nerve_head"] = head["stats"]
 
-    # ---- the graph of the bed: nodes and pieces
-    # nodes: [capillary nodes | inner points of joins | of links | of ties]; ends outside the bed are nodes of the field's graph
-    def inner(x0, y0, z0, x1, y1, z1, depth_last=False):
-        return straight(np.asarray(x0, float), np.asarray(y0, float), np.asarray(z0, float), np.asarray(x1, float), np.asarray(y1, float), np.asarray(z1, float), depth_last)
-
-    usable_id = bed1["id"][usable] if len(usable) else np.zeros(0, np.int64)
-    usable_x = bed1["x"][usable] if len(usable) else np.zeros(0)
-    usable_y = bed1["y"][usable] if len(usable) else np.zeros(0)
-    usable_z = bed1["z"][usable] if len(usable) else np.zeros(0)
-    jx, jy, jz, j_owner, j_number = inner(nx_[join_a], ny_[join_a], nz_[join_a], nx_[join_b], ny_[join_b], nz_[join_b])
-    lx, ly, lz, l_owner, l_number = inner(nx_[link_from], ny_[link_from], nz_[link_from], usable_x[link_to], usable_y[link_to], usable_z[link_to])
-    tie_x0, tie_y0, tie_z0 = net.x[head["root"]], net.y[head["root"]], net.z[head["root"]]
-    tx, ty, tz, t_owner, t_number = inner(tie_x0, tie_y0, tie_z0, nx_[head["place"]], ny_[head["place"]], nz_[head["place"]], True)
-    all_x = np.r_[nx_, jx, lx, tx]
-    all_y = np.r_[ny_, jy, ly, ty]
-    all_z = np.r_[nz_, jz, lz, tz]
+    # ---- the graph of the bed: its own points first, then the inner points of joins, links and ties; the nodes of the
+    # field that it touches (landings on the superficial bed, roots of ties on drawn vessels) get numbers after those
+    jx, jy, jz, j_owner, _ = straight(nx_[join_a], ny_[join_a], nz_[join_a], nx_[join_b], ny_[join_b], nz_[join_b])
+    lx, ly, lz, l_owner, _ = straight(nx_[link_from], ny_[link_from], nz_[link_from], bx[link_to], by[link_to], bz[link_to])
+    tx, ty, tz, t_owner, _ = straight(net.x[head["root"]], net.y[head["root"]], net.z[head["root"]], nx_[head["place"]], ny_[head["place"]], nz_[head["place"]], True)
+    all_x, all_y, all_z = np.r_[nx_, jx, lx, tx], np.r_[ny_, jy, ly, ty], np.r_[nz_, jz, lz, tz]
     local = len(all_x)
     off_j, off_l, off_t = n0, n0 + len(jx), n0 + len(jx) + len(lx)
 
-    def chain_pieces(first_node, last_node, owner, offset, count_vessels):
-        """Pieces of straight vessels: from first_node through the inner points (numbered ``offset`` on) to last_node.
-        first_node and last_node are numbers of the whole list of nodes (local, or beyond ``local`` for the field's)."""
-        per = np.bincount(owner, minlength=count_vessels)  # inner points of every vessel
-        begin = offset + np.cumsum(per) - per
-        v = np.repeat(np.arange(count_vessels), per + 1)
+    def chain_pieces(first_node: np.ndarray, last_node: np.ndarray, owner: np.ndarray, offset_: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        """Pieces of straight vessels: from first_node through the inner points (numbered from ``offset_`` on) to last_node."""
+        per = np.bincount(owner, minlength=len(first_node))  # inner points of every vessel
+        begin = offset_ + np.cumsum(per) - per
+        v = np.repeat(np.arange(len(first_node)), per + 1)
         i = np.arange(len(v)) - (np.cumsum(per + 1) - (per + 1))[v]
-        a = np.where(i == 0, first_node[v], begin[v] + i - 1)
-        b = np.where(i == per[v], last_node[v], begin[v] + i)
-        return a, b, v, i
+        return np.where(i == 0, first_node[v], begin[v] + i - 1), np.where(i == per[v], last_node[v], begin[v] + i), v, i
 
-    # the field's nodes that the bed touches get numbers after the local ones
-    outer_ids = np.unique(np.r_[usable_id[link_to], head["root"]]).astype(np.int64)
-    outer_no = {int(v): local + k for k, v in enumerate(outer_ids)}
-    link_end = np.array([outer_no[int(v)] for v in usable_id[link_to]], np.int64)
-    tie_begin = np.array([outer_no[int(v)] for v in head["root"]], np.int64)
-    # capillary pieces
-    cap_a = np.flatnonzero(np.r_[n_cap[1:] == n_cap[:-1], False])
-    cap_b = cap_a + 1
-    ja, jb, jv, ji = chain_pieces(join_a, join_b, j_owner, off_j, len(join_a))
-    la, lb, lv, li = chain_pieces(link_from, link_end, l_owner, off_l, len(link_from))
-    ta, tb, tv, ti = chain_pieces(tie_begin, head["place"], t_owner, off_t, len(tie_begin))
-    ea = np.r_[cap_a, ja, la, ta]
-    eb = np.r_[cap_b, jb, lb, tb]
+    outer_ids = np.unique(np.r_[bid[link_to], head["root"]]).astype(np.int64)
+    link_end = local + np.searchsorted(outer_ids, bid[link_to])
+    tie_begin = local + np.searchsorted(outer_ids, head["root"])
+    ja, jb, jv, ji = chain_pieces(join_a, join_b, j_owner, off_j)
+    la, lb, lv, li = chain_pieces(link_from, link_end, l_owner, off_l)
+    ta, tb, tv, ti = chain_pieces(tie_begin, head["place"], t_owner, off_t)
+    ea, eb = np.r_[cap_a, ja, la, ta], np.r_[cap_b, jb, lb, tb]
     what = np.r_[np.zeros(len(cap_a), np.int64), np.full(len(ja), JOIN), np.full(len(la), TO_BED1), np.full(len(ta), TIE)]
     # the name of every piece (for the lumen of its vessel): sheet, lattice cell, point, what it is, its number along a join, link or tie
     src_node = np.r_[cap_a, join_a[jv], link_from[lv], head["place"][tv]]
@@ -795,18 +870,21 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     mx, my = 0.5 * (gx[ea] + gx[eb]), 0.5 * (gy[ea] + gy[eb])
     saved = (mx >= save_box[0]) & (mx <= save_box[2]) & (my >= save_box[1]) & (my <= save_box[3])
     bed_piece = what <= JOIN
+    n_c, n_j, n_l = len(cap_a), len(ja), len(la)
     record.update(
         length_of_the_bed_before_mm=float(seg2[bed_piece].sum()), length_of_the_bed_before_in_what_is_saved_mm=float(seg2[bed_piece & saved].sum()),
         taken_out_of_the_bed_in_what_is_saved_mm=float(seg2[bed_piece & saved & dead].sum()),
         share_of_the_bed_taken_out_in_what_is_saved=float(seg2[bed_piece & saved & dead].sum() / max(seg2[bed_piece & saved].sum(), 1e-12)),
-        links_taken_out=int(len(np.unique(lv[dead[len(cap_a) + len(ja) : len(cap_a) + len(ja) + len(la)]]))), joins_taken_out=int(len(np.unique(jv[dead[len(cap_a) : len(cap_a) + len(ja)]]))),
-        ties_taken_out=int(len(np.unique(tv[dead[len(cap_a) + len(ja) + len(la) :]]))),
+        joins_taken_out=int(len(np.unique(jv[dead[n_c : n_c + n_j]]))), links_taken_out=int(len(np.unique(lv[dead[n_c + n_j : n_c + n_j + n_l]]))),
+        ties_taken_out=int(len(np.unique(tv[dead[n_c + n_j + n_l :]]))),
     )
     head_piece = np.hypot(mx - disc[0], my - disc[1]) <= q["disc_edge"] * eye["disc_radius"]
     record["on_the_nerve_head"] = dict(length_of_the_bed_before_mm=float(seg2[bed_piece & head_piece].sum()), taken_out_mm=float(seg2[bed_piece & head_piece & dead].sum()),
                                        share_taken_out=float(seg2[bed_piece & head_piece & dead].sum() / max(seg2[bed_piece & head_piece].sum(), 1e-12)),
                                        left_standing_on_no_way_mm=float(seg2[bed_piece & head_piece & record["left"]].sum()))
-    record["left_standing_on_no_way_in_what_is_saved"] = dict(pieces=int((record["left"] & saved).sum()), mm=float(seg2[record["left"] & saved].sum()))
+    stand = record["left"] & saved
+    record["left_standing_on_no_way_in_what_is_saved"] = dict(pieces=int(stand.sum()), mm=float(seg2[stand].sum()),
+                                                             where=[[round(float(mx[i]), 3), round(float(my[i]), 3)] for i in np.flatnonzero(stand)[:: max(1, int(stand.sum()) // 8)]])
     record.pop("left")
     stats["removal"] = record
     keep = ~dead
@@ -822,13 +900,12 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     z = H.normal(H.mix(chain_name))[chain]
     is_tie = what == TIE
     radius = 0.5 * lumen * np.clip(np.exp(q["lumen_sd"] * z), 0.62, 1.45)
-    wide = np.where(tie_kind == ARTERY, p["a2"], p["v1"])
-    radius = np.where(is_tie, 0.5 * lumen * wide * np.exp(0.10 * z), radius)
+    radius = np.where(is_tie, 0.5 * lumen * np.where(tie_kind == ARTERY, p["a2"], p["v1"]) * np.exp(0.10 * z), radius)
     kind = np.where(is_tie, tie_kind, CAPILLARY)
     bed = np.where(what <= JOIN, NFL_BED, CONNECTING)
     role = np.where(what <= JOIN, RPC, np.where(what == TO_BED1, LINK, np.where(tie_kind == ARTERY, A1, V1)))
 
-    # ---- into the graph of the field (a node of this bed is written where it stands: it takes none of the waviness)
+    # ---- into the graph of the field (a point of this bed is written where it stands: it takes none of the waviness)
     used = np.zeros(total, bool)
     used[ea] = True
     used[eb] = True
@@ -854,10 +931,9 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     net.strands += n_chain
     if getattr(net, "left_on_no_way", None) is not None:
         net.left_on_no_way = np.r_[net.left_on_no_way, np.zeros(len(fa), bool)]
-    in_save = saved[keep]
-    seg_kept = seg2[keep]
+    in_save, seg_kept = saved[keep], seg2[keep]
     stats["made"] = dict(
-        nodes=int(len(new_local)), pieces=int(len(fa)),
+        nodes=int(len(new_local)), pieces=int(len(fa)), vessels_between_junctions=int(n_chain),
         length_in_what_is_saved_mm=dict(capillaries=float(seg_kept[in_save & (what == 0)].sum()), joins=float(seg_kept[in_save & (what == JOIN)].sum()),
                                         links=float(seg_kept[in_save & (what == TO_BED1)].sum()), ties=float(seg_kept[in_save & (what == TIE)].sum())),
         by_sheet_in_what_is_saved_mm={str(s): float(seg_kept[in_save & (what <= JOIN) & (sheet_piece == s)].sum()) for s in range(3)},
@@ -866,7 +942,20 @@ def lay(*, net: Any, seed: int, key: np.uint64, eye: dict[str, Any], p: dict[str
     stages["joins_after_the_removal_mm"] = round(stats["made"]["length_in_what_is_saved_mm"]["joins"], 2)
     stages["bed_made_over_asked"] = round((stages["capillaries_after_the_removal_mm"] + stages["joins_after_the_removal_mm"]) / max(asked, 1e-9), 3)
     stats["seconds"] = round(time.time() - start, 2)
+    stats["processor_seconds"] = round(time.process_time() - cpu, 2)
     return stats
+
+
+def _own_lumens(nx_: np.ndarray, ny_: np.ndarray, nz_: np.ndarray, cap_a: np.ndarray, cap_b: np.ndarray, join_a: np.ndarray, join_b: np.ndarray, radius: float, gap: float) -> Lumens:
+    """The capillaries and joins of this bed as lumens (nodes named by the number of the capillary point; a join by its two ends)."""
+    a3 = np.column_stack([nx_[cap_a], ny_[cap_a], nz_[cap_a]])
+    b3 = np.column_stack([nx_[cap_b], ny_[cap_b], nz_[cap_b]])
+    node_a, node_b = cap_a, cap_b
+    if len(join_a):
+        ja3, jb3, v = pieces_of(nx_[join_a], ny_[join_a], nz_[join_a], nx_[join_b], ny_[join_b], nz_[join_b])
+        a3, b3 = np.vstack([a3, ja3]), np.vstack([b3, jb3])
+        node_a, node_b = np.r_[node_a, join_a[v]], np.r_[node_b, join_b[v]]
+    return Lumens(a3, b3, np.full(len(a3), radius), node_a, node_b, gap)
 
 
 def _neighbours(net: Any, nodes: np.ndarray) -> np.ndarray:
@@ -888,19 +977,6 @@ def _neighbours(net: Any, nodes: np.ndarray) -> np.ndarray:
     sel = rank < 2
     nb[pos[sel], rank[sel]] = oth[sel]
     return nb[inverse]
-
-
-def _own_lumens(nx_: np.ndarray, ny_: np.ndarray, nz_: np.ndarray, n_cap: np.ndarray, join_a: np.ndarray, join_b: np.ndarray, radius: float, gap: float) -> Lumens:
-    """The capillaries and joins of this bed as lumens (nodes named by the number of the capillary point; a join by its two ends)."""
-    ca = np.flatnonzero(np.r_[n_cap[1:] == n_cap[:-1], False])
-    a3 = np.column_stack([nx_[ca], ny_[ca], nz_[ca]])
-    b3 = np.column_stack([nx_[ca + 1], ny_[ca + 1], nz_[ca + 1]])
-    node_a, node_b = ca, ca + 1
-    if len(join_a):
-        ja3, jb3, v = pieces_of(nx_[join_a], ny_[join_a], nz_[join_a], nx_[join_b], ny_[join_b], nz_[join_b])
-        a3, b3 = np.vstack([a3, ja3]), np.vstack([b3, jb3])
-        node_a, node_b = np.r_[node_a, join_a[v]], np.r_[node_b, join_b[v]]
-    return Lumens(a3, b3, np.full(len(a3), radius), node_a, node_b, gap)
 
 
 def _on_no_way(total: int, ea: np.ndarray, eb: np.ndarray, gx: np.ndarray, gy: np.ndarray, local: int, outer_ids: np.ndarray, tree_nodes: int,
@@ -1059,8 +1135,8 @@ def _no_blood_small(n: int, a: np.ndarray, b: np.ndarray, cand: np.ndarray, x: n
     return dead, dict(vessels_taken_out=int(len(taken)), widest_branch_taken_out_mm=float(across[taken].max()) if len(taken) else 0.0, left=left)
 
 
-def _nerve_head(key: np.uint64, model: Model, drawn: dict[str, np.ndarray], walls: Walls, net: Any, p: dict[str, Any], lumen: float,
-                nx_: np.ndarray, ny_: np.ndarray, nz_: np.ndarray, n_cap: np.ndarray, taken: np.ndarray, box: tuple[float, float, float, float]) -> dict[str, Any]:
+def _nerve_head(key: np.uint64, model: Model, drawn: dict[str, np.ndarray], walls: Walls, own: Lumens, along: Any, net: Any, widest: float,
+                nx_: np.ndarray, ny_: np.ndarray, nz_: np.ndarray, taken: np.ndarray, box: tuple[float, float, float, float]) -> dict[str, Any]:
     """Places of the bed on the nerve head and their ties (specification 5.1 items 1, 2, 4, 5; 5.2 items 3, 5, 6, 9).
     Returns for every tie the node of the drawn vessel it hangs on (``root``), the node of the bed it ends on
     (``place``) and artery or vein (``kind``)."""
@@ -1118,10 +1194,11 @@ def _nerve_head(key: np.uint64, model: Model, drawn: dict[str, np.ndarray], wall
     end_x, end_y, end_z = np.r_[drawn["ax"], drawn["bx"]], np.r_[drawn["ay"], drawn["by"]], np.r_[drawn["az"], drawn["bz"]]
     end_kind = np.r_[drawn["kind"], drawn["kind"]]
     end_tip = np.r_[drawn["tip_a"], drawn["tip_b"]]
+    end_radius = np.r_[drawn["radius"], drawn["radius"]]
     near_head = np.hypot(end_x - disc[0], end_y - disc[1]) <= edge + q["tie_reach"]
     _, first = np.unique(end_node[near_head], return_index=True)
     sel = np.flatnonzero(near_head)[first]
-    end_node, end_x, end_y, end_z, end_kind, end_tip = end_node[sel], end_x[sel], end_y[sel], end_z[sel], end_kind[sel], end_tip[sel]
+    end_node, end_x, end_y, end_z, end_kind, end_tip, end_radius = end_node[sel], end_x[sel], end_y[sel], end_z[sel], end_kind[sel], end_tip[sel], end_radius[sel]
     # a tip is free when no vessel of a bed stands at it
     links = net.links
     other = links["role"] != TREE
@@ -1142,7 +1219,11 @@ def _nerve_head(key: np.uint64, model: Model, drawn: dict[str, np.ndarray], wall
         if len(e) == 0:
             return np.zeros(0, bool)
         a3, b3, v = pieces_of(end_x[e], end_y[e], end_z[e], nx_[node], ny_[node], nz_[node], True)
-        return ~(np.bincount(v, walls.hit3(a3, b3, exempt_node=end_node[e][v]), minlength=len(e)) > 0)
+        # the tie leaves from the axis of its own vessel: the pieces of that vessel about the place where it hangs do not count
+        root = np.column_stack([end_x[e], end_y[e], end_z[e]])
+        bad = walls.hit3(a3, b3, own=(root[v], (1.5 * end_radius[e] + 0.02)[v], end_kind[e][v]))
+        bad |= own.hit(a3, b3, widest, node[v][:, None], np.column_stack([along(node, -1), along(node, 1)])[v])  # nor through a capillary or join of the bed
+        return np.bincount(v, bad, minlength=len(e)) == 0
 
     for vessel, is_feeding in ((ARTERY, True), (VEIN, False)):
         cells = np.flatnonzero((feeding == is_feeding) & (place_node >= 0))

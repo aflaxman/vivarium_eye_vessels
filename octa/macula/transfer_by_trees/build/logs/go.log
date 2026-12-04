@@ -1,0 +1,9 @@
+05:21:57 go: addendum SHA-256 8553805c0bfaf732efc46b0c9d70fe611b4aa35208bbe5167c84b187461880a3
+05:21:57 a planted test does not hold: the queue is NOT started
+05:22:26 go: addendum SHA-256 8553805c0bfaf732efc46b0c9d70fe611b4aa35208bbe5167c84b187461880a3
+06:45:03 planted tests: exit 0 (work/logs/tests_planted.out)
+  [ok] planted: no network of a test was kept
+2026-12-04 06:45:03 section planted: 7 of 7 checks hold
+2026-12-04 06:45:03 sections with results: ['equiv', 'guards', 'planted', 'queue', 'rule']; checks that do not hold: 0 []
+06:45:30 the harness's evaluate_simulated.py --check-only on the twelve sets: failed 0 (logs/harness_check_full.log)
+06:45:30 starting the queue

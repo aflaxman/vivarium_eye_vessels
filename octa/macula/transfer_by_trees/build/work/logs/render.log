@@ -1,0 +1,194 @@
+04:07:35 rendered units 6302 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 651 MB load 3.5; all: all 0.461 large 0.055 thick|thin 0.301 deep grown 0.065
+04:07:45 labelled checkU 6302 render stage 30 s, lumen label 0.7 s, grader rules {'svc': 5.6, 'dvc': 4.5}, all 40 s wall, 39 s CPU, peak 651 MB; large 0.0702 of the picture, 2.69 mm/mm2, capillary pieces 0
+04:08:35 rendered units 6501 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 29 s peak 655 MB load 3.9; all: all 0.488 large 0.048 thick|thin 0.275 deep grown 0.063
+04:08:46 labelled U 6501 render stage 31 s, lumen label 0.5 s, grader rules {'svc': 6.7, 'dvc': 4.3}, all 42 s wall, 41 s CPU, peak 655 MB; large 0.0560 of the picture, 2.27 mm/mm2, capillary pieces 0
+04:09:24 rendered units 6501 ['all'] scene 22 s renders 5 s labels 1 s all 31 s cpu 28 s peak 651 MB load 3.9; all: all 0.486 large 0.040 thick|thin 0.257 deep grown 0.060
+04:09:37 labelled S 6501 render stage 31 s, lumen label 1.2 s, grader rules {'svc': 8.2, 'dvc': 4.3}, all 45 s wall, 39 s CPU, peak 651 MB; large 0.0522 of the picture, 1.93 mm/mm2, capillary pieces 0
+04:10:13 rendered units 6501 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 30 s peak 652 MB load 4.3; all: all 0.489 large 0.047 thick|thin 0.267 deep grown 0.062
+04:10:25 labelled Bs 6501 render stage 31 s, lumen label 0.6 s, grader rules {'svc': 6.6, 'dvc': 4.1}, all 43 s wall, 42 s CPU, peak 652 MB; large 0.0583 of the picture, 2.31 mm/mm2, capillary pieces 0
+04:11:18 rendered units 6502 ['all'] scene 27 s renders 4 s labels 1 s all 34 s cpu 32 s peak 655 MB load 4.1; all: all 0.509 large 0.056 thick|thin 0.318 deep grown 0.073
+04:11:31 labelled U 6502 render stage 34 s, lumen label 0.8 s, grader rules {'svc': 6.6, 'dvc': 4.8}, all 47 s wall, 45 s CPU, peak 655 MB; large 0.0763 of the picture, 2.92 mm/mm2, capillary pieces 0
+04:12:08 rendered units 6502 ['all'] scene 27 s renders 4 s labels 1 s all 33 s cpu 31 s peak 672 MB load 4.1; all: all 0.512 large 0.056 thick|thin 0.301 deep grown 0.074
+04:12:20 labelled S 6502 render stage 33 s, lumen label 1.0 s, grader rules {'svc': 6.2, 'dvc': 4.3}, all 45 s wall, 43 s CPU, peak 672 MB; large 0.0808 of the picture, 2.83 mm/mm2, capillary pieces 0
+04:12:56 rendered units 6502 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 30 s peak 655 MB load 3.7; all: all 0.503 large 0.060 thick|thin 0.302 deep grown 0.073
+04:13:09 labelled Bs 6502 render stage 32 s, lumen label 0.8 s, grader rules {'svc': 7.3, 'dvc': 5.5}, all 45 s wall, 44 s CPU, peak 655 MB; large 0.0805 of the picture, 3.05 mm/mm2, capillary pieces 0
+04:14:06 rendered units 6503 ['all'] scene 27 s renders 4 s labels 1 s all 34 s cpu 32 s peak 672 MB load 3.4; all: all 0.494 large 0.074 thick|thin 0.353 deep grown 0.061
+04:14:18 labelled U 6503 render stage 35 s, lumen label 0.8 s, grader rules {'svc': 6.5, 'dvc': 4.6}, all 47 s wall, 45 s CPU, peak 672 MB; large 0.0951 of the picture, 3.69 mm/mm2, capillary pieces 0
+04:14:56 rendered units 6503 ['all'] scene 26 s renders 5 s labels 1 s all 33 s cpu 32 s peak 671 MB load 3.5; all: all 0.488 large 0.058 thick|thin 0.338 deep grown 0.062
+04:15:08 labelled S 6503 render stage 34 s, lumen label 0.8 s, grader rules {'svc': 6.7, 'dvc': 5.0}, all 46 s wall, 44 s CPU, peak 671 MB; large 0.0789 of the picture, 2.91 mm/mm2, capillary pieces 6
+04:15:47 rendered units 6503 ['all'] scene 27 s renders 5 s labels 1 s all 34 s cpu 33 s peak 666 MB load 3.5; all: all 0.484 large 0.077 thick|thin 0.334 deep grown 0.062
+04:15:59 labelled Bs 6503 render stage 35 s, lumen label 1.0 s, grader rules {'svc': 6.4, 'dvc': 4.6}, all 47 s wall, 45 s CPU, peak 666 MB; large 0.0978 of the picture, 3.77 mm/mm2, capillary pieces 0
+04:16:51 rendered units 6504 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 30 s peak 653 MB load 3.6; all: all 0.489 large 0.061 thick|thin 0.313 deep grown 0.055
+04:17:03 labelled U 6504 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 6.1, 'dvc': 4.5}, all 43 s wall, 42 s CPU, peak 653 MB; large 0.0868 of the picture, 3.30 mm/mm2, capillary pieces 0
+04:17:37 rendered units 6504 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 29 s peak 651 MB load 3.4; all: all 0.491 large 0.062 thick|thin 0.305 deep grown 0.055
+04:17:48 labelled S 6504 render stage 30 s, lumen label 1.1 s, grader rules {'svc': 5.9, 'dvc': 4.2}, all 42 s wall, 41 s CPU, peak 651 MB; large 0.0914 of the picture, 3.09 mm/mm2, capillary pieces 0
+04:18:22 rendered units 6504 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 29 s peak 654 MB load 3.4; all: all 0.488 large 0.062 thick|thin 0.294 deep grown 0.055
+04:18:34 labelled Bs 6504 render stage 31 s, lumen label 1.0 s, grader rules {'svc': 6.1, 'dvc': 4.7}, all 43 s wall, 41 s CPU, peak 654 MB; large 0.0854 of the picture, 3.12 mm/mm2, capillary pieces 0
+04:19:24 rendered units 6505 ['all'] scene 24 s renders 5 s labels 1 s all 32 s cpu 31 s peak 654 MB load 3.3; all: all 0.493 large 0.047 thick|thin 0.287 deep grown 0.067
+04:19:36 labelled U 6505 render stage 32 s, lumen label 0.6 s, grader rules {'svc': 6.8, 'dvc': 4.4}, all 44 s wall, 43 s CPU, peak 654 MB; large 0.0567 of the picture, 2.32 mm/mm2, capillary pieces 0
+04:20:12 rendered units 6505 ['all'] scene 25 s renders 5 s labels 1 s all 31 s cpu 31 s peak 651 MB load 3.5; all: all 0.499 large 0.041 thick|thin 0.274 deep grown 0.065
+04:20:23 labelled S 6505 render stage 32 s, lumen label 0.6 s, grader rules {'svc': 6.3, 'dvc': 4.6}, all 44 s wall, 43 s CPU, peak 651 MB; large 0.0491 of the picture, 1.90 mm/mm2, capillary pieces 0
+04:21:00 rendered units 6505 ['all'] scene 26 s renders 4 s labels 1 s all 32 s cpu 31 s peak 654 MB load 3.3; all: all 0.494 large 0.048 thick|thin 0.284 deep grown 0.066
+04:21:11 labelled Bs 6505 render stage 33 s, lumen label 0.5 s, grader rules {'svc': 5.9, 'dvc': 4.4}, all 44 s wall, 42 s CPU, peak 654 MB; large 0.0576 of the picture, 2.33 mm/mm2, capillary pieces 0
+04:22:35 rendered units 6506 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 29 s peak 646 MB load 3.0; all: all 0.428 large 0.050 thick|thin 0.280 deep grown 0.056
+04:22:46 labelled U 6506 render stage 31 s, lumen label 0.6 s, grader rules {'svc': 5.6, 'dvc': 4.7}, all 42 s wall, 40 s CPU, peak 646 MB; large 0.0636 of the picture, 2.49 mm/mm2, capillary pieces 0
+04:23:18 rendered units 6506 ['all'] scene 22 s renders 4 s labels 1 s all 28 s cpu 27 s peak 649 MB load 3.3; all: all 0.434 large 0.050 thick|thin 0.267 deep grown 0.060
+04:23:29 labelled S 6506 render stage 29 s, lumen label 0.9 s, grader rules {'svc': 6.0, 'dvc': 4.0}, all 40 s wall, 38 s CPU, peak 649 MB; large 0.0618 of the picture, 2.28 mm/mm2, capillary pieces 0
+04:24:03 rendered units 6506 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 28 s peak 648 MB load 3.3; all: all 0.428 large 0.052 thick|thin 0.274 deep grown 0.060
+04:24:15 labelled Bs 6506 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 6.3, 'dvc': 5.3}, all 43 s wall, 41 s CPU, peak 648 MB; large 0.0642 of the picture, 2.48 mm/mm2, capillary pieces 0
+04:25:09 rendered units 6507 ['all'] scene 26 s renders 4 s labels 1 s all 33 s cpu 31 s peak 653 MB load 3.1; all: all 0.477 large 0.059 thick|thin 0.353 deep grown 0.052
+04:25:20 labelled U 6507 render stage 33 s, lumen label 0.7 s, grader rules {'svc': 6.1, 'dvc': 4.4}, all 45 s wall, 43 s CPU, peak 653 MB; large 0.0764 of the picture, 2.92 mm/mm2, capillary pieces 0
+04:25:58 rendered units 6507 ['all'] scene 26 s renders 5 s labels 1 s all 33 s cpu 31 s peak 652 MB load 3.3; all: all 0.479 large 0.057 thick|thin 0.327 deep grown 0.051
+04:26:10 labelled S 6507 render stage 34 s, lumen label 0.8 s, grader rules {'svc': 6.7, 'dvc': 4.9}, all 46 s wall, 43 s CPU, peak 652 MB; large 0.0752 of the picture, 2.75 mm/mm2, capillary pieces 0
+04:26:45 rendered units 6507 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 29 s peak 667 MB load 3.6; all: all 0.477 large 0.062 thick|thin 0.323 deep grown 0.052
+04:26:57 labelled Bs 6507 render stage 31 s, lumen label 0.7 s, grader rules {'svc': 6.2, 'dvc': 4.9}, all 43 s wall, 41 s CPU, peak 667 MB; large 0.0785 of the picture, 2.99 mm/mm2, capillary pieces 0
+04:27:49 rendered units 6508 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 28 s peak 646 MB load 3.4; all: all 0.458 large 0.059 thick|thin 0.305 deep grown 0.070
+04:28:00 labelled U 6508 render stage 30 s, lumen label 0.6 s, grader rules {'svc': 5.7, 'dvc': 4.5}, all 41 s wall, 40 s CPU, peak 646 MB; large 0.0714 of the picture, 2.88 mm/mm2, capillary pieces 0
+04:28:34 rendered units 6508 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 655 MB load 3.1; all: all 0.447 large 0.047 thick|thin 0.279 deep grown 0.070
+04:28:45 labelled S 6508 render stage 30 s, lumen label 0.7 s, grader rules {'svc': 6.3, 'dvc': 4.5}, all 42 s wall, 40 s CPU, peak 655 MB; large 0.0587 of the picture, 2.13 mm/mm2, capillary pieces 0
+04:29:18 rendered units 6508 ['all'] scene 22 s renders 5 s labels 1 s all 29 s cpu 28 s peak 645 MB load 3.5; all: all 0.453 large 0.061 thick|thin 0.292 deep grown 0.066
+04:29:29 labelled Bs 6508 render stage 29 s, lumen label 0.6 s, grader rules {'svc': 5.6, 'dvc': 4.3}, all 40 s wall, 39 s CPU, peak 645 MB; large 0.0748 of the picture, 2.98 mm/mm2, capillary pieces 0
+04:30:19 rendered units 6509 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 30 s peak 654 MB load 3.1; all: all 0.464 large 0.078 thick|thin 0.369 deep grown 0.071
+04:30:30 labelled U 6509 render stage 32 s, lumen label 0.8 s, grader rules {'svc': 6.0, 'dvc': 4.6}, all 43 s wall, 41 s CPU, peak 654 MB; large 0.1020 of the picture, 4.03 mm/mm2, capillary pieces 0
+04:31:21 rendered units 6509 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 29 s peak 667 MB load 2.9; all: all 0.466 large 0.069 thick|thin 0.359 deep grown 0.070
+04:31:33 labelled S 6509 render stage 31 s, lumen label 0.9 s, grader rules {'svc': 5.6, 'dvc': 4.7}, all 42 s wall, 41 s CPU, peak 667 MB; large 0.0955 of the picture, 3.51 mm/mm2, capillary pieces 6
+04:32:07 rendered units 6509 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 29 s peak 652 MB load 2.5; all: all 0.460 large 0.078 thick|thin 0.361 deep grown 0.072
+04:32:18 labelled Bs 6509 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 5.9, 'dvc': 4.5}, all 42 s wall, 41 s CPU, peak 652 MB; large 0.1032 of the picture, 4.05 mm/mm2, capillary pieces 6
+04:33:06 rendered units 6510 ['all'] scene 22 s renders 4 s labels 1 s all 28 s cpu 28 s peak 652 MB load 2.8; all: all 0.486 large 0.046 thick|thin 0.286 deep grown 0.060
+04:33:17 labelled U 6510 render stage 29 s, lumen label 0.6 s, grader rules {'svc': 6.2, 'dvc': 4.0}, all 40 s wall, 39 s CPU, peak 652 MB; large 0.0601 of the picture, 2.33 mm/mm2, capillary pieces 0
+04:33:51 rendered units 6510 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 29 s peak 651 MB load 3.0; all: all 0.487 large 0.040 thick|thin 0.278 deep grown 0.063
+04:34:02 labelled S 6510 render stage 30 s, lumen label 0.6 s, grader rules {'svc': 5.8, 'dvc': 4.3}, all 41 s wall, 40 s CPU, peak 651 MB; large 0.0544 of the picture, 1.98 mm/mm2, capillary pieces 0
+04:34:36 rendered units 6510 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 28 s peak 650 MB load 3.1; all: all 0.487 large 0.046 thick|thin 0.272 deep grown 0.061
+04:34:47 labelled Bs 6510 render stage 31 s, lumen label 0.6 s, grader rules {'svc': 6.2, 'dvc': 4.6}, all 42 s wall, 40 s CPU, peak 650 MB; large 0.0615 of the picture, 2.37 mm/mm2, capillary pieces 0
+04:35:38 rendered units 6511 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 29 s peak 649 MB load 3.8; all: all 0.420 large 0.054 thick|thin 0.282 deep grown 0.079
+04:35:48 labelled U 6511 render stage 31 s, lumen label 0.7 s, grader rules {'svc': 5.8, 'dvc': 4.3}, all 41 s wall, 40 s CPU, peak 649 MB; large 0.0684 of the picture, 2.69 mm/mm2, capillary pieces 0
+04:36:21 rendered units 6511 ['all'] scene 22 s renders 5 s labels 1 s all 29 s cpu 27 s peak 648 MB load 4.0; all: all 0.424 large 0.049 thick|thin 0.274 deep grown 0.080
+04:36:32 labelled S 6511 render stage 29 s, lumen label 0.8 s, grader rules {'svc': 5.8, 'dvc': 4.5}, all 40 s wall, 39 s CPU, peak 648 MB; large 0.0667 of the picture, 2.47 mm/mm2, capillary pieces 0
+04:37:05 rendered units 6511 ['all'] scene 22 s renders 4 s labels 1 s all 29 s cpu 28 s peak 646 MB load 3.5; all: all 0.418 large 0.055 thick|thin 0.270 deep grown 0.080
+04:37:16 labelled Bs 6511 render stage 29 s, lumen label 0.7 s, grader rules {'svc': 5.5, 'dvc': 4.2}, all 40 s wall, 39 s CPU, peak 646 MB; large 0.0694 of the picture, 2.67 mm/mm2, capillary pieces 0
+04:38:23 rendered units 6512 ['all'] scene 24 s renders 5 s labels 1 s all 31 s cpu 29 s peak 652 MB load 2.5; all: all 0.465 large 0.057 thick|thin 0.312 deep grown 0.066
+04:38:34 labelled U 6512 render stage 32 s, lumen label 0.6 s, grader rules {'svc': 5.8, 'dvc': 4.7}, all 43 s wall, 41 s CPU, peak 652 MB; large 0.0699 of the picture, 2.77 mm/mm2, capillary pieces 0
+04:39:11 rendered units 6512 ['all'] scene 23 s renders 5 s labels 1 s all 30 s cpu 29 s peak 649 MB load 2.3; all: all 0.456 large 0.052 thick|thin 0.286 deep grown 0.064
+04:39:22 labelled S 6512 render stage 31 s, lumen label 0.7 s, grader rules {'svc': 5.8, 'dvc': 4.9}, all 42 s wall, 40 s CPU, peak 649 MB; large 0.0675 of the picture, 2.52 mm/mm2, capillary pieces 0
+04:40:08 rendered units 6512 ['all'] scene 23 s renders 5 s labels 1 s all 29 s cpu 28 s peak 652 MB load 2.4; all: all 0.460 large 0.058 thick|thin 0.293 deep grown 0.066
+04:40:19 labelled Bs 6512 render stage 30 s, lumen label 0.7 s, grader rules {'svc': 5.9, 'dvc': 4.6}, all 41 s wall, 40 s CPU, peak 652 MB; large 0.0703 of the picture, 2.75 mm/mm2, capillary pieces 0
+04:41:14 rendered units 6513 ['all'] scene 26 s renders 5 s labels 1 s all 32 s cpu 31 s peak 651 MB load 2.2; all: all 0.475 large 0.066 thick|thin 0.313 deep grown 0.061
+04:41:26 labelled U 6513 render stage 33 s, lumen label 0.8 s, grader rules {'svc': 6.1, 'dvc': 4.7}, all 45 s wall, 43 s CPU, peak 651 MB; large 0.0838 of the picture, 3.14 mm/mm2, capillary pieces 0
+04:41:59 rendered units 6513 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 649 MB load 2.6; all: all 0.469 large 0.059 thick|thin 0.292 deep grown 0.060
+04:42:11 labelled S 6513 render stage 30 s, lumen label 0.9 s, grader rules {'svc': 6.1, 'dvc': 4.5}, all 42 s wall, 40 s CPU, peak 649 MB; large 0.0791 of the picture, 2.80 mm/mm2, capillary pieces 0
+04:42:44 rendered units 6513 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 650 MB load 3.2; all: all 0.475 large 0.067 thick|thin 0.307 deep grown 0.059
+04:42:55 labelled Bs 6513 render stage 30 s, lumen label 0.9 s, grader rules {'svc': 6.0, 'dvc': 4.3}, all 41 s wall, 40 s CPU, peak 650 MB; large 0.0859 of the picture, 3.16 mm/mm2, capillary pieces 0
+04:43:44 rendered units 6514 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 28 s peak 649 MB load 3.3; all: all 0.461 large 0.065 thick|thin 0.329 deep grown 0.081
+04:43:56 labelled U 6514 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 6.2, 'dvc': 4.8}, all 43 s wall, 40 s CPU, peak 649 MB; large 0.0851 of the picture, 3.24 mm/mm2, capillary pieces 0
+04:44:31 rendered units 6514 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 29 s peak 647 MB load 3.9; all: all 0.459 large 0.061 thick|thin 0.319 deep grown 0.080
+04:44:42 labelled S 6514 render stage 31 s, lumen label 1.0 s, grader rules {'svc': 5.8, 'dvc': 4.4}, all 42 s wall, 40 s CPU, peak 647 MB; large 0.0829 of the picture, 3.01 mm/mm2, capillary pieces 0
+04:45:16 rendered units 6514 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 28 s peak 649 MB load 4.0; all: all 0.460 large 0.066 thick|thin 0.322 deep grown 0.082
+04:45:27 labelled Bs 6514 render stage 30 s, lumen label 0.9 s, grader rules {'svc': 5.6, 'dvc': 4.7}, all 42 s wall, 40 s CPU, peak 649 MB; large 0.0893 of the picture, 3.36 mm/mm2, capillary pieces 0
+04:46:14 rendered units 6515 ['all'] scene 21 s renders 4 s labels 1 s all 27 s cpu 27 s peak 647 MB load 3.9; all: all 0.456 large 0.052 thick|thin 0.296 deep grown 0.070
+04:46:25 labelled U 6515 render stage 28 s, lumen label 0.8 s, grader rules {'svc': 5.4, 'dvc': 4.4}, all 39 s wall, 38 s CPU, peak 647 MB; large 0.0661 of the picture, 2.60 mm/mm2, capillary pieces 0
+04:46:56 rendered units 6515 ['all'] scene 22 s renders 4 s labels 1 s all 28 s cpu 27 s peak 646 MB load 3.6; all: all 0.457 large 0.048 thick|thin 0.272 deep grown 0.069
+04:47:07 labelled S 6515 render stage 29 s, lumen label 0.7 s, grader rules {'svc': 5.6, 'dvc': 4.6}, all 40 s wall, 38 s CPU, peak 646 MB; large 0.0639 of the picture, 2.38 mm/mm2, capillary pieces 0
+04:47:42 rendered units 6515 ['all'] scene 22 s renders 4 s labels 1 s all 28 s cpu 27 s peak 646 MB load 4.0; all: all 0.456 large 0.053 thick|thin 0.281 deep grown 0.069
+04:47:53 labelled Bs 6515 render stage 29 s, lumen label 0.7 s, grader rules {'svc': 5.9, 'dvc': 4.4}, all 40 s wall, 38 s CPU, peak 646 MB; large 0.0689 of the picture, 2.68 mm/mm2, capillary pieces 0
+04:48:43 rendered units 6516 ['all'] scene 24 s renders 5 s labels 1 s all 31 s cpu 29 s peak 648 MB load 3.6; all: all 0.455 large 0.065 thick|thin 0.310 deep grown 0.069
+04:48:54 labelled U 6516 render stage 32 s, lumen label 0.8 s, grader rules {'svc': 5.8, 'dvc': 4.4}, all 43 s wall, 40 s CPU, peak 648 MB; large 0.0894 of the picture, 3.43 mm/mm2, capillary pieces 0
+04:49:27 rendered units 6516 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 650 MB load 3.8; all: all 0.456 large 0.056 thick|thin 0.297 deep grown 0.068
+04:49:39 labelled S 6516 render stage 30 s, lumen label 0.8 s, grader rules {'svc': 6.2, 'dvc': 4.6}, all 41 s wall, 40 s CPU, peak 650 MB; large 0.0802 of the picture, 2.88 mm/mm2, capillary pieces 0
+04:50:12 rendered units 6516 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 29 s peak 648 MB load 3.7; all: all 0.462 large 0.065 thick|thin 0.295 deep grown 0.068
+04:50:25 labelled Bs 6516 render stage 30 s, lumen label 0.8 s, grader rules {'svc': 6.2, 'dvc': 5.9}, all 43 s wall, 40 s CPU, peak 648 MB; large 0.0901 of the picture, 3.34 mm/mm2, capillary pieces 0
+04:51:14 rendered units 6517 ['all'] scene 22 s renders 4 s labels 1 s all 28 s cpu 27 s peak 645 MB load 4.1; all: all 0.462 large 0.056 thick|thin 0.290 deep grown 0.064
+04:51:25 labelled U 6517 render stage 29 s, lumen label 0.8 s, grader rules {'svc': 6.2, 'dvc': 4.6}, all 41 s wall, 39 s CPU, peak 645 MB; large 0.0755 of the picture, 2.77 mm/mm2, capillary pieces 0
+04:52:02 rendered units 6517 ['all'] scene 25 s renders 5 s labels 1 s all 33 s cpu 28 s peak 645 MB load 3.7; all: all 0.461 large 0.057 thick|thin 0.286 deep grown 0.066
+04:52:14 labelled S 6517 render stage 33 s, lumen label 1.0 s, grader rules {'svc': 5.8, 'dvc': 4.6}, all 45 s wall, 40 s CPU, peak 645 MB; large 0.0809 of the picture, 2.74 mm/mm2, capillary pieces 0
+04:52:50 rendered units 6517 ['all'] scene 25 s renders 5 s labels 1 s all 32 s cpu 28 s peak 645 MB load 4.5; all: all 0.460 large 0.059 thick|thin 0.291 deep grown 0.064
+04:53:01 labelled Bs 6517 render stage 33 s, lumen label 0.9 s, grader rules {'svc': 5.8, 'dvc': 4.6}, all 44 s wall, 40 s CPU, peak 645 MB; large 0.0796 of the picture, 2.91 mm/mm2, capillary pieces 0
+04:53:50 rendered units 6518 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 28 s peak 648 MB load 4.4; all: all 0.453 large 0.056 thick|thin 0.316 deep grown 0.060
+04:54:01 labelled U 6518 render stage 30 s, lumen label 0.7 s, grader rules {'svc': 5.5, 'dvc': 4.4}, all 41 s wall, 40 s CPU, peak 648 MB; large 0.0694 of the picture, 2.72 mm/mm2, capillary pieces 0
+04:54:35 rendered units 6518 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 648 MB load 4.1; all: all 0.454 large 0.053 thick|thin 0.294 deep grown 0.061
+04:54:46 labelled S 6518 render stage 30 s, lumen label 0.9 s, grader rules {'svc': 5.6, 'dvc': 4.2}, all 41 s wall, 40 s CPU, peak 648 MB; large 0.0679 of the picture, 2.42 mm/mm2, capillary pieces 0
+04:55:20 rendered units 6518 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 29 s peak 649 MB load 3.7; all: all 0.450 large 0.058 thick|thin 0.303 deep grown 0.060
+04:55:31 labelled Bs 6518 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 5.9, 'dvc': 4.4}, all 42 s wall, 40 s CPU, peak 649 MB; large 0.0723 of the picture, 2.79 mm/mm2, capillary pieces 0
+04:56:21 rendered units 6519 ['all'] scene 24 s renders 5 s labels 1 s all 30 s cpu 29 s peak 648 MB load 3.6; all: all 0.457 large 0.049 thick|thin 0.306 deep grown 0.054
+04:56:32 labelled U 6519 render stage 31 s, lumen label 0.7 s, grader rules {'svc': 5.7, 'dvc': 4.5}, all 42 s wall, 40 s CPU, peak 648 MB; large 0.0624 of the picture, 2.45 mm/mm2, capillary pieces 0
+04:57:14 rendered units 6519 ['all'] scene 31 s renders 4 s labels 1 s all 37 s cpu 28 s peak 646 MB load 4.0; all: all 0.455 large 0.043 thick|thin 0.290 deep grown 0.054
+04:57:25 labelled S 6519 render stage 38 s, lumen label 0.7 s, grader rules {'svc': 6.0, 'dvc': 4.5}, all 49 s wall, 40 s CPU, peak 646 MB; large 0.0566 of the picture, 2.05 mm/mm2, capillary pieces 0
+04:58:03 rendered units 6519 ['all'] scene 25 s renders 6 s labels 1 s all 34 s cpu 27 s peak 662 MB load 4.5; all: all 0.458 large 0.051 thick|thin 0.301 deep grown 0.055
+04:58:18 labelled Bs 6519 render stage 34 s, lumen label 0.8 s, grader rules {'svc': 8.0, 'dvc': 5.9}, all 49 s wall, 39 s CPU, peak 662 MB; large 0.0653 of the picture, 2.53 mm/mm2, capillary pieces 0
+04:59:25 rendered units 6520 ['all'] scene 33 s renders 5 s labels 1 s all 42 s cpu 31 s peak 657 MB load 4.7; all: all 0.529 large 0.076 thick|thin 0.367 deep grown 0.059
+04:59:40 labelled U 6520 render stage 43 s, lumen label 1.6 s, grader rules {'svc': 8.0, 'dvc': 5.9}, all 59 s wall, 43 s CPU, peak 657 MB; large 0.1268 of the picture, 4.83 mm/mm2, capillary pieces 7
+05:00:31 rendered units 6520 ['all'] scene 36 s renders 5 s labels 1 s all 44 s cpu 32 s peak 657 MB load 5.4; all: all 0.530 large 0.065 thick|thin 0.370 deep grown 0.058
+05:00:47 labelled S 6520 render stage 45 s, lumen label 1.7 s, grader rules {'svc': 8.3, 'dvc': 5.8}, all 61 s wall, 46 s CPU, peak 657 MB; large 0.1200 of the picture, 4.13 mm/mm2, capillary pieces 0
+05:01:33 rendered units 6520 ['all'] scene 32 s renders 5 s labels 1 s all 40 s cpu 30 s peak 656 MB load 5.3; all: all 0.527 large 0.076 thick|thin 0.356 deep grown 0.059
+05:01:48 labelled Bs 6520 render stage 41 s, lumen label 1.8 s, grader rules {'svc': 7.6, 'dvc': 5.1}, all 55 s wall, 43 s CPU, peak 656 MB; large 0.1281 of the picture, 4.73 mm/mm2, capillary pieces 0
+05:02:52 rendered units 6521 ['all'] scene 32 s renders 5 s labels 1 s all 40 s cpu 31 s peak 658 MB load 5.2; all: all 0.498 large 0.060 thick|thin 0.312 deep grown 0.063
+05:03:07 labelled U 6521 render stage 41 s, lumen label 1.3 s, grader rules {'svc': 8.8, 'dvc': 4.8}, all 56 s wall, 44 s CPU, peak 658 MB; large 0.0750 of the picture, 2.88 mm/mm2, capillary pieces 0
+05:03:44 rendered units 6521 ['all'] scene 26 s renders 4 s labels 1 s all 33 s cpu 31 s peak 656 MB load 5.1; all: all 0.493 large 0.054 thick|thin 0.295 deep grown 0.063
+05:03:56 labelled S 6521 render stage 34 s, lumen label 0.9 s, grader rules {'svc': 6.0, 'dvc': 5.0}, all 46 s wall, 43 s CPU, peak 656 MB; large 0.0685 of the picture, 2.48 mm/mm2, capillary pieces 0
+05:04:34 rendered units 6521 ['all'] scene 27 s renders 4 s labels 1 s all 33 s cpu 31 s peak 659 MB load 4.8; all: all 0.497 large 0.063 thick|thin 0.297 deep grown 0.061
+05:04:47 labelled Bs 6521 render stage 34 s, lumen label 1.0 s, grader rules {'svc': 6.8, 'dvc': 4.7}, all 46 s wall, 44 s CPU, peak 659 MB; large 0.0769 of the picture, 2.92 mm/mm2, capillary pieces 0
+05:05:34 rendered units 6522 ['all'] scene 25 s renders 3 s labels 1 s all 30 s cpu 29 s peak 651 MB load 4.4; all: all 0.483 large 0.056 thick|thin 0.297 deep grown 0.074
+05:05:43 labelled U 6522 render stage 31 s, lumen label 0.7 s, grader rules {'svc': 5.1, 'dvc': 3.2}, all 40 s wall, 38 s CPU, peak 651 MB; large 0.0720 of the picture, 2.74 mm/mm2, capillary pieces 0
+05:06:25 rendered units 6522 ['all'] scene 31 s renders 4 s labels 1 s all 37 s cpu 30 s peak 599 MB load 4.3; all: all 0.485 large 0.049 thick|thin 0.279 deep grown 0.074
+05:06:36 labelled S 6522 render stage 39 s, lumen label 0.9 s, grader rules {'svc': 5.1, 'dvc': 4.3}, all 49 s wall, 41 s CPU, peak 599 MB; large 0.0661 of the picture, 2.43 mm/mm2, capillary pieces 0
+05:07:31 rendered units 6522 ['all'] scene 41 s renders 6 s labels 1 s all 49 s cpu 34 s peak 648 MB load 4.7; all: all 0.486 large 0.059 thick|thin 0.289 deep grown 0.073
+05:07:46 labelled Bs 6522 render stage 50 s, lumen label 1.2 s, grader rules {'svc': 8.5, 'dvc': 5.2}, all 65 s wall, 44 s CPU, peak 648 MB; large 0.0744 of the picture, 2.81 mm/mm2, capillary pieces 0
+05:09:11 rendered units 6523 ['all'] scene 42 s renders 6 s labels 1 s all 51 s cpu 32 s peak 653 MB load 6.2; all: all 0.495 large 0.066 thick|thin 0.329 deep grown 0.070
+05:09:29 labelled U 6523 render stage 53 s, lumen label 2.0 s, grader rules {'svc': 9.2, 'dvc': 6.9}, all 71 s wall, 46 s CPU, peak 653 MB; large 0.0882 of the picture, 3.20 mm/mm2, capillary pieces 0
+05:10:11 rendered units 6523 ['all'] scene 27 s renders 6 s labels 1 s all 36 s cpu 32 s peak 650 MB load 6.9; all: all 0.486 large 0.056 thick|thin 0.307 deep grown 0.068
+05:10:26 labelled S 6523 render stage 37 s, lumen label 1.6 s, grader rules {'svc': 8.4, 'dvc': 5.3}, all 52 s wall, 44 s CPU, peak 650 MB; large 0.0788 of the picture, 2.65 mm/mm2, capillary pieces 0
+05:11:05 rendered units 6523 ['all'] scene 28 s renders 4 s labels 1 s all 34 s cpu 30 s peak 656 MB load 5.7; all: all 0.490 large 0.062 thick|thin 0.319 deep grown 0.069
+05:11:17 labelled Bs 6523 render stage 35 s, lumen label 1.1 s, grader rules {'svc': 6.0, 'dvc': 4.3}, all 47 s wall, 42 s CPU, peak 656 MB; large 0.0855 of the picture, 3.03 mm/mm2, capillary pieces 0
+05:12:19 rendered units 6524 ['all'] scene 27 s renders 6 s labels 1 s all 36 s cpu 31 s peak 661 MB load 5.1; all: all 0.468 large 0.074 thick|thin 0.341 deep grown 0.058
+05:12:37 labelled U 6524 render stage 37 s, lumen label 0.9 s, grader rules {'svc': 8.9, 'dvc': 8.3}, all 55 s wall, 46 s CPU, peak 661 MB; large 0.0985 of the picture, 3.74 mm/mm2, capillary pieces 0
+05:13:36 rendered units 6524 ['all'] scene 39 s renders 8 s labels 1 s all 51 s cpu 32 s peak 660 MB load 6.2; all: all 0.468 large 0.065 thick|thin 0.325 deep grown 0.061
+05:13:54 labelled S 6524 render stage 52 s, lumen label 1.3 s, grader rules {'svc': 11.0, 'dvc': 6.2}, all 70 s wall, 47 s CPU, peak 660 MB; large 0.0867 of the picture, 3.16 mm/mm2, capillary pieces 0
+05:14:33 rendered units 6524 ['all'] scene 26 s renders 6 s labels 1 s all 35 s cpu 30 s peak 664 MB load 6.1; all: all 0.463 large 0.073 thick|thin 0.328 deep grown 0.061
+05:14:50 labelled Bs 6524 render stage 35 s, lumen label 0.8 s, grader rules {'svc': 8.8, 'dvc': 6.9}, all 52 s wall, 44 s CPU, peak 664 MB; large 0.0970 of the picture, 3.57 mm/mm2, capillary pieces 0
+05:16:34 rendered units 6503 ['all'] scene 30 s renders 4 s labels 1 s all 37 s cpu 31 s peak 672 MB load 5.7; all: all 0.494 large 0.074 thick|thin 0.353 deep grown 0.061
+05:16:47 labelled U2 6503 render stage 38 s, lumen label 0.7 s, grader rules {'svc': 7.4, 'dvc': 4.8}, all 51 s wall, 44 s CPU, peak 672 MB; large 0.0951 of the picture, 3.69 mm/mm2, capillary pieces 0
+05:17:32 rendered units 6512 ['all'] scene 26 s renders 4 s labels 1 s all 32 s cpu 31 s peak 652 MB load 5.0; all: all 0.465 large 0.057 thick|thin 0.312 deep grown 0.066
+05:17:43 labelled U2 6512 render stage 33 s, lumen label 0.6 s, grader rules {'svc': 6.0, 'dvc': 4.9}, all 45 s wall, 42 s CPU, peak 652 MB; large 0.0699 of the picture, 2.77 mm/mm2, capillary pieces 0
+05:18:33 rendered units 6524 ['all'] scene 27 s renders 6 s labels 1 s all 37 s cpu 34 s peak 659 MB load 4.6; all: all 0.468 large 0.074 thick|thin 0.341 deep grown 0.058
+05:18:47 labelled U2 6524 render stage 37 s, lumen label 0.9 s, grader rules {'svc': 7.7, 'dvc': 5.3}, all 51 s wall, 49 s CPU, peak 659 MB; large 0.0985 of the picture, 3.74 mm/mm2, capillary pieces 0
+05:20:07 rendered units 6501 ['all'] scene 23 s renders 5 s labels 1 s all 30 s cpu 28 s peak 654 MB load 4.3; all: all 0.488 large 0.048 thick|thin 0.275 deep grown 0.063
+05:20:20 labelled U2 6501 render stage 30 s, lumen label 0.6 s, grader rules {'svc': 7.0, 'dvc': 5.0}, all 43 s wall, 41 s CPU, peak 654 MB; large 0.0560 of the picture, 2.27 mm/mm2, capillary pieces 0
+05:21:04 rendered units 6502 ['all'] scene 25 s renders 4 s labels 1 s all 32 s cpu 30 s peak 669 MB load 4.5; all: all 0.509 large 0.056 thick|thin 0.318 deep grown 0.073
+05:21:16 labelled U2 6502 render stage 33 s, lumen label 0.7 s, grader rules {'svc': 6.8, 'dvc': 4.9}, all 45 s wall, 43 s CPU, peak 669 MB; large 0.0763 of the picture, 2.92 mm/mm2, capillary pieces 0
+05:22:04 rendered units 6504 ['all'] scene 25 s renders 4 s labels 1 s all 31 s cpu 29 s peak 650 MB load 4.3; all: all 0.489 large 0.061 thick|thin 0.313 deep grown 0.055
+05:22:16 labelled U2 6504 render stage 31 s, lumen label 0.9 s, grader rules {'svc': 6.1, 'dvc': 4.7}, all 43 s wall, 41 s CPU, peak 650 MB; large 0.0868 of the picture, 3.30 mm/mm2, capillary pieces 0
+05:23:01 rendered units 6505 ['all'] scene 24 s renders 4 s labels 1 s all 30 s cpu 29 s peak 653 MB load 4.2; all: all 0.493 large 0.047 thick|thin 0.287 deep grown 0.067
+05:23:13 labelled U2 6505 render stage 31 s, lumen label 0.5 s, grader rules {'svc': 6.2, 'dvc': 4.5}, all 43 s wall, 40 s CPU, peak 653 MB; large 0.0567 of the picture, 2.32 mm/mm2, capillary pieces 0
+05:26:07 rendered units 6506 ['all'] scene 22 s renders 4 s labels 1 s all 28 s cpu 27 s peak 644 MB load 4.2; all: all 0.428 large 0.050 thick|thin 0.280 deep grown 0.056
+05:26:18 labelled U2 6506 render stage 29 s, lumen label 0.6 s, grader rules {'svc': 5.4, 'dvc': 4.8}, all 40 s wall, 38 s CPU, peak 644 MB; large 0.0636 of the picture, 2.49 mm/mm2, capillary pieces 0
+05:27:03 rendered units 6507 ['all'] scene 24 s renders 4 s labels 1 s all 31 s cpu 29 s peak 651 MB load 4.2; all: all 0.477 large 0.059 thick|thin 0.353 deep grown 0.052
+05:27:14 labelled U2 6507 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 6.1, 'dvc': 4.5}, all 43 s wall, 41 s CPU, peak 651 MB; large 0.0764 of the picture, 2.92 mm/mm2, capillary pieces 0
+05:27:54 rendered units 6508 ['all'] scene 21 s renders 4 s labels 1 s all 28 s cpu 27 s peak 644 MB load 4.5; all: all 0.458 large 0.059 thick|thin 0.305 deep grown 0.070
+05:28:05 labelled U2 6508 render stage 28 s, lumen label 0.6 s, grader rules {'svc': 5.6, 'dvc': 4.5}, all 39 s wall, 38 s CPU, peak 644 MB; large 0.0714 of the picture, 2.88 mm/mm2, capillary pieces 0
+05:28:51 rendered units 6509 ['all'] scene 24 s renders 5 s labels 1 s all 31 s cpu 30 s peak 651 MB load 4.5; all: all 0.464 large 0.078 thick|thin 0.369 deep grown 0.071
+05:29:06 labelled U2 6509 render stage 32 s, lumen label 1.0 s, grader rules {'svc': 7.4, 'dvc': 6.7}, all 47 s wall, 42 s CPU, peak 651 MB; large 0.1020 of the picture, 4.03 mm/mm2, capillary pieces 0
+05:29:59 rendered units 6510 ['all'] scene 31 s renders 4 s labels 1 s all 37 s cpu 30 s peak 649 MB load 4.8; all: all 0.486 large 0.046 thick|thin 0.286 deep grown 0.060
+05:30:10 labelled U2 6510 render stage 38 s, lumen label 0.6 s, grader rules {'svc': 6.2, 'dvc': 4.5}, all 49 s wall, 41 s CPU, peak 649 MB; large 0.0601 of the picture, 2.33 mm/mm2, capillary pieces 0
+05:31:06 rendered units 6511 ['all'] scene 32 s renders 6 s labels 1 s all 41 s cpu 28 s peak 647 MB load 4.8; all: all 0.420 large 0.054 thick|thin 0.282 deep grown 0.079
+05:31:21 labelled U2 6511 render stage 42 s, lumen label 0.9 s, grader rules {'svc': 7.9, 'dvc': 6.2}, all 57 s wall, 40 s CPU, peak 647 MB; large 0.0684 of the picture, 2.69 mm/mm2, capillary pieces 0
+05:32:14 rendered units 6513 ['all'] scene 31 s renders 5 s labels 1 s all 38 s cpu 30 s peak 649 MB load 5.4; all: all 0.475 large 0.066 thick|thin 0.313 deep grown 0.061
+05:32:25 labelled U2 6513 render stage 39 s, lumen label 0.9 s, grader rules {'svc': 5.9, 'dvc': 4.5}, all 50 s wall, 42 s CPU, peak 649 MB; large 0.0838 of the picture, 3.14 mm/mm2, capillary pieces 0
+05:33:08 rendered units 6514 ['all'] scene 25 s renders 4 s labels 1 s all 31 s cpu 30 s peak 647 MB load 4.6; all: all 0.461 large 0.065 thick|thin 0.329 deep grown 0.081
+05:33:20 labelled U2 6514 render stage 31 s, lumen label 0.8 s, grader rules {'svc': 6.2, 'dvc': 4.8}, all 43 s wall, 42 s CPU, peak 647 MB; large 0.0851 of the picture, 3.24 mm/mm2, capillary pieces 0
+05:34:08 rendered units 6515 ['all'] scene 28 s renders 4 s labels 1 s all 34 s cpu 29 s peak 644 MB load 4.0; all: all 0.456 large 0.052 thick|thin 0.296 deep grown 0.070
+05:34:19 labelled U2 6515 render stage 35 s, lumen label 0.9 s, grader rules {'svc': 6.6, 'dvc': 4.3}, all 47 s wall, 41 s CPU, peak 644 MB; large 0.0661 of the picture, 2.60 mm/mm2, capillary pieces 0
+05:35:02 rendered units 6516 ['all'] scene 23 s renders 4 s labels 1 s all 29 s cpu 28 s peak 647 MB load 4.0; all: all 0.455 large 0.065 thick|thin 0.310 deep grown 0.069
+05:35:13 labelled U2 6516 render stage 30 s, lumen label 0.7 s, grader rules {'svc': 5.5, 'dvc': 5.3}, all 41 s wall, 40 s CPU, peak 647 MB; large 0.0894 of the picture, 3.43 mm/mm2, capillary pieces 0
+05:35:54 rendered units 6517 ['all'] scene 23 s renders 5 s labels 1 s all 30 s cpu 28 s peak 646 MB load 4.1; all: all 0.462 large 0.056 thick|thin 0.290 deep grown 0.064
+05:36:06 labelled U2 6517 render stage 30 s, lumen label 0.8 s, grader rules {'svc': 6.2, 'dvc': 4.9}, all 42 s wall, 41 s CPU, peak 646 MB; large 0.0755 of the picture, 2.77 mm/mm2, capillary pieces 0
+05:36:49 rendered units 6518 ['all'] scene 23 s renders 4 s labels 1 s all 30 s cpu 29 s peak 644 MB load 3.7; all: all 0.453 large 0.056 thick|thin 0.316 deep grown 0.060
+05:37:00 labelled U2 6518 render stage 31 s, lumen label 0.7 s, grader rules {'svc': 5.4, 'dvc': 4.7}, all 42 s wall, 41 s CPU, peak 644 MB; large 0.0694 of the picture, 2.72 mm/mm2, capillary pieces 0
+05:37:56 rendered units 6519 ['all'] scene 32 s renders 6 s labels 1 s all 41 s cpu 29 s peak 644 MB load 4.1; all: all 0.457 large 0.049 thick|thin 0.306 deep grown 0.054
+05:38:07 labelled U2 6519 render stage 41 s, lumen label 1.0 s, grader rules {'svc': 6.3, 'dvc': 4.0}, all 53 s wall, 40 s CPU, peak 644 MB; large 0.0624 of the picture, 2.45 mm/mm2, capillary pieces 0
+05:39:05 rendered units 6520 ['all'] scene 33 s renders 5 s labels 1 s all 40 s cpu 31 s peak 658 MB load 4.8; all: all 0.529 large 0.076 thick|thin 0.367 deep grown 0.059
+05:39:17 labelled U2 6520 render stage 41 s, lumen label 1.1 s, grader rules {'svc': 6.5, 'dvc': 4.3}, all 53 s wall, 43 s CPU, peak 658 MB; large 0.1268 of the picture, 4.83 mm/mm2, capillary pieces 7
+05:40:01 rendered units 6521 ['all'] scene 25 s renders 4 s labels 1 s all 31 s cpu 30 s peak 654 MB load 4.4; all: all 0.498 large 0.060 thick|thin 0.312 deep grown 0.063
+05:40:11 labelled U2 6521 render stage 32 s, lumen label 0.9 s, grader rules {'svc': 5.7, 'dvc': 4.1}, all 43 s wall, 42 s CPU, peak 654 MB; large 0.0750 of the picture, 2.88 mm/mm2, capillary pieces 0
+05:40:53 rendered units 6522 ['all'] scene 24 s renders 3 s labels 1 s all 30 s cpu 28 s peak 651 MB load 3.9; all: all 0.483 large 0.056 thick|thin 0.297 deep grown 0.074
+05:41:05 labelled U2 6522 render stage 30 s, lumen label 0.7 s, grader rules {'svc': 5.9, 'dvc': 4.8}, all 42 s wall, 38 s CPU, peak 651 MB; large 0.0720 of the picture, 2.74 mm/mm2, capillary pieces 0
+05:41:59 rendered units 6523 ['all'] scene 29 s renders 5 s labels 1 s all 36 s cpu 30 s peak 654 MB load 4.3; all: all 0.495 large 0.066 thick|thin 0.329 deep grown 0.070
+05:42:13 labelled U2 6523 render stage 37 s, lumen label 1.3 s, grader rules {'svc': 7.7, 'dvc': 5.1}, all 52 s wall, 42 s CPU, peak 654 MB; large 0.0882 of the picture, 3.20 mm/mm2, capillary pieces 0

@@ -1,0 +1,50 @@
+2026-12-04 10:00:27 queue started (pid 31096): jobs.json; load average 4.69
+2026-12-04 10:00:27 waiting before score_rose1_dvc: a queue with priority runs: [(29720, '5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/code/fd_queue.py --max-jobs 10')]
+2026-12-04 10:07:27 queue started (pid 32641): jobs.json; load average 4.14
+2026-12-04 10:07:27 waiting before score_rose1_dvc: another process has PyTorch loaded: [(32581, 'e/fd_run_one.py few --variant slow --test octa500_3m --init g1_units_inner --k 20 --draw 0')]
+2026-12-04 10:08:07 waited 40 s before score_rose1_dvc
+2026-12-04 10:08:07 start  score_rose1_dvc; load average 4.21
+2026-12-04 10:10:49 done   score_rose1_dvc: wall 161.9 s, exit 0
+2026-12-04 10:10:52 waiting before score_octa500_3m: another process has PyTorch loaded: [(1145, 'ild/code/fd_run_one.py few --variant fast --test octa500_3m --init scratch --k 20 --draw 1')]
+2026-12-04 10:11:47 waited 54 s before score_octa500_3m
+2026-12-04 10:11:47 start  score_octa500_3m; load average 3.74
+2026-12-04 10:14:31 done   score_octa500_3m: wall 164.1 s, exit 0
+2026-12-04 10:14:34 waiting before score_rose1_svc: another process has PyTorch loaded: [(2026, 'ild/code/fd_run_one.py few --variant slow --test octa500_3m --init scratch --k 20 --draw 1')]
+2026-12-04 10:15:32 waited 59 s before score_rose1_svc
+2026-12-04 10:15:32 start  score_rose1_svc; load average 3.66
+2026-12-04 10:16:22 done   score_rose1_svc: wall 49.2 s, exit 0
+2026-12-04 10:16:23 waiting before score_giarratano: another process has PyTorch loaded: [(2512, '/code/fd_run_one.py few --variant fast --test octa500_3m --init nullcurves --k 20 --draw 1')]
+2026-12-04 10:17:28 waited 65 s before score_giarratano
+2026-12-04 10:17:28 start  score_giarratano; load average 4.70
+2026-12-04 10:17:49 done   score_giarratano: wall 21.1 s, exit 0
+2026-12-04 10:17:51 waiting before retrain_U_rose1_dvc_s0: another process has PyTorch loaded: [(2768, '/code/fd_run_one.py few --variant slow --test octa500_3m --init nullcurves --k 20 --draw 1')]
+2026-12-04 10:18:52 waited 61 s before retrain_U_rose1_dvc_s0
+2026-12-04 10:18:52 start  retrain_U_rose1_dvc_s0; load average 4.38
+2026-12-04 10:23:08 done   retrain_U_rose1_dvc_s0: wall 255.8 s, exit 0
+2026-12-04 10:23:11 queue ended: 5 jobs done in this call, failed none; waited 4.7 min for the machine
+2026-12-04 10:42:58 queue started (pid 8981): jobs_null.json; load average 6.09
+2026-12-04 10:42:58 waiting before null2_rose1_dvc_s0: another process has PyTorch loaded: [(8926, 'n_one.py few --variant fast --test octa500_3m --init g1lumen_units_inner_t2 --k 1 --draw 0')]
+2026-12-04 10:43:20 waited 22 s before null2_rose1_dvc_s0
+2026-12-04 10:43:20 start  null2_rose1_dvc_s0; load average 6.13
+2026-12-04 10:48:44 done   null2_rose1_dvc_s0: wall 323.7 s, exit 0
+2026-12-04 10:48:47 waiting before null2_rose1_dvc_s1: another process has PyTorch loaded: [(9899, 'n_one.py few --variant slow --test octa500_3m --init g1lumen_units_inner_t2 --k 1 --draw 0')]
+2026-12-04 10:49:17 waited 30 s before null2_rose1_dvc_s1
+2026-12-04 10:49:17 start  null2_rose1_dvc_s1; load average 5.39
+2026-12-04 10:53:57 done   null2_rose1_dvc_s1: wall 279.4 s, exit 0
+2026-12-04 10:53:59 waiting before null2_rose1_dvc_s2: another process has PyTorch loaded: [(10664, 'fd_run_one.py few --variant fast --test octa500_3m --init g1_units_inner_t2 --k 1 --draw 0')]
+2026-12-04 10:54:32 waited 32 s before null2_rose1_dvc_s2
+2026-12-04 10:54:32 start  null2_rose1_dvc_s2; load average 5.22
+2026-12-04 10:58:47 done   null2_rose1_dvc_s2: wall 255.3 s, exit 0
+2026-12-04 10:58:50 waiting before null2_octa500_3m_s0: another process has PyTorch loaded: [(11688, 'fd_run_one.py few --variant slow --test octa500_3m --init g1_units_inner_t2 --k 1 --draw 0')]
+2026-12-04 10:59:22 waited 32 s before null2_octa500_3m_s0
+2026-12-04 10:59:22 start  null2_octa500_3m_s0; load average 4.41
+2026-12-04 11:04:00 done   null2_octa500_3m_s0: wall 278.0 s, exit 0
+2026-12-04 11:04:00 waiting before null2_octa500_3m_s1: another process has PyTorch loaded: [(12594, 'ode/fd_run_one.py few --variant fast --test octa500_3m --init nullcurves_t2 --k 1 --draw 1')]
+2026-12-04 11:04:31 waited 30 s before null2_octa500_3m_s1
+2026-12-04 11:04:31 start  null2_octa500_3m_s1; load average 4.72
+2026-12-04 11:09:03 done   null2_octa500_3m_s1: wall 272.6 s, exit 0
+2026-12-04 11:09:06 waiting before null2_octa500_3m_s2: another process has PyTorch loaded: [(13527, 'ode/fd_run_one.py few --variant slow --test octa500_3m --init nullcurves_t2 --k 1 --draw 1')]
+2026-12-04 11:09:35 waited 28 s before null2_octa500_3m_s2
+2026-12-04 11:09:35 start  null2_octa500_3m_s2; load average 4.45
+2026-12-04 11:13:52 done   null2_octa500_3m_s2: wall 256.9 s, exit 0
+2026-12-04 11:13:53 queue ended: 6 jobs done in this call, failed none; waited 2.9 min for the machine

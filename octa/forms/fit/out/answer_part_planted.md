@@ -40,6 +40,20 @@ What the planted cases say of this fit, before any real picture:
    brightness over its own white is a weak statistic (W is the 83rd brightest pixel on a lattice of 84 grey
    levels; one rendering is 0.6 SD off). For the AngioVue the constant comes from ROSE-1's scans.
 
+**The same truths through the variant fit** of section 3 (edge of wide vessels out of the cost, smoothing held
+at its true value, limit 8), from which the CVs of section 8 are taken; the planted form's own fit:
+
+| truth | CV planted -> returned | B planted -> returned | depth planted -> returned | cost; of the other count of looks; of LN-D17 |
+|---|---|---|---|---|
+| AngioVue A (D17) | 0.55 -> 0.58 [0.41, 0.71] | 0.27 -> 0.29 [0.15, 0.44] | 8 -> 0.7 [0, 17.8] | 0.13; 0.07; 2.25 |
+| AngioVue B (I1) | 0.62 -> 0.71 [0.53, 0.82] | 0.17 -> 0.46 [0.14, 0.50] | 13 -> 0 [0, 19.5] | 0.16; 0.82; 2.08 |
+| Triton A (D17) | 0.36 -> 0.32 [0.20, 0.37] | 0.45 -> 0.67 [0.30, 0.80] | 6 -> 0 [0, 18.3] | 0.02; 0.31; 0.13 |
+| Triton B (I1) | 0.40 -> 0.30 [0.24, 0.44] | 0.36 -> 0.52 [0.24, 0.71] | 10 -> 20 [0, 20] | 0.10; 0.11; 0.14 |
+
+Every planted CV and constant lies inside its interval. The CV's point value is good to 0.1; the constant's can
+be off by a factor of 1.5 to 2.7, because the correlation along depth, which does not come back, trades against
+it. The intervals are honest and the point values of the constant are soft.
+
 **The choice by the statistics kept out, planted** (the truth rendered on the nine check regions against every
 form's fit to it; miss in SDs between real regions and, in brackets, in SEs of the nine pairs):
 

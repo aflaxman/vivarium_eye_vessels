@@ -1,0 +1,309 @@
+6001_fovea3_halo0.2 against 6001_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 138426 | NOW only 617 (6.45 mm) | REF only 717 (7.43 mm) | lumen 241 label 0 unit 0 link 136852 | farthest inside um 260
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45839 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 7 label 0 unit 0 link 45599 | farthest inside um 106
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 40632 | NOW only 17 (0.18 mm) | REF only 13 (0.13 mm) | lumen 14 label 0 unit 0 link 40602 | farthest inside um 67
+   deep bed, not drawn (bed label 3) | 35492 | NOW only 558 (5.81 mm) | REF only 654 (6.77 mm) | lumen 220 label 0 unit 0 link 34280 | farthest inside um 260
+   vessels between beds (bed label 4) without the links | 5497 | NOW only 42 (0.45 mm) | REF only 50 (0.53 mm) | lumen 0 label 0 unit 0 link 5405 | farthest inside um 199
+   nerve fibre bed (bed label 0, not drawn) | 17216 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 17216 | farthest inside um None
+   links | 9835 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9835 | farthest inside um None
+01:36:35 exit 0 6001_fovea3_halo0.2.json load 2.69
+6001_fovea3_halo0.4 against 6001_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 137947 | NOW only 138 (1.41 mm) | REF only 118 (1.22 mm) | lumen 62 label 0 unit 0 link 137451 | farthest inside um 195
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45839 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45599 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 40615 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 40615 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 35053 | NOW only 119 (1.23 mm) | REF only 113 (1.18 mm) | lumen 62 label 0 unit 0 link 34821 | farthest inside um 195
+   vessels between beds (bed label 4) without the links | 5474 | NOW only 19 (0.18 mm) | REF only 5 (0.04 mm) | lumen 0 label 0 unit 0 link 5450 | farthest inside um 93
+   nerve fibre bed (bed label 0, not drawn) | 17216 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 17216 | farthest inside um None
+   links | 9835 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9835 | farthest inside um None
+01:40:55 exit 0 6001_fovea3_halo0.4.json load 4.43
+6001_fovea3_halo0.6 against 6001_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 137834 | NOW only 25 (0.26 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 137569 | farthest inside um 124
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45839 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45599 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 40615 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 40615 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34959 | NOW only 25 (0.26 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34934 | farthest inside um 124
+   vessels between beds (bed label 4) without the links | 5455 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5455 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 17216 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 17216 | farthest inside um None
+   links | 9835 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9835 | farthest inside um None
+01:45:17 exit 0 6001_fovea3_halo0.6.json load 5.09
+6001_fovea3_halo0.8 against 6001_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 137809 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 137569 | farthest inside um None
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45839 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45599 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 40615 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 40615 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34934 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34934 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 5455 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5455 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 17216 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 17216 | farthest inside um None
+   links | 9835 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9835 | farthest inside um None
+01:48:31 exit 0 6001_fovea3_halo0.8.json load 3.03
+6001_fovea3_halo1.5 against 6001_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 137809 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 137569 | farthest inside um None
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45839 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45599 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 40615 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 40615 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34934 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34934 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 5455 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5455 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 17216 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 17216 | farthest inside um None
+   links | 9835 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9835 | farthest inside um None
+01:51:23 exit 0 6001_fovea3_halo1.5.json load 3.73
+6003_fovea3_halo0.2 against 6003_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 126522 | NOW only 649 (6.73 mm) | REF only 596 (6.08 mm) | lumen 293 label 12 unit 0 link 125028 | farthest inside um 523
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 36492 | NOW only 38 (0.36 mm) | REF only 28 (0.27 mm) | lumen 40 label 6 unit 0 link 36177 | farthest inside um 161
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38876 | NOW only 40 (0.40 mm) | REF only 31 (0.31 mm) | lumen 10 label 0 unit 0 link 38805 | farthest inside um 129
+   deep bed, not drawn (bed label 3) | 35365 | NOW only 525 (5.50 mm) | REF only 507 (5.19 mm) | lumen 243 label 6 unit 0 link 34333 | farthest inside um 523
+   vessels between beds (bed label 4) without the links | 5533 | NOW only 46 (0.47 mm) | REF only 30 (0.31 mm) | lumen 0 label 0 unit 0 link 5457 | farthest inside um 368
+   nerve fibre bed (bed label 0, not drawn) | 13595 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 13595 | farthest inside um None
+   links | 7476 | NOW only 3 (0.01 mm) | REF only 3 (0.01 mm) | lumen 0 label 0 unit 0 link 7470 | farthest inside um 28
+01:52:07 exit 0 6003_fovea3_halo0.2.json load 4.22
+6003_fovea3_halo0.4 against 6003_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 125958 | NOW only 85 (0.92 mm) | REF only 54 (0.56 mm) | lumen 36 label 0 unit 0 link 125570 | farthest inside um 155
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 36454 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 36205 | farthest inside um None
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38836 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38836 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34923 | NOW only 83 (0.91 mm) | REF only 54 (0.56 mm) | lumen 36 label 0 unit 0 link 34786 | farthest inside um 155
+   vessels between beds (bed label 4) without the links | 5489 | NOW only 2 (0.02 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5487 | farthest inside um 4
+   nerve fibre bed (bed label 0, not drawn) | 13595 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 13595 | farthest inside um None
+   links | 7473 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 7473 | farthest inside um None
+01:53:07 exit 0 6003_fovea3_halo0.4.json load 3.74
+6003_fovea3_halo0.6 against 6003_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 125954 | NOW only 81 (0.86 mm) | REF only 50 (0.50 mm) | lumen 24 label 0 unit 0 link 125574 | farthest inside um 155
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 36454 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 36205 | farthest inside um None
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38836 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38836 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34919 | NOW only 79 (0.85 mm) | REF only 50 (0.50 mm) | lumen 24 label 0 unit 0 link 34790 | farthest inside um 155
+   vessels between beds (bed label 4) without the links | 5489 | NOW only 2 (0.02 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5487 | farthest inside um 4
+   nerve fibre bed (bed label 0, not drawn) | 13595 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 13595 | farthest inside um None
+   links | 7473 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 7473 | farthest inside um None
+01:53:58 exit 0 6003_fovea3_halo0.6.json load 3.09
+6003_fovea3_halo0.8 against 6003_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 125873 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 125624 | farthest inside um None
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 36454 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 36205 | farthest inside um None
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38836 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38836 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34840 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34840 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 5487 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5487 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 13595 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 13595 | farthest inside um None
+   links | 7473 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 7473 | farthest inside um None
+01:55:02 exit 0 6003_fovea3_halo0.8.json load 2.87
+6003_fovea3_halo1.5 against 6003_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 125873 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 125624 | farthest inside um None
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 36454 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 36205 | farthest inside um None
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38836 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38836 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34840 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34840 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 5487 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5487 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 13595 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 13595 | farthest inside um None
+   links | 7473 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 7473 | farthest inside um None
+01:55:53 exit 0 6003_fovea3_halo1.5.json load 3.83
+6007_fovea3_halo0.2 against 6007_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 123361 | NOW only 1020 (10.26 mm) | REF only 1154 (11.73 mm) | lumen 363 label 0 unit 0 link 121001 | farthest inside um 337
+   drawn vessels (role 0) | 10838 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10838 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 35926 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 24 label 0 unit 0 link 35740 | farthest inside um 104
+     of it the terminal ring (role 4) | 206 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 20 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38175 | NOW only 26 (0.24 mm) | REF only 30 (0.28 mm) | lumen 23 label 0 unit 0 link 38119 | farthest inside um 76
+   deep bed, not drawn (bed label 3) | 32216 | NOW only 939 (9.56 mm) | REF only 1037 (10.67 mm) | lumen 316 label 0 unit 0 link 30240 | farthest inside um 337
+   vessels between beds (bed label 4) without the links | 6206 | NOW only 55 (0.46 mm) | REF only 87 (0.78 mm) | lumen 0 label 0 unit 0 link 6064 | farthest inside um 278
+   nerve fibre bed (bed label 0, not drawn) | 11335 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11335 | farthest inside um None
+   links | 6731 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6731 | farthest inside um None
+01:56:57 exit 0 6007_fovea3_halo0.2.json load 5.02
+6007_fovea3_halo0.4 against 6007_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 122532 | NOW only 191 (1.97 mm) | REF only 280 (2.84 mm) | lumen 140 label 0 unit 0 link 121875 | farthest inside um 267
+   drawn vessels (role 0) | 10838 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10838 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 35926 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35740 | farthest inside um None
+     of it the terminal ring (role 4) | 206 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 20 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38149 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38149 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 31462 | NOW only 185 (1.91 mm) | REF only 261 (2.73 mm) | lumen 140 label 0 unit 0 link 31016 | farthest inside um 267
+   vessels between beds (bed label 4) without the links | 6157 | NOW only 6 (0.05 mm) | REF only 19 (0.11 mm) | lumen 0 label 0 unit 0 link 6132 | farthest inside um 95
+   nerve fibre bed (bed label 0, not drawn) | 11335 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11335 | farthest inside um None
+   links | 6731 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6731 | farthest inside um None
+01:57:37 exit 0 6007_fovea3_halo0.4.json load 4.62
+6007_fovea3_halo0.6 against 6007_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 122417 | NOW only 76 (0.77 mm) | REF only 83 (0.86 mm) | lumen 55 label 0 unit 0 link 122072 | farthest inside um 267
+   drawn vessels (role 0) | 10838 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10838 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 35926 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35740 | farthest inside um None
+     of it the terminal ring (role 4) | 206 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 20 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38149 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38149 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 31347 | NOW only 70 (0.72 mm) | REF only 80 (0.85 mm) | lumen 55 label 0 unit 0 link 31197 | farthest inside um 267
+   vessels between beds (bed label 4) without the links | 6157 | NOW only 6 (0.05 mm) | REF only 3 (0.01 mm) | lumen 0 label 0 unit 0 link 6148 | farthest inside um 77
+   nerve fibre bed (bed label 0, not drawn) | 11335 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11335 | farthest inside um None
+   links | 6731 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6731 | farthest inside um None
+01:58:01 exit 0 6007_fovea3_halo0.6.json load 4.12
+6007_fovea3_halo0.8 against 6007_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 122341 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 122155 | farthest inside um None
+   drawn vessels (role 0) | 10838 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10838 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 35926 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35740 | farthest inside um None
+     of it the terminal ring (role 4) | 206 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 20 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38149 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38149 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 31277 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 31277 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 6151 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6151 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 11335 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11335 | farthest inside um None
+   links | 6731 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6731 | farthest inside um None
+01:58:09 exit 0 6007_fovea3_halo0.8.json load 3.95
+6007_fovea3_halo1.5 against 6007_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 122341 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 122155 | farthest inside um None
+   drawn vessels (role 0) | 10838 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10838 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 35926 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35740 | farthest inside um None
+     of it the terminal ring (role 4) | 206 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 20 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38149 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38149 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 31277 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 31277 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 6151 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6151 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 11335 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11335 | farthest inside um None
+   links | 6731 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6731 | farthest inside um None
+01:58:17 exit 0 6007_fovea3_halo1.5.json load 3.87
+6001_nasal3_halo0.4 against 6001_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 133331 | NOW only 6 (0.06 mm) | REF only 20 (0.20 mm) | lumen 20 label 0 unit 0 link 133065 | farthest inside um 88
+   drawn vessels (role 0) | 9391 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9391 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45264 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45024 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38682 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38682 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 35117 | NOW only 6 (0.06 mm) | REF only 20 (0.20 mm) | lumen 20 label 0 unit 0 link 35091 | farthest inside um 88
+   vessels between beds (bed label 4) without the links | 4877 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4877 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 30477 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 30477 | farthest inside um None
+   links | 14079 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14079 | farthest inside um None
+01:58:26 exit 0 6001_nasal3_halo0.4.json load 3.74
+6001_nasal3_halo0.6 against 6001_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 133325 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 1 label 0 unit 0 link 133085 | farthest inside um 3
+   drawn vessels (role 0) | 9391 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9391 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45264 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45024 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38682 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38682 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 35111 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 1 label 0 unit 0 link 35111 | farthest inside um 3
+   vessels between beds (bed label 4) without the links | 4877 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4877 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 30477 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 30477 | farthest inside um None
+   links | 14079 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14079 | farthest inside um None
+01:58:40 exit 0 6001_nasal3_halo0.6.json load 3.58
+6001_nasal3_halo0.8 against 6001_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 133325 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 133085 | farthest inside um None
+   drawn vessels (role 0) | 9391 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9391 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45264 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45024 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38682 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38682 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 35111 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35111 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4877 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4877 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 30477 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 30477 | farthest inside um None
+   links | 14079 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14079 | farthest inside um None
+01:58:55 exit 0 6001_nasal3_halo0.8.json load 3.45
+6001_nasal3_halo1.5 against 6001_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 133325 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 133085 | farthest inside um None
+   drawn vessels (role 0) | 9391 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9391 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 45264 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 45024 | farthest inside um None
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38682 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38682 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 35111 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35111 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4877 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4877 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 30477 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 30477 | farthest inside um None
+   links | 14079 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14079 | farthest inside um None
+01:59:49 exit 0 6001_nasal3_halo1.5.json load 3.22
+6002_nasal3_halo0.4 against 6002_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 122294 | NOW only 195 (2.02 mm) | REF only 174 (1.77 mm) | lumen 72 label 0 unit 0 link 121647 | farthest inside um 282
+   drawn vessels (role 0) | 8224 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8224 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 37575 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 37297 | farthest inside um None
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 1 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38190 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38190 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 33641 | NOW only 184 (1.90 mm) | REF only 155 (1.59 mm) | lumen 72 label 0 unit 0 link 33302 | farthest inside um 282
+   vessels between beds (bed label 4) without the links | 4664 | NOW only 11 (0.12 mm) | REF only 19 (0.18 mm) | lumen 0 label 0 unit 0 link 4634 | farthest inside um 79
+   nerve fibre bed (bed label 0, not drawn) | 29007 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 29007 | farthest inside um None
+   links | 12677 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 12677 | farthest inside um None
+02:00:42 exit 0 6002_nasal3_halo0.4.json load 3.09
+6002_nasal3_halo0.6 against 6002_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 122099 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 121821 | farthest inside um None
+   drawn vessels (role 0) | 8224 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8224 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 37575 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 37297 | farthest inside um None
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 1 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38190 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38190 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 33457 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33457 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4653 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4653 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 29007 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 29007 | farthest inside um None
+   links | 12677 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 12677 | farthest inside um None
+02:01:23 exit 0 6002_nasal3_halo0.6.json load 3.04
+6002_nasal3_halo0.8 against 6002_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 122099 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 121821 | farthest inside um None
+   drawn vessels (role 0) | 8224 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8224 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 37575 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 37297 | farthest inside um None
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 1 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38190 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38190 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 33457 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33457 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4653 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4653 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 29007 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 29007 | farthest inside um None
+   links | 12677 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 12677 | farthest inside um None
+02:01:33 exit 0 6002_nasal3_halo0.8.json load 3.04
+6002_nasal3_halo1.5 against 6002_nasal3
+   the other beds (everything but the nerve fibre bed and the links) | 122099 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 121821 | farthest inside um None
+   drawn vessels (role 0) | 8224 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8224 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 37575 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 37297 | farthest inside um None
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 1 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 38190 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 38190 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 33457 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33457 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4653 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4653 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 29007 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 29007 | farthest inside um None
+   links | 12677 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 12677 | farthest inside um None
+02:01:46 exit 0 6002_nasal3_halo1.5.json load 3.03
+6001_disc45_halo0.6 against 6001_disc45
+   the other beds (everything but the nerve fibre bed and the links) | 202328 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 2 label 0 unit 0 link 202328 | farthest inside um 214
+   drawn vessels (role 0) | 16474 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16474 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 62381 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 62381 | farthest inside um None
+     of it the terminal ring (role 4) | 0 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 53551 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 53551 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 61280 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 2 label 0 unit 0 link 61280 | farthest inside um 214
+   vessels between beds (bed label 4) without the links | 8642 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8642 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 81174 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 81174 | farthest inside um None
+   links | 33912 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33912 | farthest inside um None
+02:01:52 exit 0 6001_disc45_halo0.6.json load 3.03
+6001_disc45_halo1.5 against 6001_disc45
+   the other beds (everything but the nerve fibre bed and the links) | 202328 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 202328 | farthest inside um None
+   drawn vessels (role 0) | 16474 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16474 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 62381 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 62381 | farthest inside um None
+     of it the terminal ring (role 4) | 0 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 53551 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 53551 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 61280 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 61280 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 8642 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8642 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 81174 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 81174 | farthest inside um None
+   links | 33912 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33912 | farthest inside um None
+02:01:58 exit 0 6001_disc45_halo1.5.json load 3.02
+6001_headcut3 against 6001_disc45
+   the other beds (everything but the nerve fibre bed and the links) | 69463 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 69463 | farthest inside um None
+   drawn vessels (role 0) | 5149 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5149 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 22745 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 22745 | farthest inside um None
+     of it the terminal ring (role 4) | 0 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 19636 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 19636 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 19603 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 19603 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 2330 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 2330 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 24713 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 24713 | farthest inside um None
+   links | 10756 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10756 | farthest inside um None
+02:02:03 exit 0 6001_headcut3_in_disc45.json load 3.02
+6004_headcut3 against 6004_disc45
+   the other beds (everything but the nerve fibre bed and the links) | 57569 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 57569 | farthest inside um None
+   drawn vessels (role 0) | 4524 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4524 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 16946 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16946 | farthest inside um None
+     of it the terminal ring (role 4) | 0 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 16557 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16557 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 16819 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16819 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 2723 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 2723 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 22809 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 22809 | farthest inside um None
+   links | 9241 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9241 | farthest inside um None
+02:02:09 exit 0 6004_headcut3_in_disc45.json load 3.02
+6001_disc3shift against 6001_disc45
+   the other beds (everything but the nerve fibre bed and the links) | 96769 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 96769 | farthest inside um None
+   drawn vessels (role 0) | 9006 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9006 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 29079 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 29079 | farthest inside um None
+     of it the terminal ring (role 4) | 0 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 25564 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 25564 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 28762 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 28762 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4358 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4358 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 43034 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 43034 | farthest inside um None
+   links | 19817 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 19817 | farthest inside um None
+02:02:21 exit 0 6001_disc3shift_in_disc45.json load 3.02
+02:02:21 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_R.txt done

@@ -1,0 +1,216 @@
+--- eval/few_dev/code/fd_queue.py
++++ eval/few_rate/build/code/fd_queue.py
+@@ -1,21 +1,23 @@
+-"""The queue of the few-label test in its development form: resumable, ONE job at a time. It loads no PyTorch itself.
++"""The queue of the SECOND few-label experiment: resumable, ONE job at a time. It loads no PyTorch itself.
++
++A copy of eval/few_dev/code/fd_queue.py, changed for the plan of this experiment (a job has a variant; the blocks are
++the plan's; the blind timing of the first test is left out). The changes are listed in ../log.md and logs/diff_fd_queue.txt.
+ 
+     setsid nohup PY -I -B fd_queue.py >> ../logs/queue.out 2>&1 &         the whole plan of the addendum, in its order
+     PY -I -B fd_queue.py --dry-run                                        the jobs and which of them have a record
+-    PY -I -B fd_queue.py --blind-timing                                   what a training costs here (seconds only; see below)
+     options: --max-jobs N   --max-minutes M   --no-group-weight   --only-test TEST
+ 
+-A job is ONE process (fd_run_one.py): a zero-shot reading of a saved network, or one training on k real images with
+-its scoring on the validation part and its record in runs/. The jobs and their order are those of the plan block of
+-addendum.md (fd_plan.jobs): test by test; within a test the zero-shot readings, then k in the plan's order, draw by
+-draw, the starts of one draw together. The queue REFUSES TO START without the addendum, when runs/ holds a record
+-that another addendum made, and when the planted tests (fd_tests.py, all eleven sections) do not hold on the code as it
+-is now: a guard is worth what its test is worth, so a file that was changed after the tests ran means the tests are
+-run again first (--untested starts it all the same and says so in the log).
+-
+-Rules of the machine, kept here:
++A job is ONE process (fd_run_one.py): one training on k real images with the steps and the rate of its variant, its
++scoring on the validation part and its record in runs/. The jobs and their order are those of the plan block of
++addendum.md (fd_plan.jobs): the three planted cells, then block by block, draw by draw, the cells of one draw
++together. The queue REFUSES TO START without the addendum, when runs/ holds a record that another addendum made, and
++when the planted tests (fr_tests.py, all sections) do not hold on the code as it is now: a guard is worth what its
++test is worth, so a file that was changed after the tests ran means the tests are run again first (--untested
++starts it all the same and says so in the log).
++
++Rules of the machine, kept here as in the first test:
+   - never two copies of the queue (logs/queue.lock with the pid); one job at a time, one thread;
+   - a job is started only when no other process on the machine has PyTorch loaded (libtorch in /proc/<pid>/maps, as
+-    the transfer queue and the grader stage look); otherwise the queue waits and goes on when the machine is free.
++    every queue of this project looks); otherwise the queue waits and goes on when the machine is free.
+     Two queues that look in the same second would both start: 5 s and 10 s after every start the queue looks again,
+     and if another process with PyTorch is there it ends its own child (nothing has been written by then), waits a
+@@ -23,21 +25,13 @@
+     training can only be written into the log, and is;
+   - every job is started with `nice -n 5`, the table maker with `nice -n 15`;
+-  - `nice` orders nothing between sessions on this machine (every session is a scheduling group of its own:
+-    kernel.sched_autogroup_enabled = 1; found by the transfer stage, 3 December 18:48). What gives a training the
+-    place that "trainings at nice 5, everything else at nice 15" means is the weight of the queue's own group; like
+-    the two queues before it this one writes -5 into /proc/self/autogroup when it leads a session of its own
+-    (start it with setsid). Only this queue's session is touched and the setting ends with it; --no-group-weight
+-    leaves it alone;
+-  - a file PAUSE in few_dev/ holds the queue before its next start, a file STOP ends it after the running job;
++  - `nice` orders nothing between sessions on this machine (every session is a scheduling group of its own). Like the
++    queues before it this one writes -5 into /proc/self/autogroup when it leads a session of its own (start it with
++    setsid). Only this queue's session is touched and the setting ends with it; --no-group-weight leaves it alone;
++  - a file PAUSE in the folder holds the queue before its next start, a file STOP ends it after the running job;
+   - a job that has its record is not run again, so the queue can be started any number of times; a job that was
+     cut is run again from its start and gives the same record (same draw, same seed);
+   - three failed jobs in a row end the queue: something is wrong, and its time is not to be burned.
+ 
+-After the last job of a block (the zero-shot readings of a test; one k of a test) the tables are written again
+-(fd_tables.py: results.md and results.json), so the first tables come early.
+-
+---blind-timing runs, through the same machinery, the code path of a cell on a draw of no plan for every test and
+-k = 1, 5, 20 and keeps nothing but seconds (logs/timing/blind.jsonl). It needs no addendum: it is how the plan was
+-sized before the rules were fixed.
++After the last job of a block the tables are written again (fr_tables.py: results.md and results.json).
+ 
+ Logs: logs/queue.log (a line with the clock at every start and end), logs/queue_jobs.jsonl (one line per job),
+@@ -65,9 +59,7 @@
+ AUTOGROUP_NICE = -5  # as the transfer queue and the grader queue set it; see the top of the file
+ RUN_ONE = fd_paths.HERE / "fd_run_one.py"
+-TABLES = fd_paths.HERE / "fd_tables.py"
++TABLES = fd_paths.HERE / "fr_tables.py"
+ EXIT_BUSY = 75
+ MAX_FAILURES_IN_A_ROW = 3
+-BLIND_TESTS = ("giarratano", "octa500_3m", "rose1_svc", "rose1_dvc")
+-BLIND_KS = (1, 5, 20)
+ CHILD: dict = {"proc": None}
+ 
+@@ -87,12 +79,6 @@
+ 
+ def command(job: dict, child: Path = RUN_ONE) -> list[str]:
+-    cmd = [*NICE_JOB, str(fd_paths.PY), "-I", "-B", str(child), job["kind"], "--test", job["test"], "--init", job["init"]]
+-    if job["kind"] in ("few", "blind"):
+-        cmd += ["--k", str(job["k"])]
+-    if job["kind"] == "few":
+-        cmd += ["--draw", str(job["draw"])]
+-    if job["kind"] == "blind":
+-        cmd += ["--out", str(fd_paths.LOGS / "timing" / "blind.jsonl")]
+-    return cmd
++    return [*NICE_JOB, str(fd_paths.PY), "-I", "-B", str(child), job["kind"], "--variant", job["variant"], "--test", job["test"], "--init", job["init"],
++            "--k", str(job["k"]), "--draw", str(job["draw"])]
+ 
+ 
+@@ -155,5 +141,5 @@
+ def foreign_records(sha: str) -> list[str]:
+     out = []
+-    for p in sorted(fd_paths.RUNS.glob("fewdev__*.json")):
++    for p in sorted(fd_paths.RUNS.glob(fd_plan.PREFIX + "*.json")):
+         try:
+             if json.loads(p.read_text()).get("addendum_sha256") != sha:
+@@ -164,5 +150,5 @@
+ 
+ 
+-TEST_SECTIONS = ("guards", "tables", "queue", "harness", "guards_run", "same_twice", "planted", "rehearsal", "real_plan", "zero", "pilot")
++TEST_SECTIONS = ("guards", "copies", "tables", "refusals", "plan", "reproduce")
+ 
+ 
+@@ -171,5 +157,5 @@
+     path = fd_paths.REAL_ROOT / "tests_out" / "results.json" if path is None else Path(path)
+     if not path.exists():
+-        return False, f"the planted tests have no results ({path}): run code/fd_tests.py, then code/fd_tests.py real_plan zero pilot"
++        return False, f"the planted tests have no results ({path}): run code/fr_tests.py, then code/fr_tests.py plan reproduce"
+     sections = json.loads(path.read_text()).get("sections", {})
+     missing = [s for s in TEST_SECTIONS if s not in sections]
+@@ -187,6 +173,6 @@
+ 
+ 
+-def block_of(job: dict) -> tuple:
+-    return (job["test"], "zero") if job["kind"] == "zero" else (job["test"], job["k"])
++def block_of(job: dict) -> str:
++    return job["block"]
+ 
+ 
+@@ -209,5 +195,4 @@
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     ap.add_argument("--dry-run", action="store_true")
+-    ap.add_argument("--blind-timing", action="store_true", help="time the code path of a cell for every test and k; keeps seconds only; needs no addendum")
+     ap.add_argument("--max-jobs", type=int, default=0, help="stop after this many jobs of this call (0: no limit)")
+     ap.add_argument("--max-minutes", type=float, default=0.0, help="start no further job once this call has run for so many minutes (0: no limit)")
+@@ -216,36 +201,29 @@
+     ap.add_argument("--untested", action="store_true", help="start although the planted tests do not hold on the code as it is (it is said in the log)")
+     ap.add_argument("--child", type=Path, default=RUN_ONE, help="for the tests of the queue only: another script in the place of fd_run_one.py")
+-    ap.add_argument("--blind-inits", default="scratch", help="blind timing: the starts to time, separated by commas")
+     args = ap.parse_args()
+     if args.child != RUN_ONE and fd_paths.STRICT:
+-        ap.error("--child is for the tests of the queue, which run in a root of their own (FEW_DEV_ROOT)")
++        ap.error("--child is for the tests of the queue, which run in a root of their own (FEW_RATE_ROOT)")
+     fd_paths.LOGS.mkdir(parents=True, exist_ok=True)
+     fd_paths.RUNS.mkdir(parents=True, exist_ok=True)
+ 
+-    if args.blind_timing:
+-        sha = None
+-        todo = [{"kind": "blind", "test": t, "k": k, "init": i, "id": f"blind__{t}__k{k}__{i}", "name": None}
+-                for t in BLIND_TESTS for k in BLIND_KS for i in args.blind_inits.split(",") if args.only_test in (None, t)]
+-        pending = list(todo)
+-    else:
+-        try:
+-            plan, sha = fd_plan.load()
+-        except (FileNotFoundError, ValueError) as exc:
+-            print(f"NOT STARTED: {exc}")
+-            return 2
+-        foreign = foreign_records(sha)
+-        if foreign:
+-            print(f"NOT STARTED: {len(foreign)} records in {fd_paths.RUNS} were made under another addendum than the one that lies there now "
+-                  f"({sha[:12]}): {foreign[:6]}{' ...' if len(foreign) > 6 else ''}. Records of two sets of rules are not pooled: move them away or restore their addendum.")
+-            return 2
+-        todo = [j for j in fd_plan.jobs(plan) if args.only_test in (None, j["test"])]
+-        pending = [j for j in todo if not (fd_paths.RUNS / f"{j['name']}.json").exists()]
++    try:
++        plan, sha = fd_plan.load()
++    except (FileNotFoundError, ValueError) as exc:
++        print(f"NOT STARTED: {exc}")
++        return 2
++    foreign = foreign_records(sha)
++    if foreign:
++        print(f"NOT STARTED: {len(foreign)} records in {fd_paths.RUNS} were made under another addendum than the one that lies there now "
++              f"({sha[:12]}): {foreign[:6]}{' ...' if len(foreign) > 6 else ''}. Records of two sets of rules are not pooled: move them away or restore their addendum.")
++        return 2
++    todo = [j for j in fd_plan.jobs(plan) if args.only_test in (None, j["test"])]
++    pending = [j for j in todo if not (fd_paths.RUNS / f"{j['name']}.json").exists()]
+     if args.dry_run:
+         for n, j in enumerate(todo, 1):
+-            print(f"{n:3d} {'to run' if j in pending else 'done  '} {j['id']}")
++            print(f"{n:3d} {'to run' if j in pending else 'done  '} {j['block']:28s} {j['id']}")
+         print(f"{len(todo)} jobs, {len(todo) - len(pending)} have a record" + (f"; addendum {sha}" if sha else ""))
+         return 0
+     tests_note = None
+-    if fd_paths.STRICT and not args.blind_timing:
++    if fd_paths.STRICT:
+         tested, tests_note = planted_tests()
+         if not tested and not args.untested:
+@@ -257,5 +235,5 @@
+         return 2
+     env = dict(os.environ, **fd_paths.THREAD_ENV, PYTHONDONTWRITEBYTECODE="1")
+-    say(f"queue started (pid {os.getpid()}{', BLIND TIMING' if args.blind_timing else ''}): {len(todo)} jobs, {len(todo) - len(pending)} have a record, {len(pending)} to run; "
++    say(f"queue started (pid {os.getpid()}): {len(todo)} jobs, {len(todo) - len(pending)} have a record, {len(pending)} to run; "
+         f"load average {fd_machine.load1():.2f}" + (f"; addendum SHA-256 {sha}" if sha else ""))
+     if tests_note:
+@@ -292,5 +270,5 @@
+     waited_total = 0.0
+     notes: set[str] = set()
+-    ended_why = "every job has a record" if not args.blind_timing else "every timing run was made"
++    ended_why = "every job has a record"
+     index = 0
+     busy_tries = 0
+@@ -318,5 +296,5 @@
+         say(f"start  {job['id']}; load average {load:.2f}")
+         got = run(command(job, args.child), fd_paths.LOGS / "jobs" / f"{job['id']}.log", env)
+-        line = {"id": job["id"], "kind": job["kind"], "test": job["test"], "k": job.get("k"), "draw": job.get("draw"), "init": job["init"],
++        line = {"id": job["id"], "kind": job["kind"], "variant": job["variant"], "block": job["block"], "test": job["test"], "k": job.get("k"), "draw": job.get("draw"), "init": job["init"],
+                 "ended": fd_machine.utc(), "load_at_start": round(load, 2), "addendum_sha256": sha, **got}
+         if got["gave_way"]:
+@@ -350,11 +328,8 @@
+                 ended_why = f"{MAX_FAILURES_IN_A_ROW} jobs failed in a row: see logs/jobs/"
+                 break
+-        if not args.blind_timing and (index == len(pending) or block_of(pending[index]) != block_of(job)):
+-            write_tables(env, f"the block {block_of(job)[0]}, {'zero-shot readings' if job['kind'] == 'zero' else 'k = ' + str(job['k'])}")
+-    if not args.blind_timing:
+-        write_tables(env, "the end of the queue")
+-        left = [j["id"] for j in todo if not (fd_paths.RUNS / f"{j['name']}.json").exists()]
+-    else:
+-        left = []
++        if index == len(pending) or block_of(pending[index]) != block_of(job):
++            write_tables(env, f"the block {block_of(job)}")
++    write_tables(env, "the end of the queue")
++    left = [j["id"] for j in todo if not (fd_paths.RUNS / f"{j['name']}.json").exists()]
+     say(f"queue ended ({ended_why}): {done} jobs run in this call in {(time.time() - t_queue) / 60.0:.1f} min, {len(failed)} failed {failed if failed else ''}, "
+         f"{len(left)} jobs of the plan without a record; waited {waited_total / 60.0:.1f} min for the machine in all")

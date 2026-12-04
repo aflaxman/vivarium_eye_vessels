@@ -1,0 +1,14 @@
+{{file|tables/rounds.md}}
+
+- **B- comes to rest, or nearly**: at 120 rounds eyes 3001 and 2011 are the eyes of 40 rounds (last move in
+  rounds 13 and 30); in eye 2004 one more move comes in round 72 and two sites have another parent, no row
+  another lumen. The colleague's "120 rounds change no row" (the means of the development eyes) holds eye by
+  eye on these three.
+- **B\* does not come to rest in 120 rounds in any of the three eyes** (last move in rounds 113, 117 and 110).
+  What changes after round 40 is small and is not nothing: 18, 8 and 23 sites with another parent; 106, 17 and
+  61 held channels of the eye whose flow differs by more than 1 % from the flow after 40 rounds (8, 0 and 4
+  by more than 10 %); 38, 3 and 20 rows of held channels with another lumen. The nearest row of 40 um, the
+  rows across 1.2 mm (37 -> 36, 40 -> 39, 46 -> 45), the supplying vessels and the direction of the thin rows
+  stay. So under the slack the eye is the eye of its seed AND of `refine_rounds`; the answer says that the
+  stage "ends by being stopped" (7 of 22 eyes still move in round 40; in my sixteen, 5 in round 40 and 15 in
+  the last ten rounds) and had tried more rounds under the strict bound only.

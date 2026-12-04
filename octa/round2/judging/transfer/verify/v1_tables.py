@@ -84,9 +84,11 @@ class Tally:
             if dev <= 0.5 * unit + 1e-9:
                 t["A"] += 1
             elif k == "t":
-                dl = abs(L.to_logit(min(max(float(g), 1e-9), 1 - 1e-9)) - L.to_logit(min(max(m, 1e-9), 1 - 1e-9)))
+                pg = min(max(float(g), 1e-9), 1 - 1e-9)
+                dl = abs(L.to_logit(pg) - L.to_logit(min(max(m, 1e-9), 1 - 1e-9)))
                 flat = nets is not None and i < len(nets) and nets[i] is not None and nets[i](float(g))
-                if dl <= 0.0305 or flat:  # one step of the grid and the rounding of the printed threshold, or a flat top
+                # one step of the grid (0.02 in logits) and what the rounding of the printed threshold is worth in logits there, or a flat top
+                if dl <= 0.021 + 0.5 * unit / (pg * (1.0 - pg)) or flat:
                     t["T"] += 1
                 else:
                     t["C"] += 1

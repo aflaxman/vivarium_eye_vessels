@@ -1,0 +1,157 @@
+{
+ "written_utc": "2026-12-04 05:06:53",
+ "records_found": 196,
+ "splits_json_equals_protocol_section_2": true,
+ "draws": {
+  "mine_vs_splits_json": true,
+  "mine_vs_addendum": true
+ },
+ "plan_inits_equal_the_task": true,
+ "plan_ks": {
+  "giarratano": [
+   5,
+   1,
+   20
+  ],
+  "octa500_3m": [
+   5,
+   1,
+   20
+  ],
+  "rose1_svc": [
+   5,
+   1,
+   20
+  ],
+  "rose1_dvc": [
+   5,
+   1,
+   20
+  ]
+ },
+ "addendum_sha256_now": "83fdcc91976573661a42b2820d7e011448468e20cfe5a6aaf0f288628fb4c20b",
+ "expected_records": 196,
+ "missing": [],
+ "unexpected": [],
+ "counts": {
+  "addendum_hash_ok": 196,
+  "scored_exactly_val": 196,
+  "trained_in_train_part": 180,
+  "draw_is_protocols": 180,
+  "numbers_ok": 196,
+  "weights_hash_ok": 196,
+  "threshold_in_grid": 196,
+  "summary_is_mean_of_rows": 196,
+  "wide_threshold_in_wide_grid": 180,
+  "fine_tuned_weights_kept_false": 196
+ },
+ "versions_of_the_code_among_the_records": 1,
+ "test_identifiers_found": [],
+ "validation_images_trained_on": [],
+ "threshold_choice": {
+  "records": 180,
+  "wide_select_not_below_harness_minus_tie": 180,
+  "violations": [],
+  "records_whose_wider_grid_took_another_threshold": 15,
+  "of_them_lower_on_the_validation_part_by_more_than_the_tie": 7,
+  "examples": [
+   {
+    "record": "fewdev__rose1_dvc__unet__k1__d0__kreitner",
+    "harness_grid": [
+     0.95,
+     0.6073633954282973
+    ],
+    "wider_grid": [
+     0.97,
+     0.6027658859835503
+    ]
+   },
+   {
+    "record": "fewdev__rose1_dvc__unet__k1__d0__g1old_units_dvc",
+    "harness_grid": [
+     0.95,
+     0.6270482620390188
+    ],
+    "wider_grid": [
+     0.998,
+     0.5444060280349288
+    ]
+   },
+   {
+    "record": "fewdev__rose1_dvc__unet__k5__d0__g1old_units_dvc",
+    "harness_grid": [
+     0.95,
+     0.6817006659385209
+    ],
+    "wider_grid": [
+     0.995,
+     0.6366717302531459
+    ]
+   },
+   {
+    "record": "fewdev__rose1_dvc__unet__k5__d2__kreitner",
+    "harness_grid": [
+     0.95,
+     0.6447010775204083
+    ],
+    "wider_grid": [
+     0.99,
+     0.6279306446198313
+    ]
+   },
+   {
+    "record": "fewdev__rose1_dvc__unet__k5__d2__g1old_units_dvc",
+    "harness_grid": [
+     0.95,
+     0.6868889294606233
+    ],
+    "wider_grid": [
+     0.995,
+     0.6304022353288798
+    ]
+   },
+   {
+    "record": "fewdev__rose1_dvc__unet__k20__d1__g1_units_dvc",
+    "harness_grid": [
+     0.95,
+     0.6992957195086362
+    ],
+    "wider_grid": [
+     0.96,
+     0.6928927360279392
+    ]
+   }
+  ],
+  "meaning": "a threshold taken on the validation images could not lose more than the tie (0.002) on them when the grid is widened; these records do, so their thresholds were not taken there; and no record loses more than the tie on its k images"
+ },
+ "first_and_last_record_written_utc": [
+  "2026-12-04 02:32:27",
+  "2026-12-04 04:33:03"
+ ],
+ "cells_whose_five_starts_share_images_seed_and_steps": "36 of 36",
+ "text_search": {
+  "files": 395,
+  "hits": [],
+  "n_hits": 0
+ },
+ "comparison_with_results_json": {
+  "scores": 60,
+  "scores_agree": 60,
+  "zero": 16,
+  "zero_agree": 16,
+  "cells": 120,
+  "cells_numbers_agree": 120,
+  "cells_reading_agree": 120,
+  "over_k": 40,
+  "over_k_agree": 40,
+  "use_of_labels": 16,
+  "use_of_labels_agree": 16,
+  "disagreements": []
+ },
+ "summary_tables_of_results_json": {
+  "rows": 60,
+  "agree": 60,
+  "worst": 4.992698450684979e-05
+ },
+ "problems": []
+}

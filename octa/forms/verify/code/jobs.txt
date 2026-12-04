@@ -1,0 +1,14 @@
+run_mine.py giarratano hand_w seeds=4 labels=spec,vl,ne:W-D17,ne:W-I1,ne:LN-D17,ne:W-light,fit8:W-D17,fit8:W-I1,fit:W-D17,fit:W-I1,fit:LN-D17,d14:W-D17,d14:W-I1
+run_mine.py giarratano hand_w seeds=2 labels=spec,vl,ne:W-D17,ne:W-I1,ne:LN-D17,fit8:W-D17,fit8:W-I1 variants=lumen-1,lumen+1,depth30,depth70,less_random,less_dimmest tag=variants
+run_mine.py octagon self_w seeds=1 labels=spec,vl,ne:W-D17@2,ne:W-I1@2,ne:LN-D17,fit8:W-D17,fit8:W-I1,fit:LN-D17
+run_mine.py giarratano hand_w seeds=3 theirs=1 tag=prop labels=prop:W-D17,prop:W-I1,ne:W-D17,ne:W-I1,ne:LN-D17,spec
+circular.py truth=d17
+run_mine.py octagon self_w seeds=1 theirs=1 tag=prop labels=prop:W-D17,prop:W-I1
+net_forms.py triton_3mm eyes=6001,6002
+net_forms.py angiovue_3mm eyes=6001,6002
+run_mine.py rose1 self_w seeds=1 theirs=1 labels=spec,ne:W-D17,ne:W-I1,ne:LN-D17,fit:LN-D17,prop:W-D17,prop:W-I1
+circular.py truth=ln kinds=hand_w
+net_forms.py triton_3mm eyes=6001,6002,6003,6004
+net_forms.py angiovue_3mm eyes=6001,6002,6003,6004
+run_mine.py octagon self_w seeds=1 n=4 labels=spec,ne:W-D17,ne:W-I1 variants=lumen-1,lumen+1,less_random tag=variants
+circular.py truth=i1

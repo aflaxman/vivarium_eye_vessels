@@ -1,0 +1,45 @@
+6001_fovea3 ends/mm2 70.8 | ends 3-6 um from a wall in the layer 0.135 (all points 0.012); nearer than 8 um 0.253 (0.024); any drawn 3-6 um 0.137 (0.030) | nearest to the fovea 0.725 mm
+01:24:15 exit 0 now_6001_fovea3.json load 2.75
+eye6001_3mm_fovea ends/mm2 27.4 | ends 3-6 um from a wall in the layer 0.000 (all points 0.021); nearer than 8 um 0.020 (0.119); any drawn 3-6 um 0.040 (0.043) | nearest to the fovea 0.695 mm
+01:25:04 exit 0 before_6001_fovea3.json load 2.77
+6002_fovea3 ends/mm2 49.9 | ends 3-6 um from a wall in the layer 0.118 (all points 0.012); nearer than 8 um 0.238 (0.025); any drawn 3-6 um 0.116 (0.030) | nearest to the fovea 0.843 mm
+01:26:06 exit 0 now_6002_fovea3.json load 3.83
+eye6002_3mm_fovea ends/mm2 22.7 | ends 3-6 um from a wall in the layer 0.000 (all points 0.022); nearer than 8 um 0.029 (0.136); any drawn 3-6 um 0.025 (0.044) | nearest to the fovea 0.849 mm
+01:27:06 exit 0 before_6002_fovea3.json load 3.89
+6003_fovea3 ends/mm2 47.9 | ends 3-6 um from a wall in the layer 0.130 (all points 0.012); nearer than 8 um 0.251 (0.028); any drawn 3-6 um 0.137 (0.032) | nearest to the fovea 0.827 mm
+01:28:06 exit 0 now_6003_fovea3.json load 3.86
+eye6003_3mm_fovea ends/mm2 16.3 | ends 3-6 um from a wall in the layer 0.007 (all points 0.024); nearer than 8 um 0.048 (0.118); any drawn 3-6 um 0.041 (0.044) | nearest to the fovea 0.793 mm
+01:29:04 exit 0 before_6003_fovea3.json load 3.77
+6004_fovea3 ends/mm2 30.0 | ends 3-6 um from a wall in the layer 0.152 (all points 0.012); nearer than 8 um 0.267 (0.025); any drawn 3-6 um 0.148 (0.029) | nearest to the fovea 0.814 mm
+01:30:04 exit 0 now_6004_fovea3.json load 3.35
+eye6004_3mm_fovea ends/mm2 11.1 | ends 3-6 um from a wall in the layer 0.000 (all points 0.020); nearer than 8 um 0.010 (0.138); any drawn 3-6 um 0.030 (0.045) | nearest to the fovea 0.771 mm
+01:31:02 exit 0 before_6004_fovea3.json load 3.92
+6005_fovea3 ends/mm2 52.6 | ends 3-6 um from a wall in the layer 0.125 (all points 0.011); nearer than 8 um 0.279 (0.027); any drawn 3-6 um 0.150 (0.032) | nearest to the fovea 0.679 mm
+01:32:03 exit 0 now_6005_fovea3.json load 3.89
+eye6005_3mm_fovea ends/mm2 22.1 | ends 3-6 um from a wall in the layer 0.000 (all points 0.024); nearer than 8 um 0.040 (0.136); any drawn 3-6 um 0.065 (0.041) | nearest to the fovea 0.661 mm
+01:32:41 exit 0 before_6005_fovea3.json load 3.53
+6006_fovea3 ends/mm2 46.2 | ends 3-6 um from a wall in the layer 0.142 (all points 0.010); nearer than 8 um 0.257 (0.020); any drawn 3-6 um 0.142 (0.030) | nearest to the fovea 0.700 mm
+01:33:06 exit 0 now_6006_fovea3.json load 3.45
+eye6006_3mm_fovea ends/mm2 22.0 | ends 3-6 um from a wall in the layer 0.000 (all points 0.023); nearer than 8 um 0.040 (0.129); any drawn 3-6 um 0.040 (0.041) | nearest to the fovea 0.754 mm
+01:36:34 exit 0 before_6006_fovea3.json load 2.69
+6007_fovea3 ends/mm2 44.4 | ends 3-6 um from a wall in the layer 0.115 (all points 0.009); nearer than 8 um 0.250 (0.022); any drawn 3-6 um 0.145 (0.032) | nearest to the fovea 0.634 mm
+01:40:54 exit 0 now_6007_fovea3.json load 4.43
+eye6007_3mm_fovea ends/mm2 19.6 | ends 3-6 um from a wall in the layer 0.000 (all points 0.023); nearer than 8 um 0.028 (0.125); any drawn 3-6 um 0.051 (0.043) | nearest to the fovea 0.721 mm
+01:45:15 exit 0 before_6007_fovea3.json load 5.01
+6008_fovea3 ends/mm2 33.0 | ends 3-6 um from a wall in the layer 0.162 (all points 0.016); nearer than 8 um 0.347 (0.036); any drawn 3-6 um 0.158 (0.028) | nearest to the fovea 0.843 mm
+01:48:27 exit 0 now_6008_fovea3.json load 3.03
+eye6008_3mm_fovea ends/mm2 9.6 | ends 3-6 um from a wall in the layer 0.000 (all points 0.017); nearer than 8 um 0.023 (0.123); any drawn 3-6 um 0.012 (0.030) | nearest to the fovea 0.987 mm
+01:51:18 exit 0 before_6008_fovea3.json load 3.70
+6101_fovea3 ends/mm2 41.0 | ends 3-6 um from a wall in the layer 0.152 (all points 0.013); nearer than 8 um 0.290 (0.027); any drawn 3-6 um 0.152 (0.028) | nearest to the fovea 0.748 mm
+01:52:04 exit 0 now_6101_fovea3.json load 4.15
+6102_fovea3 ends/mm2 37.7 | ends 3-6 um from a wall in the layer 0.136 (all points 0.012); nearer than 8 um 0.295 (0.026); any drawn 3-6 um 0.147 (0.029) | nearest to the fovea 0.735 mm
+01:53:04 exit 0 now_6102_fovea3.json load 3.81
+6103_fovea3 ends/mm2 37.9 | ends 3-6 um from a wall in the layer 0.141 (all points 0.011); nearer than 8 um 0.293 (0.025); any drawn 3-6 um 0.144 (0.025) | nearest to the fovea 0.792 mm
+01:53:54 exit 0 now_6103_fovea3.json load 3.01
+6104_fovea3 ends/mm2 18.6 | ends 3-6 um from a wall in the layer 0.102 (all points 0.011); nearer than 8 um 0.240 (0.024); any drawn 3-6 um 0.120 (0.025) | nearest to the fovea 0.979 mm
+01:54:58 exit 0 now_6104_fovea3.json load 2.87
+6701_fovea3 ends/mm2 29.4 | ends 3-6 um from a wall in the layer 0.125 (all points 0.010); nearer than 8 um 0.272 (0.026); any drawn 3-6 um 0.125 (0.027) | nearest to the fovea 0.923 mm
+01:55:50 exit 0 now_6701_fovea3.json load 3.81
+6702_fovea3 ends/mm2 27.7 | ends 3-6 um from a wall in the layer 0.145 (all points 0.013); nearer than 8 um 0.265 (0.028); any drawn 3-6 um 0.157 (0.032) | nearest to the fovea 0.844 mm
+01:56:54 exit 0 now_6702_fovea3.json load 4.84
+01:56:54 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_E.txt done

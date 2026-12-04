@@ -1,0 +1,15 @@
+# The bed of the nerve fibre layer by rule 3.6: second judging (round 3, third stage)
+
+Judged independently of the builder: his numbers were not trusted and his measuring scripts were not run. Every network measured was built here in a fresh process with a byte copy of his `proto/`; the ten that he delivered come out byte for byte. Measured with the code of anatomy judge B of round 3, unchanged, and with scripts of this judging beside it. A first judge had begun the task and was cut by the restart of the machine at 00:58; what was taken over from him is named in section 1. There is no composite score: every quantity stands by itself beside its target or the real value.
+
+## 0. In short
+
+- **Verdict: the bed can replace round 1's in the pattern, with the faults named** (section 14): in macular fields now; not yet on a field that holds the nerve head.
+- **Is it rule 3.6?** Yes, with fourteen stated departures. All are sound in direction; three of the things said about them are not as stated (the sum of the reach, two proposed wordings), and the removal leaves standing what is wider than its bound. No generator with a state, no order that can change a result, no number set on a test part or on a judge's number (section 2).
+- **Rules of the round:** the same tissue kept (68 of 68 comparisons, 17.5 million pieces); the same bytes kept (17 of 17); reach kept as measured (nothing of the bed moves with a halo from 0.2 mm up), the stated bound is not a bound; **every vessel on a way: not kept** (the nerve head of two eyes of four, and one 6 mm field of twelve); cost kept (section 3).
+- **Other beds:** piece for piece what this prototype builds with no bed 0 at all; no piece of bed 1 is split by a link. Against the delivered networks the superficial bed lacks 122 to 637 pieces per 3 mm field that lived through round 1's bed, and one piece of the intermediate bed of eye 6005 (section 4).
+- **How much bed a macular field holds:** 4.7 +- 1.6 mm/mm2 in the ring 0.5 to 1.4 mm, as before in the mean, and now what rule 2.2 asks eye by eye (4.9 +- 1.6; 3.8 with the package's layer model). "About 2" was never computed. A threshold of 17.9 um against a layer of about 20 um sets it (section 5).
+- **Rows:** inside the target for the length at 2 mm nasal (20.6; 21.0 +- 12 %), the depth in the layer (0 below it; before 16.8 %), the lumen, lumens through lumens (0; before 142 per field). Outside for how closed the bed is (0.15; at least 0.60) and for the loop area wall to wall (3,450; 4,940 +- 25 %) (section 5).
+- **Flow:** no row of another bed worse; a tenth of the bed's own length nearly at rest (section 6).
+- **Nerve head:** beyond the margin the bed is the rule and has the published spacing (a repair); on the head two fifths to a half of it is removed, 28 to 30 drawn tips are bare, and two of four fields break the rule of ways (section 7).
+- **Pictures:** at equal length of line nothing moves beyond the noise of two acquisitions but one row, which moves away from real; all miss the real scans alike. The bed adds no straight line aimed at the fovea that a count can tell. Enlarged, the densest eye shows a regular ladder (section 8).

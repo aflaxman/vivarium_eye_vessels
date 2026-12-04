@@ -1,0 +1,9 @@
+r2_sprouts_loss_inner_large2 s0: own Dice 0.8655 (record 0.8655), missed 0.163 (1 - cl-rec@3 of the record 0.163), off the label 0.015 (1 - cl-prec@3 0.015); graders' fraction at 0.1443: Dice 0.8673
+r2_sprouts_loss_inner_large2 s1: own Dice 0.8635 (record 0.8635), missed 0.177 (1 - cl-rec@3 of the record 0.177), off the label 0.013 (1 - cl-prec@3 0.013); graders' fraction at 0.1171: Dice 0.8683
+r2_lobules_loss_inner s0: own Dice 0.7487 (record 0.7487), missed 0.298 (1 - cl-rec@3 of the record 0.298), off the label 0.003 (1 - cl-prec@3 0.003); graders' fraction at 0.0038: Dice 0.8246
+r2_lobules_loss_inner s1: own Dice 0.7533 (record 0.7533), missed 0.300 (1 - cl-rec@3 of the record 0.300), off the label 0.003 (1 - cl-prec@3 0.003); graders' fraction at 0.0034: Dice 0.8266
+r2_sprouts_loss_inner s0: own Dice 0.7632 (record 0.7632), missed 0.274 (1 - cl-rec@3 of the record 0.274), off the label 0.003 (1 - cl-prec@3 0.003); graders' fraction at 0.0057: Dice 0.8277
+r2_sprouts_loss_inner s1: own Dice 0.7680 (record 0.7680), missed 0.274 (1 - cl-rec@3 of the record 0.274), off the label 0.003 (1 - cl-prec@3 0.003); graders' fraction at 0.0059: Dice 0.8343
+r2_units_loss_inner s0: own Dice 0.7682 (record 0.7682), missed 0.269 (1 - cl-rec@3 of the record 0.269), off the label 0.003 (1 - cl-prec@3 0.003); graders' fraction at 0.0058: Dice 0.8283
+r2_units_loss_svc s0: own Dice 0.6745 (record 0.6745), missed 0.395 (1 - cl-rec@3 of the record 0.395), off the label 0.005 (1 - cl-prec@3 0.005); graders' fraction at 0.0019: Dice 0.7909
+what the networks get wrong: cells 127 (agree 127), numbers 217: A 211 B 6 T 0 C 0

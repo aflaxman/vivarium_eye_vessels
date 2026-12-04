@@ -1,0 +1,15 @@
+A = 6001__pin, B = 6001__off | state: 542 of 545 leaves of A equal in B; DIFFER ['/#keys', '/params/#keys', '/mesh/#keys']; only B (23) ['/params/fine_gain', '/params/fine_q', '/params/fine_power', '/params/fine_reach/#len']... | nodes: 49 of 49 leaves of A equal in B
+A = 6002__pin, B = 6002__off | state: 563 of 566 leaves of A equal in B; DIFFER ['/#keys', '/params/#keys', '/mesh/#keys']; only B (23) ['/params/fine_gain', '/params/fine_q', '/params/fine_power', '/params/fine_reach/#len']... | nodes: 49 of 49 leaves of A equal in B
+A = 11__pin, B = 11__off | state: 524 of 527 leaves of A equal in B; DIFFER ['/#keys', '/params/#keys', '/mesh/#keys']; only B (23) ['/params/fine_gain', '/params/fine_q', '/params/fine_power', '/params/fine_reach/#len']... | nodes: 49 of 49 leaves of A equal in B
+A = 6001__study_ref40_f15_tm1_nt_hold, B = 6001__S__h101 | state: 651 of 652 leaves of A equal in B; DIFFER ['/params/#keys']; only B (2) ['/params/refine_bound', '/params/refine_slack'] | nodes: 49 of 49 leaves of A equal in B
+A = 6002__study_ref40_f15_tm1_nt_hold, B = 6002__S__snap | state: 672 of 673 leaves of A equal in B; DIFFER ['/params/#keys']; only B (2) ['/params/refine_bound', '/params/refine_slack'] | nodes: 49 of 49 leaves of A equal in B
+A = 6001__S__snap, B = 6001__S__h101 | state: 654 of 654 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6001__S0__snap, B = 6001__S0__h101 | state: 654 of 654 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6001__Bm__snap, B = 6001__Bm__h101 | state: 740 of 740 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6001__B0__snap, B = 6001__B0__h101 | state: 740 of 740 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6001__Bs__snap, B = 6001__Bs__h101 | state: 740 of 740 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6005__S__snap, B = 6005__S__h101 | state: 640 of 640 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6005__S0__snap, B = 6005__S0__h101 | state: 640 of 640 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6005__Bm__snap, B = 6005__Bm__h101 | state: 726 of 726 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6005__B0__snap, B = 6005__B0__h101 | state: 726 of 726 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B
+A = 6005__Bs__snap, B = 6005__Bs__h101 | state: 726 of 726 leaves of A equal in B | nodes: 49 of 49 leaves of A equal in B

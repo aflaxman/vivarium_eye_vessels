@@ -1,0 +1,51 @@
+1c1
+< """Where the SECOND few-label experiment (the rate experiment) keeps its things. This module loads no PyTorch.
+---
+> """Where the THIRD few-label experiment (both arms at the same rate) keeps its things. This module loads no PyTorch.
+3,4c3,5
+< A copy of eval/few_dev/code/fd_paths.py, changed for another folder (the changes are listed in ../log.md and in
+< logs/diff_fd_paths.txt). The first test's folder eval/few_dev/ is READ (its addendum and its records) and never written.
+---
+> A copy of eval/few_rate/build/code/fd_paths.py (itself a copy of the first test's), changed for another folder (the
+> changes are listed in ../log.md and in logs/diff_fd_paths.txt). The folders of the two earlier experiments,
+> eval/few_dev/ and eval/few_rate/, are READ (their addenda and records) and never written.
+6c7
+<     eval/few_rate/build/
+---
+>     eval/few_equal/build/
+8,10c9,12
+<       code/              this folder: fd_*.py are copies of the first test's modules (fd_guards.py and fd_tables.py
+<                          unchanged), fr_*.py are new; they import the harness in eval/code and change no file of it
+<       runs/              one JSON record per training (never eval/runs, eval/runs_dev or eval/few_dev/runs)
+---
+>       code/              this folder: fd_*.py are copies of the earlier modules (fd_guards.py, fd_machine.py and
+>                          fd_tables.py unchanged from the first test), fe_*.py are new; they import the harness in
+>                          eval/code and change no file of it
+>       runs/              one JSON record per training or reading (never eval/runs, eval/runs_dev or an earlier folder)
+12,13c14
+<       results.md, results.json   the tables, written by fr_tables.py from runs/ (and, beside them, from the first test's records)
+<       diagnosis.md       what the first test's records say, written by fr_diagnosis.py before anything was designed
+---
+>       results.md, results.json   the tables, written by fe_tables.py from runs/
+17c18
+< FEW_RATE_ROOT in the environment moves runs/, logs/, addendum.md and the tables to another folder. Only the planted
+---
+> FEW_EQUAL_ROOT in the environment moves runs/, logs/, addendum.md and the tables to another folder. Only the planted
+27,28c28,29
+< HERE = Path(__file__).resolve().parent  # eval/few_rate/build/code
+< REAL_ROOT = HERE.parent  # eval/few_rate/build
+---
+> HERE = Path(__file__).resolve().parent  # eval/few_equal/build/code
+> REAL_ROOT = HERE.parent  # eval/few_equal/build
+32c33
+< ROOT = Path(os.environ.get("FEW_RATE_ROOT", str(REAL_ROOT))).resolve()
+---
+> ROOT = Path(os.environ.get("FEW_EQUAL_ROOT", str(REAL_ROOT))).resolve()
+45c46
+< FIRST = Path(os.environ.get("FEW_RATE_FIRST", str(EVAL / "few_dev"))).resolve()  # the first few-label test: read, never written (the planted test of the tables puts hand-made records in its place)
+---
+> FIRST = Path(os.environ.get("FEW_EQUAL_FIRST", str(EVAL / "few_dev"))).resolve()  # the first few-label test: read, never written
+48a50,52
+> SECOND = EVAL / "few_rate" / "build"  # the second experiment: read, never written
+> SECOND_RUNS = SECOND / "runs"
+> SECOND_ADDENDUM = SECOND / "addendum.md"

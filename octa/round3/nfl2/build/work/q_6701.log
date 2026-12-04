@@ -1,0 +1,4 @@
+05:41:22 fin_nobed6701 eye6701_6mm_fovea exit 0 load 4.35 "seconds_make": 24.47, "seconds_nfl": 0.02, "peak_memory_mb": 574.2
+05:41:41 fin_nobed6701 wiring_eye6701_6mm_fovea.json exit 0 load 4.53
+05:41:41 q_measure fin_nobed6701 wiring done
+05:41:41 q_6701 done

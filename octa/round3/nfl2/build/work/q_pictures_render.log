@@ -1,0 +1,36 @@
+05:01:04 mended 6001 triton_3mm 31 s
+05:01:29 mended 6001 plex_3mm 25 s
+05:01:57 mended 6002 triton_3mm 27 s
+05:02:22 mended 6002 plex_3mm 25 s
+05:02:52 mended 6003 triton_3mm 30 s
+05:03:13 mended 6003 plex_3mm 21 s
+05:03:34 mended 6004 triton_3mm 21 s
+05:03:53 mended 6004 plex_3mm 19 s
+render queue done mended [6001, 6002, 6003, 6004]
+05:05:46 mended 6005 triton_3mm 26 s
+05:06:08 mended 6005 plex_3mm 22 s
+05:06:39 mended 6006 triton_3mm 30 s
+05:07:08 mended 6006 plex_3mm 30 s
+05:07:48 mended 6007 triton_3mm 40 s
+05:08:21 mended 6007 plex_3mm 33 s
+05:08:59 mended 6008 triton_3mm 38 s
+05:09:30 mended 6008 plex_3mm 30 s
+render queue done mended [6005, 6006, 6007, 6008]
+05:10:04 round1 6005 triton_3mm 26 s
+05:10:28 round1 6005 plex_3mm 24 s
+05:10:52 round1 6006 triton_3mm 25 s
+05:11:12 round1 6006 plex_3mm 20 s
+05:11:44 round1 6007 triton_3mm 31 s
+05:12:07 round1 6007 plex_3mm 23 s
+05:12:32 round1 6008 triton_3mm 25 s
+05:13:02 round1 6008 plex_3mm 30 s
+render queue done round1 [6005, 6006, 6007, 6008]
+05:13:47 first 6005 triton_3mm 35 s
+05:14:06 first 6005 plex_3mm 19 s
+05:14:33 first 6006 triton_3mm 27 s
+05:14:52 first 6006 plex_3mm 19 s
+05:15:24 first 6007 triton_3mm 33 s
+05:15:56 first 6007 plex_3mm 32 s
+05:16:25 first 6008 triton_3mm 29 s
+05:16:45 first 6008 plex_3mm 21 s
+render queue done first [6005, 6006, 6007, 6008]

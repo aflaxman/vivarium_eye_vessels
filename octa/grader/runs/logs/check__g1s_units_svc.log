@@ -1,0 +1,7 @@
+
+==== started 2026-12-03 22:55:24 UTC, load average 5.54 ====
+set g1s_units_svc: 96 images, 9.87 um per pixel, device optovue_rtvue_xr, slab svc, label policies ['all', 'thick_thin', 'thin', 'thick']
+  rose1_svc: label policy thick_thin
+  giarratano: label policy all
+  mode: DEVELOPMENT (real training and validation parts; records in runs_dev/); seeds [0]; 2000 steps per training
+==== ended 2026-12-03 22:55:29 UTC, exit 0 ====

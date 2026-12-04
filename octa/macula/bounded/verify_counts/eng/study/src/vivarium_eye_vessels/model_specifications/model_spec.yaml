@@ -1,0 +1,56 @@
+# The retinal vasculature of one eye. A primitive capillary plexus spreads from the vessels
+# of the optic nerve head, fastest where it is fed best and last around the macula, and
+# flow remodels it into arteriole and venule trees.
+#
+#     simulate run src/vivarium_eye_vessels/model_specifications/model_spec.yaml -o OUTPUT_DIRECTORY
+#
+# Where there is a display, a window shows the retina while it develops and stays open
+# after the last step until it is closed; the results are written before that. Without a
+# display the run is headless. To run without a window where there is a display, set
+# vessel_visualizer.open_window to false.
+#
+# The parameters below are the ones most likely to be changed. Every other parameter of
+# the growth engine and of the vessel geometry can be set in the sections
+# retinal_vasculature.plexus and retinal_vasculature.geometry; their defaults and meanings
+# are in vivarium_eye_vessels/retina/plexus.py (PARAMS) and geometry.py (GEOMETRY_PARAMS).
+
+components:
+    vivarium_eye_vessels.components:
+        - vasculature.RetinalVasculature()
+        - vasculature.VesselNetworkObserver()
+        - vessel_visualizer.VesselVisualizer()   # shows the retina in a window; without a display it switches itself off
+
+configuration:
+    randomness:
+        random_seed: 123456               # one seed, one eye
+    time:
+        start: {year: 2025, month: 1, day: 1}   # day 0 of development
+        end: {year: 2025, month: 11, day: 17}   # day 320, well after development completes: about day 230, day 193 to 266 in 220 eyes (the log says when)
+        step_size: 1                      # days per step: 0.2 mm of front advance, the step the engine is calibrated for
+    population:
+        population_size: 0                # RetinalVasculature creates its vessel elements itself
+
+    retinal_vasculature:
+        geometry_interval: 30             # steps between two computations of calibers and courses while the eye develops (costly); 0: only before the first step and at the end
+        plexus:
+            h: 0.20                       # mm between tissue sites in the imaged region (the resolution)
+            h_macula: 0.118               # mm between tissue sites at the centre of the macula, the mean over eyes: the demand of the macula
+            front_speed_mm_per_day: 0.2   # advance of a well fed plexus front in open retina; times step_size it is the advance per step
+            disc: [4.7, 0.5]              # mm, mean position of the optic disc; the fovea is the origin
+        geometry:
+            twig: [0.485, 23.5]           # the thinnest vessel a fundus photograph shows: flow (mm^2 of tissue), lumen diameter (um)
+            couple_spread: 1.0            # distance of an artery and a vein that run side by side, relative to their distance on the plexus
+
+    vessel_network_observer:
+        output_directory: null            # default: the results directory of `simulate run`
+        snapshot_interval: 0              # steps between files of the growing network; 0 writes the final one only
+        write_volume: false               # also write the voxel volume of the lumen (.npz)
+        volume_shape: [500, 500, 50]      # voxels along x, y and z
+        volume_extent: [[-9.0, 9.0], [-9.0, 9.0], [-0.9, 0.9]]   # mm covered along x, y and z
+
+    vessel_visualizer:
+        open_window: true                 # false: no window, the simulation runs unseen
+        window_size: [1000, 800]          # pixels
+        draw_interval: 2                  # steps of development between two pictures
+        hold_at_end: true                 # keep the window open after the last step until it is closed (Esc)
+        show: {arteries: true, veins: true, tissue: true, plexus: true}   # layers at the start; keys A, V, T, P switch them

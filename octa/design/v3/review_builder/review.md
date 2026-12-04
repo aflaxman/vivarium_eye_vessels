@@ -90,8 +90,9 @@ shipped specification and does not say that it asks for no field: that has to be
 4. The prototype (from 22:16): `sprout.py`, `bedgrow.py`, `field.py`, `plan.py`, `wire.py`,
    `hashing.py`, `tissue.py`, `grow.py` in full, of `assemble.py` and `beds.py` what the text
    describes; the measurers' `flow_solve.py`.
-5. Thirteen checks (`checks/r01` to `r13`), each one process at nice 15 and under half a
-   minute; two of them build one small field of the prototype (0.5 mm, 5 to 7 s).
+5. Sixteen checks (`checks/r01` to `r16`), each one process at nice 15 and under half a
+   minute; two of them build one small field of the prototype (0.5 mm, 5 to 7 s) and one
+   the field of 3 mm of four eyes, one after the other (about 15 s each).
 
 Labels below are those of `first_pass_guesses.md`; "found with the code" marks what the
 first pass could not see. For every entry: what the code has, and the text that should
@@ -119,7 +120,10 @@ Text for test 5: *"`inner_edge`: the number of its points is the rule's (2.4, it
 every point the inner retina has the local thickness of item 3c to 1e-6 mm wherever the cap
 does not act; the smooth lines are nested, `zone_radius(theta, 0) <= zone_radius(theta, 2)
 <= zone_radius(theta, 32)`, in 720 directions of 20 eyes wherever none is NaN. The three
-polygons themselves are not nested and no test asks it."* And in 2.4, item 3, after "Three
+polygons themselves are not nested and no test asks it."* (That test holds on the base:
+in the eyes of the seeds 0 to 99 the smooth line of 2 um lies at least 4.5 um outside the
+smooth contour and that of 32 um at least 67 um outside that of 2 um, and none is NaN;
+`checks/r16_smooth_lines.py`.) And in 2.4, item 3, after "Three
 polygons are made per eye": *"They are not nested: each has its wobble read at its own
 place and is sampled at its own directions, and read as lines the edge of the intermediate
 bed lies inside the declared outline somewhere in nine eyes of ten, by up to 18 um. What
@@ -178,7 +182,9 @@ returns `saved_share`, and target H3 reads `left_saved["pieces"]` beside it.*
 `vein_pressure_mmhg`, `cell_free_layer_um`, `roots` (a list of dicts: `node`, `vessel`, `x`,
 `y`, `inflow_mm3_s` (None on a vein), `tree_mmhg`, `solved_mmhg`), `roots_below` (the share
 of arterial roots whose tree pressure lies below the solved one), `veins_giving` (the share
-of venous roots that give blood) and `unsolved`: `parts`, `pieces`, `length_mm`.*
+of venous roots that give blood), `largest_imbalance` (the largest sum of the flows at a
+node that is no root, over the throughput; test 47) and `unsolved`: `parts`, `pieces`,
+`length_mm`.*
 
 *`parameters`: `layers` (`Layers.describe()`) and `fields` (the second dictionary in force,
 tuples as lists)."*
@@ -348,6 +354,19 @@ flow files and `report.json` of the second measurement."*
 cached eye, its growth state and its node table as the file holds them, so that they hold
 on a processor whose node table differs in its last digits; R1 is reported beside them."*
 
+**C3 [ambiguous] The places at which the three draws are read.** The reference replaces
+`artery_on_top` and `course_draws` by a sine of the place, so the floating-point place
+that the caller hands over is part of the interface, and the text does not give it. The
+code has: the vessel on top at the crossing point as it is computed, unrounded
+(`field.py`, line 151); the four numbers of a course at the middle of the two ends as
+grown, before the waviness, 0.5 x (x_a + x_b) and 0.5 x (y_a + y_b) (`assemble.py`,
+`courses`). Text for 9.2, D: *"`artery_on_top(x, y)` is called with the crossing point of
+3.4, rule 3, as it is computed, not rounded; `course_draws(x, y)` with the middle of the
+two ends of the vessel as grown, 0.5 x (x_a + x_b) and 0.5 x (y_a + y_b), before the
+waviness; `warp(x, y)` with the place to which the waviness is added (a node as grown; a
+point between two nodes after bow and swing). The package rounds these places to cells
+inside the three methods, not before the call."*
+
 **C6 [minor].** Text for 9.2, H2: *"The build object has one attribute per stage of 8.1
 (`drawn`, `plan`, `fields`, `beds[1..3]`, `between`, `nerve_fibre`, `removed`, `ties`,
 `courses`), each None until its step has run; they are what the stage records are held
@@ -407,9 +426,11 @@ vtype, site, node, segment, role, flow (in the unit of the node table); `eye_pla
 children, twig and the flow in mm3/s."* Test 42: *"with the radii of the drawn table"*.
 
 **D8 [cannot] Test 30 and the substitution run of D gate wave 1** and need `network` (wave
-3) and `ReferencePlan` (C's part of wave 2). Text for the table of waves: wave 1 "tests 1
-to 20, 24, 28, 29, 62, 63; the substitution run of B"; wave 2 adds "the substitution runs
-of D and E"; wave 3 adds "30".
+3) and `ReferencePlan` (C's part of wave 2: "D and G for the other two sources (wave 2)").
+Text for the table of waves: wave 1 "tests 1 to 20, 24, 28, 29, 62, 63; the substitution
+run of B"; wave 2 "tests 21, 23, 25, 26, 35 to 40; the substitution runs of D and E"; wave
+3 "the reference test on three eyes; tests 22, 27, 30 to 34, 41 to 46 and 48 to 61" (22:
+see E6).
 
 D7 (a terminal without a site): none in eyes 6001 to 6003, no name shared; the rule is not
 exercised there.
@@ -435,15 +456,28 @@ base's `Layers`; `checks/r12_small_zones.py`) the chain has fewer than 180 nodes
 the eyes of the seeds 0 to 299: one eye in three, and fewer than 150 in 32. The second
 measurement's "one closed chain in sixteen of sixteen" is by vessels that touch the zone,
 not by role; the base's `terminal_ring` (D6) reads the role and says "not closed" for
-these two. Text, if
+these two. The prototype run with one line added to a copy of `bedgrow.py`
+(`checks/r15_ring_relabel.py`) says what 9h does in bed 1: in eyes 6001, 6002 and 6003 it
+marks 211, 261 and 234 pieces, all of them fixed capillaries of the chain, and gives no
+grown piece the role; in eye 6006 it marks 196, of which 27 are grown capillaries (28 in
+the file: one is cut by its course). What 9h leaves behind in bed 1 besides the role has
+no reader: the flag of the nodes on the edge is read of the lower bed only (`field.py`,
+`bridges`), the share of the waviness of bed 1 comes from the field, and the polygon of
+the innermost samples goes into the prototype's description alone (`assemble.py`, line
+320). The chain has more pieces in the files than nodes by rule (240 against 211 in eye
+6001) because the courses cut its longer pieces and a crossing cuts one now and then
+(`checks/r14_ring_extra_nodes.py`); in the three reference eyes every piece of the role is
+a fixed capillary of the chain or a part of one, since the code gives the role in two
+places only, the laid chain and 9h. Text, if
 the pattern is to keep what D6 and test 44 say: *"9h is not run in the superficial bed.
 Its innermost vessels are the fixed capillaries of the chain, which have role 8 from their
 place, and no grown capillary takes that role; the nodes on its edge are the nodes of the
 chain. (The prototype runs 9h there too. Where the chain has fewer than 180 nodes a bin
 can lack a sample of it, and the first grown capillary within 80 um takes the role of the
-ring: 28 and 19 pieces in two of the eight eyes that were measured.
-Only the label changes: no place, no lumen, and no piece of the three reference eyes. It
-is one of the places where the port departs from the code, 9.0.)"* If it is ported as it
+ring: 28 and 19 pieces in two of the eight eyes that were measured. Only the label
+changes: no place, no lumen, and no piece of the three reference eyes, in which 9h marks
+the pieces of the chain and nothing else. It is one of the places where the port departs
+from the code, 9.0.)"* If it is ported as it
 runs instead, D6 and test 44 have to read "the fixed capillaries of the chain", not "the
 pieces of role 8".
 
@@ -451,12 +485,15 @@ pieces of role 8".
 for the rules that look for "a node of the bed" is its grown nodes without its places
 (`bedgrow.py`, lines 341 to 350: `mesh[:n_sp] = False`). So a bed above is "in reach" by a
 grown node only; a capillary between beds, an inlet, the tie of a bare terminal and the
-join of a radial capillary start or end on grown nodes only, never on a node of a drawn
-vessel, of the chain of the ring or of a collecting venule, never on a hub or an arrival.
+join of a radial capillary start or end on grown nodes only, never on a place: a node of a
+drawn vessel, a laid node of the chain of the ring, a node of a collecting venule, a hub
+or an arrival. (A node that a crossing made on a fixed vessel is a grown node: in the
+delivered network of eye 6003 a capillary between beds stands on such a node of the ring.)
 The text says "a node of a bed" everywhere. Text for 3.0, after (c): *"'A node of a bed',
-in (c), in 5.2, items 2 to 4, and in 3.6, is a node that growth made and on which a piece
-of the bed stands: no place (`Bed.of_place` false). The way and the lean of 3.1, step 9j,
-are handed on for these nodes."* And for `NerveFibreRequest.nodes`: *"the nodes of the
+in (c), in 5.2, items 2 to 4, and in 3.6, is a node on which a piece of the bed stands and
+that is no place (`Bed.of_place` false): one that a tip, a crossing (3.1, step 9b) or the
+splitting of a junction (9d) made, also where it lies on a fixed vessel. The way and the
+lean of 3.1, step 9j, are handed on for these nodes."* And for `NerveFibreRequest.nodes`: *"the nodes of the
 superficial bed that are no places"*.
 
 **E1a, E4, E5, E7 [ambiguous or minor]; the code has:** `lumen` in mm; a piece from a node
@@ -653,7 +690,7 @@ the arterial roots (570.1635 for both in eye 6001), so the two ways of scaling a
 
 **K2 [cannot] Test 47.** "the flows balance to 1e-9 of the throughput"; measured 1.5e-9
 (7.1, F1: "at the bound"); `hemo.solve` documents 4e-10 to 1e-7. Text: *"to 1e-7 of the
-throughput; the largest imbalance is written to `meta["flow"]`"*.
+throughput; the largest imbalance is written to `meta["flow"]["largest_imbalance"]`"*.
 
 **K1 [minor]; the code has:** the grid is the centres of cells of 20 um counted from the
 corner of the saved square; a node on an artery and on a vein is a venous root; the
@@ -737,5 +774,5 @@ taken, E1. List them under the rule.
 ## 5. Files
 
 `review_builder/review.md` (this), `first_pass_guesses.md` (the list before the prototype),
-`log.md`, `checks/r01_plan_names.py` to `r13_ring_distance.py`. `review_builder/cache/` holds one
-link to the prototype's cached eye and nothing else.
+`log.md`, `checks/r01_plan_names.py` to `r16_smooth_lines.py`. `review_builder/cache/`
+holds four links to the prototype's cached eyes and nothing else.

@@ -1,0 +1,266 @@
+6001_fovea3 {'field proper': 9.25, 'ring 0.5 to 1.4 mm': 7.73, 'ring 0.50 to 0.75 mm': 0.03} links {'ring 0.5 to 1.4 mm': 1.7, 'ring 0.50 to 0.75 mm': 0.07}
+07:21:07 exit 0 now_6001_fovea3.json load 2.41
+6001_fovea3 ends/mm2 66.4 | ends 3-6 um from a wall in the layer 0.135 (all points 0.012); nearer than 8 um 0.279 (0.026); any drawn 3-6 um 0.140 (0.028) | nearest to the fovea 0.733 mm
+07:21:08 exit 0 now_6001_fovea3.json load 2.38
+6001_fovea3 the nerve fibre bed 8356 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (1, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (97, 0), 'a link': (31, 10)}
+6001_fovea3 links 5063 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (9, 0), 'the nerve fibre bed': (1, 0)} | within 10 to 20 um too: {'the superficial bed': (44, 3), 'the nerve fibre bed': (30, 10)}
+07:21:09 exit 0 6001_fovea3.json load 2.38
+07:21:25 nfl2 6001_m4 exit 0 load 2.29 "seconds_make": 16.05, "seconds_process": 16.53 "peak_memory_mb": 611.6
+nfl 6001_m4 nasal: 17.0 s
+nfl 6001_m4 strands: 3.9 s
+07:21:47 exit 0 6001_m4.json load 2.21
+6001_m4 {'field proper': 14.57, 'ring 0.5 to 1.4 mm': 7.73, 'ring 0.50 to 0.75 mm': 0.03, 'window 1 x 1 mm at (2, 0)': 23.17} links {'ring 0.5 to 1.4 mm': 1.7, 'ring 0.50 to 0.75 mm': 0.07, 'window 1 x 1 mm at (2, 0)': 3.01}
+07:21:49 exit 0 now_6001_m4.json load 2.27
+a_in_b pieces 163682 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 163682 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:21:51 exit 0 6001_fovea3_in_m4_saved.json load 2.27
+a_in_b pieces 100592 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 100592 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:21:53 exit 0 6001_fovea3_in_m4_field.json load 2.33
+6001_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.3 s
+07:21:55 exit 0 6001_m4.json load 2.33
+6001_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.163 by bed {'deep': 0.163} | examples [[2.3531, 2.3644, 3, 153.2], [2.3778, 2.3435, 3, 10.2]] | one-sided parts 0
+6001_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.01 by bed {'deep': 0.01} | examples [[2.3778, 2.3435, 3, 10.2]] | one-sided parts 0
+07:22:04 exit 0 6001_m4.json load 2.28
+6001_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 5 pcs 0.0537 mm {'deep': 0.0537} | strict field 2 pcs 0.0181 mm | no drawn node inside the way: field 328 pcs {'nerve fibre bed': 0.1115, 'superficial': 3.0846, 'between beds': 0.2278} | 5.8 s
+07:22:11 exit 0 6001_m4.json load 2.26
+07:22:11 Q5 eye 6001 window done; folder 279 MB
+6002_fovea3 {'field proper': 7.32, 'ring 0.5 to 1.4 mm': 5.3, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 1.12, 'ring 0.50 to 0.75 mm': 0.0}
+07:22:12 exit 0 now_6002_fovea3.json load 2.26
+6002_fovea3 ends/mm2 51.3 | ends 3-6 um from a wall in the layer 0.139 (all points 0.011); nearer than 8 um 0.290 (0.029); any drawn 3-6 um 0.156 (0.030) | nearest to the fovea 0.842 mm
+07:22:12 exit 0 now_6002_fovea3.json load 2.26
+6002_fovea3 the nerve fibre bed 6580 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (4, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (65, 0), 'a link': (31, 12)}
+6002_fovea3 links 3968 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (13, 0), 'the nerve fibre bed': (4, 0)} | within 10 to 20 um too: {'the superficial bed': (39, 4), 'the nerve fibre bed': (27, 12)}
+07:22:13 exit 0 6002_fovea3.json load 2.24
+07:22:30 nfl2 6002_m4 exit 0 load 2.25 "seconds_make": 16.0, "seconds_process": 16.56 "peak_memory_mb": 592.1
+nfl 6002_m4 nasal: 17.3 s
+nfl 6002_m4 strands: 3.1 s
+07:22:51 exit 0 6002_m4.json load 2.18
+6002_m4 {'field proper': 13.03, 'ring 0.5 to 1.4 mm': 5.3, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 25.83} links {'ring 0.5 to 1.4 mm': 1.12, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 3.25}
+07:22:53 exit 0 now_6002_m4.json load 2.16
+a_in_b pieces 150493 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 150493 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:22:54 exit 0 6002_fovea3_in_m4_saved.json load 2.16
+a_in_b pieces 89890 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 89890 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:22:55 exit 0 6002_fovea3_in_m4_field.json load 2.16
+6002_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.9 s
+07:22:57 exit 0 6002_m4.json load 2.16
+6002_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 5 mm 0.512 by bed {'deep': 0.512} | examples [[-1.867, 0.6399, 3, 177.5], [-1.7597, 0.6407, 3, 164.0], [-1.7672, 0.6824, 3, 114.0]] | one-sided parts 0
+6002_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 4 mm 0.335 by bed {'deep': 0.335} | examples [[-1.7597, 0.6407, 3, 164.0], [-1.7672, 0.6824, 3, 114.0], [-1.7024, 0.6907, 3, 35.4]] | one-sided parts 0
+07:22:59 exit 0 6002_m4.json load 2.15
+6002_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 38 pcs 0.3838 mm {'deep': 0.3838} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 297 pcs {'nerve fibre bed': 0.0705, 'superficial': 2.9289, 'between beds': 0.1087} | 5.4 s
+07:23:05 exit 0 6002_m4.json load 2.22
+07:23:05 Q5 eye 6002 window done; folder 279 MB
+6003_fovea3 {'field proper': 6.19, 'ring 0.5 to 1.4 mm': 4.72, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 1.1, 'ring 0.50 to 0.75 mm': 0.0}
+07:23:06 exit 0 now_6003_fovea3.json load 2.22
+6003_fovea3 ends/mm2 45.6 | ends 3-6 um from a wall in the layer 0.122 (all points 0.011); nearer than 8 um 0.249 (0.026); any drawn 3-6 um 0.124 (0.026) | nearest to the fovea 0.779 mm
+07:23:07 exit 0 now_6003_fovea3.json load 2.22
+6003_fovea3 the nerve fibre bed 5556 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (4, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (64, 0), 'a link': (25, 5)}
+6003_fovea3 links 3399 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (13, 1), 'the nerve fibre bed': (4, 0)} | within 10 to 20 um too: {'the superficial bed': (35, 4), 'the nerve fibre bed': (21, 5)}
+07:23:08 exit 0 6003_fovea3.json load 2.28
+07:23:24 nfl2 6003_m4 exit 0 load 2.22 "seconds_make": 15.25, "seconds_process": 15.84 "peak_memory_mb": 577.2
+nfl 6003_m4 nasal: 16.8 s
+nfl 6003_m4 strands: 3.1 s
+07:23:45 exit 0 6003_m4.json load 2.23
+6003_m4 {'field proper': 12.46, 'ring 0.5 to 1.4 mm': 4.72, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 23.77} links {'ring 0.5 to 1.4 mm': 1.1, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 2.52}
+07:23:46 exit 0 now_6003_m4.json load 2.23
+a_in_b pieces 146460 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 146460 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:23:47 exit 0 6003_fovea3_in_m4_saved.json load 2.23
+a_in_b pieces 86742 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 86742 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:23:49 exit 0 6003_fovea3_in_m4_field.json load 2.21
+6003_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.0 s
+07:23:51 exit 0 6003_m4.json load 2.21
+6003_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.177 by bed {'superficial': 0.177} | examples [[2.0993, 2.3617, 1, 177.4]] | one-sided parts 0
+6003_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+07:23:53 exit 0 6003_m4.json load 2.27
+6003_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 5 pcs 0.062 mm {'superficial': 0.062} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 681 pcs {'nerve fibre bed': 0.6973, 'superficial': 5.733, 'between beds': 0.7499} | 4.5 s
+07:23:58 exit 0 6003_m4.json load 2.25
+07:23:58 Q5 eye 6003 window done; folder 280 MB
+6004_fovea3 {'field proper': 4.33, 'ring 0.5 to 1.4 mm': 2.88, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.66, 'ring 0.50 to 0.75 mm': 0.0}
+07:23:59 exit 0 now_6004_fovea3.json load 2.25
+6004_fovea3 ends/mm2 29.6 | ends 3-6 um from a wall in the layer 0.162 (all points 0.012); nearer than 8 um 0.286 (0.024); any drawn 3-6 um 0.180 (0.034) | nearest to the fovea 0.813 mm
+07:24:00 exit 0 now_6004_fovea3.json load 2.25
+6004_fovea3 the nerve fibre bed 3877 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (0, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (29, 0), 'a link': (15, 2)}
+6004_fovea3 links 2323 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (6, 0), 'the nerve fibre bed': (0, 0)} | within 10 to 20 um too: {'the superficial bed': (17, 2), 'the nerve fibre bed': (14, 2)}
+07:24:01 exit 0 6004_fovea3.json load 2.25
+07:24:17 nfl2 6004_m4 exit 0 load 2.42 "seconds_make": 15.14, "seconds_process": 15.7 "peak_memory_mb": 537.6
+nfl 6004_m4 nasal: 17.4 s
+nfl 6004_m4 strands: 3.2 s
+07:24:40 exit 0 6004_m4.json load 2.33
+6004_m4 {'field proper': 8.92, 'ring 0.5 to 1.4 mm': 2.88, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 14.57} links {'ring 0.5 to 1.4 mm': 0.66, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 2.51}
+07:24:43 exit 0 now_6004_m4.json load 2.31
+a_in_b pieces 137783 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 137783 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:24:46 exit 0 6004_fovea3_in_m4_saved.json load 2.31
+a_in_b pieces 83646 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 83646 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:24:48 exit 0 6004_fovea3_in_m4_field.json load 2.28
+6004_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.1 s
+07:24:50 exit 0 6004_m4.json load 2.28
+6004_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+6004_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+07:24:53 exit 0 6004_m4.json load 2.34
+6004_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 645 pcs {'nerve fibre bed': 0.1418, 'superficial': 6.5828, 'between beds': 0.2217} | 5.1 s
+07:24:59 exit 0 6004_m4.json load 2.31
+07:24:59 Q5 eye 6004 window done; folder 283 MB
+6005_fovea3 {'field proper': 6.48, 'ring 0.5 to 1.4 mm': 4.93, 'ring 0.50 to 0.75 mm': 0.1} links {'ring 0.5 to 1.4 mm': 1.36, 'ring 0.50 to 0.75 mm': 0.08}
+07:25:00 exit 0 now_6005_fovea3.json load 2.31
+6005_fovea3 ends/mm2 52.8 | ends 3-6 um from a wall in the layer 0.128 (all points 0.010); nearer than 8 um 0.261 (0.022); any drawn 3-6 um 0.139 (0.028) | nearest to the fovea 0.676 mm
+07:25:01 exit 0 now_6005_fovea3.json load 2.31
+6005_fovea3 the nerve fibre bed 5851 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (3, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (95, 0), 'a link': (30, 6)}
+6005_fovea3 links 3988 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (12, 0), 'a vessel between beds that is no link': (0, 0), 'the nerve fibre bed': (3, 0)} | within 10 to 20 um too: {'the superficial bed': (35, 5), 'a vessel between beds that is no link': (1, 1), 'the nerve fibre bed': (27, 6)}
+07:25:02 exit 0 6005_fovea3.json load 2.31
+07:25:20 nfl2 6005_m4 exit 0 load 2.28 "seconds_make": 16.85, "seconds_process": 17.36 "peak_memory_mb": 567.5
+nfl 6005_m4 nasal: 16.0 s
+nfl 6005_m4 strands: 2.7 s
+07:25:39 exit 0 6005_m4.json load 2.56
+6005_m4 {'field proper': 11.71, 'ring 0.5 to 1.4 mm': 4.93, 'ring 0.50 to 0.75 mm': 0.1, 'window 1 x 1 mm at (2, 0)': 21.87} links {'ring 0.5 to 1.4 mm': 1.36, 'ring 0.50 to 0.75 mm': 0.08, 'window 1 x 1 mm at (2, 0)': 3.19}
+07:25:40 exit 0 now_6005_m4.json load 2.56
+a_in_b pieces 142620 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 142620 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:25:42 exit 0 6005_fovea3_in_m4_saved.json load 2.56
+a_in_b pieces 86514 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 86514 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:25:43 exit 0 6005_fovea3_in_m4_field.json load 2.60
+6005_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.9 s
+07:25:44 exit 0 6005_m4.json load 2.60
+6005_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.246 by bed {'deep': 0.246} | examples [[2.8769, 1.3502, 3, 131.1], [2.8681, 1.4268, 3, 114.9]] | one-sided parts 0
+6005_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+07:25:47 exit 0 6005_m4.json load 2.60
+6005_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 362 pcs {'nerve fibre bed': 0.0501, 'superficial': 3.7378, 'between beds': 0.0993} | 5.2 s
+07:25:53 exit 0 6005_m4.json load 2.63
+07:25:53 Q5 eye 6005 window done; folder 283 MB
+6006_fovea3 {'field proper': 6.81, 'ring 0.5 to 1.4 mm': 5.23, 'ring 0.50 to 0.75 mm': 0.06} links {'ring 0.5 to 1.4 mm': 1.3, 'ring 0.50 to 0.75 mm': 0.16}
+07:25:54 exit 0 now_6006_fovea3.json load 2.66
+6006_fovea3 ends/mm2 46.0 | ends 3-6 um from a wall in the layer 0.135 (all points 0.010); nearer than 8 um 0.256 (0.019); any drawn 3-6 um 0.162 (0.032) | nearest to the fovea 0.731 mm
+07:25:55 exit 0 now_6006_fovea3.json load 2.66
+6006_fovea3 the nerve fibre bed 6151 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (5, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (83, 0), 'a link': (35, 6)}
+6006_fovea3 links 3751 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (10, 3), 'the nerve fibre bed': (5, 0)} | within 10 to 20 um too: {'the superficial bed': (37, 5), 'the nerve fibre bed': (32, 6)}
+07:25:55 exit 0 6006_fovea3.json load 2.66
+07:26:11 nfl2 6006_m4 exit 0 load 2.81 "seconds_make": 14.97, "seconds_process": 15.62 "peak_memory_mb": 552.2
+nfl 6006_m4 nasal: 17.9 s
+nfl 6006_m4 strands: 2.6 s
+07:26:35 exit 0 6006_m4.json load 3.30
+6006_m4 {'field proper': 11.1, 'ring 0.5 to 1.4 mm': 5.23, 'ring 0.50 to 0.75 mm': 0.06, 'window 1 x 1 mm at (2, 0)': 15.01} links {'ring 0.5 to 1.4 mm': 1.3, 'ring 0.50 to 0.75 mm': 0.16, 'window 1 x 1 mm at (2, 0)': 2.82}
+07:26:37 exit 0 now_6006_m4.json load 3.30
+a_in_b pieces 137205 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 137205 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:26:41 exit 0 6006_fovea3_in_m4_saved.json load 3.36
+a_in_b pieces 84345 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 84345 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:26:44 exit 0 6006_fovea3_in_m4_field.json load 3.49
+6006_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.1 s
+07:26:46 exit 0 6006_m4.json load 3.49
+6006_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+6006_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+07:26:48 exit 0 6006_m4.json load 3.53
+6006_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 544 pcs {'nerve fibre bed': 0.4192, 'superficial': 4.7299, 'between beds': 0.5018} | 5.0 s
+07:26:54 exit 0 6006_m4.json load 3.57
+07:26:54 Q5 eye 6006 window done; folder 283 MB
+6007_fovea3 {'field proper': 6.43, 'ring 0.5 to 1.4 mm': 5.45, 'ring 0.50 to 0.75 mm': 0.31} links {'ring 0.5 to 1.4 mm': 1.33, 'ring 0.50 to 0.75 mm': 0.17}
+07:26:55 exit 0 now_6007_fovea3.json load 3.57
+6007_fovea3 ends/mm2 43.9 | ends 3-6 um from a wall in the layer 0.139 (all points 0.012); nearer than 8 um 0.258 (0.022); any drawn 3-6 um 0.147 (0.031) | nearest to the fovea 0.646 mm
+07:26:56 exit 0 now_6007_fovea3.json load 3.57
+6007_fovea3 the nerve fibre bed 5787 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (0, 0), 'a link': (1, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (54, 0), 'a link': (22, 9)}
+6007_fovea3 links 3801 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (24, 1), 'the nerve fibre bed': (1, 0)} | within 10 to 20 um too: {'the superficial bed': (52, 11), 'the nerve fibre bed': (21, 9)}
+07:26:57 exit 0 6007_fovea3.json load 3.57
+07:27:11 nfl2 6007_m4 exit 0 load 3.73 "seconds_make": 13.93, "seconds_process": 14.58 "peak_memory_mb": 550.2
+nfl 6007_m4 nasal: 15.1 s
+nfl 6007_m4 strands: 2.7 s
+07:27:30 exit 0 6007_m4.json load 3.86
+6007_m4 {'field proper': 10.16, 'ring 0.5 to 1.4 mm': 5.45, 'ring 0.50 to 0.75 mm': 0.31, 'window 1 x 1 mm at (2, 0)': 15.89} links {'ring 0.5 to 1.4 mm': 1.33, 'ring 0.50 to 0.75 mm': 0.17, 'window 1 x 1 mm at (2, 0)': 2.87}
+07:27:32 exit 0 now_6007_m4.json load 3.86
+a_in_b pieces 139901 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 139901 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:27:34 exit 0 6007_fovea3_in_m4_saved.json load 3.87
+a_in_b pieces 87311 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 87311 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:27:36 exit 0 6007_fovea3_in_m4_field.json load 3.87
+6007_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.8 s
+07:27:39 exit 0 6007_m4.json load 3.88
+6007_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.247 by bed {'superficial': 0.247} | examples [[-1.8618, -2.3154, 1, 242.6], [-1.8494, -2.3546, 1, 4.5]] | one-sided parts 0
+6007_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+07:27:41 exit 0 6007_m4.json load 3.88
+6007_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 9 pcs 0.0852 mm {'superficial': 0.0852} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 178 pcs {'superficial': 1.8441, 'between beds': 0.0432} | 4.5 s
+07:27:46 exit 0 6007_m4.json load 3.89
+07:27:46 Q5 eye 6007 window done; folder 284 MB
+6008_fovea3 {'field proper': 4.09, 'ring 0.5 to 1.4 mm': 2.46, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.77, 'ring 0.50 to 0.75 mm': 0.0}
+07:27:47 exit 0 now_6008_fovea3.json load 3.89
+6008_fovea3 ends/mm2 33.1 | ends 3-6 um from a wall in the layer 0.148 (all points 0.012); nearer than 8 um 0.268 (0.024); any drawn 3-6 um 0.144 (0.024) | nearest to the fovea 0.837 mm
+07:27:48 exit 0 now_6008_fovea3.json load 3.89
+6008_fovea3 the nerve fibre bed 3686 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the nerve fibre bed': (1, 0), 'a link': (0, 0)} | within 10 to 20 um too: {'the nerve fibre bed': (28, 1), 'a link': (15, 2)}
+6008_fovea3 links 2691 pieces | pieces that overlap / run through, beyond 20 um of a shared junction: {'the superficial bed': (9, 1), 'the nerve fibre bed': (0, 0)} | within 10 to 20 um too: {'the superficial bed': (30, 2), 'the nerve fibre bed': (15, 2)}
+07:27:49 exit 0 6008_fovea3.json load 3.90
+07:28:06 nfl2 6008_m4 exit 0 load 3.92 "seconds_make": 16.05, "seconds_process": 16.59 "peak_memory_mb": 547.4
+nfl 6008_m4 nasal: 16.1 s
+nfl 6008_m4 strands: 2.8 s
+07:28:26 exit 0 6008_m4.json load 4.09
+6008_m4 {'field proper': 8.95, 'ring 0.5 to 1.4 mm': 2.46, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 18.76} links {'ring 0.5 to 1.4 mm': 0.77, 'ring 0.50 to 0.75 mm': 0.0, 'window 1 x 1 mm at (2, 0)': 2.6}
+07:28:27 exit 0 now_6008_m4.json load 4.09
+a_in_b pieces 143786 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 143786 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:28:29 exit 0 6008_fovea3_in_m4_saved.json load 4.08
+a_in_b pieces 86685 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 86685 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:28:30 exit 0 6008_fovea3_in_m4_field.json load 4.08
+6008_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.0 s
+07:28:32 exit 0 6008_m4.json load 4.08
+6008_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+6008_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+07:28:34 exit 0 6008_m4.json load 4.07
+6008_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 378 pcs {'superficial': 4.0147} | 6.5 s
+07:28:42 exit 0 6008_m4.json load 4.15
+07:28:42 Q5 eye 6008 window done; folder 284 MB
+nfl 6001_fovea3 basic: 0.8 s
+nfl 6001_fovea3 strands: 2.0 s
+nfl 6001_fovea3 wiring: 1.9 s
+07:28:47 exit 0 6001_fovea3.json load 4.13
+07:28:47 Q5 eye 6001 3 mm rows done
+nfl 6002_fovea3 basic: 0.5 s
+nfl 6002_fovea3 strands: 1.6 s
+nfl 6002_fovea3 wiring: 1.7 s
+07:28:52 exit 0 6002_fovea3.json load 4.12
+07:28:52 Q5 eye 6002 3 mm rows done
+nfl 6003_fovea3 basic: 0.6 s
+nfl 6003_fovea3 strands: 1.5 s
+nfl 6003_fovea3 wiring: 1.5 s
+07:28:57 exit 0 6003_fovea3.json load 4.11
+07:28:57 Q5 eye 6003 3 mm rows done
+nfl 6004_fovea3 basic: 0.5 s
+nfl 6004_fovea3 strands: 1.5 s
+nfl 6004_fovea3 wiring: 1.5 s
+07:29:01 exit 0 6004_fovea3.json load 4.10
+07:29:01 Q5 eye 6004 3 mm rows done
+nfl 6005_fovea3 basic: 0.6 s
+nfl 6005_fovea3 strands: 2.1 s
+nfl 6005_fovea3 wiring: 1.8 s
+07:29:06 exit 0 6005_fovea3.json load 4.10
+07:29:06 Q5 eye 6005 3 mm rows done
+nfl 6006_fovea3 basic: 0.5 s
+nfl 6006_fovea3 strands: 1.7 s
+nfl 6006_fovea3 wiring: 1.8 s
+07:29:11 exit 0 6006_fovea3.json load 4.09
+07:29:11 Q5 eye 6006 3 mm rows done
+nfl 6007_fovea3 basic: 0.5 s
+nfl 6007_fovea3 strands: 1.7 s
+nfl 6007_fovea3 wiring: 1.6 s
+07:29:16 exit 0 6007_fovea3.json load 4.16
+07:29:16 Q5 eye 6007 3 mm rows done
+nfl 6008_fovea3 basic: 0.7 s
+nfl 6008_fovea3 strands: 1.7 s
+nfl 6008_fovea3 wiring: 1.7 s
+07:29:21 exit 0 6008_fovea3.json load 4.07
+07:29:21 Q5 eye 6008 3 mm rows done
+6001 ring A 7.55 B 7.55 window 26.13 thickness ring 23.6 um dT 2.8e-14 dL 2e-14
+6002 ring A 5.35 B 5.35 window 25.68 thickness ring 20.7 um dT 2.8e-14 dL 2e-14
+6003 ring A 4.35 B 4.35 window 22.41 thickness ring 20.2 um dT 2.8e-14 dL 2.3e-14
+6004 ring A 2.79 B 2.79 window 15.32 thickness ring 18.6 um dT 2.1e-14 dL 1.8e-14
+6005 ring A 6.15 B 6.15 window 21.65 thickness ring 23.2 um dT 2.8e-14 dL 1.3e-14
+6006 ring A 5.33 B 5.33 window 18.53 thickness ring 23.3 um dT 2.8e-14 dL 1.4e-14
+6007 ring A 5.16 B 5.16 window 17.06 thickness ring 23.2 um dT 2.8e-14 dL 1.4e-14
+6008 ring A 2.64 B 2.64 window 18.05 thickness ring 17.9 um dT 2.1e-14 dL 1.8e-14
+07:29:24 exit 0 expect_8.json load 3.98
+07:29:24 Q5 done

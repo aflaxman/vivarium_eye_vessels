@@ -1,0 +1,12 @@
+
+==== started 2026-12-04 16:04:35 UTC, load average 6.44 ====
+2026-12-04 16:05:01 U_s0: sha ok True; reading 1 at 0.1: 0.8663 (largest difference to its record 0); reading 2 at 0.4: 0.8712
+2026-12-04 16:05:27 U_s1: sha ok True; reading 1 at 0.1: 0.8664 (largest difference to its record 0); reading 2 at 0.3: 0.8680
+2026-12-04 16:05:50 U_s2: sha ok True; reading 1 at 0.15: 0.8697 (largest difference to its record 0); reading 2 at 0.45: 0.8713
+2026-12-04 16:06:13 null_s0: sha ok True; reading 1 at 0.2: 0.8714 (largest difference to its record 0); reading 2 at 0.5: 0.8730
+2026-12-04 16:06:36 null_s1: sha ok True; reading 1 at 0.2: 0.8715 (largest difference to its record 0); reading 2 at 0.5: 0.8739
+2026-12-04 16:06:54 null_s2: sha ok True; reading 1 at 0.25: 0.8719 (largest difference to its record 0); reading 2 at 0.5: 0.8739
+2026-12-04 16:07:12 earlier_s0: sha ok True; reading 1 at 0.5: 0.8737 (largest difference to its record 0); reading 2 at 0.5: 0.8737
+2026-12-04 16:07:33 earlier_s1: sha ok True; reading 1 at 0.5: 0.8764 (largest difference to its record 0); reading 2 at 0.5: 0.8764
+2026-12-04 16:07:33 written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/verify/work/zero_probe.json
+==== ended 2026-12-04 16:07:35 UTC, exit 0 ====

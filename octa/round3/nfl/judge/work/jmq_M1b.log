@@ -1,0 +1,6 @@
+eye6001_3mm_fovea {'field proper': 10.1, 'ring 0.5 to 1.4 mm': 7.59, 'ring 0.50 to 0.75 mm': 0.17} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:50:32 exit 0 before_6001_fovea3.json load 4.36
+6001_fovea3 {'field proper': 9.32, 'ring 0.5 to 1.4 mm': 7.7, 'ring 0.50 to 0.75 mm': 0.06} links {'ring 0.5 to 1.4 mm': 1.51, 'ring 0.50 to 0.75 mm': 0.07}
+00:53:11 exit 0 now_6001_fovea3.json load 3.41
+eye6002_3mm_fovea {'field proper': 8.2, 'ring 0.5 to 1.4 mm': 5.54, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.0, 'ring 0.50 to 0.75 mm': 0.0}
+00:55:53 exit 0 before_6002_fovea3.json load 3.04

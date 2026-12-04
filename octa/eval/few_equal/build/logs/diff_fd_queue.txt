@@ -1,0 +1,216 @@
+1c1
+< """The queue of the SECOND few-label experiment: resumable, ONE job at a time. It loads no PyTorch itself.
+---
+> """The queue of the THIRD few-label experiment: resumable, ONE job at a time. It loads no PyTorch itself.
+3,4c3,14
+< A copy of eval/few_dev/code/fd_queue.py, changed for the plan of this experiment (a job has a variant; the blocks are
+< the plan's; the blind timing of the first test is left out). The changes are listed in ../log.md and logs/diff_fd_queue.txt.
+---
+> A copy of eval/few_rate/build/code/fd_queue.py, changed for this experiment (the changes are listed in ../log.md and
+> logs/diff_fd_queue.txt):
+>   - the jobs: first the planted tests that load PyTorch (fe_tests_torch.py, one process, no training), then the three
+>     planted cells of the plan, then their comparison with the first test's records (fe_tests.py reproduce, no
+>     PyTorch), then the blocks of the plan. A block of readings before any label is ONE job (kind zero);
+>   - TURNS: after every job of this queue that had PyTorch loaded, the next turn is another queue's, if there is one
+>     (a process whose command line names another queue script): this queue waits up to TURN_WAIT_S seconds for the
+>     other one to start its job, and then waits, as always, until no other process has PyTorch loaded;
+>   - the BUDGET of the addendum: before the first job of a block the queue adds the planned seconds of the block's
+>     jobs to the wall seconds of every job it has run so far (logs/queue_jobs.jsonl, all calls); if the sum is over
+>     the plan's budget_minutes the queue ends there, and that block and the blocks after it are not run. A block that
+>     has a record already is finished without asking.
+10,16c20,23
+< A job is ONE process (fd_run_one.py): one training on k real images with the steps and the rate of its variant, its
+< scoring on the validation part and its record in runs/. The jobs and their order are those of the plan block of
+< addendum.md (fd_plan.jobs): the three planted cells, then block by block, draw by draw, the cells of one draw
+< together. The queue REFUSES TO START without the addendum, when runs/ holds a record that another addendum made, and
+< when the planted tests (fr_tests.py, all sections) do not hold on the code as it is now: a guard is worth what its
+< test is worth, so a file that was changed after the tests ran means the tests are run again first (--untested
+< starts it all the same and says so in the log).
+---
+> A job is ONE process (fd_run_one.py): one training on k real images at the rate of its variant, its scoring on the
+> validation part and its record in runs/. The queue REFUSES TO START without the addendum, when runs/ holds a record
+> that another addendum made, and when the planted tests without PyTorch (fe_tests.py guards plan) do not hold on the
+> code as it is now; it ENDS when its own planted tests (with PyTorch; the three planted cells) do not hold.
+35c42,43
+< After the last job of a block the tables are written again (fr_tables.py: results.md and results.json).
+---
+> After the last job of a block the tables are written again (fe_tables.py: results.md and results.json), if that file
+> is there.
+61c69,72
+< TABLES = fd_paths.HERE / "fr_tables.py"
+---
+> TABLES = fd_paths.HERE / "fe_tables.py"
+> TESTS_TORCH = fd_paths.HERE / "fe_tests_torch.py"
+> TESTS = fd_paths.HERE / "fe_tests.py"
+> TURN_WAIT_S = 30.0  # how long this queue waits, after a job of its own, for another queue to start its job
+80a92,97
+>     if job["kind"] == "tests":
+>         return [*NICE_JOB, str(fd_paths.PY), "-I", "-B", str(TESTS_TORCH)]
+>     if job["kind"] == "compare":
+>         return [*NICE_OTHER, str(fd_paths.PY), "-I", "-B", str(TESTS), "reproduce"]
+>     if job["kind"] == "zero":
+>         return [*NICE_JOB, str(fd_paths.PY), "-I", "-B", str(child), "zero", "--test", job["test"], "--init", job["init"]]
+84a102,155
+> def other_queues() -> list[tuple[int, str]]:
+>     """(pid, command) of every other process on the machine whose command line names a queue script of another stage."""
+>     found = []
+>     for p in Path("/proc").iterdir():
+>         if not p.name.isdigit() or int(p.name) == os.getpid():
+>             continue
+>         try:
+>             cmd = (p / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
+>         except OSError:
+>             continue
+>         if "queue.py" in cmd and "python" in cmd and str(fd_paths.HERE) not in cmd:
+>             found.append((int(p.name), cmd[-110:]))
+>     return sorted(found)
+> 
+> 
+> def give_turn() -> float:
+>     """After a job of this queue the next turn is another queue's, if one is there: wait until it has started its job
+>     (another process has PyTorch loaded), at most TURN_WAIT_S seconds. Returns the seconds waited."""
+>     if not other_queues():
+>         return 0.0
+>     t0 = time.time()
+>     while time.time() - t0 < TURN_WAIT_S:
+>         if fd_machine.other_torch_processes(ignore_children_of=os.getpid()):
+>             return time.time() - t0
+>         time.sleep(1.0)
+>     say(f"another queue is on the machine ({other_queues()}) but started no job within {TURN_WAIT_S:.0f} s of the end of mine; this queue goes on")
+>     return time.time() - t0
+> 
+> 
+> def has_records(job: dict) -> bool:
+>     """A job is done when every record it makes is there (a block of readings makes several)."""
+>     if job["kind"] == "tests":
+>         return planted_tests(sections=("refusals", "weights"))[0]
+>     if job["kind"] == "compare":
+>         return planted_tests(sections=("reproduce",))[0]
+>     return all((fd_paths.RUNS / f"{name}.json").exists() for name in job["records"])
+> 
+> 
+> def spent_seconds() -> float:
+>     """The wall seconds of every job this queue has run so far, over all its calls (the tables and the comparison, which load no PyTorch, are left out)."""
+>     path = fd_paths.LOGS / "queue_jobs.jsonl"
+>     total = 0.0
+>     if path.exists():
+>         for line in path.read_text().splitlines():
+>             row = json.loads(line)
+>             if row.get("kind") not in ("tables", "compare"):
+>                 total += float(row.get("wall_s", 0.0))
+>     return total
+> 
+> 
+> def planned_seconds(plan: dict, jobs: list[dict]) -> float:
+>     return float(sum(plan["planned_seconds"][str(j["k"])] for j in jobs))
+> 
+> 
+152c223,224
+< TEST_SECTIONS = ("guards", "copies", "tables", "refusals", "plan", "reproduce")
+---
+> TEST_SECTIONS = ("guards", "plan", "refusals", "weights", "reproduce")
+> SECTIONS_BEFORE = ("guards", "plan")  # without PyTorch: run by hand before the queue; the queue refuses to start without them
+155,156c227,228
+< def planted_tests(path: Path | None = None) -> tuple[bool, str]:
+<     """Do all sections of the planted tests hold on the code as it is now? (tests_out/results.json of the real folder)"""
+---
+> def planted_tests(path: Path | None = None, sections: tuple[str, ...] = TEST_SECTIONS) -> tuple[bool, str]:
+>     """Do these sections of the planted tests hold on the code AND the addendum as they are now? (tests_out/results.json of the real folder)"""
+159,161c231,233
+<         return False, f"the planted tests have no results ({path}): run code/fr_tests.py, then code/fr_tests.py plan reproduce"
+<     sections = json.loads(path.read_text()).get("sections", {})
+<     missing = [s for s in TEST_SECTIONS if s not in sections]
+---
+>         return False, f"the planted tests have no results ({path}): run code/fe_tests.py guards plan"
+>     done = json.loads(path.read_text()).get("sections", {})
+>     missing = [s for s in sections if s not in done]
+164c236
+<     failed = [f"{s}: {c['test'][:60]}" for s in TEST_SECTIONS for c in sections[s]["checks"] if not c["holds"]]
+---
+>     failed = [f"{s}: {c['test'][:60]}" for s in sections for c in done[s]["checks"] if not c["holds"]]
+168c240
+<     stale = [s for s in TEST_SECTIONS if sections[s].get("code_sha256") != now]
+---
+>     stale = [s for s in sections if done[s].get("code_sha256") != now]
+171,172c243,248
+<     n = sum(len(sections[s]["checks"]) for s in TEST_SECTIONS)
+<     return True, f"the planted tests hold on this code: {n} of {n} checks in {len(TEST_SECTIONS)} sections (last ended {max(sections[s]['ended_utc'] for s in TEST_SECTIONS)} UTC)"
+---
+>     sha = fd_plan.sha256_of(fd_paths.ADDENDUM) if fd_paths.ADDENDUM.exists() else None
+>     other = [s for s in sections if done[s].get("addendum_sha256") != sha]
+>     if other:
+>         return False, f"these sections of the planted tests ran under another addendum than the one that lies there now: {other}; run them again"
+>     n = sum(len(done[s]["checks"]) for s in sections)
+>     return True, f"the planted tests hold on this code and addendum: {n} of {n} checks in the sections {list(sections)} (last ended {max(done[s]['ended_utc'] for s in sections)} UTC)"
+205c281
+<         ap.error("--child is for the tests of the queue, which run in a root of their own (FEW_RATE_ROOT)")
+---
+>         ap.error("--child is for the tests of the queue, which run in a root of their own (FEW_EQUAL_ROOT)")
+220c296,301
+<     pending = [j for j in todo if not (fd_paths.RUNS / f"{j['name']}.json").exists()]
+---
+>     if fd_paths.STRICT and args.only_test is None:  # the queue's own planted tests: before the planted cells, and after them
+>         n_planted = sum(j["block"] == "planted" for j in todo)
+>         extra = {"variant": "tests", "test": "-", "k": None, "draw": None, "init": "-", "name": None, "records": []}
+>         todo = ([{**extra, "kind": "tests", "id": "planted_tests_with_pytorch", "block": "planted tests"}] + todo[:n_planted]
+>                 + [{**extra, "kind": "compare", "id": "planted_cells_against_the_first_test", "block": "planted"}] + todo[n_planted:])
+>     pending = [j for j in todo if not has_records(j)]
+223c304
+<             print(f"{n:3d} {'to run' if j in pending else 'done  '} {j['block']:28s} {j['id']}")
+---
+>             print(f"{n:3d} {'to run' if j in pending else 'done  '} {j['block']:44s} {j['id']}")
+224a306,307
+>         print(f"planned seconds of the jobs to run: {planned_seconds(plan, [j for j in pending if j['kind'] in ('few', 'zero')]):.0f}; spent so far {spent_seconds():.0f} s; "
+>               f"budget {plan['budget_minutes']} min")
+228c311
+<         tested, tests_note = planted_tests()
+---
+>         tested, tests_note = planted_tests(sections=SECTIONS_BEFORE)
+287c370
+<         if job["name"] and (fd_paths.RUNS / f"{job['name']}.json").exists():
+---
+>         if has_records(job):
+291,294c374,386
+<         free, waited = fd_machine.wait_until_free(job["id"], say=say, ignore_children_of=os.getpid(), stop_file=stop_file, pause_file=pause_file)
+<         waited_total += waited
+<         if not free:
+<             continue  # the STOP file appeared while waiting: the top of the loop ends the queue
+---
+>         block_jobs = [j for j in todo if j["block"] == job["block"] and j["kind"] in ("few", "zero")]
+>         if job["kind"] in ("few", "zero") and job["block"] != "planted" and not any(has_records(j) for j in block_jobs):  # the first job of a block that has not begun
+>             spent, cost = spent_seconds(), planned_seconds(plan, block_jobs)
+>             if spent + cost > 60.0 * plan["budget_minutes"]:
+>                 ended_why = (f"THE BUDGET: {spent / 60.0:.1f} min of jobs so far, the block '{job['block']}' is planned at {cost / 60.0:.1f} min, the budget is "
+>                              f"{plan['budget_minutes']} min; this block and those after it are not run")
+>                 break
+>             say(f"block  '{job['block']}': {len(block_jobs)} jobs planned at {cost / 60.0:.1f} min; {spent / 60.0:.1f} min of jobs so far; budget {plan['budget_minutes']} min")
+>         if job["kind"] != "compare":  # the comparison loads no PyTorch and waits for nobody
+>             free, waited = fd_machine.wait_until_free(job["id"], say=say, ignore_children_of=os.getpid(), stop_file=stop_file, pause_file=pause_file)
+>             waited_total += waited
+>             if not free:
+>                 continue  # the STOP file appeared while waiting: the top of the loop ends the queue
+297c389
+<         got = run(command(job, args.child), fd_paths.LOGS / "jobs" / f"{job['id']}.log", env)
+---
+>         got = run(command(job, args.child), fd_paths.LOGS / "jobs" / f"{job['id']}.log", env, guard=job["kind"] != "compare")
+314c406
+<         written = job["name"] is None or (fd_paths.RUNS / f"{job['name']}.json").exists()
+---
+>         written = has_records(job)
+318c410
+<             f"peak load seen {got['peak_load_seen']:.2f}, exit {got['exit']}" + ("" if job["name"] is None else f", record {'written' if written else 'MISSING'}")
+---
+>             f"peak load seen {got['peak_load_seen']:.2f}, exit {got['exit']}, {'records written' if written else 'RECORD OR RESULT MISSING'}"
+321a414,421
+>         if job["kind"] in ("tests", "compare") and not ok:
+>             failed.append(job["id"])
+>             ended_why = f"THE PLANTED TESTS DO NOT HOLD ({job['id']}; see logs/jobs/ and tests_out/results.json): nothing more is run"
+>             break
+>         if job["kind"] != "compare":
+>             turn = give_turn()
+>             if turn:
+>                 say(f"turn   another queue started its job {turn:.0f} s after the end of mine")
+333c433
+<     left = [j["id"] for j in todo if not (fd_paths.RUNS / f"{j['name']}.json").exists()]
+---
+>     left = [j["id"] for j in todo if not has_records(j)]

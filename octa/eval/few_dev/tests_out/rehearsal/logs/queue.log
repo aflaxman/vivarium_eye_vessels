@@ -1,0 +1,36 @@
+2026-12-04 02:26:53 queue started (pid 31110): 14 jobs, 0 have a record, 14 to run; load average 1.98; addendum SHA-256 80d890c5ff539046fa33e98ac226d373ac1075ef2072e37c2c43c1945dc17590
+2026-12-04 02:26:53 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-1295 nice 0
+2026-12-04 02:26:53 start  zero__giarratano__unet__kreitner; load average 1.98
+2026-12-04 02:26:56 done   zero__giarratano__unet__kreitner: wall 3 s, cpu 2 s, peak 276 MB, peak load seen 2.06, exit 0, record written
+2026-12-04 02:26:57 tables written after the block giarratano, zero-shot readings: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/rehearsal/results.md
+2026-12-04 02:26:57 start  giarratano__unet__k1__d0__scratch; load average 2.06
+2026-12-04 02:27:01 done   giarratano__unet__k1__d0__scratch: wall 4 s, cpu 4 s, peak 384 MB, peak load seen 2.06, exit 0, record written
+2026-12-04 02:27:01 start  giarratano__unet__k1__d0__kreitner; load average 2.06
+2026-12-04 02:27:05 done   giarratano__unet__k1__d0__kreitner: wall 4 s, cpu 3 s, peak 390 MB, peak load seen 2.06, exit 0, record written
+2026-12-04 02:27:05 start  giarratano__unet__k1__d1__scratch; load average 2.05
+2026-12-04 02:27:09 done   giarratano__unet__k1__d1__scratch: wall 4 s, cpu 3 s, peak 383 MB, peak load seen 2.05, exit 0, record written
+2026-12-04 02:27:09 start  giarratano__unet__k1__d1__kreitner; load average 2.05
+2026-12-04 02:27:13 done   giarratano__unet__k1__d1__kreitner: wall 4 s, cpu 4 s, peak 384 MB, peak load seen 2.05, exit 0, record written
+2026-12-04 02:27:13 start  giarratano__unet__k1__d2__scratch; load average 2.05
+2026-12-04 02:27:17 done   giarratano__unet__k1__d2__scratch: wall 4 s, cpu 3 s, peak 381 MB, peak load seen 2.05, exit 0, record written
+2026-12-04 02:27:17 start  giarratano__unet__k1__d2__kreitner; load average 2.04
+2026-12-04 02:27:21 done   giarratano__unet__k1__d2__kreitner: wall 4 s, cpu 4 s, peak 382 MB, peak load seen 2.04, exit 0, record written
+2026-12-04 02:27:22 tables written after the block giarratano, k = 1: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/rehearsal/results.md
+2026-12-04 02:27:22 start  zero__rose1_dvc__unet__g1_units_dvc; load average 2.04
+2026-12-04 02:27:25 done   zero__rose1_dvc__unet__g1_units_dvc: wall 3 s, cpu 2 s, peak 327 MB, peak load seen 2.12, exit 0, record written
+2026-12-04 02:27:26 tables written after the block rose1_dvc, zero-shot readings: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/rehearsal/results.md
+2026-12-04 02:27:26 start  rose1_dvc__unet__k5__d0__scratch; load average 2.12
+2026-12-04 02:27:35 done   rose1_dvc__unet__k5__d0__scratch: wall 9 s, cpu 8 s, peak 442 MB, peak load seen 2.12, exit 0, record written
+2026-12-04 02:27:35 start  rose1_dvc__unet__k5__d0__g1_units_dvc; load average 2.10
+2026-12-04 02:27:42 done   rose1_dvc__unet__k5__d0__g1_units_dvc: wall 7 s, cpu 6 s, peak 439 MB, peak load seen 2.10, exit 0, record written
+2026-12-04 02:27:42 start  rose1_dvc__unet__k5__d1__scratch; load average 2.09
+2026-12-04 02:27:50 done   rose1_dvc__unet__k5__d1__scratch: wall 8 s, cpu 7 s, peak 443 MB, peak load seen 2.09, exit 0, record written
+2026-12-04 02:27:50 start  rose1_dvc__unet__k5__d1__g1_units_dvc; load average 2.08
+2026-12-04 02:27:58 done   rose1_dvc__unet__k5__d1__g1_units_dvc: wall 8 s, cpu 7 s, peak 444 MB, peak load seen 2.08, exit 0, record written
+2026-12-04 02:27:58 start  rose1_dvc__unet__k5__d2__scratch; load average 2.07
+2026-12-04 02:28:07 done   rose1_dvc__unet__k5__d2__scratch: wall 9 s, cpu 8 s, peak 445 MB, peak load seen 2.07, exit 0, record written
+2026-12-04 02:28:07 start  rose1_dvc__unet__k5__d2__g1_units_dvc; load average 2.06
+2026-12-04 02:28:14 done   rose1_dvc__unet__k5__d2__g1_units_dvc: wall 7 s, cpu 6 s, peak 442 MB, peak load seen 2.06, exit 0, record written
+2026-12-04 02:28:15 tables written after the block rose1_dvc, k = 5: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/rehearsal/results.md
+2026-12-04 02:28:16 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/rehearsal/results.md
+2026-12-04 02:28:16 queue ended (every job has a record): 14 jobs run in this call in 1.4 min, 0 failed , 0 jobs of the plan without a record; waited 0.0 min for the machine in all

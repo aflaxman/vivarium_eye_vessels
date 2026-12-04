@@ -1,0 +1,6 @@
+g1_units_svc rose1_svc 0 {'network_with_rule': 0.8245, 'network_with_graders': 0.6812, 'rule_with_graders': 0.6593, 'network_with_rule_at_the_rules_amount': 0.8281, 'network_marks': 0.2202, 'rule_marks': 0.1983}
+r2_units_all_svc rose1_svc 0 {'network_with_rule': 0.7703, 'network_with_graders': 0.6734, 'rule_with_graders': 0.6593, 'network_with_rule_at_the_rules_amount': 0.787, 'network_marks': 0.257, 'rule_marks': 0.1983}
+g1_sprouts_svc rose1_svc 0 {'network_with_rule': 0.8184, 'network_with_graders': 0.6743, 'rule_with_graders': 0.6593, 'network_with_rule_at_the_rules_amount': 0.826, 'network_marks': 0.23, 'rule_marks': 0.1983}
+g1_units_svc giarratano 0 {'network_with_rule': 0.9525, 'network_with_graders': 0.8646, 'rule_with_graders': 0.8719, 'network_with_rule_at_the_rules_amount': 0.9696, 'network_marks': 0.4476, 'rule_marks': 0.4494}
+r2_units_all_svc giarratano 0 {'network_with_rule': 0.8788, 'network_with_graders': 0.8555, 'rule_with_graders': 0.8719, 'network_with_rule_at_the_rules_amount': 0.8812, 'network_marks': 0.466, 'rule_marks': 0.4494}
+g1_sprouts_svc giarratano 0 {'network_with_rule': 0.9549, 'network_with_graders': 0.8682, 'rule_with_graders': 0.8719, 'network_with_rule_at_the_rules_amount': 0.9734, 'network_marks': 0.4678, 'rule_marks': 0.4494}

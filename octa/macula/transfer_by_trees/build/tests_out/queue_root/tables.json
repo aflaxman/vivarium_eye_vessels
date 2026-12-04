@@ -1,0 +1,634 @@
+{
+ "addendum_sha256": "ec1684ddc4cb1eff0ccfc37ffe8019b8371f98e7067b0e57368ed2da4508602c",
+ "written_utc": "2026-12-04 09:43:22",
+ "records": 18,
+ "reference_records": 0,
+ "jobs_of_the_plan": 18,
+ "tests": {
+  "octa500_3m": {
+   "title": "OCTA-500 3 mm, large vessels (Dice, 10 validation eyes 10441 to 10450)",
+   "score": "Dice",
+   "floor": 0.01,
+   "set": "g1lumen_units_inner",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1lumen_units_inner",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8,
+       "1": 0.81,
+       "2": 0.79
+      },
+      "mean": 0.8000000000000002,
+      "sd": 0.010000000000000009,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8,
+       "1": 0.81,
+       "2": 0.79
+      },
+      "mean": 0.8000000000000002,
+      "sd": 0.010000000000000009,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.4,
+       "2": 0.4
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "label_fraction_real": 0.1,
+     "label_fraction_of_the_set": 0.1,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 0.3,
+      "1": 0.3,
+      "2": 0.3
+     }
+    },
+    "S": {
+     "tag": "tbt_S_g1lumen_units_inner",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.82,
+       "1": 0.84,
+       "2": 0.815
+      },
+      "mean": 0.8249999999999998,
+      "sd": 0.013228756555322964,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.82,
+       "1": 0.84,
+       "2": 0.815
+      },
+      "mean": 0.8249999999999998,
+      "sd": 0.013228756555322964,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.4,
+       "2": 0.4
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "label_fraction_real": 0.1,
+     "label_fraction_of_the_set": 0.1,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 0.3,
+      "1": 0.3,
+      "2": 0.3
+     }
+    },
+    "Bs": {
+     "tag": "tbt_Bs_g1lumen_units_inner",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.82,
+       "1": 0.84,
+       "2": 0.815
+      },
+      "mean": 0.8249999999999998,
+      "sd": 0.013228756555322964,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.799,
+       "1": 0.84,
+       "2": 0.81
+      },
+      "mean": 0.8163333333333332,
+      "sd": 0.021221058723195962,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.4,
+       "2": 0.4
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "label_fraction_real": 0.1,
+     "label_fraction_of_the_set": 0.1,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 0.3,
+      "1": 0.3,
+      "2": 0.3
+     }
+    }
+   },
+   "pairs": {
+    "S": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.019999999999999907,
+       0.029999999999999916,
+       0.02499999999999991
+      ],
+      "mean": 0.02499999999999991,
+      "sd": 0.0050000000000000044,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "better"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.019999999999999907,
+       0.029999999999999916,
+       0.02499999999999991
+      ],
+      "mean": 0.02499999999999991,
+      "sd": 0.0050000000000000044,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "better"
+     },
+     "reads": "better"
+    },
+    "Bs": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.019999999999999907,
+       0.029999999999999916,
+       0.02499999999999991
+      ],
+      "mean": 0.02499999999999991,
+      "sd": 0.0050000000000000044,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "better"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       -0.0010000000000000009,
+       0.029999999999999916,
+       0.020000000000000018
+      ],
+      "mean": 0.01633333333333331,
+      "sd": 0.01582192571507439,
+      "floor": 0.01,
+      "one_sign": false,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    }
+   },
+   "note": "The validation eyes of OCTA-500 were not used to fit the renderer or a label rule of these sets.",
+   "reads": "S better"
+  },
+  "giarratano": {
+   "title": "Giarratano, every visible vessel (Dice, 9 validation regions 22 to 30)",
+   "score": "Dice",
+   "floor": 0.01,
+   "set": "g1_units_svc",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8,
+       "1": 0.81,
+       "2": 0.79
+      },
+      "mean": 0.8000000000000002,
+      "sd": 0.010000000000000009,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8,
+       "1": 0.81,
+       "2": 0.79
+      },
+      "mean": 0.8000000000000002,
+      "sd": 0.010000000000000009,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.4,
+       "2": 0.4
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "label_fraction_real": 0.1,
+     "label_fraction_of_the_set": 0.1,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 0.3,
+      "1": 0.3,
+      "2": 0.3
+     }
+    },
+    "S": {
+     "tag": "tbt_S_g1_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.78,
+       "1": 0.785,
+       "2": 0.76
+      },
+      "mean": 0.775,
+      "sd": 0.013228756555322964,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.785,
+       "1": 0.79,
+       "2": 0.77
+      },
+      "mean": 0.7816666666666667,
+      "sd": 0.010408329997330672,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.4,
+       "2": 0.4
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "label_fraction_real": 0.1,
+     "label_fraction_of_the_set": 0.1,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 0.3,
+      "1": 0.3,
+      "2": 0.3
+     }
+    },
+    "Bs": {
+     "tag": "tbt_Bs_g1_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.804,
+       "1": 0.815,
+       "2": 0.796
+      },
+      "mean": 0.805,
+      "sd": 0.009539392014169406,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.804,
+       "1": 0.815,
+       "2": 0.796
+      },
+      "mean": 0.805,
+      "sd": 0.009539392014169406,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.4,
+       "2": 0.4
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.1
+      }
+     },
+     "label_fraction_real": 0.1,
+     "label_fraction_of_the_set": 0.1,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 0.3,
+      "1": 0.3,
+      "2": 0.3
+     }
+    }
+   },
+   "pairs": {
+    "S": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       -0.020000000000000018,
+       -0.025000000000000022,
+       -0.030000000000000027
+      ],
+      "mean": -0.025000000000000022,
+      "sd": 0.0050000000000000044,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "worse"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       -0.015000000000000013,
+       -0.020000000000000018,
+       -0.020000000000000018
+      ],
+      "mean": -0.01833333333333335,
+      "sd": 0.002886751345948131,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "worse"
+     },
+     "reads": "worse"
+    },
+    "Bs": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.0040000000000000036,
+       0.004999999999999893,
+       0.006000000000000005
+      ],
+      "mean": 0.004999999999999967,
+      "sd": 0.0010000000000000009,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.0040000000000000036,
+       0.004999999999999893,
+       0.006000000000000005
+      ],
+      "mean": 0.004999999999999967,
+      "sd": 0.0010000000000000009,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    }
+   },
+   "note": "The validation part of Giarratano is NOT clean for this project's pictures (the stroke of an 'all' label was fitted on regions 1 to 30); it is clean for THIS comparison, because the three sets share one renderer and one label rule.",
+   "reads": "S worse"
+  }
+ },
+ "versions_of_the_code_among_the_records": 1
+}

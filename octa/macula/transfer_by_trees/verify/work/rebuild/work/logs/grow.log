@@ -1,0 +1,14 @@
+09:52:05 grew eye 6514 under U on the patched engine as a whole run: 216 steps, 61082 rows, 5.7 s CPU, 7.4 s wall
+09:53:12 grew eye 6514 under S on the patched engine as a whole run: 216 steps, 60663 rows, 8.0 s CPU, 11.1 s wall
+09:54:15 grew eye 6514 under Bs on the patched engine as a whole run: 216 steps, 60726 rows, 8.2 s CPU, 10.2 s wall
+09:55:27 grew eye 6519 under U on the patched engine as a whole run: 246 steps, 60810 rows, 7.8 s CPU, 10.5 s wall
+09:56:36 grew eye 6519 under S on the patched engine as a whole run: 246 steps, 60324 rows, 8.0 s CPU, 12.2 s wall
+09:57:38 grew eye 6519 under Bs on the patched engine as a whole run: 246 steps, 60346 rows, 10.2 s CPU, 12.3 s wall
+09:58:42 grew eye 6509 under U on the patched engine as a whole run: 233 steps, 61439 rows, 6.0 s CPU, 7.8 s wall
+09:59:43 grew eye 6509 under S on the patched engine as a whole run: 233 steps, 60944 rows, 8.7 s CPU, 10.8 s wall
+10:00:49 grew eye 6509 under Bs on the patched engine as a whole run: 233 steps, 60977 rows, 9.4 s CPU, 11.8 s wall
+10:01:49 grew eye 6524 under U on the patched engine as a whole run: 237 steps, 60538 rows, 6.3 s CPU, 8.0 s wall
+10:03:00 grew eye 6524 under S on the patched engine as a whole run: 237 steps, 60096 rows, 7.7 s CPU, 10.0 s wall
+10:04:16 grew eye 6524 under Bs on the patched engine as a whole run: 237 steps, 60118 rows, 8.2 s CPU, 13.0 s wall
+10:05:28 grew eye 6514 under U on the pinned engine as a whole run: 216 steps, 61082 rows, 5.5 s CPU, 7.3 s wall
+10:05:37 grew eye 6519 under U on the pinned engine as a whole run: 246 steps, 60810 rows, 6.5 s CPU, 8.2 s wall

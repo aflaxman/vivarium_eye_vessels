@@ -1,0 +1,17 @@
+04:23:35 F_base eye6001_3mm_fovea exit 0 load 3.26 "seconds_make": 11.59, "seconds_nfl": 2.48, "peak_memory_mb": 510.8
+04:24:04 F_base eye6002_3mm_fovea exit 0 load 3.24 "seconds_make": 11.61, "seconds_nfl": 2.18, "peak_memory_mb": 502.7
+04:24:33 F_base eye6005_3mm_fovea exit 0 load 3.14 "seconds_make": 11.51, "seconds_nfl": 2.84, "peak_memory_mb": 482.4
+04:24:33 q_dev F_base done
+04:24:35 F_base flow_eye6001_3mm_fovea.json exit 0 load 3.13
+04:24:38 F_base flow_eye6002_3mm_fovea.json exit 0 load 3.13
+04:24:41 F_base flow_eye6005_3mm_fovea.json exit 0 load 3.12
+04:24:41 q_measure F_base flow done
+04:24:55 F_sides eye6001_3mm_fovea exit 0 load 3.17 "seconds_make": 12.26, "seconds_nfl": 2.82, "peak_memory_mb": 514.2
+04:25:08 F_sides eye6002_3mm_fovea exit 0 load 3.15 "seconds_make": 11.78, "seconds_nfl": 2.31, "peak_memory_mb": 503.2
+04:25:21 F_sides eye6005_3mm_fovea exit 0 load 3.32 "seconds_make": 10.5, "seconds_nfl": 2.32, "peak_memory_mb": 484.1
+04:25:21 q_dev F_sides done
+04:25:23 F_sides flow_eye6001_3mm_fovea.json exit 0 load 3.32
+04:25:26 F_sides flow_eye6002_3mm_fovea.json exit 0 load 3.29
+04:25:28 F_sides flow_eye6005_3mm_fovea.json exit 0 load 3.29
+04:25:28 q_measure F_sides flow done
+04:25:28 q_flow done

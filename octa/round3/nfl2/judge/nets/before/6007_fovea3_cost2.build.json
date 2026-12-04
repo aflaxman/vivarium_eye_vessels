@@ -1,0 +1,33 @@
+{
+ "proto": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/build/before/proto",
+ "seed": 6007,
+ "side": 3.0,
+ "centre": [
+  0.0,
+  0.0
+ ],
+ "margin": 0.4,
+ "halo": 1.0,
+ "halo_is_default": true,
+ "constants_changed": {},
+ "nodes": 128468,
+ "segments": 134128,
+ "seconds_make": 11.89,
+ "seconds_process": 12.61,
+ "eye": {
+  "from_cache": true,
+  "seconds": 0.02
+ },
+ "stages": {
+  "geometry": 10.3,
+  "courses": 0.75,
+  "flow": 0.0
+ },
+ "peak_memory_mb": 385.4,
+ "pythonhashseed": "44",
+ "md5": {
+  "_nodes.parquet": "f7f5fdf4d40c3c14d6a45634e52d2d14",
+  "_segments.parquet": "58d28e728367ee9e64b4bbaf7bcdfbfe",
+  "_layers.npz": "48c74af0b64135db57da5770e67c9905"
+ }
+}

@@ -1,0 +1,69 @@
+--- few_equal/build/code/fd_plan.py
++++ draws/build/code/fd_plan.py
+@@ -2,7 +2,8 @@
+ 
+-A copy of eval/few_rate/build/code/fd_plan.py, changed for the third experiment (the changes are listed in ../log.md
+-and logs/diff_fd_plan.txt): the variants are the two RATES (`fast`: every arm at 0.002; `slow`: every arm at 0.0003);
+-a start is a NAMED saved network (`starts`: its tag, the seed of its pre-training, which training of its set it is,
+-its SHA-256 and the threshold of its own record), so that two trainings of one simulated set are two starts; a block
+-of the queue may be a block of readings without training (`kind: zero`); the plan carries the budget of the queue.
++A copy of eval/few_equal/build/code/fd_plan.py, changed for the experiment on two draws of one simulated set (the
++changes are listed in ../log.md and logs/diff_fd_plan.txt): a start is a NAMED saved network that the plan gives by
++its FILE (the eight networks lie in three folders: the tree experiment's, its check's and the harness's), with the
++simulated set it was trained on (`set`: U, null or earlier), the seed of that training, its SHA-256, the record of
++that training (`record`, and `record_kind`: which of three forms the record has) and the threshold of that record;
++a set may have three trainings; one test (OCTA-500 3 mm); one planted cell.
+ 
+@@ -14,3 +15,3 @@
+     code_hashes()     -> the SHA-256 of every file that decides a number of a run (this stage's and the harness's)
+-    jobs(plan)        -> every job in the order of the queue: the planted cells, then block by block; a block of
++    jobs(plan)        -> every job in the order of the queue: the planted cell, then block by block; a block of
+                          trainings goes draw by draw, the cells of one draw together; a block of readings is ONE job
+@@ -33,7 +34,10 @@
+ NET = "unet"
+-PREFIX = "fewequal__"
++PREFIX = "draws__"
+ VARIANTS = ("fast", "slow")  # the only names a plan may use; what each is, is fixed by the plan block and checked against the harness in fd_core
++RECORD_KINDS = ("tree_builder", "tree_check", "harness_dev")  # the three forms of the record of a saved network (fd_core.zero_reference)
++SET_NAMES = ("U", "null", "earlier")
+ REQUIRED = ("tests", "inits", "starts", "sets", "draws", "net", "steps", "window_px", "batch", "lr_scratch", "lr_finetune", "seed_base", "threads", "pretraining_seed",
+-            "primary", "scored_ids", "draw_ids", "floors", "pair_floors", "well_above", "variants", "blocks", "planted", "first_addendum_sha256",
+-            "second_addendum_sha256", "budget_minutes", "planned_seconds")
++            "primary", "scored_ids", "draw_ids", "floors", "variants", "blocks", "planted", "first_addendum_sha256",
++            "second_addendum_sha256", "third_addendum_sha256", "budget_minutes", "planned_seconds")
++START_KEYS = {"set", "seed", "training", "file", "sha256", "record", "record_kind", "zero_threshold"}
+ 
+@@ -45,3 +49,3 @@
+ def code_hashes() -> dict[str, dict[str, str]]:
+-    return {"few_equal": {f: sha256_of(fd_paths.HERE / f) for f in OWN_FILES}, "harness": {f: sha256_of(fd_paths.HARNESS / f) for f in HARNESS_FILES}}
++    return {"draws": {f: sha256_of(fd_paths.HERE / f) for f in OWN_FILES}, "harness": {f: sha256_of(fd_paths.HARNESS / f) for f in HARNESS_FILES}}
+ 
+@@ -60,3 +64,3 @@
+         if plan["inits"][test][0] != SCRATCH:
+-            raise ValueError(f"the first start of {test} must be {SCRATCH!r}: every difference is taken against it")
++            raise ValueError(f"the first start of {test} must be {SCRATCH!r}: every difference to scratch is taken against it")
+         if len(set(plan["inits"][test])) != len(plan["inits"][test]):
+@@ -66,4 +70,7 @@
+         for name, s in plan["starts"][test].items():
+-            if set(s) != {"tag", "seed", "training", "sha256", "zero_threshold", "set"} or s["training"] not in (1, 2):
+-                raise ValueError(f"the start {name!r} of {test} must give tag, seed, training (1 or 2), sha256, zero_threshold and set")
++            if set(s) != START_KEYS or s["training"] not in (1, 2, 3) or s["record_kind"] not in RECORD_KINDS or s["set"] not in SET_NAMES:
++                raise ValueError(f"the start {name!r} of {test} must give {sorted(START_KEYS)}, with training 1, 2 or 3, a record_kind of {RECORD_KINDS} and a set of {SET_NAMES}")
++        members = [m for ms in plan["sets"][test].values() for m in ms]
++        if sorted(members) != sorted(plan["starts"][test]) or any(plan["starts"][test][m]["set"] != sname for sname, ms in plan["sets"][test].items() for m in ms):
++            raise ValueError(f"the sets of {test} do not hold every start once, under the set it names")
+     for name, v in plan["variants"].items():
+@@ -148,7 +155,7 @@
+ 
+-def floor_of(plan: dict, test: str, a: str, b: str) -> float:
+-    """Below this size a mean paired difference between the starts a and b on this test is read as nothing."""
+-    for key in (f"{test}|{a}|{b}", f"{test}|{b}|{a}"):
+-        if key in plan["pair_floors"]:
+-            return float(plan["pair_floors"][key])
+-    return float(plan["floors"][test])
++def block_of_cell(plan: dict, variant: str, test: str, k: int, init: str) -> str:
++    """The name of the block that holds a cell (the planted cell belongs to the block that names it again)."""
++    for block in plan["blocks"]:
++        if block.get("kind") != "zero" and block["test"] == test and block["k"] == k and [variant, init] in [list(c) for c in block["cells"]]:
++            return block["name"]
++    raise KeyError((variant, test, k, init))

@@ -1,0 +1,86 @@
+02:50:37 queue 1 starts (pid 6475)
+2004 U: 228 steps, 60527 nodes, run 6.85 s, geometry 0.79 s, shared left 0
+2004 S: 228 steps, 60153 nodes, run 7.53 s, geometry 0.97 s, shared left 0
+2004 Bm: 228 steps, 60380 nodes, run 8.71 s, geometry 1.05 s, shared left 0
+2004 B0: 228 steps, 60413 nodes, run 8.21 s, geometry 1.0 s, shared left 0
+2004 Bs: 228 steps, 60104 nodes, run 8.8 s, geometry 0.69 s, shared left 0
+02:51:26 grown 2004
+3001 U: 197 steps, 60313 nodes, run 6.14 s, geometry 0.82 s, shared left 0
+3001 S: 197 steps, 59925 nodes, run 6.41 s, geometry 1.02 s, shared left 0
+3001 Bm: 197 steps, 60249 nodes, run 7.88 s, geometry 0.74 s, shared left 0
+3001 B0: 197 steps, 60263 nodes, run 7.84 s, geometry 0.66 s, shared left 0
+3001 Bs: 197 steps, 59967 nodes, run 7.5 s, geometry 0.65 s, shared left 0
+02:52:17 grown 3001
+2002 U: 239 steps, 61281 nodes, run 6.42 s, geometry 0.91 s, shared left 0
+2002 S: 239 steps, 60707 nodes, run 8.23 s, geometry 0.63 s, shared left 0
+2002 Bm: 239 steps, 61149 nodes, run 8.25 s, geometry 0.8 s, shared left 0
+2002 B0: 239 steps, 61176 nodes, run 8.96 s, geometry 0.69 s, shared left 0
+2002 Bs: 239 steps, 60894 nodes, run 9.57 s, geometry 0.65 s, shared left 0
+02:53:20 grown 2002
+2008 U: 223 steps, 61697 nodes, run 5.91 s, geometry 0.83 s, shared left 0
+2008 S: 223 steps, 61188 nodes, run 7.12 s, geometry 0.88 s, shared left 0
+2008 Bm: 223 steps, 61622 nodes, run 8.62 s, geometry 0.82 s, shared left 0
+2008 B0: 223 steps, 61631 nodes, run 7.92 s, geometry 0.83 s, shared left 0
+2008 Bs: 223 steps, 61202 nodes, run 8.18 s, geometry 0.78 s, shared left 0
+02:54:10 grown 2008
+2009 U: 217 steps, 61613 nodes, run 5.68 s, geometry 0.78 s, shared left 0
+2009 S: 217 steps, 61166 nodes, run 7.48 s, geometry 0.68 s, shared left 0
+2009 Bm: 217 steps, 61533 nodes, run 7.04 s, geometry 0.64 s, shared left 0
+2009 B0: 217 steps, 61542 nodes, run 9.57 s, geometry 0.62 s, shared left 0
+2009 Bs: 217 steps, 61267 nodes, run 9.25 s, geometry 0.94 s, shared left 0
+02:54:56 grown 2009
+2011 U: 222 steps, 60176 nodes, run 7.54 s, geometry 0.75 s, shared left 0
+2011 S: 222 steps, 59649 nodes, run 6.53 s, geometry 0.67 s, shared left 0
+2011 Bm: 222 steps, 60028 nodes, run 8.17 s, geometry 0.69 s, shared left 0
+2011 B0: 222 steps, 60060 nodes, run 7.83 s, geometry 0.95 s, shared left 0
+2011 Bs: 222 steps, 59763 nodes, run 10.07 s, geometry 0.66 s, shared left 0
+02:55:46 grown 2011
+104 U: 231 steps, 60738 nodes, run 6.81 s, geometry 1.14 s, shared left 0
+104 S: 231 steps, 60281 nodes, run 8.09 s, geometry 0.75 s, shared left 0
+104 Bm: 231 steps, 60645 nodes, run 8.91 s, geometry 0.88 s, shared left 0
+104 B0: 231 steps, 60669 nodes, run 8.94 s, geometry 0.82 s, shared left 0
+104 Bs: 231 steps, 60420 nodes, run 10.9 s, geometry 0.77 s, shared left 0
+02:57:09 grown 104
+3002 U: 243 steps, 61609 nodes, run 7.17 s, geometry 0.78 s, shared left 0
+3002 S: 243 steps, 61239 nodes, run 8.16 s, geometry 0.68 s, shared left 0
+3002 Bm: 243 steps, 61539 nodes, run 10.43 s, geometry 0.69 s, shared left 0
+3002 B0: 243 steps, 61520 nodes, run 8.99 s, geometry 0.7 s, shared left 0
+3002 Bs: 243 steps, 61239 nodes, run 10.08 s, geometry 0.8 s, shared left 0
+02:58:38 grown 3002
+3003 U: 212 steps, 60047 nodes, run 6.77 s, geometry 0.77 s, shared left 1
+3003 S: 212 steps, 59484 nodes, run 6.78 s, geometry 0.67 s, shared left 1
+3003 Bm: 212 steps, 59927 nodes, run 7.52 s, geometry 0.65 s, shared left 1
+3003 B0: 212 steps, 59929 nodes, run 7.47 s, geometry 0.7 s, shared left 1
+3003 Bs: 212 steps, 59600 nodes, run 8.81 s, geometry 0.63 s, shared left 1
+02:59:41 grown 3003
+3004 U: 237 steps, 60700 nodes, run 6.16 s, geometry 0.74 s, shared left 0
+3004 S: 237 steps, 60249 nodes, run 6.71 s, geometry 0.71 s, shared left 0
+3004 Bm: 237 steps, 60596 nodes, run 7.36 s, geometry 0.74 s, shared left 0
+3004 B0: 237 steps, 60585 nodes, run 8.73 s, geometry 0.7 s, shared left 0
+3004 Bs: 237 steps, 60316 nodes, run 8.62 s, geometry 0.68 s, shared left 0
+03:00:36 grown 3004
+3005 U: 228 steps, 60027 nodes, run 6.39 s, geometry 0.92 s, shared left 0
+3005 S: 228 steps, 59648 nodes, run 7.98 s, geometry 0.91 s, shared left 0
+3005 Bm: 228 steps, 59936 nodes, run 8.83 s, geometry 0.73 s, shared left 0
+3005 B0: 228 steps, 59950 nodes, run 7.94 s, geometry 0.7 s, shared left 0
+3005 Bs: 228 steps, 59644 nodes, run 8.61 s, geometry 0.69 s, shared left 0
+03:01:42 grown 3005
+3006 U: 222 steps, 60488 nodes, run 5.99 s, geometry 0.79 s, shared left 0
+3006 S: 222 steps, 60052 nodes, run 6.87 s, geometry 0.83 s, shared left 0
+3006 Bm: 222 steps, 60372 nodes, run 8.27 s, geometry 0.69 s, shared left 0
+3006 B0: 222 steps, 60391 nodes, run 8.08 s, geometry 0.62 s, shared left 0
+3006 Bs: 222 steps, 60088 nodes, run 7.92 s, geometry 0.62 s, shared left 0
+03:02:39 grown 3006
+101 U: 217 steps, 60592 nodes, run 6.32 s, geometry 0.8 s, shared left 0
+101 Bs: 217 steps, 60190 nodes, run 8.96 s, geometry 0.76 s, shared left 0
+03:03:13 grown 101 (U, Bs)
+102 U: 230 steps, 60318 nodes, run 6.36 s, geometry 0.96 s, shared left 0
+102 Bs: 230 steps, 59887 nodes, run 9.34 s, geometry 0.82 s, shared left 0
+03:03:50 grown 102 (U, Bs)
+103 U: 230 steps, 61939 nodes, run 6.78 s, geometry 0.92 s, shared left 0
+103 Bs: 230 steps, 61529 nodes, run 9.02 s, geometry 0.75 s, shared left 0
+03:04:16 grown 103 (U, Bs)
+2001 U: 212 steps, 59916 nodes, run 5.49 s, geometry 0.92 s, shared left 0
+2001 Bs: 212 steps, 59647 nodes, run 8.1 s, geometry 0.97 s, shared left 0
+03:04:38 grown 2001 (U, Bs)
+03:04:38 queue 1 ended

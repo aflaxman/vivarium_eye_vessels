@@ -1,0 +1,20 @@
+ok   tail: nearest row of 40 um and more: got 0.7071067811865476, want 0.7071067811865476
+ok   tail: nearest row of 50 um and more: got 1.0, want 1.0
+ok   tail: nearest row of 60 um and more: got 1.2, want 1.2
+ok   tail: widest row within 0.6 mm: got 20.0, want 20.0
+ok   tail: widest row within 0.8 mm: got 45.0, want 45.0
+ok   tail: a row of 40 um within 0.85 mm: got True, want True
+ok   tail: a row of 40 um within 0.6 mm: got False, want False
+ok   tail: no row of 40 um at all: got None, want None
+ok   tail: then none within 0.85 mm: got False, want False
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/code/selftest.py", line 64, in <module>
+    h = measure.held(u, v)["within_2.4"]
+        ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/code/measure.py", line 171, in held
+    worst = max(worst, float(off[photo_u].max()))
+                             ^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zero-size array to reduction operation maximum which has no identity

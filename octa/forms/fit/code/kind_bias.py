@@ -31,9 +31,9 @@ labels = [l for l in dict.fromkeys(r["label"] for r in rows[kind_a]) if any(r["l
 if "suffix" in opts:  # the same kind twice: label L against label L + suffix (e.g. "+1um"); B is then the suffixed label
     suffix = opts["suffix"]
     labels = [l for l in labels if not l.endswith(suffix) and any(r["label"] == l + suffix for r in rows[kind_a])]
-    rows[kind_b] = [dict(r, label=r["label"][: -len(suffix)]) for r in rows[kind_a] if r["label"].endswith(suffix)]
-    rows[kind_a] = [r for r in rows[kind_a] if not r["label"].endswith(suffix)]
+    both = rows[kind_a]
     kind_b = kind_a + suffix
+    rows = {kind_a: [r for r in both if not r["label"].endswith(suffix)], kind_b: [dict(r, label=r["label"][: -len(suffix)]) for r in both if r["label"].endswith(suffix)]}
 stats = tuple(sf.COST[whole]) + tuple(s for s in HELD if s not in sf.COST[whole]) + ("floor_level", "floor_grain")
 design = fl.load_rows(fl.out_dir(name) / f"design__{name}__{kind_a}.jsonl")
 data, text = {"set": name, "kinds": [kind_a, kind_b], "labels": {}}, [f"# {name}: layouts of the kind {kind_b} against {kind_a}, same pictures, numbers and seeds", ""]

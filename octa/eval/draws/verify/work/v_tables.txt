@@ -1,0 +1,78 @@
+records 170 (162 trainings, 8 readings); problems: 0
+first training 2026-12-04 11:54:01 draws__fast__octa500_3m__unet__k5__d0__scratch | last end 2026-12-04 15:42:51 | block z ['2026-12-04 11:52:49', '2026-12-04 11:52:57']
+overlapping trainings: []
+  block ('a5', '2026-12-04 11:54:01', '2026-12-04 12:44:37', 30)
+  block ('a1', '2026-12-04 12:45:25', '2026-12-04 13:26:58', 30)
+  block ('a20', '2026-12-04 13:27:48', '2026-12-04 14:24:02', 30)
+  block ('b5', '2026-12-04 14:24:38', '2026-12-04 14:33:20', 12)
+  block ('b1', '2026-12-04 14:33:25', '2026-12-04 14:40:26', 12)
+  block ('b20', '2026-12-04 14:40:29', '2026-12-04 14:57:16', 12)
+  block ('c5', '2026-12-04 14:57:56', '2026-12-04 15:15:21', 12)
+  block ('c1', '2026-12-04 15:16:50', '2026-12-04 15:28:21', 12)
+  block ('c20', '2026-12-04 15:28:26', '2026-12-04 15:42:51', 12)
+blocks in the order of the plan: True | thresholds other on the wider grid: 0
+NO LABEL: D_0 +0.0041; singles +0.0016 to +0.0056; W_0 0.0034; without one image +0.0036 to +0.0045; earlier-U +0.0076; earlier-null +0.0035; earlier within 0.0026; Welch t 3.59 df 2.07 p 0.066
+
+fast|1: D -0.0010 (-0.0007, -0.0034, +0.0011; SD 0.0023); without one image -0.0013 to -0.0006; W 0.0037 (null_s0 minus null_s1); singles -0.0039 to +0.0013 (per draw -0.0063 to +0.0059); WORD: no difference that can be read (one sign False, > W False, >= floor False); marks []; wider grid: no difference that can be read D -0.0010
+   within: U_s0 minus U_s1 -0.0012; U_s0 minus U_s2 -0.0016; U_s1 minus U_s2 -0.0004; null_s0 minus null_s1 -0.0037; null_s0 minus null_s2 -0.0033; null_s1 minus null_s2 +0.0004
+   s0 and s1 alone: D -0.0011, W 0.0037, no difference that can be read; seed by seed: -0.0024, +0.0001, -0.0007; Welch t -0.78 df 2.7 p 0.50; rough count 1; share left -0.24
+   scratch 0.8673; U +0.0310 up; null +0.0301 up; earlier +0.0291 up; hangs on the draw: False; each: U_s0 up, U_s1 up, U_s2 up, null_s0 up, null_s1 up, null_s2 up, earlier_s0 up, earlier_s1 up
+   earlier-U -0.0019 (-0.0000, -0.0047, -0.0010); earlier-null -0.0009 (+0.0007, -0.0013, -0.0022); its two trainings 0.0028; ceilings 0
+   [checker] D without one training: U_s0 -0.0014, U_s1 -0.0009, U_s2 -0.0006, null_s0 +0.0002, null_s1 -0.0017, null_s2 -0.0015
+   [checker] D without one draw of the labelled images: -0.0011, +0.0002, -0.0020; Welch 95 % interval -0.0053 to +0.0033 (half 0.0043, se 0.0013, df 2.7); paired by seed -0.0041 to +0.0022 (p 0.31); permutation p 0.60; SD between trainings 0.0015
+   [checker] D on each validation image: -0.0019, -0.0027, +0.0013, -0.0011, +0.0015, -0.0046, -0.0003, -0.0010, +0.0000, -0.0011 (3 of 10 above 0)
+   [checker] thresholds U [0.25, 0.3, 0.3, 0.35, 0.35, 0.4, 0.4, 0.45, 0.5] mean 0.367; null [0.3, 0.3, 0.3, 0.3, 0.35, 0.35, 0.45, 0.45, 0.45] mean 0.361; marked share U 0.0620 null 0.0619 label 0.0623; D on clDice -0.0004, cl-F1 -0.0001, cl-F1 at 1 px -0.0000
+
+fast|5: D +0.0005 (+0.0008, +0.0002, +0.0005; SD 0.0003); without one image +0.0000 to +0.0008; W 0.0032 (null_s0 minus null_s1); singles -0.0016 to +0.0023 (per draw -0.0037 to +0.0037); WORD: no difference that can be read (one sign True, > W False, >= floor False); marks []; wider grid: no difference that can be read D +0.0005
+   within: U_s0 minus U_s1 -0.0001; U_s0 minus U_s2 -0.0008; U_s1 minus U_s2 -0.0006; null_s0 minus null_s1 -0.0032; null_s0 minus null_s2 -0.0019; null_s1 minus null_s2 +0.0013
+   s0 and s1 alone: D +0.0007, W 0.0032, no difference that can be read; seed by seed: -0.0009, +0.0022, +0.0003; Welch t +0.55 df 2.3 p 0.63; rough count 1; share left +0.13
+   scratch 0.8777; U +0.0210 up; null +0.0215 up; earlier +0.0218 up; hangs on the draw: False; each: U_s0 up, U_s1 up, U_s2 up, null_s0 up, null_s1 up, null_s2 up, earlier_s0 up, earlier_s1 up
+   earlier-U +0.0008 (+0.0005, +0.0011, +0.0008); earlier-null +0.0003 (-0.0003, +0.0009, +0.0003); its two trainings 0.0005; ceilings 0
+   [checker] D without one training: U_s0 +0.0004, U_s1 +0.0004, U_s2 +0.0008, null_s0 +0.0014, null_s1 -0.0002, null_s2 +0.0004
+   [checker] D without one draw of the labelled images: +0.0004, +0.0007, +0.0005; Welch 95 % interval -0.0031 to +0.0042 (half 0.0036, se 0.0010, df 2.3); paired by seed -0.0033 to +0.0043 (p 0.61); permutation p 0.60; SD between trainings 0.0012
+   [checker] D on each validation image: +0.0016, -0.0015, +0.0050, +0.0013, +0.0019, -0.0015, +0.0009, +0.0008, -0.0018, -0.0013 (6 of 10 above 0)
+   [checker] thresholds U [0.3, 0.3, 0.35, 0.4, 0.4, 0.4, 0.4, 0.4, 0.45] mean 0.378; null [0.3, 0.35, 0.35, 0.4, 0.4, 0.4, 0.45, 0.45, 0.5] mean 0.400; marked share U 0.0586 null 0.0587 label 0.0623; D on clDice +0.0013, cl-F1 +0.0015, cl-F1 at 1 px +0.0017
+
+fast|20: D -0.0002 (+0.0002, -0.0009, +0.0001; SD 0.0006); without one image -0.0005 to -0.0000; W 0.0038 (null_s0 minus null_s2); singles -0.0029 to +0.0024 (per draw -0.0054 to +0.0031); WORD: no difference that can be read (one sign False, > W False, >= floor False); marks []; wider grid: no difference that can be read D -0.0002
+   within: U_s0 minus U_s1 -0.0015; U_s0 minus U_s2 -0.0012; U_s1 minus U_s2 +0.0003; null_s0 minus null_s1 -0.0026; null_s0 minus null_s2 -0.0038; null_s1 minus null_s2 -0.0012
+   s0 and s1 alone: D -0.0009, W 0.0026, no difference that can be read; seed by seed: -0.0014, -0.0004, +0.0012; Welch t -0.16 df 2.7 p 0.88; rough count 1; share left -0.05
+   scratch 0.8953; U +0.0082 nothing; null +0.0080 nothing; earlier +0.0074 nothing; hangs on the draw: False; each: U_s0 nothing, U_s1 nothing, U_s2 nothing, null_s0 nothing, null_s1 nothing, null_s2 nothing, earlier_s0 nothing, earlier_s1 nothing
+   earlier-U -0.0008 (-0.0004, -0.0011, -0.0008); earlier-null -0.0006 (-0.0006, -0.0003, -0.0009); its two trainings 0.0012; ceilings 0
+   [checker] D without one training: U_s0 -0.0007, U_s1 +0.0001, U_s2 -0.0001, null_s0 +0.0009, null_s1 -0.0004, null_s2 -0.0010
+   [checker] D without one draw of the labelled images: -0.0004, +0.0001, -0.0004; Welch 95 % interval -0.0043 to +0.0039 (half 0.0041, se 0.0012, df 2.7); paired by seed -0.0034 to +0.0030 (p 0.81); permutation p 0.80; SD between trainings 0.0015
+   [checker] D on each validation image: +0.0000, -0.0016, +0.0028, +0.0001, +0.0009, -0.0006, +0.0002, -0.0008, -0.0016, -0.0014 (5 of 10 above 0)
+   [checker] thresholds U [0.25, 0.25, 0.3, 0.3, 0.3, 0.3, 0.3, 0.35, 0.35] mean 0.300; null [0.25, 0.3, 0.3, 0.3, 0.3, 0.3, 0.35, 0.35, 0.35] mean 0.311; marked share U 0.0587 null 0.0587 label 0.0623; D on clDice +0.0004, cl-F1 +0.0007, cl-F1 at 1 px +0.0008
+
+slow|1: D -0.0016 (-0.0018, -0.0033, +0.0002; SD 0.0017); without one image -0.0019 to -0.0014; W 0.0051 (U_s0 minus U_s2); singles -0.0056 to +0.0024 (per draw -0.0067 to +0.0054); WORD: no difference that can be read (one sign False, > W False, >= floor False); marks []; wider grid: no difference that can be read D -0.0016
+   within: U_s0 minus U_s1 -0.0030; U_s0 minus U_s2 -0.0051; U_s1 minus U_s2 -0.0021; null_s0 minus null_s1 -0.0029; null_s0 minus null_s2 -0.0019; null_s1 minus null_s2 +0.0010
+   s0 and s1 alone: D -0.0006, W 0.0030, no difference that can be read; seed by seed: -0.0005, -0.0006, -0.0037; Welch t -0.96 df 3.2 p 0.40; rough count 1; share left -0.40
+   scratch 0.8507; U +0.0448 up; null +0.0432 up; earlier +0.0423 up; hangs on the draw: False; each: U_s0 up, U_s1 up, U_s2 up, null_s0 up, null_s1 up, null_s2 up, earlier_s0 up, earlier_s1 up
+   earlier-U -0.0025 (-0.0022, -0.0044, -0.0009); earlier-null -0.0009 (-0.0004, -0.0012, -0.0011); its two trainings 0.0015; ceilings 1
+   [checker] D without one training: U_s0 -0.0030, U_s1 -0.0015, U_s2 -0.0004, null_s0 -0.0008, null_s1 -0.0023, null_s2 -0.0018
+   [checker] D without one draw of the labelled images: -0.0016, -0.0008, -0.0025; Welch 95 % interval -0.0069 to +0.0036 (half 0.0052, se 0.0017, df 3.2); paired by seed -0.0062 to +0.0029 (p 0.26); permutation p 0.40; SD between trainings 0.0021
+   [checker] D on each validation image: -0.0013, -0.0029, +0.0011, -0.0027, +0.0005, -0.0040, -0.0021, -0.0004, -0.0039, -0.0006 (2 of 10 above 0)
+   [checker] thresholds U [0.15, 0.15, 0.2, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4] mean 0.322; null [0.2, 0.2, 0.25, 0.3, 0.3, 0.35, 0.4, 0.4, 0.4] mean 0.311; marked share U 0.0620 null 0.0622 label 0.0623; D on clDice -0.0006, cl-F1 -0.0002, cl-F1 at 1 px -0.0000
+
+slow|5: D -0.0004 (+0.0002, -0.0001, -0.0013; SD 0.0008); without one image -0.0010 to +0.0000; W 0.0037 (null_s0 minus null_s1); singles -0.0040 to +0.0031 (per draw -0.0066 to +0.0064); WORD: no difference that can be read (one sign False, > W False, >= floor False); marks []; wider grid: no difference that can be read D -0.0004
+   within: U_s0 minus U_s1 -0.0016; U_s0 minus U_s2 -0.0035; U_s1 minus U_s2 -0.0019; null_s0 minus null_s1 -0.0037; null_s0 minus null_s2 -0.0019; null_s1 minus null_s2 +0.0018
+   s0 and s1 alone: D +0.0005, W 0.0037, no difference that can be read; seed by seed: -0.0005, +0.0015, -0.0022; Welch t -0.28 df 4.0 p 0.79; rough count 1; share left -0.10
+   scratch 0.8665; U +0.0286 up; null +0.0281 up; earlier +0.0278 up; hangs on the draw: False; each: U_s0 up, U_s1 up, U_s2 up, null_s0 up, null_s1 up, null_s2 up, earlier_s0 up, earlier_s1 up
+   earlier-U -0.0007 (-0.0004, -0.0008, -0.0009); earlier-null -0.0003 (-0.0006, -0.0007, +0.0004); its two trainings 0.0007; ceilings 1
+   [checker] D without one training: U_s0 -0.0013, U_s1 -0.0005, U_s2 +0.0005, null_s0 +0.0005, null_s1 -0.0013, null_s2 -0.0004
+   [checker] D without one draw of the labelled images: -0.0007, -0.0006, +0.0000; Welch 95 % interval -0.0045 to +0.0036 (half 0.0041, se 0.0015, df 4.0); paired by seed -0.0050 to +0.0042 (p 0.74); permutation p 0.70; SD between trainings 0.0018
+   [checker] D on each validation image: +0.0001, -0.0028, +0.0047, +0.0017, +0.0044, -0.0045, -0.0004, -0.0002, -0.0038, -0.0033 (4 of 10 above 0)
+   [checker] thresholds U [0.25, 0.25, 0.25, 0.3, 0.3, 0.35, 0.35, 0.4, 0.45] mean 0.322; null [0.3, 0.3, 0.3, 0.35, 0.35, 0.35, 0.4, 0.4, 0.4] mean 0.350; marked share U 0.0585 null 0.0583 label 0.0623; D on clDice +0.0016, cl-F1 +0.0020, cl-F1 at 1 px +0.0024
+
+slow|20: D +0.0002 (+0.0011, -0.0004, -0.0002; SD 0.0008); without one image -0.0004 to +0.0006; W 0.0035 (U_s0 minus U_s2); singles -0.0040 to +0.0031 (per draw -0.0061 to +0.0038); WORD: no difference that can be read (one sign False, > W False, >= floor False); marks []; wider grid: no difference that can be read D +0.0002
+   within: U_s0 minus U_s1 -0.0011; U_s0 minus U_s2 -0.0035; U_s1 minus U_s2 -0.0024; null_s0 minus null_s1 -0.0035; null_s0 minus null_s2 -0.0030; null_s1 minus null_s2 +0.0005
+   s0 and s1 alone: D +0.0007, W 0.0035, no difference that can be read; seed by seed: -0.0004, +0.0019, -0.0010; Welch t +0.11 df 4.0 p 0.92; rough count 1; share left +0.04
+   scratch 0.8851; U +0.0141 up; null +0.0143 up; earlier +0.0129 up; hangs on the draw: False; each: U_s0 up, U_s1 up, U_s2 up, null_s0 up, null_s1 up, null_s2 up, earlier_s0 up, earlier_s1 up
+   earlier-U -0.0011 (-0.0005, -0.0014, -0.0015); earlier-null -0.0013 (-0.0016, -0.0010, -0.0013); its two trainings 0.0028; ceilings 1
+   [checker] D without one training: U_s0 -0.0006, U_s1 -0.0000, U_s2 +0.0012, null_s0 +0.0013, null_s1 -0.0005, null_s2 -0.0002
+   [checker] D without one draw of the labelled images: -0.0003, +0.0005, +0.0004; Welch 95 % interval -0.0040 to +0.0044 (half 0.0042, se 0.0015, df 4.0); paired by seed -0.0036 to +0.0040 (p 0.86); permutation p 1.00; SD between trainings 0.0018
+   [checker] D on each validation image: +0.0009, -0.0014, +0.0057, +0.0000, +0.0033, -0.0021, +0.0018, +0.0000, -0.0028, -0.0037 (6 of 10 above 0)
+   [checker] thresholds U [0.25, 0.25, 0.25, 0.25, 0.3, 0.3, 0.3, 0.3, 0.3] mean 0.278; null [0.25, 0.3, 0.3, 0.3, 0.3, 0.35, 0.35, 0.35, 0.35] mean 0.317; marked share U 0.0588 null 0.0584 label 0.0623; D on clDice +0.0016, cl-F1 +0.0018, cl-F1 at 1 px +0.0023
+
+AFTER k: {'1': 'no difference that can be read after 1 labels', '5': 'no difference that can be read after 5 labels', '20': 'no difference that can be read after 20 labels'}
+first test cells: 18 of 18 the same; []
+written /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/verify/work/v_tables.json

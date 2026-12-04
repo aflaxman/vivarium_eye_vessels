@@ -13,8 +13,11 @@ for the lock, the wait and the running of a child are taken over nearly word for
   - a training is never started beside another process that has PyTorch loaded (libtorch in its memory map);
   - the weight of the queue's own scheduling group (AUTOGROUP_NICE, see below), as the model queue sets it;
   - a file PAUSE in the runs folder holds the queue before its next start, a file STOP ends it after the running job;
-  - before every training and at the end the steps that keep the readings current run in the same slot, if their
-    scripts exist: code/rescore_g1.py --missing (it loads PyTorch), code/report_g1.py and code/chart_g1.py.
+  - the steps that keep the readings current run in the queue's own slot, if their scripts exist: code/rescore_g1.py
+    --missing (it loads PyTorch), code/report_g1.py and code/chart_g1.py. (Changed at 23:10 on 3 December, see log.md:
+    AFTER every training and at the end, no longer before a training, so that a training starts the moment the machine
+    is free; and while the queue waits with a training for a foreign process that is a known READING of networks, its
+    own readings run beside that reading. A TRAINING is still never started beside any process with PyTorch.)
 What is different:
   - the jobs are read from code/jobs.json (written by code/make_jobs.py) anew before every job, in its order, so
     that the list can be added to while the queue runs;
@@ -35,6 +38,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -60,6 +64,20 @@ NICE = ["nice", "-n", "5"]
 AUTOGROUP_NICE = -5
 POLL_S = 3.0
 MAX_TRAININGS = 30
+VERIFY = OCTA / "round2" / "judging" / "transfer" / "verify"  # the folder of the verification of the transfer experiment (another session)
+
+
+def is_known_reading(pid: int) -> bool:
+    """A foreign process that is known to READ networks and to train none: a script v<digit>...py of the verification of
+    the transfer experiment, started in its folder (v4_rescore.py, v8_wrong.py: networks applied again from their weights).
+    Its own trainings go through its retrain.py and the harness's evaluate_simulated.py, which this does not match."""
+    try:
+        cwd = os.readlink(f"/proc/{pid}/cwd")
+        args = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+    except OSError:
+        return False
+    scripts = [Path(a.decode(errors="replace")).name for a in args if a.endswith(b".py")]
+    return cwd == str(VERIFY) and len(scripts) == 1 and re.fullmatch(r"v\d+\w*\.py", scripts[0]) is not None
 
 
 def jobs() -> list[dict]:
@@ -106,12 +124,20 @@ def other_torch_processes() -> list[tuple[int, str]]:
     return found
 
 
-def wait_for_a_free_machine(what: str) -> float:
-    """Blocks until no PAUSE file lies there and no other process has PyTorch loaded. Returns the seconds waited."""
+def wait_for_a_free_machine(what: str, env: dict | None = None) -> float:
+    """Blocks until no PAUSE file lies there and no other process has PyTorch loaded. Returns the seconds waited.
+    With `env`: while it waits for a foreign process that is a known READING (no training), the queue's own readings
+    are brought up to date beside it, once per wait (a reading beside a reading; a TRAINING is never started so)."""
     t0 = time.time()
     said = None
+    read_beside = False
     while True:
         others = other_torch_processes()
+        if env is not None and others and not read_beside and not (HERE / "PAUSE").exists() and all(is_known_reading(pid) for pid, _ in others):
+            read_beside = True
+            say(f"waiting before {what}: a known reading of another session has PyTorch loaded ({[pid for pid, _ in others]}); the queue's own readings run beside it meanwhile")
+            post_steps(env, beside_readings=True)
+            continue
         reason = "the file PAUSE" if (HERE / "PAUSE").exists() else f"another process with PyTorch: {others}" if others else None
         if reason is None:
             waited = time.time() - t0
@@ -130,7 +156,7 @@ def wait_for_a_free_machine(what: str) -> float:
 CHILD: dict = {"proc": None}
 
 
-def run(cmd: list[str], log_path: Path, env: dict) -> dict:
+def run(cmd: list[str], log_path: Path, env: dict, guard: bool = True) -> dict:
     with open(log_path, "a") as log:
         log.write(f"\n==== started {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC, load average {load1():.2f} ====\n")
         log.flush()
@@ -147,7 +173,7 @@ def run(cmd: list[str], log_path: Path, env: dict) -> dict:
                 break
             peak = max(peak, load1())
             n += 1
-            if n in (2, 3):  # 5 s and 10 s after the start: did another queue start at the same moment? Then this one gives way.
+            if guard and n in (2, 3):  # 5 s and 10 s after the start: did another queue start at the same moment? Then this one gives way.
                 yielded = other_torch_processes()
                 if yielded:
                     proc.terminate()
@@ -190,12 +216,16 @@ def trainings_started() -> int:
 PY_CHART = Path("/opt/vev/bin/python")  # the harness's environment has no matplotlib; the chart script reads results.json and nothing else
 
 
-def post_steps(env: dict) -> None:
-    for script, args, python in (("rescore_g1.py", ["--missing"], PY), ("report_g1.py", [], PY), ("chart_g1.py", [], PY_CHART)):
+def post_steps(env: dict, beside_readings: bool = False, everything: bool = False) -> None:
+    """The readings of the networks that have none yet, then the tables and the chart. `beside_readings`: started while a
+    known reading of another session has PyTorch loaded (rescore_g1.py is told so and does not refuse; no giving way).
+    `everything`: all missing readings, not only the next few."""
+    more = {"MPLBACKEND": "Agg", **({"G1_BESIDE_READINGS": "1"} if beside_readings else {})}
+    for script, args, python in (("rescore_g1.py", ["--missing"] + (["--max", "0"] if everything else []), PY), ("report_g1.py", [], PY), ("chart_g1.py", [], PY_CHART)):
         path = HERE / "code" / script
         if not path.exists():
             continue
-        got = run([*NICE, str(python), "-I", str(path), *args], LOGS / f"post__{script.removesuffix('.py')}.log", dict(env, MPLBACKEND="Agg"))
+        got = run([*NICE, str(python), "-I", str(path), *args], LOGS / f"post__{script.removesuffix('.py')}.log", dict(env, **more), guard=not beside_readings)
         jsonl({"id": f"post__{script}", "kind": "post", "ended": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()), **got})
         if got["gave_way"]:
             give_way(f"the post step {script}")
@@ -312,11 +342,7 @@ def main() -> int:
             say(f"{MAX_TRAININGS} trainings have been started by this queue: no further training; {len(pending)} jobs of the list are left without a record")
             break
         job = pending[0]
-        waited_total += wait_for_a_free_machine(job["id"])
-        if (HERE / "STOP").exists():
-            continue
-        post_steps(env)
-        waited_total += wait_for_a_free_machine(job["id"])  # the machine is looked at again right before the training
+        waited_total += wait_for_a_free_machine(job["id"], env)  # the training starts the moment the machine is free; the readings come after it
         if (HERE / "STOP").exists():
             continue
         load = load1()
@@ -337,11 +363,20 @@ def main() -> int:
             f"peak load seen {got['peak_load_seen']:.2f}, exit {got['exit']}, record {'written' if line['record_written'] else 'MISSING'}"
             + (f"; OTHER PYTORCH PROCESSES SEEN BESIDE IT: {got['other_pytorch_processes_seen_beside_it']}" if got["other_pytorch_processes_seen_beside_it"] else ""))
         done += 1
+        # the readings of the new network, in the same slot: at once when no other process has PyTorch loaded or the only
+        # ones are known readings of another session; otherwise they are left for a later slot
+        others = other_torch_processes()
+        if not others:
+            post_steps(env)
+        elif all(is_known_reading(pid) for pid, _ in others):
+            post_steps(env, beside_readings=True)
+        else:
+            say(f"the readings are left for later: another process with PyTorch that is no known reading: {others}")
         if args.max_jobs and done >= args.max_jobs:
             say(f"--max-jobs {args.max_jobs} reached")
             break
-    waited_total += wait_for_a_free_machine("the closing steps")
-    post_steps(env)
+    waited_total += wait_for_a_free_machine("the closing steps", env)
+    post_steps(env, everything=True)
     left = [j["id"] for j in jobs() if not Path(j["record"]).exists()]
     say(f"queue ended: {done} trainings run in this call, {len(failed)} failed {failed if failed else ''}, {len(left)} jobs without a record; "
         f"{trainings_started()} trainings started in all; waited {waited_total / 60.0:.0f} min for the machine in all")

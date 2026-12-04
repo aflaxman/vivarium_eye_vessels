@@ -1,0 +1,66 @@
+components:
+  vivarium_eye_vessels.components:
+  - vasculature.RetinalVasculature()
+  - vasculature.VesselNetworkObserver()
+  - vessel_visualizer.VesselVisualizer()
+configuration:
+  randomness:
+    random_seed: 123456
+  time:
+    start:
+      year: 2025
+      month: 1
+      day: 1
+    end:
+      year: 2025
+      month: 11
+      day: 17
+    step_size: 1
+  population:
+    population_size: 0
+  retinal_vasculature:
+    geometry_interval: 30
+    plexus:
+      h: 0.2
+      h_macula: 0.118
+      front_speed_mm_per_day: 0.2
+      disc:
+      - 4.7
+      - 0.5
+      fine_gain: 1.5
+      refine_rounds: 40
+      refine_template: 0.0
+      refine_touch: 0.0
+      refine_hold: 1
+    geometry:
+      twig:
+      - 0.485
+      - 23.5
+      couple_spread: 1.0
+  vessel_network_observer:
+    output_directory: null
+    snapshot_interval: 0
+    write_volume: false
+    volume_shape:
+    - 500
+    - 500
+    - 50
+    volume_extent:
+    - - -9.0
+      - 9.0
+    - - -9.0
+      - 9.0
+    - - -0.9
+      - 0.9
+  vessel_visualizer:
+    open_window: false
+    window_size:
+    - 1000
+    - 800
+    draw_interval: 2
+    hold_at_end: true
+    show:
+      arteries: true
+      veins: true
+      tissue: true
+      plexus: true

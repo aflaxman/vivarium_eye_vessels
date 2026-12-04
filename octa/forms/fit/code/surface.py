@@ -136,6 +136,9 @@ class Surface:
         a_bar, beta = np.zeros(len(self.stats)), []
         for s in range(len(self.stats)):
             have = np.isfinite(self.d_mean[s]) & (w > 0)
+            if not have.any():  # a bootstrap draw without a picture that has this statistic (few scans; no wide vessel found): the statistic says nothing in this draw
+                beta.append(np.zeros(self.q[s]))
+                continue
             A = np.tensordot(w[have], self.A[s][have], axes=1) + ridge * np.eye(self.q[s])
             bs = np.linalg.solve(A, np.tensordot(w[have], self.b[s][have], axes=1))
             a = self.d_mean[s, have] - self.phi_mean[s][have] @ bs

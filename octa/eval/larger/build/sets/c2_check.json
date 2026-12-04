@@ -1,0 +1,58 @@
+{
+ "made_now": true,
+ "made_s": 156.6,
+ "checked_utc": "2026-12-04 18:02:37",
+ "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/larger/build/sets/null_curves_b",
+ "seed": 20261204,
+ "n_images": 300,
+ "label_fractions": {
+  "all": 0.4368,
+  "large": 0.0665,
+  "thick": 0.158,
+  "thin": 0.0835
+ },
+ "versions": {
+  "pillow": "13.0.0",
+  "numpy": "2.4.6"
+ },
+ "c1": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/simsets/null_curves",
+  "seed": 20261203,
+  "n_images": 300,
+  "label_fractions": {
+   "all": 0.4365,
+   "large": 0.0673,
+   "thick": 0.1605,
+   "thin": 0.083
+  },
+  "versions": {
+   "pillow": "13.0.0",
+   "numpy": "2.4.6"
+  }
+ },
+ "fingerprints_large": {
+  "U": "c2d8ab1401a39b90cbe8a239f6cc761a",
+  "N": "2b2e93b027b02dcaf248d7402cd27f41",
+  "C1": "28e5347a35c0a5c411b57ba482437c3c",
+  "C2": "cd197f011a37e12ce63b9c7237c84c29"
+ },
+ "pictures": {
+  "U": 96,
+  "N": 96,
+  "C1": 300,
+  "C2": 300
+ },
+ "checks": {
+  "the set on disk is what make_null_set makes now (its own check of the first five pictures)": true,
+  "300 pictures, seed 20261204, role null, the same library versions as the first set": true,
+  "the first set has the seed 20261203 and 300 pictures": true,
+  "no file of images of the second set has the bytes of a file of the first (300 against 300, by SHA-256)": true,
+  "no file of labels/large of the second set has the bytes of a file of the first (300 against 300, by SHA-256)": true,
+  "the four sets are four sets of pictures (four fingerprints)": true,
+  "pictures: U 96, N 96, C1 300, C2 300": true
+ },
+ "shared_files": {
+  "images": 0,
+  "labels/large": 0
+ }
+}

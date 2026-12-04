@@ -1,0 +1,414 @@
+eye 6002 3 mm about (0.0, 0.0): 18.4 s, 533.6 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 2.4572632498230345}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/2v/0.69mm/one node: a junction of a li; 0.52mm/1v/0.56mm/one node: a junction of a li; 0.56mm/5v/1.05mm/one node: a junction of a li; 0.60mm/5v/0.85mm/one node: a junction of a li; 0.68mm/2v/1.68mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 6, 'mm': 3.0686789919379858}, saved {'pieces': 13, 'mm': 0.1395511143669719, 'by_bed': {'1': 0.1396}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/3v/0.62mm/one node: a junction of a li; 0.52mm/1v/0.56mm/one node: a junction of a li; 0.60mm/5v/0.85mm/one node: a junction of a li; 0.59mm/26v/2.04mm/one node: a junction of a li; 0.60mm/7v/1.32mm/one node: a junction of a li; 0.54mm/6v/1.05mm/one node: a junction of a li; 0.56mm/5v/1.05mm/one node: a junction of a li; 0.68mm/2v/1.68mm/nothing (an island)
+08:49:02 e6002_f3 rc=0 20 s load 3.52
+eye 6003 3 mm about (0.0, 0.0): 16.5 s, 514.9 MB
+  with bed 0: prototype left in built box {'vessels': 21, 'mm': 3.512813025257336}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.78mm/23v/3.20mm/one node: a junction of a li; 0.52mm/1v/0.57mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 21, 'mm': 3.512813025257336}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.78mm/23v/3.20mm/one node: a junction of a li; 0.52mm/1v/0.57mm/one node: a junction of a li
+08:49:19 e6003_f3 rc=0 17 s load 3.40
+eye 6004 3 mm about (0.0, 0.0): 15.3 s, 499.1 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.7547612096662782}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.55mm/7v/1.32mm/one node: a junction of a li; 0.53mm/2v/0.63mm/one node: a junction of a li; 0.61mm/5v/1.27mm/one node: a junction of a li; 0.56mm/2v/0.73mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 24, 'mm': 3.620971989071482}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.60mm/7v/1.39mm/one node: a junction of a li; 0.61mm/5v/1.27mm/one node: a junction of a li; 0.53mm/2v/0.63mm/one node: a junction of a li; 0.56mm/2v/0.73mm/one place on a drawn vein (n; 0.75mm/21v/2.80mm/nothing (an island)
+08:49:36 e6004_f3 rc=0 17 s load 3.39
+eye 6005 3 mm about (0.0, 0.0): 17.5 s, 488.6 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.7330960614234417}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/11v/0.92mm/one node: a junction of a li; 0.66mm/8v/1.20mm/one node: a junction of a li; 0.53mm/4v/0.58mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 1.3252395014626646}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.55mm/4v/0.61mm/one node: a junction of a li; 0.66mm/8v/1.20mm/one node: a junction of a li; 0.57mm/11v/0.92mm/one node: a junction of a li; 0.53mm/1v/0.56mm/one node: a junction of a li
+08:49:54 e6005_f3 rc=0 18 s load 3.28
+eye 6006 3 mm about (0.0, 0.0): 17.8 s, 477.5 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 1.3994824208903416}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.55mm/2v/0.78mm/one node: a junction of a li; 0.64mm/6v/1.31mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 5, 'mm': 1.3994824208903416}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/6v/1.31mm/one node: a junction of a li; 0.55mm/2v/0.78mm/one node: a junction of a li
+08:50:13 e6006_f3 rc=0 19 s load 3.27
+eye 6007 3 mm about (0.0, 0.0): 16.8 s, 485.9 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/2v/0.84mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 
+08:50:31 e6007_f3 rc=0 18 s load 3.45
+eye 6008 3 mm about (0.0, 0.0): 17.0 s, 500.0 MB
+  with bed 0: prototype left in built box {'vessels': 11, 'mm': 1.867817791106498}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/5v/0.97mm/one node: a junction of a li; 0.50mm/4v/0.76mm/one node: a junction of a li; 0.75mm/18v/2.26mm/one node: a junction of a li; 0.51mm/8v/1.43mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 12, 'mm': 2.3978177911064975}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.53mm/one node: a junction of a li; 0.50mm/4v/0.76mm/one node: a junction of a li; 0.75mm/18v/2.26mm/one node: a junction of a li; 0.51mm/8v/1.43mm/places on drawn veins only
+08:50:49 e6008_f3 rc=0 18 s load 3.32
+eye 6901 3 mm about (0.0, 0.0): 14.5 s, 476.6 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.6561683352124834}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.59mm/one node: a junction of a li; 0.53mm/2v/0.73mm/one node: a junction of a li; 0.56mm/9v/1.39mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 0.9842586266960547}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/2v/0.73mm/one node: a junction of a li; 0.59mm/3v/0.99mm/one node: a junction of a li; 0.51mm/5v/1.20mm/one node: a junction of a li; 0.56mm/9v/1.39mm/one node: a junction of a li
+08:51:05 e6901_f3 rc=0 16 s load 3.25
+eye 6902 3 mm about (0.0, 0.0): 15.7 s, 486.5 MB
+  with bed 0: prototype left in built box {'vessels': 11, 'mm': 1.524586219983593}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.60mm/6v/1.34mm/one node: a junction of a li; 0.52mm/10v/1.49mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 12, 'mm': 2.5053780502940604}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.65mm/2v/1.29mm/one node: a junction of a li; 0.60mm/6v/1.34mm/one node: a junction of a li; 0.52mm/10v/1.49mm/places on drawn veins only
+08:51:21 e6902_f3 rc=0 16 s load 3.20
+eye 6903 3 mm about (0.0, 0.0): 15.8 s, 496.7 MB
+  with bed 0: prototype left in built box {'vessels': 15, 'mm': 2.0213936006215034}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/16v/2.49mm/one node: a junction of a li; 0.83mm/16v/2.35mm/one node: a junction of a li; 0.59mm/2v/0.71mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 18, 'mm': 2.4124885444677124}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/16v/2.49mm/one node: a junction of a li; 0.63mm/14v/1.78mm/one node: a junction of a li; 0.83mm/16v/2.35mm/one node: a junction of a li
+08:51:38 e6903_f3 rc=0 17 s load 3.28
+eye 6904 3 mm about (0.0, 0.0): 15.1 s, 484.6 MB
+  with bed 0: prototype left in built box {'vessels': 6, 'mm': 1.2866908659056961}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/5v/0.94mm/one node: a junction of a li; 0.83mm/15v/2.67mm/one node: a junction of a li; 0.58mm/8v/2.14mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 7, 'mm': 2.020167590479552}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.83mm/15v/2.67mm/one node: a junction of a li; 0.58mm/8v/2.14mm/one node: a junction of a li; 0.61mm/5v/1.51mm/one node: a junction of a li; 0.69mm/6v/1.33mm/one node: a junction of a li
+08:51:54 e6904_f3 rc=0 16 s load 3.15
+eye 6905 3 mm about (0.0, 0.0): 18.9 s, 544.7 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 1.1765218389252516}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/3v/1.18mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 3, 'mm': 1.1765218389252516}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/3v/1.18mm/nothing (an island)
+08:52:14 e6905_f3 rc=0 20 s load 3.25
+eye 6906 3 mm about (0.0, 0.0): 18.0 s, 506.9 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 1.4070280075615869}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.70mm/11v/1.69mm/one node: a junction of a li; 0.54mm/1v/0.85mm/one node: a junction of a li; 0.62mm/14v/2.01mm/one node: a junction of a li; 0.51mm/3v/0.75mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 5, 'mm': 1.4070280075615869}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.62mm/14v/2.01mm/one node: a junction of a li; 0.70mm/11v/1.69mm/one node: a junction of a li; 0.54mm/1v/0.85mm/one node: a junction of a li; 0.51mm/3v/0.75mm/one place on a drawn vein (n
+08:52:33 e6906_f3 rc=0 19 s load 3.33
+eye 6907 3 mm about (0.0, 0.0): 16.4 s, 507.0 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/6v/1.51mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 3, 'mm': 0.35555769645349844}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/4v/0.78mm/one node: a junction of a li; 0.56mm/6v/1.51mm/places on drawn veins only
+08:52:51 e6907_f3 rc=0 18 s load 3.42
+eye 6908 3 mm about (0.0, 0.0): 16.2 s, 495.8 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.07000000000000052}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/2v/0.70mm/one node: a junction of a li; 0.55mm/4v/0.71mm/places on drawn veins only; 0.69mm/4v/1.15mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 3, 'mm': 0.7443458515755569}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/2v/0.70mm/one node: a junction of a li; 0.53mm/1v/0.63mm/one node: a junction of a li; 0.55mm/8v/1.42mm/one node: a junction of a li; 0.55mm/4v/0.71mm/places on drawn veins only; 0.69mm/4v/1.15mm/one place on a drawn vein (n
+08:53:08 e6908_f3 rc=0 17 s load 3.30
+eye 6909 3 mm about (0.0, 0.0): 15.8 s, 532.8 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.6685166826770331}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.55mm/2v/0.89mm/one node: a junction of a li; 0.50mm/2v/1.01mm/one node: a junction of a li; 0.54mm/2v/0.72mm/one node: a junction of a li; 0.54mm/11v/1.27mm/one node: a junction of a li; 0.67mm/3v/0.86mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 36, 'mm': 3.8308504796411134}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/2v/1.01mm/one node: a junction of a li; 0.77mm/28v/3.24mm/one node: a junction of a li; 0.55mm/2v/0.89mm/one node: a junction of a li; 0.68mm/22v/2.09mm/places on drawn veins only
+08:53:24 e6909_f3 rc=0 16 s load 3.23
+eye 6910 3 mm about (0.0, 0.0): 14.7 s, 476.7 MB
+  with bed 0: prototype left in built box {'vessels': 17, 'mm': 3.5847343775120972}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.53mm/one node: a junction of a li; 0.51mm/4v/0.79mm/one node: a junction of a li; 0.85mm/24v/3.25mm/one node: a junction of a li; 0.62mm/4v/1.37mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 27, 'mm': 4.913359388999945}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/4v/0.79mm/one node: a junction of a li; 0.85mm/21v/2.89mm/one node: a junction of a li; 0.68mm/13v/1.76mm/one node: a junction of a li; 0.51mm/1v/0.53mm/one node: a junction of a li; 0.62mm/4v/1.37mm/places on drawn veins only
+08:53:40 e6910_f3 rc=0 16 s load 3.25
+eye 6001 3 mm about (0.0, 0.0): 17.9 s, 548.8 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.541877800348748}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.54mm/one node: a junction of a li; 0.72mm/5v/1.21mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 1, 'mm': 0.541877800348748}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.54mm/one node: a junction of a li
+08:53:59 e6001_f3 (again, the count over what is saved corrected) rc=0 29 s
+eye 6911 3 mm about (0.0, 0.0): 17.7 s, 542.8 MB
+  with bed 0: prototype left in built box {'vessels': 16, 'mm': 4.240937563412484}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.96mm/15v/2.99mm/one node: a junction of a li; 0.60mm/1v/0.78mm/one node: a junction of a li; 0.58mm/2v/0.71mm/one node: a junction of a li; 0.56mm/3v/0.81mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 102, 'mm': 11.333302576890521}, saved {'pieces': 297, 'mm': 3.349560314135837, 'by_bed': {'1': 3.3105, '4': 0.0391}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.60mm/2v/0.73mm/one node: a junction of a li; 0.96mm/15v/2.99mm/one node: a junction of a li; 0.58mm/1v/0.76mm/one node: a junction of a li; 0.62mm/3v/0.89mm/one node: a junction of a li; 0.57mm/41v/3.35mm/one node: a junction of a li; 0.62mm/44v/2.88mm/one node: a junction of a li; 0.60mm/1v/0.78mm/one node: a junction of a li
+08:54:17 e6911_f3 rc=0 37 s load 3.24
+eye 6002 3 mm about (0.0, 0.0): 17.4 s, 532.4 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 2.4572632498230345}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/2v/0.69mm/one node: a junction of a li; 0.52mm/1v/0.56mm/one node: a junction of a li; 0.56mm/5v/1.05mm/one node: a junction of a li; 0.60mm/5v/0.85mm/one node: a junction of a li; 0.68mm/2v/1.68mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 6, 'mm': 3.0686789919379858}, saved {'pieces': 13, 'mm': 0.1395511143669719, 'by_bed': {'1': 0.1396}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/3v/0.62mm/one node: a junction of a li; 0.52mm/1v/0.56mm/one node: a junction of a li; 0.60mm/5v/0.85mm/one node: a junction of a li; 0.59mm/26v/2.04mm/one node: a junction of a li; 0.60mm/7v/1.32mm/one node: a junction of a li; 0.54mm/6v/1.05mm/one node: a junction of a li; 0.56mm/5v/1.05mm/one node: a junction of a li; 0.68mm/2v/1.68mm/nothing (an island)
+08:54:36 e6002_f3 (again, the count over what is saved corrected) rc=0 37 s
+eye 6912 3 mm about (0.0, 0.0): 17.3 s, 535.9 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.1982773009629026}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/5v/1.06mm/one node: a junction of a li; 0.64mm/2v/0.89mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 11, 'mm': 1.3599715901761869}, saved {'pieces': 56, 'mm': 0.6475014905474797, 'by_bed': {'1': 0.6475}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/17v/1.59mm/one node: a junction of a li; 0.59mm/5v/1.06mm/one node: a junction of a li; 0.71mm/29v/2.12mm/one place on a drawn artery 
+08:54:54 e6912_f3 rc=0 37 s load 3.21
+eye 6003 3 mm about (0.0, 0.0): 17.9 s, 511.5 MB
+  with bed 0: prototype left in built box {'vessels': 21, 'mm': 3.512813025257336}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.78mm/23v/3.20mm/one node: a junction of a li; 0.52mm/1v/0.57mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 21, 'mm': 3.512813025257336}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.78mm/23v/3.20mm/one node: a junction of a li; 0.52mm/1v/0.57mm/one node: a junction of a li
+08:55:13 e6003_f3 (again, the count over what is saved corrected) rc=0 37 s
+eye 6913 3 mm about (0.0, 0.0): 16.8 s, 511.8 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.4400000000000004}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/2v/0.79mm/one node: a junction of a li; 0.68mm/10v/1.56mm/one node: a junction of a li; 0.62mm/6v/0.93mm/one node: a junction of a li; 0.51mm/2v/0.74mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 2, 'mm': 0.4400000000000004}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.68mm/10v/1.56mm/one node: a junction of a li; 0.51mm/2v/0.79mm/one node: a junction of a li; 0.62mm/6v/0.93mm/one node: a junction of a li; 0.51mm/2v/0.74mm/one node: a junction of a li
+08:55:31 e6913_f3 rc=0 37 s load 3.32
+eye 6004 3 mm about (0.0, 0.0): 16.6 s, 498.0 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.7547612096662782}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.55mm/7v/1.32mm/one node: a junction of a li; 0.53mm/2v/0.63mm/one node: a junction of a li; 0.61mm/5v/1.27mm/one node: a junction of a li; 0.56mm/2v/0.73mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 24, 'mm': 3.620971989071482}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.60mm/7v/1.39mm/one node: a junction of a li; 0.61mm/5v/1.27mm/one node: a junction of a li; 0.53mm/2v/0.63mm/one node: a junction of a li; 0.56mm/2v/0.73mm/one place on a drawn vein (n; 0.75mm/21v/2.80mm/nothing (an island)
+08:55:48 e6004_f3 (again, the count over what is saved corrected) rc=0 35 s
+eye 6914 3 mm about (0.0, 0.0): 17.3 s, 529.1 MB
+  with bed 0: prototype left in built box {'vessels': 39, 'mm': 5.573362842862215}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/3v/0.87mm/one node: a junction of a li; 0.56mm/15v/1.87mm/one node: a junction of a li; 0.56mm/7v/1.03mm/one place on a drawn vein (n; 0.62mm/17v/2.27mm/nothing (an island); 0.54mm/8v/1.34mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 40, 'mm': 5.582428639626693}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/3v/0.87mm/one node: a junction of a li; 0.56mm/15v/1.87mm/one node: a junction of a li; 0.50mm/10v/1.24mm/one node: a junction of a li; 0.56mm/7v/1.03mm/one place on a drawn vein (n; 0.62mm/17v/2.27mm/nothing (an island); 0.54mm/8v/1.34mm/nothing (an island)
+08:56:07 e6914_f3 rc=0 36 s load 3.12
+eye 6005 3 mm about (0.0, 0.0): 16.9 s, 490.8 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.7330960614234417}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/11v/0.92mm/one node: a junction of a li; 0.66mm/8v/1.20mm/one node: a junction of a li; 0.53mm/4v/0.58mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 1.3252395014626646}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.55mm/4v/0.61mm/one node: a junction of a li; 0.66mm/8v/1.20mm/one node: a junction of a li; 0.57mm/11v/0.92mm/one node: a junction of a li; 0.53mm/1v/0.56mm/one node: a junction of a li
+08:56:25 e6005_f3 (again, the count over what is saved corrected) rc=0 37 s
+eye 6915 3 mm about (0.0, 0.0): 17.7 s, 544.1 MB
+  with bed 0: prototype left in built box {'vessels': 11, 'mm': 1.811897499411144}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/12v/1.94mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 75, 'mm': 8.366723802306304}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 1.20mm/65v/7.21mm/one node: a junction of a li; 0.53mm/10v/1.26mm/one node: a junction of a li; 0.56mm/12v/1.94mm/places on drawn veins only
+08:56:57 e6915_f3 rc=0 50 s load 3.34
+eye 6006 3 mm about (0.0, 0.0): 14.9 s, 478.0 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 1.3994824208903416}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.55mm/2v/0.78mm/one node: a junction of a li; 0.64mm/6v/1.31mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 5, 'mm': 1.3994824208903416}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/6v/1.31mm/one node: a junction of a li; 0.55mm/2v/0.78mm/one node: a junction of a li
+08:57:13 e6006_f3 (again, the count over what is saved corrected) rc=0 48 s
+eye 6916 3 mm about (0.0, 0.0): 17.9 s, 539.0 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 0.4101216153189774}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.60mm/7v/1.31mm/one node: a junction of a li; 0.56mm/17v/1.61mm/one node: a junction of a li; 0.50mm/2v/0.92mm/one node: a place on a drawn; 0.53mm/10v/1.52mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 7, 'mm': 0.6847767459472511}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.60mm/7v/1.31mm/one node: a junction of a li; 0.53mm/10v/1.52mm/one node: a junction of a li; 0.53mm/4v/0.68mm/one node: a junction of a li
+08:57:32 e6916_f3 rc=0 35 s load 3.64
+eye 6007 3 mm about (0.0, 0.0): 15.7 s, 488.2 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/2v/0.84mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 
+08:57:49 e6007_f3 (again, the count over what is saved corrected) rc=0 36 s
+eye 6001 4 mm about (0.5, 0.0): 25.0 s, 657.1 MB
+  with bed 0: prototype left in built box {'vessels': 10, 'mm': 1.2383476755513574}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.65mm/4v/1.36mm/one node: a junction of a li; 0.61mm/4v/0.78mm/one node: a junction of a li; 0.53mm/7v/1.40mm/one node: a junction of a li; 0.52mm/15v/1.67mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 5, 'mm': 1.1805137978520053}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.61mm/4v/0.78mm/one node: a junction of a li; 0.76mm/15v/2.68mm/one node: a junction of a li; 0.53mm/7v/1.40mm/one node: a junction of a li
+08:58:15 e6001_m4 rc=0 43 s load 3.66
+eye 6008 3 mm about (0.0, 0.0): 16.5 s, 502.9 MB
+  with bed 0: prototype left in built box {'vessels': 11, 'mm': 1.867817791106498}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/5v/0.97mm/one node: a junction of a li; 0.50mm/4v/0.76mm/one node: a junction of a li; 0.75mm/18v/2.26mm/one node: a junction of a li; 0.51mm/8v/1.43mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 12, 'mm': 2.3978177911064975}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.53mm/one node: a junction of a li; 0.50mm/4v/0.76mm/one node: a junction of a li; 0.75mm/18v/2.26mm/one node: a junction of a li; 0.51mm/8v/1.43mm/places on drawn veins only
+08:58:32 e6008_f3 (again, the count over what is saved corrected) rc=0 43 s
+eye 6002 4 mm about (0.5, 0.0): 26.4 s, 632.7 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 1.579725845694276}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/1v/0.56mm/one node: a junction of a li; 0.68mm/2v/1.68mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 6, 'mm': 2.8167980403629134}, saved {'pieces': 13, 'mm': 0.1395511143669719, 'by_bed': {'1': 0.1396}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/26v/2.04mm/one node: a junction of a li; 0.52mm/1v/0.56mm/one node: a junction of a li; 0.50mm/1v/0.52mm/one node: a junction of a li; 0.52mm/3v/0.81mm/one node: a junction of a li; 0.54mm/6v/1.01mm/one node: a place on a drawn; 0.68mm/2v/1.68mm/nothing (an island)
+08:59:00 e6002_m4 rc=0 45 s load 3.35
+eye 6003 4 mm about (0.5, 0.0): 24.4 s, 630.0 MB
+  with bed 0: prototype left in built box {'vessels': 21, 'mm': 3.512813025257336}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.78mm/23v/3.20mm/one node: a junction of a li; 0.52mm/1v/0.57mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 21, 'mm': 3.512813025257336}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/1v/0.57mm/one node: a junction of a li; 0.78mm/23v/3.20mm/one node: a junction of a li
+08:59:40 e6003_m4 rc=0 40 s load 3.05
+eye 6004 4 mm about (0.5, 0.0): 22.2 s, 624.3 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 1.0123759230498757}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.72mm/10v/2.05mm/one node: a junction of a li; 0.53mm/8v/1.03mm/one place on a drawn vein (n; 0.56mm/2v/0.73mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 6, 'mm': 1.591693141443819}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.52mm/1v/0.58mm/one node: a junction of a li; 0.72mm/10v/2.05mm/one node: a junction of a li; 0.53mm/8v/1.03mm/one place on a drawn vein (n; 0.56mm/2v/0.73mm/one place on a drawn vein (n
+09:00:16 e6004_m4 rc=0 36 s load 3.14
+eye 6005 4 mm about (0.5, 0.0): 24.4 s, 603.6 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 1.559530265504791}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.66mm/8v/1.20mm/one node: a junction of a li; 0.53mm/4v/0.58mm/one node: a junction of a li; 0.59mm/3v/1.26mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 1.8908850309079352}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.62mm/23v/2.62mm/one node: a junction of a li; 0.59mm/3v/1.26mm/one node: a junction of a li; 0.55mm/4v/0.61mm/one node: a junction of a li; 0.66mm/8v/1.20mm/one node: a junction of a li
+09:00:52 e6005_m4 rc=0 36 s load 3.14
+eye 6006 4 mm about (0.5, 0.0): 23.6 s, 583.4 MB
+  with bed 0: prototype left in built box {'vessels': 24, 'mm': 3.491302494833843}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/10v/1.12mm/one node: a junction of a li; 0.57mm/20v/2.33mm/one node: a junction of a li; 0.61mm/13v/2.54mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 26, 'mm': 3.7809223979871054}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.74mm/15v/2.14mm/one node: a junction of a li; 0.52mm/8v/1.58mm/one node: a junction of a li; 0.61mm/13v/2.54mm/one node: a junction of a li; 0.57mm/20v/2.33mm/one node: a junction of a li
+09:01:31 e6006_m4 rc=0 39 s load 3.08
+eye 6007 4 mm about (0.5, 0.0): 21.9 s, 609.5 MB
+  with bed 0: prototype left in built box {'vessels': 29, 'mm': 2.6541566191568386}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/2v/0.84mm/one node: a junction of a li; 0.61mm/22v/2.15mm/places on drawn veins only; 0.51mm/9v/1.01mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 29, 'mm': 2.6541566191568386}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.61mm/22v/2.15mm/places on drawn veins only; 0.51mm/9v/1.01mm/places on drawn veins only
+09:01:54 e6007_m4 rc=0 23 s load 3.12
+eye 6008 4 mm about (0.5, 0.0): 22.8 s, 610.6 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.5993428849623471}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/11v/1.44mm/one node: a junction of a li; 0.56mm/2v/0.96mm/one node: a junction of a li; 0.52mm/2v/0.80mm/one node: a junction of a li; 0.63mm/4v/1.23mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 2, 'mm': 0.8510433162769544}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/2v/0.80mm/one node: a junction of a li; 0.62mm/10v/1.57mm/one node: a junction of a li; 0.63mm/4v/1.23mm/one node: a junction of a li
+09:02:18 e6008_m4 rc=0 24 s load 3.08
+eye 6901 4 mm about (0.5, 0.0): 23.3 s, 586.1 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/2v/0.73mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 16, 'mm': 3.345578216125941}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/2v/0.73mm/one node: a junction of a li; 0.63mm/11v/1.64mm/one node: a junction of a li; 0.64mm/14v/2.49mm/one node: a junction of a li; 0.62mm/1v/0.71mm/one node: a junction of a li; 0.53mm/6v/0.81mm/places on drawn veins only
+09:02:42 e6901_m4 rc=0 24 s load 3.12
+eye 6902 4 mm about (0.5, 0.0): 21.3 s, 610.6 MB
+  with bed 0: prototype left in built box {'vessels': 12, 'mm': 1.7915774393356005}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/13v/1.36mm/one node: a junction of a li; 0.53mm/11v/0.99mm/one place on a drawn vein (n; 0.52mm/10v/1.49mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 22, 'mm': 3.315635743014447}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/13v/1.36mm/one node: a junction of a li; 0.55mm/6v/0.98mm/one node: a junction of a li; 0.63mm/14v/1.89mm/one node: a junction of a li; 0.53mm/11v/0.99mm/one place on a drawn vein (n; 0.52mm/10v/1.49mm/places on drawn veins only
+09:03:04 e6902_m4 rc=0 22 s load 3.08
+eye 6903 4 mm about (0.5, 0.0): 22.3 s, 615.5 MB
+  with bed 0: prototype left in built box {'vessels': 15, 'mm': 1.8249626531747838}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/16v/2.49mm/one node: a junction of a li; 0.51mm/10v/0.95mm/one node: a junction of a li; 0.51mm/17v/2.07mm/one node: a junction of a li; 0.59mm/2v/0.71mm/one node: a junction of a li; 0.50mm/11v/0.94mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 15, 'mm': 1.8249626531747838}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/16v/2.49mm/one node: a junction of a li; 0.51mm/10v/0.95mm/one node: a junction of a li; 0.51mm/17v/2.07mm/one node: a junction of a li; 0.50mm/11v/0.94mm/one place on a drawn vein (n
+09:03:28 e6903_m4 rc=0 24 s load 3.19
+eye 6904 4 mm about (0.5, 0.0): 22.2 s, 616.9 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 1 vessels 0.277 mm; wide tops: 
+  without   : prototype left in built box {'vessels': 32, 'mm': 3.2923097800783805}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/32v/3.29mm/one node: a junction of a li; 0.54mm/6v/0.92mm/one node: a junction of a li
+09:03:51 e6904_m4 rc=0 23 s load 3.06
+eye 6905 4 mm about (0.5, 0.0): 23.2 s, 628.8 MB
+  with bed 0: prototype left in built box {'vessels': 10, 'mm': 1.6790072713557511}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/4v/1.09mm/one node: a junction of a li; 0.58mm/2v/0.76mm/one node: a junction of a li; 0.61mm/11v/2.08mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 10, 'mm': 1.6790072713557511}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/5v/1.23mm/one node: a junction of a li; 0.58mm/2v/0.76mm/one node: a junction of a li; 0.61mm/11v/2.08mm/places on drawn veins only
+09:04:15 e6905_m4 rc=0 24 s load 3.30
+eye 6906 4 mm about (0.5, 0.0): 22.4 s, 625.7 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 1.297028007561587}, saved {'pieces': 41, 'mm': 0.44371152559265864, 'by_bed': {'1': 0.4437}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/2v/0.73mm/one node: a junction of a li; 0.51mm/4v/1.25mm/one node: a junction of a li; 0.54mm/1v/0.85mm/one node: a junction of a li; 0.70mm/11v/1.69mm/one node: a junction of a li; 0.56mm/2v/0.66mm/one node: a junction of a li; 0.61mm/12v/1.58mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 24, 'mm': 4.381214889963712}, saved {'pieces': 41, 'mm': 0.44371152559265864, 'by_bed': {'1': 0.4437}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/1v/0.85mm/one node: a junction of a li; 0.57mm/2v/0.73mm/one node: a junction of a li; 0.52mm/2v/0.73mm/one node: a junction of a li; 0.51mm/4v/1.25mm/one node: a junction of a li; 0.70mm/11v/1.69mm/one node: a junction of a li; 0.57mm/20v/2.51mm/places on drawn veins only; 0.61mm/12v/1.58mm/nothing (an island)
+09:04:38 e6906_m4 rc=0 23 s load 3.36
+eye 6907 4 mm about (0.5, 0.0): 21.1 s, 608.0 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.3000000000000001}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/5v/1.23mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 2, 'mm': 0.7358885603862464}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/5v/1.23mm/one node: a junction of a li; 0.54mm/3v/0.71mm/one node: a junction of a li
+09:05:00 e6907_m4 rc=0 22 s load 3.41
+eye 6908 4 mm about (0.5, 0.0): 21.7 s, 605.4 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.24999999999999986}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/7v/1.03mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 1, 'mm': 0.24999999999999986}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/7v/1.03mm/one node: a junction of a li
+09:05:23 e6908_m4 rc=0 23 s load 3.27
+eye 6909 4 mm about (0.5, 0.0): 26.0 s, 633.6 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.7800000000000006}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/8v/1.03mm/one node: a junction of a li; 0.54mm/2v/0.72mm/one node: a junction of a li; 0.74mm/2v/1.01mm/one node: a junction of a li; 0.52mm/8v/1.19mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 14, 'mm': 2.646623431479346}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/13v/2.02mm/one node: a junction of a li; 0.52mm/8v/1.19mm/one node: a junction of a li; 0.63mm/8v/1.03mm/one node: a junction of a li
+09:05:50 e6909_m4 rc=0 27 s load 3.53
+eye 6910 4 mm about (0.5, 0.0): 21.5 s, 575.7 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 1.3397376671633565}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/4v/1.22mm/one node: a junction of a li; 0.51mm/7v/1.26mm/one node: a junction of a li; 0.53mm/3v/0.67mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 11, 'mm': 2.115236864540159}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/4v/1.22mm/one node: a junction of a li; 0.51mm/7v/1.26mm/one node: a junction of a li; 0.53mm/3v/0.67mm/one node: a junction of a li; 0.55mm/12v/1.33mm/one node: a junction of a li
+09:06:13 e6910_m4 rc=0 23 s load 3.76
+eye 6911 4 mm about (0.5, 0.0): 23.1 s, 633.3 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 
+  without   : prototype left in built box {'vessels': 101, 'mm': 8.719663773890183}, saved {'pieces': 557, 'mm': 6.234165063698234, 'by_bed': {'1': 6.1951, '4': 0.0391}}; judge field proper: 45 vessels 4.137 mm; wide tops: 0.57mm/41v/3.35mm/one node: a junction of a li; 0.55mm/16v/2.49mm/one node: a junction of a li; 0.62mm/44v/2.88mm/one node: a junction of a li
+09:06:37 e6911_m4 rc=0 24 s load 4.03
+eye 6912 4 mm about (0.5, 0.0): 25.3 s, 617.7 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/2v/0.89mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 9, 'mm': 0.6475014905474797}, saved {'pieces': 56, 'mm': 0.6475014905474797, 'by_bed': {'1': 0.6475}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/5v/1.06mm/one node: a junction of a li; 0.71mm/29v/2.12mm/one place on a drawn artery 
+09:07:04 e6912_m4 rc=0 27 s load 4.42
+eye 6913 4 mm about (0.5, 0.0): 23.7 s, 646.6 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.8000000000000023}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.52mm/one node: a junction of a li; 0.62mm/6v/0.93mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 0.9700000000000017}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/1v/0.52mm/one node: a junction of a li; 0.51mm/11v/1.35mm/one node: a junction of a li; 0.56mm/11v/1.58mm/one node: a junction of a li; 0.62mm/6v/0.93mm/one node: a junction of a li
+09:07:29 e6913_m4 rc=0 25 s load 4.42
+eye 6914 4 mm about (0.5, 0.0): 22.0 s, 635.0 MB
+  with bed 0: prototype left in built box {'vessels': 28, 'mm': 2.4198380452555446}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/3v/0.87mm/one node: a junction of a li; 0.66mm/3v/1.01mm/one node: a junction of a li; 0.65mm/27v/2.45mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 26, 'mm': 2.4198380452555446}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/3v/0.87mm/one node: a junction of a li; 0.66mm/3v/1.01mm/one node: a junction of a li; 0.65mm/24v/2.11mm/nothing (an island)
+09:07:52 e6914_m4 rc=0 23 s load 4.24
+eye 6915 4 mm about (0.5, 0.0): 23.6 s, 633.4 MB
+  with bed 0: prototype left in built box {'vessels': 12, 'mm': 2.261652841045001}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/4v/1.20mm/one node: a junction of a li; 0.56mm/12v/1.94mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 12, 'mm': 2.261652841045001}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/4v/1.20mm/one node: a junction of a li; 0.56mm/12v/1.94mm/places on drawn veins only
+09:08:16 e6915_m4 rc=0 24 s load 3.76
+eye 6916 4 mm about (0.5, 0.0): 25.2 s, 630.8 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 0.5401216153189773}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/7v/1.08mm/one node: a junction of a li; 0.60mm/7v/1.31mm/one node: a junction of a li; 0.56mm/17v/1.61mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 50, 'mm': 4.6930414702044345}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/44v/3.17mm/one node: a junction of a li; 0.60mm/7v/1.31mm/one node: a junction of a li; 0.52mm/7v/1.08mm/one node: a junction of a li; 0.77mm/7v/1.96mm/one node: a junction of a li; 0.50mm/3v/0.64mm/one node: a junction of a li
+09:08:42 e6916_m4 rc=0 26 s load 3.75
+eye 6001 6 mm about (0.0, 0.0): 42.8 s, 908.4 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 1.2527707228241003}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/1v/0.57mm/one node: a junction of a li; 0.74mm/20v/2.96mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 3, 'mm': 1.122770722824102}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.74mm/17v/2.52mm/one node: a junction of a li; 0.52mm/1v/0.57mm/one node: a junction of a li
+09:09:26 e6001_f6 rc=0 44 s load 3.40
+eye 6002 6 mm about (0.0, 0.0): 37.4 s, 877.7 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.35000000000000003}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/2v/0.89mm/one node: a junction of a li; 0.70mm/13v/1.83mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 1.299709331451136}, saved {'pieces': 13, 'mm': 0.1395511143669719, 'by_bed': {'1': 0.1396}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.70mm/13v/1.83mm/one node: a junction of a li; 0.59mm/26v/2.04mm/one node: a junction of a li; 0.87mm/5v/1.71mm/one node: a junction of a li; 0.56mm/2v/0.89mm/one node: a junction of a li
+09:10:05 e6002_f6 rc=0 39 s load 3.49
+eye 6003 6 mm about (0.0, 0.0): 36.3 s, 861.3 MB
+  with bed 0: prototype left in built box {'vessels': 18, 'mm': 2.711881071864685}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.65mm/6v/1.64mm/one node: a junction of a li; 0.58mm/4v/1.11mm/one node: a junction of a li; 0.66mm/15v/2.06mm/one node: a junction of a li; 0.51mm/6v/1.17mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 44, 'mm': 4.773577858566873}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.65mm/6v/1.64mm/one node: a junction of a li; 0.62mm/4v/1.16mm/one node: a junction of a li; 0.66mm/15v/2.06mm/one node: a junction of a li; 0.56mm/26v/2.01mm/one node: a junction of a li; 0.51mm/6v/1.17mm/one place on a drawn vein (n
+09:10:42 e6003_f6 rc=0 37 s load 3.85
+eye 6004 6 mm about (0.0, 0.0): 42.2 s, 825.1 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.22247200267811182}, saved {'pieces': 21, 'mm': 0.22247200267811182, 'by_bed': {'1': 0.2225}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.55mm/8v/1.03mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 2, 'mm': 0.40849227470650207}, saved {'pieces': 21, 'mm': 0.22247200267811182, 'by_bed': {'1': 0.2225}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/20v/1.58mm/one node: a junction of a li; 0.56mm/7v/1.21mm/one node: a junction of a li; 0.55mm/8v/1.03mm/one node: a junction of a li
+09:11:25 e6004_f6 rc=0 43 s load 4.96
+eye 6005 6 mm about (0.0, 0.0): 37.4 s, 836.1 MB
+  with bed 0: prototype left in built box {'vessels': 8, 'mm': 1.2443451756301995}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.72mm/13v/1.54mm/one node: a junction of a li; 0.65mm/8v/1.30mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 10, 'mm': 1.8935565009941202}, saved {'pieces': 26, 'mm': 0.2724986738341685, 'by_bed': {'1': 0.2725}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.72mm/13v/1.54mm/one node: a junction of a li; 0.52mm/3v/0.73mm/one node: a junction of a li; 0.62mm/23v/2.62mm/one node: a junction of a li; 0.65mm/8v/1.30mm/places on drawn veins only
+09:12:03 e6005_f6 rc=0 38 s load 4.02
+eye 6006 6 mm about (0.0, 0.0): 33.7 s, 803.2 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.7022271336009765}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/4v/0.74mm/one node: a junction of a li; 0.70mm/6v/1.30mm/one node: a junction of a li; 0.56mm/12v/1.27mm/one node: a junction of a li; 0.50mm/8v/0.97mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 5, 'mm': 1.4174186418453414}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/4v/0.74mm/one node: a junction of a li; 0.56mm/12v/1.27mm/one node: a junction of a li; 0.50mm/5v/0.87mm/one node: a junction of a li; 0.50mm/8v/0.97mm/one node: a junction of a li; 0.70mm/6v/1.30mm/one node: a junction of a li; 0.57mm/2v/0.67mm/one place on a drawn artery 
+09:12:38 e6006_f6 rc=0 35 s load 3.20
+eye 6007 6 mm about (0.0, 0.0): 35.8 s, 814.9 MB
+  with bed 0: prototype left in built box {'vessels': 5, 'mm': 2.282028737481996}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/1v/0.53mm/one node: a junction of a li; 0.57mm/1v/0.59mm/one node: a junction of a li; 0.59mm/2v/0.89mm/one node: a junction of a li; 0.61mm/7v/1.14mm/one node: a junction of a li; 0.57mm/5v/1.14mm/one node: a junction of a li; 0.63mm/2v/0.84mm/one node: a junction of a li; 0.58mm/7v/1.27mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 19, 'mm': 4.677228044671303}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/5v/1.14mm/one node: a junction of a li; 0.61mm/7v/1.14mm/one node: a junction of a li; 0.63mm/16v/2.21mm/one node: a junction of a li; 0.52mm/1v/0.53mm/one node: a junction of a li; 0.57mm/1v/0.59mm/one node: a junction of a li; 0.86mm/10v/2.02mm/one node: a junction of a li; 0.58mm/7v/1.27mm/one place on a drawn vein (n
+09:13:15 e6007_f6 rc=0 37 s load 3.04
+eye 6008 6 mm about (0.0, 0.0): 40.2 s, 867.0 MB
+  with bed 0: prototype left in built box {'vessels': 7, 'mm': 1.8133601063439282}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/2v/0.73mm/one node: a junction of a li; 0.85mm/6v/1.95mm/one node: a place on a drawn; 0.59mm/11v/1.57mm/one node: a junction of a li; 0.56mm/2v/0.96mm/one node: a junction of a li; 0.71mm/5v/1.28mm/one node: a junction of a li; 0.50mm/4v/0.94mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 7, 'mm': 1.8231430777944841}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/11v/1.57mm/one node: a junction of a li; 0.71mm/5v/1.28mm/one node: a junction of a li; 0.60mm/10v/1.31mm/one node: a junction of a li; 0.59mm/2v/0.73mm/one node: a junction of a li; 0.50mm/4v/0.94mm/one place on a drawn vein (n
+09:14:09 e6008_f6 rc=0 54 s load 3.28
+eye 6901 6 mm about (0.0, 0.0): 35.6 s, 790.7 MB
+  with bed 0: prototype left in built box {'vessels': 14, 'mm': 2.8152228296071247}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/1v/0.61mm/one node: a junction of a li; 0.84mm/13v/2.60mm/one node: a junction of a li; 0.60mm/6v/1.22mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 15, 'mm': 2.853815376261303}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/6v/0.72mm/one node: a junction of a li; 0.56mm/1v/0.61mm/one node: a junction of a li; 0.84mm/13v/2.60mm/one node: a junction of a li; 0.60mm/6v/1.22mm/one place on a drawn vein (n
+09:14:46 e6901_f6 rc=0 37 s load 2.89
+eye 6902 6 mm about (0.0, 0.0): 35.9 s, 808.7 MB
+  with bed 0: prototype left in built box {'vessels': 6, 'mm': 0.6073887752893936}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/9v/1.39mm/places on drawn veins only; 0.52mm/6v/1.12mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 15, 'mm': 1.6543621192751568}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/11v/1.58mm/one node: a junction of a li; 0.60mm/2v/1.12mm/one node: a junction of a li; 0.56mm/9v/1.39mm/places on drawn veins only; 0.52mm/6v/1.12mm/one place on a drawn vein (n; 0.56mm/13v/1.52mm/one place on a drawn vein (n
+09:15:43 e6902_f6 rc=0 57 s load 2.96
+eye 6903 6 mm about (0.0, 0.0): 35.0 s, 839.1 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.9160062447122752}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.62mm/2v/1.25mm/one node: a junction of a li; 0.59mm/2v/0.71mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 25, 'mm': 3.6139098104422933}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.69mm/22v/2.55mm/one node: a junction of a li; 0.77mm/19v/2.32mm/one node: a junction of a li; 0.62mm/2v/1.25mm/one node: a junction of a li
+09:16:40 e6903_f6 rc=0 57 s load 3.62
+eye 6904 6 mm about (0.0, 0.0): 37.1 s, 818.9 MB
+  with bed 0: prototype left in built box {'vessels': 25, 'mm': 3.5505943394605577}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 1 vessels 0.277 mm; wide tops: 0.55mm/5v/1.09mm/one node: a junction of a li; 0.92mm/16v/2.68mm/one node: a junction of a li; 0.57mm/7v/0.94mm/one node: a junction of a li; 0.51mm/8v/0.89mm/places on drawn veins only; 0.52mm/10v/1.42mm/places on drawn veins only; 0.53mm/5v/0.87mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 57, 'mm': 6.842904119538938}, saved {'pieces': 229, 'mm': 2.448990887347411, 'by_bed': {'1': 2.419, '2': 0.03, '4': 0.0}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/32v/3.29mm/one node: a junction of a li; 0.55mm/5v/1.09mm/one node: a junction of a li; 0.92mm/16v/2.68mm/one node: a junction of a li; 0.57mm/7v/0.94mm/one node: a junction of a li; 0.51mm/8v/0.89mm/places on drawn veins only; 0.52mm/10v/1.42mm/places on drawn veins only; 0.53mm/5v/0.87mm/one place on a drawn vein (n
+09:17:19 e6904_f6 rc=0 39 s load 3.99
+eye 6905 6 mm about (0.0, 0.0): 36.2 s, 892.1 MB
+  with bed 0: prototype left in built box {'vessels': 6, 'mm': 1.0553743057028775}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/3v/0.79mm/one node: a junction of a li; 0.66mm/8v/1.97mm/one node: a junction of a li; 0.59mm/10v/1.67mm/one node: a place on a drawn; 0.62mm/14v/1.84mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 0.8755435419788479}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/3v/0.79mm/one node: a junction of a li; 0.62mm/5v/1.06mm/one node: a junction of a li; 0.66mm/8v/1.97mm/one node: a junction of a li; 0.62mm/14v/1.84mm/one node: a junction of a li
+09:17:56 e6905_f6 rc=0 37 s load 4.00
+eye 6906 6 mm about (0.0, 0.0): 40.5 s, 845.8 MB
+  with bed 0: prototype left in built box {'vessels': 10, 'mm': 2.8552816857114864}, saved {'pieces': 41, 'mm': 0.44371152559265864, 'by_bed': {'1': 0.4437}}; judge field proper: 2 vessels 0.46 mm; wide tops: 0.70mm/11v/1.69mm/one node: a junction of a li; 0.54mm/3v/1.21mm/one node: a junction of a li; 0.50mm/3v/0.60mm/one node: a junction of a li; 0.53mm/2v/0.69mm/one node: a junction of a li; 0.55mm/5v/1.09mm/one node: a junction of a li; 0.61mm/2v/0.94mm/one place on a drawn artery ; 0.56mm/2v/0.66mm/one node: a junction of a li; 0.59mm/9v/1.72mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 44, 'mm': 7.2026114732584965}, saved {'pieces': 41, 'mm': 0.44371152559265864, 'by_bed': {'1': 0.4437}}; judge field proper: 2 vessels 0.46 mm; wide tops: 0.79mm/9v/1.57mm/one node: a junction of a li; 0.54mm/3v/1.21mm/one node: a junction of a li; 0.70mm/11v/1.69mm/one node: a junction of a li; 0.58mm/5v/0.92mm/one node: a junction of a li; 0.53mm/3v/0.84mm/one node: a junction of a li; 0.93mm/26v/2.80mm/one node: a junction of a li; 0.55mm/5v/1.09mm/one node: a junction of a li; 0.59mm/9v/1.72mm/places on drawn veins only; 0.74mm/22v/2.49mm/places on drawn veins only
+09:18:38 e6906_f6 rc=0 42 s load 4.00
+eye 6907 6 mm about (0.0, 0.0): 45.3 s, 832.4 MB
+  with bed 0: prototype left in built box {'vessels': 18, 'mm': 2.5769751171871196}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.76mm/24v/2.96mm/one node: a junction of a li; 0.60mm/7v/1.02mm/one node: a junction of a li; 0.50mm/2v/0.89mm/one node: a junction of a li; 0.54mm/1v/0.56mm/one node: a junction of a li; 0.62mm/7v/1.10mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 16, 'mm': 2.6269751171871203}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.65mm/7v/1.07mm/one node: a junction of a li; 0.76mm/21v/2.37mm/one node: a junction of a li; 0.50mm/2v/0.89mm/one node: a junction of a li; 0.54mm/1v/0.56mm/one node: a junction of a li; 0.62mm/7v/1.10mm/one node: a junction of a li
+09:19:24 e6907_f6 rc=0 46 s load 4.66
+eye 6908 6 mm about (0.0, 0.0): 53.5 s, 836.8 MB
+  with bed 0: prototype left in built box {'vessels': 20, 'mm': 4.115022250179807}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.73mm/10v/2.82mm/places on drawn veins only; 0.51mm/5v/1.14mm/places on drawn veins only; 0.56mm/2v/0.71mm/one place on a drawn vein (n; 0.65mm/11v/1.73mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 18, 'mm': 3.8660990608444954}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.73mm/10v/2.82mm/places on drawn veins only; 0.56mm/2v/0.71mm/one place on a drawn vein (n; 0.65mm/11v/1.73mm/nothing (an island)
+09:20:50 e6908_f6 rc=0 86 s load 5.17
+eye 6909 6 mm about (0.0, 0.0): 50.6 s, 866.4 MB
+  with bed 0: prototype left in built box {'vessels': 7, 'mm': 2.261218889442236}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/4v/1.17mm/one node: a junction of a li; 0.63mm/4v/0.89mm/one node: a junction of a li; 0.60mm/5v/0.95mm/one node: a junction of a li; 0.54mm/2v/0.72mm/one node: a junction of a li; 1.06mm/6v/2.19mm/places on drawn veins only; 0.58mm/13v/1.19mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 6, 'mm': 2.261218889442236}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.60mm/5v/0.95mm/one node: a junction of a li; 0.57mm/2v/0.88mm/one node: a junction of a li; 0.63mm/4v/0.89mm/one node: a junction of a li; 0.73mm/4v/1.74mm/one place on a drawn vein (n; 0.58mm/13v/1.19mm/one place on a drawn vein (n
+09:21:50 e6909_f6 rc=0 60 s load 4.97
+eye 6910 6 mm about (0.0, 0.0): 35.0 s, 790.8 MB
+  with bed 0: prototype left in built box {'vessels': 13, 'mm': 2.1049673803987794}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/4v/1.30mm/one node: a junction of a li; 0.51mm/4v/0.85mm/one node: a junction of a li; 0.54mm/5v/1.21mm/one node: a junction of a li; 0.58mm/12v/1.83mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 13, 'mm': 2.1049673803987794}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/4v/1.30mm/one node: a junction of a li; 0.51mm/4v/0.85mm/one node: a junction of a li; 0.54mm/5v/1.21mm/one node: a junction of a li; 0.58mm/12v/1.83mm/places on drawn veins only
+09:22:26 e6910_f6 rc=0 36 s load 4.76
+eye 6911 6 mm about (0.0, 0.0): 39.4 s, 864.1 MB
+  with bed 0: prototype left in built box {'vessels': 27, 'mm': 3.470564249432533}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/15v/1.67mm/one node: a junction of a li; 0.77mm/2v/0.98mm/one node: a junction of a li; 0.57mm/5v/0.87mm/one node: a junction of a li; 0.70mm/19v/2.57mm/one node: a junction of a li; 0.65mm/21v/2.17mm/places on drawn veins only; 0.58mm/4v/1.02mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 112, 'mm': 9.704729313130766}, saved {'pieces': 557, 'mm': 6.234165063698234, 'by_bed': {'1': 6.1951, '4': 0.0391}}; judge field proper: 85 vessels 6.776 mm; wide tops: 0.70mm/19v/2.57mm/one node: a junction of a li; 0.62mm/44v/2.88mm/one node: a junction of a li; 0.57mm/5v/0.87mm/one node: a junction of a li; 0.57mm/15v/1.67mm/one node: a junction of a li; 0.57mm/41v/3.35mm/one node: a junction of a li; 0.65mm/21v/2.17mm/places on drawn veins only; 0.58mm/4v/1.02mm/one place on a drawn vein (n
+09:23:06 e6911_f6 rc=0 40 s load 4.65
+eye 6912 6 mm about (0.0, 0.0): 40.4 s, 870.8 MB
+  with bed 0: prototype left in built box {'vessels': 24, 'mm': 3.300987510584402}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/4v/0.87mm/one node: a junction of a li; 0.72mm/11v/1.47mm/one node: a junction of a li; 0.62mm/10v/1.58mm/one node: a junction of a li; 0.57mm/7v/1.43mm/one node: a junction of a li; 0.79mm/37v/4.68mm/one node: a junction of a li; 0.64mm/2v/0.89mm/one node: a junction of a li; 0.55mm/16v/1.83mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 36, 'mm': 4.534809804825937}, saved {'pieces': 56, 'mm': 0.6475014905474797, 'by_bed': {'1': 0.6475}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/4v/0.97mm/one node: a junction of a li; 0.72mm/11v/1.47mm/one node: a junction of a li; 0.62mm/10v/1.58mm/one node: a junction of a li; 0.57mm/7v/1.43mm/one node: a junction of a li; 0.79mm/37v/4.68mm/one node: a junction of a li; 0.57mm/13v/1.85mm/one node: a junction of a li; 0.55mm/16v/1.83mm/one node: a junction of a li; 0.71mm/29v/2.12mm/one place on a drawn artery 
+09:23:48 e6912_f6 rc=0 42 s load 5.10
+eye 6913 6 mm about (0.0, 0.0): 41.6 s, 865.1 MB
+  with bed 0: prototype left in built box {'vessels': 23, 'mm': 3.918705876848112}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.63mm/11v/1.59mm/one node: a place on a drawn; 0.55mm/13v/1.70mm/one node: a junction of a li; 0.57mm/5v/0.88mm/one node: a junction of a li; 0.66mm/2v/1.17mm/one node: a junction of a li; 0.52mm/6v/1.08mm/one node: a junction of a li; 0.53mm/2v/0.73mm/one node: a junction of a li; 0.54mm/2v/1.05mm/one place on a drawn vein (n; 0.55mm/11v/1.52mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 33, 'mm': 5.625284385675693}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.55mm/13v/1.70mm/one node: a junction of a li; 0.57mm/5v/0.88mm/one node: a junction of a li; 0.73mm/2v/0.90mm/one node: a junction of a li; 0.63mm/11v/1.59mm/one node: a place on a drawn; 0.52mm/6v/1.08mm/one node: a junction of a li; 0.66mm/2v/1.17mm/one node: a junction of a li; 0.54mm/8v/1.27mm/one node: a junction of a li; 0.64mm/8v/1.08mm/one node: a junction of a li; 0.69mm/18v/2.02mm/one node: a place on a drawn; 0.53mm/2v/0.73mm/one node: a junction of a li; 0.54mm/2v/1.05mm/one place on a drawn vein (n; 0.55mm/11v/1.52mm/places on drawn veins only
+09:24:30 e6913_f6 rc=0 42 s load 5.01
+eye 6914 6 mm about (0.0, 0.0): 44.5 s, 844.2 MB
+  with bed 0: prototype left in built box {'vessels': 7, 'mm': 2.0692734032126054}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/1v/0.57mm/one node: a junction of a li; 0.57mm/4v/0.66mm/one node: a junction of a li; 0.61mm/11v/1.56mm/one node: a junction of a li; 0.56mm/5v/1.17mm/one node: a junction of a li; 0.51mm/2v/0.89mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 7, 'mm': 2.2340747397596896}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/4v/0.83mm/one node: a junction of a li; 0.53mm/1v/0.57mm/one node: a junction of a li; 0.61mm/11v/1.56mm/one node: a junction of a li; 0.56mm/5v/1.17mm/one node: a junction of a li; 0.51mm/2v/0.89mm/one node: a junction of a li
+09:25:16 e6914_f6 rc=0 46 s load 5.38
+eye 6915 6 mm about (0.0, 0.0): 43.2 s, 885.9 MB
+  with bed 0: prototype left in built box {'vessels': 6, 'mm': 1.8973973748542607}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/4v/0.93mm/one node: a junction of a li; 0.56mm/5v/1.50mm/one node: a junction of a li; 0.56mm/4v/0.93mm/one node: a junction of a li; 0.52mm/7v/1.09mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 24, 'mm': 5.203083119583981}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/4v/0.93mm/one node: a junction of a li; 0.66mm/8v/2.15mm/one node: a junction of a li; 0.52mm/3v/0.69mm/one node: a junction of a li; 0.54mm/4v/0.93mm/one node: a junction of a li; 0.67mm/4v/0.92mm/one node: a junction of a li; 0.52mm/7v/1.09mm/places on drawn veins only; 0.61mm/11v/1.46mm/nothing (an island)
+09:26:01 e6915_f6 rc=0 45 s load 5.31
+eye 6916 6 mm about (0.0, 0.0): 36.0 s, 871.0 MB
+  with bed 0: prototype left in built box {'vessels': 13, 'mm': 3.458236577743161}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/1v/0.55mm/one node: a junction of a li; 0.56mm/17v/1.61mm/one node: a junction of a li; 0.84mm/1v/1.00mm/one node: a junction of a li; 1.11mm/22v/3.04mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 13, 'mm': 3.458236577743161}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/1v/0.55mm/one node: a junction of a li; 0.84mm/1v/1.00mm/one node: a junction of a li; 1.11mm/22v/3.04mm/places on drawn veins only
+09:26:56 e6916_f6 rc=0 55 s load 4.53
+09:26:56 census queue done
+eye 6001 4.5 mm about (4.38, 0.517): 27.0 s, 643.4 MB
+  with bed 0: prototype left in built box {'vessels': 21, 'mm': 2.1205775580935535}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.69mm/26v/2.59mm/one node: a junction of a li; 0.55mm/10v/1.89mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 54, 'mm': 7.811622427210371}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.54mm/7v/1.49mm/one node: a junction of a li; 0.78mm/16v/3.01mm/one node: a junction of a li; 0.69mm/23v/2.16mm/one node: a junction of a li; 0.76mm/24v/3.09mm/one node: a junction of a li
+09:27:29 e6001_d45 rc=0 28 s load 4.07
+eye 6002 4.5 mm about (4.584, 0.673): 28.4 s, 619.7 MB
+  with bed 0: prototype left in built box {'vessels': 11, 'mm': 2.0463114026883185}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/2v/0.78mm/one node: a junction of a li; 0.82mm/14v/3.29mm/one node: a junction of a li; 0.56mm/7v/1.34mm/one node: a junction of a li; 0.62mm/6v/1.33mm/places on drawn veins only; 0.59mm/8v/1.00mm/one place on a drawn vein (n; 0.60mm/6v/1.11mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 11, 'mm': 1.9880461099049198}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/7v/1.34mm/one node: a junction of a li; 0.51mm/2v/0.78mm/one node: a junction of a li; 0.59mm/26v/2.04mm/one node: a junction of a li; 0.60mm/6v/1.22mm/one node: a junction of a li; 0.62mm/6v/1.33mm/places on drawn veins only; 0.59mm/8v/1.00mm/one place on a drawn vein (n; 0.60mm/6v/1.11mm/one place on a drawn vein (n
+09:27:59 e6002_d45 rc=0 30 s load 3.89
+eye 6003 4.5 mm about (4.5, 0.158): 24.0 s, 605.5 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 1.0562485123385412}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/10v/1.61mm/one node: a junction of a li; 0.69mm/6v/1.24mm/one node: a junction of a li; 0.69mm/6v/1.26mm/one node: a junction of a li; 0.55mm/5v/0.94mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 30, 'mm': 3.06794529904073}, saved {'pieces': 186, 'mm': 2.0116967867021884, 'by_bed': {'1': 2.0117}}; judge field proper: 26 vessels 2.136 mm; wide tops: 0.69mm/6v/1.26mm/one node: a junction of a li; 0.69mm/6v/1.24mm/one node: a junction of a li; 0.56mm/10v/1.61mm/one node: a junction of a li; 0.56mm/26v/2.01mm/one node: a junction of a li; 0.55mm/5v/0.94mm/one place on a drawn vein (n
+09:28:25 e6003_d45 rc=0 26 s load 3.59
+eye 6004 4.5 mm about (5.152, 1.02): 22.2 s, 590.1 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.5499999999999969}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/10v/1.14mm/one node: a junction of a li; 0.51mm/4v/0.66mm/one node: a junction of a li; 0.52mm/5v/0.73mm/one node: a junction of a li; 0.55mm/2v/0.73mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 3, 'mm': 0.6099999999999968}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/5v/0.73mm/one node: a junction of a li; 0.52mm/8v/1.35mm/one node: a junction of a li; 0.56mm/10v/1.14mm/one node: a junction of a li; 0.51mm/4v/0.66mm/one node: a junction of a li; 0.55mm/2v/0.73mm/one place on a drawn vein (n
+09:28:48 e6004_d45 rc=0 23 s load 3.49
+eye 6005 4.5 mm about (4.42, 0.806): 25.7 s, 599.5 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.1299999999999998}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/2v/0.69mm/one node: a junction of a li; 0.68mm/2v/1.00mm/one node: a junction of a li; 0.54mm/11v/1.28mm/one node: a junction of a li; 0.52mm/4v/0.82mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 2, 'mm': 0.42921132536392165}, saved {'pieces': 28, 'mm': 0.29921132536392187, 'by_bed': {'1': 0.2992}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/4v/1.02mm/one node: a junction of a li; 0.52mm/2v/0.69mm/one node: a junction of a li; 0.54mm/11v/1.28mm/one node: a junction of a li; 0.62mm/23v/2.62mm/one node: a junction of a li; 0.52mm/4v/0.82mm/one place on a drawn vein (n
+09:29:15 e6005_d45 rc=0 27 s load 3.43
+eye 6006 4.5 mm about (4.397, 0.814): 28.5 s, 583.8 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.0499999999999996}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/2v/0.76mm/one node: a junction of a li; 0.51mm/10v/1.38mm/one node: a junction of a li; 0.65mm/14v/1.57mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 1, 'mm': 0.0499999999999996}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/2v/0.76mm/one node: a junction of a li; 0.51mm/10v/1.38mm/one node: a junction of a li; 0.65mm/14v/1.57mm/one place on a drawn vein (n
+09:30:03 e6006_d45 rc=0 48 s load 4.38
+eye 6007 4.5 mm about (4.797, 0.507): 27.5 s, 585.7 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 1.6146503961349368}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.59mm/2v/0.84mm/one node: a junction of a li; 0.74mm/2v/1.03mm/one node: a junction of a li; 0.57mm/5v/0.96mm/one node: a junction of a li; 0.55mm/4v/1.07mm/one node: a junction of a li; 0.57mm/1v/0.66mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 3, 'mm': 1.6146503961349368}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/5v/0.96mm/one node: a junction of a li; 0.74mm/2v/1.03mm/one node: a junction of a li; 0.57mm/1v/0.66mm/one node: a junction of a li; 0.55mm/4v/1.07mm/one node: a junction of a li
+09:31:06 e6007_d45 rc=0 63 s load 3.80
+eye 6008 4.5 mm about (4.739, 0.555): 26.3 s, 600.1 MB
+  with bed 0: prototype left in built box {'vessels': 7, 'mm': 0.5523056004914103}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/4v/0.91mm/one place on a drawn vein (n; 0.71mm/17v/1.82mm/places on drawn veins only
+  without   : prototype left in built box {'vessels': 7, 'mm': 0.5523056004914103}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/4v/0.91mm/one place on a drawn vein (n; 0.71mm/17v/1.82mm/places on drawn veins only
+09:31:49 e6008_d45 rc=0 43 s load 4.19
+eye 6901 4.5 mm about (4.785, 0.587): 21.2 s, 571.4 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/10v/0.98mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/10v/0.98mm/one place on a drawn vein (n
+09:32:48 e6901_d45 rc=0 59 s load 3.96
+eye 6902 4.5 mm about (4.718, 0.241): 22.7 s, 590.8 MB
+  with bed 0: prototype left in built box {'vessels': 4, 'mm': 1.2800000000000025}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.69mm/10v/1.63mm/one node: a junction of a li; 0.50mm/13v/0.97mm/one node: a junction of a li; 0.63mm/4v/1.11mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 23, 'mm': 3.1171286377793606}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.69mm/10v/1.63mm/one node: a junction of a li; 0.63mm/4v/1.11mm/one node: a junction of a li; 0.50mm/13v/0.97mm/one node: a junction of a li; 0.65mm/16v/2.03mm/one node: a junction of a li; 0.66mm/16v/1.60mm/one node: a junction of a li
+09:33:39 e6902_d45 rc=0 51 s load 4.12
+eye 6903 4.5 mm about (4.14, 0.136): 25.9 s, 601.8 MB
+  with bed 0: prototype left in built box {'vessels': 6, 'mm': 0.9077697183225488}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.74mm/16v/2.07mm/one node: a junction of a li; 0.54mm/11v/1.37mm/one node: a junction of a li; 0.59mm/2v/0.71mm/one node: a junction of a li; 0.62mm/13v/1.44mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 15, 'mm': 2.501798248833625}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.70mm/14v/2.30mm/one node: a junction of a li; 0.74mm/16v/2.07mm/one node: a junction of a li; 0.68mm/11v/1.58mm/one node: a junction of a li; 0.62mm/13v/1.44mm/one node: a junction of a li
+09:34:46 e6903_d45 rc=0 67 s load 3.71
+eye 6904 4.5 mm about (4.918, 0.598): 29.2 s, 595.7 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.2500000000000005}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.58mm/5v/1.20mm/one node: a junction of a li; 0.78mm/10v/1.43mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 55, 'mm': 7.3578485571326535}, saved {'pieces': 307, 'mm': 3.2923097800783805, 'by_bed': {'1': 3.2623, '2': 0.03, '4': 0.0}}; judge field proper: 32 vessels 3.541 mm; wide tops: 0.56mm/16v/1.40mm/one node: a junction of a li; 0.78mm/10v/1.43mm/one node: a junction of a li; 0.58mm/5v/1.20mm/one node: a junction of a li; 0.54mm/1v/0.63mm/one node: a junction of a li; 0.54mm/32v/3.29mm/one node: a junction of a li; 0.71mm/9v/1.38mm/places on drawn veins only; 0.67mm/5v/1.05mm/one place on a drawn vein (n; 0.56mm/2v/1.51mm/nothing (an island)
+09:36:16 e6904_d45 rc=0 90 s load 3.80
+eye 6905 4.5 mm about (4.422, 0.698): 33.5 s, 613.5 MB
+  with bed 0: prototype left in built box {'vessels': 14, 'mm': 2.4751026247937515}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.53mm/3v/0.74mm/one node: a junction of a li; 0.55mm/17v/1.96mm/one node: a junction of a li; 0.60mm/6v/0.90mm/one node: a junction of a li; 0.51mm/5v/0.98mm/one node: a junction of a li; 0.58mm/5v/0.95mm/one node: a junction of a li; 0.55mm/2v/0.85mm/one node: a junction of a li; 0.55mm/11v/1.09mm/nothing (an island)
+  without   : prototype left in built box {'vessels': 37, 'mm': 5.808480855279015}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/3v/0.72mm/one node: a junction of a li; 0.55mm/2v/0.85mm/one node: a junction of a li; 0.81mm/22v/2.85mm/one node: a junction of a li; 0.60mm/6v/0.90mm/one node: a junction of a li; 0.53mm/3v/0.74mm/one node: a junction of a li; 0.51mm/5v/0.98mm/one node: a junction of a li; 0.58mm/5v/0.95mm/one node: a junction of a li; 0.53mm/8v/0.95mm/nothing (an island); 0.61mm/12v/1.49mm/nothing (an island)
+09:37:26 e6905_d45 rc=0 70 s load 4.25
+eye 6906 4.5 mm about (5.19, 0.413): 26.6 s, 608.4 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.47115246136190225}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/8v/0.83mm/one node: a junction of a li; 0.53mm/4v/0.70mm/one node: a place on a drawn; 0.56mm/2v/0.66mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 21, 'mm': 3.10083144116327}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.72mm/16v/2.02mm/one node: a junction of a li; 0.51mm/8v/0.83mm/one node: a junction of a li; 0.53mm/4v/0.70mm/one node: a place on a drawn; 0.51mm/14v/1.85mm/one place on a drawn vein (n
+09:38:38 e6906_d45 rc=0 72 s load 3.48
+eye 6907 4.5 mm about (4.409, 0.663): 25.0 s, 594.3 MB
+  with bed 0: prototype left in built box {'vessels': 32, 'mm': 3.004305814284658}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/4v/0.77mm/one node: a junction of a li; 0.82mm/40v/4.27mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 24, 'mm': 3.004305814284658}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.50mm/4v/0.77mm/one node: a junction of a li; 0.75mm/28v/2.84mm/one node: a junction of a li
+09:39:21 e6907_d45 rc=0 43 s load 3.80
+eye 6908 4.5 mm about (4.882, 0.532): 25.1 s, 599.5 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.6100000000000004}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.73mm/17v/1.78mm/one node: a junction of a li; 0.54mm/5v/1.09mm/one node: a junction of a li; 0.63mm/2v/0.80mm/one node: a junction of a li; 0.61mm/2v/0.75mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 1.6915511020678604}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/7v/1.64mm/one node: a junction of a li; 0.73mm/17v/1.78mm/one node: a junction of a li; 0.54mm/5v/1.09mm/one node: a junction of a li
+09:40:58 e6908_d45 rc=0 97 s load 3.43
+eye 6909 4.5 mm about (5.16, 0.577): 25.3 s, 608.8 MB
+  with bed 0: prototype left in built box {'vessels': 0, 'mm': 0.0}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.52mm/4v/0.74mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 4, 'mm': 2.140526016641848}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.61mm/10v/1.30mm/one node: a place on a drawn; 0.52mm/4v/0.74mm/one node: a junction of a li; 0.75mm/3v/1.98mm/places on drawn veins only
+09:42:03 e6909_d45 rc=0 65 s load 3.06
+eye 6910 4.5 mm about (4.903, 0.875): 22.3 s, 585.8 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 1.2962755293810622}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.64mm/2v/0.87mm/one node: a junction of a li; 0.85mm/6v/1.82mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 16, 'mm': 3.5019628627312747}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.61mm/16v/1.50mm/one node: a junction of a li; 0.71mm/2v/0.98mm/one node: a junction of a li; 0.85mm/6v/1.82mm/one node: a junction of a li; 0.60mm/14v/2.29mm/one node: a junction of a li
+09:43:15 e6910_d45 rc=0 72 s load 3.27
+eye 6911 4.5 mm about (4.218, 0.498): 28.4 s, 616.4 MB
+  with bed 0: prototype left in built box {'vessels': 12, 'mm': 1.9609772362071085}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.85mm/19v/2.64mm/one node: a junction of a li; 0.53mm/7v/1.12mm/one node: a junction of a li; 0.71mm/8v/1.69mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 13, 'mm': 2.7241697500823188}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.71mm/8v/1.69mm/one node: a junction of a li; 0.53mm/7v/1.12mm/one node: a junction of a li; 0.51mm/1v/0.76mm/one node: a junction of a li; 0.85mm/19v/2.64mm/one node: a junction of a li
+09:44:24 e6911_d45 rc=0 69 s load 2.56
+eye 6912 4.5 mm about (4.614, 0.626): 28.2 s, 616.9 MB
+  with bed 0: prototype left in built box {'vessels': 3, 'mm': 0.31522357882731494}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.78mm/6v/1.36mm/one node: a junction of a li; 0.56mm/18v/1.74mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 13, 'mm': 1.0517841546098134}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.56mm/18v/1.79mm/one node: a junction of a li; 0.73mm/30v/2.16mm/places on drawn arteries onl
+09:45:48 e6912_d45 rc=0 84 s load 3.09
+eye 6913 4.5 mm about (5.011, 0.671): 27.5 s, 604.4 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.5000000000000003}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/4v/0.76mm/one node: a junction of a li; 0.51mm/2v/0.66mm/one node: a junction of a li; 0.52mm/5v/0.98mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 2, 'mm': 0.5000000000000003}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.57mm/4v/0.76mm/one node: a junction of a li; 0.51mm/2v/0.66mm/one node: a junction of a li; 0.52mm/5v/0.98mm/one place on a drawn vein (n
+09:46:57 e6913_d45 rc=0 69 s load 3.49
+eye 6914 4.5 mm about (4.604, 0.053): 27.3 s, 609.0 MB
+  with bed 0: prototype left in built box {'vessels': 6, 'mm': 1.2543478640970875}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.61mm/4v/0.93mm/one node: a junction of a li; 0.61mm/4v/0.85mm/one node: a junction of a li; 0.56mm/10v/1.36mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 6, 'mm': 1.314347864097087}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.61mm/4v/0.85mm/one node: a junction of a li; 0.56mm/10v/1.36mm/one node: a junction of a li; 0.67mm/4v/0.99mm/one node: a junction of a li
+09:48:05 e6914_d45 rc=0 68 s load 3.54
+eye 6915 4.5 mm about (4.381, 0.512): 31.0 s, 641.1 MB
+  with bed 0: prototype left in built box {'vessels': 1, 'mm': 0.5589322737299406}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/4v/0.89mm/one node: a junction of a li; 0.55mm/11v/0.86mm/one place on a drawn vein (n
+  without   : prototype left in built box {'vessels': 52, 'mm': 4.252474920389984}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.51mm/4v/0.89mm/one node: a junction of a li; 0.55mm/11v/0.86mm/one place on a drawn vein (n; 0.61mm/51v/3.69mm/nothing (an island)
+09:48:50 e6915_d45 rc=0 45 s load 3.77
+eye 6916 4.5 mm about (4.789, 0.707): 28.7 s, 612.8 MB
+  with bed 0: prototype left in built box {'vessels': 2, 'mm': 0.8017562972464091}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 2 vessels 1.059 mm; wide tops: 0.54mm/3v/0.67mm/one node: a junction of a li; 0.65mm/7v/1.03mm/one node: a junction of a li
+  without   : prototype left in built box {'vessels': 5, 'mm': 1.7551924373936405}, saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; judge field proper: 0 vessels 0.0 mm; wide tops: 0.65mm/7v/1.03mm/one node: a junction of a li; 0.75mm/10v/2.42mm/one node: a junction of a li; 0.54mm/3v/0.67mm/one node: a junction of a li; 0.51mm/3v/0.64mm/one node: a junction of a li
+09:49:24 e6916_d45 rc=0 34 s load 3.54
+09:49:24 census of the disc fields done

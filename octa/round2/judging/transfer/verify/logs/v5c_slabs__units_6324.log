@@ -1,0 +1,87 @@
+grew eye 6324 in 13.2 s
+{
+ "design": "units",
+ "seed": 6324,
+ "started_utc": "2026-12-03 22:56:37",
+ "set_makers_record": {
+  "call": "assemble.make(6324, (0.0, 0.0), 3.0, 0.6, prefix=...)",
+  "margin_mm": 0.6,
+  "segments": 186846,
+  "content_sha256": "f2fac78a88f56cfec2805f63aacecc91e813aa0a8631243ccae9650697951fe1",
+  "eye_from_cache": false
+ },
+ "eye_grown_again": true,
+ "build_s": 18.0,
+ "network": {
+  "segments": 186846,
+  "content_sha256": "f2fac78a88f56cfec2805f63aacecc91e813aa0a8631243ccae9650697951fe1",
+  "same_as_the_record": true
+ },
+ "renderer": {
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/render_v1/octa_render.py",
+  "sha256": "07332c435e196d844f56576be59e9b77aa7d3f240ebcdabe7640368cc72d0b51",
+  "is_the_checksum_of_the_sets": true
+ },
+ "scene_s": 53.2,
+ "pictures_compared": 30,
+ "pictures_identical": 30,
+ "labels_all_identical": [
+  true,
+  true
+ ],
+ "pixels": {
+  "superficial_capillary_lines": 27126,
+  "deeper_capillary_lines": 31583,
+  "arteries_veins_connecting_lines": 18094,
+  "superficial_only": 1910,
+  "deep_only": 2190,
+  "neither": 4918
+ },
+ "beds_of_capillary_segments": {
+  "0": 35859,
+  "1": 40715,
+  "2": 35000,
+  "3": 33869,
+  "4": 3026
+ },
+ "grey_in_sd_by_kind_of_pixel": [
+  {
+   "set": "r2_units_loss_svc",
+   "superficial_only": 0.21910105343426894,
+   "deep_only": -0.8254353081891503,
+   "neither": -0.936517528168767
+  },
+  {
+   "set": "r2_units_loss_inner",
+   "superficial_only": -0.2561106832419767,
+   "deep_only": -0.2203736913763,
+   "neither": -1.170655020640736
+  },
+  {
+   "set": "r2_units_loss_dvc",
+   "superficial_only": -0.7973674133904854,
+   "deep_only": 0.483754042046704,
+   "neither": -0.9058454436958451
+  },
+  {
+   "set": "r2_units_all_svc",
+   "superficial_only": 0.4702129748378116,
+   "deep_only": -0.951420816499337,
+   "neither": -1.058495801314609
+  },
+  {
+   "set": "r2_units_all_inner",
+   "superficial_only": -0.06641089783813423,
+   "deep_only": -0.006748829093184694,
+   "neither": -1.4069637460370479
+  },
+  {
+   "set": "r2_units_all_dvc",
+   "superficial_only": -0.8773575623333312,
+   "deep_only": 0.7702263363551616,
+   "neither": -1.0418742724764407
+  }
+ ],
+ "ended_utc": "2026-12-03 22:58:10"
+}
+pictures and labels that differ from the renderer's: []

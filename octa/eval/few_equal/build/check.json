@@ -1,0 +1,28 @@
+{
+ "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d",
+ "audit": {
+  "files": 260,
+  "faults": [],
+  "trainings": 243,
+  "readings": 17,
+  "versions_of_the_code": 1,
+  "records_that_overlap_in_time": [],
+  "first_record_started_s_after_the_addendum": 141,
+  "files_under_build": 582,
+  "files_that_could_hold_a_network_or_an_array": [],
+  "first_test_cells_made_again": {
+   "octa500_3m": "45 of 45 identical",
+   "rose1_svc": "15 of 15 identical",
+   "giarratano": "15 of 15 identical"
+  }
+ },
+ "agree": {
+  "numbers": 3245,
+  "readings": 593,
+  "marks": 393,
+  "statements": 72,
+  "carried": 42,
+  "ranges": 786
+ },
+ "differ": []
+}

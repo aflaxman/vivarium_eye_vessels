@@ -1,0 +1,52 @@
+2026-12-04 06:56:20 checker's queue started (pid 24788): 4 jobs to run; load average 2.26
+2026-12-04 06:56:20 scheduling group of this queue: /autogroup-4080 nice -5
+2026-12-04 06:56:20 waiting before own__rate__giarratano__k1__d0__g1_units_svc: another process has PyTorch loaded: [(24003, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 06:57:33 waited 72 s before own__rate__giarratano__k1__d0__g1_units_svc; load average now 2.44
+2026-12-04 06:57:33 start  own__rate__giarratano__k1__d0__g1_units_svc; load average 2.44
+2026-12-04 06:58:02 done   own__rate__giarratano__k1__d0__g1_units_svc: wall 29 s, cpu 27 s, peak 388 MB, exit 0; identical to the builder's record: True
+2026-12-04 06:58:02 start  own__rate__rose1_svc__k20__d1__g1s_units_svc; load average 2.55
+2026-12-04 06:58:55 done   own__rate__rose1_svc__k20__d1__g1s_units_svc: wall 53 s, cpu 51 s, peak 461 MB, exit 0; identical to the builder's record: True
+2026-12-04 06:58:55 start  theirs__slow__giarratano__k20__d1__scratch; load average 2.74
+2026-12-04 06:59:49 done   theirs__slow__giarratano__k20__d1__scratch: wall 54 s, cpu 52 s, peak 390 MB, exit 0; identical to the builder's record: True
+2026-12-04 06:59:49 checker's queue ended (the file STOP lies there): 3 jobs run, gave way 0 times, waited 1.2 min for the machine in all; 1 jobs without a result
+2026-12-04 07:01:15 checker's queue started (pid 26708): 1 jobs to run; load average 3.47
+2026-12-04 07:01:15 scheduling group of this queue: /autogroup-4125 nice -5
+2026-12-04 07:01:15 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(26041, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:03:06 waited 110 s before own__long__rose1_svc__k20__d2__g1s_units_svc; load average now 4.13
+2026-12-04 07:03:06 start  own__long__rose1_svc__k20__d2__g1s_units_svc; load average 4.13
+2026-12-04 07:03:10 gave way: own__long__rose1_svc__k20__d2__g1s_units_svc was ended in its first seconds because another process with PyTorch had started at the same moment (['27413: pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023']); again in 5 s or later
+2026-12-04 07:03:15 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(27413, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:06:17 waited 182 s before own__long__rose1_svc__k20__d2__g1s_units_svc; load average now 4.43
+2026-12-04 07:06:17 start  own__long__rose1_svc__k20__d2__g1s_units_svc; load average 4.43
+2026-12-04 07:06:21 gave way: own__long__rose1_svc__k20__d2__g1s_units_svc was ended in its first seconds because another process with PyTorch had started at the same moment (['28509: pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023']); again in 5 s or later
+2026-12-04 07:06:26 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(28509, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:07:53 signal 15: the queue stops
+2026-12-04 07:07:54 checker's queue started (pid 29194): 4 jobs to run; load average 3.73
+2026-12-04 07:07:54 scheduling group of this queue: /autogroup-4168 nice -5
+2026-12-04 07:07:54 waiting before own__base__rose1_svc__k20__d1__g1s_units_svc: another process has PyTorch loaded: [(28509, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:09:30 waited 96 s before own__base__rose1_svc__k20__d1__g1s_units_svc; load average now 3.58
+2026-12-04 07:09:31 waiting before own__base__rose1_svc__k20__d1__g1s_units_svc: another process has PyTorch loaded: [(29894, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:10:21 signal 15: the queue stops
+2026-12-04 07:10:22 checker's queue started (pid 30012): 4 jobs to run; load average 3.74
+2026-12-04 07:10:22 scheduling group of this queue: /autogroup-4189 nice -5
+2026-12-04 07:10:22 waiting before own__base__rose1_svc__k20__d1__g1s_units_svc: another process has PyTorch loaded: [(29894, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:13:05 waited 163 s before own__base__rose1_svc__k20__d1__g1s_units_svc; load average now 3.64
+2026-12-04 07:13:05 start  own__base__rose1_svc__k20__d1__g1s_units_svc; load average 3.64
+2026-12-04 07:14:02 done   own__base__rose1_svc__k20__d1__g1s_units_svc: wall 57 s, cpu 54 s, peak 464 MB, exit 0; identical to the builder's record: True
+2026-12-04 07:14:02 pause of 12 s so that a queue that waited can take its turn
+2026-12-04 07:14:14 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(30594, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:17:37 waited 202 s before own__long__rose1_svc__k20__d2__g1s_units_svc; load average now 2.46
+2026-12-04 07:17:37 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(31161, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:23:10 signal 15: the queue stops
+2026-12-04 07:23:11 checker's queue started (pid 32551): 3 jobs to run; load average 2.28
+2026-12-04 07:23:11 scheduling group of this queue: /autogroup-4290 nice -5
+2026-12-04 07:23:11 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(31842, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:24:49 waited 99 s before own__long__rose1_svc__k20__d2__g1s_units_svc; load average now 2.28
+2026-12-04 07:24:49 start  own__long__rose1_svc__k20__d2__g1s_units_svc; load average 2.28
+2026-12-04 07:24:53 gave way: own__long__rose1_svc__k20__d2__g1s_units_svc was ended in its first seconds because another process with PyTorch had started at the same moment (['646: pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023']); again in 6 s or later
+2026-12-04 07:24:59 waiting before own__long__rose1_svc__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(646, 'pad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 07:28:34 waited 215 s before own__long__rose1_svc__k20__d2__g1s_units_svc; load average now 4.07
+2026-12-04 07:28:34 start  own__long__rose1_svc__k20__d2__g1s_units_svc; load average 4.07
+2026-12-04 07:32:04 done   own__long__rose1_svc__k20__d2__g1s_units_svc: wall 210 s, cpu 202 s, peak 462 MB, exit 0; identical to the builder's record: True
+2026-12-04 07:32:04 pause of 12 s so that a queue that waited can take its turn
+2026-12-04 07:32:16 checker's queue ended (the file STOP lies there): 1 jobs run, gave way 1 times, waited 5.2 min for the machine in all; 2 jobs without a result

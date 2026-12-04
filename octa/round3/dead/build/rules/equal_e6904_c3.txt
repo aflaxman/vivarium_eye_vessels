@@ -1,0 +1,3 @@
+nodes rows 92391 92391 same in every shared column: True | columns of one only: []
+segments rows 96618 96618 same in every shared column: True | columns of one only: []
+SAME

@@ -1,0 +1,29 @@
+state compared with the checksums of 22:17 at Thu Dec  3 23:27:57 UTC 2026
+harness_code: 47 listed, 47 the same bytes, 0 changed, 0 gone, 0 written since the list was made; 35 older files in sub-folders that the list did not hold
+harness_records: 390 listed, 388 the same bytes, 2 changed, 0 gone, 8 written since the list was made; 0 older files in sub-folders that the list did not hold
+  changed  2026-12-03 23:25:22  eval/results_dev.json
+  changed  2026-12-03 23:25:22  eval/results_dev.md
+  new      2026-12-03 23:00:10  eval/runs_dev/dev__sim__g1_units_dvc__rose1_dvc__unet__s0.json
+  new      2026-12-03 23:20:36  eval/runs_dev/dev__sim__g1_units_inner__octa500_3m__unet__s0.json
+  new      2026-12-03 23:25:22  eval/runs_dev/dev__sim__g1lumen_units_inner__octa500_3m__unet__s0.json
+  new      2026-12-03 23:11:40  eval/runs_dev/dev__sim__g1old_units_dvc__rose1_dvc__unet__s0.json
+  new      2026-12-03 23:00:10  eval/weights/g1_units_dvc__rose1_dvc__unet__s0.pt
+  new      2026-12-03 23:20:36  eval/weights/g1_units_inner__octa500_3m__unet__s0.pt
+  new      2026-12-03 23:25:22  eval/weights/g1lumen_units_inner__octa500_3m__unet__s0.pt
+  new      2026-12-03 23:11:40  eval/weights/g1old_units_dvc__rose1_dvc__unet__s0.pt
+render: 20 listed, 20 the same bytes, 0 changed, 0 gone, 0 written since the list was made; 875 older files in sub-folders that the list did not hold
+sets: 7361 listed, 7361 the same bytes, 0 changed, 0 gone, 0 written since the list was made; 670 older files in sub-folders that the list did not hold
+transfer: 294 listed, 294 the same bytes, 0 changed, 0 gone, 0 written since the list was made; 0 older files in sub-folders that the list did not hold
+files written since 22:13 under round2/fitted: 0
+files written since 22:13 under round2/lobules: 0
+files written since 22:13 under round2/sprouts: 0
+files written since 22:13 under round2/judging/sets: 0
+files written since 22:13 under round2/judging/render: 0
+files written since 22:13 under round2/judging/transfer: 0
+files written since 22:13 under round3/render_v1: 0
+files written since 22:13 under pilot: 0
+files written since 22:13 under design/kit: 0
+files written since 22:13 under design/units: 0
+files written since 22:13 under eval/code: 0
+files written since 22:13 under eval/runs: 0
+files written since 22:13 under ../wt/engine_pin: 0

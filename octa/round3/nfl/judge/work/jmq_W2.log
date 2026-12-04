@@ -1,0 +1,20 @@
+before_6701_fovea3 | blind ends 0 | islands 1 | tips with nothing 0 | on no way 10 mm 0.672 by bed {'superficial': 0.672} | one-sided parts 1 | nfl lumens through {'nfl x nfl': 11, 'nfl x superficial bed': 5, 'nfl x drawn artery': 47, 'nfl x drawn vein': 15} | 0.4 s
+01:51:57 exit 0 before_6701_fovea3.json load 3.90
+before_6701_fovea3 | what is saved | blind ends 0 | islands 1 | tips with nothing 0 | on no way 24 mm 2.46 by bed {'nerve fibre layer': 0.925, 'superficial': 1.535} | examples [[0.0596, -1.5411, 0, 326.2], [0.2157, -1.8355, 0, 312.8], [0.1287, -1.6781, 0, 285.5]] | one-sided parts 1
+before_6701_fovea3 | what is saved less a rim of 50 um | blind ends 0 | islands 1 | tips with nothing 0 | on no way 24 mm 2.46 by bed {'nerve fibre layer': 0.925, 'superficial': 1.535} | examples [[0.0596, -1.5411, 0, 326.2], [0.2157, -1.8355, 0, 312.8], [0.1287, -1.6781, 0, 285.5]] | one-sided parts 1
+01:52:42 exit 0 before_6701_fovea3.json load 4.02
+before_6005_fovea6 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.255 by bed {'deep': 0.255} | examples [[3.3703, 1.1953, 3, 169.6], [3.3043, 1.2305, 3, 85.5]] | one-sided parts 0
+before_6005_fovea6 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.086 by bed {'deep': 0.086} | examples [[3.3043, 1.2305, 3, 85.5]] | one-sided parts 0
+01:53:48 exit 0 before_6005_fovea6.json load 3.10
+before_6002_fovea6 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+before_6002_fovea6 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+01:54:37 exit 0 before_6002_fovea6.json load 2.82
+6005_fovea6 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.109 by bed {'connecting': 0.109} | one-sided parts 0 | nfl lumens through {} | 1.6 s
+01:55:46 exit 0 6005_fovea6.json load 3.79
+6001_temporal3 {'field proper': 0.13} links {}
+01:56:34 exit 0 now_6001_temporal3.json load 4.88
+6102_fovea3 {'field proper': 5.02, 'ring 0.5 to 1.4 mm': 3.56, 'ring 0.50 to 0.75 mm': 0.06} links {'ring 0.5 to 1.4 mm': 0.85, 'ring 0.50 to 0.75 mm': 0.06}
+01:57:31 exit 0 now_6102_fovea3.json load 4.68
+6104_fovea3 {'field proper': 2.28, 'ring 0.5 to 1.4 mm': 0.86, 'ring 0.50 to 0.75 mm': 0.0} links {'ring 0.5 to 1.4 mm': 0.31, 'ring 0.50 to 0.75 mm': 0.0}
+01:57:40 exit 0 now_6104_fovea3.json load 4.57
+01:57:40 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_W2.txt done

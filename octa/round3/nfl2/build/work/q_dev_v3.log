@@ -1,0 +1,16 @@
+03:30:07 v3 eye6001_3mm_fovea exit 0 load 3.23 "seconds_make": 12.23, "seconds_nfl": 2.44, "peak_memory_mb": 508.3
+03:30:19 v3 eye6002_3mm_fovea exit 0 load 3.35 "seconds_make": 12.06, "seconds_nfl": 2.22, "peak_memory_mb": 494.8
+03:30:31 v3 eye6003_3mm_fovea exit 0 load 3.30 "seconds_make": 10.81, "seconds_nfl": 1.98, "peak_memory_mb": 491.8
+03:30:42 v3 eye6004_3mm_fovea exit 0 load 3.58 "seconds_make": 10.1, "seconds_nfl": 1.41, "peak_memory_mb": 417.7
+03:30:54 v3 eye6005_3mm_fovea exit 0 load 3.49 "seconds_make": 10.96, "seconds_nfl": 2.36, "peak_memory_mb": 481.1
+03:31:05 v3 eye6006_3mm_fovea exit 0 load 3.50 "seconds_make": 10.48, "seconds_nfl": 1.99, "peak_memory_mb": 428.4
+03:31:16 v3 eye6007_3mm_fovea exit 0 load 3.81 "seconds_make": 10.54, "seconds_nfl": 1.85, "peak_memory_mb": 464.4
+03:31:28 v3 eye6008_3mm_fovea exit 0 load 3.92 "seconds_make": 11.0, "seconds_nfl": 1.84, "peak_memory_mb": 468.2
+03:31:47 v3 eye6001_4p5mm_disc exit 0 load 3.94 "seconds_make": 16.94, "seconds_nfl": 5.37, "peak_memory_mb": 670.6
+03:32:05 v3 eye6002_4p5mm_disc exit 0 load 3.96 "seconds_make": 16.54, "seconds_nfl": 5.85, "peak_memory_mb": 659.1
+03:32:22 v3 eye6003_4p5mm_disc exit 0 load 4.06 "seconds_make": 15.5, "seconds_nfl": 5.0, "peak_memory_mb": 631.0
+03:32:40 v3 eye6004_4p5mm_disc exit 0 load 4.35 "seconds_make": 16.81, "seconds_nfl": 5.15, "peak_memory_mb": 590.5
+03:33:07 v3 eye6001_6mm_fovea exit 0 load 4.59 "seconds_make": 26.13, "seconds_nfl": 5.63, "peak_memory_mb": 764.5
+03:33:30 v3 eye6005_6mm_fovea exit 0 load 4.42 "seconds_make": 21.43, "seconds_nfl": 4.98, "peak_memory_mb": 702.9
+./work/q_dev.sh: line 22: syntax error near unexpected token `do'
+./work/q_dev.sh: line 22: `e in ${EYES:-6001 6002 6003 6004 6005 6006 6007 6008}; do one eye${e}_4mm_nasal $e 4.0 --centre 0.5 0.0; done;;'

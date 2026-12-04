@@ -1,0 +1,286 @@
+# digest of the second judge (code/sj_digest.py)
+
+1. builds of the frozen copy as it is (default parameters, no probe): 176; by (side, halo): {(1.5, 1.0): 2, (3.0, 0.6): 2, (3.0, 0.8): 2, (3.0, 1.0): 81, (4.0, 0.6): 2, (4.0, 0.8): 2, (4.0, 1.0): 29, (4.5, 1.0): 16, (5.0, 1.0): 4, (6.0, 1.0): 36}
+   with a piece on no way in the built box by the judge's count: 2: [('sjedge_e6922_xt', [-8.8, 0.0], 307, 3.087, 0), ('spotafter_e6916_f6', [0.0, 0.0], 240, 2.492, 0)]
+   with something left standing by the removal's own record: [('sjedge_e6922_xt', 0, {'vessels': 17, 'mm': 2.6382493030576466}), ('spotafter_e6916_f6', 0, {'vessels': 11, 'mm': 1.9129280445065855})]
+   builds in which the last peel takes a link: 0; pieces of what is saved equal the rows of the file in 176 of 176
+
+2. by field (from work/summary.json)
+
+## 3 mm at the fovea: rows 22; with before and after 22; eyes [6701, 6702, 6801, 6802, 6803, 6804, 6921, 6922, 6923, 6924, 6925, 6926, 6927, 6928, 6929, 6930, 6931, 6932, 6933, 6934, 6935, 6936]
+   before: n 22 | rows, field proper: fields with a vessel on no way 2, vessels 12, mm 1.010; blind ends 0; bare tips 0; islands certain 2 (mm in the field proper 0.606); one-sided certain with length in the field proper 2 | own count: field proper fields 2, pieces 92, mm 0.944; what is saved fields 5, pieces 722, mm 7.494; built box fields 16, mm 53.47 | no flow by the solve: fields 2 of 22, vessels 10, mm 0.830 | rows over what is saved less 50 um: fields 12, vessels 43, mm 3.869 | rows over what is saved: fields 13 of 22, vessels 60, mm 6.387, most in one field 15
+      drawn tips in the built box: 10339; bare when the ties are made 1384; tied 1351; left bare 33
+      share taken out of what is saved by the removal's record, %: mean 0.806, median 0.783 (0.356 to 1.300; n 22)
+      seconds: mean 12.5, median 12.5 (10.0 to 15.2; n 22); MB: mean 386, median 383 (361 to 452; n 22)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.500, median 1.488 (0.697 to 2.086; n 22); share of the length below a tenth of the mean mean 0.152, median 0.150 (0.128 to 0.182; n 22)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.727, median 0.696 (0.390 to 0.963; n 22); share of the length below a tenth of the mean mean 0.101, median 0.099 (0.090 to 0.122; n 22)
+      blood, deep bed, field proper: mean speed mm/s mean 0.737, median 0.688 (0.368 to 1.069; n 22); share of the length below a tenth of the mean mean 0.101, median 0.101 (0.083 to 0.113; n 22)
+   after: n 22 | rows, field proper: fields with a vessel on no way 0, vessels 0, mm 0.000; blind ends 0; bare tips 0; islands certain 1 (mm in the field proper 0.000); one-sided certain with length in the field proper 0 | own count: field proper fields 0, pieces 0, mm 0.000; what is saved fields 0, pieces 0, mm 0.000; built box fields 0, mm 0.00 | no flow by the solve: fields 1 of 22, vessels 1, mm 0.158 | rows over what is saved less 50 um: fields 10, vessels 25, mm 1.996 | rows over what is saved: fields 11 of 22, vessels 42, mm 4.514, most in one field 10
+      drawn tips in the built box: 10339; bare when the ties are made 1385; tied 1350; left bare 35
+      share taken out of what is saved by the removal's record, %: mean 0.836, median 0.798 (0.356 to 1.300; n 22)
+      seconds: mean 13.2, median 12.6 (8.9 to 20.9; n 22); MB: mean 382, median 374 (361 to 462; n 22)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.500, median 1.488 (0.697 to 2.086; n 22); share of the length below a tenth of the mean mean 0.152, median 0.150 (0.128 to 0.182; n 22)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.727, median 0.696 (0.390 to 0.963; n 22); share of the length below a tenth of the mean mean 0.101, median 0.099 (0.090 to 0.122; n 22)
+      blood, deep bed, field proper: mean speed mm/s mean 0.737, median 0.688 (0.368 to 1.069; n 22); share of the length below a tenth of the mean mean 0.101, median 0.101 (0.083 to 0.113; n 22)
+   dead parts with a piece in what is saved BEFORE (judge's count; a part is split at drawn nodes): eye: [across mm, mm, mm in the field proper, hangs on]
+      6701: [0.5613, 1.5353, 0.6055, nothing (an island)]
+      6801: [0.6834, 0.3857, 0.0, one node of a live vessel]
+      6803: [0.4807, 0.4226, 0.0, 10 places of drawn veins only]
+      6927: [0.1432, 0.3384, 0.3384, 3 places of drawn veins only]
+      6928: [0.5499, 2.6822, 0.0, one node of a live vessel]; [0.4768, 2.1302, 0.0, 4 places of drawn veins only]
+   the mend took something in 5 of 22 fields: pieces 722, mm 7.494, mm in the field proper 0.944; by bed mm: {'superficial': 7.494}
+   parts taken that are wider than 0.5 mm (eye: width mm, mm): 6701: 0.566, 1.5353; 6928: 0.5386, 2.6822
+   parts taken, by width of the part (connected pieces of what went): {'0 to 0.1': 2, '0.1 to 0.2': 3, '0.2 to 0.3': 0, '0.3 to 0.4': 0, '0.4 to 0.5': 1, '0.5 to 0.6': 2, '0.6 to 0.7': 0, '0.7 to 0.8': 0, '0.8 to 1': 0, '1 to 9.9': 0}
+   the mend added something in 1 fields: eye 6927: 12 pieces, 0.1339 mm, roles [2], lumen [9.74] um
+      blood in what was added, eye 6927: {"superficial": {"pieces": 12, "mm": 0.133883, "mean_speed_mm_s": 0.459994, "share_of_length_below_a_tenth_of_the_bed_mean": 0.0, "share_of_length_with_no_flow (below 1e-9 of the median flow)": 0.0}}; beds {'superficial': [1.6756, 0.1381, 0.0629], 'intermediate': [0.9063, 0.0927, 0.0554], 'deep': [0.8827, 0.0941, 0.0431]}
+
+## 4 mm about (0.5, 0): rows 22; with before and after 22; eyes [6701, 6702, 6801, 6802, 6803, 6804, 6921, 6922, 6923, 6924, 6925, 6926, 6927, 6928, 6929, 6930, 6931, 6932, 6933, 6934, 6935, 6936]
+   before: n 22 | rows, field proper: fields with a vessel on no way 5, vessels 132, mm 11.009; blind ends 0; bare tips 0; islands certain 1 (mm in the field proper 1.535); one-sided certain with length in the field proper 4 | own count: field proper fields 5, pieces 1062, mm 11.104; what is saved fields 6, pieces 1800, mm 18.834; built box fields 20, mm 55.24 | no flow by the solve: fields 6 of 22, vessels 68, mm 6.016 | rows over what is saved less 50 um: fields 18, vessels 257, mm 21.445 | rows over what is saved: fields 19 of 22, vessels 282, mm 25.179, most in one field 77
+      drawn tips in the built box: 12489; bare when the ties are made 1661; tied 1477; left bare 184
+      share taken out of what is saved by the removal's record, %: mean 0.863, median 0.842 (0.491 to 1.376; n 22)
+      seconds: mean 16.4, median 16.5 (12.9 to 19.7; n 22); MB: mean 469, median 465 (450 to 520; n 22)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.419, median 1.427 (0.703 to 1.866; n 22); share of the length below a tenth of the mean mean 0.159, median 0.157 (0.143 to 0.189; n 22)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.674, median 0.660 (0.359 to 0.935; n 22); share of the length below a tenth of the mean mean 0.105, median 0.105 (0.096 to 0.117; n 22)
+      blood, deep bed, field proper: mean speed mm/s mean 0.676, median 0.636 (0.327 to 0.971; n 22); share of the length below a tenth of the mean mean 0.104, median 0.103 (0.085 to 0.131; n 22)
+   after: n 22 | rows, field proper: fields with a vessel on no way 0, vessels 0, mm 0.000; blind ends 0; bare tips 0; islands certain 0 (mm in the field proper 0.000); one-sided certain with length in the field proper 0 | own count: field proper fields 0, pieces 0, mm 0.000; what is saved fields 0, pieces 0, mm 0.000; built box fields 0, mm 0.00 | no flow by the solve: fields 3 of 22, vessels 4, mm 0.622 | rows over what is saved less 50 um: fields 14, vessels 40, mm 3.807 | rows over what is saved: fields 15 of 22, vessels 65, mm 7.540, most in one field 9
+      drawn tips in the built box: 12489; bare when the ties are made 1662; tied 1474; left bare 188
+      share taken out of what is saved by the removal's record, %: mean 0.910, median 0.842 (0.533 to 1.461; n 22)
+      seconds: mean 17.0, median 16.5 (13.0 to 25.5; n 22); MB: mean 470, median 467 (451 to 497; n 22)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.420, median 1.427 (0.703 to 1.866; n 22); share of the length below a tenth of the mean mean 0.159, median 0.157 (0.138 to 0.189; n 22)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.674, median 0.660 (0.359 to 0.935; n 22); share of the length below a tenth of the mean mean 0.105, median 0.105 (0.096 to 0.117; n 22)
+      blood, deep bed, field proper: mean speed mm/s mean 0.676, median 0.636 (0.327 to 0.971; n 22); share of the length below a tenth of the mean mean 0.104, median 0.103 (0.085 to 0.131; n 22)
+   dead parts with a piece in what is saved BEFORE (judge's count; a part is split at drawn nodes): eye: [across mm, mm, mm in the field proper, hangs on]
+      6701: [0.5613, 1.5353, 1.5353, nothing (an island)]
+      6801: [0.6834, 4.6513, 1.1778, one node of a live vessel]
+      6803: [0.4807, 3.2305, 1.4838, 10 places of drawn veins only]; [0.3981, 2.3628, 1.3327, 5 places of drawn veins only]; [0.1126, 0.2846, 0.0, 3 places of drawn veins only]
+      6927: [0.3906, 0.4215, 0.0, nothing (an island)]; [0.1432, 0.3384, 0.3384, 3 places of drawn veins only]
+      6928: [0.5499, 2.7335, 2.7335, one node of a live vessel]; [0.4768, 2.5028, 2.5028, 4 places of drawn veins only]
+      6935: [0.733, 0.7736, 0.0, one node of a live vessel]
+   the mend took something in 6 of 22 fields: pieces 1800, mm 18.834, mm in the field proper 11.104; by bed mm: {'superficial': 18.834}
+   parts taken that are wider than 0.5 mm (eye: width mm, mm): 6701: 0.566, 1.5353; 6801: 0.6906, 4.6513; 6803: 0.7578, 5.8779; 6928: 0.543, 2.7335
+   parts taken, by width of the part (connected pieces of what went): {'0 to 0.1': 2, '0.1 to 0.2': 2, '0.2 to 0.3': 1, '0.3 to 0.4': 0, '0.4 to 0.5': 1, '0.5 to 0.6': 2, '0.6 to 0.7': 1, '0.7 to 0.8': 1, '0.8 to 1': 0, '1 to 9.9': 0}
+   the mend added something in 2 fields: eye 6803: 6 pieces, 0.0663 mm, roles [7], lumen [9.78] um; eye 6927: 12 pieces, 0.1339 mm, roles [2], lumen [9.74] um
+      blood in what was added, eye 6803: {"between beds": {"pieces": 6, "mm": 0.0662955, "mean_speed_mm_s": 1.55526, "share_of_length_below_a_tenth_of_the_bed_mean": null, "share_of_length_with_no_flow (below 1e-9 of the median flow)": 0.0}}; beds {'superficial': [1.7013, 0.1659, 0.0681], 'intermediate': [0.7997, 0.1071, 0.0576], 'deep': [0.8191, 0.1129, 0.0551]}
+      blood in what was added, eye 6927: {"superficial": {"pieces": 12, "mm": 0.133883, "mean_speed_mm_s": 0.449754, "share_of_length_below_a_tenth_of_the_bed_mean": 0.0, "share_of_length_with_no_flow (below 1e-9 of the median flow)": 0.0}}; beds {'superficial': [1.6155, 0.1492, 0.0651], 'intermediate': [0.8118, 0.0978, 0.058], 'deep': [0.8174, 0.0929, 0.0474]}
+
+## 6 mm at the fovea: rows 14; with before and after 14; eyes [6701, 6702, 6801, 6802, 6803, 6804, 6921, 6922, 6923, 6924, 6925, 6926, 6927, 6928]
+   before: n 14 | rows, field proper: fields with a vessel on no way 5, vessels 256, mm 21.475; blind ends 0; bare tips 0; islands certain 3 (mm in the field proper 5.372); one-sided certain with length in the field proper 6 | own count: field proper fields 5, pieces 2055, mm 21.475; what is saved fields 5, pieces 2055, mm 21.475; built box fields 13, mm 45.65 | no flow by the solve: fields 6 of 14, vessels 148, mm 13.112 | rows over what is saved less 50 um: fields 11, vessels 292, mm 24.944 | rows over what is saved: fields 11 of 14, vessels 329, mm 29.500, most in one field 97
+      drawn tips in the built box: 11521; bare when the ties are made 1519; tied 1159; left bare 360
+      share taken out of what is saved by the removal's record, %: mean 0.860, median 0.844 (0.578 to 1.242; n 14)
+      seconds: mean 27.5, median 25.1 (20.8 to 38.1; n 14); MB: mean 584, median 580 (566 to 609; n 14)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.373, median 1.434 (0.639 to 1.776; n 14); share of the length below a tenth of the mean mean 0.172, median 0.172 (0.148 to 0.193; n 14)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.653, median 0.653 (0.313 to 0.979; n 14); share of the length below a tenth of the mean mean 0.111, median 0.110 (0.105 to 0.123; n 14)
+      blood, deep bed, field proper: mean speed mm/s mean 0.627, median 0.605 (0.276 to 0.986; n 14); share of the length below a tenth of the mean mean 0.110, median 0.112 (0.101 to 0.118; n 14)
+   after: n 14 | rows, field proper: fields with a vessel on no way 0, vessels 0, mm 0.000; blind ends 0; bare tips 0; islands certain 0 (mm in the field proper 0.000); one-sided certain with length in the field proper 0 | own count: field proper fields 0, pieces 0, mm 0.000; what is saved fields 0, pieces 0, mm 0.000; built box fields 0, mm 0.00 | no flow by the solve: fields 3 of 14, vessels 3, mm 0.356 | rows over what is saved less 50 um: fields 10, vessels 36, mm 3.469 | rows over what is saved: fields 11 of 14, vessels 73, mm 8.023, most in one field 13
+      drawn tips in the built box: 11521; bare when the ties are made 1520; tied 1156; left bare 364
+      share taken out of what is saved by the removal's record, %: mean 0.904, median 0.869 (0.578 to 1.287; n 14)
+      seconds: mean 27.6, median 27.1 (20.6 to 35.7; n 14); MB: mean 589, median 583 (566 to 636; n 14)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.375, median 1.434 (0.639 to 1.784; n 14); share of the length below a tenth of the mean mean 0.171, median 0.170 (0.148 to 0.193; n 14)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.653, median 0.653 (0.313 to 0.979; n 14); share of the length below a tenth of the mean mean 0.111, median 0.110 (0.105 to 0.123; n 14)
+      blood, deep bed, field proper: mean speed mm/s mean 0.627, median 0.605 (0.276 to 0.986; n 14); share of the length below a tenth of the mean mean 0.110, median 0.112 (0.101 to 0.118; n 14)
+   asis: n 8 | rows, field proper: fields with a vessel on no way 1, vessels 24, mm 2.460; blind ends 0; bare tips 0; islands certain 1 (mm in the field proper 2.460); one-sided certain with length in the field proper 1 | own count: field proper fields 1, pieces 224, mm 2.460; what is saved fields 1, pieces 224, mm 2.460; built box fields 7, mm 12.34 | rows over what is saved less 50 um: fields 5, vessels 43, mm 4.603 | rows over what is saved: fields 6 of 8, vessels 57, mm 6.085, most in one field 31
+      drawn tips in the built box: 6544; bare when the ties are made 787; tied 644; left bare 143
+      share taken out of what is saved by the removal's record, %: mean 0.555, median 0.537 (0.409 to 0.729; n 8)
+      seconds: mean 26.8, median 26.3 (23.0 to 33.7; n 8); MB: mean 640, median 638 (607 to 672; n 8)
+   dead parts with a piece in what is saved BEFORE (judge's count; a part is split at drawn nodes): eye: [across mm, mm, mm in the field proper, hangs on]
+      6701: [0.5613, 1.5353, 1.5353, nothing (an island)]
+      6801: [0.6834, 4.6513, 4.6513, one node of a live vessel]
+      6803: [0.4807, 3.2305, 3.2305, 10 places of drawn veins only]; [0.3981, 2.3628, 2.3628, 5 places of drawn veins only]; [0.1126, 0.2846, 0.2846, 3 places of drawn veins only]
+      6927: [0.3906, 1.1888, 1.1888, nothing (an island)]; [0.1432, 0.3384, 0.3384, 3 places of drawn veins only]
+      6928: [0.5499, 2.7335, 2.7335, one node of a live vessel]; [0.5326, 2.6479, 2.6479, nothing (an island)]; [0.4768, 2.5028, 2.5028, 4 places of drawn veins only]
+   the mend took something in 5 of 14 fields: pieces 2055, mm 21.476, mm in the field proper 21.476; by bed mm: {'superficial': 21.476}
+   parts taken that are wider than 0.5 mm (eye: width mm, mm): 6701: 0.566, 1.5353; 6801: 0.6906, 4.6513; 6803: 0.7578, 5.8779; 6928: 0.543, 2.7335; 6928: 0.53, 2.6479
+   parts taken, by width of the part (connected pieces of what went): {'0 to 0.1': 0, '0.1 to 0.2': 1, '0.2 to 0.3': 0, '0.3 to 0.4': 0, '0.4 to 0.5': 2, '0.5 to 0.6': 3, '0.6 to 0.7': 1, '0.7 to 0.8': 1, '0.8 to 1': 0, '1 to 9.9': 0}
+   the mend added something in 2 fields: eye 6803: 6 pieces, 0.0663 mm, roles [7], lumen [9.78] um; eye 6927: 12 pieces, 0.1339 mm, roles [2], lumen [9.74] um
+      blood in what was added, eye 6803: {"between beds": {"pieces": 6, "mm": 0.0662955, "mean_speed_mm_s": 1.52152, "share_of_length_below_a_tenth_of_the_bed_mean": null, "share_of_length_with_no_flow (below 1e-9 of the median flow)": 0.0}}; beds {'superficial': [1.6117, 0.1719, 0.0676], 'intermediate': [0.7686, 0.1073, 0.0569], 'deep': [0.7633, 0.1111, 0.0547]}
+      blood in what was added, eye 6927: {"superficial": {"pieces": 12, "mm": 0.133883, "mean_speed_mm_s": 0.449227, "share_of_length_below_a_tenth_of_the_bed_mean": 0.0, "share_of_length_with_no_flow (below 1e-9 of the median flow)": 0.0}}; beds {'superficial': [1.6099, 0.1759, 0.066], 'intermediate': [0.7482, 0.1054, 0.0598], 'deep': [0.7324, 0.1046, 0.0538]}
+
+## 4.5 mm about the nerve head: rows 14; with before and after 14; eyes [6701, 6702, 6801, 6802, 6803, 6804, 6921, 6922, 6923, 6924, 6925, 6926, 6927, 6928]
+   before: n 14 | rows, field proper: fields with a vessel on no way 0, vessels 0, mm 0.000; blind ends 0; bare tips 629; islands certain 1 (mm in the field proper 0.000); one-sided certain with length in the field proper 0 | own count: field proper fields 0, pieces 0, mm 0.000; what is saved fields 1, pieces 220, mm 2.288; built box fields 7, mm 15.68 | no flow by the solve: fields 2 of 14, vessels 2, mm 0.445 | rows over what is saved less 50 um: fields 4, vessels 6, mm 0.646 | rows over what is saved: fields 5 of 14, vessels 12, mm 1.424, most in one field 4
+      drawn tips in the built box: 6368; bare when the ties are made 1602; tied 918; left bare 684
+      share taken out of what is saved by the removal's record, %: mean 0.746, median 0.691 (0.448 to 1.075; n 14)
+      seconds: mean 17.1, median 15.6 (12.8 to 23.1; n 14); MB: mean 462, median 463 (451 to 475; n 14)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.992, median 2.006 (0.946 to 2.586; n 14); share of the length below a tenth of the mean mean 0.219, median 0.217 (0.200 to 0.255; n 14)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.650, median 0.666 (0.341 to 0.874; n 14); share of the length below a tenth of the mean mean 0.119, median 0.118 (0.103 to 0.135; n 14)
+      blood, deep bed, field proper: mean speed mm/s mean 0.619, median 0.637 (0.309 to 0.884; n 14); share of the length below a tenth of the mean mean 0.119, median 0.117 (0.107 to 0.135; n 14)
+   after: n 14 | rows, field proper: fields with a vessel on no way 0, vessels 0, mm 0.000; blind ends 0; bare tips 629; islands certain 1 (mm in the field proper 0.000); one-sided certain with length in the field proper 0 | own count: field proper fields 0, pieces 0, mm 0.000; what is saved fields 0, pieces 0, mm 0.000; built box fields 0, mm 0.00 | no flow by the solve: fields 2 of 14, vessels 2, mm 0.445 | rows over what is saved less 50 um: fields 4, vessels 6, mm 0.646 | rows over what is saved: fields 5 of 14, vessels 12, mm 1.424, most in one field 4
+      drawn tips in the built box: 6368; bare when the ties are made 1602; tied 916; left bare 686
+      share taken out of what is saved by the removal's record, %: mean 0.756, median 0.691 (0.448 to 1.144; n 14)
+      seconds: mean 16.8, median 16.3 (12.3 to 21.6; n 14); MB: mean 468, median 468 (456 to 498; n 14)
+      blood, superficial bed, field proper: mean speed mm/s mean 1.992, median 2.006 (0.946 to 2.586; n 14); share of the length below a tenth of the mean mean 0.219, median 0.217 (0.200 to 0.255; n 14)
+      blood, intermediate bed, field proper: mean speed mm/s mean 0.650, median 0.666 (0.341 to 0.874; n 14); share of the length below a tenth of the mean mean 0.119, median 0.118 (0.103 to 0.135; n 14)
+      blood, deep bed, field proper: mean speed mm/s mean 0.619, median 0.637 (0.309 to 0.884; n 14); share of the length below a tenth of the mean mean 0.119, median 0.117 (0.107 to 0.135; n 14)
+   dead parts with a piece in what is saved BEFORE (judge's count; a part is split at drawn nodes): eye: [across mm, mm, mm in the field proper, hangs on]
+      6803: [0.3981, 2.2784, 0.0, 5 places of drawn veins only]; [0.4807, 0.0097, 0.0, 10 places of drawn veins only]
+   the mend took something in 1 of 14 fields: pieces 220, mm 2.288, mm in the field proper 0.000; by bed mm: {'superficial': 2.288}
+   parts taken that are wider than 0.5 mm (eye: width mm, mm): 
+   parts taken, by width of the part (connected pieces of what went): {'0 to 0.1': 0, '0.1 to 0.2': 0, '0.2 to 0.3': 0, '0.3 to 0.4': 1, '0.4 to 0.5': 0, '0.5 to 0.6': 0, '0.6 to 0.7': 0, '0.7 to 0.8': 0, '0.8 to 1': 0, '1 to 9.9': 0}
+   the mend added something in 1 fields: eye 6803: 3 pieces, 0.0329 mm, roles [7], lumen [9.78] um
+      blood in what was added, eye 6803: {"between beds": {"pieces": 3, "mm": 0.032929, "mean_speed_mm_s": 2.38479e-14, "share_of_length_below_a_tenth_of_the_bed_mean": null, "share_of_length_with_no_flow (below 1e-9 of the median flow)": 1.0}}; beds {'superficial': [2.4805, 0.2336, 0.0492], 'intermediate': [0.7306, 0.1176, 0.0654], 'deep': [0.7313, 0.1135, 0.0573]}
+
+## 3 mm about (0.137, -0.291): rows 6; with before and after 0; eyes [6701, 6702, 6801, 6802, 6803, 6804]
+   after: n 6 | rows, field proper: fields with a vessel on no way 0, vessels 0, mm 0.000; blind ends 0; bare tips 0; islands certain 0 (mm in the field proper 0.000); one-sided certain with length in the field proper 0 | own count: field proper fields 0, pieces 0, mm 0.000; what is saved fields 0, pieces 0, mm 0.000; built box fields 0, mm 0.00 | rows over what is saved less 50 um: fields 2, vessels 7, mm 0.642 | rows over what is saved: fields 4 of 6, vessels 14, mm 1.541, most in one field 7
+      drawn tips in the built box: 2612; bare when the ties are made 369; tied 359; left bare 10
+      share taken out of what is saved by the removal's record, %: mean 0.930, median 0.877 (0.678 to 1.328; n 6)
+      seconds: mean 11.0, median 10.9 (9.8 to 12.3; n 6); MB: mean 372, median 373 (362 to 377; n 6)
+   dead parts with a piece in what is saved BEFORE (judge's count; a part is split at drawn nodes): eye: [across mm, mm, mm in the field proper, hangs on]
+
+3. the same tissue (second judge of round 3's same_tissue.py; each comparison both ways)
+   C: cut | saved: comparisons 8, pieces 808550, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   C: halo | field: comparisons 2, pieces 160602, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   C: halo | saved: comparisons 12, pieces 1952696, without the same piece 26, other lumen 40, other label 0, comparisons with a difference 2
+   C: oldhalo | field: comparisons 2, pieces 160662, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   C: oldhalo | saved: comparisons 2, pieces 254982, without the same piece 26, other lumen 40, other label 0, comparisons with a difference 2
+   C: tiles | saved: comparisons 5, pieces 152438, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   C: z | saved: comparisons 6, pieces 682111, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   frozen copy | field: comparisons 22, pieces 1776164, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   frozen copy | saved: comparisons 64, pieces 7772528, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   order B | saved: comparisons 24, pieces 3977572, without the same piece 0, other lumen 0, other label 0, comparisons with a difference 0
+   frozen copy, by pair of fields: {'d45_in_f6 | saved': 14, 'f3_in_f6 | saved': 14, 'f3_in_m4 | field': 22, 'f3_in_m4 | saved': 22, 'm4_in_f6 | saved': 8, 'o3_in_f6 | saved': 6}
+   order B, by pair of fields: {'f3_in_f6 | saved': 8, 'f3_in_m4 | saved': 8, 'm4_in_f6 | saved': 8}
+
+4. records of the second judge
+   boxB_e6801_f6: part {"pieces": 431, "mm": 4.5303, "mean_speed_mm_s": 1.3954, "median_speed_mm_s (by length)": 0.9508, "bed_mean_speed_mm_s": 1.6335, "share_of_length_below_a_tenth_of_the_bed_mean": 0.1099, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.0, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.633, 0.157], "intermediate": [0.914, 0.109], "deep": [0.925, 0.11]}
+   boxB_e6803_f6: part {"pieces": 558, "mm": 5.8779, "mean_speed_mm_s": 0.4171, "median_speed_mm_s (by length)": 0.2375, "bed_mean_speed_mm_s": 1.4398, "share_of_length_below_a_tenth_of_the_bed_mean": 0.397, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.0814, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.44, 0.157], "intermediate": [0.694, 0.107], "deep": [0.699, 0.109]}
+   sjboth_e6801_f6: part {"pieces": 435, "mm": 4.5678, "mean_speed_mm_s": 0.037, "median_speed_mm_s (by length)": 0.0264, "bed_mean_speed_mm_s": 1.7752, "share_of_length_below_a_tenth_of_the_bed_mean": 0.9962, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.4011, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.775, 0.181], "intermediate": [0.979, 0.106], "deep": [0.986, 0.111]}
+   sjboth_e6803_f6: part {"pieces": 558, "mm": 5.8779, "mean_speed_mm_s": 0.6958, "median_speed_mm_s (by length)": 0.1299, "bed_mean_speed_mm_s": 1.5975, "share_of_length_below_a_tenth_of_the_bed_mean": 0.5457, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.1442, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.597, 0.174], "intermediate": [0.767, 0.108], "deep": [0.764, 0.111]}
+   sjfeed_e6801_f6: part {"pieces": 451, "mm": 4.7648, "mean_speed_mm_s": 7.5417, "median_speed_mm_s (by length)": 5.146, "bed_mean_speed_mm_s": 1.7984, "share_of_length_below_a_tenth_of_the_bed_mean": 0.0065, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.0, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.798, 0.18], "intermediate": [0.967, 0.105], "deep": [0.979, 0.111]}
+   sjfeed_e6803_f6: part {"pieces": 566, "mm": 5.9769, "mean_speed_mm_s": 3.6431, "median_speed_mm_s (by length)": 2.3991, "bed_mean_speed_mm_s": 1.5993, "share_of_length_below_a_tenth_of_the_bed_mean": 0.1512, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.0198, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.599, 0.173], "intermediate": [0.761, 0.108], "deep": [0.758, 0.111]}
+   sjlack_e6701_f6: part {"pieces": 157, "mm": 1.668, "mean_speed_mm_s": 0.3098, "median_speed_mm_s (by length)": 0.3179, "bed_mean_speed_mm_s": 1.5797, "share_of_length_below_a_tenth_of_the_bed_mean": 0.1753, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.0621, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.58, 0.193], "intermediate": [0.752, 0.123], "deep": [0.723, 0.117]}
+   sjlack_e6801_f6: part {"pieces": 428, "mm": 4.4958, "mean_speed_mm_s": 0.1796, "median_speed_mm_s (by length)": 0.1168, "bed_mean_speed_mm_s": 1.7762, "share_of_length_below_a_tenth_of_the_bed_mean": 0.6203, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.1215, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.776, 0.18], "intermediate": [0.979, 0.106], "deep": [0.986, 0.111]}
+   sjlack_e6803_f6: part {"pieces": 558, "mm": 5.8779, "mean_speed_mm_s": 1.1355, "median_speed_mm_s (by length)": 0.1349, "bed_mean_speed_mm_s": 1.6015, "share_of_length_below_a_tenth_of_the_bed_mean": 0.5321, "share_of_length_below_a_hundredth_of_the_bed_mean": 0.1442, "share_of_length_with_no_flow": 0.0} | beds {"superficial": [1.601, 0.175], "intermediate": [0.766, 0.108], "deep": [0.761, 0.112]}
+   far30_e6801_f6.json: {"prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/dead/judge/nets/c/sjafter_e6801_f6", "pixel_um": 4.0, "bed1": {"share_beyond_30um_percent": 11.445, "share_beyond_50um_percent": 3.953, "largest_distance_um": 266.4, "pieces": 126872}, "slab": {"share_beyond_30um_percent": 4.402, "share_beyond_50um_percent": 1.303, "largest_distance_um": 339.1, "pieces": 173091}}
+   fixed_point.json: {"graph": {"loop_box_mm": [0.1, 0.9], "loop_across_mm": 0.9055, "loop_with_the_strand_across_mm": 1.2042, "bound_mm": 1.0}, "the copy: wire._decide, remove, 1.0": {"first application": {"way": "stays on a way", "loop": "left standing", "strand with a free end": "goes"}, "second application, on what the first left": {"way": "stays on a way", "loop": "goes", "strand with a free end": "gone before"}, "pieces taken by the second application": 12}, "the prototype's function: wire._no_blood, reach 1.0": {"first application": {"way": "stays on a way", "loop": "left standing", "strand with a free end": "goes"}, "second application, on what the first left": {"way": "stays on a way", "loop": "goes", "
+   roots_e6931_m4.json: {"prefix": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/dead/judge/nets/c/sjafter_e6931_m4", "arterial_roots": 588, "roots_in_the_field_proper": 465, "roots_without_a_grid_point (no inflow in the solve)": 2, "of_these_in_the_field_proper": 2, "their_distance_to_the_nearest_other_root_um (median, largest)": [9.8, 10.3], "all_roots_distance_to_the_nearest_other_root_um (median)": 23.3, "places": [{"asked": [-0.5343, 1.3426], "root_xy": [-0.5343, 1.3426], "off_um": 0.0, "grid_points_nearest_to_it": 0, "nearest_other_root_um": 10.3}, {"asked": [-0.5767, 1.7698], "root_xy": [-0.5767, 1.7698], "off_um": 0.0, "grid_points_nearest_to_it":
+   sj6_e6929_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 361726 | own field/saved/built 0/0/0 | 21.45 s 567.8 MB
+   sj6_e6930_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 385842 | own field/saved/built 0/0/0 | 21.91 s 571.1 MB
+   sj6_e6931_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 354046 | own field/saved/built 0/0/0 | 20.4 s 556.2 MB
+   sj6_e6932_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 405104 | own field/saved/built 0/0/0 | 24.89 s 575.1 MB
+   sj6_e6933_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 398773 | own field/saved/built 0/0/0 | 21.32 s 602.6 MB
+   sj6_e6934_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 417838 | own field/saved/built 0/0/0 | 23.28 s 602.2 MB
+   sj6_e6935_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 358378 | own field/saved/built 0/0/0 | 20.5 s 535.2 MB
+   sj6_e6936_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 377665 | own field/saved/built 0/0/0 | 20.43 s 563.2 MB
+   sj6before_e6929_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 361726 | own field/saved/built 0/0/0 | 21.17 s 492.6 MB
+   sj6before_e6930_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 385842 | own field/saved/built 0/0/0 | 21.05 s 516.0 MB
+   sj6before_e6931_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 354352 | own field/saved/built 251/306/550 | 18.65 s 494.5 MB
+   sj6before_e6932_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 405104 | own field/saved/built 0/0/497 | 27.34 s 540.9 MB
+   sj6before_e6933_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 398773 | own field/saved/built 0/0/279 | 20.23 s 532.3 MB
+   sj6before_e6934_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 417838 | own field/saved/built 0/0/206 | 21.27 s 522.5 MB
+   sj6before_e6935_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 358817 | own field/saved/built 439/439/584 | 19.53 s 497.6 MB
+   sj6before_e6936_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 377665 | own field/saved/built 0/0/0 | 22.16 s 504.9 MB
+   sjafter_e6701_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 372590 | own field/saved/built 0/0/0 | 32.24 s 566.7 MB
+   sjafter_e6801_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 384593 | own field/saved/built 0/0/0 | 19.22 s 588.6 MB
+   sjafter_e6803_f6: centre [0.0, 0.0] side 6.0 params None probes False | rows 366876 | own field/saved/built 0/0/0 | 22.59 s 573.3 MB
+   sjafter_e6927_f3: centre [0.0, 0.0] side 3.0 params None probes False | rows 131482 | own field/saved/built 0/0/0 | 12.56 s 391.2 MB
+   sjafter_e6931_m4: centre [0.5, 0.0] side 4.0 params None probes False | rows 183350 | own field/saved/built 0/0/0 | 14.28 s 454.1 MB
+   sjbefore_e6803_f6: centre [0.0, 0.0] side 6.0 params None probes True | rows 367428 | own field/saved/built 558/558/788 | 21.24 s 573.2 MB
+   sjbefore_e6927_f3: centre [0.0, 0.0] side 3.0 params None probes True | rows 131502 | own field/saved/built 32/32/146 | 10.94 s 392.4 MB
+   sjboth_e6801_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join', 'join_policy': 'both'} probes False | rows 385115 | own field/saved/built 0/0/0 | joins 11 {'bed': 5, 'same': 2, 'under': 3, 'vein': 1} longest 0.18 mm | 31.69 s 604.0 MB
+   sjboth_e6803_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join', 'join_policy': 'both'} probes False | rows 367447 | own field/saved/built 0/0/0 | joins 10 {'bed': 4, 'same': 3, 'under': 1, 'vein': 2} longest 0.154 mm | 23.44 s 578.6 MB
+   sjedge_e6802_xi: centre [0.0, -6.5] side 3.0 params None probes False | rows 68914 | own field/saved/built 0/0/0 | 5.75 s 317.2 MB
+   sjedge_e6802_xn: centre [8.8, 0.0] side 3.0 params None probes False | rows 58605 | own field/saved/built 0/0/0 | 4.78 s 315.4 MB
+   sjedge_e6802_xq: centre [-4.24, 4.24] side 3.0 params None probes False | rows 82078 | own field/saved/built 0/0/0 | 9.02 s 347.9 MB
+   sjedge_e6802_xs: centre [0.0, 6.5] side 3.0 params None probes False | rows 76605 | own field/saved/built 0/0/0 | 6.58 s 321.6 MB
+   sjedge_e6802_xt: centre [-8.8, 0.0] side 3.0 params None probes False | rows 46054 | own field/saved/built 0/0/0 | 4.5 s 309.4 MB
+   sjedge_e6922_xi: centre [0.0, -6.5] side 3.0 params None probes False | rows 84182 | own field/saved/built 0/0/0 | 6.19 s 340.5 MB
+   sjedge_e6922_xn: centre [8.8, 0.0] side 3.0 params None probes False | rows 71975 | own field/saved/built 0/0/0 | 5.47 s 321.7 MB
+   sjedge_e6922_xq: centre [-4.24, 4.24] side 3.0 params None probes False | rows 97077 | own field/saved/built 0/0/0 | 7.44 s 346.9 MB
+   sjedge_e6922_xs: centre [0.0, 6.5] side 3.0 params None probes False | rows 92430 | own field/saved/built 0/0/0 | 7.2 s 352.4 MB
+   sjedge_e6922_xt: centre [-8.8, 0.0] side 3.0 params None probes False | rows 60528 | own field/saved/built 0/0/307 | 6.37 s 321.1 MB
+   sjedgebefore_e6802_xi: centre [0.0, -6.5] side 3.0 params None probes True | rows 68914 | own field/saved/built 0/0/210 | 5.43 s 286.2 MB
+   sjedgebefore_e6802_xn: centre [8.8, 0.0] side 3.0 params None probes True | rows 58871 | own field/saved/built 105/266/266 | 4.08 s 277.7 MB
+   sjedgebefore_e6802_xq: centre [-4.24, 4.24] side 3.0 params None probes True | rows 82078 | own field/saved/built 0/0/0 | 7.88 s 297.3 MB
+   sjedgebefore_e6802_xs: centre [0.0, 6.5] side 3.0 params None probes True | rows 76605 | own field/saved/built 0/0/61 | 5.0 s 292.2 MB
+   sjedgebefore_e6802_xt: centre [-8.8, 0.0] side 3.0 params None probes True | rows 46054 | own field/saved/built 0/0/0 | 4.1 s 272.8 MB
+   sjedgebefore_e6922_xi: centre [0.0, -6.5] side 3.0 params None probes True | rows 84182 | own field/saved/built 0/0/267 | 6.27 s 300.5 MB
+   sjedgebefore_e6922_xn: centre [8.8, 0.0] side 3.0 params None probes True | rows 71975 | own field/saved/built 0/0/60 | 9.54 s 290.5 MB
+   sjedgebefore_e6922_xq: centre [-4.24, 4.24] side 3.0 params None probes True | rows 97077 | own field/saved/built 0/0/0 | 7.03 s 312.5 MB
+   sjedgebefore_e6922_xs: centre [0.0, 6.5] side 3.0 params None probes True | rows 92430 | own field/saved/built 0/0/419 | 5.6 s 301.4 MB
+   sjedgebefore_e6922_xt: centre [-8.8, 0.0] side 3.0 params None probes True | rows 60528 | own field/saved/built 0/0/393 | 5.17 s 283.0 MB
+   sjfeed_e6801_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join', 'join_policy': 'feed', 'join_every': 0.15} probes False | rows 385129 | own field/saved/built 0/0/0 | joins 17 {'artery': 8, 'bed': 9} longest 0.137 mm | 24.58 s 586.4 MB
+   sjfeed_e6803_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join', 'join_policy': 'feed', 'join_every': 0.15} probes False | rows 367456 | own field/saved/built 0/0/0 | joins 13 {'artery': 7, 'bed': 6} longest 0.088 mm | 45.25 s 599.6 MB
+   sjlack_e6701_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join'} probes False | rows 372766 | own field/saved/built 0/0/0 | joins 2 {'under': 2} longest 0.176 mm | 29.04 s 586.2 MB
+   sjlack_e6801_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join'} probes False | rows 385090 | own field/saved/built 0/0/0 | joins 7 {'bed': 5, 'under': 1, 'vein': 1} longest 0.14 mm | 36.55 s 580.0 MB
+   sjlack_e6803_f6: centre [0.0, 0.0] side 6.0 params {'dead_wide': 'join'} probes False | rows 367441 | own field/saved/built 0/0/0 | joins 5 {'bed': 2, 'same': 1, 'under': 1, 'vein': 1} longest 0.154 mm | 23.03 s 587.4 MB
+   sjrim_e6922_rb: centre [-9.7, -0.25] side 1.5 params None probes False | rows 18874 | own field/saved/built 0/0/0 | 2.77 s 261.2 MB
+   sjrim_e6922_rc: centre [-9.745, 0.0] side 1.5 params None probes False | rows 18275 | own field/saved/built 0/0/0 | 3.8 s 260.4 MB
+   sjrimbefore_e6922_rb: centre [-9.7, -0.25] side 1.5 params None probes True | rows 18874 | own field/saved/built 0/0/83 | 3.16 s 236.0 MB
+   sjrimbefore_e6922_rc: centre [-9.745, 0.0] side 1.5 params None probes True | rows 18275 | own field/saved/built 0/0/50 | 3.01 s 234.9 MB
+
+5. queue sj5: 6 mm at the fovea, eyes 6929 to 6936 (after: the mended copy; before: the prototype as it is, no bed 0, bound 0.5, record only)
+   6929: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.649 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; 21.45 s 567.8 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 4 (0.425 mm); less the rim 1 (0.035 mm)
+         before: own field/saved/built pieces 0/0/0; mm field/saved 0.000/0.000; parts in what is saved: ; share taken 0.649 %
+   6930: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.745 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; 21.91 s 571.1 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 0 (0.000 mm); less the rim 0 (0.000 mm)
+         before: own field/saved/built pieces 0/0/0; mm field/saved 0.000/0.000; parts in what is saved: ; share taken 0.745 %
+   6931: after: own field/saved/built pieces 0/0/0; share taken of what is saved 1.020 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 280, 'mm': 2.9702863358310623, 'by_bed': {'1': 2.9086, '2': 0.06, '4': 0.0017}}; 20.4 s 556.2 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 0 (0.000 mm); less the rim 0 (0.000 mm)
+         before: own field/saved/built pieces 251/306/550; mm field/saved 2.680/3.224; parts in what is saved: [0.7173, 3.2238, one node of a live vessel]; share taken 0.924 %
+   6932: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.655 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; 24.89 s 575.1 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 0 (0.000 mm); less the rim 0 (0.000 mm)
+         before: own field/saved/built pieces 0/0/497; mm field/saved 0.000/0.000; parts in what is saved: ; share taken 0.655 %
+   6933: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.774 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; 21.32 s 602.6 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 0 (0.000 mm); less the rim 0 (0.000 mm)
+         before: own field/saved/built pieces 0/0/279; mm field/saved 0.000/0.000; parts in what is saved: ; share taken 0.774 %
+   6934: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.936 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; 23.28 s 602.2 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 4 (0.528 mm); less the rim 2 (0.213 mm)
+         before: own field/saved/built pieces 0/0/206; mm field/saved 0.000/0.000; parts in what is saved: ; share taken 0.936 %
+   6935: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.692 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 429, 'mm': 4.631900552260106, 'by_bed': {'1': 4.4177, '2': 0.2142, '4': 0.0}}; 20.5 s 535.2 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 2 (0.256 mm); less the rim 0 (0.000 mm)
+         before: own field/saved/built pieces 439/439/584; mm field/saved 4.727/4.727; parts in what is saved: [0.733, 4.5341, one node of a live vessel]; [0.0731, 0.1929, one node of a live vessel]; share taken 0.541 %
+   6936: after: own field/saved/built pieces 0/0/0; share taken of what is saved 0.928 %; taken on a branch wider than 0.5 mm in what is saved {'pieces': 0, 'mm': 0.0, 'by_bed': {}}; 20.43 s 563.2 MB | rows: field proper on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; what is saved 18 (2.124 mm); less the rim 8 (0.941 mm)
+         before: own field/saved/built pieces 0/0/0; mm field/saved 0.000/0.000; parts in what is saved: ; share taken 0.928 %
+   sums: {'after_fields': 8, 'after_saved_pieces': 0, 'after_built_pieces': 0, 'rows_fields': 8, 'rows_field_on_no_way': 0, 'rows_blind': 0, 'rows_islands': 0, 'rows_rim': 11, 'before_fields': 8, 'before_fields_with_saved': 2, 'before_saved_pieces': 745, 'before_saved_mm_x1000': 7951, 'before_field_mm_x1000': 7407}
+
+6. the fields of queue sj2 (edge of the fine tissue) and of the first judge's C2 c (mid-periphery) and C3 (far), after the mend: rows in the field proper
+   edge_e6802_tc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-3.6, 3.2] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   edge_e6802_td: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 2 | centre [0.8, -4.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   edge_e6802_tl: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 5 | centre [-4.3, 0.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   edge_e6802_tu: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [0.8, 4.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6701_pa: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-3.0, 2.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6701_pc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [2.6, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6702_pa: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-3.0, 2.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6702_pc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [2.6, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6801_pa: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-3.0, 2.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6801_pc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 3; over what is saved 0 | centre [2.6, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6802_pa: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-3.0, 2.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6802_pc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [2.6, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6803_pa: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-3.0, 2.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6803_pc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [2.6, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6804_pa: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 10 | centre [-3.0, 2.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   far_e6804_pc: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [2.6, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6802_xi: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [0.0, -6.5] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6802_xn: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [8.8, 0.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6802_xq: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 1 | centre [-4.24, 4.24] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6802_xs: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 2 | centre [0.0, 6.5] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6802_xt: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 2 | centre [-8.8, 0.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6922_xi: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [0.0, -6.5] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6922_xn: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [8.8, 0.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6922_xq: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 2 | centre [-4.24, 4.24] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6922_xs: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [0.0, 6.5] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   sjedge_e6922_xt: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [-8.8, 0.0] | own field/saved/built 0/0/307 | widest dead part in the built box (0.6666, 1.6156, '2 places of drawn veins only')
+   spotafter_e6911_m4: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 0 | centre [0.5, 0.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   spotafter_e6916_f6: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 3 | centre [0.0, 0.0] | own field/saved/built 0/0/240 | widest dead part in the built box (0.7651, 2.4924, '3 places of drawn veins only')
+   spotbefore_e6911_m4: on no way 45 (4.137 mm), blind 0, islands certain 0, bare tips 0; over what is saved 85 | centre [0.5, 0.0] | own field/saved/built 386/636/636 | widest dead part in the built box (0.6217, 3.0857, 'one node of a live vessel')
+   spotbefore_e6916_f6: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 3 | centre [0.0, 0.0] | own field/saved/built 0/0/240 | widest dead part in the built box (0.7651, 2.4924, '3 places of drawn veins only')
+   tile_e6803_mm: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 6 | centre [-3.0, -3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   tile_e6803_mp: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 0; over what is saved 2 | centre [-3.0, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   tile_e6803_pm: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 4; over what is saved 4 | centre [3.0, -3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+   tile_e6803_pp: on no way 0 (0.000 mm), blind 0, islands certain 0, bare tips 38; over what is saved 6 | centre [3.0, 3.0] | own field/saved/built 0/0/0 | widest dead part in the built box None
+
+7. share of a bed in its largest connected part, field proper (mean of the eyes; least): before -> after
+   3 mm at the fovea (n 22): superficial 0.9539 (0.8265) -> 0.9541 (0.8265); intermediate 0.9955 (0.9905) -> 0.9955 (0.9905); deep 0.9954 (0.9907) -> 0.9954 (0.9907)
+   4 mm about (0.5, 0) (n 22): superficial 0.9339 (0.8266) -> 0.9347 (0.8266); intermediate 0.9961 (0.9923) -> 0.9961 (0.9923); deep 0.9956 (0.9907) -> 0.9956 (0.9907)
+   6 mm at the fovea (n 14): superficial 0.8751 (0.7736) -> 0.8760 (0.7736); intermediate 0.9931 (0.9869) -> 0.9931 (0.9869); deep 0.9965 (0.9936) -> 0.9965 (0.9936)
+   4.5 mm about the nerve head (n 14): superficial 0.4354 (0.1531) -> 0.4354 (0.1531); intermediate 0.9238 (0.8672) -> 0.9238 (0.8672); deep 0.9925 (0.9867) -> 0.9925 (0.9867)
+
+8. by state, every record of a build: builds; the last peel takes a link in; median and most links; builds with a piece on no way in the built box / in what is saved (judge's count)
+   the frozen copy as it is (order A): builds 176; peel in 0; median 0, most 0; built box 2; what is saved 0
+      with a piece on no way in the built box: [('sjedge_e6922_xt', 307), ('spotafter_e6916_f6', 240)]
+   delivered (the prototype as it is): builds 9; peel in 9; median 176.0, most 223; built box 7; what is saved 1
+   order B (round 1's bed first, bound 1.0): builds 27; peel in 26; median 80.0, most 149; built box 4; what is saved 0
+      with a piece on no way in the built box: [('bedfirst_e6702_f6', 24), ('bedfirst_e6803_f6', 55), ('bedfirst_e6921_f3', 75), ('boxB_e6803_f6', 55)]
+   before (the prototype, no bed 0, bound 0.5): builds 107; peel in 88; median 77.0, most 422; built box 76; what is saved 25
+   other (probes, candidates, other halos or parameters): builds 27; peel in 7; median 86.0, most 278; built box 0; what is saved 0
+
+9. cost, builds of the frozen copy as it is with the default halo: side: builds; seconds median (most); MB median (most); the removal's seconds median (most)
+   1.5 mm: 2; 3.3 (3.8); 261 (261); 0.1 (0.1)
+   3.0 mm: 81; 11.2 (32.8); 365 (462); 1.3 (3.1)
+   4.0 mm: 29; 16.1 (28.1); 466 (497); 2.5 (5.4)
+   4.5 mm: 16; 16.3 (21.6); 468 (498); 2.3 (3.3)
+   5.0 mm: 4; 17.4 (18.9); 505 (521); 1.9 (2.2)
+   6.0 mm: 36; 24.1 (61.1); 578 (760); 3.4 (7.3)

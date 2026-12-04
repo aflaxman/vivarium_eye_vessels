@@ -35,6 +35,11 @@ MENDED = [
         "in the centre, 81 in the inner ring, 79 in the outer ring)",
         "in the centre, 81.6 in the inner ring, 77.4 in the outer ring; fitted again on the base)",
     ),
+    # the trait that the port strikes (1.1; the review of this text by a builder, A5)
+    (
+        "| 17 | `lattice_angle` | uniform 0..pi/2 | - |",
+        "| 17 | free (`lattice_angle` of version 2 is struck: 1.1) | - | - |",
+    ),
 ]
 MARK = re.compile(r"^<<V2:(\d+)-(\d+)>>$")
 

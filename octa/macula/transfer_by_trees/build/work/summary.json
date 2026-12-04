@@ -1,0 +1,241 @@
+{
+ "addendum_sha256": "8553805c0bfaf732efc46b0c9d70fe611b4aa35208bbe5167c84b187461880a3",
+ "sets": [
+  {
+   "set": "tbt_U_g1lumen_units_inner",
+   "variant": "U",
+   "test": "OCTA-500 3 mm, large vessels",
+   "pictures": 96,
+   "label": "large: large vessels cut by lumen (18.2 um) from the truth",
+   "label_fraction": "0.0784 (SD between pictures 0.0163)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_S_g1lumen_units_inner",
+   "variant": "S",
+   "test": "OCTA-500 3 mm, large vessels",
+   "pictures": 96,
+   "label": "large: large vessels cut by lumen (18.2 um) from the truth",
+   "label_fraction": "0.0737 (SD between pictures 0.0157)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_Bs_g1lumen_units_inner",
+   "variant": "B*",
+   "test": "OCTA-500 3 mm, large vessels",
+   "pictures": 96,
+   "label": "large: large vessels cut by lumen (18.2 um) from the truth",
+   "label_fraction": "0.0800 (SD between pictures 0.0159)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_U_g1_units_svc",
+   "variant": "U",
+   "test": "Giarratano, every visible vessel",
+   "pictures": 96,
+   "label": "all: grader model's fitted rule (grey of 64 or more)",
+   "label_fraction": "0.4543 (SD between pictures 0.0308)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_S_g1_units_svc",
+   "variant": "S",
+   "test": "Giarratano, every visible vessel",
+   "pictures": 96,
+   "label": "all: grader model's fitted rule (grey of 64 or more)",
+   "label_fraction": "0.4462 (SD between pictures 0.0321)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_Bs_g1_units_svc",
+   "variant": "B*",
+   "test": "Giarratano, every visible vessel",
+   "pictures": 96,
+   "label": "all: grader model's fitted rule (grey of 64 or more)",
+   "label_fraction": "0.4494 (SD between pictures 0.0302)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_U_g1s_units_svc",
+   "variant": "U",
+   "test": "ROSE-1 superficial",
+   "pictures": 96,
+   "label": "thick and thin: grader model's stricter rule",
+   "label_fraction": "0.1897 (SD between pictures 0.0053)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_S_g1s_units_svc",
+   "variant": "S",
+   "test": "ROSE-1 superficial",
+   "pictures": 96,
+   "label": "thick and thin: grader model's stricter rule",
+   "label_fraction": "0.1791 (SD between pictures 0.0057)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_Bs_g1s_units_svc",
+   "variant": "B*",
+   "test": "ROSE-1 superficial",
+   "pictures": 96,
+   "label": "thick and thin: grader model's stricter rule",
+   "label_fraction": "0.1878 (SD between pictures 0.0053)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_U_g1_units_dvc",
+   "variant": "U",
+   "test": "ROSE-1 deep",
+   "pictures": 96,
+   "label": "thin (deep): grader model's fitted rule; grown by a pixel for training",
+   "label_fraction": "0.0408 (SD between pictures 0.0052)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_S_g1_units_dvc",
+   "variant": "S",
+   "test": "ROSE-1 deep",
+   "pictures": 96,
+   "label": "thin (deep): grader model's fitted rule; grown by a pixel for training",
+   "label_fraction": "0.0403 (SD between pictures 0.0058)",
+   "passes_harness_check": true
+  },
+  {
+   "set": "tbt_Bs_g1_units_dvc",
+   "variant": "B*",
+   "test": "ROSE-1 deep",
+   "pictures": 96,
+   "label": "thin (deep): grader model's fitted rule; grown by a pixel for training",
+   "label_fraction": "0.0412 (SD between pictures 0.0057)",
+   "passes_harness_check": true
+  }
+ ],
+ "rows": [
+  {
+   "test": "OCTA-500 3 mm, large vessels",
+   "score": "Dice, validation part, mean of three training seeds",
+   "U": "0.8675 (seeds 0.8663 / 0.8664 / 0.8697); threshold from the real training part: 0.8701 (0.8712 / 0.8680 / 0.8713)",
+   "S": "0.8766 (seeds 0.8754 / 0.8775 / 0.8768); threshold from the real training part: 0.8762 (0.8750 / 0.8769 / 0.8768)",
+   "Bs": "0.8758 (seeds 0.8753 / 0.8769 / 0.8752); threshold from the real training part: 0.8765 (0.8764 / 0.8770 / 0.8760)",
+   "S_minus_U": "+0.0091 (SD 0.0020; +0.0091 / +0.0111 / +0.0071); threshold from the real training part: +0.0061 (SD 0.0026; +0.0038 / +0.0090 / +0.0055); floor 0.01: nothing",
+   "Bs_minus_U": "+0.0083 (SD 0.0026; +0.0090 / +0.0104 / +0.0054); threshold from the real training part: +0.0063 (SD 0.0024; +0.0052 / +0.0091 / +0.0047); floor 0.01: nothing",
+   "reads": "nothing",
+   "existing_set_for_reference": "g1lumen_units_inner (eyes 6301 to 6324, engine's trees): 0.8737 / 0.8764; threshold from the real training part: 0.8737 / 0.8764; U minus it -0.0076: near"
+  },
+  {
+   "test": "Giarratano, every visible vessel [validation part not clean for this project's pictures; clean for this comparison]",
+   "score": "Dice, validation part, mean of three training seeds",
+   "U": "0.8470 (seeds 0.8498 / 0.8474 / 0.8436); threshold from the real training part: 0.8536 (0.8537 / 0.8551 / 0.8520)",
+   "S": "0.8479 (seeds 0.8468 / 0.8484 / 0.8483); threshold from the real training part: 0.8487 (0.8493 / 0.8484 / 0.8483)",
+   "Bs": "0.8461 (seeds 0.8451 / 0.8473 / 0.8458); threshold from the real training part: 0.8494 (0.8487 / 0.8519 / 0.8475)",
+   "S_minus_U": "+0.0009 (SD 0.0039; -0.0030 / +0.0010 / +0.0047); threshold from the real training part: -0.0049 (SD 0.0016; -0.0044 / -0.0067 / -0.0037); floor 0.01: nothing",
+   "Bs_minus_U": "-0.0009 (SD 0.0036; -0.0048 / -0.0001 / +0.0022); threshold from the real training part: -0.0042 (SD 0.0009; -0.0050 / -0.0032 / -0.0045); floor 0.01: nothing",
+   "reads": "nothing",
+   "existing_set_for_reference": "g1_units_svc (eyes 6301 to 6324, engine's trees): 0.8434 / 0.8419; threshold from the real training part: 0.8448 / 0.8457; U minus it +0.0043: near"
+  },
+  {
+   "test": "ROSE-1 superficial [validation part not clean for this project's pictures; clean for this comparison]",
+   "score": "Dice, validation part, mean of three training seeds",
+   "U": "0.6642 (seeds 0.6663 / 0.6644 / 0.6620); threshold from the real training part: 0.6740 (0.6744 / 0.6735 / 0.6740)",
+   "S": "0.6677 (seeds 0.6674 / 0.6700 / 0.6658); threshold from the real training part: 0.6754 (0.6753 / 0.6767 / 0.6742)",
+   "Bs": "0.6659 (seeds 0.6657 / 0.6670 / 0.6649); threshold from the real training part: 0.6741 (0.6748 / 0.6749 / 0.6726)",
+   "S_minus_U": "+0.0035 (SD 0.0023; +0.0011 / +0.0056 / +0.0038); threshold from the real training part: +0.0015 (SD 0.0015; +0.0009 / +0.0032 / +0.0003); floor 0.01: nothing",
+   "Bs_minus_U": "+0.0016 (SD 0.0019; -0.0006 / +0.0026 / +0.0029); threshold from the real training part: +0.0001 (SD 0.0014; +0.0004 / +0.0014 / -0.0014); floor 0.01: nothing",
+   "reads": "nothing",
+   "existing_set_for_reference": "g1s_units_svc (eyes 6301 to 6324, engine's trees): 0.6725; threshold from the real training part: 0.6743; U minus it -0.0083: near"
+  },
+  {
+   "test": "ROSE-1 deep [validation part not clean for this project's pictures; clean for this comparison]",
+   "score": "cl-F1 within 3 px, validation part, mean of three training seeds",
+   "U": "0.5045 (seeds 0.3774 / 0.5663 / 0.5698); threshold from the real training part: 0.5073 (0.3774 / 0.5628 / 0.5819)",
+   "S": "0.6008 (seeds 0.4762 / 0.6781 / 0.6480); threshold from the real training part: 0.6052 (0.4762 / 0.6781 / 0.6612)",
+   "Bs": "0.5668 (seeds 0.3980 / 0.6482 / 0.6541); threshold from the real training part: 0.5700 (0.3980 / 0.6533 / 0.6587)",
+   "S_minus_U": "+0.0963 (SD 0.0169; +0.0988 / +0.1118 / +0.0782); threshold from the real training part: +0.0978 (SD 0.0180; +0.0988 / +0.1153 / +0.0793); floor 0.066: better",
+   "Bs_minus_U": "+0.0622 (SD 0.0361; +0.0206 / +0.0819 / +0.0843); threshold from the real training part: +0.0626 (SD 0.0371; +0.0206 / +0.0905 / +0.0768); floor 0.066: nothing",
+   "reads": "S better",
+   "existing_set_for_reference": "g1_units_dvc (eyes 6301 to 6324, engine's trees): 0.5817 / 0.6624; threshold from the real training part: 0.5817 / 0.6573; U minus it -0.1175: near"
+  }
+ ],
+ "pictures_measured": [
+  {
+   "quantity": "bright lines at or above 0.50 of the plateau across the circle of 1.2 mm",
+   "real": "20.0 +- 4.1 (mean and SD of 30 scans)",
+   "U": "42.5 +- 5.5 (24 eyes)",
+   "S": "31.8 +- 5.8 (24 eyes); S minus U eye by eye -10.7 +- 5.2; lower in 22 of 24 eyes, higher in 1",
+   "Bs": "38.7 +- 5.6 (24 eyes); B* minus U eye by eye -3.8 +- 4.5; lower in 17 of 24 eyes, higher in 4"
+  },
+  {
+   "quantity": "the same across the circle of 0.8 mm",
+   "real": "15.2 +- 3.5 (mean and SD of 30 scans)",
+   "U": "23.1 +- 3.8 (24 eyes)",
+   "S": "18.1 +- 3.7 (24 eyes); S minus U eye by eye -5.0 +- 3.9; lower in 21 of 24 eyes, higher in 0",
+   "Bs": "21.6 +- 4.7 (24 eyes); B* minus U eye by eye -1.5 +- 4.6; lower in 17 of 24 eyes, higher in 7"
+  },
+  {
+   "quantity": "bright lines at or above 0.60 of the plateau across the circle of 1.2 mm",
+   "real": "14.9 +- 2.8 (mean and SD of 30 scans)",
+   "U": "30.2 +- 4.3 (24 eyes)",
+   "S": "21.0 +- 3.2 (24 eyes); S minus U eye by eye -9.2 +- 3.5; lower in 24 of 24 eyes, higher in 0",
+   "Bs": "27.1 +- 3.9 (24 eyes); B* minus U eye by eye -3.2 +- 2.8; lower in 21 of 24 eyes, higher in 2"
+  },
+  {
+   "quantity": "spokes among all crossings of the circle of 1.2 mm (the thin-twigs counter: straight over 200 um, within 20 degrees of the radius)",
+   "real": "4.0 +- 2.0 (mean and SD of 30 scans)",
+   "U": "12.4 +- 3.8 (24 eyes)",
+   "S": "7.6 +- 2.3 (24 eyes); S minus U eye by eye -4.8 +- 3.4; lower in 21 of 24 eyes, higher in 1",
+   "Bs": "11.1 +- 2.8 (24 eyes); B* minus U eye by eye -1.2 +- 3.2; lower in 14 of 24 eyes, higher in 6"
+  },
+  {
+   "quantity": "the same on the circle of 0.8 mm",
+   "real": "1.7 +- 1.3 (mean and SD of 30 scans)",
+   "U": "6.4 +- 2.6 (24 eyes)",
+   "S": "3.8 +- 2.1 (24 eyes); S minus U eye by eye -2.6 +- 2.6; lower in 19 of 24 eyes, higher in 4",
+   "Bs": "5.7 +- 2.8 (24 eyes); B* minus U eye by eye -0.8 +- 2.5; lower in 14 of 24 eyes, higher in 9"
+  },
+  {
+   "quantity": "straight radial lines among all crossings of the circle of 1.2 mm (the verification's counter: 3 um rms from a line over 150 um); a row the addendum does not name",
+   "real": "2.1 +- 1.6 (mean and SD of 30 scans)",
+   "U": "8.8 +- 2.8 (24 eyes)",
+   "S": "5.7 +- 2.0 (24 eyes); S minus U eye by eye -3.1 +- 2.8; lower in 19 of 24 eyes, higher in 2",
+   "Bs": "8.0 +- 2.9 (24 eyes); B* minus U eye by eye -0.8 +- 2.0; lower in 14 of 24 eyes, higher in 5"
+  },
+  {
+   "quantity": "vessels that stand out from the local bed on the circle of 1.2 mm (the thin-twigs counter)",
+   "real": "13.7 +- 2.9 (mean and SD of 30 scans)",
+   "U": "24.0 +- 5.5 (24 eyes)",
+   "S": "23.5 +- 4.5 (24 eyes); S minus U eye by eye -0.5 +- 7.5; lower in 10 of 24 eyes, higher in 13",
+   "Bs": "27.4 +- 3.9 (24 eyes); B* minus U eye by eye +3.4 +- 5.7; lower in 5 of 24 eyes, higher in 18"
+  },
+  {
+   "quantity": "closed share at the cut that leaves 15 mm/mm2 of line",
+   "real": "0.089 (median; SD 0.035; 30 scans)",
+   "U": "0.414 +- 0.034 (24 eyes)",
+   "S": "0.415 +- 0.036 (24 eyes); S minus U eye by eye +0.001 +- 0.052; lower in 13 of 24 eyes, higher in 11",
+   "Bs": "0.411 +- 0.031 (24 eyes); B* minus U eye by eye -0.003 +- 0.029; lower in 14 of 24 eyes, higher in 10"
+  },
+  {
+   "quantity": "rater's closed share (picture enlarged twice, cut 0.4 W)",
+   "real": "0.008 (median; SD 0.006; 30 scans)",
+   "U": "0.348 +- 0.090 (24 eyes)",
+   "S": "0.279 +- 0.096 (24 eyes); S minus U eye by eye -0.070 +- 0.045; lower in 23 of 24 eyes, higher in 1",
+   "Bs": "0.318 +- 0.096 (24 eyes); B* minus U eye by eye -0.030 +- 0.037; lower in 20 of 24 eyes, higher in 4"
+  },
+  {
+   "quantity": "share of the line in links at 14 mm/mm2",
+   "real": "0.312 (median; SD 0.026; 25 scans)",
+   "U": "0.492 +- 0.032 (24 eyes)",
+   "S": "0.453 +- 0.028 (24 eyes); S minus U eye by eye -0.040 +- 0.034; lower in 20 of 24 eyes, higher in 4",
+   "Bs": "0.478 +- 0.028 (24 eyes); B* minus U eye by eye -0.014 +- 0.024; lower in 17 of 24 eyes, higher in 7"
+  },
+  {
+   "quantity": "length of line at 0.5 W (mm/mm2)",
+   "real": "7.6 (median; SD 1.3; 30 scans)",
+   "U": "9.4 +- 1.0 (24 eyes)",
+   "S": "8.3 +- 1.0 (24 eyes); S minus U eye by eye -1.1 +- 0.5; lower in 24 of 24 eyes, higher in 0",
+   "Bs": "9.1 +- 0.9 (24 eyes); B* minus U eye by eye -0.4 +- 0.3; lower in 20 of 24 eyes, higher in 4"
+  }
+ ],
+ "records": 36,
+ "reference_records": 7,
+ "versions_of_the_code_among_the_records": 1
+}

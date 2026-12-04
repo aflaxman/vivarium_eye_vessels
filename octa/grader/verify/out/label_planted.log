@@ -1,0 +1,20 @@
+{
+ "rose1_svc_training": {
+  "thick_alone": 0.8844356454790231,
+  "thick_and_every_line_one_pixel_beside": 0.8438774468523391,
+  "thick_grown_by_a_pixel_and_the_lines": 0.7493770381664643,
+  "thick_grown_by_a_pixel_on_one_side_and_the_lines": 0.9219889912499548,
+  "thick_shrunk_by_a_pixel_and_the_lines": 0.6795459175158268,
+  "lines_alone": 0.5808481935174763,
+  "share_of_the_label_that_is_thick": 0.7952826626890865
+ },
+ "octa500_training_every_fourth_eye": {
+  "one_pixel_wider_on_one_side": 0.8765228992838509,
+  "one_pixel_wider_on_every_side": 0.6669418111878438,
+  "moved_by_one_pixel": 0.7179686901151889
+ },
+ "giarratano_training": {
+  "moved_by_one_pixel": 0.716310069112171,
+  "one_pixel_wider_on_every_side": 0.6939026197928806
+ }
+}

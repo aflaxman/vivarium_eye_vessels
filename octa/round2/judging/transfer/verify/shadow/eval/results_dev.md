@@ -1,6 +1,6 @@
 # Development mode: simulated sets on the real training and validation parts
 
-Written 2026-12-03 22:23:53 by `code/report_dev.py` from the records in `runs_dev/`. These are NOT the test tables
+Written 2026-12-03 23:15:37 by `code/report_dev.py` from the records in `runs_dev/`. These are NOT the test tables
 (`results.md`): every row here was scored on the real training and validation parts of its set, and no test image
 was read for it. A network trained on simulated images has seen no real label, so these parts are unseen data for
 it; they serve while a simulator is being built and its sets are compared. The test parts are kept for the final
@@ -43,6 +43,7 @@ Primary score on the whole development part (a set with several seeds: mean over
 | simulated set 'kreitner' | frnet | 2000 | 0.838 | - | - | 0.798 |
 | simulated set 'kreitner' | unet | 2000 | 0.839 +- 0.002 (3 seeds) | 0.687 +- 0.001 (2 seeds) | 0.168 | 0.791 +- 0.002 (3 seeds) |
 | simulated set 'kreitnerstroke' | unet | 2000 | - | - | - | 0.831 |
+| simulated set 'vfy_r2_lobules_loss_svc' | unet | 2000 | - | - | - | 0.594 |
 | simulated set 'vfy_r2_sprouts_loss_inner_large2' | unet | 2000 | - | - | - | 0.865 |
 
 ## Tables
@@ -179,6 +180,7 @@ Dice by part (the primary score of this set):
 | frnet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.798 +- 0.026 | 0.798 +- 0.025 | 0.798 +- 0.033 |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1, 2 | 0.791 +- 0.002 [0.026] | 0.791 +- 0.002 [0.025] | 0.789 +- 0.002 [0.032] |
 | unet: simulated set 'kreitnerstroke' only, no real label | 2000 | 0 | 0.831 +- 0.020 | 0.832 +- 0.020 | 0.825 +- 0.017 |
+| unet: simulated set 'vfy_r2_lobules_loss_svc' only, no real label | 2000 | 0 | 0.594 +- 0.052 | 0.596 +- 0.048 | 0.565 +- 0.085 |
 | unet: simulated set 'vfy_r2_sprouts_loss_inner_large2' only, no real label | 2000 | 0 | 0.865 +- 0.021 | 0.866 +- 0.020 | 0.863 +- 0.026 |
 | frnet: all real training labels (140 images), validation part only | 2000 | 0 | - | - | 0.912 |
 | unet: all real training labels (140 images), validation part only | 2000 | 0 | - | - | 0.909 |
@@ -193,6 +195,7 @@ All scores on the whole development part:
 | frnet: simulated set 'kreitner' only, no real label | 2000 | 0 | 0.798 +- 0.026 | 0.869 +- 0.028 | 0.912 +- 0.024 | 0.947 +- 0.036 | 0.881 +- 0.038 | 0.880 +- 0.027 | 0.079 +- 0.010 | 0.065 +- 0.009 | 150 images |
 | unet: simulated set 'kreitner' only, no real label | 2000 | 0, 1, 2 | 0.791 +- 0.002 [0.026] | 0.870 +- 0.005 [0.027] | 0.912 +- 0.005 [0.023] | 0.934 +- 0.003 [0.039] | 0.893 +- 0.011 [0.036] | 0.879 +- 0.005 [0.027] | 0.082 +- 0.001 [0.010] | 0.065 +- 0.000 [0.009] | 150 images |
 | unet: simulated set 'kreitnerstroke' only, no real label | 2000 | 0 | 0.831 +- 0.020 | 0.872 +- 0.026 | 0.911 +- 0.023 | 0.930 +- 0.038 | 0.894 +- 0.036 | 0.882 +- 0.025 | 0.060 +- 0.005 | 0.065 +- 0.009 | 150 images |
+| unet: simulated set 'vfy_r2_lobules_loss_svc' only, no real label | 2000 | 0 | 0.594 +- 0.052 | 0.628 +- 0.059 | 0.685 +- 0.054 | 0.997 +- 0.009 | 0.524 +- 0.063 | 0.641 +- 0.058 | 0.028 +- 0.004 | 0.065 +- 0.009 | 150 images |
 | unet: simulated set 'vfy_r2_sprouts_loss_inner_large2' only, no real label | 2000 | 0 | 0.865 +- 0.021 | 0.869 +- 0.030 | 0.904 +- 0.026 | 0.985 +- 0.018 | 0.837 +- 0.042 | 0.876 +- 0.029 | 0.059 +- 0.006 | 0.065 +- 0.009 | 150 images |
 
 Details of each row:
@@ -203,6 +206,7 @@ Details of each row:
 - frnet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seed 0, label policy large (simulated label fraction 0.091), threshold 0.55 from simulated validation images.
 - unet: simulated set 'kreitner' only, no real label: 2000 steps on 450 simulated images, seeds 0, 1, 2, label policy large (simulated label fraction 0.091), thresholds 0.55, 0.55, 0.55 from simulated validation images; per seed Dice 0.788, 0.791, 0.793.
 - unet: simulated set 'kreitnerstroke' only, no real label: 2000 steps on 450 simulated images, seed 0, label policy large (simulated label fraction 0.067), threshold 0.5 from simulated validation images.
+- unet: simulated set 'vfy_r2_lobules_loss_svc' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy large (simulated label fraction 0.062), threshold 0.5 from simulated validation images; slab of the set is svc, of the test set inner_retina.
 - unet: simulated set 'vfy_r2_sprouts_loss_inner_large2' only, no real label: 2000 steps on 87 simulated images, seed 0, label policy large (simulated label fraction 0.085), threshold 0.5 from simulated validation images.
 - frnet: all real training labels (140 images), validation part only: the network of the test tables; trained on the training part, threshold chosen on the validation part (a little optimistic there); it has no score on the training part; threshold 0.45.
 - unet: all real training labels (140 images), validation part only: the network of the test tables; trained on the training part, threshold chosen on the validation part (a little optimistic there); it has no score on the training part; threshold 0.3.
@@ -219,6 +223,9 @@ Differences on the same development images (a minus b, Dice; mean +- standard de
 | unet, simulated set 'kreitnerstroke' | NULL SET 'nullcurves' | +0.220 +- 0.056 (150 of 150) |
 | unet, simulated set 'kreitnerstroke' | earlier simulator | +0.041 +- 0.019 (148 of 150) |
 | unet, simulated set 'kreitnerstroke' | best filter (adaptive threshold; optimistic on the training part) | +0.019 +- 0.019 (125 of 150) |
+| unet, simulated set 'vfy_r2_lobules_loss_svc' | NULL SET 'nullcurves' | -0.018 +- 0.065 (54 of 150) |
+| unet, simulated set 'vfy_r2_lobules_loss_svc' | earlier simulator | -0.197 +- 0.062 (0 of 150) |
+| unet, simulated set 'vfy_r2_lobules_loss_svc' | best filter (adaptive threshold; optimistic on the training part) | -0.219 +- 0.050 (0 of 150) |
 | unet, simulated set 'vfy_r2_sprouts_loss_inner_large2' | NULL SET 'nullcurves' | +0.254 +- 0.049 (150 of 150) |
 | unet, simulated set 'vfy_r2_sprouts_loss_inner_large2' | earlier simulator | +0.075 +- 0.021 (150 of 150) |
 | unet, simulated set 'vfy_r2_sprouts_loss_inner_large2' | best filter (adaptive threshold; optimistic on the training part) | +0.053 +- 0.019 (150 of 150) |

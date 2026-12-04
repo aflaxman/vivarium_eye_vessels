@@ -1,0 +1,12 @@
+
+==== started 2026-12-04 11:54:35 UTC, load average 2.57 ====
+== reproduce (2026-12-04 11:54:35 UTC)
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: 34 fields are the third experiment's record, number for number (Dice 0.886390)
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: the rate and the steps are those of the third experiment's cell
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: the loss of every one of the 600 steps is the third experiment's
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: 34 fields are the first test's record, number for number (Dice 0.886390)
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: the rate and the steps are those of the first test's cell
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: made under this addendum
+  ok   octa500_3m, k = 5, draw 0, scratch at 0.002: the loss of every step is kept
+section reproduce: 7 of 7 checks hold (2026-12-04 11:54:35 UTC)
+==== ended 2026-12-04 11:54:36 UTC, exit 0 ====

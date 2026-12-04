@@ -30,12 +30,16 @@ EIGHT = np.ones((3, 3), bool)
 
 
 def within(mask: np.ndarray, r: float) -> np.ndarray:
-    """Pixels no farther than r from a pixel of the mask."""
-    if not mask.any():
-        return np.zeros(mask.shape, bool)
-    yy, xx = np.mgrid[0:mask.shape[0], 0:mask.shape[1]]
-    d, _ = cKDTree(np.argwhere(mask).astype(float)).query(np.stack([yy.ravel(), xx.ravel()], 1).astype(float))
-    return (d <= r + 1e-9).reshape(mask.shape)
+    """Pixels no farther than r from a pixel of the mask: the mask laid over itself at every offset of length r or less."""
+    k = int(np.floor(r))
+    p = np.pad(mask, k)
+    out = np.zeros(mask.shape, bool)
+    h, w = mask.shape
+    for dy in range(-k, k + 1):
+        for dx in range(-k, k + 1):
+            if dy * dy + dx * dx <= r * r + 1e-9:
+                out |= p[k + dy:k + dy + h, k + dx:k + dx + w]
+    return out
 
 
 def share(a, b) -> float:
@@ -64,10 +68,10 @@ def measures(pred: np.ndarray, pic: L.Pic, z_out: np.ndarray) -> dict:
     width = 2.0 * ndi.distance_transform_edt(l)  # the local width of the label: twice the distance to the background
     close = within(p, 1.5)  # within one pixel in the eight directions (1 and 1.41 px; the next distance is 2)
     if sl.any():
-        pts_l = np.argwhere(sl)
-        yy, xx = np.mgrid[0:l.shape[0], 0:l.shape[1]]
-        _, idx = cKDTree(pts_l.astype(float)).query(np.stack([yy.ravel(), xx.ravel()], 1).astype(float))
-        width_here = width[pts_l[idx, 0], pts_l[idx, 1]].reshape(l.shape)
+        pts_l, pts_a = np.argwhere(sl), np.argwhere(l)  # the width of the label at the nearest pixel of its centre line, for the label's own pixels
+        _, idx = cKDTree(pts_l.astype(float)).query(pts_a.astype(float))
+        width_here = np.zeros(l.shape)
+        width_here[pts_a[:, 0], pts_a[:, 1]] = width[pts_l[idx, 0], pts_l[idx, 1]]
     else:
         width_here = width
     for name, lo, hi in (("under_3px", 0.0, 3.0), ("3_to_5px", 3.0, 5.0), ("5px_and_more", 5.0, 1e9)):

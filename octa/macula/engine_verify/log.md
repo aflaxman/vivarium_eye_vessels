@@ -181,3 +181,36 @@ Clock is UTC (`date -u`), 3 December 2026. One agent (an AI model). Everything i
   switches written as 0 / 1 (no other parameter of PARAMS is a switch).
 - RUNNING since 22:48: `code/chain3.sh` (pid 24563): the tests of 6acab4b against its patched export, three
   parts (`work/tests_head_patched_[123].log`).
+
+## 22:59 the tests of the development branch against its patched copy; the last small counts
+- `work/tests_head_patched_[123].log` (6acab4b, exported, the study's patch on its plexus.py, stage off):
+  206 + 100 + 806 = 1,112 passed, none failed, none skipped (engine with the two pinned eyes, network,
+  component, shipped specifications, packaging; dataset; hemo, interchange, layers, tissue, capillary
+  anatomy, pictures, report, panel, visualizer). Not run: test_vnv_anatomy, test_vnv_observation,
+  test_vnv_structure.
+- `code/labels.py` -> `work/labels.json` (node tables of 6001 to 6008, my code): kept length at the 15 um cut
+  4.13 -> 3.46 mm/mm2 (8 of 8 fall), artery-vein crossings 20.75 -> 14.25 (7 of 8 fall, least eye 10); at
+  20 um 2.42 -> 2.27 and 4.0 -> 4.25: the study's numbers.
+- Corrected in the report after checking against the packaged reference: of the fifteen real eyes one has
+  the nearest vessel over 40 um at 0.133 DFD; so of the five staged eyes beyond two tolerances three lie below
+  every real eye (0.077 to 0.087) and two below all but that one.
+
+## 23:02 end
+- Looked at all 38 sheets (an AI vision model's look); what I saw is in the report, section 6, with the counts
+  that bore it out and the one that did not (the zone is not larger by measure).
+- Deleted after measuring (inside `engine_verify/` only): `work/eyes`, `work/nodes`, `work/octa/eyes`,
+  `work/octa/nets`, the node tables inside `work/reports/*/networks`, the two exports under `head_check/`
+  (the patched plexus.py of 6acab4b is kept as a file). The folder held 344 MB and holds 25 MB.
+- Written outside the folder by me: `/tmp/_dummy` (a stray copy of plexus.py from my first command, 22:03),
+  removed at 23:01. Nothing else: the files of the repository that are newer than my start were written at
+  22:21:59 to 22:22:10 by the merge of the capillary base, not by a process of mine (mine ran with their own
+  PYTHONPATH and without bytecode); nothing in the pinned worktree, the study, the harness or the snapshot is
+  newer than my start. Two `black` checks may have touched black's own cache under `~/.cache`.
+- No `NOTE_FROM_THE_COORDINATOR_*` appeared in `engine_verify/` (looked at 22:03, 22:51, 22:59, 23:02).
+- Nothing of mine is running. Deliverable: `engine_verify.md` (565 lines).
+
+## 23:03 corrections to earlier entries of this log
+- 22:25: the three eyes with a row of 40 um and more within 0.6 mm, said exactly: 2001 has 50 um and more at
+  0.40 mm and up to 60 um within 0.6 mm; 0 has 40 um at 0.39 mm and 55 um at 0.54 mm; 6008 has 40 um at
+  0.44 mm (up to 44 um within 0.6 mm).
+- 22:46: the dormant parameters were tried in 12 trials, not 11.

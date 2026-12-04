@@ -1,0 +1,44 @@
+{
+ "written_utc": "2026-12-04 14:51:42",
+ "compared": {
+  "numbers": 8668,
+  "counts": 1083,
+  "readings of a cell": 518,
+  "marks of a cell": 518,
+  "ranges without one image": 980,
+  "words": 27,
+  "readings of a set or pair at a rate": 171,
+  "marks of a set or pair": 171,
+  "statements": 72,
+  "carried": 102,
+  "sources (which experiment a number is of)": 132
+ },
+ "total": 12442,
+ "differ": [
+  [
+   "octa500_3m/k/20/pairs[8]/pairings/fast[1]/image_draws_with_the_sign_of_the_mean",
+   21,
+   20
+  ]
+ ],
+ "not_computed_again": {
+  "end_of_grid": 17,
+  "largest_difference_to_its_own_record": 17,
+  "the_first_tests_reading_again": 17,
+  "why": 518,
+  "floor": 518,
+  "sources (branch not computed)": 445,
+  "dagger": 518,
+  "labels_or_time": 9,
+  "a": 261,
+  "b": 261,
+  "1": 24,
+  "5": 34,
+  "20": 14,
+  "per_draw": 28,
+  "per_draw_wide": 28,
+  "scratch (branch not computed)": 1,
+  "statement_if_read": 24,
+  "slow (branch not computed)": 4
+ }
+}

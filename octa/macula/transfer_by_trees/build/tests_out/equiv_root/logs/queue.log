@@ -1,0 +1,10 @@
+2026-12-04 04:22:17 queue started (pid 9202): 1 jobs, 0 have a record, 1 to run; load average 3.02; addendum SHA-256 1e0da2c662bc4d54fa1ca8c71c23854f82c9b4c69cce753756e4993e6ec36dc9
+2026-12-04 04:22:17 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-2733 nice 0
+2026-12-04 04:22:17 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0355.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 04:22:17 waiting: a queue that has priority is running: [(32540, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/fd_queue.py')]
+2026-12-04 04:33:07 waited 650 s for a queue that has priority
+2026-12-04 04:33:07 start  tbt_U_g1_units_svc__giarratano__unet__s0; load average 2.94
+2026-12-04 04:36:02 done   tbt_U_g1_units_svc__giarratano__unet__s0: wall 175 s, cpu 165 s, peak 550 MB, peak load seen 4.00, exit 0, record written
+2026-12-04 04:36:03 tables written after the block 'seed 0': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/equiv_root/tables.md
+2026-12-04 04:36:04 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/equiv_root/tables.md
+2026-12-04 04:36:04 queue ended (every job has a record): 1 jobs run in this call in 13.8 min, 0 failed , 0 jobs of the plan without a record; waited 10.8 min for the machine in all

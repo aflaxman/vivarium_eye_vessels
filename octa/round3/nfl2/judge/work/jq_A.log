@@ -1,0 +1,15 @@
+06:07:23 nfl2 6001_fovea3 exit 0 load 3.17 "seconds_make": 12.93, "seconds_process": 13.45 "peak_memory_mb": 516.3
+06:07:45 nfl2 6002_fovea3 exit 0 load 3.39 "seconds_make": 11.78, "seconds_process": 12.39 "peak_memory_mb": 498.3
+06:08:04 nfl2 6003_fovea3 exit 0 load 3.57 "seconds_make": 11.81, "seconds_process": 12.5 "peak_memory_mb": 486.7
+06:08:25 nfl2 6004_fovea3 exit 0 load 3.54 "seconds_make": 12.24, "seconds_process": 12.75 "peak_memory_mb": 420.0
+06:08:38 nfl2 6005_fovea3 exit 0 load 3.45 "seconds_make": 12.02, "seconds_process": 12.9 "peak_memory_mb": 484.0
+06:08:50 nfl2 6006_fovea3 exit 0 load 3.89 "seconds_make": 11.34, "seconds_process": 11.97 "peak_memory_mb": 432.2
+06:09:01 nfl2 6007_fovea3 exit 0 load 3.75 "seconds_make": 10.08, "seconds_process": 10.73 "peak_memory_mb": 467.6
+06:09:14 nfl2 6008_fovea3 exit 0 load 3.64 "seconds_make": 11.53, "seconds_process": 12.29 "peak_memory_mb": 472.2
+06:09:35 nfl2 6001_disc45 exit 0 load 3.42 "seconds_make": 20.51, "seconds_process": 21.16 "peak_memory_mb": 689.6
+06:09:55 nfl2 6002_disc45 exit 0 load 3.51 "seconds_make": 18.81, "seconds_process": 19.56 "peak_memory_mb": 665.3
+06:10:16 nfl2 6003_disc45 exit 0 load 3.23 "seconds_make": 19.62, "seconds_process": 20.35 "peak_memory_mb": 634.3
+06:10:33 nfl2 6004_disc45 exit 0 load 3.18 "seconds_make": 16.47, "seconds_process": 17.26 "peak_memory_mb": 590.9
+06:11:04 nfl2 6001_fovea6 exit 0 load 3.17 "seconds_make": 29.61, "seconds_process": 30.27 "peak_memory_mb": 776.4
+06:11:30 nfl2 6005_fovea6 exit 0 load 3.16 "seconds_make": 25.62, "seconds_process": 26.24 "peak_memory_mb": 709.7
+06:11:30 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/list_A.txt done

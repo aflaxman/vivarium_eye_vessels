@@ -37,7 +37,8 @@ def main() -> None:
     for test, t in doc["tests"].items():
         flt = t["filter"]
         filt = "-" if not flt else f"{flt['whole']:.3f} on the whole development part (optimistic) / {flt['validation_part']:.3f} on the validation part"
-        old_of = {new: (p["b"] if p else None) for new, p in t["new_minus_old"].items()}
+        old_of = dict(t["old_of"])
+        old_tags = dict(t["old_of"])
         for tag in t["order"] + [b for b in BAR if t["bar"].get(b)]:
             r = t["sets"].get(tag) if tag not in BAR else t["bar"][tag]
             if r is None:
@@ -56,8 +57,10 @@ def main() -> None:
                         f"{mean(old['own_validation_part'])} / {mean(old.get('graders_validation_part'))} on the validation part{diff}")
             elif old_tag:
                 same = f"{old_tag}: not run yet"
+            elif tag in set(old_tags.values()):
+                same = "this row IS the label before, on the same pictures as " + ", ".join(k for k, v in old_tags.items() if v == tag)
             else:
-                same = "-" if tag in BAR else "this row is not a new label on old pictures"
+                same = "-" if tag in BAR else "no row with the same pictures and another label (other pictures: see the set's name)"
             rows.append({"test": TEST[test], "set": words, "seeds": ", ".join(str(s) for s in r["seeds"]),
                          "own_threshold": f"{per_seed(r['own'])}; threshold {thr}; marks {mean(r['marks_real'])} of a real picture (graders {r['graders_mark']:.3f})",
                          "at_graders_fraction": per_seed(r.get("graders")),

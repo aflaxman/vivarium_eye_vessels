@@ -18,7 +18,7 @@ from scipy.special import ndtri
 import interchange as ix
 import layers as L
 import tissue as T
-from beds import A1, ARTERY, BORDER, BRIDGE, CAPILLARY, MESH, PARAMS, RING, ROLE_NAMES, RPC, STREAMS, TREE, V1, VEIN, _hash01
+from beds import A1, ARTERY, BORDER, BRIDGE, CAPILLARY, LINK, MESH, PARAMS, RING, ROLE_NAMES, RPC, STREAMS, TREE, V1, VEIN, _hash01
 from field import build
 
 PLASMA_PA_S = 1.2e-3
@@ -62,6 +62,10 @@ def courses(out: dict[str, Any]) -> dict[str, np.ndarray]:
     span = np.hypot(flat, steep)
     is_tree = links["role"] == TREE
     pieces = np.where(is_tree, 1, np.maximum(1, np.ceil(span / p["piece"]).astype(int)))
+    # (round 3, third stage) a piece that nfl.py laid is written as it was laid: one straight piece of at most 10 um between the
+    # places where its two ends are written. (Its last piece ends on a node of the superficial bed, which is written displaced by
+    # the waviness of the tissue; measured between the undisplaced places it can seem longer than a piece and would be cut in two.)
+    pieces = np.where(links["role"] == LINK, 1, pieces)
     rep = np.repeat(np.arange(len(a)), pieces - 1)
     first = np.cumsum(pieces - 1) - (pieces - 1)
     t = (np.arange(len(rep)) - first[rep] + 1) / pieces[rep]

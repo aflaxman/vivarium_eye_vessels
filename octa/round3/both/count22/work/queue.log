@@ -1,0 +1,231 @@
+17:52:58 eye 6930 (free disk 9284 MB, memory available 14893 MB)
+{"seed": 6930, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 22.59, "mb": 657.2, "seg": 438572, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 14.772, "tips": [81, 60, 21], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "bc56aa21"}
+{"seed": 6930, "side": 6.0, "params": {}, "s": 24.41, "mb": 738.7, "seg": 475366, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 24.54, "tips": [88, 64, 24], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "1d104653"}
+{"seed": 6930, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 27.8, "mb": 722.2, "seg": 478252, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 13.97, "tips": [47, 35, 12], "bed0": {"pieces_of_the_mended_bed": 169365, "mm": 1407.2787729677793, "of_these_taken_out": {"pieces": 224, "mm": 1.8454319425906824, "in_what_is_saved": {"pieces": 224, "mm": 1.8454319425906824}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "a5ee2abe"}
+in D and not in A | superficial mm 10.8697 share % 0.9216 parts 23 widest 0.3529 nearest to fovea 0.7291 | bed 0 mm 615.0866 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.0762 share % 0.0065 parts 2 widest 0.0399 nearest to fovea 1.7078 | bed 0 mm 612.7924 | between 258.9604 | cut otherwise 0
+in G and not in A | superficial mm 13.9583 share % 1.1808 parts 32 widest 0.3564 nearest to fovea 0.8912 | bed 0 mm 9.9769 | between 10.1893 | cut otherwise 0
+in A and not in G | superficial mm 0.509 share % 0.0436 parts 9 widest 0.0783 nearest to fovea 1.0653 | bed 0 mm 0.2238 | between 4.448 | cut otherwise 0
+in D and not in G | superficial mm 1.747 share % 0.1481 parts 11 widest 0.3149 nearest to fovea 0.7291 | bed 0 mm 615.0866 | between 0.1289 | cut otherwise 0
+in G and not in D | superficial mm 4.4028 share % 0.3725 parts 14 widest 0.3564 nearest to fovea 0.8912 | bed 0 mm 622.5455 | between 264.8305 | cut otherwise 0
+6930 in G and not in A | superficial mm 13.9583 parts 32 | within 1 mm 0.5426 (cut at the circle 0.5435 ) | within 1.5 mm 0.9456 | nearest 0.8912
+6930 in D and not in A | superficial mm 10.8697 parts 23 | within 1 mm 0.7449 (cut at the circle 0.7429 ) | within 1.5 mm 0.8445 | nearest 0.7291
+17:54:26 kept: eye 6930 (asked for)
+17:54:26 eye 6930 done
+17:54:26 eye 6701 (free disk 9155 MB, memory available 14930 MB)
+{"seed": 6701, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.67, "mb": 617.4, "seg": 415899, "left_saved": {"pieces": 125, "mm": 1.4227152426713494, "by_bed": {"1": 1.4227}}, "taken_saved_mm": 23.41, "tips": [86, 74, 12], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "18900a5f"}
+{"seed": 6701, "side": 6.0, "params": {}, "s": 23.86, "mb": 682.8, "seg": 437827, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 41.318, "tips": [97, 80, 17], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "d0411607"}
+{"seed": 6701, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 25.58, "mb": 662.0, "seg": 442093, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 30.047, "tips": [51, 44, 7], "bed0": {"pieces_of_the_mended_bed": 129286, "mm": 1087.0797477764067, "of_these_taken_out": {"pieces": 1024, "mm": 8.69546711955877, "in_what_is_saved": {"pieces": 792, "mm": 6.486308688108052}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "b8b79c8a"}
+in D and not in A | superficial mm 19.9778 share % 1.651 parts 39 widest 0.566 nearest to fovea 0.9701 | bed 0 mm 491.9038 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.2337 share % 0.0196 parts 4 widest 0.0737 nearest to fovea 2.0533 | bed 0 mm 450.7727 | between 183.3065 | cut otherwise 0
+in G and not in A | superficial mm 19.885 share % 1.644 parts 44 widest 0.4016 nearest to fovea 0.9701 | bed 0 mm 17.4911 | between 13.7071 | cut otherwise 0
+in A and not in G | superficial mm 0.6062 share % 0.0509 parts 11 widest 0.0737 nearest to fovea 1.1964 | bed 0 mm 1.4631 | between 6.1866 | cut otherwise 0
+in D and not in G | superficial mm 4.2512 share % 0.3513 parts 16 widest 0.566 nearest to fovea 1.1964 | bed 0 mm 491.9038 | between 0.1654 | cut otherwise 0
+in G and not in D | superficial mm 3.7858 share % 0.313 parts 15 widest 0.2195 nearest to fovea 1.0401 | bed 0 mm 466.8007 | between 190.9925 | cut otherwise 0
+6701 in G and not in A | superficial mm 19.885 parts 44 | within 1 mm 0.0716 (cut at the circle 0.0797 ) | within 1.5 mm 1.8754 | nearest 0.9701
+6701 in D and not in A | superficial mm 19.9778 parts 39 | within 1 mm 0.0716 (cut at the circle 0.0797 ) | within 1.5 mm 1.6235 | nearest 0.9701
+17:55:47 kept for now: eye 6701 (within 1 mm: 0.1432 mm, nearest 0.9701 mm)
+17:55:47 eye 6701 done
+17:55:47 eye 6702 (free disk 9022 MB, memory available 14795 MB)
+{"seed": 6702, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.75, "mb": 628.1, "seg": 397514, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 17.195, "tips": [97, 77, 20], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "63426926"}
+{"seed": 6702, "side": 6.0, "params": {}, "s": 22.94, "mb": 663.6, "seg": 420721, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 25.247, "tips": [115, 83, 32], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "598b424a"}
+{"seed": 6702, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 24.12, "mb": 653.6, "seg": 423343, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 16.685, "tips": [69, 55, 14], "bed0": {"pieces_of_the_mended_bed": 117759, "mm": 1011.4656964914952, "of_these_taken_out": {"pieces": 247, "mm": 2.0686414088259086, "in_what_is_saved": {"pieces": 247, "mm": 2.0686414088259086}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "8a3ee47d"}
+in D and not in A | superficial mm 8.7321 share % 0.8211 parts 23 widest 0.3085 nearest to fovea 1.4631 | bed 0 mm 437.2141 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.2298 share % 0.0218 parts 4 widest 0.0587 nearest to fovea 1.4631 | bed 0 mm 422.759 | between 169.5936 | cut otherwise 0
+in G and not in A | superficial mm 11.9493 share % 1.1204 parts 34 widest 0.3106 nearest to fovea 0.8252 | bed 0 mm 10.9841 | between 8.6137 | cut otherwise 0
+in A and not in G | superficial mm 0.3424 share % 0.0325 parts 6 widest 0.0587 nearest to fovea 1.4631 | bed 0 mm 0.7041 | between 4.3419 | cut otherwise 0
+in D and not in G | superficial mm 0.9979 share % 0.0938 parts 5 widest 0.2516 nearest to fovea 1.875 | bed 0 mm 437.2141 | between 0.2019 | cut otherwise 0
+in G and not in D | superficial mm 4.1025 share % 0.3847 parts 17 widest 0.2175 nearest to fovea 0.8252 | bed 0 mm 433.039 | between 174.0673 | cut otherwise 0
+6702 in G and not in A | superficial mm 11.9493 parts 34 | within 1 mm 0.2433 (cut at the circle 0.2433 ) | within 1.5 mm 1.029 | nearest 0.8252
+6702 in D and not in A | superficial mm 8.7321 parts 23 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0705 | nearest 1.4631
+17:57:06 no longer kept: eye 6701
+17:57:06 kept for now: eye 6702 (within 1 mm: 0.2433 mm, nearest 0.8252 mm)
+17:57:06 eye 6702 done
+17:57:06 eye 6801 (free disk 8996 MB, memory available 14397 MB)
+{"seed": 6801, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.99, "mb": 648.4, "seg": 437035, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 17.895, "tips": [108, 82, 26], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "5cc2c49e"}
+{"seed": 6801, "side": 6.0, "params": {}, "s": 26.96, "mb": 732.7, "seg": 477865, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 34.855, "tips": [123, 82, 41], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "5f0ce646"}
+{"seed": 6801, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 28.37, "mb": 710.7, "seg": 482330, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 16.718, "tips": [61, 46, 15], "bed0": {"pieces_of_the_mended_bed": 164237, "mm": 1342.917786744993, "of_these_taken_out": {"pieces": 268, "mm": 2.336002793781041, "in_what_is_saved": {"pieces": 155, "mm": 1.3259705243917128}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "9855acd9"}
+in D and not in A | superficial mm 18.5858 share % 1.4687 parts 22 widest 0.6906 nearest to fovea 1.3758 | bed 0 mm 601.6357 | between 0.0498 | cut otherwise 0
+in A and not in D | superficial mm 0.0 share % 0.0 parts 0 widest 0.0 nearest to fovea None | bed 0 mm 627.5832 | between 279.7283 | cut otherwise 0
+in G and not in A | superficial mm 21.4639 share % 1.6927 parts 29 widest 0.6906 nearest to fovea 1.1406 | bed 0 mm 16.6701 | between 13.4029 | cut otherwise 0
+in A and not in G | superficial mm 0.253 share % 0.0203 parts 4 widest 0.0591 nearest to fovea 0.9614 | bed 0 mm 0.7853 | between 5.5786 | cut otherwise 0
+in D and not in G | superficial mm 0.8286 share % 0.0655 parts 6 widest 0.1875 nearest to fovea 0.9614 | bed 0 mm 601.6357 | between 0.0554 | cut otherwise 0
+in G and not in D | superficial mm 3.4537 share % 0.2724 parts 10 widest 0.2335 nearest to fovea 1.1406 | bed 0 mm 643.4681 | between 287.5583 | cut otherwise 0
+6801 in G and not in A | superficial mm 21.4639 parts 29 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.3821 | nearest 1.1406
+6801 in D and not in A | superficial mm 18.5858 parts 22 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.3765 | nearest 1.3758
+17:58:35 eye 6801 done
+17:58:35 eye 6803 (free disk 8983 MB, memory available 14195 MB)
+{"seed": 6803, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 21.07, "mb": 637.4, "seg": 413270, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 16.913, "tips": [118, 90, 28], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "c2a7c3be"}
+{"seed": 6803, "side": 6.0, "params": {}, "s": 24.63, "mb": 706.4, "seg": 451039, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 35.688, "tips": [134, 94, 40], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "83603ac2"}
+{"seed": 6803, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 27.6, "mb": 680.8, "seg": 455685, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 18.194, "tips": [77, 56, 21], "bed0": {"pieces_of_the_mended_bed": 145703, "mm": 1199.145638905312, "of_these_taken_out": {"pieces": 469, "mm": 4.105912690175977, "in_what_is_saved": {"pieces": 218, "mm": 1.8368619824733972}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "caf08e16"}
+in D and not in A | superficial mm 20.6224 share % 1.7625 parts 29 widest 0.7578 nearest to fovea 1.1793 | bed 0 mm 528.2976 | between 0.0632 | cut otherwise 0
+in A and not in D | superficial mm 0.0865 share % 0.0075 parts 2 widest 0.0318 nearest to fovea 1.214 | bed 0 mm 573.3801 | between 243.6975 | cut otherwise 0
+in G and not in A | superficial mm 21.2837 share % 1.8185 parts 35 widest 0.7781 nearest to fovea 1.0245 | bed 0 mm 18.2427 | between 14.4449 | cut otherwise 0
+in A and not in G | superficial mm 0.4129 share % 0.0359 parts 8 widest 0.0736 nearest to fovea 1.2086 | bed 0 mm 0.5449 | between 6.3213 | cut otherwise 0
+in D and not in G | superficial mm 2.7847 share % 0.238 parts 12 widest 0.2979 nearest to fovea 1.2086 | bed 0 mm 528.2976 | between 0.0741 | cut otherwise 0
+in G and not in D | superficial mm 3.1195 share % 0.2665 parts 13 widest 0.188 nearest to fovea 1.0245 | bed 0 mm 591.0779 | between 251.8321 | cut otherwise 0
+6803 in G and not in A | superficial mm 21.2837 parts 35 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 2.7523 | nearest 1.0245
+6803 in D and not in A | superficial mm 20.6224 parts 29 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 2.675 | nearest 1.1793
+18:00:02 eye 6803 done
+18:00:02 eye 6921 (free disk 9030 MB, memory available 15106 MB)
+{"seed": 6921, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 24.8, "mb": 619.5, "seg": 422569, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 16.573, "tips": [80, 69, 11], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "4025dec6"}
+{"seed": 6921, "side": 6.0, "params": {}, "s": 25.01, "mb": 689.8, "seg": 445584, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 25.039, "tips": [95, 77, 18], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "0fb5aaf7"}
+{"seed": 6921, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 27.41, "mb": 664.9, "seg": 448252, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 17.853, "tips": [52, 47, 5], "bed0": {"pieces_of_the_mended_bed": 128761, "mm": 1082.6460914373583, "of_these_taken_out": {"pieces": 574, "mm": 4.840967135300886, "in_what_is_saved": {"pieces": 463, "mm": 3.9720675469866142}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "7dfc5701"}
+in D and not in A | superficial mm 9.1019 share % 0.8201 parts 25 widest 0.3924 nearest to fovea 1.1949 | bed 0 mm 509.958 | between 0.0455 | cut otherwise 0
+in A and not in D | superficial mm 0.1178 share % 0.0107 parts 2 widest 0.0811 nearest to fovea 1.7093 | bed 0 mm 454.9903 | between 193.4818 | cut otherwise 0
+in G and not in A | superficial mm 12.1252 share % 1.0899 parts 32 widest 0.3924 nearest to fovea 1.1949 | bed 0 mm 10.7817 | between 9.7747 | cut otherwise 0
+in A and not in G | superficial mm 0.5176 share % 0.047 parts 9 widest 0.0788 nearest to fovea 1.48 | bed 0 mm 0.7403 | between 4.9067 | cut otherwise 0
+in D and not in G | superficial mm 1.6701 share % 0.1505 parts 12 widest 0.2115 nearest to fovea 1.2911 | bed 0 mm 509.958 | between 0.0692 | cut otherwise 0
+in G and not in D | superficial mm 4.2935 share % 0.3859 parts 14 widest 0.2369 nearest to fovea 1.4379 | bed 0 mm 465.0317 | between 198.3734 | cut otherwise 0
+6921 in G and not in A | superficial mm 12.1252 parts 32 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.6842 | nearest 1.1949
+6921 in D and not in A | superficial mm 9.1019 parts 25 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.0873 | nearest 1.1949
+18:01:34 eye 6921 done
+18:01:34 eye 6922 (free disk 9009 MB, memory available 14249 MB)
+{"seed": 6922, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 26.98, "mb": 628.1, "seg": 474125, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 17.965, "tips": [102, 87, 15], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "4b0a8c74"}
+{"seed": 6922, "side": 6.0, "params": {}, "s": 27.29, "mb": 728.8, "seg": 498666, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 28.848, "tips": [107, 89, 18], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "374801e7"}
+{"seed": 6922, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 29.36, "mb": 724.4, "seg": 501525, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 15.731, "tips": [69, 62, 7], "bed0": {"pieces_of_the_mended_bed": 134623, "mm": 1153.4755388799842, "of_these_taken_out": {"pieces": 117, "mm": 1.0954677150673902, "in_what_is_saved": {"pieces": 90, "mm": 0.8312325374720101}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "f6dc2ff0"}
+in D and not in A | superficial mm 12.0714 share % 0.8004 parts 21 widest 0.4697 nearest to fovea 1.7868 | bed 0 mm 516.3619 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.0 share % 0.0 parts 0 widest 0.0 nearest to fovea None | bed 0 mm 491.8867 | between 182.126 | cut otherwise 0
+in G and not in A | superficial mm 15.4213 share % 1.0204 parts 37 widest 0.4697 nearest to fovea 1.0033 | bed 0 mm 11.6075 | between 8.6128 | cut otherwise 0
+in A and not in G | superficial mm 0.1965 share % 0.0131 parts 4 widest 0.0618 nearest to fovea 1.4542 | bed 0 mm 1.2659 | between 5.4581 | cut otherwise 0
+in D and not in G | superficial mm 0.667 share % 0.0442 parts 7 widest 0.1403 nearest to fovea 1.4542 | bed 0 mm 516.3619 | between 0.0 | cut otherwise 0
+in G and not in D | superficial mm 3.8205 share % 0.2528 parts 19 widest 0.148 nearest to fovea 1.0033 | bed 0 mm 502.2282 | between 185.2807 | cut otherwise 0
+6922 in G and not in A | superficial mm 15.4213 parts 37 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.6395 | nearest 1.0033
+6922 in D and not in A | superficial mm 12.0714 parts 21 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0 | nearest 1.7868
+18:03:12 eye 6922 done
+18:03:12 eye 6923 (free disk 8972 MB, memory available 14333 MB)
+{"seed": 6923, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 22.54, "mb": 605.7, "seg": 427251, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 14.189, "tips": [104, 78, 26], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "ad910f6f"}
+{"seed": 6923, "side": 6.0, "params": {}, "s": 26.19, "mb": 761.1, "seg": 459388, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 30.187, "tips": [118, 83, 35], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "e07dfad1"}
+{"seed": 6923, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 28.06, "mb": 753.2, "seg": 463280, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 21.907, "tips": [73, 55, 18], "bed0": {"pieces_of_the_mended_bed": 135017, "mm": 1106.5516746521635, "of_these_taken_out": {"pieces": 725, "mm": 5.941349790633897, "in_what_is_saved": {"pieces": 711, "mm": 5.825228058262594}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "bb93a325"}
+in D and not in A | superficial mm 18.1949 share % 1.5335 parts 36 widest 0.4816 nearest to fovea 1.1709 | bed 0 mm 506.5452 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.0566 share % 0.0048 parts 1 widest 0.0333 nearest to fovea 1.2023 | bed 0 mm 505.1342 | between 236.2628 | cut otherwise 0
+in G and not in A | superficial mm 15.7584 share % 1.3311 parts 38 widest 0.4618 nearest to fovea 1.1113 | bed 0 mm 15.8089 | between 14.0364 | cut otherwise 0
+in A and not in G | superficial mm 0.2373 share % 0.0203 parts 4 widest 0.0599 nearest to fovea 0.7069 | bed 0 mm 0.7446 | between 5.7029 | cut otherwise 0
+in D and not in G | superficial mm 5.2561 share % 0.443 parts 11 widest 0.4816 nearest to fovea 0.7069 | bed 0 mm 506.5452 | between 0.0603 | cut otherwise 0
+in G and not in D | superficial mm 2.6389 share % 0.2229 parts 12 widest 0.2218 nearest to fovea 1.1113 | bed 0 mm 520.1986 | between 244.6566 | cut otherwise 0
+6923 in G and not in A | superficial mm 15.7584 parts 38 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.4181 | nearest 1.1113
+6923 in D and not in A | superficial mm 18.1949 parts 36 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.346 | nearest 1.1709
+18:04:43 eye 6923 done
+18:04:43 eye 6924 (free disk 8971 MB, memory available 14386 MB)
+{"seed": 6924, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 23.8, "mb": 640.8, "seg": 446281, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 15.931, "tips": [90, 77, 13], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "7df3699b"}
+{"seed": 6924, "side": 6.0, "params": {}, "s": 27.02, "mb": 730.5, "seg": 480209, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 32.766, "tips": [106, 85, 21], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "fcb72f3b"}
+{"seed": 6924, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 30.64, "mb": 709.7, "seg": 484234, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 17.027, "tips": [54, 49, 5], "bed0": {"pieces_of_the_mended_bed": 157264, "mm": 1289.054734661744, "of_these_taken_out": {"pieces": 1007, "mm": 8.54853997525465, "in_what_is_saved": {"pieces": 457, "mm": 3.4928529940803137}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "11ffb275"}
+in D and not in A | superficial mm 19.1518 share % 1.5387 parts 39 widest 0.5161 nearest to fovea 0.9749 | bed 0 mm 587.7456 | between 0.1514 | cut otherwise 0
+in A and not in D | superficial mm 0.2164 share % 0.0177 parts 4 widest 0.0775 nearest to fovea 2.4455 | bed 0 mm 570.6395 | between 257.7239 | cut otherwise 0
+in G and not in A | superficial mm 21.3957 share % 1.7164 parts 48 widest 0.4525 nearest to fovea 1.0182 | bed 0 mm 14.5371 | between 13.8164 | cut otherwise 0
+in A and not in G | superficial mm 0.5578 share % 0.0455 parts 9 widest 0.078 nearest to fovea 1.1936 | bed 0 mm 1.0602 | between 7.6682 | cut otherwise 0
+in D and not in G | superficial mm 3.3138 share % 0.2662 parts 18 widest 0.3426 nearest to fovea 0.9749 | bed 0 mm 587.7456 | between 0.0534 | cut otherwise 0
+in G and not in D | superficial mm 5.2163 share % 0.4185 parts 18 widest 0.3355 nearest to fovea 1.2669 | bed 0 mm 584.1164 | between 263.774 | cut otherwise 0
+6924 in G and not in A | superficial mm 21.3957 parts 48 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 2.8223 | nearest 1.0182
+6924 in D and not in A | superficial mm 19.1518 parts 39 | within 1 mm 0.0865 (cut at the circle 0.0941 ) | within 1.5 mm 4.7873 | nearest 0.9749
+18:06:19 eye 6924 done
+18:06:19 eye 6925 (free disk 8971 MB, memory available 14215 MB)
+{"seed": 6925, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 23.71, "mb": 621.4, "seg": 409904, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 11.643, "tips": [97, 82, 15], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "5c692ec6"}
+{"seed": 6925, "side": 6.0, "params": {}, "s": 30.44, "mb": 679.6, "seg": 443631, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 21.824, "tips": [108, 84, 24], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "a3f16292"}
+{"seed": 6925, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 28.21, "mb": 661.9, "seg": 446787, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 9.878, "tips": [44, 37, 7], "bed0": {"pieces_of_the_mended_bed": 138584, "mm": 1155.8364533007261, "of_these_taken_out": {"pieces": 279, "mm": 2.6384301922154023, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "43eec9c6"}
+in D and not in A | superficial mm 11.5733 share % 1.0966 parts 27 widest 0.3777 nearest to fovea 0.9654 | bed 0 mm 527.2514 | between 0.0335 | cut otherwise 0
+in A and not in D | superficial mm 0.0342 share % 0.0033 parts 1 widest 0.029 nearest to fovea 2.3996 | bed 0 mm 540.6542 | between 230.3123 | cut otherwise 0
+in G and not in A | superficial mm 13.9276 share % 1.3173 parts 36 widest 0.3777 nearest to fovea 0.9654 | bed 0 mm 12.7051 | between 11.0451 | cut otherwise 0
+in A and not in G | superficial mm 0.5096 share % 0.0488 parts 12 widest 0.0659 nearest to fovea 0.9017 | bed 0 mm 0.6131 | between 4.7088 | cut otherwise 0
+in D and not in G | superficial mm 0.7151 share % 0.0678 parts 13 widest 0.0659 nearest to fovea 0.9017 | bed 0 mm 527.2514 | between 0.0536 | cut otherwise 0
+in G and not in D | superficial mm 2.5939 share % 0.2453 parts 12 widest 0.1706 nearest to fovea 1.0611 | bed 0 mm 552.7462 | between 236.6686 | cut otherwise 0
+6925 in G and not in A | superficial mm 13.9276 parts 36 | within 1 mm 0.1297 (cut at the circle 0.1288 ) | within 1.5 mm 1.9514 | nearest 0.9654
+6925 in D and not in A | superficial mm 11.5733 parts 27 | within 1 mm 0.1297 (cut at the circle 0.1288 ) | within 1.5 mm 1.198 | nearest 0.9654
+18:07:56 no longer kept: eye 6702
+18:07:56 kept for now: eye 6925 (within 1 mm: 0.2594 mm, nearest 0.9654 mm)
+18:07:56 eye 6925 done
+18:07:56 eye 6926 (free disk 9021 MB, memory available 15138 MB)
+{"seed": 6926, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 22.39, "mb": 631.0, "seg": 442511, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 11.25, "tips": [84, 71, 13], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "5607e8ac"}
+{"seed": 6926, "side": 6.0, "params": {}, "s": 24.86, "mb": 726.7, "seg": 472456, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 19.637, "tips": [93, 71, 22], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "9578b261"}
+{"seed": 6926, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 27.76, "mb": 702.9, "seg": 474865, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 13.206, "tips": [54, 48, 6], "bed0": {"pieces_of_the_mended_bed": 149196, "mm": 1253.3344492802405, "of_these_taken_out": {"pieces": 647, "mm": 5.503915956714978, "in_what_is_saved": {"pieces": 377, "mm": 3.006197099556921}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "4c87e722"}
+in D and not in A | superficial mm 9.4305 share % 0.7819 parts 25 widest 0.292 nearest to fovea 1.1515 | bed 0 mm 569.1746 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.0 share % 0.0 parts 0 widest 0.0 nearest to fovea None | bed 0 mm 544.4343 | between 219.6376 | cut otherwise 0
+in G and not in A | superficial mm 10.5772 share % 0.8764 parts 29 widest 0.2773 nearest to fovea 1.0475 | bed 0 mm 10.0918 | between 9.0892 | cut otherwise 0
+in A and not in G | superficial mm 0.3361 share % 0.0281 parts 6 widest 0.0739 nearest to fovea 1.1047 | bed 0 mm 0.8751 | between 4.4866 | cut otherwise 0
+in D and not in G | superficial mm 2.411 share % 0.1999 parts 11 widest 0.292 nearest to fovea 1.1047 | bed 0 mm 569.1746 | between 0.0394 | cut otherwise 0
+in G and not in D | superficial mm 3.2216 share % 0.2669 parts 13 widest 0.1867 nearest to fovea 1.0475 | bed 0 mm 553.651 | between 224.2795 | cut otherwise 0
+6926 in G and not in A | superficial mm 10.5772 parts 29 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.5383 | nearest 1.0475
+6926 in D and not in A | superficial mm 9.4305 parts 25 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.2321 | nearest 1.1515
+18:09:24 eye 6926 done
+18:09:24 eye 6927 (free disk 9006 MB, memory available 14681 MB)
+{"seed": 6927, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 21.33, "mb": 636.2, "seg": 439546, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 13.677, "tips": [93, 78, 15], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "a889c143"}
+{"seed": 6927, "side": 6.0, "params": {}, "s": 25.39, "mb": 720.1, "seg": 471004, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 23.599, "tips": [103, 83, 20], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "d46d4f0d"}
+{"seed": 6927, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 28.14, "mb": 698.2, "seg": 472957, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 19.614, "tips": [54, 47, 7], "bed0": {"pieces_of_the_mended_bed": 144975, "mm": 1196.881297411981, "of_these_taken_out": {"pieces": 1117, "mm": 9.67412206239624, "in_what_is_saved": {"pieces": 550, "mm": 4.469691724984191}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "70ef5ff8"}
+in D and not in A | superficial mm 11.3196 share % 0.9764 parts 24 widest 0.6085 nearest to fovea 1.3402 | bed 0 mm 523.2586 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.1908 share % 0.0166 parts 3 widest 0.0601 nearest to fovea 1.3631 | bed 0 mm 511.9716 | between 230.977 | cut otherwise 0
+in G and not in A | superficial mm 9.8287 share % 0.8493 parts 34 widest 0.3278 nearest to fovea 1.212 | bed 0 mm 7.1144 | between 9.4425 | cut otherwise 0
+in A and not in G | superficial mm 0.6779 share % 0.059 parts 12 widest 0.071 nearest to fovea 1.3631 | bed 0 mm 0.9221 | between 5.2408 | cut otherwise 0
+in D and not in G | superficial mm 4.326 share % 0.3732 parts 14 widest 0.5107 nearest to fovea 1.4083 | bed 0 mm 523.2586 | between 0.0 | cut otherwise 0
+in G and not in D | superficial mm 2.3481 share % 0.2029 parts 13 widest 0.2325 nearest to fovea 1.212 | bed 0 mm 518.1639 | between 235.1788 | cut otherwise 0
+6927 in G and not in A | superficial mm 9.8287 parts 34 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.9551 | nearest 1.212
+6927 in D and not in A | superficial mm 11.3196 parts 24 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.464 | nearest 1.3402
+18:10:51 eye 6927 done
+18:10:51 eye 6928 (free disk 9001 MB, memory available 13932 MB)
+{"seed": 6928, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.71, "mb": 633.3, "seg": 418025, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 16.824, "tips": [78, 69, 9], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "cc97fa90"}
+{"seed": 6928, "side": 6.0, "params": {}, "s": 22.51, "mb": 689.1, "seg": 436470, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 36.172, "tips": [92, 74, 18], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "779d5fda"}
+{"seed": 6928, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 25.77, "mb": 663.3, "seg": 440851, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 23.026, "tips": [48, 46, 2], "bed0": {"pieces_of_the_mended_bed": 123880, "mm": 1064.1064224247693, "of_these_taken_out": {"pieces": 715, "mm": 5.677956636247901, "in_what_is_saved": {"pieces": 655, "mm": 5.147280687857345}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "6a235133"}
+in D and not in A | superficial mm 21.4873 share % 1.7992 parts 37 widest 0.6451 nearest to fovea 1.4869 | bed 0 mm 450.1546 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.134 share % 0.0114 parts 3 widest 0.0551 nearest to fovea 2.6309 | bed 0 mm 409.9857 | between 158.0756 | cut otherwise 0
+in G and not in A | superficial mm 20.3122 share % 1.7026 parts 44 widest 0.543 nearest to fovea 1.4869 | bed 0 mm 16.8651 | between 14.3655 | cut otherwise 0
+in A and not in G | superficial mm 0.271 share % 0.0231 parts 6 widest 0.0551 nearest to fovea 1.3 | bed 0 mm 0.7897 | between 6.3021 | cut otherwise 0
+in D and not in G | superficial mm 4.4846 share % 0.3755 parts 14 widest 0.6451 nearest to fovea 1.3 | bed 0 mm 450.1546 | between 0.0972 | cut otherwise 0
+in G and not in D | superficial mm 3.1725 share % 0.2659 parts 16 widest 0.1917 nearest to fovea 1.5352 | bed 0 mm 426.0612 | between 166.2362 | cut otherwise 0
+6928 in G and not in A | superficial mm 20.3122 parts 44 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0366 | nearest 1.4869
+6928 in D and not in A | superficial mm 21.4873 parts 37 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0366 | nearest 1.4869
+18:12:13 eye 6928 done
+18:12:13 eye 6933 (free disk 9009 MB, memory available 14591 MB)
+{"seed": 6933, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.82, "mb": 645.6, "seg": 448792, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 18.818, "tips": [90, 75, 15], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "ec7b0300"}
+{"seed": 6933, "side": 6.0, "params": {}, "s": 24.05, "mb": 726.8, "seg": 478766, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 26.408, "tips": [108, 82, 26], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "81323fd7"}
+{"seed": 6933, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 25.79, "mb": 704.0, "seg": 481473, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 16.721, "tips": [61, 49, 12], "bed0": {"pieces_of_the_mended_bed": 150610, "mm": 1259.2584158570644, "of_these_taken_out": {"pieces": 296, "mm": 2.3832379382257325, "in_what_is_saved": {"pieces": 296, "mm": 2.3832379382257325}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "b53e7bfc"}
+in D and not in A | superficial mm 8.4148 share % 0.6805 parts 24 widest 0.3053 nearest to fovea 1.3778 | bed 0 mm 584.9108 | between 0.1572 | cut otherwise 0
+in A and not in D | superficial mm 0.1237 share % 0.0101 parts 2 widest 0.0612 nearest to fovea 1.7759 | bed 0 mm 549.0324 | between 228.6468 | cut otherwise 0
+in G and not in A | superficial mm 13.2728 share % 1.0693 parts 36 widest 0.393 nearest to fovea 0.9749 | bed 0 mm 10.2248 | between 10.1232 | cut otherwise 0
+in A and not in G | superficial mm 0.3622 share % 0.0295 parts 6 widest 0.0809 nearest to fovea 1.2903 | bed 0 mm 1.1398 | between 5.0243 | cut otherwise 0
+in D and not in G | superficial mm 1.4689 share % 0.1188 parts 10 widest 0.1333 nearest to fovea 1.2903 | bed 0 mm 584.9108 | between 0.0526 | cut otherwise 0
+in G and not in D | superficial mm 6.0885 share % 0.4905 parts 18 widest 0.3777 nearest to fovea 0.9749 | bed 0 mm 558.1174 | between 233.6411 | cut otherwise 0
+6933 in G and not in A | superficial mm 13.2728 parts 36 | within 1 mm 0.0607 (cut at the circle 0.0537 ) | within 1.5 mm 1.2958 | nearest 0.9749
+6933 in D and not in A | superficial mm 8.4148 parts 24 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.6663 | nearest 1.3778
+18:13:36 eye 6933 done
+18:13:36 eye 6934 (free disk 9009 MB, memory available 15026 MB)
+{"seed": 6934, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 22.54, "mb": 632.0, "seg": 464316, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 21.732, "tips": [88, 79, 9], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "257db210"}
+{"seed": 6934, "side": 6.0, "params": {}, "s": 25.1, "mb": 731.7, "seg": 484881, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 33.904, "tips": [95, 81, 14], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "d2a3a781"}
+{"seed": 6934, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 27.97, "mb": 718.3, "seg": 487525, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 21.757, "tips": [56, 53, 3], "bed0": {"pieces_of_the_mended_bed": 142129, "mm": 1209.458014167865, "of_these_taken_out": {"pieces": 361, "mm": 3.0798194330938355, "in_what_is_saved": {"pieces": 252, "mm": 2.0923093575479075}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "19f16177"}
+in D and not in A | superficial mm 13.393 share % 0.8876 parts 29 widest 0.3841 nearest to fovea 1.8964 | bed 0 mm 535.6452 | between 0.0 | cut otherwise 0
+in A and not in D | superficial mm 0.1028 share % 0.0069 parts 2 widest 0.0765 nearest to fovea 2.6144 | bed 0 mm 472.1667 | between 178.0502 | cut otherwise 0
+in G and not in A | superficial mm 15.3006 share % 1.0129 parts 36 widest 0.3841 nearest to fovea 1.5983 | bed 0 mm 9.094 | between 8.3008 | cut otherwise 0
+in A and not in G | superficial mm 0.3652 share % 0.0244 parts 7 widest 0.0765 nearest to fovea 1.3109 | bed 0 mm 0.624 | between 5.2746 | cut otherwise 0
+in D and not in G | superficial mm 2.442 share % 0.1618 parts 10 widest 0.3102 nearest to fovea 1.3109 | bed 0 mm 535.6452 | between 0.0 | cut otherwise 0
+in G and not in D | superficial mm 4.087 share % 0.2706 parts 14 widest 0.2086 nearest to fovea 1.5983 | bed 0 mm 480.6367 | between 181.0764 | cut otherwise 0
+6934 in G and not in A | superficial mm 15.3006 parts 36 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0 | nearest 1.5983
+6934 in D and not in A | superficial mm 13.393 parts 29 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0 | nearest 1.8964
+18:15:04 kept: eye 6934 (nothing taken within 1.5 mm, against G or D)
+18:15:04 eye 6934 done
+18:15:05 eye 6935 (free disk 8938 MB, memory available 15062 MB)
+{"seed": 6935, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.42, "mb": 604.4, "seg": 400244, "left_saved": {"pieces": 48, "mm": 0.47421745580482916, "by_bed": {"1": 0.26, "2": 0.2142, "4": 0.0}}, "taken_saved_mm": 12.203, "tips": [86, 70, 16], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "c3e8809d"}
+{"seed": 6935, "side": 6.0, "params": {}, "s": 22.67, "mb": 674.9, "seg": 420252, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 21.265, "tips": [99, 75, 24], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "27a67632"}
+{"seed": 6935, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 25.1, "mb": 657.2, "seg": 421523, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 21.802, "tips": [60, 47, 13], "bed0": {"pieces_of_the_mended_bed": 121773, "mm": 1044.8055900769343, "of_these_taken_out": {"pieces": 697, "mm": 6.099413488860228, "in_what_is_saved": {"pieces": 611, "mm": 5.2825975455912495}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "fb88945d"}
+in D and not in A | superficial mm 9.3209 share % 0.9396 parts 14 widest 0.7362 nearest to fovea 0.8228 | bed 0 mm 487.9914 | between 0.0678 | cut otherwise 0
+in A and not in D | superficial mm 0.2667 share % 0.0271 parts 4 widest 0.0744 nearest to fovea 1.9012 | bed 0 mm 429.1358 | between 171.7552 | cut otherwise 0
+in G and not in A | superficial mm 5.1851 share % 0.5251 parts 17 widest 0.3436 nearest to fovea 1.7401 | bed 0 mm 6.1605 | between 5.7814 | cut otherwise 0
+in A and not in G | superficial mm 0.7244 share % 0.0737 parts 11 widest 0.0799 nearest to fovea 1.2274 | bed 0 mm 0.7778 | between 3.1346 | cut otherwise 0
+in D and not in G | superficial mm 6.5309 share % 0.6583 parts 13 widest 0.7362 nearest to fovea 0.8228 | bed 0 mm 487.9914 | between 0.0925 | cut otherwise 0
+in G and not in D | superficial mm 1.9374 share % 0.1962 parts 8 widest 0.1701 nearest to fovea 1.7401 | bed 0 mm 434.5186 | between 174.4267 | cut otherwise 0
+6935 in G and not in A | superficial mm 5.1851 parts 17 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.0 | nearest 1.7401
+6935 in D and not in A | superficial mm 9.3209 parts 14 | within 1 mm 0.7614 (cut at the circle 0.7614 ) | within 1.5 mm 0.7614 | nearest 0.8228
+18:16:26 no longer kept: eye 6925
+18:16:26 kept for now: eye 6935 (within 1 mm: 0.7614 mm, nearest 0.8228 mm)
+18:16:26 eye 6935 done
+18:16:26 eye 6936 (free disk 8938 MB, memory available 15147 MB)
+{"seed": 6936, "side": 6.0, "params": {"bed0": "before", "dead_wide": "leave"}, "s": 20.41, "mb": 640.9, "seg": 428496, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 17.778, "tips": [87, 74, 13], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "f183af43"}
+{"seed": 6936, "side": 6.0, "params": {}, "s": 23.0, "mb": 717.0, "seg": 462182, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 30.063, "tips": [99, 80, 19], "bed0": {"pieces_of_the_mended_bed": 0}, "md5": "79d43beb"}
+{"seed": 6936, "side": 6.0, "params": {"bed0_order": "first", "bed0_in_graph": "may_go"}, "s": 26.27, "mb": 694.4, "seg": 464956, "left_saved": {"pieces": 0, "mm": 0.0, "by_bed": {}}, "taken_saved_mm": 20.537, "tips": [65, 58, 7], "bed0": {"pieces_of_the_mended_bed": 152033, "mm": 1262.1351252685859, "of_these_taken_out": {"pieces": 604, "mm": 5.024335572036061, "in_what_is_saved": {"pieces": 383, "mm": 3.0494363437128422}}, "of_the_bed_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}, "of_the_other_beds_on_no_way_after_the_removal": {"pieces": 0, "mm": 0.0, "widest_branch_mm": 0.0, "in_what_is_saved": {"pieces": 0, "mm": 0.0}}}, "md5": "7f3e1249"}
+in D and not in A | superficial mm 13.7443 share % 1.1456 parts 33 widest 0.403 nearest to fovea 1.1517 | bed 0 mm 586.1081 | between 0.0352 | cut otherwise 0
+in A and not in D | superficial mm 0.1931 share % 0.0163 parts 4 widest 0.0549 nearest to fovea 1.4211 | bed 0 mm 579.2249 | between 241.8012 | cut otherwise 0
+in G and not in A | superficial mm 13.9871 share % 1.1658 parts 34 widest 0.403 nearest to fovea 1.2503 | bed 0 mm 10.7496 | between 10.9999 | cut otherwise 0
+in A and not in G | superficial mm 0.4033 share % 0.034 parts 7 widest 0.0673 nearest to fovea 1.4211 | bed 0 mm 1.1903 | between 6.2061 | cut otherwise 0
+in D and not in G | superficial mm 2.9366 share % 0.2448 parts 12 widest 0.3205 nearest to fovea 1.1517 | bed 0 mm 586.1081 | between 0.0 | cut otherwise 0
+in G and not in D | superficial mm 2.9692 share % 0.2475 parts 12 widest 0.2463 nearest to fovea 1.3485 | bed 0 mm 588.7841 | between 246.5598 | cut otherwise 0
+6936 in G and not in A | superficial mm 13.9871 parts 34 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 0.8679 | nearest 1.2503
+6936 in D and not in A | superficial mm 13.7443 parts 33 | within 1 mm 0.0 (cut at the circle 0.0 ) | within 1.5 mm 1.7671 | nearest 1.1517
+18:17:49 eye 6936 done
+18:17:49 queue ended

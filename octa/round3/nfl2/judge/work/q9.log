@@ -1,0 +1,176 @@
+{"probe": "drawn table without terminal twigs thinner than 12.0 um", "seed": 6001, "side": 4.0, "seconds_make": 26.72, "peak_memory_mb": 598.2, "drawn_table": {"nodes_of_the_eye": 61108, "nodes_taken": 11082, "mm_of_drawn_vessel_of_the_eye": 3407.512502132535, "mm_taken": 494.39770853541546}} {"asked_by_rule_2_2_mm": 415.38, "capillaries_as_traced_where_the_sheet_is_mm": 489.8, "capillaries_clear_of_drawn_walls_mm": 425.56, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 375.92, "capillaries_without_parts_under_the_least_length_mm": 372.03, "capillaries_on_ears_mm": 317.57, "joins_on_ears_mm": 69.83, "bed_made_over_asked": 0.933}
+08:02:30 exit 0 6001_m4.build.json load 5.05
+probe_thin12_6001_fovea3 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.0 s
+08:02:32 exit 0 probe_thin12_6001_fovea3.json load 5.05
+probe_thin12_6001_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 457 pcs {'nerve fibre bed': 1.0861, 'superficial': 2.8592, 'between beds': 0.7063} | 5.4 s
+08:02:39 exit 0 probe_thin12_6001_fovea3.json load 5.05
+6001_fovea3 ends/mm2 59.1 | ends 3-6 um from a wall in the layer 0.139 (all points 0.010); nearer than 8 um 0.267 (0.021); any drawn 3-6 um 0.139 (0.022) | nearest to the fovea 0.733 mm
+08:02:40 exit 0 probe_thin12_6001_fovea3.json load 5.05
+6001_fovea3 {'field proper': 9.56, 'ring 0.5 to 1.4 mm': 8.03, 'ring 0.50 to 0.75 mm': 0.02} links {'ring 0.5 to 1.4 mm': 1.42, 'ring 0.50 to 0.75 mm': 0.04}
+08:02:41 exit 0 probe_thin12_6001_fovea3.json load 5.05
+a_in_b pieces 157424 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 157424 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+08:02:44 exit 0 probe_thin12_6001_fovea3_in_m4_saved.json load 5.05
+probe_thin12_6001_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.9 s
+08:02:48 exit 0 probe_thin12_6001_m4.json load 5.04
+probe_thin12_6001_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 661 pcs {'nerve fibre bed': 1.8895, 'superficial': 3.5723, 'between beds': 1.2232} | 8.6 s
+08:02:58 exit 0 probe_thin12_6001_m4.json load 5.20
+{"probe": "drawn table without terminal twigs thinner than 12.0 um", "seed": 6005, "side": 3.0, "seconds_make": 15.02, "peak_memory_mb": 475.1, "drawn_table": {"nodes_of_the_eye": 61953, "nodes_taken": 7768, "mm_of_drawn_vessel_of_the_eye": 3446.3840141603914, "mm_taken": 351.6641381206689}} {"asked_by_rule_2_2_mm": 152.2, "capillaries_as_traced_where_the_sheet_is_mm": 177.97, "capillaries_clear_of_drawn_walls_mm": 148.72, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 133.65, "capillaries_without_parts_under_the_least_length_mm": 131.79, "capillaries_on_ears_mm": 108.34, "joins_on_ears_mm": 22.36, "bed_made_over_asked": 0.859}
+08:03:13 exit 0 6005_fovea3.build.json load 5.23
+{"probe": "drawn table without terminal twigs thinner than 12.0 um", "seed": 6005, "side": 4.0, "seconds_make": 24.39, "peak_memory_mb": 554.5, "drawn_table": {"nodes_of_the_eye": 61953, "nodes_taken": 7768, "mm_of_drawn_vessel_of_the_eye": 3446.3840141603914, "mm_taken": 351.6641381206689}} {"asked_by_rule_2_2_mm": 348.19, "capillaries_as_traced_where_the_sheet_is_mm": 408.17, "capillaries_clear_of_drawn_walls_mm": 353.17, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 315.04, "capillaries_without_parts_under_the_least_length_mm": 311.83, "capillaries_on_ears_mm": 253.11, "joins_on_ears_mm": 55.3, "bed_made_over_asked": 0.886}
+08:03:39 exit 0 6005_m4.build.json load 5.21
+probe_thin12_6005_fovea3 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.9 s
+08:03:41 exit 0 probe_thin12_6005_fovea3.json load 5.19
+probe_thin12_6005_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 146 pcs {'nerve fibre bed': 0.0501, 'superficial': 1.3862, 'between beds': 0.0993} | 3.4 s
+08:03:47 exit 0 probe_thin12_6005_fovea3.json load 5.17
+6005_fovea3 ends/mm2 52.3 | ends 3-6 um from a wall in the layer 0.110 (all points 0.009); nearer than 8 um 0.219 (0.018); any drawn 3-6 um 0.123 (0.023) | nearest to the fovea 0.676 mm
+08:03:48 exit 0 probe_thin12_6005_fovea3.json load 5.17
+6005_fovea3 {'field proper': 6.72, 'ring 0.5 to 1.4 mm': 5.25, 'ring 0.50 to 0.75 mm': 0.1} links {'ring 0.5 to 1.4 mm': 1.41, 'ring 0.50 to 0.75 mm': 0.05}
+08:03:49 exit 0 probe_thin12_6005_fovea3.json load 5.17
+a_in_b pieces 138257 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 138257 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+08:03:50 exit 0 probe_thin12_6005_fovea3_in_m4_saved.json load 5.24
+probe_thin12_6005_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.8 s
+08:03:52 exit 0 probe_thin12_6005_m4.json load 5.24
+probe_thin12_6005_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 3 pcs 0.0376 mm {'deep': 0.0376} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 177 pcs {'nerve fibre bed': 0.0501, 'superficial': 1.6941, 'between beds': 0.0993} | 5.3 s
+08:03:58 exit 0 probe_thin12_6005_m4.json load 5.22
+{"probe": "drawn table without terminal twigs thinner than 15.0 um", "seed": 6001, "side": 3.0, "seconds_make": 14.06, "peak_memory_mb": 497.3, "drawn_table": {"nodes_of_the_eye": 61108, "nodes_taken": 25308, "mm_of_drawn_vessel_of_the_eye": 3407.512502132535, "mm_taken": 1619.3120528178097}} {"asked_by_rule_2_2_mm": 184.88, "capillaries_as_traced_where_the_sheet_is_mm": 218.48, "capillaries_clear_of_drawn_walls_mm": 187.35, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 167.0, "capillaries_without_parts_under_the_least_length_mm": 164.84, "capillaries_on_ears_mm": 141.03, "joins_on_ears_mm": 30.41, "bed_made_over_asked": 0.927}
+08:04:14 exit 0 6001_fovea3.build.json load 5.09
+{"probe": "drawn table without terminal twigs thinner than 15.0 um", "seed": 6001, "side": 4.0, "seconds_make": 24.68, "peak_memory_mb": 587.9, "drawn_table": {"nodes_of_the_eye": 61108, "nodes_taken": 25308, "mm_of_drawn_vessel_of_the_eye": 3407.512502132535, "mm_taken": 1619.3120528178097}} {"asked_by_rule_2_2_mm": 415.38, "capillaries_as_traced_where_the_sheet_is_mm": 489.8, "capillaries_clear_of_drawn_walls_mm": 427.46, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 377.76, "capillaries_without_parts_under_the_least_length_mm": 374.11, "capillaries_on_ears_mm": 319.05, "joins_on_ears_mm": 70.36, "bed_made_over_asked": 0.937}
+08:04:39 exit 0 6001_m4.build.json load 5.14
+probe_thin15_6001_fovea3 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 16 mm 1.199 by bed {'superficial': 1.199} | one-sided parts 0 | nfl lumens through {} | 1.1 s
+08:04:42 exit 0 probe_thin15_6001_fovea3.json load 5.21
+probe_thin15_6001_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 126 pcs 1.3064 mm {'superficial': 1.3064} | saved-rim 427 pcs 4.5115 mm {'superficial': 4.5115} | strict field 126 pcs 1.3064 mm | no drawn node inside the way: field 137 pcs {'superficial': 1.4204} | 5.9 s
+08:04:49 exit 0 probe_thin15_6001_fovea3.json load 5.27
+6001_fovea3 ends/mm2 55.7 | ends 3-6 um from a wall in the layer 0.126 (all points 0.009); nearer than 8 um 0.246 (0.018); any drawn 3-6 um 0.122 (0.017) | nearest to the fovea 0.714 mm
+08:04:51 exit 0 probe_thin15_6001_fovea3.json load 5.33
+6001_fovea3 {'field proper': 9.73, 'ring 0.5 to 1.4 mm': 8.3, 'ring 0.50 to 0.75 mm': 0.07} links {'ring 0.5 to 1.4 mm': 1.33, 'ring 0.50 to 0.75 mm': 0.08}
+08:04:53 exit 0 probe_thin15_6001_fovea3.json load 5.33
+a_in_b pieces 153686 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 153686 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+08:04:55 exit 0 probe_thin15_6001_fovea3_in_m4_saved.json load 5.38
+probe_thin15_6001_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 16 mm 1.199 by bed {'superficial': 1.199} | one-sided parts 0 | nfl lumens through {} | 1.9 s
+08:04:59 exit 0 probe_thin15_6001_m4.json load 5.38
+probe_thin15_6001_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 126 pcs 1.3064 mm {'superficial': 1.3064} | saved-rim 427 pcs 4.5115 mm {'superficial': 4.5115} | strict field 126 pcs 1.3064 mm | no drawn node inside the way: field 142 pcs {'superficial': 1.4633} | 9.4 s
+08:05:09 exit 0 probe_thin15_6001_m4.json load 5.48
+{"probe": "drawn table without terminal twigs thinner than 15.0 um", "seed": 6005, "side": 3.0, "seconds_make": 18.8, "peak_memory_mb": 429.6, "drawn_table": {"nodes_of_the_eye": 61953, "nodes_taken": 23543, "mm_of_drawn_vessel_of_the_eye": 3446.3840141603914, "mm_taken": 1558.9955693327051}} {"asked_by_rule_2_2_mm": 152.2, "capillaries_as_traced_where_the_sheet_is_mm": 177.97, "capillaries_clear_of_drawn_walls_mm": 151.29, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 135.94, "capillaries_without_parts_under_the_least_length_mm": 134.31, "capillaries_on_ears_mm": 113.58, "joins_on_ears_mm": 23.73, "bed_made_over_asked": 0.902}
+08:05:29 exit 0 6005_fovea3.build.json load 5.63
+{"probe": "drawn table without terminal twigs thinner than 15.0 um", "seed": 6005, "side": 4.0, "seconds_make": 25.15, "peak_memory_mb": 556.3, "drawn_table": {"nodes_of_the_eye": 61953, "nodes_taken": 23543, "mm_of_drawn_vessel_of_the_eye": 3446.3840141603914, "mm_taken": 1558.9955693327051}} {"asked_by_rule_2_2_mm": 348.19, "capillaries_as_traced_where_the_sheet_is_mm": 408.17, "capillaries_clear_of_drawn_walls_mm": 357.0, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 318.55, "capillaries_without_parts_under_the_least_length_mm": 315.69, "capillaries_on_ears_mm": 257.89, "joins_on_ears_mm": 57.21, "bed_made_over_asked": 0.905}
+08:05:56 exit 0 6005_m4.build.json load 6.03
+probe_thin15_6005_fovea3 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.6 s
+08:05:57 exit 0 probe_thin15_6005_fovea3.json load 6.03
+probe_thin15_6005_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 6 pcs 0.0523 mm {'deep': 0.0523} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 12 pcs {'superficial': 0.1339} | 7.5 s
+08:06:06 exit 0 probe_thin15_6005_fovea3.json load 6.39
+6005_fovea3 ends/mm2 49.6 | ends 3-6 um from a wall in the layer 0.087 (all points 0.006); nearer than 8 um 0.222 (0.017); any drawn 3-6 um 0.094 (0.017) | nearest to the fovea 0.676 mm
+08:06:08 exit 0 probe_thin15_6005_fovea3.json load 6.39
+6005_fovea3 {'field proper': 7.11, 'ring 0.5 to 1.4 mm': 5.54, 'ring 0.50 to 0.75 mm': 0.1} links {'ring 0.5 to 1.4 mm': 1.22, 'ring 0.50 to 0.75 mm': 0.03}
+08:06:09 exit 0 probe_thin15_6005_fovea3.json load 6.39
+a_in_b pieces 135410 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 135410 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+08:06:11 exit 0 probe_thin15_6005_fovea3_in_m4_saved.json load 6.28
+probe_thin15_6005_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.4 s
+08:06:13 exit 0 probe_thin15_6005_m4.json load 6.28
+probe_thin15_6005_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 35 pcs 0.3552 mm | no drawn node inside the way: field 28 pcs {'superficial': 0.2852} | 6.4 s
+08:06:21 exit 0 probe_thin15_6005_m4.json load 6.31
+{"probe": "drawn table without terminal twigs thinner than 12.0 um", "seed": 6002, "side": 4.5, "seconds_make": 20.72, "peak_memory_mb": 652.1, "drawn_table": {"nodes_of_the_eye": 59823, "nodes_taken": 16439, "mm_of_drawn_vessel_of_the_eye": 3360.985622004858, "mm_taken": 982.0186243377333}} {"asked_by_rule_2_2_mm": 866.88, "capillaries_as_traced_where_the_sheet_is_mm": 1024.23, "capillaries_clear_of_drawn_walls_mm": 888.71, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 796.27, "capillaries_without_parts_under_the_least_length_mm": 792.58, "capillaries_on_ears_mm": 617.19, "joins_on_ears_mm": 141.56, "bed_made_over_asked": 0.875}
+08:06:43 exit 0 6002_disc45.build.json load 5.86
+probe_thin12_6002_disc45 | blind ends 0 | islands 0 | tips with nothing 2 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.6 s
+08:06:46 exit 0 probe_thin12_6002_disc45.json load 5.87
+probe_thin12_6002_disc45 | mine | field proper: blind ends 0 | bare tips 2 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 6 pcs {'superficial': 0.0651} | 6.1 s
+08:06:53 exit 0 probe_thin12_6002_disc45.json load 5.72
+6002_disc45 {'on the head, 0.55 to 1.0 disc radii': (25.3, 35.1), '0 to 0.25 mm beyond the margin': (34.6, 35.1), '0.25 to 0.75 mm beyond': (31.8, 34.7), '0.75 to 1.25 mm beyond': (30.0, 33.4)} spacing [32.5, 37.0, 38.1, 38.4] removal share on head None bare tips head/saved [2, 62]
+08:06:54 exit 0 probe_thin12_6002_disc45.json load 5.72
+6002_disc45 {'ties': 500, 'length_mm': 33.502, 'on_the_head': 394, 'arterial': 254, 'venous': 246, 'mean_length_um': 67.004, 'lumen_of_the_drawn_vessel_at_the_root_um': {'q25': 16.945626700440503, 'median': 37.83955396242885, 'q75': 64.78483523292059, 'max': 138.7165283637994}, 'share_of_ties_on_a_drawn_vessel_wider_than_um': {'30': 0.596, '60': 0.26, '100': 0.108}, 'roots': 376, 'ties_per_root': {'mean': 1.3297872340425532, 'largest': 6, 'roots_with_3_or_more': 23, 'roots_with_5_or_more': 2, 'share_of_ties_at_roots_with_3_or_more': 0.162}, 'bed_on_the_head_mm': 47.334, 'ties_over_the_bed_on_the_head': 0.512, 'lumen_of_the_ties_um': {'mean_by_length': 8.607724013292366, 'q25': 7.758027498239702, 'median': 8.496380325057238, 'q75': 9.310104871512708, 'widest_piece': 12.310893294766336}, 'lumen_of_the_bed_mean_by_length_um': 6.519, 'share_of_ties_wider_than_the_drawn_vessel_at_their_root': 0.0, 'length_over_chord_of_ties_with_one_end': {'n': 500, 'mean': 1.0, 'share_straight_to_a_thousandth': 1.0}, 'length_um': {'q25': 30.02426934174724, 'median': 53.78621153069913, 'q75': 101.70605475947458, 'longest': 178.789520843066}, 'ties_with_more_than_one_end_on_the_bed': 0}
+08:06:55 exit 0 probe_thin12_6002_disc45.json load 5.58
+08:07:02 nfl2 6802_temporal_a exit 0 load 5.45 "seconds_make": 6.19, "seconds_process": 6.7 "peak_memory_mb": 336.1
+6802_temporal_a | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.3 s
+08:07:03 exit 0 6802_temporal_a.json load 5.45
+6802_temporal_a | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.147 by bed {'intermediate': 0.147} | examples [[-3.3302, 6.1238, 2, 146.7]] | one-sided parts 0
+6802_temporal_a | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+08:07:04 exit 0 6802_temporal_a.json load 5.45
+6802_temporal_a | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 153 pcs {'superficial': 1.4883} | 1.4 s
+08:07:06 exit 0 6802_temporal_a.json load 5.34
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_bed.py", line 384, in <module>
+    main()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_bed.py", line 376, in main
+    result = measure(args.prefix, tuple(args.window) if args.window else None)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_bed.py", line 360, in measure
+    "depth of the bed (um): mean; least; most": [float(1e3 * np.average(zm[ok], weights=seg_len[ok])), float(1e3 * zm[ok].min()), float(1e3 * zm[ok].max())],
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py", line 589, in average
+    raise ZeroDivisionError(
+ZeroDivisionError: Weights sum to zero, can't be normalized
+08:07:07 exit 0 now_6802_temporal_a.json load 5.34
+08:07:13 nfl2 6802_temporal_b exit 0 load 5.23 "seconds_make": 4.8, "seconds_process": 5.35 "peak_memory_mb": 305.0
+6802_temporal_b | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.1 s
+08:07:14 exit 0 6802_temporal_b.json load 5.23
+6802_temporal_b | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+6802_temporal_b | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+08:07:15 exit 0 6802_temporal_b.json load 5.23
+6802_temporal_b | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 2 pcs 0.0185 mm | no drawn node inside the way: field 824 pcs {'superficial': 8.1332} | 1.0 s
+08:07:16 exit 0 6802_temporal_b.json load 5.13
+6802_temporal_b {'field proper': 0.0} links {}
+08:07:17 exit 0 now_6802_temporal_b.json load 5.13
+08:07:20 nfl2 6802_temporal_c exit 1 load 5.04  
+08:07:29 nfl2 6802_superior_d exit 0 load 5.04 "seconds_make": 7.7, "seconds_process": 8.2 "peak_memory_mb": 302.9
+6802_superior_d | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 0.4 s
+08:07:36 exit 0 6802_superior_d.json load 5.03
+6802_superior_d | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.17 by bed {'deep': 0.17} | examples [[-0.1049, 5.414, 3, 158.9], [-0.1433, 5.4187, 3, 11.4]] | one-sided parts 0
+6802_superior_d | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+08:07:38 exit 0 6802_superior_d.json load 5.03
+6802_superior_d | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 43 pcs 0.4193 mm | no drawn node inside the way: field 112 pcs {'superficial': 1.122} | 1.9 s
+08:07:41 exit 0 6802_superior_d.json load 5.03
+6802_superior_d {'field proper': 0.71} links {}
+08:07:42 exit 0 now_6802_superior_d.json load 5.03
+08:07:51 nfl2 6802_temporal_a2 exit 0 load 5.10 "seconds_make": 8.09, "seconds_process": 8.58 "peak_memory_mb": 354.9
+a_in_b pieces 72913 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 72913 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+08:07:53 exit 0 6802_temporal_a2_and_a_saved.json load 5.10
+a_in_b pieces 44013 without 0 other lumen 0 other label 0 | inside um None | by bed {'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 44013 without 0 other lumen 0 other label 0 | inside um None | by bed {'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+08:07:54 exit 0 6802_temporal_a2_and_a_field.json load 5.10
+08:08:19 nfl2 6801_tile_nw exit 0 load 5.88 "seconds_make": 24.07, "seconds_process": 24.7 "peak_memory_mb": 582.8
+6801_tile_nw | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 2.0 s
+08:08:23 exit 0 6801_tile_nw.json load 6.05
+6801_tile_nw | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+6801_tile_nw | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+08:08:34 exit 0 6801_tile_nw.json load 6.26
+6801_tile_nw | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 872 pcs {'nerve fibre bed': 0.0711, 'superficial': 8.8524, 'between beds': 0.1187} | 12.1 s
+08:08:49 exit 0 6801_tile_nw.json load 6.06
+08:09:22 nfl2 6801_tile_ne exit 0 load 5.44 "seconds_make": 26.89, "seconds_process": 27.48 "peak_memory_mb": 694.3
+6801_tile_ne | blind ends 0 | islands 0 | tips with nothing 11 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 4.1 s
+08:09:28 exit 0 6801_tile_ne.json load 5.32
+6801_tile_ne | what is saved | blind ends 0 | islands 0 | tips with nothing 11 | on no way 4 mm 0.48 by bed {'intermediate': 0.183, 'deep': 0.262, 'connecting': 0.035} | examples [[0.4549, -0.3648, 3, 189.5], [4.1582, -0.3649, 2, 182.8], [0.4978, -0.3108, 3, 72.4]] | one-sided parts 0
+6801_tile_ne | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 11 | on no way 2 mm 0.108 by bed {'deep': 0.072, 'connecting': 0.035} | examples [[0.4978, -0.3108, 3, 72.4], [4.1686, -0.3266, 4, 35.4]] | one-sided parts 0
+08:09:41 exit 0 6801_tile_ne.json load 5.25
+6801_tile_ne | mine | field proper: blind ends 0 | bare tips 11 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 22 pcs 0.2257 mm {'intermediate': 0.0682, 'deep': 0.1287, 'between beds': 0.0288} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 223 pcs {'superficial': 2.3468} | 14.7 s
+08:09:58 exit 0 6801_tile_ne.json load 5.35
+08:10:17 nfl2 6801_tile_sw exit 0 load 5.36 "seconds_make": 18.68, "seconds_process": 19.21 "peak_memory_mb": 550.6
+6801_tile_sw | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 1.3 s
+08:10:23 exit 0 6801_tile_sw.json load 5.25
+6801_tile_sw | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 4 mm 0.504 by bed {'superficial': 0.23, 'connecting': 0.275} | examples [[-1.8402, 0.3611, 4, 274.6], [-5.5074, 0.3749, 1, 153.1], [-1.7715, 0.3791, 1, 59.6]] | one-sided parts 0
+6801_tile_sw | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.017 by bed {'superficial': 0.017} | examples [[-5.4794, 0.344, 1, 17.0]] | one-sided parts 0
+08:10:26 exit 0 6801_tile_sw.json load 5.15
+6801_tile_sw | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 12 pcs 0.116 mm {'nerve fibre bed': 0.0624, 'superficial': 0.017, 'between beds': 0.0365} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 555 pcs {'superficial': 5.8337} | 10.8 s
+08:10:38 exit 0 6801_tile_sw.json load 5.59
+08:11:11 nfl2 6801_tile_se exit 0 load 5.57 "seconds_make": 31.25, "seconds_process": 32.33 "peak_memory_mb": 648.4
+6801_tile_se | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 2.3 s
+08:11:14 exit 0 6801_tile_se.json load 5.57
+6801_tile_se | what is saved | blind ends 0 | islands 0 | tips with nothing 1 | on no way 4 mm 0.59 by bed {'deep': 0.59} | examples [[2.2097, -6.2562, 3, 179.7], [2.2666, -6.3587, 3, 178.3], [6.3658, -2.3361, 3, 146.8]] | one-sided parts 0
+6801_tile_se | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 1 | on no way 2 mm 0.265 by bed {'deep': 0.265} | examples [[2.2097, -6.2562, 3, 179.7], [6.2927, -2.3246, 3, 84.9]] | one-sided parts 0
+08:11:18 exit 0 6801_tile_se.json load 5.52
+6801_tile_se | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 37 pcs 0.3747 mm {'deep': 0.3747} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 408 pcs {'nerve fibre bed': 0.3355, 'superficial': 3.3475, 'between beds': 0.5161} | 13.0 s
+08:11:32 exit 0 6801_tile_se.json load 5.49
+6801_tile_nw | 6801_tile_ne | both save [-0.4, -0.4, 0.4, 6.4] | {'a_in_b': (52033, 0, 0, 0), 'b_in_a': (52033, 0, 0, 0)}
+08:11:34 exit 0 6801_nw_ne.json load 5.49
+6801_tile_sw | 6801_tile_se | both save [-0.4, -6.4, 0.4, 0.4] | {'a_in_b': (46506, 0, 0, 0), 'b_in_a': (46506, 0, 0, 0)}
+08:11:36 exit 0 6801_sw_se.json load 5.45
+6801_tile_nw | 6801_tile_sw | both save [-6.4, -0.4, 0.4, 0.4] | {'a_in_b': (39811, 0, 0, 0), 'b_in_a': (39811, 0, 0, 0)}
+08:11:39 exit 0 6801_nw_sw.json load 5.45
+6801_tile_ne | 6801_tile_se | both save [-0.4, -0.4, 6.4, 0.4] | {'a_in_b': (52553, 0, 0, 0), 'b_in_a': (52553, 0, 0, 0)}
+08:11:42 exit 0 6801_ne_se.json load 5.41
+6801_tile_nw | 6801_tile_se | both save [-0.4, -0.4, 0.4, 0.4] | {'a_in_b': (1751, 0, 0, 0), 'b_in_a': (1751, 0, 0, 0)}
+08:11:46 exit 0 6801_nw_se.json load 5.38
+08:11:46 Q9 done; folder 309 MB

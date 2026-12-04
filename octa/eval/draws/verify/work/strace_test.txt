@@ -1,0 +1,14 @@
+2623  execve("/bin/ls", ["/bin/ls", "/tmp"], 0x7fff894ea348 /* 172 vars */) = 0
+2623  access("/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+2623  openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+2623  openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libselinux.so.1", O_RDONLY|O_CLOEXEC) = 3
+2623  openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+2623  openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libpcre2-8.so.0", O_RDONLY|O_CLOEXEC) = 3
+2623  statfs("/sys/fs/selinux", 0x7ffc3654ad20) = -1 ENOENT (No such file or directory)
+2623  statfs("/selinux", 0x7ffc3654ad20) = -1 ENOENT (No such file or directory)
+2623  openat(AT_FDCWD, "/proc/filesystems", O_RDONLY|O_CLOEXEC) = 3
+2623  access("/etc/selinux/config", F_OK) = -1 ENOENT (No such file or directory)
+2623  statx(AT_FDCWD, "/tmp", AT_STATX_SYNC_AS_STAT|AT_NO_AUTOMOUNT, STATX_MODE, {stx_mask=STATX_TYPE|STATX_MODE|STATX_NLINK|STATX_UID|STATX_GID|STATX_ATIME|STATX_INO|STATX_SIZE|STATX_BLOCKS|STATX_MNT_ID, stx_attributes=0, stx_mode=S_IFDIR|S_ISVTX|0777, stx_size=12288, ...}) = 0
+2623  openat(AT_FDCWD, "/tmp", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+2623  getdents64(3, 0x55f062e04c80 /* 123 entries */, 32768) = 6552
+2623  getdents64(3, 0x55f062e04c80 /* 0 entries */, 32768) = 0

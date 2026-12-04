@@ -1,0 +1,10 @@
+04:49:14 expect prototype exit 0
+04:49:28 p_walls12 eye6001_3mm_fovea exit 0 load 3.66 "seconds_make": 11.74, "seconds_nfl": 2.42, "peak_memory_mb": 517.4
+04:50:43 p_walls12 eye6002_3mm_fovea exit 0 load 4.12 "seconds_make": 11.77, "seconds_nfl": 2.3, "peak_memory_mb": 500.9
+04:50:56 p_walls12 eye6005_3mm_fovea exit 0 load 4.09 "seconds_make": 11.07, "seconds_nfl": 2.4, "peak_memory_mb": 485.0
+04:50:56 q_dev p_walls12 done
+04:51:12 p_walls15 eye6001_3mm_fovea exit 0 load 3.85 "seconds_make": 11.85, "seconds_nfl": 2.38, "peak_memory_mb": 515.1
+04:51:24 p_walls15 eye6002_3mm_fovea exit 0 load 3.72 "seconds_make": 10.4, "seconds_nfl": 2.04, "peak_memory_mb": 500.6
+04:51:37 p_walls15 eye6005_3mm_fovea exit 0 load 3.56 "seconds_make": 11.04, "seconds_nfl": 2.33, "peak_memory_mb": 482.8
+04:51:37 q_dev p_walls15 done
+04:51:37 q_amount done

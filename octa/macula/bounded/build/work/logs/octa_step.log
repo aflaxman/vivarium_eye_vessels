@@ -1,0 +1,112 @@
+U 6001 kept: 61108 rows, 234 steps, refine_rounds 0 bound 0 slack 0.0
+{'variant': 'U', 'seed': 6001, 'seconds': 10.8, 'peak_memory_mb': 450.7}
+02:03:19 U_6001: eye 6001, 155155 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+02:03:19 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:03:54    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:03:55 network: 1 s
+02:03:55 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_6001.md (36 s, peak 1143 MB)
+S 6001 kept: 60589 rows, 234 steps, refine_rounds 40 bound 0 slack 0.0
+{'variant': 'S', 'seed': 6001, 'seconds': 11.4, 'peak_memory_mb': 447.4}
+02:04:15 S_6001: eye 6001, 155833 pieces (9266 drawn), field 3 mm about (0.0, 0.0)
+02:04:15 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:04:52    angiovue_3mm VL seed 1: acquired in 9 s, measured in 2 s
+02:04:53 network: 1 s
+02:04:53 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_6001.md (38 s, peak 1162 MB)
+Bs 6001 kept: 60642 rows, 234 steps, refine_rounds 40 bound 2 slack 0.3
+{'variant': 'Bs', 'seed': 6001, 'seconds': 11.1, 'peak_memory_mb': 447.0}
+02:05:09 Bs_6001: eye 6001, 150916 pieces (9476 drawn), field 3 mm about (0.0, 0.0)
+02:05:09 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:05:43    angiovue_3mm VL seed 1: acquired in 9 s, measured in 2 s
+02:05:44 network: 1 s
+02:05:44 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_6001.md (35 s, peak 1134 MB)
+Bm 6001 kept: 60944 rows, 234 steps, refine_rounds 40 bound 2 slack 0.0
+{'variant': 'Bm', 'seed': 6001, 'seconds': 11.7, 'peak_memory_mb': 440.2}
+02:06:01 Bm_6001: eye 6001, 151520 pieces (10387 drawn), field 3 mm about (0.0, 0.0)
+02:06:01 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:06:36    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:06:37 network: 1 s
+02:06:37 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_6001.md (36 s, peak 1139 MB)
+U 2001 kept: 59916 rows, 212 steps, refine_rounds 0 bound 0 slack 0.0
+{'variant': 'U', 'seed': 2001, 'seconds': 9.6, 'peak_memory_mb': 361.2}
+02:06:50 U_2001: eye 2001, 122927 pieces (9832 drawn), field 3 mm about (0.0, 0.0)
+02:06:50 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:07:20    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:07:21 network: 1 s
+02:07:21 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_2001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_2001.md (31 s, peak 1091 MB)
+S 2001 kept: 59554 rows, 212 steps, refine_rounds 40 bound 0 slack 0.0
+{'variant': 'S', 'seed': 2001, 'seconds': 10.0, 'peak_memory_mb': 356.2}
+02:07:35 S_2001: eye 2001, 121510 pieces (8943 drawn), field 3 mm about (0.0, 0.0)
+02:07:35 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:08:06    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:08:07 network: 1 s
+02:08:07 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_2001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_2001.md (32 s, peak 1141 MB)
+Bs 2001 kept: 59647 rows, 212 steps, refine_rounds 40 bound 2 slack 0.3
+{'variant': 'Bs', 'seed': 2001, 'seconds': 9.6, 'peak_memory_mb': 361.6}
+02:08:24 Bs_2001: eye 2001, 121000 pieces (8648 drawn), field 3 mm about (0.0, 0.0)
+02:08:24 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:08:55    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:08:56 network: 1 s
+02:08:56 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_2001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_2001.md (32 s, peak 1090 MB)
+Bm 2001 kept: 59807 rows, 212 steps, refine_rounds 40 bound 2 slack 0.0
+{'variant': 'Bm', 'seed': 2001, 'seconds': 9.4, 'peak_memory_mb': 364.8}
+02:09:10 Bm_2001: eye 2001, 120926 pieces (9266 drawn), field 3 mm about (0.0, 0.0)
+02:09:10 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:09:40    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:09:40 network: 1 s
+02:09:40 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_2001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_2001.md (30 s, peak 1107 MB)
+U 6002 kept: 59823 rows, 211 steps, refine_rounds 0 bound 0 slack 0.0
+{'variant': 'U', 'seed': 6002, 'seconds': 10.0, 'peak_memory_mb': 392.7}
+02:09:53 U_6002: eye 6002, 137309 pieces (9863 drawn), field 3 mm about (0.0, 0.0)
+02:09:53 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:10:24    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:10:25 network: 1 s
+02:10:25 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_6002.md (32 s, peak 1108 MB)
+S 6002 kept: 59450 rows, 211 steps, refine_rounds 40 bound 0 slack 0.0
+{'variant': 'S', 'seed': 6002, 'seconds': 9.8, 'peak_memory_mb': 392.2}
+02:10:41 S_6002: eye 6002, 138323 pieces (8639 drawn), field 3 mm about (0.0, 0.0)
+02:10:41 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:11:14    angiovue_3mm VL seed 1: acquired in 9 s, measured in 2 s
+02:11:15 network: 1 s
+02:11:15 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_6002.md (34 s, peak 1097 MB)
+Bs 6002 kept: 59473 rows, 211 steps, refine_rounds 40 bound 2 slack 0.3
+{'variant': 'Bs', 'seed': 6002, 'seconds': 9.4, 'peak_memory_mb': 380.8}
+02:11:29 Bs_6002: eye 6002, 136679 pieces (8676 drawn), field 3 mm about (0.0, 0.0)
+02:11:29 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:11:59    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:12:00 network: 1 s
+02:12:00 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_6002.md (30 s, peak 1090 MB)
+Bm 6002 kept: 59740 rows, 211 steps, refine_rounds 40 bound 2 slack 0.0
+{'variant': 'Bm', 'seed': 6002, 'seconds': 9.9, 'peak_memory_mb': 382.8}
+02:12:14 Bm_6002: eye 6002, 136908 pieces (9579 drawn), field 3 mm about (0.0, 0.0)
+02:12:14 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:12:45    angiovue_3mm VL seed 1: acquired in 9 s, measured in 2 s
+02:12:46 network: 1 s
+02:12:46 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_6002.md (32 s, peak 1091 MB)
+U 101 kept: 60592 rows, 217 steps, refine_rounds 0 bound 0 slack 0.0
+{'variant': 'U', 'seed': 101, 'seconds': 9.8, 'peak_memory_mb': 377.2}
+02:12:59 U_101: eye 101, 126684 pieces (10741 drawn), field 3 mm about (0.0, 0.0)
+02:12:59 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:13:29    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:13:30 network: 1 s
+02:13:30 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/U_101.md (31 s, peak 1102 MB)
+S 101 kept: 60104 rows, 217 steps, refine_rounds 40 bound 0 slack 0.0
+{'variant': 'S', 'seed': 101, 'seconds': 10.0, 'peak_memory_mb': 372.2}
+02:13:44 S_101: eye 101, 125607 pieces (9183 drawn), field 3 mm about (0.0, 0.0)
+02:13:44 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:14:14    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:14:15 network: 1 s
+02:14:15 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/S_101.md (31 s, peak 1131 MB)
+Bs 101 kept: 60190 rows, 217 steps, refine_rounds 40 bound 2 slack 0.3
+{'variant': 'Bs', 'seed': 101, 'seconds': 9.4, 'peak_memory_mb': 366.2}
+02:14:31 Bs_101: eye 101, 122485 pieces (9538 drawn), field 3 mm about (0.0, 0.0)
+02:14:31 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:15:02    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+02:15:03 network: 1 s
+02:15:03 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bs_101.md (32 s, peak 1097 MB)
+Bm 101 kept: 60470 rows, 217 steps, refine_rounds 40 bound 2 slack 0.0
+{'variant': 'Bm', 'seed': 101, 'seconds': 10.4, 'peak_memory_mb': 368.7}
+02:15:18 Bm_101: eye 101, 122927 pieces (10308 drawn), field 3 mm about (0.0, 0.0)
+02:15:18 pictures of angiovue_3mm: forms VL, seeds (1,)
+02:15:49    angiovue_3mm VL seed 1: acquired in 9 s, measured in 2 s
+02:15:50 network: 1 s
+02:15:50 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_101.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/bounded/build/work/octa/out/Bm_101.md (32 s, peak 1101 MB)

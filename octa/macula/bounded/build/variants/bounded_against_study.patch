@@ -1,0 +1,321 @@
+--- a/src/vivarium_eye_vessels/retina/plexus.py
++++ b/src/vivarium_eye_vessels/retina/plexus.py
+@@ -544,6 +544,26 @@
+     # keeps its course. 0: a channel is held only while it carries refine_below or more,
+     # so a vessel that loses its blood to a neighbour may dissolve
+     refine_hold=0,
++    # BOUNDED STAGE (octa/macula/bounded): 0: the stage as studied. 1 or 2: the stage
++    # changes no vessel that a photograph shows. A channel that carries refine_below or
++    # more when development has ended (after the closing step that takes venous vessels
++    # out of the edges of arterial ones) keeps its channel, and a thinner channel selects
++    # only among the neighbours that hang on the same such channel as itself (its
++    # territory: the sites whose way to the root meets that channel first). The sites
++    # that hang on a held channel are then the sites that hung on it, so its flow, and
++    # with it its lumen, is what it was. With 1 a thin channel may gather refine_below
++    # or more inside its territory and become a vessel that a photograph shows; with 2
++    # a move that would do that is taken back, so the channels of refine_below and
++    # more are the same channels after the stage as before it
++    refine_bound=0,
++    # BOUNDED STAGE: relative: with refine_bound, how far the flow of a held channel may
++    # leave what it was when the stage began. 0: not at all (the territories above).
++    # Above 0 a thin channel may also select a neighbour that hangs on another held
++    # channel, and a move is taken back after which a held channel would carry less
++    # than 1 - refine_slack or more than 1 + refine_slack of that flow, or less than
++    # refine_below: every vessel that a photograph shows stays one, on its channel, with
++    # its lumen to within the power of 1 + refine_slack by which lumen goes with flow
++    refine_slack=0.0,
+     # relative: share of the foveal template that channels below template_q feel while
+     # the eye develops (1: all channels alike, as in the package; 0: the thin channels
+     # have no direction; -1: they prefer to run round the fovea). Channels from
+@@ -1579,6 +1599,7 @@
+     plastic: np.ndarray,
+     carry: float = 0.0,
+     study: dict[str, Any] | None = None,
++    territory: np.ndarray | None = None,
+ ) -> None:
+     """Plastic sites select their supply channel again from the pressures that their
+     neighbours feel.
+@@ -1592,6 +1613,9 @@
+     path carried that flow too (every channel of the path taken at no less than
+     ``carry``), which is what happens once the channel has moved over. A small trunk
+     next to a large one can then join it across a few capillary-level sites.
++
++    BOUNDED STAGE: with ``territory`` (a label per site) a site considers only the
++    neighbours that carry its own label. With None this is the function of the package.
+     """
+     nbr, nlen = mesh["nbr"], mesh["nlen"]
+     n_nodes = len(tree.par)
+@@ -1619,6 +1643,8 @@
+         tree.flow[rows][:, None], tree.raphe[rows], p, *_study_of(study, rows, wide=True)
+     )
+     candidate[~(neighbour < press[rows][:, None] - 1e-12)] = np.inf
++    if territory is not None:
++        candidate[np.r_[territory, -1][nbr[rows]] != territory[rows][:, None]] = np.inf
+     k = candidate.argmin(axis=1)
+     best = candidate[np.arange(len(rows)), k]
+     own_drop = press[rows] - press[tree.par[rows]]
+@@ -2140,7 +2166,10 @@
+     artery, vein = trees[ARTERY], trees[VEIN]
+     nbr = mesh["nbr"]
+     study = state["study"]
+-    refined = _refine(state)
++    # BOUNDED STAGE: the bounded stage follows the closing step, so that what it holds
++    # is the eye as development leaves it; the stage as studied comes before the step
++    bounded = bool(p["refine_bound"]) and state.get("study_closing") is not None
++    refined = False if bounded else _refine(state)
+     unshared = False
+     for _ in range(UNSHARING_ROUNDS):
+         shared = shared_sites(trees, p)
+@@ -2155,6 +2184,9 @@
+         _update(vein, mesh, pen, p, study)
+         unshared = True
+     state["shared_edges_left"] = int(len(shared_sites(trees, p)))
++    if bounded:
++        refined = _refine(state)
++        state["shared_edges_left"] = int(len(shared_sites(trees, p)))
+     if unshared or refined:
+         # the venous pressures are those under the resistance of the rounds: back to
+         # the pressures that the rules of development give
+@@ -2178,6 +2210,17 @@
+     then one look-ahead sweep at a level of ``refine_carry``. A channel that carries ``refine_below`` or more at
+     that moment keeps its course; its flow is the demand that hangs on it, as always.
+     The prescribed vessels of the nerve head never move. Returns whether the stage ran.
++
++    BOUNDED STAGE (``refine_bound`` 1 or 2; the stage then follows the closing step of
++    :func:`_finish`): a channel that carries ``refine_below`` or more when the stage
++    begins is held, on its channel and in its flow. Without a slack every other site
++    selects only among the neighbours that hang on the same held channel as itself
++    (:func:`_territories`), so the sites that hang on a held channel stay the same sites.
++    With ``refine_slack`` a site may select any neighbour, and the moves of a sweep that
++    take the flow of a held channel out of its limits are taken back
++    (:func:`_limits`, :func:`_take_back`). With ``refine_bound`` 2 the moves of a sweep
++    that bring a channel to ``refine_below`` which is not held are taken back as well.
++    Flows are sums of the demand that hangs on a channel in every case; nothing is set.
+     """
+     p, mesh, trees, rng = state["params"], state["mesh"], state["trees"], state["rng"]
+     closing = state.get("study_closing")
+@@ -2194,12 +2237,50 @@
+         p, template_thin=p["refine_template"], beta_touch=p["beta_touch"] * p["refine_touch"]
+     )
+     moved = {ARTERY: [], VEIN: []}
++    # BOUNDED STAGE: the channels that are held (refine_below or more now), the held
++    # channel on which every site hangs, and what the bound took back
++    bound = int(p["refine_bound"])
++    slack = float(p["refine_slack"]) if bound else 0.0
++    held = {
++        kind: tree.attached & (tree.par >= 0) & (tree.flow >= p["refine_below"])
++        for kind, tree in trees.items()
++    }
++    territory = {
++        kind: _territories(tree, held[kind]) if bound and slack <= 0 else None
++        for kind, tree in trees.items()
++    }
++    # with a slack: the least and the most that every held channel may carry, and the
++    # tree of the held channels as numbers of a walk (which held site hangs on which)
++    limits = {
++        kind: _limits(tree, held[kind], slack, p["refine_below"]) if slack > 0 else None
++        for kind, tree in trees.items()
++    }
++    taken_back = {ARTERY: [], VEIN: []}
+     free = {
+         kind: closing["region"]
+         & ~tree.fixed
+-        & ((tree.flow < p["refine_below"]) if p["refine_hold"] else True)
++        & ((tree.flow < p["refine_below"]) if p["refine_hold"] or bound else True)
+         for kind, tree in trees.items()
+     }
++
++    def sweep(
++        kind: int, pen: np.ndarray, rules: dict[str, Any], movable: np.ndarray, carry: float
++    ) -> int:
++        """One sweep of the stage for the system ``kind``. Returns how many moves the
++        bound took back (always 0 without the bound of the second kind)."""
++        tree = trees[kind]
++        guarded = bound >= 2 or limits[kind] is not None
++        before = (tree.par.copy(), tree.pk.copy()) if guarded else None
++        _remodel(
++            tree, mesh, pen, rules, rng, movable, carry, study=stage, territory=territory[kind]
++        )
++        _update(tree, mesh, pen, p, stage)
++        if before is None:
++            return 0
++        return _take_back(
++            tree, mesh, pen, p, stage, before, held[kind], bound >= 2, limits[kind]
++        )
++
+     for round_ in range(p["refine_rounds"]):
+         for vessel_type in (ARTERY, VEIN) if round_ % 2 else (VEIN, ARTERY):
+             tree, other = trees[vessel_type], trees[OTHER[vessel_type]]
+@@ -2207,22 +2288,166 @@
+             pen = pen * _couple_lanes(other.flow, tree.flow, nbr, p, state["couple"])
+             _update(tree, mesh, pen, p, stage)
+             before = tree.par.copy()
++            back = 0
+             for _ in range(p["sweeps_per_step"]):
+                 movable = free[vessel_type] & (tree.flow < p["refine_below"])
+-                _remodel(tree, mesh, pen, p, rng, movable, study=stage)
+-                _update(tree, mesh, pen, p, stage)
++                back += sweep(vessel_type, pen, p, movable, 0.0)
+             levels = p["refine_carry"]
+             if len(levels):
+                 movable = free[vessel_type] & (tree.flow < p["refine_below"])
+-                _remodel(
+-                    tree, mesh, pen, p, rng, movable, levels[round_ % len(levels)], study=stage
+-                )
+-                _update(tree, mesh, pen, p, stage)
++                back += sweep(vessel_type, pen, p, movable, levels[round_ % len(levels)])
+             moved[vessel_type].append(int((tree.par != before).sum()))
++            taken_back[vessel_type].append(back)
+     state["refine_moved"] = moved
++    if bound:
++        # A channel that the stage has made a vessel (q_vessel or more) and that lies in
++        # the plexus edge of a vessel of the other system selects again inside its
++        # territory under the resistance that drives it out, as venous vessels do in
++        # the closing step of development; a held channel stays where it is.
++        left = {ARTERY: 0, VEIN: 0}
++        for _ in range(UNSHARING_ROUNDS):
++            found = False
++            for vessel_type in (VEIN, ARTERY):
++                tree, other = trees[vessel_type], trees[OTHER[vessel_type]]
++                only = np.zeros(len(tree.par), bool)
++                only[_in_vessel_edges(tree, other, p)] = True
++                only &= free[vessel_type]
++                left[vessel_type] = int(only.sum())
++                if not only.any():
++                    continue
++                found = True
++                pen = _avoidance(other.flow, nbr, p, UNSHARING_PENALTY, state["relief"])
++                _update(tree, mesh, pen, p, stage)
++                sweep(vessel_type, pen, dict(p, p_switch=1.0), only, 0.0)
++            if not found:
++                break
++        state["refine_taken_back"] = taken_back
++        state["refine_new_vessels_in_shared_edges"] = left
+     return True
+ 
+ 
++def _territories(tree: Tree, held: np.ndarray) -> np.ndarray:
++    """BOUNDED STAGE: for every site the held site on which it hangs: the first site on
++    its way to the root, itself included, whose channel is held. The root stands for
++    what hangs on no held channel, and a site that the system has not reached for itself."""
++    stop = held | (tree.par < 0)
++    up = np.where(stop, np.arange(len(tree.par)), tree.par)
++    while True:
++        further = up[up]
++        if np.array_equal(further, up):
++            return up
++        up = further
++
++
++def _limits(
++    tree: Tree, held: np.ndarray, slack: float, refine_below: float
++) -> dict[str, np.ndarray]:
++    """BOUNDED STAGE: what the flow of every held channel may be with a slack (``low``,
++    ``high``), the held site on which every site hangs now (``anchor``), and the tree of
++    the held channels as the numbers of a walk from the root: a held site ``b`` hangs on
++    the held site ``a``, or is it, where ``tin[a] <= tin[b] < tout[a]``."""
++    children: dict[int, list[int]] = {}
++    sites = np.flatnonzero(held)
++    for site, parent in zip(sites.tolist(), tree.par[sites].tolist()):
++        children.setdefault(parent, []).append(site)
++    tin = np.full(len(tree.par), -1, dtype=np.int64)
++    tout = np.full(len(tree.par), -1, dtype=np.int64)
++    clock = 0
++    stack = [(int(tree.root), False)]
++    while stack:
++        site, left = stack.pop()
++        if left:
++            tout[site] = clock
++            continue
++        tin[site] = clock
++        clock += 1
++        stack.append((site, True))
++        stack.extend((child, False) for child in children.get(site, ()))
++    # a flow is a sum whose last digits depend on the order of its terms, and the demand
++    # of the sites of the macula is one number: the limits are met to nine digits
++    return dict(
++        low=np.maximum((1.0 - slack) * tree.flow, refine_below) * (1.0 - 1e-9),
++        high=(1.0 + slack) * tree.flow * (1.0 + 1e-9),
++        anchor=_territories(tree, held),
++        tin=tin,
++        tout=tout,
++    )
++
++
++def _take_back(
++    tree: Tree,
++    mesh: dict[str, Any],
++    pen: np.ndarray,
++    p: dict[str, Any],
++    stage: dict[str, Any] | None,
++    before: tuple[np.ndarray, np.ndarray],
++    held: np.ndarray,
++    cap: bool,
++    limits: dict[str, np.ndarray] | None,
++) -> int:
++    """BOUNDED STAGE: undo the moves of a sweep that break the bound. ``before`` are the
++    channels as they were when the sweep began (``par`` and ``pk``), when the bound held.
++
++    With ``cap``: no channel that is not held carries ``refine_below``. Every site that
++    moved and now hangs on such a channel, or is one, goes back. With ``limits`` (a
++    slack): no held channel carries less than its ``low`` or more than its ``high``.
++    Every site that moved and thereby came to hang on a held channel that now carries
++    too much, or left one that now carries too little, goes back. That is repeated until
++    the bound holds; each round takes back at least one move, and with none left the
++    channels are those of ``before``. Every parent of before and after the sweep lies at
++    a lower pressure of the field in which the sweep chose, so any mixture of the two is
++    a tree. Returns how many moves were taken back."""
++    par_before, pk_before = before
++    count = 0
++    while True:
++        moved = tree.par != par_before
++        back = np.zeros(len(tree.par), bool)
++        broken = False
++        if cap:
++            grown = tree.attached & ~held & (tree.par >= 0) & (tree.flow >= p["refine_below"])
++            if grown.any():
++                broken = True
++                back |= (_path_sum(tree.par, grown.astype(float)) > 0) & moved
++        if limits is not None:
++            over = np.flatnonzero(held & (tree.flow > limits["high"]))
++            under = np.flatnonzero(held & (tree.flow < limits["low"]))
++            if len(over) or len(under):
++                broken = True
++                tin, tout = limits["tin"], limits["tout"]
++                movers = np.flatnonzero(moved)
++                now = tin[_territories(tree, held)[movers]]
++                was = tin[limits["anchor"][movers]]
++                came = (tin[over][:, None] <= now) & (now < tout[over][:, None])
++                came &= ~((tin[over][:, None] <= was) & (was < tout[over][:, None]))
++                left = (tin[under][:, None] <= was) & (was < tout[under][:, None])
++                left &= ~((tin[under][:, None] <= now) & (now < tout[under][:, None]))
++                back[movers[came.any(axis=0) | left.any(axis=0)]] = True
++        if not broken:
++            break
++        if not back.any():
++            raise RuntimeError("the bound of the closing stage is broken without a move")
++        tree.par[back] = par_before[back]
++        tree.pk[back] = pk_before[back]
++        count += int(back.sum())
++        _update(tree, mesh, pen, p, stage)
++    if limits is not None:
++        limits["anchor"] = _territories(tree, held)
++    return count
++
++
++def _in_vessel_edges(tree: Tree, other: Tree, p: dict[str, Any]) -> np.ndarray:
++    """BOUNDED STAGE: the sites of ``tree`` whose channel is a vessel (``q_vessel`` or
++    more) in a plexus edge that also holds a vessel of ``other``. For the veins against
++    the arteries these are the sites of :func:`shared_sites`."""
++    n = len(tree.par)
++    rows = np.arange(n)
++    theirs = other.attached & (other.flow >= p["q_vessel"]) & (other.par >= 0)
++    key_theirs = np.minimum(rows, other.par)[theirs] * n + np.maximum(rows, other.par)[theirs]
++    idx = np.flatnonzero(tree.attached & (tree.flow >= p["q_vessel"]) & (tree.par >= 0))
++    key = np.minimum(idx, tree.par[idx]) * n + np.maximum(idx, tree.par[idx])
++    return idx[np.isin(key, key_theirs)]
++
++
+ def run(
+     seed: int, params: dict[str, Any] | None = None, verbose: bool = False
+ ) -> dict[str, Any]:

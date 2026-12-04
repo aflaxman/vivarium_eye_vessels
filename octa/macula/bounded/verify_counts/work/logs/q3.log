@@ -1,0 +1,296 @@
+03:37:05 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 P_Bs_r80 work/probe
+bounded_3001_P_Bs_r80: sites 11640 rows 59955 step 197 shared 0 growth 10.8s geometry 0.8s leaves 990
+03:37:18 END rc=0 
+03:37:21 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 P_Bs_r120 work/probe
+bounded_3001_P_Bs_r120: sites 11640 rows 59950 step 197 shared 0 growth 11.7s geometry 0.7s leaves 1150
+03:37:35 END rc=0 
+03:37:35 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 P_Bm_r120 work/probe
+bounded_3001_P_Bm_r120: sites 11640 rows 60249 step 197 shared 0 growth 10.3s geometry 0.7s leaves 1150
+03:37:47 END rc=0 
+03:37:47 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 P_Bs_r80 work/probe
+bounded_2011_P_Bs_r80: sites 11649 rows 59764 step 222 shared 0 growth 9.9s geometry 0.8s leaves 940
+03:37:59 END rc=0 
+03:37:59 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 P_Bs_r120 work/probe
+bounded_2011_P_Bs_r120: sites 11649 rows 59766 step 222 shared 0 growth 11.9s geometry 0.7s leaves 1100
+03:38:13 END rc=0 
+03:38:13 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 P_Bm_r120 work/probe
+bounded_2011_P_Bm_r120: sites 11649 rows 60028 step 222 shared 0 growth 10.4s geometry 0.8s leaves 1100
+03:38:26 END rc=0 
+03:38:26 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 P_Bs_r80 work/probe
+bounded_2004_P_Bs_r80: sites 11726 rows 60099 step 228 shared 0 growth 11.4s geometry 0.8s leaves 915
+03:38:40 END rc=0 
+03:38:40 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 P_Bs_r120 work/probe
+bounded_2004_P_Bs_r120: sites 11726 rows 60103 step 228 shared 0 growth 14.3s geometry 0.8s leaves 1075
+03:38:57 END rc=0 
+03:38:57 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 P_Bm_r120 work/probe
+bounded_2004_P_Bm_r120: sites 11726 rows 60380 step 228 shared 0 growth 10.9s geometry 0.9s leaves 1075
+03:39:09 END rc=0 
+03:39:09 START nice -n 15 /opt/vev/bin/python code/vprobe.py
+| eye | probe | parameters beside the stage's | held channels (whole eye) | keep parent | flow to 1e-9 | least / greatest flow ratio | lost | new of 0.485 mm2 | thin sites within 2.4 mm on another held channel | shared edges (engine) | invariants | nearest 40 um (mm), U -> probe | rows across 1.2 mm | last round with a move / rounds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2004 | P_Bm_r120 | {"refine_rounds": 120, "refine_bound": 2} | 4643 | 4643 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1989 | 0 | hold | 1.168 -> 1.168 | 48 | 72 / 120 |
+| 2004 | P_Bs_r120 | {"refine_rounds": 120, "refine_bound": 2, "refine_slack": 0.3} | 4643 | 4643 | no | 0.7097 / 1.3000 | 0 | 0 | 643 of 1989 | 0 | hold | 1.168 -> 0.791 | 45 | 110 / 120 |
+| 2004 | P_Bs_r80 | {"refine_rounds": 80, "refine_bound": 2, "refine_slack": 0.3} | 4643 | 4643 | no | 0.7097 / 1.3000 | 0 | 0 | 639 of 1989 | 0 | hold | 1.168 -> 0.791 | 45 | 62 / 80 |
+| 2011 | P_Bm_r120 | {"refine_rounds": 120, "refine_bound": 2} | 4586 | 4586 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1951 | 0 | hold | 0.564 -> 0.564 | 41 | 30 / 120 |
+| 2011 | P_Bs_r120 | {"refine_rounds": 120, "refine_bound": 2, "refine_slack": 0.3} | 4586 | 4586 | no | 0.7143 / 1.2963 | 0 | 0 | 535 of 1951 | 0 | hold | 0.564 -> 0.559 | 39 | 117 / 120 |
+| 2011 | P_Bs_r80 | {"refine_rounds": 80, "refine_bound": 2, "refine_slack": 0.3} | 4586 | 4586 | no | 0.7143 / 1.2963 | 0 | 0 | 532 of 1951 | 0 | hold | 0.564 -> 0.559 | 40 | 48 / 80 |
+| 2011 | P_b1 | {"refine_bound": 1} | 4586 | 4586 | all | 1.0000 / 1.0000 | 0 | 14 | 0 of 1951 | 0 | hold | 0.564 -> 0.564 | 40 | 3 / 40 |
+| 2011 | P_b1_slack | {"refine_bound": 1, "refine_slack": 0.3} | 4586 | 4586 | no | 0.7143 / 1.2963 | 0 | 33 | 615 of 1951 | 0 | hold | 0.564 -> 0.560 | 37 | 20 / 40 |
+| 2011 | P_below03 | {"refine_bound": 2, "refine_below": 0.3} | 4586 | 4586 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1951 | 0 | hold | 0.564 -> 0.564 | 41 | 9 / 40 |
+| 2011 | P_below1 | {"refine_bound": 2, "refine_below": 1.0} | 4586 | 4586 | no | 0.5789 / 1.8667 | 7 | 25 | 157 of 1951 | 0 | hold | 0.564 -> 0.564 | 39 | 33 / 40 |
+| 2011 | P_nohold | {"refine_hold": 0, "refine_bound": 2} | 4586 | 4586 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1951 | 0 | hold | 0.564 -> 0.564 | 41 | 30 / 40 |
+| 2011 | P_slack05_t0 | {"refine_template": 0.0, "refine_bound": 2, "refine_slack": 0.05} | 4586 | 4586 | no | 0.9500 / 1.0500 | 0 | 0 | 165 of 1951 | 0 | hold | 0.564 -> 0.562 | 38 | 39 / 40 |
+| 2011 | P_slack1 | {"refine_bound": 2, "refine_slack": 1.0} | 4586 | 4586 | no | 0.6786 / 1.7273 | 0 | 0 | 567 of 1951 | 0 | hold | 0.564 -> 0.560 | 40 | 38 / 40 |
+| 2011 | P_stress | {"fine_gain": 6.0, "refine_rounds": 120, "refine_bound": 2} | 4586 | 4586 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1951 | 0 | hold | 0.564 -> 0.564 | 41 | 30 / 120 |
+| 2011 | P_touch | {"refine_touch": 1.0, "refine_bound": 2} | 4586 | 4586 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1951 | 0 | hold | 0.564 -> 0.564 | 40 | 30 / 40 |
+| 3001 | P_Bm_r120 | {"refine_rounds": 120, "refine_bound": 2} | 4524 | 4524 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1982 | 0 | hold | 1.162 -> 1.162 | 42 | 13 / 120 |
+| 3001 | P_Bs_r120 | {"refine_rounds": 120, "refine_bound": 2, "refine_slack": 0.3} | 4524 | 4524 | no | 0.7000 / 1.2973 | 0 | 0 | 574 of 1982 | 0 | hold | 1.162 -> 1.158 | 36 | 113 / 120 |
+| 3001 | P_Bs_r80 | {"refine_rounds": 80, "refine_bound": 2, "refine_slack": 0.3} | 4524 | 4524 | no | 0.7000 / 1.2973 | 0 | 0 | 571 of 1982 | 0 | hold | 1.162 -> 1.158 | 37 | 74 / 80 |
+| 3001 | P_b1 | {"refine_bound": 1} | 4524 | 4524 | all | 1.0000 / 1.0000 | 0 | 20 | 0 of 1982 | 0 | hold | 1.162 -> 1.162 | 42 | 4 / 40 |
+| 3001 | P_b1_slack | {"refine_bound": 1, "refine_slack": 0.3} | 4524 | 4524 | no | 0.7000 / 1.2973 | 0 | 42 | 623 of 1982 | 0 | hold | 1.162 -> 1.156 | 39 | 38 / 40 |
+| 3001 | P_below03 | {"refine_bound": 2, "refine_below": 0.3} | 4524 | 4524 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1982 | 0 | hold | 1.162 -> 1.162 | 49 | 23 / 40 |
+| 3001 | P_below1 | {"refine_bound": 2, "refine_below": 1.0} | 4524 | 4524 | no | 0.1333 / 1.5556 | 14 | 35 | 173 of 1982 | 0 | hold | 1.162 -> 1.162 | 45 | 10 / 40 |
+| 3001 | P_nohold | {"refine_hold": 0, "refine_bound": 2} | 4524 | 4524 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1982 | 0 | hold | 1.162 -> 1.162 | 42 | 13 / 40 |
+| 3001 | P_slack05_t0 | {"refine_template": 0.0, "refine_bound": 2, "refine_slack": 0.05} | 4524 | 4524 | no | 0.9500 / 1.0500 | 0 | 0 | 114 of 1982 | 0 | hold | 1.162 -> 1.162 | 43 | 40 / 40 |
+| 3001 | P_slack1 | {"refine_bound": 2, "refine_slack": 1.0} | 4524 | 4524 | no | 0.5333 / 1.6875 | 0 | 0 | 626 of 1982 | 0 | hold | 1.162 -> 1.161 | 36 | 32 / 40 |
+| 3001 | P_stress | {"fine_gain": 6.0, "refine_rounds": 120, "refine_bound": 2} | 4524 | 4524 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1982 | 0 | hold | 1.162 -> 1.162 | 40 | 13 / 120 |
+| 3001 | P_touch | {"refine_touch": 1.0, "refine_bound": 2} | 4524 | 4524 | all | 1.0000 / 1.0000 | 0 | 0 | 0 of 1982 | 0 | hold | 1.162 -> 1.162 | 42 | 8 / 40 |
+| setting | eye | held channels of the eye that keep their parent | least / greatest flow of a held channel over what it was | photographed channels lost / new | thin sites within 2.4 mm on another held channel | invariants |
+|---|---|---|---|---|---|---|
+| the bound without the hold (`refine_hold` 0) | 3001 | 4524 of 4524 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1982 | hold |
+| the bound without the hold (`refine_hold` 0) | 2011 | 4586 of 4586 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1951 | hold |
+| the bound with the touch penalty (`refine_touch` 1) | 3001 | 4524 of 4524 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1982 | hold |
+| the bound with the touch penalty (`refine_touch` 1) | 2011 | 4586 of 4586 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1951 | hold |
+| the bound at `fine_gain` 6 and 120 rounds | 3001 | 4524 of 4524 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1982 | hold |
+| the bound at `fine_gain` 6 and 120 rounds | 2011 | 4586 of 4586 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1951 | hold |
+| the bound with `refine_below` 0.3 | 3001 | 4524 of 4524 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1982 | hold |
+| the bound with `refine_below` 0.3 | 2011 | 4586 of 4586 | 1 / 1 (to 1e-9) | 0 / 0 | 0 of 1951 | hold |
+| no cap (`refine_bound` 1) | 3001 | 4524 of 4524 | 1 / 1 (to 1e-9) | 0 / 20 | 0 of 1982 | hold |
+| no cap (`refine_bound` 1) | 2011 | 4586 of 4586 | 1 / 1 (to 1e-9) | 0 / 14 | 0 of 1951 | hold |
+| slack 0.3 without the cap (`refine_bound` 1) | 3001 | 4524 of 4524 | 0.700 / 1.297 | 0 / 42 | 623 of 1982 | hold |
+| slack 0.3 without the cap (`refine_bound` 1) | 2011 | 4586 of 4586 | 0.714 / 1.296 | 0 / 33 | 615 of 1951 | hold |
+| slack 0.05, template 0 | 3001 | 4524 of 4524 | 0.950 / 1.050 | 0 / 0 | 114 of 1982 | hold |
+| slack 0.05, template 0 | 2011 | 4586 of 4586 | 0.950 / 1.050 | 0 / 0 | 165 of 1951 | hold |
+| slack 1.0 | 3001 | 4524 of 4524 | 0.533 / 1.688 | 0 / 0 | 626 of 1982 | hold |
+| slack 1.0 | 2011 | 4586 of 4586 | 0.679 / 1.727 | 0 / 0 | 567 of 1951 | hold |
+| the bound with `refine_below` 1.0 | 3001 | 4524 of 4524 | 0.133 / 1.556 | 14 / 35 | 173 of 1982 | hold |
+| the bound with `refine_below` 1.0 | 2011 | 4586 of 4586 | 0.579 / 1.867 | 7 / 25 | 157 of 1951 | hold |
+| eye | variant | rounds | last round with a move | sites within 2.4 mm with another parent than after 40 rounds | held channels of the eye whose flow is another than after 40 rounds (by over 1 % / over 10 %) | rows of held channels with another lumen than after 40 rounds (over 1 %) | nearest row of 40 um (mm): 40 rounds -> these | rows across 1.2 mm | supplying vessels | thin rows more than 60 degrees off the radius |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3001 | B* | 40 | 39 | - | - | - | 1.157 | 37 | 23 | 0.45 |
+| 3001 | B* | 80 | 74 | 13 | 87 / 4 of 4524 | 17 of 352 | 1.157 -> 1.158 | 37 | 23 | 0.47 |
+| 3001 | B* | 120 | 113 | 18 | 106 / 8 of 4524 | 38 of 352 | 1.157 -> 1.158 | 36 | 23 | 0.47 |
+| 3001 | B- | 40 | 13 | - | - | - | 1.162 | 42 | 25 | 0.30 |
+| 3001 | B- | 120 | 13 | 0 | 0 / 0 of 4524 | 0 of 352 | 1.162 -> 1.162 | 42 | 25 | 0.30 |
+| 2011 | B* | 40 | 38 | - | - | - | 0.559 | 40 | 21 | 0.45 |
+| 2011 | B* | 80 | 48 | 3 | 0 / 0 of 4586 | 0 of 319 | 0.559 -> 0.559 | 40 | 21 | 0.45 |
+| 2011 | B* | 120 | 117 | 8 | 17 / 0 of 4586 | 3 of 319 | 0.559 -> 0.559 | 39 | 21 | 0.44 |
+| 2011 | B- | 40 | 30 | - | - | - | 0.564 | 41 | 22 | 0.26 |
+| 2011 | B- | 120 | 30 | 0 | 0 / 0 of 4586 | 0 of 319 | 0.564 -> 0.564 | 41 | 22 | 0.26 |
+| 2004 | B* | 40 | 40 | - | - | - | 0.791 | 46 | 28 | 0.43 |
+| 2004 | B* | 80 | 62 | 14 | 41 / 2 of 4643 | 8 of 353 | 0.791 -> 0.791 | 45 | 28 | 0.43 |
+| 2004 | B* | 120 | 110 | 23 | 61 / 4 of 4643 | 20 of 353 | 0.791 -> 0.791 | 45 | 28 | 0.43 |
+| 2004 | B- | 40 | 10 | - | - | - | 1.168 | 48 | 28 | 0.15 |
+| 2004 | B- | 120 | 72 | 2 | 0 / 0 of 4643 | 0 of 353 | 1.168 -> 1.168 | 48 | 28 | 0.15 |
+03:39:44 END rc=0 
+03:39:44 START nice -n 15 /opt/vev/bin/python -I code/videntity.py --two
+| eye | variant | leaves (state + node table) | equal | differ | hash seeds |
+|---|---|---|---|---|---|
+| 0 | B0 | 747 + 49 | 796 | 0 | 1 / 20261204 |
+| 0 | Bm | 747 + 49 | 796 | 0 | 1 / 20261204 |
+| 0 | Bs | 747 + 49 | 796 | 0 | 1 / 20261204 |
+| 0 | S | 661 + 49 | 710 | 0 | 1 / 20261204 |
+| 0 | S0 | 661 + 49 | 710 | 0 | 1 / 20261204 |
+| 0 | U | 575 + 49 | 624 | 0 | 1 / 20261204 |
+| 103 | B0 | 730 + 49 | 779 | 0 | 1 / 20261204 |
+| 103 | Bm | 730 + 49 | 779 | 0 | 1 / 20261204 |
+| 103 | Bs | 730 + 49 | 779 | 0 | 1 / 20261204 |
+| 104 | B0 | 765 + 49 | 814 | 0 | 1 / 20261204 |
+| 104 | Bm | 765 + 49 | 814 | 0 | 1 / 20261204 |
+| 104 | Bs | 765 + 49 | 814 | 0 | 1 / 20261204 |
+| 108 | B0 | 733 + 49 | 782 | 0 | 1 / 20261204 |
+| 108 | Bm | 733 + 49 | 782 | 0 | 1 / 20261204 |
+| 108 | Bs | 733 + 49 | 782 | 0 | 1 / 20261204 |
+| 2001 | B0 | 719 + 49 | 768 | 0 | 1 / 20261204 |
+| 2001 | Bm | 719 + 49 | 768 | 0 | 1 / 20261204 |
+| 2001 | Bs | 719 + 49 | 768 | 0 | 1 / 20261204 |
+| 2001 | S | 633 + 49 | 682 | 0 | 1 / 20261204 |
+| 2001 | S0 | 633 + 49 | 682 | 0 | 1 / 20261204 |
+| 2001 | U | 547 + 49 | 596 | 0 | 1 / 20261204 |
+| 2004 | B0 | 706 + 49 | 755 | 0 | 1 / 20261204 |
+| 2004 | Bm | 706 + 49 | 755 | 0 | 1 / 20261204 |
+| 2004 | Bs | 706 + 49 | 755 | 0 | 1 / 20261204 |
+| 2004 | S | 620 + 49 | 669 | 0 | 1 / 20261204 |
+| 2004 | S0 | 620 + 49 | 669 | 0 | 1 / 20261204 |
+| 2004 | U | 534 + 49 | 583 | 0 | 1 / 20261204 |
+| 2006 | B0 | 706 + 49 | 755 | 0 | 1 / 20261204 |
+| 2006 | Bm | 706 + 49 | 755 | 0 | 1 / 20261204 |
+| 2006 | Bs | 706 + 49 | 755 | 0 | 1 / 20261204 |
+| 2009 | B0 | 725 + 49 | 774 | 0 | 1 / 20261204 |
+| 2009 | Bm | 725 + 49 | 774 | 0 | 1 / 20261204 |
+| 2009 | Bs | 725 + 49 | 774 | 0 | 1 / 20261204 |
+| 2011 | B0 | 731 + 49 | 780 | 0 | 1 / 20261204 |
+| 2011 | Bm | 731 + 49 | 780 | 0 | 1 / 20261204 |
+| 2011 | Bs | 731 + 49 | 780 | 0 | 1 / 20261204 |
+| 2011 | S | 645 + 49 | 694 | 0 | 1 / 20261204 |
+| 2011 | S0 | 645 + 49 | 694 | 0 | 1 / 20261204 |
+| 2011 | U | 559 + 49 | 608 | 0 | 1 / 20261204 |
+| 3001 | B0 | 781 + 49 | 830 | 0 | 1 / 20261204 |
+| 3001 | Bm | 781 + 49 | 830 | 0 | 1 / 20261204 |
+| 3001 | Bs | 781 + 49 | 830 | 0 | 1 / 20261204 |
+| 3001 | S | 695 + 49 | 744 | 0 | 1 / 20261204 |
+| 3001 | S0 | 695 + 49 | 744 | 0 | 1 / 20261204 |
+| 3001 | U | 609 + 49 | 658 | 0 | 1 / 20261204 |
+| 3002 | B0 | 753 + 49 | 802 | 0 | 1 / 20261204 |
+| 3002 | Bm | 753 + 49 | 802 | 0 | 1 / 20261204 |
+| 3002 | Bs | 753 + 49 | 802 | 0 | 1 / 20261204 |
+| 3002 | S | 667 + 49 | 716 | 0 | 1 / 20261204 |
+| 3002 | S0 | 667 + 49 | 716 | 0 | 1 / 20261204 |
+| 3002 | U | 581 + 49 | 630 | 0 | 1 / 20261204 |
+| 3003 | B0 | 739 + 49 | 788 | 0 | 1 / 20261204 |
+| 3003 | Bm | 739 + 49 | 788 | 0 | 1 / 20261204 |
+| 3003 | Bs | 739 + 49 | 788 | 0 | 1 / 20261204 |
+| 3003 | S | 653 + 49 | 702 | 0 | 1 / 20261204 |
+| 3003 | S0 | 653 + 49 | 702 | 0 | 1 / 20261204 |
+| 3003 | U | 567 + 49 | 616 | 0 | 1 / 20261204 |
+| 3004 | B0 | 722 + 49 | 771 | 0 | 1 / 20261204 |
+| 3004 | Bm | 722 + 49 | 771 | 0 | 1 / 20261204 |
+| 3004 | Bs | 722 + 49 | 771 | 0 | 1 / 20261204 |
+| 3004 | S | 636 + 49 | 685 | 0 | 1 / 20261204 |
+| 3004 | S0 | 636 + 49 | 685 | 0 | 1 / 20261204 |
+| 3004 | U | 550 + 49 | 599 | 0 | 1 / 20261204 |
+| 3005 | B0 | 751 + 49 | 800 | 0 | 1 / 20261204 |
+| 3005 | Bm | 751 + 49 | 800 | 0 | 1 / 20261204 |
+| 3005 | Bs | 751 + 49 | 800 | 0 | 1 / 20261204 |
+| 3005 | S | 665 + 49 | 714 | 0 | 1 / 20261204 |
+| 3005 | S0 | 665 + 49 | 714 | 0 | 1 / 20261204 |
+| 3005 | U | 579 + 49 | 628 | 0 | 1 / 20261204 |
+| 3006 | B0 | 751 + 49 | 800 | 0 | 1 / 20261204 |
+| 3006 | Bm | 751 + 49 | 800 | 0 | 1 / 20261204 |
+| 3006 | Bs | 751 + 49 | 800 | 0 | 1 / 20261204 |
+| 3006 | S | 665 + 49 | 714 | 0 | 1 / 20261204 |
+| 3006 | S0 | 665 + 49 | 714 | 0 | 1 / 20261204 |
+| 3006 | U | 579 + 49 | 628 | 0 | 1 / 20261204 |
+| 7 | B0 | 753 + 49 | 802 | 0 | 1 / 20261204 |
+| 7 | Bm | 753 + 49 | 802 | 0 | 1 / 20261204 |
+| 7 | Bs | 753 + 49 | 802 | 0 | 1 / 20261204 |
+
+78 of 78 runs equal in every leaf.
+03:39:44 END rc=0 
+03:39:44 START nice -n 15 /opt/vev/bin/python -I code/vtheirdigest.py
+| eye | variant | leaves of the colleague's state + node table | equal in my run | differ | only in one |
+|---|---|---|---|---|---|
+| 0 | B0 | 792 | 792 | 0 | 0 |
+| 0 | Bm | 792 | 792 | 0 | 0 |
+| 0 | Bs | 792 | 792 | 0 | 0 |
+| 0 | S | 706 | 706 | 0 | 0 |
+| 0 | S0 | 706 | 706 | 0 | 0 |
+| 0 | U | 620 | 620 | 0 | 0 |
+| 103 | B0 | 775 | 775 | 0 | 0 |
+| 103 | Bm | 775 | 775 | 0 | 0 |
+| 103 | Bs | 775 | 775 | 0 | 0 |
+| 104 | B0 | 810 | 810 | 0 | 0 |
+| 104 | Bm | 810 | 810 | 0 | 0 |
+| 104 | Bs | 810 | 810 | 0 | 0 |
+| 108 | B0 | 778 | 778 | 0 | 0 |
+| 108 | Bm | 778 | 778 | 0 | 0 |
+| 108 | Bs | 778 | 778 | 0 | 0 |
+| 2001 | B0 | 764 | 764 | 0 | 0 |
+| 2001 | Bm | 764 | 764 | 0 | 0 |
+| 2001 | Bs | 764 | 764 | 0 | 0 |
+| 2001 | S | 678 | 678 | 0 | 0 |
+| 2001 | S0 | 678 | 678 | 0 | 0 |
+| 2001 | U | 592 | 592 | 0 | 0 |
+| 2004 | B0 | 751 | 751 | 0 | 0 |
+| 2004 | Bm | 751 | 751 | 0 | 0 |
+| 2004 | Bs | 751 | 751 | 0 | 0 |
+| 2004 | S | 665 | 665 | 0 | 0 |
+| 2004 | S0 | 665 | 665 | 0 | 0 |
+| 2004 | U | 579 | 579 | 0 | 0 |
+| 2006 | B0 | 751 | 751 | 0 | 0 |
+| 2006 | Bm | 751 | 751 | 0 | 0 |
+| 2006 | Bs | 751 | 751 | 0 | 0 |
+| 2009 | B0 | 770 | 770 | 0 | 0 |
+| 2009 | Bm | 770 | 770 | 0 | 0 |
+| 2009 | Bs | 770 | 770 | 0 | 0 |
+| 2011 | B0 | 776 | 776 | 0 | 0 |
+| 2011 | Bm | 776 | 776 | 0 | 0 |
+| 2011 | Bs | 776 | 776 | 0 | 0 |
+| 2011 | S | 690 | 690 | 0 | 0 |
+| 2011 | S0 | 690 | 690 | 0 | 0 |
+| 2011 | U | 604 | 604 | 0 | 0 |
+| 7 | B0 | 798 | 798 | 0 | 0 |
+| 7 | Bm | 798 | 798 | 0 | 0 |
+| 7 | Bs | 798 | 798 | 0 | 0 |
+
+42 of 42 eye-variants equal in every leaf.
+03:39:44 END rc=0 
+03:39:44 START nice -n 15 /opt/vev/bin/python -I code/videntity.py
+DIFFERS copy U -> copy with refine_bound 2 and refine_slack 0.3 but no stage, eye 3001 state/'params'/'refine_bound'
+DIFFERS copy U -> copy with refine_bound 2 and refine_slack 0.3 but no stage, eye 3001 state/'params'/'refine_slack'
+| reference run -> other run | leaves of the reference (state + node table) | equal | lists of keys that differ | other leaves that differ | leaves only in the reference | leaves only in the other |
+|---|---|---|---|---|---|---|
+| pinned U -> copy U, eye 3001 | 586 + 49 | 632 | 3 (state, /'params', /'mesh') | 0 | 0 | 23 |
+| pinned U -> copy U, eye 2004 | 511 + 49 | 557 | 3 (state, /'params', /'mesh') | 0 | 0 | 23 |
+| pinned U -> copy U, eye 103 | 535 + 49 | 581 | 3 (state, /'params', /'mesh') | 0 | 0 | 23 |
+| study's copy U -> copy U, eye 3001 | 607 + 49 | 655 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy U -> copy U, eye 2004 | 532 + 49 | 580 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy U -> copy U, eye 103 | 556 + 49 | 604 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy S -> copy S (bound off), eye 3001 | 693 + 49 | 741 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy S -> copy S (bound off), eye 2004 | 618 + 49 | 666 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy S -> copy S (bound off), eye 103 | 642 + 49 | 690 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy S0 -> copy S0 (bound off), eye 3001 | 693 + 49 | 741 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy S0 -> copy S0 (bound off), eye 2004 | 618 + 49 | 666 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy S0 -> copy S0 (bound off), eye 103 | 642 + 49 | 690 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy, stage without the hold -> copy, eye 3001 | 693 + 49 | 741 | 1 (/'params') | 0 | 0 | 2 |
+| study's copy, rules while the eye develops -> copy, eye 103 | 558 + 49 | 606 | 1 (/'params') | 0 | 0 | 2 |
+| copy U -> copy with refine_bound 2 and refine_slack 0.3 but no stage, eye 3001 | 609 + 49 | 656 | 0 () | 2 (state/'params'/'refine_bound', state/'params'/'refine_slack') | 0 | 0 |
+
+- leaves only in the other run, pinned U -> copy U: state/'mesh'/'foveal_log', state/'params'/'fine_during', state/'params'/'fine_gain', state/'params'/'fine_power', state/'params'/'fine_q', state/'params'/'fine_reach'/#len, state/'params'/'fine_reach'[0], state/'params'/'fine_reach'[1], state/'params'/'refine_below', state/'params'/'refine_bound', state/'params'/'refine_carry'/#len, state/'params'/'refine_carry'[0], state/'params'/'refine_carry'[1], state/'params'/'refine_carry'[2], state/'params'/'refine_hold', state/'params'/'refine_rounds', state/'params'/'refine_slack', state/'params'/'refine_template', state/'params'/'refine_touch', state/'params'/'template_q', state/'params'/'template_thin', state/'study', state/'study_closing'
+- leaves only in the other run, study's copy U -> copy U: state/'params'/'refine_bound', state/'params'/'refine_slack'
+- leaves only in the other run, study's copy S -> copy S (bound off): state/'params'/'refine_bound', state/'params'/'refine_slack'
+- leaves only in the other run, study's copy S0 -> copy S0 (bound off): state/'params'/'refine_bound', state/'params'/'refine_slack'
+- leaves only in the other run, study's copy: state/'params'/'refine_bound', state/'params'/'refine_slack'
+03:39:44 END rc=0 
+03:39:44 START nice -n 15 /opt/vev/bin/python -I code/vtables.py
+| quantity (mine) | eye-variants compared | the same | largest difference | where | mine | the colleague's |
+|---|---|---|---|---|---|---|
+| tail/nearest_ge40_mm | 60 | 60 | 0 |  |  |  |
+| tail/nearest_ge60_mm | 60 | 60 | 0 |  |  |  |
+| tail/widest_within_0.8_um | 60 | 60 | 0 |  |  |  |
+| card/fovea_to_vessel_gt40um_dfd | 60 | 60 | 0 |  |  |  |
+| card/fovea_to_vessel_gt40um_dfd_tolerances | 60 | 60 | 0 |  |  |  |
+| card/fovea_to_vessel_gt60um_dfd | 60 | 60 | 0 |  |  |  |
+| held/within_2.4/channels | 50 | 50 | 0 |  |  |  |
+| held/within_2.4/same_parent | 50 | 50 | 0 |  |  |  |
+| held/within_2.4/within_1pct | 50 | 50 | 0 |  |  |  |
+| held/within_2.4/within_10pct | 50 | 50 | 0 |  |  |  |
+| held/within_2.4/below_photo | 50 | 50 | 0 |  |  |  |
+| held/within_2.4/below_row | 50 | 50 | 0 |  |  |  |
+| held/within_2.4/new_photo | 50 | 50 | 0 |  |  |  |
+| held/whole_eye/channels | 50 | 50 | 0 |  |  |  |
+| held/whole_eye/same_parent | 50 | 50 | 0 |  |  |  |
+| held/whole_eye/flow_bit | 50 | 50 | 0 |  |  |  |
+| held/whole_eye/new_photo | 50 | 50 | 0 |  |  |  |
+| held/held_largest_relative_change | 50 | 50 | 0 |  |  |  |
+| thin_directions/within_30 | 60 | 60 | 0 |  |  |  |
+| thin_directions/beyond_60 | 60 | 60 | 0 |  |  |  |
+| density/mm_per_mm2_0.8_to_1.5 | 60 | 60 | 0.047 | 0 U | 8.36923 | 8.32226 |
+| density/mm_per_mm2_1.5_to_2.0 | 60 | 58 | 0.0541 | 7 S0 | 5.87426 | 5.82012 |
+| density/bare_150um_0.8_to_1.5 | 60 | 60 | 0.00212 | 103 S | 0.0738236 | 0.0716999 |
+| density/bare_150um_1.5_to_2.0 | 60 | 60 | 0.00203 | 2011 S0 | 0.0447916 | 0.0427636 |
+| built_for/supplying | 60 | 60 | 0 |  |  |  |
+| built_for/side_branches_per_mm | 60 | 60 | 0 |  |  |  |
+| built_for/rows_on_0.8 | 60 | 60 | 0 |  |  |  |
+| built_for/rows_on_1.0 | 60 | 60 | 0 |  |  |  |
+| built_for/rows_on_1.2 | 60 | 60 | 0 |  |  |  |
+| built_for/rows_on_1.2_ge15 | 60 | 60 | 0 |  |  |  |
+| built_for/straight_radial_on_1.2 | 60 | 60 | 0 |  |  |  |
+| invariants/rows_wider_than_parent | 60 | 60 | 0 |  |  |  |
+| invariants/site_rows_with_other_flow_than_state | 60 | 60 | 0 |  |  |  |
+| invariants/shared_edges_mine | 60 | 60 | 0 |  |  |  |
+| nodes | 60 | 60 | 0 |  |  |  |
+
+tables written: 6 fresh, 10 judging eyes
+03:39:44 END rc=0 
+03:39:44 QUEUE DONE

@@ -1,0 +1,40 @@
+ok   tail: nearest row of 40 um and more: got 0.7071067811865476, want 0.7071067811865476
+ok   tail: nearest row of 50 um and more: got 1.0, want 1.0
+ok   tail: nearest row of 60 um and more: got 1.2, want 1.2
+ok   tail: widest row within 0.6 mm: got 20.0, want 20.0
+ok   tail: widest row within 0.8 mm: got 45.0, want 45.0
+ok   tail: a row of 40 um within 0.85 mm: got True, want True
+ok   tail: a row of 40 um within 0.6 mm: got False, want False
+ok   tail: no row of 40 um at all: got None, want None
+ok   tail: then none within 0.85 mm: got False, want False
+ok   held: channels of 0.485 mm2 within 2.4 mm in the unchanged eye: got 3, want 3
+ok   held: same parent: got 2, want 2
+ok   held: flow within 1 %: got 1, want 1
+ok   held: flow within 10 %: got 2, want 2
+ok   held: below 0.485: got 1, want 1
+ok   held: below 0.07 (no row): got 1, want 1
+ok   held: new vessels of a photograph: got 1, want 1
+ok   held: beyond 4 mm nothing: got 0, want 0
+ok   held: 2.4 to 4 mm, both keep parent and flow: got 1, want 1
+ok   moves: rows of sites in both: got 3, want 3
+ok   moves: 2.4 to 4 mm, moved over 1 um: got 1, want 1
+ok   moves: 2.4 to 4 mm, moved over 10 um: got 0, want 0
+ok   moves: beyond 4 mm, moved over 10 um: got 1, want 1
+ok   moves: beyond 4 mm, largest move (um): got 20.0, want 20.0
+ok   moves: beyond 4 mm, lumen off by over 1e-9: got 1, want 1
+ok   moves: beyond 4 mm, lumen off by over 1 %: got 0, want 0
+ok   moves: rows only in the unchanged table, within 1.5 mm: got 1, want 1
+ok   moves: rows only in the variant, 2.4 to 4 mm: got 1, want 1
+ok   labels: crossings at the 15 um cut: got 1, want 1
+ok   labels: kept length at the 15 um cut (mm/mm2): got 0.4444444444444444, want 0.4444444444444444
+ok   labels: crossings at the 20 um cut: got 0, want 0
+ok   tail against the check's wide_near_fovea.json, 16 eye-variants: largest difference: got 0.0, want 0.0
+ok   card against the check's card_14.json, 16 eye-variants: largest difference: got 0.0, want 0.0
+ok   held against the study, within 1.5 mm: channels: got 212, want 212
+ok   held against the study, within 1.5 mm: same parent: got 212, want 212
+ok   held against the study, within 1.5 mm: still 0.485 mm2: got 0.788, want 0.788
+ok   held against the study, within 1.5 mm: new: got 61, want 61
+ok   held against the study, 1.5 to 2.4 mm: channels: got 491, want 491
+ok   held against the study, 1.5 to 2.4 mm: still 0.485 mm2: got 0.721, want 0.721
+ok   held against the study, 1.5 to 2.4 mm: new: got 49, want 49
+all tests passed

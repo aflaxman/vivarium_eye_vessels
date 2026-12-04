@@ -1,0 +1,11 @@
+08:01:29 nfl1 6802_disc45 exit 0 load 5.15 "seconds_make": 17.07, "seconds_process": 17.72 "peak_memory_mb": 522.7
+6802_disc45 {'on the head, 0.55 to 1.0 disc radii': (9.0, 28.0), '0 to 0.25 mm beyond the margin': (20.0, 27.9), '0.25 to 0.75 mm beyond': (21.5, 27.1), '0.75 to 1.25 mm beyond': (21.4, 25.0)} spacing [48.9, 52.6, 56.4, 58.5] removal share on head 0.6363983013564524 bare tips head/saved [43, 128]
+08:01:30 exit 0 first_6802_disc45.json load 5.06
+first_6802_disc45 | blind ends 0 | islands 0 | tips with nothing 43 | on no way 14 mm 1.573 by bed {'nerve fibre layer': 1.221, 'connecting': 0.352} | one-sided parts 1 | nfl lumens through {} | 7.9 s
+08:01:39 exit 0 first_6802_disc45.json load 4.98
+08:01:56 nfl1 6803_disc45 exit 0 load 4.89 "seconds_make": 15.93, "seconds_process": 16.71 "peak_memory_mb": 546.1
+6803_disc45 {'on the head, 0.55 to 1.0 disc radii': (14.3, 27.8), '0 to 0.25 mm beyond the margin': (23.0, 27.7), '0.25 to 0.75 mm beyond': (23.9, 27.3), '0.75 to 1.25 mm beyond': (24.7, 25.9)} spacing [50.6, 50.9, 48.7, 47.2] removal share on head 0.46069930741275833 bare tips head/saved [29, 108]
+08:01:57 exit 0 first_6803_disc45.json load 4.89
+first_6803_disc45 | blind ends 0 | islands 0 | tips with nothing 29 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {'nfl x nfl': 1} | 4.7 s
+08:02:03 exit 0 first_6803_disc45.json load 4.81
+08:02:03 Q13 done

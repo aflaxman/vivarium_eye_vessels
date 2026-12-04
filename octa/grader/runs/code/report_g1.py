@@ -51,11 +51,10 @@ KIND_OF = {"giarratano": "all (Giarratano)", "rose1_svc": "thick and thin (ROSE-
 BAR = {"nullcurves": "NULL SET (random curves, no anatomy)", "kreitner": "earlier simulator (Kreitner et al. 2024)", "kreitnerstroke": "earlier simulator's pictures with stroke labels"}
 # what stands in each test's table, in this order; "old" = the same pictures with the label they had before
 TABLE = {
-    "giarratano": [("r2_units_all_svc", "old label, units"), ("g1_units_svc", "NEW rule, units"), ("g1s_units_svc", "stricter variant, units"), ("g1l_units_svc", "looser variant, units"),
+    "giarratano": [("r2_units_all_svc", "old label, units"), ("g1_units_svc", "NEW rule, units"), ("g1s_units_svc", "stricter variant, units"),
                    ("r2_sprouts_all_svc", "old label, sprouts"), ("g1_sprouts_svc", "NEW rule, sprouts")],
     "rose1_svc": [("r2_units_all_svc", "old label, units"), ("g1_units_svc", "NEW rule, units"), ("g1s_units_svc", "stricter variant, units"), ("g1w_units_svc", "wandering lines, units"),
-                  ("g1l_units_svc", "looser variant, units"), ("r2_sprouts_all_svc", "old label, sprouts"), ("g1_sprouts_svc", "NEW rule, sprouts"),
-                  ("g1s_sprouts_svc", "stricter variant, sprouts")],
+                  ("g1l_units_svc", "looser variant, units"), ("r2_sprouts_all_svc", "old label, sprouts"), ("g1_sprouts_svc", "NEW rule, sprouts")],
     "rose1_dvc": [("r2_units_loss_dvc", "old label on OTHER pictures (form 'loss'), units"), ("g1old_units_dvc", "old label, same pictures, units"), ("g1_units_dvc", "NEW rule, units"),
                   ("g1s_units_dvc", "stricter variant (ring 20 px), units"), ("g1l_units_dvc", "looser variant (ring 30 px), units"),
                   ("r2_sprouts_loss_dvc", "old label on OTHER pictures (form 'loss'), sprouts"), ("g1old_sprouts_dvc", "old label, same pictures, sprouts"),
@@ -67,9 +66,9 @@ TABLE = {
 }
 # new set -> the set with the same pictures and the label before
 OLD_OF = {
-    "giarratano": {"g1_units_svc": "r2_units_all_svc", "g1_sprouts_svc": "r2_sprouts_all_svc", "g1s_units_svc": "r2_units_all_svc", "g1l_units_svc": "r2_units_all_svc"},
+    "giarratano": {"g1_units_svc": "r2_units_all_svc", "g1_sprouts_svc": "r2_sprouts_all_svc", "g1s_units_svc": "r2_units_all_svc"},
     "rose1_svc": {"g1_units_svc": "r2_units_all_svc", "g1_sprouts_svc": "r2_sprouts_all_svc", "g1s_units_svc": "r2_units_all_svc", "g1w_units_svc": "r2_units_all_svc",
-                  "g1l_units_svc": "r2_units_all_svc", "g1s_sprouts_svc": "r2_sprouts_all_svc"},
+                  "g1l_units_svc": "r2_units_all_svc"},
     "rose1_dvc": {"g1_units_dvc": "g1old_units_dvc", "g1_sprouts_dvc": "g1old_sprouts_dvc", "g1s_units_dvc": "g1old_units_dvc", "g1l_units_dvc": "g1old_units_dvc"},
     "octa500_3m": {"g1_units_inner": "r2_units_all_inner", "g1_sprouts_inner": "r2_sprouts_all_inner", "g1lumen_units_inner": "r2_units_all_inner",
                    "g1lumen_sprouts_inner": "r2_sprouts_all_inner"},
@@ -83,10 +82,8 @@ MORE_PAIRS = {
                    ("g1_units_inner", "g1_sprouts_inner", "units minus sprouts, large2 read from the picture"),
                    ("g1lumen_units_inner", "g1lumen_sprouts_inner", "units minus sprouts, large2 by lumen")],
     "rose1_svc": [("g1s_units_svc", "g1_units_svc", "stricter minus fitted (units)"), ("g1w_units_svc", "g1_units_svc", "wandering minus exact lines (units)"),
-                  ("g1l_units_svc", "g1_units_svc", "looser minus fitted (units)"), ("g1s_sprouts_svc", "g1_sprouts_svc", "stricter minus fitted (sprouts)"),
-                  ("g1_units_svc", "g1_sprouts_svc", "units minus sprouts, new label")],
-    "giarratano": [("g1s_units_svc", "g1_units_svc", "stricter minus fitted (units)"), ("g1l_units_svc", "g1_units_svc", "looser minus fitted (units)"),
-                   ("g1_units_svc", "g1_sprouts_svc", "units minus sprouts, new label")],
+                  ("g1l_units_svc", "g1_units_svc", "looser minus fitted (units)"), ("g1_units_svc", "g1_sprouts_svc", "units minus sprouts, new label")],
+    "giarratano": [("g1s_units_svc", "g1_units_svc", "stricter minus fitted (units)"), ("g1_units_svc", "g1_sprouts_svc", "units minus sprouts, new label")],
     "rose1_dvc": [("g1s_units_dvc", "g1_units_dvc", "stricter minus fitted (units)"), ("g1l_units_dvc", "g1_units_dvc", "looser minus fitted (units)"),
                   ("g1_units_dvc", "g1_sprouts_dvc", "units minus sprouts, new label"),
                   ("g1old_units_dvc", "r2_units_loss_dvc", "form 'all' minus form 'loss' of the pictures, old label (units)"),
@@ -173,7 +170,7 @@ def deep_pair(a: dict | None, b: dict | None) -> dict | None:
     if not a or not b:
         return None
     out: dict = {"a": a["tag"], "b": b["tag"], "seeds_a": a["seeds"], "seeds_b": b["seeds"]}
-    for key in ("own", "own_validation_part", "graders", "graders_validation_part", "best"):
+    for key in ("own", "own_validation_part", "graders", "graders_validation_part", "best", "cl_recall_own", "cl_precision_own", "zone_cl_f1_own"):
         if key not in a or key not in b:
             out[key] = None
             continue
@@ -245,8 +242,11 @@ def queue_state() -> dict:
             "failed": [x["id"] for x in trains if x["exit"] != 0 or not x.get("record_written")],
             "gave_way": sum(1 for x in lines if x.get("kind") == "gave_way"),
             "beside_another_pytorch_process": [x["id"] for x in trains if x.get("other_pytorch_processes_seen_beside_it")],
-            "wall_min": round(sum(x["wall_s"] for x in trains) / 60.0, 1), "cpu_min": round(sum(x["cpu_user_s"] + x["cpu_sys_s"] for x in trains) / 60.0, 1),
-            "largest_process_mb": max([x["peak_rss_mb"] for x in lines], default=None)}
+            # one line was written by hand without the system's times (log.md, 23:13): the record's training time stands in for it
+            "wall_min": round(sum((x["wall_s"] or x.get("train_time_s_of_the_record", 0.0) + x.get("eval_time_s_of_the_record", 0.0)) for x in trains) / 60.0, 1),
+            "cpu_min": round(sum((x["cpu_user_s"] or 0.0) + (x["cpu_sys_s"] or 0.0) for x in trains) / 60.0, 1),
+            "lines_written_by_hand": [x["id"] for x in trains if x.get("note")],
+            "largest_process_mb": max([x["peak_rss_mb"] for x in lines if x.get("peak_rss_mb") is not None], default=None)}
 
 
 def build() -> dict:
@@ -259,13 +259,14 @@ def build() -> dict:
         row_of = (lambda t: deep_row(nets, t)) if deep else (lambda t, test=test: mask_row(nets, t, test))
         flt = treport.filter_rows(test)
         t: dict = {"words": TEST_WORDS[test], "label_kind": KIND_OF[test], "primary": "cl_f1" if deep else "dice",
-                   "filter": None if flt is None else {k: flt[k] for k in ("method", "whole", "validation_part", "training_part", "marks_real")},
+                   "filter": None if flt is None else {k: flt[k] for k in ("method", "whole", "validation_part", "training_part", "marks_real", "cl_recall", "cl_precision", "extra")},
                    "bar": {b: row_of(b) for b in BAR if of(nets, b, test)}, "sets": {}, "order": [], "words_of_set": {}}
         for tag, words in TABLE[test]:
             t["order"].append(tag)
             t["words_of_set"][tag] = words
             t["sets"][tag] = row_of(tag)
         pair_of = (lambda a, b: deep_pair(t["sets"].get(a) or row_of(a), t["sets"].get(b) or row_of(b))) if deep else (lambda a, b, test=test: mask_pair(nets, a, b, test))
+        t["old_of"] = dict(OLD_OF[test])
         t["new_minus_old"] = {}
         for new, old in OLD_OF[test].items():
             p = pair_of(new, old)
@@ -324,35 +325,41 @@ def tables(doc: dict) -> str:
         L.append(f"### {t['words']}")
         L.append("")
         flt = t["filter"]
+        extra_head = " cl-rec at 3 px / cl-prec at 3 px / cl-F1 in the labelled zone / share of its marks in that zone (the zone is 0.12 of a picture), at its threshold |" if deep else ""
         L.append(f"| trained on | seeds | {score} at its own threshold (threshold) | at the graders' marked fraction | on the validation part alone: own threshold / graders' fraction | "
                  f"marks on the real pictures (graders: {f3(next((r['graders_mark'] for r in list(t['sets'].values()) + list(t['bar'].values()) if r), None))}) | "
-                 f"marks on its own 9 validation pictures (its label there) |")
-        L.append("|---|---|---|---|---|---|---|")
+                 f"marks on its own 9 validation pictures (its label there) |{extra_head}")
+        L.append("|---|---|---|---|---|---|---|" + ("---|" if deep else ""))
         if flt:
-            L.append(f"| best filter ({flt['method']}), as it stands | - | {f3(flt['whole'])} (optimistic: searched on training pictures) | marks {f3(flt['marks_real'])} as it stands | {f3(flt['validation_part'])} | {f3(flt['marks_real'])} | - |")
+            fx = flt.get("extra") or {}
+            extra = f" {f3(flt.get('cl_recall'))} / {f3(flt.get('cl_precision'))} / {f3(fx.get('zone_cl_f1'))} / {f3(fx.get('share_of_marks_in_zone'))} |" if deep else ""
+            L.append(f"| best filter ({flt['method']}), as it stands | - | {f3(flt['whole'])} (optimistic: searched on training pictures) | marks {f3(flt['marks_real'])} as it stands | {f3(flt['validation_part'])} | {f3(flt['marks_real'])} | - |{extra}")
         rows = [(b, BAR[b], t["bar"].get(b)) for b in BAR] + [(tag, f"`{tag}`: {t['words_of_set'][tag]}", t["sets"][tag]) for tag in t["order"]]
         for tag, words, r in rows:
             if r is None:
                 if tag not in BAR:
-                    L.append(f"| {words} | not run yet | | | | | |")
+                    L.append(f"| {words} | not run yet | | | | | |" + (" |" if deep else ""))
                 continue
             warn = "; ".join(r.get("warnings") or [])
             thr = " / ".join(f"{x:g}" + (" END OF GRID" if e else "") for x, e in zip(r["thresholds"], r["threshold_at_an_end_of_the_grid"]))
             own_pic = f"{per_seed(r.get('marks_own_pictures'))} ({f3(m(r.get('label_on_own_pictures')))})" if r.get("marks_own_pictures") else "not read again yet"
+            extra = (f" {per_seed(r['cl_recall_own'])} / {per_seed(r['cl_precision_own'])} / {per_seed(r['zone_cl_f1_own'])} / {per_seed(r['share_of_marks_in_zone'])} |" if deep else "")
             L.append(f"| {words}{' (' + warn + ')' if warn else ''} | {', '.join(str(s) for s in r['seeds'])} | {per_seed(r['own'])} ({thr}) | "
                      f"{per_seed(r.get('graders')) if r.get('graders') else 'not read again yet'} | {per_seed(r['own_validation_part'])} / {per_seed(r.get('graders_validation_part'))} | "
-                     f"{per_seed(r['marks_real'])} | {own_pic} |")
+                     f"{per_seed(r['marks_real'])} | {own_pic} |{extra}")
         L.append("")
         L.append(f"New label minus the label before, on the same pictures (points of {score}; mean over every pairing of trainings, in brackets the smallest and the largest pairing):")
         L.append("")
         if deep:
-            L.append("| new set | minus | at their own thresholds | at the graders' fraction | validation part: own / graders' fraction | at the best threshold tried | two trainings of one set apart (own / graders') | carried |")
-            L.append("|---|---|---|---|---|---|---|---|")
+            L.append("| new set | minus | at their own thresholds | at the graders' fraction | validation part: own / graders' fraction | at the best threshold tried | "
+                     "cl-rec at 3 px / cl-prec at 3 px / cl-F1 in the labelled zone, at their own thresholds | two trainings of one set apart (own / graders') | carried |")
+            L.append("|---|---|---|---|---|---|---|---|---|")
             for new, p in t["new_minus_old"].items():
                 if p is None:
-                    L.append(f"| `{new}` | `{OLD_OF[test][new]}` | not run yet | | | | | |")
+                    L.append(f"| `{new}` | `{OLD_OF[test][new]}` | not run yet | | | | | | |")
                     continue
                 L.append(f"| `{new}` | `{p['b']}` | {rng(p['own'])} | {rng(p['graders'])} | {rng(p['own_validation_part'])} / {rng(p['graders_validation_part'])} | {rng(p['best'])} | "
+                         f"{rng(p.get('cl_recall_own'))} / {rng(p.get('cl_precision_own'))} / {rng(p.get('zone_cl_f1_own'))} | "
                          f"{sp(p.get('spread_own'))} / {sp(p.get('spread_graders'))} | {p['carried']} |")
         else:
             L.append("| new set | minus | at their own thresholds | at equal marked fraction | at the graders' fraction | validation part: own / graders' fraction | two trainings of one set apart (own / graders') | carried |")

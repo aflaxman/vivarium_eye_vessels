@@ -1,0 +1,8 @@
+10301 {'found': np.float64(0.574), 'right': np.float64(0.821), 'dice': 0.675, 'fraction': 0.058, 'graders_fraction': 0.083} without the border: dice 0.67 skeleton 2.25 / 2.89 stroke 2.6 / 2.9 3.1 s
+10329 {'found': np.float64(0.615), 'right': np.float64(0.658), 'dice': 0.636, 'fraction': 0.047, 'graders_fraction': 0.051} without the border: dice 0.636 skeleton 1.96 / 2.01 stroke 2.45 / 2.56 3.4 s
+10357 {'found': np.float64(0.614), 'right': np.float64(0.764), 'dice': 0.681, 'fraction': 0.056, 'graders_fraction': 0.07} without the border: dice 0.677 skeleton 2.25 / 2.62 stroke 2.51 / 2.69 4.0 s
+10385 {'found': np.float64(0.621), 'right': np.float64(0.769), 'dice': 0.687, 'fraction': 0.058, 'graders_fraction': 0.072} without the border: dice 0.684 skeleton 2.16 / 2.43 stroke 2.74 / 3.01 3.1 s
+10413 {'found': np.float64(0.575), 'right': np.float64(0.743), 'dice': 0.648, 'fraction': 0.049, 'graders_fraction': 0.064} without the border: dice 0.632 skeleton 2.1 / 2.46 stroke 2.39 / 2.63 3.2 s
+mean {'found': 0.5997420913639873, 'right': 0.75101632953683, 'dice': 0.6654934225283424, 'fraction': 0.05375476108033241, 'graders_fraction': 0.06779561980609419} 
+ without border {'found': 0.5863432395943938, 'right': 0.758388554947298, 'dice': 0.6595525718898658, 'fraction': 0.052032115650969525, 'graders_fraction': 0.06779561980609419} 
+ rule {'fraction': 0.05375476108033241, 'skeleton_mm_per_mm2': 2.1458333333333335, 'stroke_px': 2.5356558114015946} graders {'fraction': 0.06779561980609419, 'skeleton_mm_per_mm2': 2.480701754385965, 'stroke_px': 2.7585418793267378}

@@ -1,0 +1,398 @@
+{
+ "U/g1lumen_units_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/g1lumen_units_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.08823147506925208
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "U/g1_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/g1_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.4707409972299169
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.24013157894736842
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.3785708102493075
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "U/g1s_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/g1s_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.43777051592797783
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.18234937673130194
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.2616971087257618
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "U/g1_units_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/U/g1_units_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.04147550207756233
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "S/g1lumen_units_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/S/g1lumen_units_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.0787525969529086
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "S/g1_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/S/g1_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.455602925900277
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.23260041551246538
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.39243204639889195
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "S/g1s_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/S/g1s_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.42256752077562326
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.17008959487534625
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.25020559210526316
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "S/g1_units_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/S/g1_units_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.040923649584487534
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ },
+ "Bs/g1lumen_units_inner": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/Bs/g1lumen_units_inner",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "inner_retina",
+  "policies": [
+   "large"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": "skipped: no label of policy thin",
+   "octa500_3m": {
+    "policy": "large",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.08552631578947369
+   }
+  },
+  "passes": true,
+  "meant_for": [
+   "octa500_3m"
+  ]
+ },
+ "Bs/g1_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/Bs/g1_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.46490867382271467
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.24133266966759004
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.39318949099722994
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "Bs/g1s_units_svc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/Bs/g1s_units_svc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "svc",
+  "policies": [
+   "all",
+   "thick_thin",
+   "thin",
+   "thick"
+  ],
+  "tests": {
+   "giarratano": {
+    "policy": "all",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.43306353878116344
+   },
+   "rose1_svc": {
+    "policy": "thick_thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.17997965720221606
+   },
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [
+     "slab of the set is svc, of the test set dvc"
+    ],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.25307306094182824
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "giarratano",
+   "rose1_svc"
+  ]
+ },
+ "Bs/g1_units_dvc": {
+  "folder": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/sets/Bs/g1_units_dvc",
+  "images": 96,
+  "pixel_size_um": 9.868421052631579,
+  "device": "optovue_rtvue_xr",
+  "slab": "dvc",
+  "policies": [
+   "thin"
+  ],
+  "tests": {
+   "giarratano": "skipped: no label of policy all",
+   "rose1_svc": "skipped: no label of policy thick_thin",
+   "rose1_dvc": {
+    "policy": "thin",
+    "warnings": [],
+    "first_validation_sample": "e6523_a0",
+    "target_fraction": 0.04189750692520776
+   },
+   "octa500_3m": "skipped: no label of policy large"
+  },
+  "passes": true,
+  "meant_for": [
+   "rose1_dvc"
+  ]
+ }
+}

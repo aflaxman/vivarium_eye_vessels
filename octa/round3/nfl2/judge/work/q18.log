@@ -1,0 +1,4 @@
+07:57:48 probe_text3 6001_disc45 exit 0 load 5.12 "seconds_make": 24.3, "seconds_process": 24.91 "peak_memory_mb": 686.4
+07:58:09 probe_text3 6002_disc45 exit 0 load 5.43 "seconds_make": 19.99, "seconds_process": 20.65 "peak_memory_mb": 665.6
+07:58:39 probe_text3 6005_fovea6 exit 0 load 5.15 "seconds_make": 28.59, "seconds_process": 29.11 "peak_memory_mb": 702.8
+07:58:39 Q18 done

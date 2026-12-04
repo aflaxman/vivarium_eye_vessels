@@ -1,0 +1,24 @@
+2026-12-04 18:40:57 queue started (pid 4302): 179 jobs, 0 have a record, 179 to run in this call; load average 2.83; addendum SHA-256 0c179ff333b52a3e059f7c7611a88f6d58252c3776559f4eff3515782a502a18
+2026-12-04 18:40:57 made-up: ['guards', 'plan', 'queue']
+2026-12-04 18:40:57 the weight of the queue's scheduling group is left as it is: /autogroup-11327 nice 0; the queue does not lead a session of its own (start it with setsid, so that it outlives the shell that starts it)
+2026-12-04 18:40:57 block  'G0: the gate': 6 jobs without a record planned at 11.2 min; 0.0 min of jobs so far; budget 360 min
+2026-12-04 18:40:57 start  planted_tests_with_pytorch; load average 2.83; time limit 900 s
+2026-12-04 18:40:57 done   planted_tests_with_pytorch: wall 122 s (planned 122), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__scratch; load average 2.83; time limit 600 s
+2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__scratch: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  fast__octa500_3m__unet__k5__d0__scratch_as_file; load average 2.83; time limit 600 s
+2026-12-04 18:40:57 done   fast__octa500_3m__unet__k5__d0__scratch_as_file: wall 46 s (planned 46), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  precheck__U__octa500_3m__unet__s0; load average 2.83; time limit 1800 s
+2026-12-04 18:40:57 done   precheck__U__octa500_3m__unet__s0: wall 240 s (planned 240), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__scratch; load average 2.83; time limit 600 s
+2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__scratch: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  fast__octa500_3m__unet_w32__k5__d0__scratch_b; load average 2.83; time limit 600 s
+2026-12-04 18:40:57 done   fast__octa500_3m__unet_w32__k5__d0__scratch_b: wall 108 s (planned 108), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  the_gate_holds; load average 2.83; time limit 600 s
+2026-12-04 18:40:57 done   the_gate_holds: wall 0 s (planned 0), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 block  'P1: the pre-trainings': 10 jobs without a record planned at 92.0 min; 11.2 min of jobs so far; budget 360 min
+2026-12-04 18:40:57 start  pre__U__octa500_3m__unet_w32__s0; load average 2.83; time limit 1800 s
+2026-12-04 18:40:57 done   pre__U__octa500_3m__unet_w32__s0: wall 630 s (planned 630), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 0, records written
+2026-12-04 18:40:57 start  the_first_wide_pretraining_trains; load average 2.83; time limit 600 s
+2026-12-04 18:40:57 FAILED the_first_wide_pretraining_trains: wall 0 s (planned 0), cpu 0 s, peak 0 MB, peak load seen 0.00, exit 1, RECORD OR RESULT MISSING
+2026-12-04 18:40:57 queue ended (THE GATE DOES NOT HOLD (the_first_wide_pretraining_trains: a stop rule of the addendum, section 4; see logs/jobs/the_first_wide_pretraining_trains.log and tests_out/results.json): nothing more is run, and the coordinator is told): 9 jobs run in this call in 0.0 min, 1 failed ['the_first_wide_pretraining_trains'], 171 jobs of the plan without a record; waited 0.0 min for the machine in all; 21.7 min of jobs in all calls

@@ -1,0 +1,157 @@
+
+## 10. Open risks, and questions for the owner
+
+### Risks
+
+1. **Flow is owed.** The pattern gives every vessel a way and leaves the flow as uneven as
+   every design before it: the spread of speed is 1.41 / 1.10 / 1.04 where at most 0.90 /
+   0.90 / 0.95 is asked and 0.50 is measured in man; 10 to 13 % of the length of a bed is
+   nearly at rest; the solve needs 21 mmHg more at the arterial roots than the tree has
+   (5.4). The spread stays when every lumen is made equal, so it is the pattern's and the
+   places'. No repair is specified. An instrument model that dims slow capillaries will dim
+   a tenth of each bed.
+2. **The reach of growth is measured, not proven.** 0.87 mm of the 1.0 mm that is built, on
+   at most twenty eyes, all at the fovea; the bound by rule is 2.8 mm (6.2). Test 51 fails
+   when an eye of the test exceeds the halo; an eye that is not in the test can still do it,
+   and then two fields of that eye differ near their edges without a word.
+3. **The seed rule has no bound where a bed thins out** (computed from the rule, not built:
+   6.2). In the temporal field a candidate of the intermediate bed decides on seeds 0.5 mm
+   from it, farther out more than the halo. Test 51 on the temporal fixture shows whether it
+   matters; a limit on the gap would be a change of the pattern.
+4. **The port can be held against the prototype only while the reference files exist.**
+   They lie in a working directory that a restart clears (8.1). And the reference test feeds
+   the prototype's numbers in for traits, pathways, crossings, courses, waviness and the
+   nerve fibre bed: the package's own draws for these are new, are held by a pinned eye
+   (test 58) and by nothing measured until work package I has run.
+5. **Fields off the fovea have never been built with this pattern**: the disc, the temporal
+   field, a field of 12 mm, the thin end of the intermediate bed. The rules for them exist
+   (the bed ends at the nerve head; a pathway there has the superficial kind only; no seed
+   below 3 mm/mm2) and nobody has seen what they give. The builders' record has 23 bare
+   terminals in the one built box that reaches the nerve head (5.2). Test 60 builds two such
+   fields; work package I measures them.
+6. **A seventh of the intermediate bed lies above a slab border.** Its upper level is above
+   `z_ipl_inl` - 9 um, where one preset ends its superficial slab: 15 % of the length of the
+   bed (9 to 21 % by eye) goes into that preset's superficial picture, ten times what the
+   design before had (K1). The levels are a choice inside the thickness that the layer model
+   gives the bed (3.2, step 8); which slab the bed belongs to is question 4.
+7. **A drawn vessel inside the declared outline.** The pattern lays the ring on the layer
+   model's line and has no rule for a drawn vessel that lies inside it. That occurred in one
+   eye of 24 in the rig of version 2 (0.14 mm of vessel, up to 29 um inside) and in none of
+   sixteen eyes of the pattern; version 2's answer (an outline that vessels move) is not
+   carried. Target D3 counts it; if it occurs the label of the zone holds a vessel.
+8. **Lumens through each other.** Near the fovea, where the superficial and the intermediate
+   sheet lie within a lumen of each other, capillaries of the two beds pass through each
+   other's lumens 8.9 times per 3 mm field (2 to 16), more than in any design before; a
+   capillary of a bed and a vessel between beds do so 17 / 33 / 25 times per field (H7, H8).
+   A solid rendering of the lumens shows them as knots.
+9. **Vessels through the lumen of a drawn vessel**: 14.2 per mm2 (0.44 mm/mm2), and 6 of 623
+   crossings of a drawn artery and a drawn vein with lumens through each other (H1, G4). The
+   superficial sheet is lowered under drawn vessels; vessels between beds, ties and the bed of
+   the nerve fibre layer are not, and the nerve fibre bed that is carried adds 112 such
+   passages per field by itself (3.6).
+10. **The superficial bed is in one part less often than asked**: 0.948 of its length in
+    the largest part on the eight eyes and 0.938 on eight more, under 0.95 in ten of
+    sixteen (H5). It is the cost of the sleeve, which cuts the bed along every artery of 20
+    um and more, and of the dip round the zone. Beside a sleeve the bed is thin over about 40
+    um, and between two arteries that run 0.13 to 0.2 mm apart it is thin or absent (3.3).
+11. **Loops.** The loop of the intermediate bed is 38 % too large; by the measure of version
+    2 no bed is as closed as asked (0.72 to 0.78 for 0.85); the superficial bed has 71
+    slivers per mm2 with the drawn vessels (A3, A4, A10). In rendered pictures the same beds
+    are more closed than real ones (7.2, last paragraph), which is a finding about the
+    instrument model as much as about the beds.
+12. **Sections 3.6 and 4 are placeholders.** The nerve fibre bed that is carried is long
+    parallel lines that stripe a superficial slab, and its reach holds in test and not by
+    its text. The trees bring 23 drawn vessels of 20 um and more into a 3 mm field where a
+    real macula has seven to nine pairs (passed on by the builders, unverified). Both are
+    behind interfaces (3.6, 4); the interface of section 4 is exercised by a stand-in only
+    (test 34), and a rule that makes rows of its own needs a role that the format does not
+    have yet.
+13. **The eyes of the package are not the eyes that were measured** (2.3). Traits by hash,
+    with a wider spread of density (0.10 for 0.08) and a lumen of 6.5 for 6.6 um; other
+    kinds of pathways, other waviness, other nerve fibre candidates. What was measured holds
+    for the pattern. Work package I measures eight eyes of the package; until then no number
+    of section 7 is a number of the package.
+14. **Other numerical environments are untested for this pattern** (1.2, rule 3; test 48).
+    Three kinds of choice hang on a last digit: the 1 um cell that names a place, a
+    threshold in a margin, two lengths that agree to the picometre. And two things are not
+    shown to be independent of the numbering of nodes: ways of exactly one length, and two
+    nodes at exactly one distance (6.3).
+15. **Cost has nothing to spare on a busy machine**: 10 to 11 s for 3 mm at moderate load,
+    over 20 s in nine of 21 builds when ten jobs shared four cores; 25 s for 6 mm; a field of
+    12 mm has never been built (about 70 s and 2 GB if the cost goes with the area).
+16. **A library that the package does not require.** The removal of dead branches was built
+    with a graph library; the port has a function of its own for the blocks of a graph
+    (about 80 lines), held against the library where it is installed (test 31). A fault in
+    it would leave dead vessels standing or take live ones out; test 43 would show the
+    first, the reference test the second.
+17. **A local change through a subclass of the layer model is untested with growth** (1.1,
+    test 61): growth reads the length asked through seeds and drive, and what a hole in it
+    does to the bed round it has not been built.
+18. **The base may still move.** An independent check of commit 6acab4b was running when
+    this was written; the names of 1.1 are those of that commit.
+19. **What is taken over from version 2 with its risks**: the pit varies too little in slope
+    and its zone depends on the critical thickness more than measured (2.4); the veins are
+    labelled with a nominal flow that the beds deliver only in sum (F2); a collecting venule
+    (19 um) is wider than the twig it enters; where the rule of one device cuts depends on
+    20 um that are assumed (K1); no field outside the finely meshed part of the retina; the
+    calibre hierarchy of the trees is the engine's.
+20. **The evidence itself.** Eight eyes and eight more; measurers that are AI models running
+    a code that no builder wrote, which is the strength of the numbers and their limit; no
+    panel has seen this pattern, and the judges of earlier panels were AI vision models, not
+    ophthalmologists or trained graders. One experiment, not checked independently, found
+    that the rule of the labels and the choice of slab moved the score of a trained network
+    more than the pattern did; it is why this version ports and does not redesign, and it is
+    not established.
+
+### Questions that only the owner can answer
+
+1. **The trees near the macula** (section 4). Version 2 asked whether a cut at 15 um was the
+   right trade. The question is now before a judge with two designs; until it is answered
+   the port carries the rule that was measured, with every vessel of the node table drawn.
+   Agreed that the port does not wait?
+2. **What is the flow for?** For pre-training on segmentation, artery and vein, zone and bed
+   labels only the brightness of capillaries depends on it. The port can write the flow of
+   5.4, conserved and uneven, with a note that says so. Should the first dataset carry it,
+   carry no flow (`flow=False`), or wait for a repair that nobody has designed?
+3. **The halo.** 1.0 mm with 0.13 mm to spare on the evidence of at most twenty eyes and a
+   test that guards three fields, or 1.2 mm for about a seventh more time on a field of 3 mm
+   (by the area of the built box)?
+4. **What a "deep slab" is, and which surface a device fits** (version 2's question 4, still
+   open). New: 15 % of the intermediate bed lies above the border at which one preset ends
+   its superficial slab. Which labels and slabs should the dataset carry: beds, device
+   slabs, or both?
+5. **The lumen.** 6.5 um is chosen for the speed of red cells; histology has 6.9 to 8.3. Is
+   the living lumen the right one for the images?
+6. **Where the reference files are to live.** About 60 MB (three networks, three grown eyes,
+   the stage records, the ten core files of the prototype): the data directory of whoever
+   ports (the test is skipped everywhere else), an asset of a release, or the repository
+   with large-file storage? And may a copy of five of the prototype's functions, which make
+   generators, stand in the test tree as the source of the numbers that are fed in?
+7. **The graph library.** A function of the package's own for the blocks of a graph (risk
+   16), or `networkx` as a new requirement?
+8. **The next panel.** Human graders or AI raters again; and with which nerve fibre bed and
+   which trees, since both are about to change?
+9. **Variation not modelled**: age, sex, axial length, left eyes, fellow eyes. Needed for
+   the first dataset?
+10. **The ROSE-O counts** (17.2 crossings marked on 39 images; Ma et al. 2021, Hao et al.
+    2022, doi:10.5281/zenodo.12775880) stay as targets G1 and G2: numbers measured on ROSE,
+    which may be published with that citation. No image or label of ROSE is in this document
+    or in anything it asks to be built, and the reference files hold none.
+11. **Pressures.** The solve needs more pressure than the trees have (risk 1). Should the
+    total flow of the eye give, or is a table whose arterial pressures are the trees' and
+    whose flows are the beds' acceptable as long as it says so?
+12. **Fields off the fovea.** Is a pattern that has been built and measured only within 3
+    mm of the fovea acceptable for the first dataset if that dataset holds only fields of 3
+    and 6 mm at the fovea? The disc field and the field of 12 mm of the dataset command
+    would then wait for test 60 and for the report.
+13. **The eyes of the package.** Seed 6001 of the package is not the eye that was measured,
+    because the traits are hashes and a generator is not allowed. Accept that the pattern
+    was measured and the package's eyes are measured again (work package I), or keep the
+    prototype's draws for the traits so that the measured eyes stay?
+14. **Widefield placement.** A field of 12 mm centred between fovea and disc needs a larger
+    finely meshed part of the engine, which is another eye for every seed. Is it needed?
+15. **Three rows that are near or outside by the pattern's own rules**: the superficial bed
+    in one part (0.948 for 0.95), the loop of the intermediate bed (38 % over), lumens of two
+    beds through each other at the fovea (8.9 per field). Port as it is and write them into
+    the documentation as known differences, which is what this version does, or hold the
+    port for another round on any of them?

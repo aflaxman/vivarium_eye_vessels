@@ -1,0 +1,225 @@
+# Attempts to break the reading, 2026-12-04 15:23:52 UTC
+
+## A. The threshold
+records whose threshold differs between the harness's grid and the wider grid: 0 of 243; at an end of the harness's grid: 0; at an end of the wider grid: 0
+cells (every paired difference of my tables): 393; cells whose reading differs between the two grids: 0 []
+labelled share of the validation images: {"octa500_3m": 0.0623, "rose1_svc": 0.1899, "giarratano": 0.3713}
+thresholds from the k images, and the marked share on the validation part (OCTA-500; mean of three draws):
+  k=1 fast: scratch [0.5, 0.5, 0.5] 0.0634; nullcurves [0.5, 0.5, 0.5] 0.0633; nullcurves_t2 [0.5, 0.5, 0.5] 0.0632; kreitner [0.5, 0.5, 0.5] 0.0643; kreitner_t2 [0.5, 0.5, 0.5] 0.0640; g1lumen_units_inner [0.35, 0.4, 0.45] 0.0617; g1lumen_units_inner_t2 [0.25, 0.45, 0.4] 0.0620; g1_units_inner [0.25, 0.35, 0.4] 0.0614; g1_units_inner_t2 [0.4, 0.4, 0.3] 0.0619; kreitnerstroke [0.5, 0.5, 0.45] 0.0629
+  k=1 slow: scratch [0.45, 0.5, 0.55] 0.0685; nullcurves [0.5, 0.5, 0.45] 0.0628; nullcurves_t2 [0.5, 0.5, 0.4] 0.0639; kreitner [0.5, 0.6, 0.5] 0.0655; kreitner_t2 [0.5, 0.5, 0.5] 0.0658; g1lumen_units_inner [0.45, 0.5, 0.25] 0.0609; g1lumen_units_inner_t2 [0.35, 0.5, 0.3] 0.0613; g1_units_inner [0.4, 0.3, 0.2] 0.0595; g1_units_inner_t2 [0.45, 0.4, 0.2] 0.0610; kreitnerstroke [0.5, 0.5, 0.5] 0.0636
+  k=5 fast: scratch [0.5, 0.5, 0.5] 0.0594; nullcurves [0.5, 0.5, 0.5] 0.0607; nullcurves_t2 [0.5, 0.5, 0.5] 0.0603; kreitner [0.5, 0.5, 0.5] 0.0620; kreitner_t2 [0.5, 0.5, 0.5] 0.0613; g1lumen_units_inner [0.4, 0.35, 0.3] 0.0591; g1lumen_units_inner_t2 [0.4, 0.45, 0.45] 0.0585; g1_units_inner [0.4, 0.3, 0.25] 0.0585; g1_units_inner_t2 [0.5, 0.45, 0.4] 0.0587; kreitnerstroke [0.5, 0.5, 0.5] 0.0603
+  k=5 slow: scratch [0.45, 0.5, 0.6] 0.0636; nullcurves [0.45, 0.5, 0.45] 0.0593; nullcurves_t2 [0.4, 0.5, 0.45] 0.0604; kreitner [0.5, 0.5, 0.5] 0.0630; kreitner_t2 [0.5, 0.5, 0.5] 0.0622; g1lumen_units_inner [0.35, 0.4, 0.3] 0.0587; g1lumen_units_inner_t2 [0.35, 0.45, 0.45] 0.0580; g1_units_inner [0.2, 0.25, 0.15] 0.0583; g1_units_inner_t2 [0.35, 0.45, 0.4] 0.0578; kreitnerstroke [0.5, 0.5, 0.5] 0.0608
+  k=20 fast: scratch [0.5, 0.5, 0.45] 0.0586; nullcurves [0.5, 0.5, 0.5] 0.0598; nullcurves_t2 [0.4, 0.5, 0.35] 0.0592; kreitner [0.5, 0.5, 0.5] 0.0594; kreitner_t2 [0.5, 0.5, 0.5] 0.0595; g1lumen_units_inner [0.25, 0.3, 0.3] 0.0589; g1lumen_units_inner_t2 [0.35, 0.35, 0.4] 0.0583; g1_units_inner [0.25, 0.3, 0.25] 0.0581; g1_units_inner_t2 [0.3, 0.35, 0.35] 0.0589; kreitnerstroke [0.5, 0.5, 0.45] 0.0588
+  k=20 slow: scratch [0.45, 0.5, 0.5] 0.0618; nullcurves [0.45, 0.5, 0.5] 0.0591; nullcurves_t2 [0.5, 0.5, 0.5] 0.0588; kreitner [0.5, 0.5, 0.5] 0.0622; kreitner_t2 [0.5, 0.5, 0.5] 0.0617; g1lumen_units_inner [0.35, 0.35, 0.35] 0.0582; g1lumen_units_inner_t2 [0.35, 0.35, 0.4] 0.0583; g1_units_inner [0.2, 0.2, 0.2] 0.0579; g1_units_inner_t2 [0.3, 0.35, 0.35] 0.0578; kreitnerstroke [0.5, 0.5, 0.5] 0.0598
+
+## B. One validation image, one draw
+cells 'a start minus scratch at the same rate' that read up or down: 41 of 70
+  of them: THIN (a mean without one image under the floor) 1; with ONE DRAW under the floor 7; whose mean WITHOUT ONE DRAW falls under the floor 1
+  octa500_3m k=1 nullcurves fast: +0.0200±0.0122 per draw [0.0064, 0.0237, 0.03] up ; without one image +0.0190..+0.0211; without one draw +0.0151..+0.0268; image-draws with the sign 28 of 30
+  octa500_3m k=5 nullcurves fast: +0.0172±0.0078 per draw [0.0087, 0.0187, 0.024] up ; without one image +0.0161..+0.0189; without one draw +0.0137..+0.0214; image-draws with the sign 27 of 30
+  octa500_3m k=5 g1_units_inner fast: +0.0148±0.0063 per draw [0.0076, 0.0181, 0.0189] up ; without one image +0.0133..+0.0162; without one draw +0.0128..+0.0185; image-draws with the sign 28 of 30
+  octa500_3m k=5 g1_units_inner_t2 fast: +0.0174±0.0087 per draw [0.0077, 0.0202, 0.0243] up ; without one image +0.0162..+0.0187; without one draw +0.0140..+0.0223; image-draws with the sign 28 of 30
+  octa500_3m k=20 g1lumen_units_inner slow: +0.0116±0.0022 per draw [0.0141, 0.0106, 0.0099] up ; without one image +0.0103..+0.0126; without one draw +0.0103..+0.0124; image-draws with the sign 28 of 30
+  giarratano k=5 nullcurves slow: +0.0136±0.0104 per draw [0.0181, 0.0017, 0.0211] up THIN; without one image +0.0092..+0.0154; without one draw +0.0099..+0.0196; image-draws with the sign 21 of 27
+  giarratano k=5 g1_sprouts_svc slow: +0.0392±0.0316 per draw [0.0531, 0.0031, 0.0615] up ; without one image +0.0249..+0.0437; without one draw +0.0281..+0.0573; image-draws with the sign 23 of 27
+  image-draws on which the start is ahead of scratch, cells of the project's sets on OCTA-500:
+    k= 1 g1lumen_units_inner      fast: 30 of 30  (up)
+    k= 1 g1lumen_units_inner      slow: 30 of 30  (up)
+    k= 1 g1lumen_units_inner_t2   fast: 30 of 30  (up)
+    k= 1 g1lumen_units_inner_t2   slow: 30 of 30  (up)
+    k= 1 g1_units_inner           fast: 30 of 30  (up)
+    k= 1 g1_units_inner           slow: 30 of 30  (up)
+    k= 1 g1_units_inner_t2        fast: 30 of 30  (up)
+    k= 1 g1_units_inner_t2        slow: 30 of 30  (up)
+    k= 5 g1lumen_units_inner      fast: 30 of 30  (up)
+    k= 5 g1lumen_units_inner      slow: 30 of 30  (up)
+    k= 5 g1lumen_units_inner_t2   fast: 30 of 30  (up)
+    k= 5 g1lumen_units_inner_t2   slow: 30 of 30  (up)
+    k= 5 g1_units_inner           fast: 28 of 30  (up)
+    k= 5 g1_units_inner           slow: 29 of 30  (up)
+    k= 5 g1_units_inner_t2        fast: 28 of 30  (up)
+    k= 5 g1_units_inner_t2        slow: 27 of 30  (up)
+    k=20 g1lumen_units_inner      fast: 26 of 30  (nothing)
+    k=20 g1lumen_units_inner      slow: 28 of 30  (up)
+    k=20 g1lumen_units_inner_t2   fast: 26 of 30  (nothing)
+    k=20 g1lumen_units_inner_t2   slow: 30 of 30  (up)
+    k=20 g1_units_inner           fast: 22 of 30  (nothing)
+    k=20 g1_units_inner           slow: 22 of 30  (nothing)
+    k=20 g1_units_inner_t2        fast: 25 of 30  (nothing)
+    k=20 g1_units_inner_t2        slow: 22 of 30  (nothing)
+
+## C. What two trainings of a set lie apart, beside what is read
+two trainings of one set after the labels, |training 1 minus training 2|, mean of three draws: 0.00 to 0.58 points over 24 cells; random curves 0.24 to 0.58; the three simulators 0.00 to 0.28
+  cells in which training 2 is ahead of training 1 in every draw: 14 of 24 (training 1 ahead in every draw: 1)
+  k= 1 nullcurves           fast: gains ['+2.00', '+2.58'] (up); apart -0.58 per draw ['-0.71', '-0.43', '-0.58']
+  k= 1 nullcurves           slow: gains ['+1.95', '+2.35'] (up); apart -0.40 per draw ['-0.02', '-0.37', '-0.81']
+  k= 1 kreitner             fast: gains ['+2.59', '+2.65'] (up); apart -0.06 per draw ['-0.18', '+0.11', '-0.10']
+  k= 1 kreitner             slow: gains ['+3.42', '+3.30'] (up); apart +0.13 per draw ['-0.17', '+0.49', '+0.05']
+  k= 1 g1lumen_units_inner  fast: gains ['+2.77', '+3.05'] (up); apart -0.28 per draw ['-0.20', '-0.40', '-0.24']
+  k= 1 g1lumen_units_inner  slow: gains ['+4.16', '+4.30'] (up); apart -0.15 per draw ['-0.16', '-0.08', '-0.19']
+  k= 1 g1_units_inner       fast: gains ['+2.28', '+2.44'] (up); apart -0.17 per draw ['-0.09', '+0.09', '-0.51']
+  k= 1 g1_units_inner       slow: gains ['+3.09', '+3.25'] (up); apart -0.16 per draw ['-0.20', '-0.09', '-0.19']
+  k= 5 nullcurves           fast: gains ['+1.72', '+2.21'] (up); apart -0.50 per draw ['-0.62', '-0.44', '-0.43']
+  k= 5 nullcurves           slow: gains ['+0.88', '+1.39'] (differ); apart -0.51 per draw ['-0.56', '-0.49', '-0.48']
+  k= 5 kreitner             fast: gains ['+2.09', '+2.24'] (up); apart -0.15 per draw ['-0.07', '-0.27', '-0.12']
+  k= 5 kreitner             slow: gains ['+2.37', '+2.29'] (up); apart +0.08 per draw ['+0.07', '-0.00', '+0.17']
+  k= 5 g1lumen_units_inner  fast: gains ['+2.15', '+2.21'] (up); apart -0.05 per draw ['-0.09', '+0.11', '-0.18']
+  k= 5 g1lumen_units_inner  slow: gains ['+2.75', '+2.82'] (up); apart -0.07 per draw ['-0.14', '-0.11', '+0.05']
+  k= 5 g1_units_inner       fast: gains ['+1.48', '+1.74'] (up); apart -0.25 per draw ['-0.01', '-0.22', '-0.54']
+  k= 5 g1_units_inner       slow: gains ['+1.77', '+1.81'] (up); apart -0.04 per draw ['+0.16', '-0.22', '-0.05']
+  k=20 nullcurves           fast: gains ['+0.63', '+0.87'] (nothing); apart -0.24 per draw ['-0.10', '-0.32', '-0.31']
+  k=20 nullcurves           slow: gains ['+0.00', '+0.50'] (nothing); apart -0.50 per draw ['-0.53', '-0.56', '-0.40']
+  k=20 kreitner             fast: gains ['+0.83', '+0.84'] (nothing); apart -0.00 per draw ['+0.01', '+0.08', '-0.11']
+  k=20 kreitner             slow: gains ['+1.31', '+1.20'] (up); apart +0.11 per draw ['+0.09', '+0.12', '+0.11']
+  k=20 g1lumen_units_inner  fast: gains ['+0.68', '+0.80'] (nothing); apart -0.12 per draw ['-0.07', '-0.18', '-0.10']
+  k=20 g1lumen_units_inner  slow: gains ['+1.16', '+1.43'] (up); apart -0.28 per draw ['-0.18', '-0.26', '-0.38']
+  k=20 g1_units_inner       fast: gains ['+0.26', '+0.53'] (nothing); apart -0.27 per draw ['-0.33', '-0.30', '-0.20']
+  k=20 g1_units_inner       slow: gains ['+0.49', '+0.51'] (nothing); apart -0.01 per draw ['-0.09', '+0.10', '-0.05']
+  pairs of sets (one draw of each set): the range over the pairings of trainings, beside the larger 'apart' of the two sets at that rate and k
+  k= 1 g1lumen_units_inner minus kreitner           slow: +0.74..+1.01  1 of 4 pairings read -> differ; two trainings of one of the sets lie 0.15 apart; statement at this k: it depends on the training
+  k= 1 g1lumen_units_inner minus nullcurves         fast: +0.19..+1.05  1 of 4 pairings read -> differ; two trainings of one of the sets lie 0.58 apart; statement at this k: it depends on the training
+  k= 1 g1lumen_units_inner minus nullcurves         slow: +1.81..+2.35  4 of 4 pairings read -> up; two trainings of one of the sets lie 0.40 apart; statement at this k: it depends on the training
+  k= 1 g1_units_inner minus nullcurves              slow: +0.74..+1.30  2 of 4 pairings read -> differ; two trainings of one of the sets lie 0.40 apart; statement at this k: it depends on the training
+  k= 1 g1lumen_units_inner minus g1_units_inner     slow: +0.90..+1.21  3 of 4 pairings read -> differ; two trainings of one of the sets lie 0.16 apart; statement at this k: it depends on the training
+  k= 1 kreitner minus nullcurves                    slow: +0.95..+1.47  3 of 4 pairings read -> differ; two trainings of one of the sets lie 0.40 apart; statement at this k: it depends on the training
+  k= 1 g1lumen_units_inner minus kreitnerstroke     slow: +0.90..+1.04  1 of 2 pairings read -> differ; two trainings of one of the sets lie 0.15 apart; statement at this k: it depends on the training
+  k= 5 g1lumen_units_inner minus nullcurves         slow: +1.36..+1.94  4 of 4 pairings read -> up; two trainings of one of the sets lie 0.51 apart; statement at this k: it depends on the rate
+  k= 5 g1lumen_units_inner minus g1_units_inner     slow: +0.94..+1.05  2 of 4 pairings read -> differ; two trainings of one of the sets lie 0.07 apart; statement at this k: it depends on the training
+  k= 5 kreitner minus nullcurves                    slow: +0.90..+1.49  2 of 4 pairings read -> differ; two trainings of one of the sets lie 0.51 apart; statement at this k: it depends on the training
+  k=20 g1lumen_units_inner minus nullcurves         slow: +0.66..+1.43  2 of 4 pairings read -> differ; two trainings of one of the sets lie 0.50 apart; statement at this k: it depends on the training
+  k=20 kreitner minus nullcurves                    slow: +0.71..+1.31  2 of 4 pairings read -> differ; two trainings of one of the sets lie 0.50 apart; statement at this k: it depends on the training
+  pair readings up or down at a rate (all pairings agree): 2; of them with a pairing smaller than what two trainings of one of the sets lie apart: 0
+
+## D. The rate
+  the two rates read differently: octa500_3m k=5 nullcurves: 0.002 up ['+1.72', '+2.21']; 0.0003 differ ['+0.88', '+1.39']; chosen on the k images up -> it depends on the training
+  the two rates read differently: octa500_3m k=20 kreitner: 0.002 nothing ['+0.83', '+0.84']; 0.0003 up ['+1.31', '+1.20']; chosen on the k images nothing -> it depends on the rate
+  the two rates read differently: octa500_3m k=20 g1lumen_units_inner: 0.002 nothing ['+0.68', '+0.80']; 0.0003 up ['+1.16', '+1.43']; chosen on the k images nothing -> it depends on the rate
+  the two rates read differently: giarratano k=5 nullcurves: 0.002 nothing ['+0.52']; 0.0003 up ['+1.36']; chosen on the k images nothing -> it depends on the rate
+  the two rates read differently: giarratano k=5 g1_sprouts_svc: 0.002 nothing ['+0.51']; 0.0003 up ['+3.92']; chosen on the k images nothing -> it depends on the rate
+  the from-scratch arm (OCTA-500): score, score on its own k images, end loss, ceilings, highest output per draw
+    k= 1 fast: Dice [0.8787, 0.8606, 0.8627] fit [0.9131, 0.8988, 0.8771] end loss [0.214, 0.249, 0.289] ceiling [False, False, False] highest output [0.9969, 0.9999, 0.9983] thr [0.5, 0.5, 0.5] marked [0.0626, 0.0681, 0.0594] last fifth of the loss falls by [0.032, 0.01, 0.006]
+    k= 1 slow: Dice [0.8535, 0.8412, 0.8574] fit [0.8867, 0.8888, 0.859] end loss [0.785, 0.686, 0.918] ceiling [True, False, False] highest output [0.5425, 0.9884, 0.952] thr [0.45, 0.5, 0.55] marked [0.0659, 0.0757, 0.0638] last fifth of the loss falls by [0.009, 0.025, -0.002]
+    k= 5 fast: Dice [0.8864, 0.878, 0.8686] fit [0.8982, 0.8869, 0.891] end loss [0.26, 0.229, 0.269] ceiling [False, False, False] highest output [0.9938, 1.0, 0.9989] thr [0.5, 0.5, 0.5] marked [0.0578, 0.0607, 0.0596] last fifth of the loss falls by [0.023, 0.022, 0.013]
+    k= 5 slow: Dice [0.8637, 0.8699, 0.866] fit [0.8786, 0.8834, 0.8855] end loss [0.797, 0.641, 0.828] ceiling [True, False, False] highest output [0.5392, 0.9913, 0.9816] thr [0.45, 0.5, 0.6] marked [0.0618, 0.0667, 0.0623] last fifth of the loss falls by [-0.0, 0.032, 0.013]
+    k=20 fast: Dice [0.8982, 0.8927, 0.8949] fit [0.9072, 0.8935, 0.8955] end loss [0.19, 0.216, 0.206] ceiling [False, False, False] highest output [1.0, 1.0, 0.9999] thr [0.5, 0.5, 0.45] marked [0.0599, 0.0576, 0.0583] last fifth of the loss falls by [-0.004, -0.003, 0.005]
+    k=20 slow: Dice [0.8847, 0.8839, 0.8867] fit [0.8975, 0.8867, 0.8872] end loss [0.654, 0.471, 0.599] ceiling [True, False, False] highest output [0.5379, 0.9971, 0.9924] thr [0.45, 0.5, 0.5] marked [0.0611, 0.0597, 0.0644] last fifth of the loss falls by [-0.008, -0.002, 0.014]
+  OCTA-500, arm-draws: {'0.002 higher': 89, '0.0003 higher': 1}
+  what the higher rate gives a start beyond what it gives scratch (points; per training; OCTA-500):
+    k= 1: scratch gains +1.66; nullcurves +0.05 (-0.73/-0.60/+1.49); nullcurves_t2 +0.23 (-0.03/-0.54/+1.27); kreitner -0.83 (-1.89/-1.03/+0.43); kreitner_t2 -0.65 (-1.88/-0.64/+0.59); g1lumen_units_inner -1.39 (-2.12/-1.96/-0.08); g1lumen_units_inner_t2 -1.26 (-2.08/-1.65/-0.04); g1_units_inner -0.82 (-1.28/-1.37/+0.20); g1_units_inner_t2 -0.81 (-1.40/-1.55/+0.51); kreitnerstroke -0.62 (-1.65/-0.94/+0.74)
+    k= 5: scratch gains +1.12; nullcurves +0.84 (-0.35/+1.15/+1.71); nullcurves_t2 +0.82 (-0.30/+1.11/+1.67); kreitner -0.27 (-1.40/+0.08/+0.51); kreitner_t2 -0.04 (-1.27/+0.35/+0.79); g1lumen_units_inner -0.60 (-1.74/-0.17/+0.12); g1lumen_units_inner_t2 -0.61 (-1.78/-0.40/+0.35); g1_units_inner -0.29 (-1.58/+0.12/+0.60); g1_units_inner_t2 -0.07 (-1.41/+0.11/+1.09); kreitnerstroke -0.01 (-1.10/+0.33/+0.74)
+    k=20: scratch gains +1.02; nullcurves +0.63 (+0.37/+0.99/+0.51); nullcurves_t2 +0.37 (-0.06/+0.75/+0.42); kreitner -0.48 (-0.65/-0.35/-0.43); kreitner_t2 -0.37 (-0.57/-0.31/-0.22); g1lumen_units_inner -0.47 (-0.82/-0.32/-0.27); g1lumen_units_inner_t2 -0.63 (-0.93/-0.41/-0.56); g1_units_inner -0.24 (-0.54/-0.18/+0.01); g1_units_inner_t2 +0.02 (-0.31/+0.22/+0.16); kreitnerstroke -0.27 (-0.52/-0.12/-0.16)
+
+## E. How thin the decisions are
+cells decided by less than 0.2 points of Dice (at the floor or at the spread): 60 of 393
+  ["octa500_3m", "1", "g1_units_inner minus scratch, first_test_unequal", "up", 0.0143, 0.0125, "decided by under 0.2 points (floor or spread)", ""]
+  ["octa500_3m", "1", "kreitner: 0.002 minus 0.0003", "nothing", 0.0083, 0.0018, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "1", "kreitner_t2: 0.002 minus 0.0003", "up", 0.0102, 0.0034, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "1", "g1_units_inner: 0.002 minus 0.0003", "nothing", 0.0084, 0.0035, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "1", "g1_units_inner_t2: 0.002 minus 0.0003", "nothing", 0.0085, 0.004, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "1", "kreitnerstroke: 0.002 minus 0.0003", "up", 0.0105, 0.002, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "5", "nullcurves minus scratch, slow", "nothing", 0.0088, 0.003, "misses the floor by under 0.2 points", "NEAR THE FLOOR"]
+  ["octa500_3m", "5", "scratch: 0.002 minus 0.0003", "up", 0.0112, 0.0104, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "5", "kreitner: 0.002 minus 0.0003", "nothing", 0.0084, 0.0007, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "5", "kreitner_t2: 0.002 minus 0.0003", "up", 0.0107, 0.0008, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "5", "g1_units_inner: 0.002 minus 0.0003", "nothing", 0.0083, 0.0012, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "5", "g1_units_inner_t2: 0.002 minus 0.0003", "up", 0.0105, 0.0026, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "5", "kreitnerstroke: 0.002 minus 0.0003", "up", 0.0111, 0.0009, "decided by under 0.2 points (floor or spread)", ""]
+  ["octa500_3m", "20", "nullcurves minus scratch, first_test_unequal", "down", -0.0102, 0.0028, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "20", "nullcurves_t2 minus scratch, fast", "nothing", 0.0087, 0.0023, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "nullcurves_t2 minus scratch, chosen", "nothing", 0.0087, 0.0023, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "kreitner minus scratch, fast", "nothing", 0.0083, 0.0019, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "kreitner minus scratch, chosen", "nothing", 0.0083, 0.0019, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "kreitner_t2 minus scratch, fast", "nothing", 0.0084, 0.0015, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "kreitner_t2 minus scratch, chosen", "nothing", 0.0084, 0.0015, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "g1lumen_units_inner minus scratch, slow", "up", 0.0116, 0.0022, "decided by under 0.2 points (floor or spread)", ""]
+  ["octa500_3m", "20", "g1lumen_units_inner_t2 minus scratch, fast", "nothing", 0.008, 0.0013, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "g1lumen_units_inner_t2 minus scratch, chosen", "nothing", 0.008, 0.0013, "misses the floor by under 0.2 points", ""]
+  ["octa500_3m", "20", "kreitnerstroke minus scratch, slow", "nothing", 0.0097, 0.0007, "misses the floor by under 0.2 points", "NEAR THE FLOOR"]
+  ["octa500_3m", "20", "scratch: 0.002 minus 0.0003", "up", 0.0102, 0.0029, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["octa500_3m", "20", "g1_units_inner_t2: 0.002 minus 0.0003", "up", 0.0104, 0.0006, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["rose1_svc", "5", "nullcurves minus scratch, first_test_unequal", "nothing", -0.0096, 0.0008, "misses the floor by under 0.2 points", "NEAR THE FLOOR"]
+  ["rose1_svc", "5", "kreitner minus scratch, slow", "nothing", 0.0097, 0.0028, "misses the floor by under 0.2 points", "NEAR THE FLOOR"]
+  ["rose1_svc", "5", "kreitner: 0.002 minus 0.0003", "up", 0.0103, 0.0011, "decided by under 0.2 points (floor or spread)", "THIN"]
+  ["rose1_svc", "5", "r2_units_all_svc: 0.002 minus 0.0003", "up", 0.0111, 0.0018, "decided by under 0.2 points (floor or spread)", ""]
+  ["giarratano", "5", "scratch: 0.002 minus 0.0003", "nothing", 0.009, 0.0016, "misses the floor by under 0.2 points", ""]
+
+## F. Numbers of the prose
+  before any label: {"nullcurves": 0.604, "nullcurves_t2": 0.5873, "kreitner": 0.7869, "kreitner_t2": 0.79, "g1lumen_units_inner": 0.8737, "g1lumen_units_inner_t2": 0.8764, "g1_units_inner": 0.8329, "g1_units_inner_t2": 0.8322, "kreitnerstroke": 0.8253}
+  arm-draws on OCTA-500 in which 0.002 ended higher: [89, 90]
+  k=20, 0.002: saved networks above scratch, draws: [27, 27]
+  k=20, 0.002: means of the nine saved networks minus scratch, points: {"nullcurves": 0.63, "nullcurves_t2": 0.87, "kreitner": 0.83, "kreitner_t2": 0.84, "g1lumen_units_inner": 0.68, "g1lumen_units_inner_t2": 0.8, "g1_units_inner": 0.26, "g1_units_inner_t2": 0.53, "kreitnerstroke": 0.7}
+  lumen label minus picture label, 24 pairings: positive, min, max (points): [24, 24, 0.15, 1.21]
+  g1lumen_units_inner minus kreitner, 24 pairings: min, max (points); within a point; within half a point; negative: [-0.15, 1.01, 23, 19, 8]
+  g1_units_inner minus kreitner, 24 pairings: min, max (points); within a point; within half a point; negative: [-0.81, -0.04, 24, 12, 24]
+  k=1 fast: means of two trainings minus scratch (points): random curves, earlier simulator, lumen label, picture label; lumen minus random curves over the pairings: [2.29, 2.62, 2.91, 2.36, 0.19, 1.05]
+  k=1 slow: means of two trainings minus scratch (points): random curves, earlier simulator, lumen label, picture label; lumen minus random curves over the pairings: [2.15, 3.36, 4.23, 3.17, 1.81, 2.35]
+  k=5 fast: means of two trainings minus scratch (points): random curves, earlier simulator, lumen label, picture label; lumen minus random curves over the pairings: [1.96, 2.17, 2.18, 1.61, -0.06, 0.49]
+  k=5 slow: means of two trainings minus scratch (points): random curves, earlier simulator, lumen label, picture label; lumen minus random curves over the pairings: [1.13, 2.33, 2.78, 1.79, 1.36, 1.94]
+  k=20 fast: means of two trainings minus scratch (points): random curves, earlier simulator, lumen label, picture label; lumen minus random curves over the pairings: [0.75, 0.83, 0.74, 0.39, -0.18, 0.17]
+  k=20 slow: means of two trainings minus scratch (points): random curves, earlier simulator, lumen label, picture label; lumen minus random curves over the pairings: [0.25, 1.26, 1.29, 0.5, 0.66, 1.43]
+  k=1 fast: the nine saved networks lie within (points): 1.05
+  k=1 slow: the nine saved networks lie within (points): 2.35
+  k=5 fast: the nine saved networks lie within (points): 0.76
+  k=5 slow: the nine saved networks lie within (points): 1.94
+  k=20 fast: the nine saved networks lie within (points): 0.61
+  k=20 slow: the nine saved networks lie within (points): 1.43
+  scratch on OCTA-500, mean Dice by k and rate: {"k=1 fast": 0.8673, "k=1 slow": 0.8507, "k=5 fast": 0.8777, "k=5 slow": 0.8665, "k=20 fast": 0.8953, "k=20 slow": 0.8851}
+  scratch on OCTA-500, end loss by k and rate: {"k=1 fast": 0.251, "k=1 slow": 0.796, "k=5 fast": 0.253, "k=5 slow": 0.755, "k=20 fast": 0.204, "k=20 slow": 0.575}
+  rate effect (0.002 minus 0.0003), points: {"k=1": {"scratch": 1.66, "nullcurves": 1.71, "nullcurves_t2": 1.89, "kreitner": 0.83, "kreitner_t2": 1.02, "g1lumen_units_inner": 0.27, "g1lumen_units_inner_t2": 0.41, "g1_units_inner": 0.84, "g1_units_inner_t2": 0.85, "kreitnerstroke": 1.05}, "k=5": {"scratch": 1.12, "nullcurves": 1.95, "nullcurves_t2": 1.94, "kreitner": 0.84, "kreitner_t2": 1.07, "g1lumen_units_inner": 0.52, "g1lumen_units_inner_t2": 0.5, "g1_units_inner": 0.83, "g1_units_inner_t2": 1.05, "kreitnerstroke": 1.11}, "k=20": {"scratch": 1.02, "nullcurves": 1.64, "nullcurves_t2": 1.39, "kreitner": 0.54, "kreitner_t2": 0.65, "g1lumen_units_inner": 0.55, "g1lumen_units_inner_t2": 0.39, "g1_units_inner": 0.78, "g1_units_inner_t2": 1.04, "kreitnerstroke": 0.75}}
+  lumen minus picture label before any label (points, four pairings) and after one label at 0.002; share gone: [[4.08, 4.42, 4.16, 4.34], [0.5, 0.33, 0.77, 0.61], 0.87]
+  Giarratano k=5: start minus scratch at 0.0003 per draw (points): {"nullcurves": [1.81, 0.17, 2.11], "kreitner": [2.77, -0.87, 4.27], "g1_units_svc": [1.39, -0.35, 5.07], "g1_sprouts_svc": [5.31, 0.31, 6.15]}
+  Giarratano k=5: 0.002 minus 0.0003 per draw (points): {"scratch": [1.02, 0.72, 0.94], "nullcurves": [-0.47, 0.9, -0.27], "kreitner": [-1.71, 0.62, -3.21], "g1_units_svc": [-0.1, 0.54, -3.17], "g1_sprouts_svc": [-4.0, 0.68, -4.23]}
+  Giarratano k=5: arms (mean Dice) at 0.002 / 0.0003: {"scratch": [0.8356, 0.8266], "nullcurves": [0.8408, 0.8402], "kreitner": [0.8329, 0.8472], "g1_units_svc": [0.8378, 0.847], "g1_sprouts_svc": [0.8406, 0.8658]}
+  Giarratano before any label: {"nullcurves": 0.8261, "kreitner": 0.8226, "g1_units_svc": 0.8434, "g1_sprouts_svc": 0.8421}
+  Giarratano k=5 chosen counts [chose 0.002, chosen is the higher on validation] of 3: {"scratch": [3, 3], "nullcurves": [3, 1], "kreitner": [3, 1], "g1_units_svc": [3, 1], "g1_sprouts_svc": [3, 1]}
+  ROSE-1 k=5: parts of the first test's unequal difference (points): unequal, start minus scratch both slow, scratch slow minus fast: {"nullcurves": [-0.96, 0.27, -1.23], "kreitner": [-0.25, 0.97, -1.23], "g1s_units_svc": [-1.98, -0.76, -1.23], "r2_units_all_svc": [-0.7, 0.52, -1.23]}
+  ROSE-1 k=1 (three experiments side by side): arms at 0.002 / 0.0003 with their sources: {"scratch": [0.7438, "E2", 0.7343, "E3"], "nullcurves": [0.7495, "E2", 0.735, "E1"], "kreitner": [0.7529, "E2", 0.7427, "E1"], "g1s_units_svc": [0.7436, "E2", 0.7248, "E1"], "r2_units_all_svc": [0.75, "E2", 0.7387, "E1"]}
+  ROSE-1 k=1: start minus scratch at 0.002 / at 0.0003 / the first test's unequal (points): {"nullcurves": [0.58, 0.07, -0.88], "kreitner": [0.92, 0.84, -0.11], "g1s_units_svc": [-0.01, -0.95, -1.9], "r2_units_all_svc": [0.63, 0.44, -0.51]}
+  ROSE-1 k=1: rate effect of scratch (points), reading, sources: [0.95, "nothing", ["E2", "E3"]]
+  ROSE-1 k=20 (three experiments side by side): arms at 0.002 / 0.0003 with their sources: {"scratch": [0.7615, "E2", 0.7517, "E2"], "nullcurves": [0.7638, "E2", 0.7496, "E1"], "kreitner": [0.7658, "E2", 0.7557, "E1"], "g1s_units_svc": [0.7603, "E2", 0.7434, "E1"], "r2_units_all_svc": [0.7634, "E2", 0.7534, "E1"]}
+  ROSE-1 k=20: start minus scratch at 0.002 / at 0.0003 / the first test's unequal (points): {"nullcurves": [0.23, -0.21, -1.19], "kreitner": [0.43, 0.4, -0.58], "g1s_units_svc": [-0.12, -0.83, -1.81], "r2_units_all_svc": [0.19, 0.17, -0.81]}
+  ROSE-1 k=20: rate effect of scratch (points), reading, sources: [0.98, "nothing", ["E2"]]
+
+## G. Cells trained again by my own loop: the outputs at every threshold and without one (diagnostics; the best threshold uses validation labels and is no reading)
+  octa500_3m|k1|d0|fast|scratch: identical True; Dice 0.8787 at 0.5; best 0.8788 at 0.55; at 0.5 0.8787; soft 0.8281; CE 0.0423; marked 0.0626 (labelled 0.0623); highest output 0.9969
+  octa500_3m|k1|d1|fast|g1lumen_units_inner_t2: identical True; Dice 0.8947 at 0.45; best 0.8959 at 0.6; at 0.5 0.8956; soft 0.8803; CE 0.0375; marked 0.0637 (labelled 0.0623); highest output 1.0000
+  octa500_3m|k1|d1|fast|scratch: identical True; Dice 0.8606 at 0.5; best 0.8628 at 0.7; at 0.5 0.8606; soft 0.8243; CE 0.0512; marked 0.0681 (labelled 0.0623); highest output 0.9999
+  octa500_3m|k1|d2|fast|scratch: identical True; Dice 0.8627 at 0.5; best 0.8633 at 0.4; at 0.5 0.8627; soft 0.8077; CE 0.0510; marked 0.0594 (labelled 0.0623); highest output 0.9983
+  octa500_3m|k20|d0|fast|g1lumen_units_inner: identical True; Dice 0.9041 at 0.25; best 0.9055 at 0.2; at 0.5 0.8953; soft 0.8798; CE 0.0375; marked 0.0598 (labelled 0.0623); highest output 1.0000
+  octa500_3m|k20|d0|fast|scratch: identical True; Dice 0.8982 at 0.5; best 0.8990 at 0.35; at 0.5 0.8982; soft 0.8818; CE 0.0373; marked 0.0599 (labelled 0.0623); highest output 1.0000
+  giarratano|k5|d2|slow|g1_sprouts_svc: identical True; Dice 0.8742 at 0.5; best 0.8749 at 0.45; at 0.5 0.8742; soft 0.8303; CE 0.2096; marked 0.3920 (labelled 0.3713); highest output 1.0000
+  giarratano|k5|d2|slow|scratch: identical True; Dice 0.8127 at 0.5; best 0.8249 at 0.65; at 0.5 0.8127; soft 0.7090; CE 0.3489; marked 0.4550 (labelled 0.3713); highest output 0.9913
+  octa500_3m|k1|d0|slow|scratch: identical True; Dice 0.8535 at 0.45; best 0.8536 at 0.5; at 0.5 0.8536; soft 0.3500; CE 0.1373; marked 0.0659 (labelled 0.0623); highest output 0.5425
+  octa500_3m|k1|d1|slow|g1lumen_units_inner_t2: identical True; Dice 0.8918 at 0.5; best 0.8918 at 0.5; at 0.5 0.8918; soft 0.8735; CE 0.0372; marked 0.0625 (labelled 0.0623); highest output 1.0000
+  octa500_3m|k1|d1|slow|scratch: identical True; Dice 0.8412 at 0.5; best 0.8584 at 0.65; at 0.5 0.8412; soft 0.4708; CE 0.1354; marked 0.0757 (labelled 0.0623); highest output 0.9884
+  octa500_3m|k1|d2|slow|scratch: identical True; Dice 0.8574 at 0.55; best 0.8589 at 0.6; at 0.5 0.8497; soft 0.3480; CE 0.1973; marked 0.0638 (labelled 0.0623); highest output 0.9520
+  octa500_3m|k20|d0|slow|g1lumen_units_inner: identical True; Dice 0.8988 at 0.35; best 0.9011 at 0.2; at 0.5 0.8939; soft 0.8795; CE 0.0391; marked 0.0586 (labelled 0.0623); highest output 1.0000
+  octa500_3m|k20|d0|slow|scratch: identical True; Dice 0.8847 at 0.45; best 0.8847 at 0.45; at 0.5 0.8800; soft 0.4744; CE 0.0861; marked 0.0611 (labelled 0.0623); highest output 0.5379
+  octa500_3m|k20|d1|slow|g1lumen_units_inner: identical True; Dice 0.8945 at 0.35; best 0.8989 at 0.2; at 0.5 0.8879; soft 0.8749; CE 0.0411; marked 0.0577 (labelled 0.0623); highest output 1.0000
+  octa500_3m|k20|d1|slow|scratch: identical True; Dice 0.8839 at 0.5; best 0.8845 at 0.45; at 0.5 0.8839; soft 0.6583; CE 0.0663; marked 0.0597 (labelled 0.0623); highest output 0.9971
+  octa500_3m|k20|d2|slow|g1lumen_units_inner: identical True; Dice 0.8966 at 0.35; best 0.9007 at 0.15; at 0.5 0.8907; soft 0.8769; CE 0.0401; marked 0.0582 (labelled 0.0623); highest output 1.0000
+  octa500_3m|k20|d2|slow|scratch: identical True; Dice 0.8867 at 0.5; best 0.8872 at 0.55; at 0.5 0.8867; soft 0.5695; CE 0.0913; marked 0.0644 (labelled 0.0623); highest output 0.9924
+  giarratano k5 d2 slow: g1_sprouts_svc minus scratch: at the thresholds the k images chose +6.15; at each arm's best threshold +5.00; both at 0.5 +6.15; at the same threshold, over the harness's grid +3.54 to +37.43; soft Dice +12.13; cross-entropy -0.1393
+  octa500_3m k1 d1 fast: g1lumen_units_inner_t2 minus scratch: at the thresholds the k images chose +3.41; at each arm's best threshold +3.31; both at 0.5 +3.50; at the same threshold, over the harness's grid +3.03 to +6.19; soft Dice +5.60; cross-entropy -0.0137
+  octa500_3m k1 d1 slow: g1lumen_units_inner_t2 minus scratch: at the thresholds the k images chose +5.06; at each arm's best threshold +3.34; both at 0.5 +5.06; at the same threshold, over the harness's grid +3.21 to +73.95; soft Dice +40.27; cross-entropy -0.0982
+  octa500_3m k20 d0 fast: g1lumen_units_inner minus scratch: at the thresholds the k images chose +0.59; at each arm's best threshold +0.65; both at 0.5 -0.29; at the same threshold, over the harness's grid -3.77 to +1.95; soft Dice -0.21; cross-entropy +0.0002
+  octa500_3m k20 d0 slow: g1lumen_units_inner minus scratch: at the thresholds the k images chose +1.41; at each arm's best threshold +1.64; both at 0.5 +1.39; at the same threshold, over the harness's grid +1.10 to +89.16; soft Dice +40.51; cross-entropy -0.0470
+  octa500_3m k20 d1 slow: g1lumen_units_inner minus scratch: at the thresholds the k images chose +1.06; at each arm's best threshold +1.44; both at 0.5 +0.40; at the same threshold, over the harness's grid +0.35 to +20.65; soft Dice +21.66; cross-entropy -0.0252
+  octa500_3m k20 d2 slow: g1lumen_units_inner minus scratch: at the thresholds the k images chose +0.99; at each arm's best threshold +1.35; both at 0.5 +0.41; at the same threshold, over the harness's grid -0.09 to +76.90; soft Dice +30.74; cross-entropy -0.0512
+  octa500_3m k1 d0 scratch: 0.002 minus 0.0003: at the chosen thresholds +2.52; at each run's best threshold +2.52; soft Dice +47.81
+  octa500_3m k1 d1 g1lumen_units_inner_t2: 0.002 minus 0.0003: at the chosen thresholds +0.29; at each run's best threshold +0.41; soft Dice +0.68
+  octa500_3m k1 d1 scratch: 0.002 minus 0.0003: at the chosen thresholds +1.94; at each run's best threshold +0.44; soft Dice +35.36
+  octa500_3m k1 d2 scratch: 0.002 minus 0.0003: at the chosen thresholds +0.53; at each run's best threshold +0.45; soft Dice +45.97
+  octa500_3m k20 d0 g1lumen_units_inner: 0.002 minus 0.0003: at the chosen thresholds +0.53; at each run's best threshold +0.45; soft Dice +0.03
+  octa500_3m k20 d0 scratch: 0.002 minus 0.0003: at the chosen thresholds +1.35; at each run's best threshold +1.44; soft Dice +40.74
+
+  over the draws trained again by my loop (a pair is listed with the draws for which BOTH arms were trained):
+    giarratano k5 slow: g1_sprouts_svc minus scratch, draws ['d2']: at the chosen thresholds +6.15 (+6.15); at each arm's best threshold +5.00 (+5.00); both at 0.5 +6.15; scratch loses +1.22 to its best threshold (chosen, best: [[0.5, 0.65]]), the start +0.08 ([[0.5, 0.45]])
+    octa500_3m k1 fast: g1lumen_units_inner_t2 minus scratch, draws ['d1']: at the chosen thresholds +3.41 (+3.41); at each arm's best threshold +3.31 (+3.31); both at 0.5 +3.50; scratch loses +0.21 to its best threshold (chosen, best: [[0.5, 0.7]]), the start +0.12 ([[0.45, 0.6]])
+    octa500_3m k1 slow: g1lumen_units_inner_t2 minus scratch, draws ['d1']: at the chosen thresholds +5.06 (+5.06); at each arm's best threshold +3.34 (+3.34); both at 0.5 +5.06; scratch loses +1.72 to its best threshold (chosen, best: [[0.5, 0.65]]), the start +0.00 ([[0.5, 0.5]])
+    octa500_3m k20 fast: g1lumen_units_inner minus scratch, draws ['d0']: at the chosen thresholds +0.59 (+0.59); at each arm's best threshold +0.65 (+0.65); both at 0.5 -0.29; scratch loses +0.08 to its best threshold (chosen, best: [[0.5, 0.35]]), the start +0.14 ([[0.25, 0.2]])
+    octa500_3m k20 slow: g1lumen_units_inner minus scratch, draws ['d0', 'd1', 'd2']: at the chosen thresholds +1.16 (+1.41/+1.06/+0.99); at each arm's best threshold +1.48 (+1.64/+1.44/+1.35); both at 0.5 +0.73; scratch loses +0.00/+0.06/+0.05 to its best threshold (chosen, best: [[0.45, 0.45], [0.5, 0.45], [0.5, 0.55]]), the start +0.23/+0.43/+0.41 ([[0.35, 0.2], [0.35, 0.2], [0.35, 0.15]])
+    octa500_3m k1 d0: from scratch, 0.002 minus 0.0003: at the chosen thresholds +2.52; at each run's best threshold +2.52; the slow run loses +0.01 to its best threshold, the fast run +0.01
+    octa500_3m k1 d1: from scratch, 0.002 minus 0.0003: at the chosen thresholds +1.94; at each run's best threshold +0.44; the slow run loses +1.72 to its best threshold, the fast run +0.21
+    octa500_3m k1 d2: from scratch, 0.002 minus 0.0003: at the chosen thresholds +0.53; at each run's best threshold +0.45; the slow run loses +0.15 to its best threshold, the fast run +0.07
+    octa500_3m k20 d0: from scratch, 0.002 minus 0.0003: at the chosen thresholds +1.35; at each run's best threshold +1.44; the slow run loses +0.00 to its best threshold, the fast run +0.08

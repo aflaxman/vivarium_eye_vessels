@@ -1,0 +1,174 @@
+{
+ "sets": {
+  "g1_units_svc": {
+   "pictures": 96,
+   "all": 0.44750119928728066,
+   "thick": 0.19016413103070176,
+   "thick_or_thin": 0.2503323964465028,
+   "thin_line_fraction": 0.11508401323003233,
+   "thin_off_thick_line_fraction": 0.060168265415801024,
+   "thick_skeleton_mm_per_mm2": 5.89453125,
+   "thick_stroke_px": 3.2713737678800676
+  },
+  "g1_sprouts_svc": {
+   "pictures": 96,
+   "all": 0.5133779143582641,
+   "thick": 0.17114798844355958,
+   "thick_or_thin": 0.24072197996018008,
+   "thin_line_fraction": 0.11709924417849722,
+   "thin_off_thick_line_fraction": 0.06957399151662051,
+   "thick_skeleton_mm_per_mm2": 5.4187340095029235,
+   "thick_stroke_px": 3.20248125392026
+  },
+  "g1s_units_svc": {
+   "pictures": 96,
+   "all": 0.41591778840604804,
+   "thick": 0.15031465511022624,
+   "thick_or_thin": 0.18927616249711451,
+   "thin_line_fraction": 0.07679857023314866,
+   "thin_off_thick_line_fraction": 0.03896150738688827,
+   "thick_skeleton_mm_per_mm2": 4.181240862573099,
+   "thick_stroke_px": 3.646475854690424
+  },
+  "g1s_sprouts_svc": {
+   "pictures": 96,
+   "all": 0.47524880702475764,
+   "thick": 0.13758733155874886,
+   "thick_or_thin": 0.17391367566222296,
+   "thin_line_fraction": 0.06987223532721608,
+   "thin_off_thick_line_fraction": 0.03632634410347415,
+   "thick_skeleton_mm_per_mm2": 3.93961302997076,
+   "thick_stroke_px": 3.5417355736390257
+  },
+  "g1l_units_svc": {
+   "pictures": 96,
+   "all": 0.47739591448811175,
+   "thick": 0.233838138597934,
+   "thick_or_thin": 0.31479442592913204,
+   "thin_line_fraction": 0.16050014337344184,
+   "thin_off_thick_line_fraction": 0.08095628733119807,
+   "thick_skeleton_mm_per_mm2": 8.104943347953217,
+   "thick_stroke_px": 2.9259847854299035
+  },
+  "g1w_units_svc": {
+   "pictures": 96,
+   "all": 0.44750119928728066,
+   "thick": 0.19016413103070176,
+   "thick_or_thin": 0.25150102525536705,
+   "thin_line_fraction": 0.11625264203889658,
+   "thin_off_thick_line_fraction": 0.06133689422466528,
+   "thick_skeleton_mm_per_mm2": 5.89453125,
+   "thick_stroke_px": 3.2713737678800676
+  },
+  "r2_units_all_svc": {
+   "pictures": 96,
+   "all": 0.4685893811677631,
+   "thick": 0.25085302689289013,
+   "thick_or_thin": 0.31426669443963523,
+   "thin_line_fraction": 0.15036582770660203,
+   "thin_off_thick_line_fraction": 0.06341366754674517,
+   "thick_skeleton_mm_per_mm2": 7.248743603801169,
+   "thick_stroke_px": 3.5073380239654313
+  },
+  "r2_sprouts_all_svc": {
+   "pictures": 96,
+   "all": 0.5373304090561519,
+   "thick": 0.22401390181353875,
+   "thick_or_thin": 0.30852837531740535,
+   "thin_line_fraction": 0.15846890689923823,
+   "thin_off_thick_line_fraction": 0.08451447350386658,
+   "thick_skeleton_mm_per_mm2": 6.336291575292397,
+   "thick_stroke_px": 3.58378308284847
+  },
+  "g1_units_dvc": {
+   "pictures": 96,
+   "line_fraction": 0.01162914159885734,
+   "grown_fraction": 0.04292456573176362,
+   "empty": 0.0
+  },
+  "g1_sprouts_dvc": {
+   "pictures": 96,
+   "line_fraction": 0.013520047935422436,
+   "grown_fraction": 0.05008726392976685,
+   "empty": 0.0
+  },
+  "g1s_units_dvc": {
+   "pictures": 96,
+   "line_fraction": 0.008712303605436289,
+   "grown_fraction": 0.032440720942982455,
+   "empty": 0.0
+  },
+  "r2_units_all_dvc": {
+   "pictures": 96,
+   "line_fraction": 0.023567234930459372,
+   "grown_fraction": 0.06728542676592797,
+   "empty": 0.0
+  },
+  "r2_sprouts_all_dvc": {
+   "pictures": 96,
+   "line_fraction": 0.027047647773834255,
+   "grown_fraction": 0.07725979989035087,
+   "empty": 0.0
+  },
+  "g1_units_inner": {
+   "pictures": 96,
+   "fraction": 0.060652714356821326,
+   "skeleton_mm_per_mm2": 1.7898277595029242,
+   "stroke_px": 3.4429354272255535
+  },
+  "g1_sprouts_inner": {
+   "pictures": 96,
+   "fraction": 0.05922326310739843,
+   "skeleton_mm_per_mm2": 1.8133109466374269,
+   "stroke_px": 3.312296509087451
+  },
+  "g1lumen_units_inner": {
+   "pictures": 96,
+   "fraction": 0.0817518295893929,
+   "skeleton_mm_per_mm2": 2.7870636878654973,
+   "stroke_px": 2.9709752745854563
+  },
+  "g1lumen_sprouts_inner": {
+   "pictures": 96,
+   "fraction": 0.0836777902816251,
+   "skeleton_mm_per_mm2": 2.8514825475146206,
+   "stroke_px": 2.9703972327401735
+  },
+  "r2_units_all_inner": {
+   "pictures": 96,
+   "fraction": 0.06111484573378347,
+   "skeleton_mm_per_mm2": 2.351094206871345,
+   "stroke_px": 2.6349116487763644
+  },
+  "r2_units_loss_inner_large2": {
+   "pictures": 96,
+   "fraction": 0.0817518295893929,
+   "skeleton_mm_per_mm2": 2.7870636878654973,
+   "stroke_px": 2.9709752745854563
+  }
+ },
+ "real_training_parts": {
+  "giarratano_all": {
+   "fraction": 0.433718034973922
+  },
+  "rose1_svc": {
+   "thick": 0.1566934133559484,
+   "thick_or_thin": 0.1982264553025855,
+   "thin_line_fraction": 0.08250288124904864,
+   "thin_off_thick_line_fraction": 0.041533041946637095,
+   "thick_stats": {
+    "skeleton_mm_per_mm2": 5.381483752654735,
+    "stroke_px": 2.9667543226694364
+   }
+  },
+  "rose1_dvc": {
+   "line_fraction": 0.00936003653206341,
+   "grown_fraction": 0.03613760410550807
+  },
+  "octa500_large": {
+   "fraction": 0.06571736186683814,
+   "skeleton_mm_per_mm2": 2.4360823934837086,
+   "stroke_px": 2.734571232311455
+  }
+ }
+}

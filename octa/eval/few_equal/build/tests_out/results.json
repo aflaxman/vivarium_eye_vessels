@@ -1,0 +1,888 @@
+{
+ "sections": {
+  "guards": {
+   "checks": [
+    {
+     "test": "fd_guards.py is the first test's file, byte for byte",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "fd_machine.py and fd_tables.py are the first test's files, byte for byte",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "check_path refuses 281 planted paths of test parts and of sets outside the experiment (constructed as text, none opened)",
+     "holds": true,
+     "note": "281 refused"
+    },
+    {
+     "test": "check_path allows 9 paths of training and validation parts and of a saved network",
+     "holds": true,
+     "note": "9 allowed"
+    },
+    {
+     "test": "datasets.load('octa500_3m', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('octa500_3m', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of octa500_3m: only the training and validation parts are read"
+    },
+    {
+     "test": "datasets.load('rose1_svc', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('rose1_svc', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_svc: only the training and validation parts are read"
+    },
+    {
+     "test": "datasets.load('giarratano', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('giarratano', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of giarratano: only the training and validation parts are read"
+    },
+    {
+     "test": "datasets.load('rose1_dvc', 'test') is refused after install()",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "guards.load_part('rose1_dvc', 'test') is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_dvc: only the training and validation parts are read"
+    },
+    {
+     "test": "a set outside the experiment (octa500_6m) is refused",
+     "holds": true,
+     "note": "refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'rose1_dvc')"
+    },
+    {
+     "test": "check_run accepts a training image trained on and exactly the validation part scored",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a VALIDATION image among the trained is refused",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "a TEST image among the trained is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "a TEST image among the scored is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be scored: ['10451']"
+    },
+    {
+     "test": "a subset of the validation part as the scored images is refused",
+     "holds": true,
+     "note": "refused: the scored images are not exactly the validation part (scored ['10441', '10442', '10443', '10444', '10445', '10446', '10447', '10448', '10449'], valida"
+    },
+    {
+     "test": "the validation part in another order is refused",
+     "holds": true,
+     "note": "refused: the scored images are not exactly the validation part (scored ['10450', '10449', '10448', '10447', '10446', '10445', '10444', '10443', '10442', '10441'"
+    },
+    {
+     "test": "a scored image of a unit that was trained on is refused",
+     "holds": true,
+     "note": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['e']"
+    },
+    {
+     "test": "a scored picture that is, pixel for pixel, a trained one is refused",
+     "holds": true,
+     "note": "refused: the scored image 10441 is, pixel for pixel, the trained image 10301"
+    },
+    {
+     "test": "ROSE-1: a validation image (train_26) among the trained is refused",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['train_26']"
+    },
+    {
+     "test": "ROSE-1: an image of the test folder (test_01) among the trained is refused",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['test_01']"
+    }
+   ],
+   "code_sha256": {
+    "few_equal": {
+     "fd_core.py": "5374304cd01bf6117fb623bfc6a62441ee488f41ef9f17fd1d7c967ed263593b",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "5d22e991c9d0db5a9fb62781b9d48c5275211cd1854ba7c3c4385ce450fd61e7",
+     "fd_paths.py": "238feb93a1e9cea6784f79bffc9738c4e2dbfba2a41772b14847727582958a45",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "2a233ef4ed93adddd2996244f00bd4a1349bbeaeff805f7bea80eac1a37469ba"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "ended_utc": "2026-12-04 07:56:16",
+   "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d"
+  },
+  "plan": {
+   "checks": [
+    {
+     "test": "the addendum names the two earlier addenda by their present SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "steps, window, batch, the two rates, seed base, threads and the draws are the first test's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the two variants are: every arm at 0.002; every arm at 0.0003",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "floors 0.010, well above 0.040, the first test's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the scored images are the validation part (the first plan's, the guards', the harness's split)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the k images of every draw are the first plan's and the harness's own draw",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: every drawn image is of the training part",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: the scored images are the validation part (the first plan's, the guards', the harness's split)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: the k images of every draw are the first plan's and the harness's own draw",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: every drawn image is of the training part",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: the scored images are the validation part (the first plan's, the guards', the harness's split)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: the k images of every draw are the first plan's and the harness's own draw",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: every drawn image is of the training part",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `nullcurves` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `nullcurves_t2` is there with the plan's SHA-256, seed and threshold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `kreitner` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `kreitner_t2` is there with the plan's SHA-256, seed and threshold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `g1lumen_units_inner` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `g1lumen_units_inner_t2` is there with the plan's SHA-256, seed and threshold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `g1_units_inner` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `g1_units_inner_t2` is there with the plan's SHA-256, seed and threshold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m: the saved network of `kreitnerstroke` is there with the plan's SHA-256, seed and threshold",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: the saved network of `nullcurves` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: the saved network of `kreitner` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: the saved network of `g1s_units_svc` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rose1_svc: the saved network of `r2_units_all_svc` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: the saved network of `nullcurves` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: the saved network of `kreitner` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: the saved network of `g1_units_svc` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "giarratano: the saved network of `g1_sprouts_svc` is there with the plan's SHA-256, seed and threshold (the first test's file)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "17 saved networks are named",
+     "holds": true,
+     "note": "17"
+    },
+    {
+     "test": "OCTA-500: the two trainings of `nullcurves` are two files of one set (seed 0, the first test's; seed 1), with different SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "OCTA-500: the two trainings of `kreitner` are two files of one set (seed 0, the first test's; seed 1), with different SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "OCTA-500: the two trainings of `g1lumen_units_inner` are two files of one set (seed 0, the first test's; seed 1), with different SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "OCTA-500: the two trainings of `g1_units_inner` are two files of one set (seed 0, the first test's; seed 1), with different SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "270 trainings, each cell once",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "OCTA-500: for every k and draw, scratch and nine saved networks at both rates (20 cells)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "every cell of a training from scratch has the rate of its variant; every start too",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the three planted cells are cells of the blocks and of the first test (scratch at 0.002; a first training at 0.0003)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the order of the blocks is a, b, c, d, and within a group k = 1, 5, 20",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block a1: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block a5: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block a20: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block b1: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block b5: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block b20: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block c1: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block c5: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block c20: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block d5 rose1_svc: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block d5 giarratano: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block d1s rose1_svc: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block d1s giarratano: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block d1p rose1_svc: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "block d1p giarratano: every one of its cells is there for each of the three draws",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the planned minutes of all blocks are within the budget",
+     "holds": true,
+     "note": "157.5"
+    },
+    {
+     "test": "the readings before any label: 17 saved networks",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "few_equal": {
+     "fd_core.py": "5374304cd01bf6117fb623bfc6a62441ee488f41ef9f17fd1d7c967ed263593b",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "5d22e991c9d0db5a9fb62781b9d48c5275211cd1854ba7c3c4385ce450fd61e7",
+     "fd_paths.py": "238feb93a1e9cea6784f79bffc9738c4e2dbfba2a41772b14847727582958a45",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "2a233ef4ed93adddd2996244f00bd4a1349bbeaeff805f7bea80eac1a37469ba"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "ended_utc": "2026-12-04 07:56:16",
+   "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d"
+  },
+  "refusals": {
+   "checks": [
+    {
+     "test": "the planted addendum has another SHA-256 than the real one",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a record made under another addendum is refused, not used",
+     "holds": true,
+     "note": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/tests_out/refusals/runs/feweq"
+    },
+    {
+     "test": "a reading before any label made under another addendum is refused",
+     "holds": true,
+     "note": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_equal/build/tests_out/refusals/runs/feweq"
+    },
+    {
+     "test": "a draw that the plan does not have (3) is refused",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 1, draw 3, scratch) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a k that the plan does not have (2) is refused",
+     "holds": true,
+     "note": "the cell (fast, octa500_3m, k = 2, draw 0, scratch) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a cell that the plan does not have (ROSE-1 superficial, k = 20) is refused",
+     "holds": true,
+     "note": "the cell (fast, rose1_svc, k = 20, draw 0, scratch) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a cell that the plan does not have (Giarratano, k = 1, a start at 0.002) is refused",
+     "holds": true,
+     "note": "the cell (fast, giarratano, k = 1, draw 0, kreitner) is no cell of the plan: this experiment runs the cells that its addendum lists and no other"
+    },
+    {
+     "test": "a variant of the second experiment ('base') is refused",
+     "holds": true,
+     "note": "'base' is no variant of the plan (['fast', 'slow'])"
+    },
+    {
+     "test": "a start of another test (kreitnerstroke on Giarratano) is refused",
+     "holds": true,
+     "note": "'kreitnerstroke' is no start of giarratano in the plan (['scratch', 'nullcurves', 'kreitner', 'g1_units_svc', 'g1_sprouts_svc'])"
+    },
+    {
+     "test": "a test that the plan does not have (ROSE-1 deep) is refused",
+     "holds": true,
+     "note": "rose1_dvc is no test of the plan (['octa500_3m', 'rose1_svc', 'giarratano'])"
+    },
+    {
+     "test": "a reading before any label of a network from scratch is refused",
+     "holds": true,
+     "note": "a network from scratch has no zero-shot reading"
+    },
+    {
+     "test": "a reading before any label that the plan does not have is refused",
+     "holds": true,
+     "note": "'kreitnerstroke' is no start of giarratano in the plan (['scratch', 'nullcurves', 'kreitner', 'g1_units_svc', 'g1_sprouts_svc'])"
+    },
+    {
+     "test": "a VALIDATION image planted as the draw of a cell is refused before any training",
+     "holds": true,
+     "note": "refused: a VALIDATION image would be trained on: ['10441']"
+    },
+    {
+     "test": "a TEST identifier planted as the draw of a cell is refused before any training",
+     "holds": true,
+     "note": "refused: a TEST image would be trained on: ['10451']"
+    },
+    {
+     "test": "images that are not the draw the addendum lists are refused",
+     "holds": true,
+     "note": "the images of draw 1 (k = 1, octa500_3m) are not those the addendum lists"
+    },
+    {
+     "test": "a saved network with another SHA-256 than the addendum's is refused",
+     "holds": true,
+     "note": "the saved network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/kreitner__octa500_3m__unet__s0"
+    },
+    {
+     "test": "a second training that is named by the first training's SHA-256 is refused",
+     "holds": true,
+     "note": "the saved network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/kreitner__octa500_3m__unet__s1"
+    },
+    {
+     "test": "the harness's own loader of the test part of octa500_3m is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "the harness's own loader of the test part of rose1_svc is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "the harness's own loader of the test part of giarratano is refused",
+     "holds": true,
+     "note": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; the TEST parts are kept for one final comparison"
+    },
+    {
+     "test": "no training was started by any refusal",
+     "holds": true,
+     "note": "0"
+    },
+    {
+     "test": "no record was written by any refusal",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "few_equal": {
+     "fd_core.py": "5374304cd01bf6117fb623bfc6a62441ee488f41ef9f17fd1d7c967ed263593b",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "5d22e991c9d0db5a9fb62781b9d48c5275211cd1854ba7c3c4385ce450fd61e7",
+     "fd_paths.py": "238feb93a1e9cea6784f79bffc9738c4e2dbfba2a41772b14847727582958a45",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "2a233ef4ed93adddd2996244f00bd4a1349bbeaeff805f7bea80eac1a37469ba"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "ended_utc": "2026-12-04 07:57:56",
+   "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d"
+  },
+  "weights": {
+   "checks": [
+    {
+     "test": "`nullcurves`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`nullcurves_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`kreitner`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`kreitner_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`g1lumen_units_inner`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`g1lumen_units_inner_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`g1_units_inner`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`g1_units_inner_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`kreitnerstroke`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`nullcurves`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.824)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`kreitner`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.921)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`g1lumen_units_inner`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.896)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`g1_units_inner`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.770)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "`kreitnerstroke` is another network than both trainings of `kreitner`",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "few_equal": {
+     "fd_core.py": "5374304cd01bf6117fb623bfc6a62441ee488f41ef9f17fd1d7c967ed263593b",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "5d22e991c9d0db5a9fb62781b9d48c5275211cd1854ba7c3c4385ce450fd61e7",
+     "fd_paths.py": "238feb93a1e9cea6784f79bffc9738c4e2dbfba2a41772b14847727582958a45",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "2a233ef4ed93adddd2996244f00bd4a1349bbeaeff805f7bea80eac1a37469ba"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "ended_utc": "2026-12-04 07:57:57",
+   "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d"
+  },
+  "tables": {
+   "checks": [
+    {
+     "test": "180 hand-made records are read and none is a problem",
+     "holds": true,
+     "note": "[]"
+    },
+    {
+     "test": "k = 1, nullcurves: nothing at 0.002, nothing at 0.0003 -> no difference shown",
+     "holds": true,
+     "note": "('nothing', 'nothing', 'no difference shown')"
+    },
+    {
+     "test": "k = 1, kreitner: nothing at 0.002, up at 0.0003 -> it depends on the rate",
+     "holds": true,
+     "note": "('nothing', 'up', 'it depends on the rate')"
+    },
+    {
+     "test": "k = 1, g1lumen_units_inner: up at 0.002, up at 0.0003 -> helps",
+     "holds": true,
+     "note": "('up', 'up', 'helps')"
+    },
+    {
+     "test": "k = 1, g1_units_inner: differ at 0.002, differ at 0.0003 -> it depends on the training",
+     "holds": true,
+     "note": "('differ', 'differ', 'it depends on the training')"
+    },
+    {
+     "test": "k = 1, kreitnerstroke: down at 0.002, down at 0.0003 -> costs",
+     "holds": true,
+     "note": "('down', 'down', 'costs')"
+    },
+    {
+     "test": "the paired difference, its mean and spread are those worked out by hand (0.020, 0.022, 0.018 -> 0.0200 \u00b1 0.0020)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the range without one image of a difference that is the same on every image is that difference",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the first test's unequal difference is start at 0.0003 minus scratch at 0.002 (+0.020 - 0.010 = +0.010) and its two parts add up",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the rate effect of scratch is +0.010 (0.002 minus 0.0003) and reads up",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "chosen on the k images: every arm at 0.002 (higher score on the k images), so the column is the 0.002 column",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "what two trainings lie apart: training 1 minus training 2 of g1_units_inner at 0.002 is +0.0197",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "k = 5: a lead of 0.0104 that rests on one validation image reads up and is marked THIN (0.0 without that image)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a pair of sets: g1lumen minus kreitner is up in all four pairings at 0.002 and nothing in all four at 0.0003 -> it depends on the rate",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "g1lumen minus nullcurves: up in all four pairings at both rates -> a better start",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "g1_units_inner minus kreitner: the pairings do not agree -> it depends on the training",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "a pair with a set of one training has two pairings",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "over k: g1lumen helps at k = 1, 5, 20 -> carried, up; kreitner -> nothing carried, but carried at 0.0003",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "rule 7: a gain of 0.020 at k = 1 is no more than a saving of training time; at k = 20 it speaks for better use of labels",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the markdown is written and names every statement",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "the reading that is set into the answer names each planted statement in its fixed form of words",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "few_equal": {
+     "fd_core.py": "5374304cd01bf6117fb623bfc6a62441ee488f41ef9f17fd1d7c967ed263593b",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "5d22e991c9d0db5a9fb62781b9d48c5275211cd1854ba7c3c4385ce450fd61e7",
+     "fd_paths.py": "238feb93a1e9cea6784f79bffc9738c4e2dbfba2a41772b14847727582958a45",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "2a233ef4ed93adddd2996244f00bd4a1349bbeaeff805f7bea80eac1a37469ba"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "ended_utc": "2026-12-04 11:28:15",
+   "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d"
+  },
+  "reproduce": {
+   "checks": [
+    {
+     "test": "octa500_3m, k = 1, draw 0, scratch at 0.002: 34 fields are the first test's record, number for number (Dice 0.878652)",
+     "holds": true,
+     "note": "differ: []"
+    },
+    {
+     "test": "octa500_3m, k = 1, draw 0, scratch at 0.002: made under this addendum, with the rate and steps of the first test's cell",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 1, draw 0, scratch at 0.002: the loss of every step is kept and gives the first test's first and last loss",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 1, draw 0, g1lumen_units_inner at 0.0003: 34 fields are the first test's record, number for number (Dice 0.891961)",
+     "holds": true,
+     "note": "differ: []"
+    },
+    {
+     "test": "octa500_3m, k = 1, draw 0, g1lumen_units_inner at 0.0003: made under this addendum, with the rate and steps of the first test's cell",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 1, draw 0, g1lumen_units_inner at 0.0003: started from the first test's file",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 1, draw 0, g1lumen_units_inner at 0.0003: the loss of every step is kept and gives the first test's first and last loss",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 5, draw 1, kreitner at 0.0003: 34 fields are the first test's record, number for number (Dice 0.888797)",
+     "holds": true,
+     "note": "differ: []"
+    },
+    {
+     "test": "octa500_3m, k = 5, draw 1, kreitner at 0.0003: made under this addendum, with the rate and steps of the first test's cell",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 5, draw 1, kreitner at 0.0003: started from the first test's file",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "test": "octa500_3m, k = 5, draw 1, kreitner at 0.0003: the loss of every step is kept and gives the first test's first and last loss",
+     "holds": true,
+     "note": ""
+    }
+   ],
+   "code_sha256": {
+    "few_equal": {
+     "fd_core.py": "5374304cd01bf6117fb623bfc6a62441ee488f41ef9f17fd1d7c967ed263593b",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "5d22e991c9d0db5a9fb62781b9d48c5275211cd1854ba7c3c4385ce450fd61e7",
+     "fd_paths.py": "238feb93a1e9cea6784f79bffc9738c4e2dbfba2a41772b14847727582958a45",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "2a233ef4ed93adddd2996244f00bd4a1349bbeaeff805f7bea80eac1a37469ba"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "ended_utc": "2026-12-04 08:01:46",
+   "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d"
+  }
+ }
+}

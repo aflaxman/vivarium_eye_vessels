@@ -1,0 +1,74 @@
+104c104
+<     return f"k = {k}: **{p['statement']}**; at 0.002 {side('fast')}; at 0.0003 {side('slow')}"
+---
+>     return f"k = {k}: **{p['statement']}** (one draw of each set); at 0.002 {side('fast')}; at 0.0003 {side('slow')}"
+131c131,132
+<         L += ["**Each set against training from scratch at the same rate** (addendum 4.3, 4.4, 5):", ""]
+---
+>         L += ["**Each set against training from scratch at the same rate** (addendum 4.3, 4.4, 5). Every start is ONE DRAW of its simulated set: the size of a difference to scratch may hang on that draw, "
+>               "which this experiment does not measure (note of the coordinator, 11:22 UTC).", ""]
+139c140,142
+<         L += ["", "**One set against another at the same rate** (addendum 4.5; in brackets the mean of every pairing of trainings, with its reading where it has one):", ""]
+---
+>         L += ["", "**One set against another at the same rate** (addendum 4.5; in brackets the mean of every pairing of trainings, with its reading where it has one). ONE DRAW OF EACH SET: every sentence below "
+>               "compares one draw of one simulated set with one draw of another, and NO RANKING OF THE STARTS is drawn from it (note of the coordinator, 11:22 UTC: in the check of another experiment, drawing a "
+>               "simulated set again moved its score before any label by 0.003 to 0.004 of Dice on this validation part of OCTA-500; passed on, not verified here; the two trainings of a set do not show it).", ""]
+159a163,164
+>     if not ks:
+>         return f"(nothing of {TEST_WORD[test]} was run)"
+189a195,216
+> def describe(doc: dict, plan: dict, test: str) -> str:
+>     """A DESCRIPTION (no reading): the mean over the trainings of a set of its difference to scratch, and the mean over the pairings of two sets, per k and rate; in points (0.01 of Dice)."""
+>     t = doc["tests"][test]
+>     ks = list(t["k"])
+>     pt = lambda xs: "–" if not xs or any(x is None for x in xs) else f"{100 * sum(xs) / len(xs):+.1f}"  # noqa: E731
+>     L = ["| in points of Dice, mean over the trainings (a description) | " + " | ".join(f"k = {k}: both at 0.002 / both at 0.0003" for k in ks) + " |", "|---|" + "---|" * len(ks)]
+>     for sname in plan["sets"][test]:
+>         L.append(f"| `{sname}` minus scratch | " + " | ".join(f"{pt(t['k'][k]['sets'][sname]['fast_means'])} / {pt(t['k'][k]['sets'][sname]['slow_means'])}" for k in ks) + " |")
+>     L.append("| scratch at 0.002 minus scratch at 0.0003 | " + " | ".join(pt([t["k"][k]["rate_effect"].get("scratch", {}).get("mean") if t["k"][k]["rate_effect"].get("scratch", {}).get("n") == 3 else None]) for k in ks) + " |")
+>     for n, (a, b) in enumerate(plan["set_pairs"][test]):
+>         cells = []
+>         for k in ks:
+>             p = t["k"][k]["pairs"][n]
+>             both = []
+>             for r in ("fast", "slow"):
+>                 ms = [x.get("mean") if x["n"] == 3 else None for x in p["pairings"][r]]
+>                 both.append(pt(ms) + ("" if "–" == pt(ms) or len(ms) == 1 else f" ({100 * min(ms):+.1f} to {100 * max(ms):+.1f})"))
+>             cells.append(" / ".join(both))
+>         L.append(f"| `{a}` minus `{b}` (one draw of each set; range over the pairings of trainings) | " + " | ".join(cells) + " |")
+>     return "\n".join(L)
+> 
+> 
+192c219,221
+<     title = next(x for x in md.split("\n") if x.startswith("## ") and TEST_WORD[test].split()[0] in x)
+---
+>     title = next((x for x in md.split("\n") if x.startswith("## ") and TEST_WORD[test].split()[0] in x), None)
+>     if title is None:
+>         return f"(nothing of {TEST_WORD[test]} was run)"
+197c226
+<         return f"(no block '{heading}' for {test} in results.md)"
+---
+>         return f"(not run: {TEST_WORD[test]}, {heading})"
+215a245,258
+> def cut_words(plan: dict) -> str:
+>     missing: dict[str, int] = {}
+>     for j in fd_plan.jobs(plan):
+>         if not all((fd_paths.RUNS / f"{n}.json").exists() for n in j["records"]):
+>             missing[j["block"]] = missing.get(j["block"], 0) + 1
+>     ends = [x for x in (fd_paths.LOGS / "queue.log").read_text().splitlines() if "queue ended (" in x]
+>     spent = sum(json.loads(x).get("wall_s", 0.0) for x in (fd_paths.LOGS / "queue_jobs.jsonl").read_text().splitlines() if json.loads(x).get("kind") not in ("tables", "compare")) / 60.0
+>     if not missing:
+>         return f"Nothing: every block of the plan was run ({spent:.1f} minutes of jobs of the {plan['budget_minutes']} of the budget)."
+>     why = ends[-1].split("queue ended (", 1)[1].split("): ", 1)[0] if ends else "the queue has not ended"
+>     return ("NOT RUN: " + "; ".join(f"the block '{b}' ({n} jobs)" for b, n in missing.items()) + f". The queue's own words at its end: \"{why}\". The jobs took longer than the plan assumed "
+>             "(the planned seconds were the first test's; the machine was busier), so the minutes ran out before the plan did. Nothing was run in another order to mend it, and nothing is said about what was not run.")
+> 
+> 
+236c279,281
+<     text = text.replace("<<READING>>", reading(doc, plan)).replace("<<CHECK>>", check_words()).replace("<<QUEUE>>", queue_words()).replace("<<SHA>>", sha)
+---
+>     for part in ("SECTION0", "RAN", "AFTER"):  # the three parts of the text that were written after the numbers: answer_section0.md, answer_ran.md, answer_after.md
+>         text = text.replace(f"<<{part}>>", (fd_paths.REAL_ROOT / f"answer_{part.lower()}.md").read_text().strip("\n"))
+>     text = text.replace("<<READING>>", reading(doc, plan)).replace("<<CHECK>>", check_words()).replace("<<QUEUE>>", queue_words()).replace("<<CUT>>", cut_words(plan)).replace("<<SHA>>", sha)
+239a285
+>     text = re.sub(r"<<DESCRIBE (\w+)>>", lambda m: describe(doc, plan, m.group(1)), text)

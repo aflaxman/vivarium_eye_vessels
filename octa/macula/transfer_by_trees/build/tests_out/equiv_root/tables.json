@@ -1,0 +1,73 @@
+{
+ "addendum_sha256": "1e0da2c662bc4d54fa1ca8c71c23854f82c9b4c69cce753756e4993e6ec36dc9",
+ "written_utc": "2026-12-04 04:36:03",
+ "records": 1,
+ "reference_records": 0,
+ "jobs_of_the_plan": 1,
+ "tests": {
+  "giarratano": {
+   "title": "Giarratano, every visible vessel (Dice, 9 validation regions 22 to 30)",
+   "score": "Dice",
+   "floor": 0.01,
+   "set": "g1_units_svc",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1_units_svc",
+     "seeds_done": [
+      0
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8433585809332278
+      },
+      "mean": 0.8433585809332278,
+      "sd": null,
+      "thresholds": {
+       "0": 0.2
+      },
+      "end_of_grid": {
+       "0": false
+      },
+      "marked_fraction": {
+       "0": 0.4310268486092662
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8447536775230012
+      },
+      "mean": 0.8447536775230012,
+      "sd": null,
+      "thresholds": {
+       "0": 0.25
+      },
+      "end_of_grid": {
+       "0": false
+      },
+      "marked_fraction": {
+       "0": 0.42351299494156636
+      }
+     },
+     "label_fraction_real": 0.3713051295468878,
+     "label_fraction_of_the_set": 0.44919126309421475,
+     "ceiling": {
+      "0": false
+     },
+     "highest_output": {
+      "0": 0.9999970197677612
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0
+     },
+     "train_time_s": {
+      "0": 169.21736865300045
+     }
+    }
+   },
+   "pairs": {},
+   "note": "The validation part of Giarratano is NOT clean for this project's pictures (the stroke of an 'all' label was fitted on regions 1 to 30); it is clean for THIS comparison, because the three sets share one renderer and one label rule.",
+   "reads": null
+  }
+ },
+ "versions_of_the_code_among_the_records": 1
+}

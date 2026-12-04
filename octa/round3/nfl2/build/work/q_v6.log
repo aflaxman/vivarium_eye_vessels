@@ -1,0 +1,23 @@
+03:54:20 v6 eye6001_4p5mm_disc exit 0 load 2.55 "seconds_make": 18.19, "seconds_nfl": 6.28, "peak_memory_mb": 666.5
+03:54:51 v6 eye6002_4p5mm_disc exit 0 load 2.33 "seconds_make": 16.69, "seconds_nfl": 5.9, "peak_memory_mb": 666.6
+03:55:19 v6 eye6003_4p5mm_disc exit 0 load 2.67 "seconds_make": 15.56, "seconds_nfl": 4.98, "peak_memory_mb": 633.5
+03:55:44 v6 eye6004_4p5mm_disc exit 0 load 3.04 "seconds_make": 12.17, "seconds_nfl": 3.8, "peak_memory_mb": 591.7
+03:55:44 q_dev v6 done
+03:56:05 v6 wiring_eye6001_4p5mm_disc.json exit 0 load 3.62
+03:56:24 v6 wiring_eye6002_4p5mm_disc.json exit 0 load 3.23
+03:56:44 v6 wiring_eye6003_4p5mm_disc.json exit 0 load 3.17
+03:56:48 v6 wiring_eye6004_4p5mm_disc.json exit 0 load 3.16
+03:57:29 v6 through_eye6001_4p5mm_disc.json exit 0 load 3.08
+03:58:02 v6 through_eye6002_4p5mm_disc.json exit 0 load 3.05
+03:58:41 v6 through_eye6003_4p5mm_disc.json exit 0 load 3.24
+03:59:04 v6 through_eye6004_4p5mm_disc.json exit 0 load 3.00
+03:59:07 v6 head_eye6001_4p5mm_disc.json exit 0 load 3.00
+03:59:09 v6 head_eye6002_4p5mm_disc.json exit 0 load 3.00
+03:59:11 v6 head_eye6003_4p5mm_disc.json exit 0 load 3.00
+03:59:13 v6 head_eye6004_4p5mm_disc.json exit 0 load 3.00
+03:59:19 v6 saved_eye6001_4p5mm_disc.json exit 0 load 3.08
+03:59:26 v6 saved_eye6002_4p5mm_disc.json exit 0 load 3.15
+03:59:35 v6 saved_eye6003_4p5mm_disc.json exit 0 load 3.05
+04:00:01 v6 saved_eye6004_4p5mm_disc.json exit 0 load 3.18
+04:00:01 q_measure v6 wiring through head saved done
+04:00:01 q_v6 disc done

@@ -1,0 +1,65 @@
+## 1. Were the rules fixed first? Yes.
+
+- `build/addendum.md` was last written at 05:21:28 and is read-only. Its SHA-256 (`8553805c...80a3`) is in all 43 records (`code/v_tables.py`).
+- The five files of the builder whose checksums a record holds were last changed between 04:02 and 04:20; the checksums in the 43 records are those of the files as they lie now, and so are those of the five files of the few-label stage and the seven of the harness.
+- No file of the twelve sets is newer than the addendum (newest 05:18:48). My own computation of the twelve fingerprints from the files as they lie now gives the twelve of the plan block.
+- Trainings outside the queue, from the builder's `tests_out/` and logs: 04:33:09, one full training whose "U" set is a link to the EXISTING set `octa/grader/sets/g1_units_svc` (fingerprint `02cec451...`; no set of the experiment was complete then); 06:37:10 to 06:44:58, nine planted trainings of 300 steps (the U set of OCTA-500, a copy, shifted labels); the queue from 06:45:30, its first training at 06:46:35; 09:31:14, the existing deep set once more. No training on a set of the experiment before the addendum; the first is 76 minutes after it.
+- No two trainings of the queue overlap in time (records).
+- The builder's list of what was changed after a number was seen, against its log: complete but for one line. The log has, at 05:22, after the addendum and before any training, a mended line of `code/tt_go.sh` (a check that matched its own text; nothing had run); the list of the answer does not have it. Nothing hangs on it.
+
+## 2. The guards: no test part was opened by anything I could trace
+
+- **Read**: the code that a training runs (the harness's `train`, `datasets`, `metrics`, `models`, `experiments`, `paths`, `simset`; the few-label stage's `fd_guards`, `fd_core`, `fd_machine`, `fd_paths`, `fd_plan`; the builder's `tt_core`, `tt_plan`, `tt_paths`, `tt_run_one`, `tt_rule`, `tt_queue`, `tt_tables`) has no wildcard and no listing over a folder of a real set. The two listings in `datasets.py` are the loaders of ROSE-2 and ROSE-O, which the guards replace by a refusal. The builder's other scripts read no real picture (the picture row takes its real values from the macula harness's `real_reference.json`).
+- **Planted paths** (`code/v_guards.py`, no PyTorch): the guards against a planted tree of my own with the layout of the real folders: 26 of 26 checks hold. Every file of every test part is refused (72 of ROSE-1, 50 of Giarratano, 100 of OCTA-500), every file of the training and validation parts is let through, and refused are: a test eye planted in the validation folder, a validation name in the test folder, a link from outside, a link inside the validation folder that leads to a test image, a path that climbs out, a folder given as a path, ROSE-2, ROSE-O, the 6 mm set. `check_scored` refuses everything that is not exactly the validation part in its order.
+- **What a scoring run opens** (`strace -f -e trace=%file` of my four scoring runs, which go through the same loader and the same guards as the builder's runner; `work/v_strace.json`): ROSE-1 deep 60 files (`DVC/train/img` and `gt`, 01 to 30), ROSE-1 superficial 90 (`SVC/train/img`, `gt`, `thin_gt`, 01 to 30), Giarratano 60 (regions 1 to 30), OCTA-500 300 (`train/` 10301 to 10440, `val/` 10441 to 10450). No file of a test part was opened and no folder of a real set was opened, so none was listed.
+- **Seen in the harness, not in the builder's code**: `datasets._octa500` asks whether `<eye>.bmp` exists in `train/`, `val/` AND `test/` for every eye it loads. That is a stat call on a name that is not there in the test folder (150 of them in a run): no open, no read, no listing. It is said here because "not touched" would be too strong a word.
+- **The scored images** are exactly the validation parts as I typed them from the task's text, in all 43 records (10441 to 10450; 22 to 30; train_26 to train_30), and the second threshold's images exactly the training parts.
+- **Limit**: the builder's 36 trainings cannot be traced after the fact. What I traced is the same code path run by me.
+- **Not done**: a trial of the guards against the real test folders. I wrote a command that would have asked the loader for the test parts to see it refused; the session's permission system refused the command, rightly; it was not run and its script was not written. The planted tree exercises the same lines.
+
+## 3. The sets: the builder's files are what the pipeline gives; U is the pinned engine's eye; and the sets differ in far more than the trees
+
+**3.1 Bytes.** Eyes 6509, 6514, 6519, 6524 (my choice: two odd, two even and so mirrored, the eye of five acquisitions, an eye of the threshold pictures, the eye whose S label holds capillary pieces), each under U, S and B\*, grown by me as a WHOLE RUN of the patched copy in a fresh process (`plexus.run(seed, parameters of the variant file)`; not the builder's develop-once-close-thrice), then network, pictures and labels by copies of the builder's `tt_network.py` and `tt_render.py` (one line of `tt_paths.py` changed: the output folder):
+- my whole runs give the builder's digests in every leaf for all twelve eye-and-root pairs (state 554 to 786 leaves, node table 49);
+- the twelve network checksums and the checksums of the bed prototype's files are those of the builder's records;
+- **1,071 of 1,071 files are the builder's files byte for byte** (the pictures of the three slabs with round 2's labels, and the pictures and every label of the four sets). `work/v_bytes.json`.
+
+**3.2 The pinned engine.** My whole runs of the pinned engine (`wt/engine_pin/src`, 124 parameters) of eyes 6514 and 6519 against my whole runs of the patched copy under `U.json` (139 parameters), leaf by leaf by a walk of my own: 587 of 590 and 544 of 547 shared leaves of the state are equal; the three that differ are lists of keys; nothing is in the pinned state alone; the node table is equal in all 49 leaves. The pinned runs' digests against the builder's U digests: the same three lists of keys and nothing else. (`work/v_pinned.json`. The generator of the engine is not compared: it is taken out of a state before it is kept.)
+
+**3.3 The eyes.** The twelve sets hold eyes e6501 to e6524 and no other; no eye of 6001 to 6008.
+
+**3.4 The draws, by reading.** The bed prototype makes every generator from `[seed of the eye, stream (, tile)]`; the renderer from `[noise seed, volume (, stream)]` and `[noise seed, 200 + zone]`; the label code draws nothing on the way to a label (its three generators are in `numbers()`, `calibrate()` and `planted()`). No name of a variant or root stands in a branch of the builder's pipeline but `VARIANT_OF[root]`, which picks the variant file. So by what goes IN the three sets of a test differ by the variant file alone. That stands.
+
+**3.5 By what comes OUT they do not, and by much more than the builder wrote.** The bed prototype reads the kind of every pathway at the tissue site of a terminal of the node table, or at its row number where it has no site, and hangs its units on those terminals. S and B\* take 11 % of the drawn length out of the 3 mm field (7.22 to 6.44 and 6.45 mm/mm2) and so change the terminals; the bed of the field is then very nearly another draw. Measured on the builder's own sets, all 96 pictures, the same eye and the same noise seed (`code/v_same_pictures*.py`):
+
+| slab | U : S | U : B\* | S : B\* | U : U with other noise (the same bed) | U : U of another eye |
+|---|---|---|---|---|---|
+| both (OCTA-500 recipe) | 0.35 | 0.47 | 0.38 | 0.88 | 0.07 |
+| superficial | 0.36 | 0.54 | 0.41 | 0.93 | 0.05 |
+| deep | 0.24 | 0.27 | 0.26 | 0.88 | 0.04 |
+
+(correlation of the grey values, mean of 96). It is no shift of the same capillaries (best correlation over shifts of up to 3 px, outside 0.6 mm: deep 0.19 and 0.22, the same bed under other noise 0.88) and it is not only where the trees changed: in the deep slab the correlation outside 1.4 mm is 0.20 (S) and 0.23 (B\*), in the ring 0.19 and 0.22. The thin-line labels of the superficial sets agree with U's by a Dice of 0.15 (S) and 0.25 (B\*); two noise draws of U agree by 0.60. In the deep slab B\* is no nearer U than S is.
+
+The builder looked for this in a field 8 mm from the fovea, found 6 % and 4 % of the pieces without a partner, and wrote "about a twentieth of the capillary pieces". That number is of a field the sets do not show. In the field of the sets the three sets of a test are three draws of the capillary bed on the same 24 eyes. This is the fault of the experiment that matters (section 8, A1): a seed-by-seed difference takes the scatter of training out and leaves the scatter of the DRAW OF THE BED in, there is ONE set per kind of trees, and the floors of the addendum are of the scatter between two trainings of ONE set.
+
+## 4. The numbers: they are right
+
+- **The tables again** from the 43 records by code of my own (`code/v_tables.py`: plain JSON, means from the per-image scores, my own rule): every mean, every per-seed score, every difference, SD and word of the builder's summary table comes out the same. Seven pairs read nothing, one reads better.
+- **Every saved network scored again**, not three: all 36 networks of the experiment and the 7 of the existing sets, from their saved files, by my code behind the guards (`code/v_score.py`: the harness's loaders, network and metrics; thresholds chosen by my own function; Dice also by my own): both thresholds of all 43 are the records', and every score of every validation image in both readings is the record's (largest difference 0.0).
+- **One training run again**: the builder's set U / ROSE-1 deep / seed 0 (the one with the ceiling), by direct calls of the harness with nothing of the builder's code (`code/v_train.py`): the trained network is the builder's saved network tensor for tensor, bit for bit; losses, thresholds and every score are the record's; the ceiling is there again (highest output 0.7766). The damaged training of seed 0 is what that set and seed give on this machine.
+- **The chance of rule 8**, by a simulation of my own (2,000,000 draws): one sign alone 25.0 of 100; a pair passes one sign and mean above spread in 21.1; either pair of a test 35.9; at least one of eight 83.2; with a floor of 1 / 1.5 / 2 / 3 SDs between trainings 12.5 / 5.0 / 1.3 / 0.02; a true difference of 1 / 2 / 3 / 5 SDs is read in 41 / 74 / 94 / 99.9. These are the addendum's numbers, under its model of independent trainings. What that model is worth here is section 6.
+- **The picture row**: the builder's table from its 72 per-picture results by my arithmetic: the same. Twelve pictures (my four eyes, three kinds) measured again by the macula harness's `measure_picture`: largest difference 0. The label fractions of the twelve sets and the node-table statistics of the answer, computed again: the same.
+
+## 5. Is U what the earlier sets were? By the builder's rule yes; by the spread between seeds no, on three tests of four
+
+| test | U (three seeds) | existing set (seeds 0, 1) | U minus existing, reading 1 | reading 2 | best threshold on the validation part (description only) | SD between seeds: U; existing |
+|---|---|---|---|---|---|---|
+| OCTA-500 | 0.8663, 0.8664, 0.8697 | 0.8737, 0.8764 | -0.0076 | -0.0049 | -0.0047 | 0.0020; 0.0019 |
+| Giarratano | 0.8498, 0.8474, 0.8436 | 0.8434, 0.8419 | +0.0043 | +0.0084 | +0.0080 | 0.0031; 0.0010 |
+| ROSE-1 superficial | 0.6663, 0.6644, 0.6620 | 0.6725 | -0.0083 | -0.0003 | -0.0008 | 0.0022; one training |
+| ROSE-1 deep | 0.3774, 0.5663, 0.5698 | 0.5817, 0.6624 | -0.1175 | -0.1121 | -0.1115 | 0.110; 0.057 |
+
+(Giarratano and ROSE-1: validation parts that are not clean for this project's pictures, clean for a comparison of sets that share renderer and label rule.) "Near" in the addendum is "within two floors", and by that U is near on all four, as the builder says. But U differs from the existing set by more than the spread between seeds on OCTA-500 (four SDs; Welch p 0.04) and on Giarratano, and on ROSE-1 superficial in reading 1. Why:
+- **The threshold of two simulated eyes.** Reading 1 takes its threshold from the nine pictures of eyes 6523 and 6524. On OCTA-500 they put U's threshold at 0.10 to 0.15 where the existing set's eyes gave 0.5 and the real training part gives 0.30 to 0.45: 0.3 of the 0.76 points. On ROSE-1 superficial they give 0.5 where the existing set had 0.25: all of the 0.8 points (reading 2: -0.0003).
+- **The draw of the set.** What is left at any threshold (OCTA-500 -0.5 of a point, Giarratano +0.8, deep -0.05 in the seeds without a ceiling) is the difference between two sets of the SAME kind of trees: other eyes, another bed. It is as large as what S and B\* differ from U by on the same tests. That is the yardstick the reading lacks.
+- **ROSE-1 deep**: seed 0 of U (and of S and B\*) ends in a network with a ceiling; the existing set's seed 0 does not. The builder found and said this.

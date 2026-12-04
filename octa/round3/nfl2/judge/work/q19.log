@@ -1,0 +1,31 @@
+{"probe": "PARAMS['nfl'] changed: {'revive': False}", "seed": 6005, "side": 6.0, "seconds_make": 28.33, "peak_memory_mb": 708.4} {"asked_by_rule_2_2_mm": 674.62, "capillaries_as_traced_where_the_sheet_is_mm": 791.99, "capillaries_clear_of_drawn_walls_mm": 678.83, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 608.3, "capillaries_without_parts_under_the_least_length_mm": 602.74, "capillaries_on_ears_mm": 485.57, "joins_on_ears_mm": 107.19, "bed_made_over_asked": 0.879}
+08:12:16 exit 0 6005_fovea6.build.json load 5.31
+{"probe": "no_bed0", "seed": 6005, "side": 6.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 25.79, "peak_memory_mb": 548.5, "pythonhashseed": "0", "segments": 364656, "md5": {"_nodes.parquet": "9e9b584d83338b463e41a18139297efe", "_segments.parquet": "07aa28a9d155323453a286f7a9808864", "_layers.npz": "9124e484c66a978c95c847dc18228938"}}
+08:12:44 exit 0 6005_fovea6.build.json load 5.46
+6005_fovea6 against 6005_fovea6
+   the other beds (everything but the nerve fibre bed and the links) | 364656 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 48249 | farthest inside um None
+   drawn vessels (role 0) | 31212 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 31212 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 105464 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 49 | farthest inside um None
+     of it the terminal ring (role 4) | 220 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 111265 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 99727 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 16988 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16988 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 59621 | NOW only 59621 (592.76 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2868
+   links | 26387 | NOW only 26387 (103.03 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2877
+08:12:48 exit 0 probe_revive_off_6005_fovea6_vs_no_bed0.json load 5.43
+{"probe": "PARAMS['nfl'] changed: {'revive': False}", "seed": 6002, "side": 6.0, "seconds_make": 31.75, "peak_memory_mb": 759.3} {"asked_by_rule_2_2_mm": 764.31, "capillaries_as_traced_where_the_sheet_is_mm": 897.12, "capillaries_clear_of_drawn_walls_mm": 772.52, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 680.27, "capillaries_without_parts_under_the_least_length_mm": 673.74, "capillaries_on_ears_mm": 548.67, "joins_on_ears_mm": 120.16, "bed_made_over_asked": 0.875}
+08:13:20 exit 0 6002_fovea6.build.json load 4.98
+{"probe": "no_bed0", "seed": 6002, "side": 6.0, "centre": [0.0, 0.0], "halo": null, "seconds_make": 18.42, "peak_memory_mb": 549.1, "pythonhashseed": "0", "segments": 380513, "md5": {"_nodes.parquet": "c548ed42d45e808e104694ce861ee17d", "_segments.parquet": "12d0cc501d53b9a341a74d4df001abde", "_layers.npz": "464161c8406de83fe17ac1e5155cb219"}}
+08:13:40 exit 0 6002_fovea6.build.json load 4.64
+6002_fovea6 against 6002_fovea6
+   the other beds (everything but the nerve fibre bed and the links) | 380513 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 43528 | farthest inside um None
+   drawn vessels (role 0) | 28666 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 28666 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 112867 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 71 | farthest inside um None
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 114050 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 110139 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 14791 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14791 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 67267 | NOW only 67267 (668.83 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2776
+   links | 27821 | NOW only 27821 (111.16 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2780
+08:13:42 exit 0 probe_revive_off_6002_fovea6_vs_no_bed0.json load 4.58
+08:13:42 Q19 done

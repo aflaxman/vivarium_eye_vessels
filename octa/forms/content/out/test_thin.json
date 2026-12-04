@@ -1,0 +1,50 @@
+{
+ "share 0.85": {
+  "asked": 7984.9,
+  "left": 7984.0,
+  "over_by_pieces": -0.8999999999996362,
+  "new_blind_ends": 0,
+  "edges_cut_in_part": 0,
+  "nonremovable_taken": 0,
+  "counted_before": 9394.0,
+  "counted_after": 7984.0,
+  "target": 7984.9,
+  "chains_taken": 468,
+  "pieces_taken": 1410,
+  "tips_before": 203,
+  "tips_after": 203,
+  "passed": true
+ },
+ "share 0.7": {
+  "asked": 6575.799999999999,
+  "left": 6574.0,
+  "over_by_pieces": -1.7999999999992724,
+  "new_blind_ends": 0,
+  "edges_cut_in_part": 0,
+  "nonremovable_taken": 0,
+  "counted_before": 9394.0,
+  "counted_after": 6574.0,
+  "target": 6575.799999999999,
+  "chains_taken": 922,
+  "pieces_taken": 2820,
+  "tips_before": 203,
+  "tips_after": 203,
+  "passed": true
+ },
+ "share 0.5": {
+  "asked": 4697.0,
+  "left": 4690.0,
+  "over_by_pieces": -7.0,
+  "new_blind_ends": 0,
+  "edges_cut_in_part": 0,
+  "nonremovable_taken": 0,
+  "counted_before": 9394.0,
+  "counted_after": 4690.0,
+  "target": 4697.0,
+  "chains_taken": 1433,
+  "pieces_taken": 4704,
+  "tips_before": 203,
+  "tips_after": 203,
+  "passed": true
+ }
+}

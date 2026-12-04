@@ -1,0 +1,84 @@
+{"probe": "PARAMS['nfl'] changed: {'revive': False}", "seed": 6005, "side": 6.0, "seconds_make": 30.62, "peak_memory_mb": 703.1} {"asked_by_rule_2_2_mm": 674.62, "capillaries_as_traced_where_the_sheet_is_mm": 791.99, "capillaries_clear_of_drawn_walls_mm": 678.83, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 608.3, "capillaries_without_parts_under_the_least_length_mm": 602.74, "capillaries_on_ears_mm": 485.57, "joins_on_ears_mm": 107.19, "bed_made_over_asked": 0.879}
+07:59:11 exit 0 6005_fovea6.build.json load 5.04
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_other.py", line 118, in <module>
+    main()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_other.py", line 49, in main
+    ref, meta_ref = pieces(ref_prefix)
+                    ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_other.py", line 27, in pieces
+    nodes = pd.read_parquet(f"{prefix}_nodes.parquet")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pandas/io/parquet.py", line 760, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pandas/io/parquet.py", line 296, in read
+    pa_table = self.api.parquet.read_table(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/parquet/core.py", line 1915, in read_table
+    dataset = ParquetDataset(
+              ^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/parquet/core.py", line 1491, in __init__
+    self._dataset = ds.dataset(path_or_paths, filesystem=filesystem,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/dataset.py", line 790, in dataset
+    return _filesystem_dataset(source, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/dataset.py", line 472, in _filesystem_dataset
+    fs, paths_or_selector = _ensure_single_source(source, filesystem)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/dataset.py", line 437, in _ensure_single_source
+    raise FileNotFoundError(path)
+FileNotFoundError: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/nets/probe_no_bed0/6005_fovea6_nodes.parquet
+07:59:12 exit 0 probe_revive_off_6005_fovea6_vs_no_bed0.json load 5.04
+probe_revive_off_6005_fovea6 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 2.6 s
+07:59:15 exit 0 probe_revive_off_6005_fovea6.json load 4.95
+probe_revive_off_6005_fovea6 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 12 pcs 0.1259 mm {'deep': 0.1259} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 979 pcs {'nerve fibre bed': 0.1206, 'superficial': 10.0896, 'between beds': 0.1781} | 12.1 s
+07:59:28 exit 0 probe_revive_off_6005_fovea6.json load 4.81
+{"probe": "PARAMS['nfl'] changed: {'revive': False}", "seed": 6002, "side": 6.0, "seconds_make": 37.16, "peak_memory_mb": 758.2} {"asked_by_rule_2_2_mm": 764.31, "capillaries_as_traced_where_the_sheet_is_mm": 897.12, "capillaries_clear_of_drawn_walls_mm": 772.52, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 680.27, "capillaries_without_parts_under_the_least_length_mm": 673.74, "capillaries_on_ears_mm": 548.67, "joins_on_ears_mm": 120.16, "bed_made_over_asked": 0.875}
+08:00:06 exit 0 6002_fovea6.build.json load 5.10
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_other.py", line 118, in <module>
+    main()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_other.py", line 49, in main
+    ref, meta_ref = pieces(ref_prefix)
+                    ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/code/jm_other.py", line 27, in pieces
+    nodes = pd.read_parquet(f"{prefix}_nodes.parquet")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pandas/io/parquet.py", line 760, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pandas/io/parquet.py", line 296, in read
+    pa_table = self.api.parquet.read_table(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/parquet/core.py", line 1915, in read_table
+    dataset = ParquetDataset(
+              ^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/parquet/core.py", line 1491, in __init__
+    self._dataset = ds.dataset(path_or_paths, filesystem=filesystem,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/dataset.py", line 790, in dataset
+    return _filesystem_dataset(source, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/dataset.py", line 472, in _filesystem_dataset
+    fs, paths_or_selector = _ensure_single_source(source, filesystem)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/vev/lib/python3.11/site-packages/pyarrow/dataset.py", line 437, in _ensure_single_source
+    raise FileNotFoundError(path)
+FileNotFoundError: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/nets/probe_no_bed0/6002_fovea6_nodes.parquet
+08:00:07 exit 0 probe_revive_off_6002_fovea6_vs_no_bed0.json load 5.10
+probe_revive_off_6002_fovea6 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {} | 2.3 s
+08:00:10 exit 0 probe_revive_off_6002_fovea6.json load 5.01
+probe_revive_off_6002_fovea6 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 908 pcs {'nerve fibre bed': 0.6955, 'superficial': 7.8111, 'between beds': 0.8351} | 10.9 s
+08:00:22 exit 0 probe_revive_off_6002_fovea6.json load 4.86
+{"probe": "PARAMS['nfl'] changed: {'revive': False}", "seed": 6003, "side": 4.5, "seconds_make": 20.04, "peak_memory_mb": 634.5} {"asked_by_rule_2_2_mm": 790.15, "capillaries_as_traced_where_the_sheet_is_mm": 931.38, "capillaries_clear_of_drawn_walls_mm": 800.53, "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 719.85, "capillaries_without_parts_under_the_least_length_mm": 715.62, "capillaries_on_ears_mm": 584.33, "joins_on_ears_mm": 131.64, "bed_made_over_asked": 0.906}
+08:00:43 exit 0 6003_disc45.build.json load 4.97
+probe_revive_off_6003_disc45 | blind ends 0 | islands 0 | tips with nothing 17 | on no way 26 mm 2.136 by bed {'superficial': 2.136} | one-sided parts 0 | nfl lumens through {} | 5.0 s
+08:00:49 exit 0 probe_revive_off_6003_disc45.json load 4.97
+probe_revive_off_6003_disc45 | what is saved | blind ends 0 | islands 0 | tips with nothing 17 | on no way 26 mm 2.136 by bed {'superficial': 2.136} | examples [[4.0024, -0.9735, 1, 305.4], [3.6721, -0.8633, 1, 171.5], [3.7259, -0.991, 1, 149.8]] | one-sided parts 0
+probe_revive_off_6003_disc45 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 17 | on no way 26 mm 2.136 by bed {'superficial': 2.136} | examples [[4.0024, -0.9735, 1, 305.4], [3.6721, -0.8633, 1, 171.5], [3.7259, -0.991, 1, 149.8]] | one-sided parts 0
+08:00:59 exit 0 probe_revive_off_6003_disc45.json load 5.38
+probe_revive_off_6003_disc45 | mine | field proper: blind ends 0 | bare tips 17 | islands certain 0 (in field 0 ) | on no way certain: field 202 pcs 2.1365 mm {'superficial': 2.1365} | saved-rim 202 pcs 2.1365 mm {'superficial': 2.1365} | strict field 202 pcs 2.1365 mm | no drawn node inside the way: field 238 pcs {'superficial': 2.5176} | 9.9 s
+08:01:11 exit 0 probe_revive_off_6003_disc45.json load 5.39
+08:01:11 Q11 done (the revive-off disc field of eye 6003 stays for a look)

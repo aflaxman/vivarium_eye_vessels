@@ -1,0 +1,5 @@
+01:37:36 nfl 6002_disc45_h777 exit 0 load 3.62 "seconds_make": 17.84, "seconds_process": 18.53 "peak_memory_mb": 600.1
+01:41:39 before 6701_fovea3 exit 0 load 3.76 "seconds_make": 9.71, "seconds_process": 10.2 "peak_memory_mb": 389.4
+01:46:15 before 6005_fovea6 exit 0 load 5.02 "seconds_make": 20.19, "seconds_process": 20.91 "peak_memory_mb": 601.9
+01:49:27 before 6002_fovea6 exit 0 load 3.12 "seconds_make": 20.1, "seconds_process": 20.63 "peak_memory_mb": 647.7
+01:49:27 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_C.txt done

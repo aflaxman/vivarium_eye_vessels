@@ -289,6 +289,32 @@
   "what": "fitted to the real pictures, fit real_noedge",
   "cost": 4.3176748650403125
  },
+ "d14:W-D17": {
+  "form": "W-D17",
+  "theta": {
+   "lmax": 8.0,
+   "smooth": 0.0,
+   "depth": 14.0,
+   "cv": 0.3723556772747306,
+   "pairs": 1.0,
+   "lnb": -1.3294762729019556
+  },
+  "what": "fitted to the real pictures, fit real_noedge_d14",
+  "cost": 3.37584802226236
+ },
+ "d14:W-I1": {
+  "form": "W-I1",
+  "theta": {
+   "lmax": 8.0,
+   "smooth": 0.0,
+   "depth": 14.0,
+   "cv": 0.37163664150430586,
+   "pairs": 1.0,
+   "lnb": -1.3568327955391566
+  },
+  "what": "fitted to the real pictures, fit real_noedge_d14",
+  "cost": 8.942644631580459
+ },
  "fit8:W-D17+1um": {
   "form": "W-D17",
   "theta": {

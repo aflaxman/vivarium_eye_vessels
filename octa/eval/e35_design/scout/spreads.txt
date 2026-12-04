@@ -1,0 +1,365 @@
+ARMS: exp test k variant init lr | per draw | mean sd | end loss | thresholds | ceilings
+E27   giarratano  k1  first g1_sprouts_svc         lr 0.0003 steps 500  dice  [0.7919, 0.8622, 0.8425] mean 0.8322 sd 0.0363 loss [0.246, 0.413, 0.386] thr [0.05, 0.45, 0.45] ceil [False, False, False] t [24, 24, 24] marked [0.319, 0.392, 0.434] labelled 0.371
+E27   giarratano  k1  first g1_units_svc           lr 0.0003 steps 500  dice  [0.8078, 0.8563, 0.8311] mean 0.8317 sd 0.0243 loss [0.249, 0.412, 0.394] thr [0.05, 0.5, 0.5] ceil [False, False, False] t [24, 24, 24] marked [0.331, 0.39, 0.443] labelled 0.371
+E27   giarratano  k1  first kreitner               lr 0.0003 steps 500  dice  [0.7866, 0.8408, 0.8245] mean 0.8173 sd 0.0278 loss [0.239, 0.385, 0.364] thr [0.05, 0.35, 0.55] ceil [False, False, False] t [23, 24, 24] marked [0.314, 0.419, 0.424] labelled 0.371
+E27   giarratano  k1  first nullcurves             lr 0.0003 steps 500  dice  [0.7104, 0.8137, 0.8146] mean 0.7795 sd 0.0599 loss [0.239, 0.362, 0.349] thr [0.25, 0.4, 0.5] ceil [False, False, False] t [24, 24, 24] marked [0.236, 0.441, 0.449] labelled 0.371
+E27   giarratano  k1  first scratch                lr 0.002  steps 500  dice  [0.6934, 0.8209, 0.8063] mean 0.7736 sd 0.0698 loss [0.21, 0.342, 0.305] thr [0.05, 0.5, 0.5] ceil [False, False, False] t [24, 26, 24] marked [0.238, 0.411, 0.451] labelled 0.371
+E27   giarratano  k5  first g1_sprouts_svc         lr 0.0003 steps 600  dice  [0.8553, 0.868, 0.8742] mean 0.8658 sd 0.0096 loss [0.41, 0.367, 0.439] thr [0.5, 0.4, 0.5] ceil [False, False, False] t [30, 27, 28] marked [0.437, 0.449, 0.392] labelled 0.371
+E27   giarratano  k5  first g1_units_svc           lr 0.0003 steps 600  dice  [0.8161, 0.8614, 0.8634] mean 0.8470 sd 0.0267 loss [0.411, 0.365, 0.442] thr [0.5, 0.35, 0.5] ceil [False, False, False] t [32, 28, 29] marked [0.476, 0.457, 0.379] labelled 0.371
+E27   giarratano  k5  first kreitner               lr 0.0003 steps 600  dice  [0.8299, 0.8562, 0.8554] mean 0.8472 sd 0.015 loss [0.402, 0.357, 0.443] thr [0.5, 0.4, 0.5] ceil [False, False, False] t [33, 28, 30] marked [0.458, 0.457, 0.417] labelled 0.371
+E27   giarratano  k5  first nullcurves             lr 0.0003 steps 600  dice  [0.8203, 0.8666, 0.8338] mean 0.8402 sd 0.0238 loss [0.416, 0.37, 0.451] thr [0.5, 0.45, 0.5] ceil [False, False, False] t [31, 28, 31] marked [0.463, 0.444, 0.436] labelled 0.371
+E27   giarratano  k5  first scratch                lr 0.002  steps 600  dice  [0.8124, 0.8721, 0.8221] mean 0.8356 sd 0.032 loss [0.405, 0.365, 0.437] thr [0.5, 0.45, 0.5] ceil [False, False, False] t [31, 29, 30] marked [0.48, 0.441, 0.452] labelled 0.371
+E27   giarratano  k20 first g1_sprouts_svc         lr 0.0003 steps 1000 dice  [0.8804, 0.8821, 0.8802] mean 0.8809 sd 0.001 loss [0.389, 0.397, 0.4] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [50, 53, 49] marked [0.415, 0.409, 0.415] labelled 0.371
+E27   giarratano  k20 first g1_units_svc           lr 0.0003 steps 1000 dice  [0.8762, 0.8768, 0.8747] mean 0.8759 sd 0.0011 loss [0.39, 0.4, 0.4] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [53, 51, 51] marked [0.408, 0.404, 0.407] labelled 0.371
+E27   giarratano  k20 first kreitner               lr 0.0003 steps 1000 dice  [0.8784, 0.8802, 0.8778] mean 0.8788 sd 0.0012 loss [0.39, 0.399, 0.401] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [50, 57, 49] marked [0.416, 0.41, 0.416] labelled 0.371
+E27   giarratano  k20 first nullcurves             lr 0.0003 steps 1000 dice  [0.8787, 0.8785, 0.8782] mean 0.8785 sd 0.0003 loss [0.4, 0.407, 0.411] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [46, 49, 50] marked [0.417, 0.414, 0.418] labelled 0.371
+E27   giarratano  k20 first scratch                lr 0.002  steps 1000 dice  [0.8824, 0.8859, 0.8852] mean 0.8845 sd 0.0019 loss [0.389, 0.394, 0.406] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [48, 50, 51] marked [0.416, 0.404, 0.412] labelled 0.371
+E27   octa500_3m  k1  first g1_units_inner         lr 0.0003 steps 500  dice  [0.8787, 0.884, 0.8822] mean 0.8816 sd 0.0027 loss [0.182, 0.218, 0.207] thr [0.4, 0.3, 0.2] ceil [False, False, False] t [23, 26, 22] marked [0.058, 0.062, 0.058] labelled 0.062
+E27   octa500_3m  k1  first g1lumen_units_inner    lr 0.0003 steps 500  dice  [0.892, 0.891, 0.8939] mean 0.8923 sd 0.0015 loss [0.167, 0.198, 0.187] thr [0.45, 0.5, 0.25] ceil [False, False, False] t [25, 23, 23] marked [0.061, 0.062, 0.06] labelled 0.062
+E27   octa500_3m  k1  first kreitner               lr 0.0003 steps 500  dice  [0.885, 0.8798, 0.89] mean 0.8849 sd 0.0051 loss [0.182, 0.211, 0.201] thr [0.5, 0.6, 0.5] ceil [False, False, False] t [24, 24, 22] marked [0.065, 0.069, 0.063] labelled 0.062
+E27   octa500_3m  k1  first nullcurves             lr 0.0003 steps 500  dice  [0.8672, 0.871, 0.8724] mean 0.8702 sd 0.0027 loss [0.214, 0.265, 0.25] thr [0.5, 0.5, 0.45] ceil [False, False, False] t [25, 26, 23] marked [0.062, 0.068, 0.058] labelled 0.062
+E27   octa500_3m  k1  first scratch                lr 0.002  steps 500  dice  [0.8787, 0.8606, 0.8627] mean 0.8673 sd 0.0099 loss [0.214, 0.249, 0.289] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [24, 24, 26] marked [0.063, 0.068, 0.059] labelled 0.062
+E27   octa500_3m  k5  first g1_units_inner         lr 0.0003 steps 600  dice  [0.887, 0.8868, 0.8789] mean 0.8842 sd 0.0046 loss [0.211, 0.203, 0.214] thr [0.2, 0.25, 0.15] ceil [False, False, False] t [29, 29, 28] marked [0.058, 0.059, 0.057] labelled 0.062
+E27   octa500_3m  k5  first g1lumen_units_inner    lr 0.0003 steps 600  dice  [0.8952, 0.8964, 0.8906] mean 0.8940 sd 0.0031 loss [0.193, 0.186, 0.197] thr [0.35, 0.4, 0.3] ceil [False, False, False] t [28, 30, 28] marked [0.059, 0.059, 0.058] labelled 0.062
+E27   octa500_3m  k5  first kreitner               lr 0.0003 steps 600  dice  [0.8916, 0.8888, 0.8902] mean 0.8902 sd 0.0014 loss [0.205, 0.195, 0.205] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [28, 29, 29] marked [0.062, 0.066, 0.061] labelled 0.062
+E27   octa500_3m  k5  first nullcurves             lr 0.0003 steps 600  dice  [0.8759, 0.8771, 0.873] mean 0.8753 sd 0.0021 loss [0.244, 0.23, 0.244] thr [0.45, 0.5, 0.45] ceil [False, False, False] t [28, 29, 28] marked [0.058, 0.062, 0.058] labelled 0.062
+E27   octa500_3m  k5  first scratch                lr 0.002  steps 600  dice  [0.8864, 0.878, 0.8686] mean 0.8777 sd 0.0089 loss [0.26, 0.229, 0.269] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [29, 27, 29] marked [0.058, 0.061, 0.06] labelled 0.062
+E27   octa500_3m  k20 first g1_units_inner         lr 0.0003 steps 1000 dice  [0.8908, 0.8886, 0.8906] mean 0.8900 sd 0.0012 loss [0.188, 0.208, 0.204] thr [0.2, 0.2, 0.2] ceil [False, False, False] t [48, 50, 47] marked [0.058, 0.058, 0.058] labelled 0.062
+E27   octa500_3m  k20 first g1lumen_units_inner    lr 0.0003 steps 1000 dice  [0.8988, 0.8945, 0.8966] mean 0.8966 sd 0.0021 loss [0.178, 0.193, 0.191] thr [0.35, 0.35, 0.35] ceil [False, False, False] t [51, 50, 48] marked [0.059, 0.058, 0.058] labelled 0.062
+E27   octa500_3m  k20 first kreitner               lr 0.0003 steps 1000 dice  [0.8979, 0.8979, 0.8987] mean 0.8982 sd 0.0004 loss [0.186, 0.206, 0.201] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [46, 47, 47] marked [0.063, 0.062, 0.062] labelled 0.062
+E27   octa500_3m  k20 first nullcurves             lr 0.0003 steps 1000 dice  [0.8861, 0.8812, 0.888] mean 0.8851 sd 0.0035 loss [0.21, 0.226, 0.222] thr [0.45, 0.5, 0.5] ceil [False, False, False] t [47, 52, 48] marked [0.06, 0.058, 0.059] labelled 0.062
+E27   octa500_3m  k20 first scratch                lr 0.002  steps 1000 dice  [0.8982, 0.8927, 0.8949] mean 0.8953 sd 0.0028 loss [0.19, 0.216, 0.206] thr [0.5, 0.5, 0.45] ceil [False, False, False] t [47, 48, 51] marked [0.06, 0.058, 0.058] labelled 0.062
+E27   rose1_dvc   k1  first g1_units_dvc           lr 0.0003 steps 500  cl_f1 [0.5951, 0.5694, 0.6703] mean 0.6116 sd 0.0524 loss [0.58, 0.838, 0.603] thr [0.95, 0.9, 0.95] ceil [False, False, False] t [24, 25, 23] marked [0.016, 0.05, 0.019] labelled 0.031
+E27   rose1_dvc   k1  first g1old_units_dvc        lr 0.0003 steps 500  cl_f1 [0.627, 0.5817, 0.6231] mean 0.6106 sd 0.0251 loss [0.585, 0.85, 0.612] thr [0.95, 0.95, 0.95] ceil [False, False, False] t [27, 25, 22] marked [0.029, 0.059, 0.054] labelled 0.031
+E27   rose1_dvc   k1  first kreitner               lr 0.0003 steps 500  cl_f1 [0.6074, 0.6542, 0.6838] mean 0.6484 sd 0.0385 loss [0.627, 0.719, 0.618] thr [0.95, 0.85, 0.7] ceil [False, False, False] t [24, 24, 22] marked [0.017, 0.025, 0.027] labelled 0.031
+E27   rose1_dvc   k1  first nullcurves             lr 0.0003 steps 500  cl_f1 [0.5449, 0.6115, 0.6196] mean 0.5920 sd 0.041 loss [0.703, 0.766, 0.658] thr [0.8, 0.9, 0.8] ceil [False, False, False] t [25, 23, 23] marked [0.018, 0.027, 0.032] labelled 0.031
+E27   rose1_dvc   k1  first scratch                lr 0.002  steps 500  cl_f1 [0.5772, 0.3237, 0.6341] mean 0.5117 sd 0.1653 loss [0.724, 0.847, 0.761] thr [0.55, 0.5, 0.5] ceil [True, False, False] t [24, 23, 24] marked [0.06, 0.166, 0.05] labelled 0.031
+E27   rose1_dvc   k5  first g1_units_dvc           lr 0.0003 steps 600  cl_f1 [0.6712, 0.6199, 0.682] mean 0.6577 sd 0.0332 loss [0.731, 0.728, 0.715] thr [0.95, 0.95, 0.95] ceil [False, False, False] t [28, 27, 29] marked [0.017, 0.01, 0.018] labelled 0.031
+E27   rose1_dvc   k5  first g1old_units_dvc        lr 0.0003 steps 600  cl_f1 [0.6817, 0.6283, 0.6869] mean 0.6656 sd 0.0324 loss [0.729, 0.735, 0.726] thr [0.95, 0.95, 0.95] ceil [False, False, False] t [27, 26, 28] marked [0.037, 0.048, 0.035] labelled 0.031
+E27   rose1_dvc   k5  first kreitner               lr 0.0003 steps 600  cl_f1 [0.6409, 0.684, 0.6447] mean 0.6565 sd 0.0239 loss [0.71, 0.692, 0.739] thr [0.95, 0.9, 0.95] ceil [False, False, False] t [29, 27, 27] marked [0.013, 0.024, 0.023] labelled 0.031
+E27   rose1_dvc   k5  first nullcurves             lr 0.0003 steps 600  cl_f1 [0.5657, 0.6062, 0.5891] mean 0.5870 sd 0.0204 loss [0.776, 0.761, 0.783] thr [0.95, 0.85, 0.95] ceil [False, False, False] t [28, 28, 27] marked [0.015, 0.036, 0.013] labelled 0.031
+E27   rose1_dvc   k5  first scratch                lr 0.002  steps 600  cl_f1 [0.6389, 0.4859, 0.205] mean 0.4432 sd 0.2201 loss [0.849, 0.883, 0.914] thr [0.5, 0.45, 0.5] ceil [True, True, True] t [28, 29, 26] marked [0.045, 0.094, 0.187] labelled 0.031
+E27   rose1_dvc   k20 first g1_units_dvc           lr 0.0003 steps 1000 cl_f1 [0.686, 0.6993, 0.7005] mean 0.6952 sd 0.0081 loss [0.761, 0.705, 0.766] thr [0.95, 0.95, 0.95] ceil [False, False, False] t [46, 45, 45] marked [0.029, 0.025, 0.026] labelled 0.031
+E27   rose1_dvc   k20 first g1old_units_dvc        lr 0.0003 steps 1000 cl_f1 [0.666, 0.6551, 0.6681] mean 0.6630 sd 0.007 loss [0.762, 0.713, 0.771] thr [0.95, 0.95, 0.95] ceil [False, False, False] t [46, 46, 44] marked [0.049, 0.046, 0.048] labelled 0.031
+E27   rose1_dvc   k20 first kreitner               lr 0.0003 steps 1000 cl_f1 [0.6664, 0.6725, 0.67] mean 0.6696 sd 0.0031 loss [0.709, 0.659, 0.718] thr [0.8, 0.8, 0.95] ceil [False, False, False] t [47, 44, 43] marked [0.03, 0.03, 0.02] labelled 0.031
+E27   rose1_dvc   k20 first nullcurves             lr 0.0003 steps 1000 cl_f1 [0.6646, 0.6632, 0.6514] mean 0.6598 sd 0.0073 loss [0.745, 0.712, 0.76] thr [0.95, 0.95, 0.95] ceil [False, False, False] t [47, 49, 43] marked [0.03, 0.027, 0.026] labelled 0.031
+E27   rose1_dvc   k20 first scratch                lr 0.002  steps 1000 cl_f1 [0.3451, 0.5936, 0.3442] mean 0.4277 sd 0.1437 loss [0.816, 0.697, 0.832] thr [0.55, 0.95, 0.55] ceil [True, False, True] t [45, 47, 48] marked [0.17, 0.049, 0.157] labelled 0.031
+E27   rose1_svc   k1  first g1s_units_svc          lr 0.0003 steps 500  dice  [0.7293, 0.7205, 0.7245] mean 0.7248 sd 0.0044 loss [0.548, 0.576, 0.635] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [24, 23, 24] marked [0.156, 0.199, 0.169] labelled 0.19
+E27   rose1_svc   k1  first kreitner               lr 0.0003 steps 500  dice  [0.747, 0.7399, 0.7411] mean 0.7427 sd 0.0038 loss [0.521, 0.538, 0.607] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [25, 23, 25] marked [0.159, 0.193, 0.17] labelled 0.19
+E27   rose1_svc   k1  first nullcurves             lr 0.0003 steps 500  dice  [0.7371, 0.7337, 0.7341] mean 0.7350 sd 0.0019 loss [0.536, 0.557, 0.621] thr [0.5, 0.5, 0.45] ceil [False, False, False] t [27, 26, 24] marked [0.147, 0.192, 0.172] labelled 0.19
+E27   rose1_svc   k1  first r2_units_all_svc       lr 0.0003 steps 500  dice  [0.7403, 0.7398, 0.736] mean 0.7387 sd 0.0023 loss [0.534, 0.549, 0.617] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [26, 23, 26] marked [0.157, 0.183, 0.165] labelled 0.19
+E27   rose1_svc   k1  first scratch                lr 0.002  steps 500  dice  [0.7464, 0.7407, 0.7443] mean 0.7438 sd 0.0028 loss [0.543, 0.537, 0.607] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [24, 28, 23] marked [0.156, 0.193, 0.171] labelled 0.19
+E27   rose1_svc   k5  first g1s_units_svc          lr 0.0003 steps 600  dice  [0.7335, 0.7342, 0.7334] mean 0.7337 sd 0.0005 loss [0.584, 0.528, 0.631] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [30, 29, 29] marked [0.181, 0.188, 0.174] labelled 0.19
+E27   rose1_svc   k5  first kreitner               lr 0.0003 steps 600  dice  [0.7516, 0.75, 0.7514] mean 0.7510 sd 0.0009 loss [0.557, 0.498, 0.606] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [27, 29, 31] marked [0.182, 0.188, 0.174] labelled 0.19
+E27   rose1_svc   k5  first nullcurves             lr 0.0003 steps 600  dice  [0.7429, 0.744, 0.745] mean 0.7440 sd 0.001 loss [0.572, 0.513, 0.617] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [27, 27, 31] marked [0.184, 0.184, 0.172] labelled 0.19
+E27   rose1_svc   k5  first r2_units_all_svc       lr 0.0003 steps 600  dice  [0.7471, 0.747, 0.7453] mean 0.7465 sd 0.001 loss [0.565, 0.506, 0.617] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [30, 29, 31] marked [0.176, 0.182, 0.175] labelled 0.19
+E27   rose1_svc   k5  first scratch                lr 0.002  steps 600  dice  [0.7517, 0.7544, 0.7544] mean 0.7535 sd 0.0015 loss [0.557, 0.493, 0.604] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [26, 30, 28] marked [0.186, 0.189, 0.174] labelled 0.19
+E27   rose1_svc   k20 first g1s_units_svc          lr 0.0003 steps 1000 dice  [0.7433, 0.7438, 0.743] mean 0.7434 sd 0.0004 loss [0.557, 0.553, 0.539] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [48, 48, 48] marked [0.177, 0.179, 0.178] labelled 0.19
+E27   rose1_svc   k20 first kreitner               lr 0.0003 steps 1000 dice  [0.7557, 0.7551, 0.7562] mean 0.7557 sd 0.0005 loss [0.535, 0.533, 0.518] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [50, 48, 53] marked [0.179, 0.182, 0.179] labelled 0.19
+E27   rose1_svc   k20 first nullcurves             lr 0.0003 steps 1000 dice  [0.7493, 0.7498, 0.7498] mean 0.7496 sd 0.0003 loss [0.548, 0.544, 0.529] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [51, 48, 48] marked [0.178, 0.179, 0.179] labelled 0.19
+E27   rose1_svc   k20 first r2_units_all_svc       lr 0.0003 steps 1000 dice  [0.7536, 0.7532, 0.7535] mean 0.7534 sd 0.0002 loss [0.542, 0.539, 0.524] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [50, 46, 48] marked [0.174, 0.175, 0.172] labelled 0.19
+E27   rose1_svc   k20 first scratch                lr 0.002  steps 1000 dice  [0.7614, 0.7621, 0.761] mean 0.7615 sd 0.0006 loss [0.533, 0.529, 0.51] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [51, 50, 46] marked [0.176, 0.176, 0.18] labelled 0.19
+E27b  giarratano  k1  base  kreitner               lr 0.0003 steps 500  dice  [0.7866] mean 0.7866 sd None loss [0.239] thr [0.05] ceil [False] t [25] marked [0.314] labelled 0.371
+E27b  giarratano  k1  base  scratch                lr 0.002  steps 500  dice  [0.6934, 0.8209, 0.8063] mean 0.7736 sd 0.0698 loss [0.21, 0.342, 0.305] thr [0.05, 0.5, 0.5] ceil [False, False, False] t [23, 27, 24] marked [0.238, 0.411, 0.451] labelled 0.371
+E27b  giarratano  k1  rate  g1_sprouts_svc         lr 0.002  steps 500  dice  [0.7313, 0.823, 0.7988] mean 0.7843 sd 0.0475 loss [0.209, 0.342, 0.325] thr [0.05, 0.4, 0.5] ceil [False, False, False] t [26, 24, 23] marked [0.261, 0.425, 0.469] labelled 0.371
+E27b  giarratano  k1  rate  g1_units_svc           lr 0.002  steps 500  dice  [0.7301, 0.836, 0.8099] mean 0.7920 sd 0.0552 loss [0.203, 0.334, 0.329] thr [0.05, 0.5, 0.5] ceil [False, False, False] t [25, 24, 25] marked [0.249, 0.395, 0.46] labelled 0.371
+E27b  giarratano  k1  rate  kreitner               lr 0.002  steps 500  dice  [0.6742, 0.8148, 0.7928] mean 0.7606 sd 0.0756 loss [0.175, 0.275, 0.267] thr [0.05, 0.5, 0.5] ceil [False, False, False] t [24, 24, 23] marked [0.215, 0.395, 0.457] labelled 0.371
+E27b  giarratano  k1  rate  nullcurves             lr 0.002  steps 500  dice  [0.7102, 0.8032, 0.8088] mean 0.7741 sd 0.0554 loss [0.178, 0.253, 0.243] thr [0.05, 0.45, 0.55] ceil [False, False, False] t [24, 24, 25] marked [0.248, 0.421, 0.44] labelled 0.371
+E27b  giarratano  k20 base  scratch                lr 0.002  steps 1000 dice  [0.8824, 0.8859, 0.8852] mean 0.8845 sd 0.0019 loss [0.389, 0.394, 0.406] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [46, 45, 46] marked [0.416, 0.404, 0.412] labelled 0.371
+E27b  giarratano  k20 rate  g1_sprouts_svc         lr 0.002  steps 1000 dice  [0.8825, 0.8833, 0.8823] mean 0.8827 sd 0.0005 loss [0.376, 0.384, 0.387] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [46, 47, 50] marked [0.417, 0.412, 0.418] labelled 0.371
+E27b  giarratano  k20 rate  g1_units_svc           lr 0.002  steps 1000 dice  [0.8823, 0.8807, 0.8786] mean 0.8805 sd 0.0018 loss [0.377, 0.385, 0.388] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [47, 45, 44] marked [0.411, 0.405, 0.408] labelled 0.371
+E27b  giarratano  k20 rate  kreitner               lr 0.002  steps 1000 dice  [0.883, 0.8841, 0.8843] mean 0.8838 sd 0.0007 loss [0.376, 0.389, 0.387] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [45, 47, 43] marked [0.418, 0.408, 0.415] labelled 0.371
+E27b  giarratano  k20 rate  nullcurves             lr 0.002  steps 1000 dice  [0.8833, 0.8847, 0.884] mean 0.8840 sd 0.0007 loss [0.381, 0.384, 0.391] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [47, 46, 43] marked [0.413, 0.413, 0.413] labelled 0.371
+E27b  giarratano  k20 slow  scratch                lr 0.0003 steps 1000 dice  [0.872, 0.879, 0.8731] mean 0.8747 sd 0.0037 loss [0.464, 0.463, 0.467] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [46, 46, 46] marked [0.422, 0.41, 0.415] labelled 0.371
+E27b  rose1_svc   k1  base  scratch                lr 0.002  steps 500  dice  [0.7464, 0.7407, 0.7443] mean 0.7438 sd 0.0028 loss [0.543, 0.537, 0.607] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [23, 22, 24] marked [0.156, 0.193, 0.171] labelled 0.19
+E27b  rose1_svc   k1  rate  g1s_units_svc          lr 0.002  steps 500  dice  [0.7476, 0.741, 0.7424] mean 0.7436 sd 0.0035 loss [0.509, 0.531, 0.595] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [23, 23, 25] marked [0.158, 0.19, 0.168] labelled 0.19
+E27b  rose1_svc   k1  rate  kreitner               lr 0.002  steps 500  dice  [0.7569, 0.7503, 0.7516] mean 0.7529 sd 0.0035 loss [0.49, 0.51, 0.579] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [23, 23, 23] marked [0.158, 0.183, 0.167] labelled 0.19
+E27b  rose1_svc   k1  rate  nullcurves             lr 0.002  steps 500  dice  [0.7532, 0.7483, 0.7471] mean 0.7495 sd 0.0032 loss [0.499, 0.521, 0.588] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [24, 24, 24] marked [0.154, 0.185, 0.166] labelled 0.19
+E27b  rose1_svc   k1  rate  r2_units_all_svc       lr 0.002  steps 500  dice  [0.7538, 0.7481, 0.7482] mean 0.7500 sd 0.0033 loss [0.5, 0.515, 0.586] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [24, 22, 23] marked [0.157, 0.182, 0.168] labelled 0.19
+E27b  rose1_svc   k20 base  g1s_units_svc          lr 0.0003 steps 1000 dice  [0.7433] mean 0.7433 sd None loss [0.557] thr [0.5] ceil [False] t [49] marked [0.177] labelled 0.19
+E27b  rose1_svc   k20 base  scratch                lr 0.002  steps 1000 dice  [0.7614, 0.7621, 0.761] mean 0.7615 sd 0.0006 loss [0.533, 0.529, 0.51] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [47, 44, 51] marked [0.176, 0.176, 0.18] labelled 0.19
+E27b  rose1_svc   k20 long  g1s_units_svc          lr 0.0003 steps 4000 dice  [0.7645, 0.7647, 0.7645] mean 0.7646 sd 0.0002 loss [0.51, 0.511, 0.509] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [183, 179, 192] marked [0.175, 0.173, 0.175] labelled 0.19
+E27b  rose1_svc   k20 long  kreitner               lr 0.0003 steps 4000 dice  [0.7707, 0.771, 0.7716] mean 0.7711 sd 0.0004 loss [0.501, 0.506, 0.503] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [185, 186, 201] marked [0.172, 0.172, 0.171] labelled 0.19
+E27b  rose1_svc   k20 long  nullcurves             lr 0.0003 steps 4000 dice  [0.7652, 0.766, 0.7653] mean 0.7655 sd 0.0004 loss [0.508, 0.511, 0.51] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [189, 191, 209] marked [0.176, 0.175, 0.176] labelled 0.19
+E27b  rose1_svc   k20 long  r2_units_all_svc       lr 0.0003 steps 4000 dice  [0.7669, 0.7685, 0.7676] mean 0.7677 sd 0.0008 loss [0.506, 0.51, 0.507] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [185, 179, 192] marked [0.174, 0.171, 0.172] labelled 0.19
+E27b  rose1_svc   k20 long  scratch                lr 0.002  steps 4000 dice  [0.7748, 0.7768, 0.7759] mean 0.7758 sd 0.001 loss [0.494, 0.498, 0.493] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [185, 190, 202] marked [0.175, 0.17, 0.172] labelled 0.19
+E27b  rose1_svc   k20 rate  g1s_units_svc          lr 0.002  steps 1000 dice  [0.7598, 0.7615, 0.7598] mean 0.7603 sd 0.001 loss [0.529, 0.523, 0.509] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [46, 47, 46] marked [0.176, 0.176, 0.179] labelled 0.19
+E27b  rose1_svc   k20 rate  kreitner               lr 0.002  steps 1000 dice  [0.7654, 0.7658, 0.7661] mean 0.7658 sd 0.0003 loss [0.52, 0.517, 0.501] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [44, 47, 49] marked [0.174, 0.176, 0.177] labelled 0.19
+E27b  rose1_svc   k20 rate  nullcurves             lr 0.002  steps 1000 dice  [0.7639, 0.7647, 0.7629] mean 0.7638 sd 0.0009 loss [0.524, 0.52, 0.505] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [45, 46, 53] marked [0.174, 0.175, 0.18] labelled 0.19
+E27b  rose1_svc   k20 rate  r2_units_all_svc       lr 0.002  steps 1000 dice  [0.7636, 0.7649, 0.7619] mean 0.7634 sd 0.0015 loss [0.523, 0.52, 0.506] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [47, 47, 48] marked [0.174, 0.174, 0.179] labelled 0.19
+E27b  rose1_svc   k20 slow  scratch                lr 0.0003 steps 1000 dice  [0.75, 0.7519, 0.7531] mean 0.7517 sd 0.0016 loss [0.601, 0.588, 0.609] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [43, 50, 45] marked [0.182, 0.182, 0.183] labelled 0.19
+E27c  giarratano  k5  fast  scratch                lr 0.002  steps 600  dice  [0.8124, 0.8721, 0.8221] mean 0.8356 sd 0.032 loss [0.405, 0.365, 0.437] thr [0.5, 0.45, 0.5] ceil [False, False, False] t [36, 37, 41] marked [0.48, 0.441, 0.452] labelled 0.371
+E27c  giarratano  k5  slow  scratch                lr 0.0003 steps 600  dice  [0.8022, 0.8649, 0.8127] mean 0.8266 sd 0.0336 loss [0.544, 0.521, 0.553] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [39, 36, 41] marked [0.487, 0.437, 0.455] labelled 0.371
+E27c  octa500_3m  k1  fast  scratch                lr 0.002  steps 500  dice  [0.8787, 0.8606, 0.8627] mean 0.8673 sd 0.0099 loss [0.214, 0.249, 0.289] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [26, 24, 27] marked [0.063, 0.068, 0.059] labelled 0.062
+E27c  octa500_3m  k1  slow  scratch                lr 0.0003 steps 500  dice  [0.8535, 0.8412, 0.8574] mean 0.8507 sd 0.0084 loss [0.785, 0.686, 0.918] thr [0.45, 0.5, 0.55] ceil [True, False, False] t [25, 23, 28] marked [0.066, 0.076, 0.064] labelled 0.062
+E27c  octa500_3m  k5  fast  scratch                lr 0.002  steps 600  dice  [0.8864, 0.878, 0.8686] mean 0.8777 sd 0.0089 loss [0.26, 0.229, 0.269] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [31, 30, 32] marked [0.058, 0.061, 0.06] labelled 0.062
+E27c  octa500_3m  k5  slow  scratch                lr 0.0003 steps 600  dice  [0.8637, 0.8699, 0.866] mean 0.8665 sd 0.0032 loss [0.797, 0.641, 0.828] thr [0.45, 0.5, 0.6] ceil [True, False, False] t [31, 30, 32] marked [0.062, 0.067, 0.062] labelled 0.062
+E27c  octa500_3m  k20 fast  scratch                lr 0.002  steps 1000 dice  [0.8982, 0.8927, 0.8949] mean 0.8953 sd 0.0028 loss [0.19, 0.216, 0.206] thr [0.5, 0.5, 0.45] ceil [False, False, False] t [51, 47, 59] marked [0.06, 0.058, 0.058] labelled 0.062
+E27c  octa500_3m  k20 slow  scratch                lr 0.0003 steps 1000 dice  [0.8847, 0.8839, 0.8867] mean 0.8851 sd 0.0014 loss [0.654, 0.471, 0.599] thr [0.45, 0.5, 0.5] ceil [True, False, False] t [51, 51, 55] marked [0.061, 0.06, 0.064] labelled 0.062
+E27c  rose1_svc   k1  slow  scratch                lr 0.0003 steps 500  dice  [0.7333, 0.7325, 0.737] mean 0.7343 sd 0.0024 loss [0.705, 0.681, 0.79] thr [0.5, 0.55, 0.5] ceil [False, False, False] t [28, 27, 26] marked [0.156, 0.195, 0.177] labelled 0.19
+E27c  rose1_svc   k5  fast  scratch                lr 0.002  steps 600  dice  [0.7517, 0.7544, 0.7544] mean 0.7535 sd 0.0015 loss [0.557, 0.493, 0.604] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [41, 40, 37] marked [0.186, 0.189, 0.174] labelled 0.19
+E27c  rose1_svc   k5  slow  scratch                lr 0.0003 steps 600  dice  [0.7388, 0.7411, 0.7439] mean 0.7413 sd 0.0026 loss [0.681, 0.627, 0.757] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [39, 37, 36] marked [0.187, 0.193, 0.18] labelled 0.19
+E27d  octa500_3m  k1  fast  scratch                lr 0.002  steps 500  dice  [0.8787, 0.8606, 0.8627] mean 0.8673 sd 0.0099 loss [0.214, 0.249, 0.289] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [32, 32, 35] marked [0.063, 0.068, 0.059] labelled 0.062
+E27d  octa500_3m  k1  slow  scratch                lr 0.0003 steps 500  dice  [0.8535, 0.8412, 0.8574] mean 0.8507 sd 0.0084 loss [0.785, 0.686, 0.918] thr [0.45, 0.5, 0.55] ceil [True, False, False] t [32, 31, 32] marked [0.066, 0.076, 0.064] labelled 0.062
+E27d  octa500_3m  k5  fast  scratch                lr 0.002  steps 600  dice  [0.8864, 0.878, 0.8686] mean 0.8777 sd 0.0089 loss [0.26, 0.229, 0.269] thr [0.5, 0.5, 0.5] ceil [False, False, False] t [29, 38, 39] marked [0.058, 0.061, 0.06] labelled 0.062
+E27d  octa500_3m  k5  slow  scratch                lr 0.0003 steps 600  dice  [0.8637, 0.8699, 0.866] mean 0.8665 sd 0.0032 loss [0.797, 0.641, 0.828] thr [0.45, 0.5, 0.6] ceil [True, False, False] t [39, 36, 40] marked [0.062, 0.067, 0.062] labelled 0.062
+E27d  octa500_3m  k20 fast  scratch                lr 0.002  steps 1000 dice  [0.8982, 0.8927, 0.8949] mean 0.8953 sd 0.0028 loss [0.19, 0.216, 0.206] thr [0.5, 0.5, 0.45] ceil [False, False, False] t [75, 58, 62] marked [0.06, 0.058, 0.058] labelled 0.062
+E27d  octa500_3m  k20 slow  scratch                lr 0.0003 steps 1000 dice  [0.8847, 0.8839, 0.8867] mean 0.8851 sd 0.0014 loss [0.654, 0.471, 0.599] thr [0.45, 0.5, 0.5] ceil [True, False, False] t [65, 61, 64] marked [0.061, 0.06, 0.064] labelled 0.062
+
+GAINS: start minus scratch of the same draw
+E27   giarratano  k1  first g1_sprouts_svc         lr 0.0003 vs 0.002: [0.0984, 0.0413, 0.0361] mean +0.0586 sd 0.0346
+E27   giarratano  k1  first g1_units_svc           lr 0.0003 vs 0.002: [0.1143, 0.0354, 0.0248] mean +0.0582 sd 0.0489
+E27   giarratano  k1  first kreitner               lr 0.0003 vs 0.002: [0.0932, 0.0199, 0.0181] mean +0.0437 sd 0.0428
+E27   giarratano  k1  first nullcurves             lr 0.0003 vs 0.002: [0.017, -0.0073, 0.0082] mean +0.0060 sd 0.0123
+E27   giarratano  k5  first g1_sprouts_svc         lr 0.0003 vs 0.002: [0.0429, -0.0042, 0.0521] mean +0.0303 sd 0.0302
+E27   giarratano  k5  first g1_units_svc           lr 0.0003 vs 0.002: [0.0037, -0.0107, 0.0413] mean +0.0114 sd 0.0268
+E27   giarratano  k5  first kreitner               lr 0.0003 vs 0.002: [0.0175, -0.0159, 0.0333] mean +0.0116 sd 0.0251
+E27   giarratano  k5  first nullcurves             lr 0.0003 vs 0.002: [0.0079, -0.0055, 0.0117] mean +0.0047 sd 0.009
+E27   giarratano  k20 first g1_sprouts_svc         lr 0.0003 vs 0.002: [-0.002, -0.0038, -0.005] mean -0.0036 sd 0.0016
+E27   giarratano  k20 first g1_units_svc           lr 0.0003 vs 0.002: [-0.0062, -0.0091, -0.0105] mean -0.0086 sd 0.0022
+E27   giarratano  k20 first kreitner               lr 0.0003 vs 0.002: [-0.0039, -0.0057, -0.0074] mean -0.0057 sd 0.0017
+E27   giarratano  k20 first nullcurves             lr 0.0003 vs 0.002: [-0.0037, -0.0074, -0.007] mean -0.0060 sd 0.002
+E27   octa500_3m  k1  first g1_units_inner         lr 0.0003 vs 0.002: [0.0001, 0.0233, 0.0195] mean +0.0143 sd 0.0125
+E27   octa500_3m  k1  first g1lumen_units_inner    lr 0.0003 vs 0.002: [0.0133, 0.0303, 0.0313] mean +0.0250 sd 0.0101
+E27   octa500_3m  k1  first kreitner               lr 0.0003 vs 0.002: [0.0063, 0.0192, 0.0273] mean +0.0176 sd 0.0106
+E27   octa500_3m  k1  first nullcurves             lr 0.0003 vs 0.002: [-0.0115, 0.0104, 0.0098] mean +0.0029 sd 0.0124
+E27   octa500_3m  k5  first g1_units_inner         lr 0.0003 vs 0.002: [0.0006, 0.0087, 0.0103] mean +0.0065 sd 0.0052
+E27   octa500_3m  k5  first g1lumen_units_inner    lr 0.0003 vs 0.002: [0.0088, 0.0183, 0.0219] mean +0.0164 sd 0.0068
+E27   octa500_3m  k5  first kreitner               lr 0.0003 vs 0.002: [0.0052, 0.0108, 0.0215] mean +0.0125 sd 0.0083
+E27   octa500_3m  k5  first nullcurves             lr 0.0003 vs 0.002: [-0.0105, -0.0009, 0.0043] mean -0.0024 sd 0.0075
+E27   octa500_3m  k20 first g1_units_inner         lr 0.0003 vs 0.002: [-0.0074, -0.004, -0.0043] mean -0.0052 sd 0.0018
+E27   octa500_3m  k20 first g1lumen_units_inner    lr 0.0003 vs 0.002: [0.0006, 0.0019, 0.0017] mean +0.0014 sd 0.0007
+E27   octa500_3m  k20 first kreitner               lr 0.0003 vs 0.002: [-0.0003, 0.0052, 0.0037] mean +0.0029 sd 0.0028
+E27   octa500_3m  k20 first nullcurves             lr 0.0003 vs 0.002: [-0.0121, -0.0115, -0.007] mean -0.0102 sd 0.0028
+E27   rose1_dvc   k1  first g1_units_dvc           lr 0.0003 vs 0.002: [0.0179, 0.2457, 0.0361] mean +0.0999 sd 0.1266
+E27   rose1_dvc   k1  first g1old_units_dvc        lr 0.0003 vs 0.002: [0.0499, 0.258, -0.011] mean +0.0990 sd 0.1411
+E27   rose1_dvc   k1  first kreitner               lr 0.0003 vs 0.002: [0.0302, 0.3305, 0.0496] mean +0.1368 sd 0.1681
+E27   rose1_dvc   k1  first nullcurves             lr 0.0003 vs 0.002: [-0.0323, 0.2878, -0.0145] mean +0.0804 sd 0.1799
+E27   rose1_dvc   k5  first g1_units_dvc           lr 0.0003 vs 0.002: [0.0324, 0.1341, 0.4771] mean +0.2145 sd 0.233
+E27   rose1_dvc   k5  first g1old_units_dvc        lr 0.0003 vs 0.002: [0.0428, 0.1424, 0.4819] mean +0.2224 sd 0.2302
+E27   rose1_dvc   k5  first kreitner               lr 0.0003 vs 0.002: [0.002, 0.1982, 0.4397] mean +0.2133 sd 0.2193
+E27   rose1_dvc   k5  first nullcurves             lr 0.0003 vs 0.002: [-0.0732, 0.1203, 0.3842] mean +0.1438 sd 0.2296
+E27   rose1_dvc   k20 first g1_units_dvc           lr 0.0003 vs 0.002: [0.3408, 0.1057, 0.3562] mean +0.2676 sd 0.1404
+E27   rose1_dvc   k20 first g1old_units_dvc        lr 0.0003 vs 0.002: [0.3208, 0.0615, 0.3238] mean +0.2354 sd 0.1506
+E27   rose1_dvc   k20 first kreitner               lr 0.0003 vs 0.002: [0.3213, 0.0789, 0.3258] mean +0.2420 sd 0.1413
+E27   rose1_dvc   k20 first nullcurves             lr 0.0003 vs 0.002: [0.3195, 0.0696, 0.3072] mean +0.2321 sd 0.1408
+E27   rose1_svc   k1  first g1s_units_svc          lr 0.0003 vs 0.002: [-0.0171, -0.0202, -0.0198] mean -0.0190 sd 0.0017
+E27   rose1_svc   k1  first kreitner               lr 0.0003 vs 0.002: [0.0007, -0.0008, -0.0032] mean -0.0011 sd 0.002
+E27   rose1_svc   k1  first nullcurves             lr 0.0003 vs 0.002: [-0.0092, -0.007, -0.0102] mean -0.0088 sd 0.0016
+E27   rose1_svc   k1  first r2_units_all_svc       lr 0.0003 vs 0.002: [-0.0061, -0.0009, -0.0082] mean -0.0051 sd 0.0038
+E27   rose1_svc   k5  first g1s_units_svc          lr 0.0003 vs 0.002: [-0.0183, -0.0202, -0.021] mean -0.0198 sd 0.0014
+E27   rose1_svc   k5  first kreitner               lr 0.0003 vs 0.002: [-0.0001, -0.0045, -0.003] mean -0.0025 sd 0.0022
+E27   rose1_svc   k5  first nullcurves             lr 0.0003 vs 0.002: [-0.0088, -0.0104, -0.0094] mean -0.0096 sd 0.0008
+E27   rose1_svc   k5  first r2_units_all_svc       lr 0.0003 vs 0.002: [-0.0046, -0.0074, -0.0091] mean -0.0070 sd 0.0023
+E27   rose1_svc   k20 first g1s_units_svc          lr 0.0003 vs 0.002: [-0.0181, -0.0183, -0.018] mean -0.0181 sd 0.0002
+E27   rose1_svc   k20 first kreitner               lr 0.0003 vs 0.002: [-0.0057, -0.007, -0.0048] mean -0.0058 sd 0.0011
+E27   rose1_svc   k20 first nullcurves             lr 0.0003 vs 0.002: [-0.0121, -0.0123, -0.0112] mean -0.0119 sd 0.0006
+E27   rose1_svc   k20 first r2_units_all_svc       lr 0.0003 vs 0.002: [-0.0079, -0.0089, -0.0075] mean -0.0081 sd 0.0007
+E27b  giarratano  k1  base  kreitner               lr 0.0003 vs 0.002: [0.0932] mean +0.0932 sd None
+E27b  giarratano  k1  rate  g1_sprouts_svc         lr 0.002 vs 0.002: [0.0378, 0.002, -0.0075] mean +0.0108 sd 0.0239
+E27b  giarratano  k1  rate  g1_units_svc           lr 0.002 vs 0.002: [0.0366, 0.0151, 0.0036] mean +0.0184 sd 0.0168
+E27b  giarratano  k1  rate  kreitner               lr 0.002 vs 0.002: [-0.0192, -0.0061, -0.0135] mean -0.0129 sd 0.0066
+E27b  giarratano  k1  rate  nullcurves             lr 0.002 vs 0.002: [0.0168, -0.0177, 0.0025] mean +0.0005 sd 0.0173
+E27b  giarratano  k20 rate  g1_sprouts_svc         lr 0.002 vs 0.002: [0.0002, -0.0026, -0.0029] mean -0.0018 sd 0.0017
+E27b  giarratano  k20 rate  g1_units_svc           lr 0.002 vs 0.002: [-0.0001, -0.0051, -0.0066] mean -0.0040 sd 0.0034
+E27b  giarratano  k20 rate  kreitner               lr 0.002 vs 0.002: [0.0006, -0.0018, -0.0009] mean -0.0007 sd 0.0012
+E27b  giarratano  k20 rate  nullcurves             lr 0.002 vs 0.002: [0.0009, -0.0012, -0.0012] mean -0.0005 sd 0.0012
+E27b  rose1_svc   k1  rate  g1s_units_svc          lr 0.002 vs 0.002: [0.0012, 0.0002, -0.0019] mean -0.0001 sd 0.0016
+E27b  rose1_svc   k1  rate  kreitner               lr 0.002 vs 0.002: [0.0105, 0.0096, 0.0074] mean +0.0092 sd 0.0016
+E27b  rose1_svc   k1  rate  nullcurves             lr 0.002 vs 0.002: [0.0068, 0.0076, 0.0028] mean +0.0058 sd 0.0026
+E27b  rose1_svc   k1  rate  r2_units_all_svc       lr 0.002 vs 0.002: [0.0075, 0.0074, 0.0039] mean +0.0063 sd 0.002
+E27b  rose1_svc   k20 base  g1s_units_svc          lr 0.0003 vs 0.002: [-0.0181] mean -0.0181 sd None
+E27b  rose1_svc   k20 long  g1s_units_svc          lr 0.0003 vs 0.002: [-0.0103, -0.012, -0.0114] mean -0.0112 sd 0.0009
+E27b  rose1_svc   k20 long  kreitner               lr 0.0003 vs 0.002: [-0.004, -0.0058, -0.0043] mean -0.0047 sd 0.0009
+E27b  rose1_svc   k20 long  nullcurves             lr 0.0003 vs 0.002: [-0.0096, -0.0108, -0.0106] mean -0.0103 sd 0.0006
+E27b  rose1_svc   k20 long  r2_units_all_svc       lr 0.0003 vs 0.002: [-0.0078, -0.0083, -0.0083] mean -0.0082 sd 0.0003
+E27b  rose1_svc   k20 rate  g1s_units_svc          lr 0.002 vs 0.002: [-0.0016, -0.0006, -0.0012] mean -0.0012 sd 0.0005
+E27b  rose1_svc   k20 rate  kreitner               lr 0.002 vs 0.002: [0.004, 0.0037, 0.0051] mean +0.0043 sd 0.0007
+E27b  rose1_svc   k20 rate  nullcurves             lr 0.002 vs 0.002: [0.0025, 0.0026, 0.0019] mean +0.0023 sd 0.0004
+E27b  rose1_svc   k20 rate  r2_units_all_svc       lr 0.002 vs 0.002: [0.0021, 0.0028, 0.0009] mean +0.0019 sd 0.001
+E27c  giarratano  k5  fast  g1_sprouts_svc         lr 0.002 vs 0.002: [0.0028, 0.0026, 0.0098] mean +0.0051 sd 0.0041
+E27c  giarratano  k5  fast  g1_units_svc           lr 0.002 vs 0.002: [0.0027, -0.0054, 0.0095] mean +0.0023 sd 0.0074
+E27c  giarratano  k5  fast  kreitner               lr 0.002 vs 0.002: [0.0003, -0.0097, 0.0013] mean -0.0027 sd 0.0061
+E27c  giarratano  k5  fast  nullcurves             lr 0.002 vs 0.002: [0.0032, 0.0035, 0.009] mean +0.0052 sd 0.0033
+E27c  giarratano  k5  slow  g1_sprouts_svc         lr 0.0003 vs 0.0003: [0.0531, 0.0031, 0.0615] mean +0.0392 sd 0.0316
+E27c  giarratano  k5  slow  g1_units_svc           lr 0.0003 vs 0.0003: [0.0139, -0.0035, 0.0507] mean +0.0204 sd 0.0277
+E27c  giarratano  k5  slow  kreitner               lr 0.0003 vs 0.0003: [0.0277, -0.0087, 0.0427] mean +0.0206 sd 0.0264
+E27c  giarratano  k5  slow  nullcurves             lr 0.0003 vs 0.0003: [0.0181, 0.0017, 0.0211] mean +0.0136 sd 0.0104
+E27c  octa500_3m  k1  fast  g1_units_inner         lr 0.002 vs 0.002: [0.0124, 0.029, 0.0268] mean +0.0228 sd 0.009
+E27c  octa500_3m  k1  fast  g1_units_inner_t2      lr 0.002 vs 0.002: [0.0133, 0.0281, 0.0319] mean +0.0244 sd 0.0098
+E27c  octa500_3m  k1  fast  g1lumen_units_inner    lr 0.002 vs 0.002: [0.0173, 0.0301, 0.0358] mean +0.0277 sd 0.0095
+E27c  octa500_3m  k1  fast  g1lumen_units_inner_t2 lr 0.002 vs 0.002: [0.0193, 0.0341, 0.0381] mean +0.0305 sd 0.0099
+E27c  octa500_3m  k1  fast  kreitner               lr 0.002 vs 0.002: [0.0126, 0.0283, 0.0369] mean +0.0259 sd 0.0123
+E27c  octa500_3m  k1  fast  kreitner_t2            lr 0.002 vs 0.002: [0.0144, 0.0272, 0.0379] mean +0.0265 sd 0.0118
+E27c  octa500_3m  k1  fast  kreitnerstroke         lr 0.002 vs 0.002: [0.0152, 0.0281, 0.0361] mean +0.0265 sd 0.0105
+E27c  octa500_3m  k1  fast  nullcurves             lr 0.002 vs 0.002: [0.0064, 0.0237, 0.03] mean +0.0200 sd 0.0122
+E27c  octa500_3m  k1  fast  nullcurves_t2          lr 0.002 vs 0.002: [0.0135, 0.0281, 0.0358] mean +0.0258 sd 0.0113
+E27c  octa500_3m  k1  slow  g1_units_inner         lr 0.0003 vs 0.0003: [0.0252, 0.0427, 0.0248] mean +0.0309 sd 0.0102
+E27c  octa500_3m  k1  slow  g1_units_inner_t2      lr 0.0003 vs 0.0003: [0.0273, 0.0436, 0.0267] mean +0.0325 sd 0.0096
+E27c  octa500_3m  k1  slow  g1lumen_units_inner    lr 0.0003 vs 0.0003: [0.0385, 0.0497, 0.0366] mean +0.0416 sd 0.0071
+E27c  octa500_3m  k1  slow  g1lumen_units_inner_t2 lr 0.0003 vs 0.0003: [0.0401, 0.0506, 0.0385] mean +0.0430 sd 0.0066
+E27c  octa500_3m  k1  slow  kreitner               lr 0.0003 vs 0.0003: [0.0315, 0.0386, 0.0326] mean +0.0342 sd 0.0038
+E27c  octa500_3m  k1  slow  kreitner_t2            lr 0.0003 vs 0.0003: [0.0332, 0.0336, 0.0321] mean +0.0330 sd 0.0008
+E27c  octa500_3m  k1  slow  kreitnerstroke         lr 0.0003 vs 0.0003: [0.0317, 0.0375, 0.0287] mean +0.0326 sd 0.0045
+E27c  octa500_3m  k1  slow  nullcurves             lr 0.0003 vs 0.0003: [0.0137, 0.0298, 0.0151] mean +0.0195 sd 0.0089
+E27c  octa500_3m  k1  slow  nullcurves_t2          lr 0.0003 vs 0.0003: [0.0139, 0.0334, 0.0232] mean +0.0235 sd 0.0098
+E27c  octa500_3m  k5  fast  g1_units_inner         lr 0.002 vs 0.002: [0.0076, 0.0181, 0.0189] mean +0.0148 sd 0.0063
+E27c  octa500_3m  k5  fast  g1_units_inner_t2      lr 0.002 vs 0.002: [0.0077, 0.0202, 0.0243] mean +0.0174 sd 0.0087
+E27c  octa500_3m  k5  fast  g1lumen_units_inner    lr 0.002 vs 0.002: [0.0141, 0.0247, 0.0257] mean +0.0215 sd 0.0064
+E27c  octa500_3m  k5  fast  g1lumen_units_inner_t2 lr 0.002 vs 0.002: [0.0151, 0.0236, 0.0275] mean +0.0221 sd 0.0064
+E27c  octa500_3m  k5  fast  kreitner               lr 0.002 vs 0.002: [0.0139, 0.0197, 0.0292] mean +0.0209 sd 0.0077
+E27c  octa500_3m  k5  fast  kreitner_t2            lr 0.002 vs 0.002: [0.0146, 0.0224, 0.0304] mean +0.0224 sd 0.0079
+E27c  octa500_3m  k5  fast  kreitnerstroke         lr 0.002 vs 0.002: [0.0137, 0.0222, 0.0265] mean +0.0208 sd 0.0065
+E27c  octa500_3m  k5  fast  nullcurves             lr 0.002 vs 0.002: [0.0087, 0.0187, 0.024] mean +0.0172 sd 0.0078
+E27c  octa500_3m  k5  fast  nullcurves_t2          lr 0.002 vs 0.002: [0.0149, 0.0231, 0.0284] mean +0.0221 sd 0.0068
+E27c  octa500_3m  k5  slow  g1_units_inner         lr 0.0003 vs 0.0003: [0.0233, 0.0169, 0.0129] mean +0.0177 sd 0.0053
+E27c  octa500_3m  k5  slow  g1_units_inner_t2      lr 0.0003 vs 0.0003: [0.0218, 0.0191, 0.0134] mean +0.0181 sd 0.0043
+E27c  octa500_3m  k5  slow  g1lumen_units_inner    lr 0.0003 vs 0.0003: [0.0316, 0.0264, 0.0245] mean +0.0275 sd 0.0036
+E27c  octa500_3m  k5  slow  g1lumen_units_inner_t2 lr 0.0003 vs 0.0003: [0.0329, 0.0276, 0.024] mean +0.0282 sd 0.0045
+E27c  octa500_3m  k5  slow  kreitner               lr 0.0003 vs 0.0003: [0.0279, 0.0189, 0.0241] mean +0.0237 sd 0.0045
+E27c  octa500_3m  k5  slow  kreitner_t2            lr 0.0003 vs 0.0003: [0.0273, 0.0189, 0.0224] mean +0.0229 sd 0.0042
+E27c  octa500_3m  k5  slow  kreitnerstroke         lr 0.0003 vs 0.0003: [0.0247, 0.019, 0.0191] mean +0.0209 sd 0.0033
+E27c  octa500_3m  k5  slow  nullcurves             lr 0.0003 vs 0.0003: [0.0122, 0.0072, 0.0069] mean +0.0088 sd 0.003
+E27c  octa500_3m  k5  slow  nullcurves_t2          lr 0.0003 vs 0.0003: [0.0179, 0.0121, 0.0117] mean +0.0139 sd 0.0035
+E27c  octa500_3m  k20 fast  g1_units_inner         lr 0.002 vs 0.002: [0.0007, 0.0029, 0.004] mean +0.0026 sd 0.0017
+E27c  octa500_3m  k20 fast  g1_units_inner_t2      lr 0.002 vs 0.002: [0.004, 0.0059, 0.006] mean +0.0053 sd 0.0011
+E27c  octa500_3m  k20 fast  g1lumen_units_inner    lr 0.002 vs 0.002: [0.0059, 0.0074, 0.0072] mean +0.0068 sd 0.0008
+E27c  octa500_3m  k20 fast  g1lumen_units_inner_t2 lr 0.002 vs 0.002: [0.0066, 0.0092, 0.0082] mean +0.0080 sd 0.0013
+E27c  octa500_3m  k20 fast  kreitner               lr 0.002 vs 0.002: [0.0068, 0.0105, 0.0077] mean +0.0083 sd 0.0019
+E27c  octa500_3m  k20 fast  kreitner_t2            lr 0.002 vs 0.002: [0.0067, 0.0096, 0.0087] mean +0.0084 sd 0.0015
+E27c  octa500_3m  k20 fast  kreitnerstroke         lr 0.002 vs 0.002: [0.0053, 0.0078, 0.0079] mean +0.0070 sd 0.0015
+E27c  octa500_3m  k20 fast  nullcurves             lr 0.002 vs 0.002: [0.0052, 0.0073, 0.0064] mean +0.0063 sd 0.0011
+E27c  octa500_3m  k20 fast  nullcurves_t2          lr 0.002 vs 0.002: [0.0061, 0.0104, 0.0095] mean +0.0087 sd 0.0023
+E27c  octa500_3m  k20 slow  g1_units_inner         lr 0.0003 vs 0.0003: [0.0062, 0.0047, 0.0039] mean +0.0049 sd 0.0011
+E27c  octa500_3m  k20 slow  g1_units_inner_t2      lr 0.0003 vs 0.0003: [0.0071, 0.0037, 0.0044] mean +0.0051 sd 0.0018
+E27c  octa500_3m  k20 slow  g1lumen_units_inner    lr 0.0003 vs 0.0003: [0.0141, 0.0106, 0.0099] mean +0.0116 sd 0.0022
+E27c  octa500_3m  k20 slow  g1lumen_units_inner_t2 lr 0.0003 vs 0.0003: [0.0159, 0.0133, 0.0138] mean +0.0143 sd 0.0014
+E27c  octa500_3m  k20 slow  kreitner               lr 0.0003 vs 0.0003: [0.0133, 0.014, 0.012] mean +0.0131 sd 0.001
+E27c  octa500_3m  k20 slow  kreitner_t2            lr 0.0003 vs 0.0003: [0.0124, 0.0128, 0.0109] mean +0.0120 sd 0.001
+E27c  octa500_3m  k20 slow  kreitnerstroke         lr 0.0003 vs 0.0003: [0.0105, 0.0091, 0.0096] mean +0.0097 sd 0.0007
+E27c  octa500_3m  k20 slow  nullcurves             lr 0.0003 vs 0.0003: [0.0014, -0.0027, 0.0013] mean +0.0000 sd 0.0023
+E27c  octa500_3m  k20 slow  nullcurves_t2          lr 0.0003 vs 0.0003: [0.0067, 0.0029, 0.0053] mean +0.0050 sd 0.0019
+E27c  rose1_svc   k5  fast  g1s_units_svc          lr 0.002 vs 0.002: [0.0022, -0.0015, -0.0009] mean -0.0001 sd 0.002
+E27c  rose1_svc   k5  fast  kreitner               lr 0.002 vs 0.002: [0.0096, 0.0071, 0.0067] mean +0.0078 sd 0.0016
+E27c  rose1_svc   k5  fast  nullcurves             lr 0.002 vs 0.002: [0.0064, 0.0041, 0.0049] mean +0.0051 sd 0.0011
+E27c  rose1_svc   k5  fast  r2_units_all_svc       lr 0.002 vs 0.002: [0.0058, 0.0023, 0.004] mean +0.0041 sd 0.0018
+E27c  rose1_svc   k5  slow  g1s_units_svc          lr 0.0003 vs 0.0003: [-0.0053, -0.0069, -0.0106] mean -0.0076 sd 0.0027
+E27c  rose1_svc   k5  slow  kreitner               lr 0.0003 vs 0.0003: [0.0129, 0.0089, 0.0075] mean +0.0097 sd 0.0028
+E27c  rose1_svc   k5  slow  nullcurves             lr 0.0003 vs 0.0003: [0.0042, 0.0029, 0.0011] mean +0.0027 sd 0.0016
+E27c  rose1_svc   k5  slow  r2_units_all_svc       lr 0.0003 vs 0.0003: [0.0084, 0.0059, 0.0014] mean +0.0052 sd 0.0035
+E27d  octa500_3m  k1  fast  U_s0                   lr 0.002 vs 0.002: [0.0155, 0.0369, 0.0379] mean +0.0301 sd 0.0126
+E27d  octa500_3m  k1  fast  U_s1                   lr 0.002 vs 0.002: [0.0186, 0.0382, 0.037] mean +0.0313 sd 0.011
+E27d  octa500_3m  k1  fast  U_s2                   lr 0.002 vs 0.002: [0.0208, 0.0353, 0.039] mean +0.0317 sd 0.0096
+E27d  octa500_3m  k1  fast  earlier_s0             lr 0.002 vs 0.002: [0.0173, 0.0301, 0.0358] mean +0.0277 sd 0.0095
+E27d  octa500_3m  k1  fast  earlier_s1             lr 0.002 vs 0.002: [0.0193, 0.0341, 0.0381] mean +0.0305 sd 0.0099
+E27d  octa500_3m  k1  fast  null_s0                lr 0.002 vs 0.002: [0.0146, 0.0323, 0.0364] mean +0.0277 sd 0.0116
+E27d  octa500_3m  k1  fast  null_s1                lr 0.002 vs 0.002: [0.0214, 0.0333, 0.0396] mean +0.0314 sd 0.0092
+E27d  octa500_3m  k1  fast  null_s2                lr 0.002 vs 0.002: [0.0169, 0.0347, 0.0414] mean +0.0310 sd 0.0126
+E27d  octa500_3m  k1  slow  U_s0                   lr 0.0003 vs 0.0003: [0.0377, 0.0532, 0.0355] mean +0.0421 sd 0.0097
+E27d  octa500_3m  k1  slow  U_s1                   lr 0.0003 vs 0.0003: [0.0428, 0.0539, 0.0387] mean +0.0451 sd 0.0079
+E27d  octa500_3m  k1  slow  U_s2                   lr 0.0003 vs 0.0003: [0.0438, 0.0566, 0.0412] mean +0.0472 sd 0.0082
+E27d  octa500_3m  k1  slow  earlier_s0             lr 0.0003 vs 0.0003: [0.0385, 0.0497, 0.0366] mean +0.0416 sd 0.0071
+E27d  octa500_3m  k1  slow  earlier_s1             lr 0.0003 vs 0.0003: [0.0401, 0.0506, 0.0385] mean +0.0430 sd 0.0066
+E27d  octa500_3m  k1  slow  null_s0                lr 0.0003 vs 0.0003: [0.0371, 0.0507, 0.037] mean +0.0416 sd 0.0079
+E27d  octa500_3m  k1  slow  null_s1                lr 0.0003 vs 0.0003: [0.0431, 0.0526, 0.0379] mean +0.0445 sd 0.0074
+E27d  octa500_3m  k1  slow  null_s2                lr 0.0003 vs 0.0003: [0.0389, 0.0506, 0.0409] mean +0.0435 sd 0.0063
+E27d  octa500_3m  k5  fast  U_s0                   lr 0.002 vs 0.002: [0.0137, 0.0231, 0.0252] mean +0.0207 sd 0.0061
+E27d  octa500_3m  k5  fast  U_s1                   lr 0.002 vs 0.002: [0.0129, 0.0224, 0.0271] mean +0.0208 sd 0.0072
+E27d  octa500_3m  k5  fast  U_s2                   lr 0.002 vs 0.002: [0.0154, 0.0239, 0.0251] mean +0.0215 sd 0.0053
+E27d  octa500_3m  k5  fast  earlier_s0             lr 0.002 vs 0.002: [0.0141, 0.0247, 0.0257] mean +0.0215 sd 0.0064
+E27d  octa500_3m  k5  fast  earlier_s1             lr 0.002 vs 0.002: [0.0151, 0.0236, 0.0275] mean +0.0221 sd 0.0064
+E27d  octa500_3m  k5  fast  null_s0                lr 0.002 vs 0.002: [0.0135, 0.0225, 0.0234] mean +0.0198 sd 0.0055
+E27d  octa500_3m  k5  fast  null_s1                lr 0.002 vs 0.002: [0.0158, 0.0244, 0.0287] mean +0.0230 sd 0.0066
+E27d  octa500_3m  k5  fast  null_s2                lr 0.002 vs 0.002: [0.0153, 0.023, 0.0269] mean +0.0217 sd 0.0059
+E27d  octa500_3m  k5  slow  U_s0                   lr 0.0003 vs 0.0003: [0.0308, 0.0273, 0.0225] mean +0.0269 sd 0.0042
+E27d  octa500_3m  k5  slow  U_s1                   lr 0.0003 vs 0.0003: [0.0328, 0.0263, 0.0263] mean +0.0285 sd 0.0037
+E27d  octa500_3m  k5  slow  U_s2                   lr 0.0003 vs 0.0003: [0.0344, 0.0297, 0.0269] mean +0.0303 sd 0.0038
+E27d  octa500_3m  k5  slow  earlier_s0             lr 0.0003 vs 0.0003: [0.0316, 0.0264, 0.0245] mean +0.0275 sd 0.0036
+E27d  octa500_3m  k5  slow  earlier_s1             lr 0.0003 vs 0.0003: [0.0329, 0.0276, 0.024] mean +0.0282 sd 0.0045
+E27d  octa500_3m  k5  slow  null_s0                lr 0.0003 vs 0.0003: [0.0316, 0.0271, 0.0202] mean +0.0263 sd 0.0057
+E27d  octa500_3m  k5  slow  null_s1                lr 0.0003 vs 0.0003: [0.0325, 0.0286, 0.0289] mean +0.0300 sd 0.0022
+E27d  octa500_3m  k5  slow  null_s2                lr 0.0003 vs 0.0003: [0.0345, 0.0274, 0.0227] mean +0.0282 sd 0.0059
+E27d  octa500_3m  k20 fast  U_s0                   lr 0.002 vs 0.002: [0.0056, 0.0098, 0.0064] mean +0.0073 sd 0.0022
+E27d  octa500_3m  k20 fast  U_s1                   lr 0.002 vs 0.002: [0.0076, 0.0094, 0.0094] mean +0.0088 sd 0.001
+E27d  octa500_3m  k20 fast  U_s2                   lr 0.002 vs 0.002: [0.0067, 0.0092, 0.0095] mean +0.0085 sd 0.0015
+E27d  octa500_3m  k20 fast  earlier_s0             lr 0.002 vs 0.002: [0.0059, 0.0074, 0.0072] mean +0.0068 sd 0.0008
+E27d  octa500_3m  k20 fast  earlier_s1             lr 0.002 vs 0.002: [0.0066, 0.0092, 0.0082] mean +0.0080 sd 0.0013
+E27d  octa500_3m  k20 fast  null_s0                lr 0.002 vs 0.002: [0.0058, 0.0044, 0.0074] mean +0.0059 sd 0.0015
+E27d  octa500_3m  k20 fast  null_s1                lr 0.002 vs 0.002: [0.006, 0.01, 0.0094] mean +0.0085 sd 0.0022
+E27d  octa500_3m  k20 fast  null_s2                lr 0.002 vs 0.002: [0.0087, 0.0113, 0.0089] mean +0.0096 sd 0.0014
+E27d  octa500_3m  k20 slow  U_s0                   lr 0.0003 vs 0.0003: [0.0145, 0.0119, 0.0113] mean +0.0125 sd 0.0017
+E27d  octa500_3m  k20 slow  U_s1                   lr 0.0003 vs 0.0003: [0.0151, 0.0125, 0.0134] mean +0.0137 sd 0.0013
+E27d  octa500_3m  k20 slow  U_s2                   lr 0.0003 vs 0.0003: [0.0169, 0.0159, 0.0154] mean +0.0160 sd 0.0008
+E27d  octa500_3m  k20 slow  earlier_s0             lr 0.0003 vs 0.0003: [0.0141, 0.0106, 0.0099] mean +0.0116 sd 0.0022
+E27d  octa500_3m  k20 slow  earlier_s1             lr 0.0003 vs 0.0003: [0.0159, 0.0133, 0.0138] mean +0.0143 sd 0.0014
+E27d  octa500_3m  k20 slow  null_s0                lr 0.0003 vs 0.0003: [0.0154, 0.0098, 0.0111] mean +0.0121 sd 0.0029
+E27d  octa500_3m  k20 slow  null_s1                lr 0.0003 vs 0.0003: [0.0168, 0.0157, 0.0143] mean +0.0156 sd 0.0013
+E27d  octa500_3m  k20 slow  null_s2                lr 0.0003 vs 0.0003: [0.0176, 0.0135, 0.0141] mean +0.0151 sd 0.0022
+
+SEED PAIRS: two trainings (seeds of the pre-training) of one set, same draw of the labelled images
+E27c  octa500_3m  k1  fast  nullcurves           nullcurves - nullcurves_t2: [-0.0071, -0.0043, -0.0058] mean -0.0058 largest single 0.0071
+E27c  octa500_3m  k1  fast  kreitner             kreitner - kreitner_t2: [-0.0018, 0.0011, -0.001] mean -0.0006 largest single 0.0018
+E27c  octa500_3m  k1  fast  g1lumen_units_inner  g1lumen_units_inner - g1lumen_units_inner_t2: [-0.002, -0.004, -0.0024] mean -0.0028 largest single 0.0040
+E27c  octa500_3m  k1  fast  g1_units_inner       g1_units_inner - g1_units_inner_t2: [-0.0009, 0.0009, -0.0051] mean -0.0017 largest single 0.0051
+E27c  octa500_3m  k1  slow  nullcurves           nullcurves - nullcurves_t2: [-0.0002, -0.0037, -0.0081] mean -0.0040 largest single 0.0081
+E27c  octa500_3m  k1  slow  kreitner             kreitner - kreitner_t2: [-0.0017, 0.0049, 0.0005] mean +0.0013 largest single 0.0049
+E27c  octa500_3m  k1  slow  g1lumen_units_inner  g1lumen_units_inner - g1lumen_units_inner_t2: [-0.0016, -0.0008, -0.0019] mean -0.0015 largest single 0.0019
+E27c  octa500_3m  k1  slow  g1_units_inner       g1_units_inner - g1_units_inner_t2: [-0.002, -0.0009, -0.0019] mean -0.0016 largest single 0.0020
+E27c  octa500_3m  k5  fast  nullcurves           nullcurves - nullcurves_t2: [-0.0062, -0.0044, -0.0043] mean -0.0050 largest single 0.0062
+E27c  octa500_3m  k5  fast  kreitner             kreitner - kreitner_t2: [-0.0007, -0.0027, -0.0012] mean -0.0015 largest single 0.0027
+E27c  octa500_3m  k5  fast  g1lumen_units_inner  g1lumen_units_inner - g1lumen_units_inner_t2: [-0.0009, 0.0011, -0.0018] mean -0.0005 largest single 0.0018
+E27c  octa500_3m  k5  fast  g1_units_inner       g1_units_inner - g1_units_inner_t2: [-0.0001, -0.0022, -0.0054] mean -0.0025 largest single 0.0054
+E27c  octa500_3m  k5  slow  nullcurves           nullcurves - nullcurves_t2: [-0.0056, -0.0049, -0.0048] mean -0.0051 largest single 0.0056
+E27c  octa500_3m  k5  slow  kreitner             kreitner - kreitner_t2: [0.0007, -0.0, 0.0017] mean +0.0008 largest single 0.0017
+E27c  octa500_3m  k5  slow  g1lumen_units_inner  g1lumen_units_inner - g1lumen_units_inner_t2: [-0.0014, -0.0011, 0.0005] mean -0.0007 largest single 0.0014
+E27c  octa500_3m  k5  slow  g1_units_inner       g1_units_inner - g1_units_inner_t2: [0.0016, -0.0022, -0.0005] mean -0.0004 largest single 0.0022
+E27c  octa500_3m  k20 fast  nullcurves           nullcurves - nullcurves_t2: [-0.001, -0.0032, -0.0031] mean -0.0024 largest single 0.0032
+E27c  octa500_3m  k20 fast  kreitner             kreitner - kreitner_t2: [0.0001, 0.0008, -0.0011] mean -0.0000 largest single 0.0011
+E27c  octa500_3m  k20 fast  g1lumen_units_inner  g1lumen_units_inner - g1lumen_units_inner_t2: [-0.0007, -0.0018, -0.001] mean -0.0012 largest single 0.0018
+E27c  octa500_3m  k20 fast  g1_units_inner       g1_units_inner - g1_units_inner_t2: [-0.0033, -0.003, -0.002] mean -0.0027 largest single 0.0033
+E27c  octa500_3m  k20 slow  nullcurves           nullcurves - nullcurves_t2: [-0.0053, -0.0056, -0.004] mean -0.0050 largest single 0.0056
+E27c  octa500_3m  k20 slow  kreitner             kreitner - kreitner_t2: [0.0009, 0.0012, 0.0011] mean +0.0011 largest single 0.0012
+E27c  octa500_3m  k20 slow  g1lumen_units_inner  g1lumen_units_inner - g1lumen_units_inner_t2: [-0.0018, -0.0026, -0.0038] mean -0.0028 largest single 0.0038
+E27c  octa500_3m  k20 slow  g1_units_inner       g1_units_inner - g1_units_inner_t2: [-0.0009, 0.001, -0.0005] mean -0.0001 largest single 0.0010
+E27d  octa500_3m  k1  fast  U                    U_s0 - U_s1: [-0.0031, -0.0013, 0.0009] mean -0.0012 largest single 0.0031
+E27d  octa500_3m  k1  fast  U                    U_s0 - U_s2: [-0.0053, 0.0017, -0.0011] mean -0.0016 largest single 0.0053
+E27d  octa500_3m  k1  fast  U                    U_s1 - U_s2: [-0.0022, 0.0029, -0.002] mean -0.0004 largest single 0.0029
+E27d  octa500_3m  k1  fast  null                 null_s0 - null_s1: [-0.0068, -0.001, -0.0032] mean -0.0037 largest single 0.0068
+E27d  octa500_3m  k1  fast  null                 null_s0 - null_s2: [-0.0023, -0.0025, -0.005] mean -0.0033 largest single 0.0050
+E27d  octa500_3m  k1  fast  null                 null_s1 - null_s2: [0.0045, -0.0015, -0.0018] mean +0.0004 largest single 0.0045
+E27d  octa500_3m  k1  fast  earlier              earlier_s0 - earlier_s1: [-0.002, -0.004, -0.0024] mean -0.0028 largest single 0.0040
+E27d  octa500_3m  k1  slow  U                    U_s0 - U_s1: [-0.0052, -0.0007, -0.0031] mean -0.0030 largest single 0.0052
+E27d  octa500_3m  k1  slow  U                    U_s0 - U_s2: [-0.0061, -0.0033, -0.0057] mean -0.0051 largest single 0.0061
+E27d  octa500_3m  k1  slow  U                    U_s1 - U_s2: [-0.001, -0.0026, -0.0026] mean -0.0021 largest single 0.0026
+E27d  octa500_3m  k1  slow  null                 null_s0 - null_s1: [-0.006, -0.0019, -0.0009] mean -0.0029 largest single 0.0060
+E27d  octa500_3m  k1  slow  null                 null_s0 - null_s2: [-0.0018, 0.0001, -0.0039] mean -0.0019 largest single 0.0039
+E27d  octa500_3m  k1  slow  null                 null_s1 - null_s2: [0.0042, 0.0019, -0.003] mean +0.0010 largest single 0.0042
+E27d  octa500_3m  k1  slow  earlier              earlier_s0 - earlier_s1: [-0.0016, -0.0008, -0.0019] mean -0.0015 largest single 0.0019
+E27d  octa500_3m  k5  fast  U                    U_s0 - U_s1: [0.0008, 0.0007, -0.0019] mean -0.0001 largest single 0.0019
+E27d  octa500_3m  k5  fast  U                    U_s0 - U_s2: [-0.0017, -0.0009, 0.0002] mean -0.0008 largest single 0.0017
+E27d  octa500_3m  k5  fast  U                    U_s1 - U_s2: [-0.0025, -0.0015, 0.0021] mean -0.0006 largest single 0.0025
+E27d  octa500_3m  k5  fast  null                 null_s0 - null_s1: [-0.0023, -0.0019, -0.0053] mean -0.0032 largest single 0.0053
+E27d  octa500_3m  k5  fast  null                 null_s0 - null_s2: [-0.0018, -0.0005, -0.0034] mean -0.0019 largest single 0.0034
+E27d  octa500_3m  k5  fast  null                 null_s1 - null_s2: [0.0006, 0.0014, 0.0018] mean +0.0013 largest single 0.0018
+E27d  octa500_3m  k5  fast  earlier              earlier_s0 - earlier_s1: [-0.0009, 0.0011, -0.0018] mean -0.0005 largest single 0.0018
+E27d  octa500_3m  k5  slow  U                    U_s0 - U_s1: [-0.002, 0.001, -0.0038] mean -0.0016 largest single 0.0038
+E27d  octa500_3m  k5  slow  U                    U_s0 - U_s2: [-0.0037, -0.0024, -0.0044] mean -0.0035 largest single 0.0044
+E27d  octa500_3m  k5  slow  U                    U_s1 - U_s2: [-0.0016, -0.0034, -0.0005] mean -0.0019 largest single 0.0034
+E27d  octa500_3m  k5  slow  null                 null_s0 - null_s1: [-0.0009, -0.0014, -0.0086] mean -0.0037 largest single 0.0086
+E27d  octa500_3m  k5  slow  null                 null_s0 - null_s2: [-0.0029, -0.0002, -0.0024] mean -0.0019 largest single 0.0029
+E27d  octa500_3m  k5  slow  null                 null_s1 - null_s2: [-0.002, 0.0012, 0.0062] mean +0.0018 largest single 0.0062
+E27d  octa500_3m  k5  slow  earlier              earlier_s0 - earlier_s1: [-0.0014, -0.0011, 0.0005] mean -0.0007 largest single 0.0014
+E27d  octa500_3m  k20 fast  U                    U_s0 - U_s1: [-0.002, 0.0004, -0.003] mean -0.0015 largest single 0.0030
+E27d  octa500_3m  k20 fast  U                    U_s0 - U_s2: [-0.0011, 0.0006, -0.0031] mean -0.0012 largest single 0.0031
+E27d  octa500_3m  k20 fast  U                    U_s1 - U_s2: [0.0009, 0.0002, -0.0001] mean +0.0003 largest single 0.0009
+E27d  octa500_3m  k20 fast  null                 null_s0 - null_s1: [-0.0001, -0.0056, -0.0019] mean -0.0026 largest single 0.0056
+E27d  octa500_3m  k20 fast  null                 null_s0 - null_s2: [-0.0029, -0.0069, -0.0015] mean -0.0038 largest single 0.0069
+E27d  octa500_3m  k20 fast  null                 null_s1 - null_s2: [-0.0027, -0.0012, 0.0004] mean -0.0012 largest single 0.0027
+E27d  octa500_3m  k20 fast  earlier              earlier_s0 - earlier_s1: [-0.0007, -0.0018, -0.001] mean -0.0012 largest single 0.0018
+E27d  octa500_3m  k20 slow  U                    U_s0 - U_s1: [-0.0007, -0.0006, -0.0022] mean -0.0011 largest single 0.0022
+E27d  octa500_3m  k20 slow  U                    U_s0 - U_s2: [-0.0024, -0.0041, -0.0041] mean -0.0035 largest single 0.0041
+E27d  octa500_3m  k20 slow  U                    U_s1 - U_s2: [-0.0017, -0.0034, -0.0019] mean -0.0024 largest single 0.0034
+E27d  octa500_3m  k20 slow  null                 null_s0 - null_s1: [-0.0015, -0.0058, -0.0032] mean -0.0035 largest single 0.0058
+E27d  octa500_3m  k20 slow  null                 null_s0 - null_s2: [-0.0023, -0.0037, -0.0031] mean -0.0030 largest single 0.0037
+E27d  octa500_3m  k20 slow  null                 null_s1 - null_s2: [-0.0008, 0.0021, 0.0001] mean +0.0005 largest single 0.0021
+E27d  octa500_3m  k20 slow  earlier              earlier_s0 - earlier_s1: [-0.0018, -0.0026, -0.0038] mean -0.0028 largest single 0.0038

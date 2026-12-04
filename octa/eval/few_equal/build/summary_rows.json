@@ -1,0 +1,804 @@
+{
+ "addendum_sha256": "0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d",
+ "rows": [
+  {
+   "test": "octa500_3m",
+   "k": "1",
+   "start": "nullcurves",
+   "both_fast": "training 1: +0.0200 \u00b1 0.0122; per draw +0.0064 / +0.0237 / +0.0300; without one image +0.0190 to +0.0211; up | training 2: +0.0258 \u00b1 0.0113; per draw +0.0135 / +0.0281 / +0.0358; without one image +0.0242 to +0.0267; up | set: up | two trainings apart -0.0058 \u00b1 0.0014",
+   "both_slow": "training 1: +0.0195 \u00b1 0.0089; per draw +0.0137 / +0.0298 / +0.0151; without one image +0.0160 to +0.0211; up | training 2: +0.0235 \u00b1 0.0098; per draw +0.0139 / +0.0334 / +0.0232; without one image +0.0204 to +0.0259; up | set: up | two trainings apart -0.0040 \u00b1 0.0040",
+   "first_test_unequal": "+0.0029 \u00b1 0.0124; per draw -0.0115 / +0.0104 / +0.0098; without one image +0.0004 to +0.0057; nothing",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "1",
+   "start": "kreitner",
+   "both_fast": "training 1: +0.0259 \u00b1 0.0123; per draw +0.0126 / +0.0283 / +0.0369; without one image +0.0246 to +0.0265; up | training 2: +0.0265 \u00b1 0.0118; per draw +0.0144 / +0.0272 / +0.0379; without one image +0.0259 to +0.0273; up | set: up | two trainings apart -0.0006 \u00b1 0.0015",
+   "both_slow": "training 1: +0.0342 \u00b1 0.0038; per draw +0.0315 / +0.0386 / +0.0326; without one image +0.0325 to +0.0353; up | training 2: +0.0330 \u00b1 0.0008; per draw +0.0332 / +0.0336 / +0.0321; without one image +0.0316 to +0.0337; up | set: up | two trainings apart +0.0013 \u00b1 0.0034",
+   "first_test_unequal": "+0.0176 \u00b1 0.0106; per draw +0.0063 / +0.0192 / +0.0273; without one image +0.0167 to +0.0186; up",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "1",
+   "start": "g1lumen_units_inner",
+   "both_fast": "training 1: +0.0277 \u00b1 0.0095; per draw +0.0173 / +0.0301 / +0.0358; without one image +0.0260 to +0.0282; up | training 2: +0.0305 \u00b1 0.0099; per draw +0.0193 / +0.0341 / +0.0381; without one image +0.0289 to +0.0311; up | set: up | two trainings apart -0.0028 \u00b1 0.0011",
+   "both_slow": "training 1: +0.0416 \u00b1 0.0071; per draw +0.0385 / +0.0497 / +0.0366; without one image +0.0383 to +0.0436; up | training 2: +0.0430 \u00b1 0.0066; per draw +0.0401 / +0.0506 / +0.0385; without one image +0.0399 to +0.0445; up | set: up | two trainings apart -0.0015 \u00b1 0.0006",
+   "first_test_unequal": "+0.0250 \u00b1 0.0101; per draw +0.0133 / +0.0303 / +0.0313; without one image +0.0226 to +0.0256; up",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "1",
+   "start": "g1_units_inner",
+   "both_fast": "training 1: +0.0228 \u00b1 0.0090; per draw +0.0124 / +0.0290 / +0.0268; without one image +0.0213 to +0.0237; up | training 2: +0.0244 \u00b1 0.0098; per draw +0.0133 / +0.0281 / +0.0319; without one image +0.0235 to +0.0253; up | set: up | two trainings apart -0.0017 \u00b1 0.0031",
+   "both_slow": "training 1: +0.0309 \u00b1 0.0102; per draw +0.0252 / +0.0427 / +0.0248; without one image +0.0276 to +0.0334; up | training 2: +0.0325 \u00b1 0.0096; per draw +0.0273 / +0.0436 / +0.0267; without one image +0.0302 to +0.0346; up | set: up | two trainings apart -0.0016 \u00b1 0.0006",
+   "first_test_unequal": "+0.0143 \u00b1 0.0125; per draw +0.0001 / +0.0233 / +0.0195; without one image +0.0119 to +0.0154; up",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "1",
+   "start": "kreitnerstroke (one training)",
+   "both_fast": "+0.0265 \u00b1 0.0105; per draw +0.0152 / +0.0281 / +0.0361; without one image +0.0254 to +0.0270; up",
+   "both_slow": "+0.0326 \u00b1 0.0045; per draw +0.0317 / +0.0375 / +0.0287; without one image +0.0303 to +0.0337; up",
+   "first_test_unequal": "not a start of the first test",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "5",
+   "start": "nullcurves",
+   "both_fast": "training 1: +0.0172 \u00b1 0.0078; per draw +0.0087 / +0.0187 / +0.0240; without one image +0.0161 to +0.0189; up | training 2: +0.0221 \u00b1 0.0068; per draw +0.0149 / +0.0231 / +0.0284; without one image +0.0211 to +0.0233; up | set: up | two trainings apart -0.0050 \u00b1 0.0010",
+   "both_slow": "training 1: +0.0088 \u00b1 0.0030; per draw +0.0122 / +0.0072 / +0.0069; without one image +0.0049 to +0.0113; nothing (NEAR THE FLOOR) | training 2: +0.0139 \u00b1 0.0035; per draw +0.0179 / +0.0121 / +0.0117; without one image +0.0103 to +0.0172; up | set: differ | two trainings apart -0.0051 \u00b1 0.0005",
+   "first_test_unequal": "-0.0024 \u00b1 0.0075; per draw -0.0105 / -0.0009 / +0.0043; without one image -0.0047 to +0.0005; nothing",
+   "reads": "it depends on the training"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "5",
+   "start": "kreitner",
+   "both_fast": "training 1: +0.0209 \u00b1 0.0077; per draw +0.0139 / +0.0197 / +0.0292; without one image +0.0198 to +0.0225; up | training 2: +0.0224 \u00b1 0.0079; per draw +0.0146 / +0.0224 / +0.0304; without one image +0.0214 to +0.0233; up | set: up | two trainings apart -0.0015 \u00b1 0.0010",
+   "both_slow": "training 1: +0.0237 \u00b1 0.0045; per draw +0.0279 / +0.0189 / +0.0241; without one image +0.0217 to +0.0254; up | training 2: +0.0229 \u00b1 0.0042; per draw +0.0273 / +0.0189 / +0.0224; without one image +0.0213 to +0.0244; up | set: up | two trainings apart +0.0008 \u00b1 0.0008",
+   "first_test_unequal": "+0.0125 \u00b1 0.0083; per draw +0.0052 / +0.0108 / +0.0215; without one image +0.0109 to +0.0146; up",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "5",
+   "start": "g1lumen_units_inner",
+   "both_fast": "training 1: +0.0215 \u00b1 0.0064; per draw +0.0141 / +0.0247 / +0.0257; without one image +0.0197 to +0.0227; up | training 2: +0.0221 \u00b1 0.0064; per draw +0.0151 / +0.0236 / +0.0275; without one image +0.0203 to +0.0234; up | set: up | two trainings apart -0.0005 \u00b1 0.0015",
+   "both_slow": "training 1: +0.0275 \u00b1 0.0036; per draw +0.0316 / +0.0264 / +0.0245; without one image +0.0235 to +0.0287; up | training 2: +0.0282 \u00b1 0.0045; per draw +0.0329 / +0.0276 / +0.0240; without one image +0.0245 to +0.0297; up | set: up | two trainings apart -0.0007 \u00b1 0.0010",
+   "first_test_unequal": "+0.0164 \u00b1 0.0068; per draw +0.0088 / +0.0183 / +0.0219; without one image +0.0140 to +0.0176; up",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "5",
+   "start": "g1_units_inner",
+   "both_fast": "training 1: +0.0148 \u00b1 0.0063; per draw +0.0076 / +0.0181 / +0.0189; without one image +0.0133 to +0.0162; up | training 2: +0.0174 \u00b1 0.0087; per draw +0.0077 / +0.0202 / +0.0243; without one image +0.0162 to +0.0187; up | set: up | two trainings apart -0.0025 \u00b1 0.0027",
+   "both_slow": "training 1: +0.0177 \u00b1 0.0053; per draw +0.0233 / +0.0169 / +0.0129; without one image +0.0144 to +0.0189; up | training 2: +0.0181 \u00b1 0.0043; per draw +0.0218 / +0.0191 / +0.0134; without one image +0.0148 to +0.0199; up | set: up | two trainings apart -0.0004 \u00b1 0.0019",
+   "first_test_unequal": "+0.0065 \u00b1 0.0052; per draw +0.0006 / +0.0087 / +0.0103; without one image +0.0048 to +0.0080; nothing",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "5",
+   "start": "kreitnerstroke (one training)",
+   "both_fast": "+0.0208 \u00b1 0.0065; per draw +0.0137 / +0.0222 / +0.0265; without one image +0.0201 to +0.0216; up",
+   "both_slow": "+0.0209 \u00b1 0.0033; per draw +0.0247 / +0.0190 / +0.0191; without one image +0.0187 to +0.0219; up",
+   "first_test_unequal": "not a start of the first test",
+   "reads": "helps; no more than a saving of training time can be read (rule 7)"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "20",
+   "start": "nullcurves",
+   "both_fast": "training 1: +0.0063 \u00b1 0.0011; per draw +0.0052 / +0.0073 / +0.0064; without one image +0.0056 to +0.0077; nothing | training 2: +0.0087 \u00b1 0.0023; per draw +0.0061 / +0.0104 / +0.0095; without one image +0.0082 to +0.0097; nothing | set: nothing | two trainings apart -0.0024 \u00b1 0.0013",
+   "both_slow": "training 1: +0.0000 \u00b1 0.0023; per draw +0.0014 / -0.0027 / +0.0013; without one image -0.0010 to +0.0015; nothing | training 2: +0.0050 \u00b1 0.0019; per draw +0.0067 / +0.0029 / +0.0053; without one image +0.0032 to +0.0068; nothing | set: nothing | two trainings apart -0.0050 \u00b1 0.0008",
+   "first_test_unequal": "-0.0102 \u00b1 0.0028; per draw -0.0121 / -0.0115 / -0.0070; without one image -0.0109 to -0.0083; down (THIN)",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "20",
+   "start": "kreitner",
+   "both_fast": "training 1: +0.0083 \u00b1 0.0019; per draw +0.0068 / +0.0105 / +0.0077; without one image +0.0075 to +0.0098; nothing | training 2: +0.0084 \u00b1 0.0015; per draw +0.0067 / +0.0096 / +0.0087; without one image +0.0076 to +0.0093; nothing | set: nothing | two trainings apart -0.0000 \u00b1 0.0010",
+   "both_slow": "training 1: +0.0131 \u00b1 0.0010; per draw +0.0133 / +0.0140 / +0.0120; without one image +0.0121 to +0.0143; up | training 2: +0.0120 \u00b1 0.0010; per draw +0.0124 / +0.0128 / +0.0109; without one image +0.0112 to +0.0131; up | set: up | two trainings apart +0.0011 \u00b1 0.0002",
+   "first_test_unequal": "+0.0029 \u00b1 0.0028; per draw -0.0003 / +0.0052 / +0.0037; without one image +0.0017 to +0.0044; nothing",
+   "reads": "it depends on the rate"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "20",
+   "start": "g1lumen_units_inner",
+   "both_fast": "training 1: +0.0068 \u00b1 0.0008; per draw +0.0059 / +0.0074 / +0.0072; without one image +0.0062 to +0.0079; nothing | training 2: +0.0080 \u00b1 0.0013; per draw +0.0066 / +0.0092 / +0.0082; without one image +0.0075 to +0.0090; nothing | set: nothing | two trainings apart -0.0012 \u00b1 0.0006",
+   "both_slow": "training 1: +0.0116 \u00b1 0.0022; per draw +0.0141 / +0.0106 / +0.0099; without one image +0.0103 to +0.0126; up | training 2: +0.0143 \u00b1 0.0014; per draw +0.0159 / +0.0133 / +0.0138; without one image +0.0133 to +0.0152; up | set: up | two trainings apart -0.0028 \u00b1 0.0010",
+   "first_test_unequal": "+0.0014 \u00b1 0.0007; per draw +0.0006 / +0.0019 / +0.0017; without one image +0.0006 to +0.0023; nothing",
+   "reads": "it depends on the rate"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "20",
+   "start": "g1_units_inner",
+   "both_fast": "training 1: +0.0026 \u00b1 0.0017; per draw +0.0007 / +0.0029 / +0.0040; without one image +0.0019 to +0.0039; nothing | training 2: +0.0053 \u00b1 0.0011; per draw +0.0040 / +0.0059 / +0.0060; without one image +0.0048 to +0.0066; nothing | set: nothing | two trainings apart -0.0027 \u00b1 0.0007",
+   "both_slow": "training 1: +0.0049 \u00b1 0.0011; per draw +0.0062 / +0.0047 / +0.0039; without one image +0.0039 to +0.0059; nothing | training 2: +0.0051 \u00b1 0.0018; per draw +0.0071 / +0.0037 / +0.0044; without one image +0.0040 to +0.0065; nothing | set: nothing | two trainings apart -0.0001 \u00b1 0.0010",
+   "first_test_unequal": "-0.0052 \u00b1 0.0018; per draw -0.0074 / -0.0040 / -0.0043; without one image -0.0065 to -0.0042; nothing",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "octa500_3m",
+   "k": "20",
+   "start": "kreitnerstroke (one training)",
+   "both_fast": "+0.0070 \u00b1 0.0015; per draw +0.0053 / +0.0078 / +0.0079; without one image +0.0066 to +0.0075; nothing",
+   "both_slow": "+0.0097 \u00b1 0.0007; per draw +0.0105 / +0.0091 / +0.0096; without one image +0.0089 to +0.0105; nothing (NEAR THE FLOOR)",
+   "first_test_unequal": "not a start of the first test",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "1",
+   "start": "nullcurves (one training)",
+   "both_fast": "not run",
+   "both_slow": "not run",
+   "first_test_unequal": "not run",
+   "reads": "incomplete"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "1",
+   "start": "kreitner (one training)",
+   "both_fast": "not run",
+   "both_slow": "not run",
+   "first_test_unequal": "not run",
+   "reads": "incomplete"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "1",
+   "start": "g1s_units_svc (one training)",
+   "both_fast": "not run",
+   "both_slow": "not run",
+   "first_test_unequal": "not run",
+   "reads": "incomplete"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "1",
+   "start": "r2_units_all_svc (one training)",
+   "both_fast": "not run",
+   "both_slow": "not run",
+   "first_test_unequal": "not run",
+   "reads": "incomplete"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "5",
+   "start": "nullcurves (one training)",
+   "both_fast": "+0.0051 \u00b1 0.0011; per draw +0.0064 / +0.0041 / +0.0049; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "both_slow": "+0.0027 \u00b1 0.0016; per draw +0.0042 / +0.0029 / +0.0011; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "first_test_unequal": "-0.0096 \u00b1 0.0008; per draw -0.0088 / -0.0104 / -0.0094; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing (NEAR THE FLOOR)",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "5",
+   "start": "kreitner (one training)",
+   "both_fast": "+0.0078 \u00b1 0.0016; per draw +0.0096 / +0.0071 / +0.0067; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "both_slow": "+0.0097 \u00b1 0.0028; per draw +0.0129 / +0.0089 / +0.0075; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing (NEAR THE FLOOR)",
+   "first_test_unequal": "-0.0025 \u00b1 0.0022; per draw -0.0001 / -0.0045 / -0.0030; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "5",
+   "start": "g1s_units_svc (one training)",
+   "both_fast": "-0.0001 \u00b1 0.0020; per draw +0.0022 / -0.0015 / -0.0009; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "both_slow": "-0.0076 \u00b1 0.0027; per draw -0.0053 / -0.0069 / -0.0106; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "first_test_unequal": "-0.0198 \u00b1 0.0014; per draw -0.0183 / -0.0202 / -0.0210; without one image [Left out of this copy: the range without one picture of ROSE-1.]; down",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "rose1_svc",
+   "k": "5",
+   "start": "r2_units_all_svc (one training)",
+   "both_fast": "+0.0041 \u00b1 0.0018; per draw +0.0058 / +0.0023 / +0.0040; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "both_slow": "+0.0052 \u00b1 0.0035; per draw +0.0084 / +0.0059 / +0.0014; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "first_test_unequal": "-0.0070 \u00b1 0.0023; per draw -0.0046 / -0.0074 / -0.0091; without one image [Left out of this copy: the range without one picture of ROSE-1.]; nothing",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "giarratano",
+   "k": "5",
+   "start": "nullcurves (one training)",
+   "both_fast": "+0.0052 \u00b1 0.0033; per draw +0.0032 / +0.0035 / +0.0090; without one image +0.0034 to +0.0060; nothing",
+   "both_slow": "+0.0136 \u00b1 0.0104; per draw +0.0181 / +0.0017 / +0.0211; without one image +0.0092 to +0.0154; up (THIN)",
+   "first_test_unequal": "+0.0047 \u00b1 0.0090; per draw +0.0079 / -0.0055 / +0.0117; without one image -0.0000 to +0.0066; nothing",
+   "reads": "it depends on the rate"
+  },
+  {
+   "test": "giarratano",
+   "k": "5",
+   "start": "kreitner (one training)",
+   "both_fast": "-0.0027 \u00b1 0.0061; per draw +0.0003 / -0.0097 / +0.0013; without one image -0.0039 to -0.0011; nothing",
+   "both_slow": "+0.0206 \u00b1 0.0264; per draw +0.0277 / -0.0087 / +0.0427; without one image +0.0122 to +0.0232; nothing",
+   "first_test_unequal": "+0.0116 \u00b1 0.0251; per draw +0.0175 / -0.0159 / +0.0333; without one image +0.0030 to +0.0143; nothing",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "giarratano",
+   "k": "5",
+   "start": "g1_units_svc (one training)",
+   "both_fast": "+0.0023 \u00b1 0.0074; per draw +0.0027 / -0.0054 / +0.0095; without one image +0.0010 to +0.0029; nothing",
+   "both_slow": "+0.0204 \u00b1 0.0277; per draw +0.0139 / -0.0035 / +0.0507; without one image +0.0106 to +0.0226; nothing",
+   "first_test_unequal": "+0.0114 \u00b1 0.0268; per draw +0.0037 / -0.0107 / +0.0413; without one image +0.0013 to +0.0135; nothing",
+   "reads": "no difference shown"
+  },
+  {
+   "test": "giarratano",
+   "k": "5",
+   "start": "g1_sprouts_svc (one training)",
+   "both_fast": "+0.0051 \u00b1 0.0041; per draw +0.0028 / +0.0026 / +0.0098; without one image +0.0029 to +0.0058; nothing",
+   "both_slow": "+0.0392 \u00b1 0.0316; per draw +0.0531 / +0.0031 / +0.0615; without one image +0.0249 to +0.0437; up",
+   "first_test_unequal": "+0.0303 \u00b1 0.0302; per draw +0.0429 / -0.0042 / +0.0521; without one image +0.0156 to +0.0345; nothing",
+   "reads": "it depends on the rate"
+  }
+ ],
+ "descriptions": {
+  "octa500_3m": {
+   "1": {
+    "nullcurves": {
+     "mean_of_the_trainings_both_at_0.002": 0.0229224238891087,
+     "mean_of_the_trainings_both_at_0.0003": 0.021504757458928214,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": 0.0014176664301804864,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        28,
+        30
+       ],
+       [
+        29,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        28,
+        30
+       ],
+       [
+        28,
+        30
+       ]
+      ]
+     }
+    },
+    "kreitner": {
+     "mean_of_the_trainings_both_at_0.002": 0.02622337609315739,
+     "mean_of_the_trainings_both_at_0.0003": 0.03359290017072218,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.00736952407756479,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        29,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "g1lumen_units_inner": {
+     "mean_of_the_trainings_both_at_0.002": 0.029107756349872782,
+     "mean_of_the_trainings_both_at_0.0003": 0.042319217720239756,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.013211461370366974,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "g1_units_inner": {
+     "mean_of_the_trainings_both_at_0.002": 0.0235871230039591,
+     "mean_of_the_trainings_both_at_0.0003": 0.03173196063970041,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.008144837635741309,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "kreitnerstroke": {
+     "mean_of_the_trainings_both_at_0.002": 0.02646297683266763,
+     "mean_of_the_trainings_both_at_0.0003": 0.03261452784145872,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.006151551008791091,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "scratch_0.002_minus_0.0003": "+0.0166 \u00b1 0.0102; per draw +0.0252 / +0.0194 / +0.0053; without one image +0.0152 to +0.0180; up"
+   },
+   "5": {
+    "nullcurves": {
+     "mean_of_the_trainings_both_at_0.002": 0.01963642966830994,
+     "mean_of_the_trainings_both_at_0.0003": 0.01134362687920774,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": 0.008292802789102199,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        27,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        25,
+        30
+       ],
+       [
+        26,
+        30
+       ]
+      ]
+     }
+    },
+    "kreitner": {
+     "mean_of_the_trainings_both_at_0.002": 0.02168613292908511,
+     "mean_of_the_trainings_both_at_0.0003": 0.023257933345465314,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.0015718004163802028,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "g1lumen_units_inner": {
+     "mean_of_the_trainings_both_at_0.002": 0.02179043569239436,
+     "mean_of_the_trainings_both_at_0.0003": 0.027841852866833126,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.006051417174438765,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "g1_units_inner": {
+     "mean_of_the_trainings_both_at_0.002": 0.016119373271259396,
+     "mean_of_the_trainings_both_at_0.0003": 0.01789313221998451,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.0017737589487251126,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        28,
+        30
+       ],
+       [
+        28,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        29,
+        30
+       ],
+       [
+        27,
+        30
+       ]
+      ]
+     }
+    },
+    "kreitnerstroke": {
+     "mean_of_the_trainings_both_at_0.002": 0.02082401410936008,
+     "mean_of_the_trainings_both_at_0.0003": 0.020926220670659707,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.00010220656129962882,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        30,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "scratch_0.002_minus_0.0003": "+0.0112 \u00b1 0.0104; per draw +0.0227 / +0.0081 / +0.0026; without one image +0.0096 to +0.0124; up (THIN)"
+   },
+   "20": {
+    "nullcurves": {
+     "mean_of_the_trainings_both_at_0.002": 0.0074730270146652535,
+     "mean_of_the_trainings_both_at_0.0003": 0.0024942823573814352,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": 0.004978744657283818,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        26,
+        30
+       ],
+       [
+        28,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        15,
+        30
+       ],
+       [
+        20,
+        30
+       ]
+      ]
+     }
+    },
+    "kreitner": {
+     "mean_of_the_trainings_both_at_0.002": 0.008331985680394022,
+     "mean_of_the_trainings_both_at_0.0003": 0.012553393800157353,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.004221408119763331,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        27,
+        30
+       ],
+       [
+        29,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        29,
+        30
+       ],
+       [
+        29,
+        30
+       ]
+      ]
+     }
+    },
+    "g1lumen_units_inner": {
+     "mean_of_the_trainings_both_at_0.002": 0.007426341733998421,
+     "mean_of_the_trainings_both_at_0.0003": 0.012941356483657279,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.005515014749658858,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        26,
+        30
+       ],
+       [
+        26,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        28,
+        30
+       ],
+       [
+        30,
+        30
+       ]
+      ]
+     }
+    },
+    "g1_units_inner": {
+     "mean_of_the_trainings_both_at_0.002": 0.003932013797398604,
+     "mean_of_the_trainings_both_at_0.0003": 0.004996182732017499,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.0010641689346188952,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        22,
+        30
+       ],
+       [
+        25,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        22,
+        30
+       ],
+       [
+        22,
+        30
+       ]
+      ]
+     }
+    },
+    "kreitnerstroke": {
+     "mean_of_the_trainings_both_at_0.002": 0.007007233602441672,
+     "mean_of_the_trainings_both_at_0.0003": 0.009695602770954123,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.002688369168512451,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        29,
+        30
+       ]
+      ],
+      "slow": [
+       [
+        27,
+        30
+       ]
+      ]
+     }
+    },
+    "scratch_0.002_minus_0.0003": "+0.0102 \u00b1 0.0029; per draw +0.0135 / +0.0088 / +0.0082; without one image +0.0091 to +0.0111; up (THIN)"
+   }
+  },
+  "rose1_svc": {
+   "5": {
+    "nullcurves": {
+     "mean_of_the_trainings_both_at_0.002": 0.005144375069711586,
+     "mean_of_the_trainings_both_at_0.0003": 0.002707004819647881,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": 0.002437370250063705,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        15,
+        15
+       ]
+      ],
+      "slow": [
+       [
+        12,
+        15
+       ]
+      ]
+     }
+    },
+    "kreitner": {
+     "mean_of_the_trainings_both_at_0.002": 0.007815173147610155,
+     "mean_of_the_trainings_both_at_0.0003": 0.009743940493562827,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.0019287673459526724,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        15,
+        15
+       ]
+      ],
+      "slow": [
+       [
+        15,
+        15
+       ]
+      ]
+     }
+    },
+    "g1s_units_svc": {
+     "mean_of_the_trainings_both_at_0.002": -7.518057194326004e-05,
+     "mean_of_the_trainings_both_at_0.0003": -0.00758264302498642,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": 0.00750746245304316,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        8,
+        15
+       ]
+      ],
+      "slow": [
+       [
+        13,
+        15
+       ]
+      ]
+     }
+    },
+    "r2_units_all_svc": {
+     "mean_of_the_trainings_both_at_0.002": 0.0040566716015551325,
+     "mean_of_the_trainings_both_at_0.0003": 0.005218627841441226,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.0011619562398860932,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        13,
+        15
+       ]
+      ],
+      "slow": [
+       [
+        11,
+        15
+       ]
+      ]
+     }
+    },
+    "scratch_0.002_minus_0.0003": "+0.0123 \u00b1 0.0016; per draw +0.0130 / +0.0133 / +0.0105; without one image [Left out of this copy: the range without one picture of ROSE-1.]; up"
+   }
+  },
+  "giarratano": {
+   "5": {
+    "nullcurves": {
+     "mean_of_the_trainings_both_at_0.002": 0.005204922738096622,
+     "mean_of_the_trainings_both_at_0.0003": 0.013645321801526888,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.008440399063430266,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        17,
+        27
+       ]
+      ],
+      "slow": [
+       [
+        21,
+        27
+       ]
+      ]
+     }
+    },
+    "kreitner": {
+     "mean_of_the_trainings_both_at_0.002": -0.002697467052636552,
+     "mean_of_the_trainings_both_at_0.0003": 0.020578856561707177,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.02327632361434373,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        17,
+        27
+       ]
+      ],
+      "slow": [
+       [
+        20,
+        27
+       ]
+      ]
+     }
+    },
+    "g1_units_svc": {
+     "mean_of_the_trainings_both_at_0.002": 0.002282110009503254,
+     "mean_of_the_trainings_both_at_0.0003": 0.020358084820751927,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.018075974811248674,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        16,
+        27
+       ]
+      ],
+      "slow": [
+       [
+        21,
+        27
+       ]
+      ]
+     }
+    },
+    "g1_sprouts_svc": {
+     "mean_of_the_trainings_both_at_0.002": 0.005078558118828107,
+     "mean_of_the_trainings_both_at_0.0003": 0.03920472126890199,
+     "what_the_higher_rate_gives_the_start_beyond_scratch": -0.034126163150073885,
+     "image_draws_with_the_sign_of_the_mean": {
+      "fast": [
+       [
+        20,
+        27
+       ]
+      ],
+      "slow": [
+       [
+        23,
+        27
+       ]
+      ]
+     }
+    },
+    "scratch_0.002_minus_0.0003": "+0.0090 \u00b1 0.0016; per draw +0.0102 / +0.0072 / +0.0094; without one image +0.0079 to +0.0093; nothing"
+   }
+  }
+ }
+}

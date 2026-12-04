@@ -1,0 +1,12 @@
+## 11. Not checked
+
+- **The builder's 36 trainings while they ran.** What a run opens was traced on my own runs through the same loader and guards. 35 of the 36 trainings were not run again (one was, bit for bit); all 36 saved networks were scored again.
+- **The guards against the real test folders**: not tried (section 2). **The test parts**: not opened, read, listed or scored by me; nothing here says anything about them.
+- **Twenty of the 24 eyes** were not rebuilt for their bytes (four were, under all three kinds; all 24 were grown again under U and have the builder's digests). The builder's second build of the whole U set and its far field 8 mm from the fovea were not repeated. The builder's 67 planted checks were not run again (they write into the builder's folder); my own checks stand in their place where it matters.
+- **A null for Giarratano and ROSE-1 superficial** was not trained (both read nothing; the null sets exist in `work/null2/sets/U/`). **A second draw of the null** was begun and not trained: the yardstick of section 6.6 is ONE draw.
+- **Why the builder's U set is a low draw** on ROSE-1 deep and OCTA-500: not found. I know that it is its bed and not its trees (the null has the trees); what in the bed, I do not.
+- **How the bed prototype comes to draw another bed** when the terminals change was read in its code (the kind of a pathway keyed by the tissue site or row number of a terminal; units hung on terminals), not traced.
+- **The null re-draws more than S and B\* do**: also the traits that the bed generator adds to an eye (layer thicknesses and the like) and the noise. It is the nearest null this pipeline allows without changing the generator's code. A null that kept those and moved only the units was not made.
+- **The few-label form, other networks, other schedules, more seeds**: not run; not asked.
+- **Real pictures**: none looked at. The look of section 7 is of simulated pictures, by an AI vision model.
+- **Passed on from colleagues, not checked by me**: that the validation parts of ROSE-1 and Giarratano are not clean for this project's pictures; what the engine study and the checks of the bounded stage found about S and B\*; that the pinned engine at `wt/engine_pin` (commit c632059) is the engine the panel judged (it is not the working tree of the repository today, whose `plexus.py` has since been added to).

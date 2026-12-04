@@ -1,0 +1,9 @@
+2026-12-04 02:26:28 queue started (pid 31036): 9 jobs, 0 have a record, 9 to run; load average 2.27; addendum SHA-256 0c65302a3126dbca767a5ae3263bf69ea1742ed48e73e9b9930c95d2cf516b36
+2026-12-04 02:26:28 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-1295 nice 0
+2026-12-04 02:26:28 waiting before zero__hand__unet__A: another process has PyTorch loaded: [(31029, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 02:26:49 waited 21 s before zero__hand__unet__A; load average now 1.98
+2026-12-04 02:26:49 start  zero__hand__unet__A; load average 1.98
+2026-12-04 02:26:51 done   zero__hand__unet__A: wall 2 s, cpu 0 s, peak 17 MB, peak load seen 1.98, exit 0, record written
+2026-12-04 02:26:52 tables written after the block hand, zero-shot readings: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_waits/results.md
+2026-12-04 02:26:53 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_waits/results.md
+2026-12-04 02:26:53 queue ended (--max-jobs 1 reached): 1 jobs run in this call in 0.4 min, 0 failed , 8 jobs of the plan without a record; waited 0.4 min for the machine in all

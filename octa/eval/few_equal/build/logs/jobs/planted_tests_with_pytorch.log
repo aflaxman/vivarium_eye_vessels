@@ -1,0 +1,41 @@
+
+==== started 2026-12-04 07:57:54 UTC, load average 5.11 ====
+  ok   the planted addendum has another SHA-256 than the real one
+  ok   a record made under another addendum is refused, not used
+  ok   a reading before any label made under another addendum is refused
+  ok   a draw that the plan does not have (3) is refused
+  ok   a k that the plan does not have (2) is refused
+  ok   a cell that the plan does not have (ROSE-1 superficial, k = 20) is refused
+  ok   a cell that the plan does not have (Giarratano, k = 1, a start at 0.002) is refused
+  ok   a variant of the second experiment ('base') is refused
+  ok   a start of another test (kreitnerstroke on Giarratano) is refused
+  ok   a test that the plan does not have (ROSE-1 deep) is refused
+  ok   a reading before any label of a network from scratch is refused
+  ok   a reading before any label that the plan does not have is refused
+  ok   a VALIDATION image planted as the draw of a cell is refused before any training
+  ok   a TEST identifier planted as the draw of a cell is refused before any training
+  ok   images that are not the draw the addendum lists are refused
+  ok   a saved network with another SHA-256 than the addendum's is refused
+  ok   a second training that is named by the first training's SHA-256 is refused
+  ok   the harness's own loader of the test part of octa500_3m is refused
+  ok   the harness's own loader of the test part of rose1_svc is refused
+  ok   the harness's own loader of the test part of giarratano is refused
+  ok   no training was started by any refusal
+  ok   no record was written by any refusal
+section refusals: 22 of 22 checks hold (2026-12-04 07:57:56 UTC)
+  ok   `nullcurves`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `nullcurves_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `kreitner`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `kreitner_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `g1lumen_units_inner`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `g1lumen_units_inner_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `g1_units_inner`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `g1_units_inner_t2`: the file of seed 1 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `kreitnerstroke`: the file of seed 0 loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256
+  ok   `nullcurves`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.824)
+  ok   `kreitner`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.921)
+  ok   `g1lumen_units_inner`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.896)
+  ok   `g1_units_inner`: the second training is another file and another network than the first (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.770)
+  ok   `kreitnerstroke` is another network than both trainings of `kreitner`
+section weights: 14 of 14 checks hold (2026-12-04 07:57:57 UTC)
+==== ended 2026-12-04 07:57:58 UTC, exit 0 ====

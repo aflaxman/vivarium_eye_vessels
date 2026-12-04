@@ -1,0 +1,105 @@
+{
+ "probe": "end_6001",
+ "changed": {
+  "at_a_wall": "end"
+ },
+ "seconds": 13.6,
+ "nfl": {
+  "rule": "specification 3.6 (version 2), as built in round 3, third stage: design.md",
+  "starting_places": {
+   "candidates_in_the_padded_box": 10451,
+   "stay_after_the_clash_rule": 4436,
+   "of_these_within_reach_of_the_built_box": 1958,
+   "padded_by_mm": 2.1
+  },
+  "capillaries": {
+   "traced": 1958,
+   "end_where_the_sheet_is_not_present": 69,
+   "with_a_piece_at_a_drawn_wall": 1181,
+   "with_a_piece_nearer_than_the_least_gap_to_a_capillary_of_higher_priority": 573,
+   "parts": 1576,
+   "without_any_length": 398,
+   "at_a_wall": "end"
+  },
+  "length_in_what_is_saved_step_by_step": {
+   "asked_by_rule_2_2_mm": 184.88,
+   "capillaries_as_traced_where_the_sheet_is_mm": 214.21,
+   "capillaries_clear_of_drawn_walls_mm": 122.06,
+   "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 110.87,
+   "capillaries_where_the_superficial_bed_is_within_the_reach_of_a_link_mm": 109.13,
+   "capillaries_without_parts_under_the_least_length_mm": 108.9,
+   "capillaries_after_the_removal_mm": 103.18,
+   "joins_after_the_removal_mm": 18.61,
+   "bed_made_over_asked": 0.659
+  },
+  "joins": {
+   "places": 3536,
+   "no_neighbour_in_reach": 455,
+   "landing_taken_by_a_join_or_link": 27,
+   "through_a_drawn_lumen": 36,
+   "through_a_capillary_of_the_bed": 70,
+   "one_of_two_within_40um": 536,
+   "same_landing": 51,
+   "joins": 2361
+  },
+  "links": {
+   "points": 4673,
+   "of_these_ends": 3152,
+   "no_edge_in_reach": 115,
+   "every_edge_in_reach_behind_a_lumen": 373,
+   "landing_taken_by_another_link": 457,
+   "lumen_through_another_link": 187,
+   "links": 3541
+  },
+  "nerve_head": {
+   "cells": 0
+  },
+  "removal": {
+   "reach_mm": 0.5,
+   "vessels_taken_out": 840,
+   "widest_branch_taken_out_mm": 0.4219567311411662,
+   "taken_out_mm": 50.4620730593432,
+   "blind_ends_beyond_the_bound_taken_out_mm": 0.27601344321455895,
+   "left_standing_on_no_way_in_the_built_box": {
+    "pieces": 29,
+    "mm": 0.2766942128120965
+   },
+   "length_of_the_bed_before_mm": 557.0312232064907,
+   "length_of_the_bed_before_in_what_is_saved_mm": 127.55012617349175,
+   "taken_out_of_the_bed_in_what_is_saved_mm": 5.7640461907573055,
+   "share_of_the_bed_taken_out_in_what_is_saved": 0.04519043895665879,
+   "joins_taken_out": 32,
+   "links_taken_out": 30,
+   "ties_taken_out": 0,
+   "on_the_nerve_head": {
+    "length_of_the_bed_before_mm": 0.0,
+    "taken_out_mm": 0.0,
+    "share_taken_out": 0.0,
+    "left_standing_on_no_way_mm": 0.0
+   },
+   "left_standing_on_no_way_in_what_is_saved": {
+    "pieces": 0,
+    "mm": 0.0,
+    "where": []
+   }
+  },
+  "made": {
+   "nodes": 68900,
+   "pieces": 73246,
+   "vessels_between_junctions": 9527,
+   "length_in_what_is_saved_mm": {
+    "capillaries": 103.17999999999999,
+    "joins": 18.60607998273443,
+    "links": 24.426852677474415,
+    "ties": 0.0
+   },
+   "by_sheet_in_what_is_saved_mm": {
+    "0": 121.78607998273444,
+    "1": 0.0,
+    "2": 0.0
+   }
+  },
+  "seconds": 2.02,
+  "processor_seconds": 1.76
+ }
+}

@@ -1,0 +1,85 @@
+02:53:05 start 025304_wait_queue1.sh
+03:04:40 end   025304_wait_queue1.sh (exit 0)
+03:04:40 start 025304b_digests.sh
+03:04:42 end   025304b_digests.sh (exit 0)
+03:04:42 start 025305_draw_2004.sh
+03:04:57 end   025305_draw_2004.sh (exit 0)
+03:04:57 start 025645_mkspec.sh
+03:04:57 end   025645_mkspec.sh (exit 0)
+03:04:57 start 025700_report_U.sh
+03:07:05 end   025700_report_U.sh (exit 0)
+03:07:05 start 025700b_draw_all.sh
+03:09:03 end   025700b_draw_all.sh (exit 0)
+03:09:03 start 025700c_counts.sh
+03:09:04 end   025700c_counts.sh (exit 0)
+03:09:04 start 025701_report_Bs.sh
+03:11:01 end   025701_report_Bs.sh (exit 0)
+03:11:01 start 0000_030933_zooms_2008.sh
+03:11:04 end   0000_030933_zooms_2008.sh (exit 0)
+03:11:04 start 0000_031002_counts.sh
+03:11:21 end   0000_031002_counts.sh (exit 0)
+03:11:21 start 0000_031058_zoom_2011.sh
+03:11:22 end   0000_031058_zoom_2011.sh (exit 0)
+03:11:22 start 025702_fundus.sh
+03:13:08 end   025702_fundus.sh (exit 0)
+03:13:08 start 0000_031253_zoom_3001.sh
+03:13:09 end   0000_031253_zoom_3001.sh (exit 0)
+03:13:09 start 025703_octa_U_3001.sh
+03:14:06 end   025703_octa_U_3001.sh (exit 0)
+03:14:06 start 025704_octa_Bs_3001.sh
+03:15:07 end   025704_octa_Bs_3001.sh (exit 0)
+03:15:07 start 025705_octa_U_3002.sh
+03:16:12 end   025705_octa_U_3002.sh (exit 0)
+03:16:12 start 0000_031508_zoom_3004.sh
+03:16:13 end   0000_031508_zoom_3004.sh (exit 0)
+03:16:13 start 025706_octa_Bs_3002.sh
+03:17:06 end   025706_octa_Bs_3002.sh (exit 0)
+03:17:06 start 025707_octa_U_2001.sh
+03:18:04 end   025707_octa_U_2001.sh (exit 0)
+03:18:04 start 0000_031726_count_tables.sh
+03:18:07 end   0000_031726_count_tables.sh (exit 0)
+03:18:07 start 025708_octa_Bs_2001.sh
+03:19:05 end   025708_octa_Bs_2001.sh (exit 0)
+03:19:21 start 031920_octa_table1.sh
+03:19:22 end   031920_octa_table1.sh (exit 0)
+03:19:22 start 031921_grow_octa_3003.sh
+03:19:51 end   031921_grow_octa_3003.sh (exit 0)
+03:19:51 start 031922_octa_U_3003.sh
+03:20:45 end   031922_octa_U_3003.sh (exit 0)
+03:20:45 start 0000_032003_fundus_look.sh
+03:20:47 end   0000_032003_fundus_look.sh (exit 0)
+03:20:47 start 031923_octa_Bs_3003.sh
+03:21:41 end   031923_octa_Bs_3003.sh (exit 0)
+03:21:41 start 0000_032115_octa_look.sh
+03:21:45 end   0000_032115_octa_look.sh (exit 0)
+03:21:45 start 031924_grow_octa_3004.sh
+03:22:09 end   031924_grow_octa_3004.sh (exit 0)
+03:22:09 start 031925_octa_U_3004.sh
+03:23:06 end   031925_octa_U_3004.sh (exit 0)
+03:23:06 start 031926_octa_Bs_3004.sh
+03:23:48 end   031926_octa_Bs_3004.sh (exit 0)
+03:23:48 start 0000_032316_beyond.sh
+03:23:51 end   0000_032316_beyond.sh (exit 0)
+03:23:51 start 031927_octa_U_3001_acq2.sh
+03:24:23 end   031927_octa_U_3001_acq2.sh (exit 0)
+03:24:23 start 031928_octa_Bs_3001_acq2.sh
+03:24:56 end   031928_octa_Bs_3001_acq2.sh (exit 0)
+03:24:56 start 031929_octa_U_3002_acq2.sh
+03:25:29 end   031929_octa_U_3002_acq2.sh (exit 0)
+03:25:29 start 0000_032517_card.sh
+03:26:03 end   0000_032517_card.sh (exit 0)
+03:26:03 start 031930_octa_Bs_3002_acq2.sh
+03:26:35 end   031930_octa_Bs_3002_acq2.sh (exit 0)
+03:26:35 start 031931_octa_U_3001_acq3.sh
+03:27:07 end   031931_octa_U_3001_acq3.sh (exit 0)
+03:27:07 start 031932_octa_Bs_3001_acq3.sh
+03:27:39 end   031932_octa_Bs_3001_acq3.sh (exit 0)
+03:27:39 start 031933_octa_U_3002_acq3.sh
+03:28:11 end   031933_octa_U_3002_acq3.sh (exit 0)
+03:28:11 start 031934_octa_Bs_3002_acq3.sh
+03:28:41 end   031934_octa_Bs_3002_acq3.sh (exit 0)
+03:28:41 start 031935_octa_table2.sh
+03:28:42 end   031935_octa_table2.sh (exit 0)
+03:28:42 start 032625_pinned.sh
+03:28:56 end   032625_pinned.sh (exit 0)
+03:37:23 runner ended

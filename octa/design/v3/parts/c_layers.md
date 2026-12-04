@@ -51,6 +51,9 @@ L_b(p) = `length`_b x *density* x *density_bed*_b x fall_b(p) x g_b(p)^`rise_pow
   the first 200 um over the plateau 0.89 +- 0.06 (0.78 +- 0.08 asked: near).
 - The pattern multiplies L_b by two fields of its own, a patchiness and, for the superficial
   bed, a dip round the zone (3.2, step 5).
+- fall_b and g_b are also read alone, by the places of 5.1 (fall_1^2 x g_1, the number of
+  points of a mesh of cells that version 2 counted in; fall_2^2): `Layers.fall(b, x, y)` and
+  `Layers.filled(b, x, y)` (new; g_b before the power).
 
 For bed 0 `bed_length` is as built: all sheets together 30 (1 - exp(-(nfl_um - 17.9) / 24)),
 0 below 17.9 um. The rule of 3.6 reads it; the rule that the port carries in its place has a
@@ -111,7 +114,7 @@ in the mean (6.5 for 6.6), and the length per area varies more between eyes (0.1
 the logarithm). Work package I measures eight eyes of the package again. The reference test
 gives the package the prototype's traits (8.1). `ring_phase` (index 16) is read by 2.4;
 `lattice_angle` (index 17) was the turn of the lattice of places, which is gone: the trait is
-struck (1.1), and the row of the table above stands only as version 2 had it.
+struck (1.1), and index 17 is free for a later trait.
 
 ### 2.4 The avascular zone (contour and outline built; the ring laid on it)
 
@@ -125,24 +128,34 @@ struck (1.1), and the row of the table above stands only as version 2 had it.
 3. **The edges that growth reads** (`Layers.inner_edge(extra_um, spacing)`; new in the layer
    model, from the prototype). A closed polygon on the line where the inner retina is
    `extra_um` thicker than the critical thickness, with the wobble of item 2:
-   a. r_s = the smooth radius for *t_crit* + extra in 72 directions 5 degrees apart, capped
-      only for extra <= 0 (a direction in which the retina has no such thickness within
-      1.2 mm of the fovea counts with the end of the search that it ran into, 0 or 1.2 mm);
-   b. count = max(12, round(2 pi mean(r_s) / spacing)); theta_k = 2 pi (k + *ring_phase*) /
-      count for k = 0 to count - 1;
+   a. r_s = the smooth radius for *t_crit* + extra in the 72 directions
+      `numpy.linspace(0, 2 pi, 73)[:-1]`, capped only for extra <= 0 (a direction in which
+      the retina has no such thickness within 1.2 mm of the fovea counts with the end of the
+      search that it ran into, 0 or 1.2 mm);
+   b. count = max(12, round(2 pi mean(r_s) / spacing)), with Python's `round` (a half goes to
+      the even number); theta_k = 2 pi (k + *ring_phase*) / count for k = 0 to count - 1;
    c. at theta_k: the smooth radius r, the local thickness (*t_crit* + extra)(1 + 0.09 n_ring)
       with the noise read at (r cos theta_k, r sin theta_k), and the radius R_k at which the
       inner retina has that thickness (capped only for extra <= 0);
    d. the polygon is (R_k cos theta_k, R_k sin theta_k).
    **A polygon is read as a line**: its points are put in the order of their direction
-   atan2(y, x), and the radius of the line in any direction is linear between the two
-   neighbouring points, round the full circle. "x mm outside an edge" at a place p is |p|
-   less that radius in the direction of p. Three polygons are made per eye: the **declared
-   outline** = `inner_edge(0, 0.032)` (`ring_spacing`; about 60 points), the inner edge of the
+   atan2(y, x), and the radius of the line in any direction is interpolated linearly in the
+   direction between the radii of the two neighbouring points, round the full circle (not
+   along the chord between them). "x mm outside an edge" at a place p is |p| less that
+   radius in the direction of p. Three polygons are made per eye: the **declared outline** =
+   `inner_edge(0, 0.032)` (`ring_spacing`; about 60 points), the inner edge of the
    intermediate bed = `inner_edge(2, 0.040)` and that of the deep bed = `inner_edge(32,
    0.042)`, the 2 and the 32 um being the starts of `rise_icp` and `rise_dcp` (2.2), read
    from the layer model so that no number is kept twice. The spacing only sets how finely a
-   line is sampled.
+   line is sampled. **The three polygons are not nested.** Each has its wobble read at its
+   own place and is sampled in its own directions, and read as lines the edge of the
+   intermediate bed lies inside the declared outline somewhere in nine eyes of ten, by up to
+   18 um, and the edge of the deep bed inside that of the intermediate bed in about one eye
+   of eight (the rule written out on the built model for the seeds 0 to 99, eyes not grown:
+   89 and 13 of 100). The smooth lines `zone_radius(theta, 0)`, `(theta, 2)` and `(theta,
+   32)` are nested in every one of these eyes, by at least 4.5 and 67 um. What keeps the
+   deeper beds out of the zone is their barrier of the zone (3.2, step 3), not the order of
+   the lines.
 4. **The terminal ring** is laid on the declared outline, 1.5 um outside it (3.2, step 4): one
    closed chain of capillaries, role 8, bed 1, at the depth of the superficial bed there, which
    is `one`.

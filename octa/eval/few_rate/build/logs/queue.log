@@ -1,0 +1,190 @@
+2026-12-04 04:53:11 queue started (pid 18874): 83 jobs, 3 have a record, 80 to run; load average 4.05; addendum SHA-256 0df52a6dc423f4b83f8d86eceacc6ae8dd3231bbbc20908c554cf5177daf6794
+2026-12-04 04:53:11 the planted tests hold on this code: 137 of 137 checks in 6 sections (last ended 2026-12-04 04:52:34 UTC)
+2026-12-04 04:53:11 scheduling group of this queue: /autogroup-3064 nice -5
+2026-12-04 04:53:11 start  rate__rose1_svc__unet__k20__d0__nullcurves; load average 4.05
+2026-12-04 04:54:02 done   rate__rose1_svc__unet__k20__d0__nullcurves: wall 51 s, cpu 49 s, peak 457 MB, peak load seen 4.37, exit 0, record written
+2026-12-04 04:54:02 start  rate__rose1_svc__unet__k20__d0__kreitner; load average 4.15
+2026-12-04 04:54:53 done   rate__rose1_svc__unet__k20__d0__kreitner: wall 50 s, cpu 48 s, peak 459 MB, peak load seen 4.15, exit 0, record written
+2026-12-04 04:54:53 start  rate__rose1_svc__unet__k20__d0__g1s_units_svc; load average 3.58
+2026-12-04 04:55:45 done   rate__rose1_svc__unet__k20__d0__g1s_units_svc: wall 52 s, cpu 50 s, peak 459 MB, peak load seen 3.75, exit 0, record written
+2026-12-04 04:55:45 start  rate__rose1_svc__unet__k20__d0__r2_units_all_svc; load average 3.64
+2026-12-04 04:56:38 done   rate__rose1_svc__unet__k20__d0__r2_units_all_svc: wall 53 s, cpu 50 s, peak 459 MB, peak load seen 3.98, exit 0, record written
+2026-12-04 04:56:38 start  slow__rose1_svc__unet__k20__d0__scratch; load average 3.98
+2026-12-04 04:57:27 done   slow__rose1_svc__unet__k20__d0__scratch: wall 49 s, cpu 48 s, peak 462 MB, peak load seen 4.52, exit 0, record written
+2026-12-04 04:57:27 waiting before base__rose1_svc__unet__k20__d1__scratch: another process has PyTorch loaded: [(20036, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_zero.py')]
+2026-12-04 04:57:45 waited 18 s before base__rose1_svc__unet__k20__d1__scratch; load average now 4.47
+2026-12-04 04:57:45 start  base__rose1_svc__unet__k20__d1__scratch; load average 4.47
+2026-12-04 04:58:35 done   base__rose1_svc__unet__k20__d1__scratch: wall 50 s, cpu 48 s, peak 461 MB, peak load seen 4.81, exit 0, record written
+2026-12-04 04:58:35 start  rate__rose1_svc__unet__k20__d1__nullcurves; load average 4.67
+2026-12-04 04:59:27 done   rate__rose1_svc__unet__k20__d1__nullcurves: wall 52 s, cpu 49 s, peak 459 MB, peak load seen 5.10, exit 0, record written
+2026-12-04 04:59:27 start  rate__rose1_svc__unet__k20__d1__kreitner; load average 5.08
+2026-12-04 05:00:20 done   rate__rose1_svc__unet__k20__d1__kreitner: wall 53 s, cpu 51 s, peak 461 MB, peak load seen 5.48, exit 0, record written
+2026-12-04 05:00:20 waiting before rate__rose1_svc__unet__k20__d1__g1s_units_svc: another process has PyTorch loaded: [(20188, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_retrain.py giarratano 1 0 g1_sprouts_svc')]
+2026-12-04 05:03:48 waited 208 s before rate__rose1_svc__unet__k20__d1__g1s_units_svc; load average now 5.00
+2026-12-04 05:03:48 start  rate__rose1_svc__unet__k20__d1__g1s_units_svc; load average 5.00
+2026-12-04 05:04:42 done   rate__rose1_svc__unet__k20__d1__g1s_units_svc: wall 53 s, cpu 51 s, peak 463 MB, peak load seen 5.00, exit 0, record written
+2026-12-04 05:04:42 start  rate__rose1_svc__unet__k20__d1__r2_units_all_svc; load average 4.40
+2026-12-04 05:05:35 done   rate__rose1_svc__unet__k20__d1__r2_units_all_svc: wall 53 s, cpu 51 s, peak 458 MB, peak load seen 4.42, exit 0, record written
+2026-12-04 05:05:35 start  slow__rose1_svc__unet__k20__d1__scratch; load average 4.36
+2026-12-04 05:06:32 done   slow__rose1_svc__unet__k20__d1__scratch: wall 57 s, cpu 53 s, peak 427 MB, peak load seen 4.80, exit 0, record written
+2026-12-04 05:06:32 start  base__rose1_svc__unet__k20__d2__scratch; load average 4.84
+2026-12-04 05:07:31 done   base__rose1_svc__unet__k20__d2__scratch: wall 59 s, cpu 56 s, peak 455 MB, peak load seen 5.44, exit 0, record written
+2026-12-04 05:07:31 start  rate__rose1_svc__unet__k20__d2__nullcurves; load average 5.46
+2026-12-04 05:07:35 gave way: rate__rose1_svc__unet__k20__d2__nullcurves was ended in its first seconds because another process with PyTorch had started at the same moment (see its log); trying again in 7 s or later
+2026-12-04 05:07:42 waiting before rate__rose1_svc__unet__k20__d2__nullcurves: another process has PyTorch loaded: [(22156, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py giarratano 1 0 scratch')]
+2026-12-04 05:08:18 waited 36 s before rate__rose1_svc__unet__k20__d2__nullcurves; load average now 6.16
+2026-12-04 05:08:18 start  rate__rose1_svc__unet__k20__d2__nullcurves; load average 6.16
+2026-12-04 05:09:18 done   rate__rose1_svc__unet__k20__d2__nullcurves: wall 60 s, cpu 56 s, peak 459 MB, peak load seen 7.50, exit 0, record written
+2026-12-04 05:09:19 waiting before rate__rose1_svc__unet__k20__d2__kreitner: another process has PyTorch loaded: [(22665, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py octa500_3m 1 1 scratch')]
+2026-12-04 05:09:55 waited 36 s before rate__rose1_svc__unet__k20__d2__kreitner; load average now 6.24
+2026-12-04 05:09:55 start  rate__rose1_svc__unet__k20__d2__kreitner; load average 6.24
+2026-12-04 05:10:50 done   rate__rose1_svc__unet__k20__d2__kreitner: wall 55 s, cpu 53 s, peak 461 MB, peak load seen 6.24, exit 0, record written
+2026-12-04 05:10:50 start  rate__rose1_svc__unet__k20__d2__g1s_units_svc; load average 5.52
+2026-12-04 05:10:54 gave way: rate__rose1_svc__unet__k20__d2__g1s_units_svc was ended in its first seconds because another process with PyTorch had started at the same moment (see its log); trying again in 6 s or later
+2026-12-04 05:11:00 waiting before rate__rose1_svc__unet__k20__d2__g1s_units_svc: another process has PyTorch loaded: [(23205, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py rose1_svc 1 0 g1s_units_svc')]
+2026-12-04 05:11:21 waited 21 s before rate__rose1_svc__unet__k20__d2__g1s_units_svc; load average now 5.07
+2026-12-04 05:11:21 start  rate__rose1_svc__unet__k20__d2__g1s_units_svc; load average 5.07
+2026-12-04 05:12:15 done   rate__rose1_svc__unet__k20__d2__g1s_units_svc: wall 53 s, cpu 52 s, peak 456 MB, peak load seen 5.07, exit 0, record written
+2026-12-04 05:12:15 start  rate__rose1_svc__unet__k20__d2__r2_units_all_svc; load average 4.83
+2026-12-04 05:12:19 gave way: rate__rose1_svc__unet__k20__d2__r2_units_all_svc was ended in its first seconds because another process with PyTorch had started at the same moment (see its log); trying again in 3 s or later
+2026-12-04 05:12:22 waiting before rate__rose1_svc__unet__k20__d2__r2_units_all_svc: another process has PyTorch loaded: [(23681, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_their_cell.py rose1_dvc 1 1 g1_units_dvc')]
+2026-12-04 05:12:55 waited 33 s before rate__rose1_svc__unet__k20__d2__r2_units_all_svc; load average now 6.55
+2026-12-04 05:12:55 start  rate__rose1_svc__unet__k20__d2__r2_units_all_svc; load average 6.55
+2026-12-04 05:13:49 done   rate__rose1_svc__unet__k20__d2__r2_units_all_svc: wall 54 s, cpu 51 s, peak 458 MB, peak load seen 6.95, exit 0, record written
+2026-12-04 05:13:49 waiting before slow__rose1_svc__unet__k20__d2__scratch: another process has PyTorch loaded: [(24178, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/v_zero_seeds.py')]
+2026-12-04 05:14:10 waited 21 s before slow__rose1_svc__unet__k20__d2__scratch; load average now 5.74
+2026-12-04 05:14:10 start  slow__rose1_svc__unet__k20__d2__scratch; load average 5.74
+2026-12-04 05:15:01 done   slow__rose1_svc__unet__k20__d2__scratch: wall 51 s, cpu 48 s, peak 456 MB, peak load seen 5.74, exit 0, record written
+2026-12-04 05:15:02 tables written after the block rose1_svc k20: base scratch, RATE, SLOW: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/results.md
+2026-12-04 05:15:02 start  base__giarratano__unet__k20__d0__scratch; load average 5.16
+2026-12-04 05:15:52 done   base__giarratano__unet__k20__d0__scratch: wall 50 s, cpu 48 s, peak 389 MB, peak load seen 5.57, exit 0, record written
+2026-12-04 05:15:52 start  rate__giarratano__unet__k20__d0__nullcurves; load average 5.61
+2026-12-04 05:16:43 done   rate__giarratano__unet__k20__d0__nullcurves: wall 51 s, cpu 48 s, peak 391 MB, peak load seen 5.95, exit 0, record written
+2026-12-04 05:16:43 start  rate__giarratano__unet__k20__d0__kreitner; load average 5.25
+2026-12-04 05:17:31 done   rate__giarratano__unet__k20__d0__kreitner: wall 48 s, cpu 47 s, peak 389 MB, peak load seen 5.25, exit 0, record written
+2026-12-04 05:17:31 start  rate__giarratano__unet__k20__d0__g1_units_svc; load average 4.79
+2026-12-04 05:18:24 done   rate__giarratano__unet__k20__d0__g1_units_svc: wall 52 s, cpu 50 s, peak 392 MB, peak load seen 4.88, exit 0, record written
+2026-12-04 05:18:24 start  rate__giarratano__unet__k20__d0__g1_sprouts_svc; load average 4.72
+2026-12-04 05:19:14 done   rate__giarratano__unet__k20__d0__g1_sprouts_svc: wall 50 s, cpu 48 s, peak 390 MB, peak load seen 4.77, exit 0, record written
+2026-12-04 05:19:14 start  slow__giarratano__unet__k20__d0__scratch; load average 4.39
+2026-12-04 05:20:04 done   slow__giarratano__unet__k20__d0__scratch: wall 50 s, cpu 48 s, peak 391 MB, peak load seen 4.39, exit 0, record written
+2026-12-04 05:20:04 start  base__giarratano__unet__k20__d1__scratch; load average 4.23
+2026-12-04 05:20:52 done   base__giarratano__unet__k20__d1__scratch: wall 48 s, cpu 47 s, peak 391 MB, peak load seen 4.58, exit 0, record written
+2026-12-04 05:20:52 start  rate__giarratano__unet__k20__d1__nullcurves; load average 4.35
+2026-12-04 05:21:42 done   rate__giarratano__unet__k20__d1__nullcurves: wall 50 s, cpu 48 s, peak 389 MB, peak load seen 4.35, exit 0, record written
+2026-12-04 05:21:42 start  rate__giarratano__unet__k20__d1__kreitner; load average 4.18
+2026-12-04 05:22:34 done   rate__giarratano__unet__k20__d1__kreitner: wall 52 s, cpu 49 s, peak 390 MB, peak load seen 4.38, exit 0, record written
+2026-12-04 05:22:34 start  rate__giarratano__unet__k20__d1__g1_units_svc; load average 4.38
+2026-12-04 05:23:24 done   rate__giarratano__unet__k20__d1__g1_units_svc: wall 50 s, cpu 47 s, peak 390 MB, peak load seen 4.74, exit 0, record written
+2026-12-04 05:23:24 start  rate__giarratano__unet__k20__d1__g1_sprouts_svc; load average 4.54
+2026-12-04 05:24:15 done   rate__giarratano__unet__k20__d1__g1_sprouts_svc: wall 51 s, cpu 48 s, peak 390 MB, peak load seen 4.66, exit 0, record written
+2026-12-04 05:24:15 start  slow__giarratano__unet__k20__d1__scratch; load average 4.37
+2026-12-04 05:25:05 done   slow__giarratano__unet__k20__d1__scratch: wall 49 s, cpu 48 s, peak 390 MB, peak load seen 4.51, exit 0, record written
+2026-12-04 05:25:05 start  base__giarratano__unet__k20__d2__scratch; load average 4.28
+2026-12-04 05:25:55 done   base__giarratano__unet__k20__d2__scratch: wall 50 s, cpu 47 s, peak 390 MB, peak load seen 4.42, exit 0, record written
+2026-12-04 05:25:55 start  rate__giarratano__unet__k20__d2__nullcurves; load average 4.30
+2026-12-04 05:26:42 done   rate__giarratano__unet__k20__d2__nullcurves: wall 47 s, cpu 46 s, peak 391 MB, peak load seen 4.36, exit 0, record written
+2026-12-04 05:26:42 start  rate__giarratano__unet__k20__d2__kreitner; load average 4.18
+2026-12-04 05:27:28 done   rate__giarratano__unet__k20__d2__kreitner: wall 46 s, cpu 45 s, peak 390 MB, peak load seen 4.81, exit 0, record written
+2026-12-04 05:27:28 start  rate__giarratano__unet__k20__d2__g1_units_svc; load average 4.49
+2026-12-04 05:28:16 done   rate__giarratano__unet__k20__d2__g1_units_svc: wall 48 s, cpu 46 s, peak 389 MB, peak load seen 4.60, exit 0, record written
+2026-12-04 05:28:16 start  rate__giarratano__unet__k20__d2__g1_sprouts_svc; load average 4.55
+2026-12-04 05:29:09 done   rate__giarratano__unet__k20__d2__g1_sprouts_svc: wall 53 s, cpu 51 s, peak 390 MB, peak load seen 4.79, exit 0, record written
+2026-12-04 05:29:09 start  slow__giarratano__unet__k20__d2__scratch; load average 4.79
+2026-12-04 05:29:59 done   slow__giarratano__unet__k20__d2__scratch: wall 50 s, cpu 48 s, peak 389 MB, peak load seen 4.90, exit 0, record written
+2026-12-04 05:30:00 tables written after the block giarratano k20: base scratch, RATE, SLOW: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/results.md
+2026-12-04 05:30:00 start  long__rose1_svc__unet__k20__d0__scratch; load average 4.84
+2026-12-04 05:33:11 done   long__rose1_svc__unet__k20__d0__scratch: wall 190 s, cpu 184 s, peak 463 MB, peak load seen 5.43, exit 0, record written
+2026-12-04 05:33:11 start  long__rose1_svc__unet__k20__d0__nullcurves; load average 4.30
+2026-12-04 05:36:26 done   long__rose1_svc__unet__k20__d0__nullcurves: wall 196 s, cpu 189 s, peak 460 MB, peak load seen 4.30, exit 0, record written
+2026-12-04 05:36:26 start  long__rose1_svc__unet__k20__d0__kreitner; load average 3.72
+2026-12-04 05:39:39 done   long__rose1_svc__unet__k20__d0__kreitner: wall 192 s, cpu 185 s, peak 460 MB, peak load seen 4.94, exit 0, record written
+2026-12-04 05:39:39 start  long__rose1_svc__unet__k20__d0__g1s_units_svc; load average 4.36
+2026-12-04 05:42:47 done   long__rose1_svc__unet__k20__d0__g1s_units_svc: wall 188 s, cpu 184 s, peak 460 MB, peak load seen 4.60, exit 0, record written
+2026-12-04 05:42:47 start  long__rose1_svc__unet__k20__d0__r2_units_all_svc; load average 3.79
+2026-12-04 05:45:59 done   long__rose1_svc__unet__k20__d0__r2_units_all_svc: wall 191 s, cpu 186 s, peak 458 MB, peak load seen 4.00, exit 0, record written
+2026-12-04 05:45:59 start  long__rose1_svc__unet__k20__d1__scratch; load average 3.46
+2026-12-04 05:49:14 done   long__rose1_svc__unet__k20__d1__scratch: wall 195 s, cpu 189 s, peak 458 MB, peak load seen 3.62, exit 0, record written
+2026-12-04 05:49:14 start  long__rose1_svc__unet__k20__d1__nullcurves; load average 3.44
+2026-12-04 05:52:31 done   long__rose1_svc__unet__k20__d1__nullcurves: wall 196 s, cpu 189 s, peak 426 MB, peak load seen 4.15, exit 0, record written
+2026-12-04 05:52:31 start  long__rose1_svc__unet__k20__d1__kreitner; load average 3.55
+2026-12-04 05:55:44 done   long__rose1_svc__unet__k20__d1__kreitner: wall 193 s, cpu 185 s, peak 457 MB, peak load seen 4.06, exit 0, record written
+2026-12-04 05:55:44 start  long__rose1_svc__unet__k20__d1__g1s_units_svc; load average 4.05
+2026-12-04 05:58:49 done   long__rose1_svc__unet__k20__d1__g1s_units_svc: wall 185 s, cpu 180 s, peak 460 MB, peak load seen 4.05, exit 0, record written
+2026-12-04 05:58:49 start  long__rose1_svc__unet__k20__d1__r2_units_all_svc; load average 1.77
+2026-12-04 06:01:54 done   long__rose1_svc__unet__k20__d1__r2_units_all_svc: wall 184 s, cpu 180 s, peak 458 MB, peak load seen 2.20, exit 0, record written
+2026-12-04 06:01:54 start  long__rose1_svc__unet__k20__d2__scratch; load average 2.08
+2026-12-04 06:05:22 done   long__rose1_svc__unet__k20__d2__scratch: wall 208 s, cpu 202 s, peak 458 MB, peak load seen 3.12, exit 0, record written
+2026-12-04 06:05:22 start  long__rose1_svc__unet__k20__d2__nullcurves; load average 2.93
+2026-12-04 06:08:58 done   long__rose1_svc__unet__k20__d2__nullcurves: wall 216 s, cpu 208 s, peak 463 MB, peak load seen 3.89, exit 0, record written
+2026-12-04 06:08:58 start  long__rose1_svc__unet__k20__d2__kreitner; load average 3.82
+2026-12-04 06:12:25 done   long__rose1_svc__unet__k20__d2__kreitner: wall 207 s, cpu 200 s, peak 465 MB, peak load seen 3.82, exit 0, record written
+2026-12-04 06:12:25 start  long__rose1_svc__unet__k20__d2__g1s_units_svc; load average 3.01
+2026-12-04 06:15:44 done   long__rose1_svc__unet__k20__d2__g1s_units_svc: wall 198 s, cpu 193 s, peak 461 MB, peak load seen 3.45, exit 0, record written
+2026-12-04 06:15:44 start  long__rose1_svc__unet__k20__d2__r2_units_all_svc; load average 3.12
+2026-12-04 06:19:02 done   long__rose1_svc__unet__k20__d2__r2_units_all_svc: wall 198 s, cpu 192 s, peak 458 MB, peak load seen 4.06, exit 0, record written
+2026-12-04 06:19:03 tables written after the block rose1_svc k20: LONG: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/results.md
+2026-12-04 06:19:03 start  base__rose1_svc__unet__k1__d0__scratch; load average 3.36
+2026-12-04 06:19:31 done   base__rose1_svc__unet__k1__d0__scratch: wall 28 s, cpu 27 s, peak 438 MB, peak load seen 3.36, exit 0, record written
+2026-12-04 06:19:31 start  rate__rose1_svc__unet__k1__d0__nullcurves; load average 3.29
+2026-12-04 06:20:00 done   rate__rose1_svc__unet__k1__d0__nullcurves: wall 29 s, cpu 27 s, peak 439 MB, peak load seen 3.43, exit 0, record written
+2026-12-04 06:20:00 start  rate__rose1_svc__unet__k1__d0__kreitner; load average 3.29
+2026-12-04 06:20:28 done   rate__rose1_svc__unet__k1__d0__kreitner: wall 28 s, cpu 26 s, peak 438 MB, peak load seen 3.41, exit 0, record written
+2026-12-04 06:20:28 start  rate__rose1_svc__unet__k1__d0__g1s_units_svc; load average 3.41
+2026-12-04 06:20:55 done   rate__rose1_svc__unet__k1__d0__g1s_units_svc: wall 27 s, cpu 26 s, peak 437 MB, peak load seen 3.75, exit 0, record written
+2026-12-04 06:20:55 start  rate__rose1_svc__unet__k1__d0__r2_units_all_svc; load average 3.77
+2026-12-04 06:21:23 done   rate__rose1_svc__unet__k1__d0__r2_units_all_svc: wall 28 s, cpu 27 s, peak 437 MB, peak load seen 3.92, exit 0, record written
+2026-12-04 06:21:23 start  base__rose1_svc__unet__k1__d1__scratch; load average 3.92
+2026-12-04 06:21:50 done   base__rose1_svc__unet__k1__d1__scratch: wall 27 s, cpu 26 s, peak 438 MB, peak load seen 3.95, exit 0, record written
+2026-12-04 06:21:50 start  rate__rose1_svc__unet__k1__d1__nullcurves; load average 3.95
+2026-12-04 06:22:20 done   rate__rose1_svc__unet__k1__d1__nullcurves: wall 29 s, cpu 28 s, peak 435 MB, peak load seen 3.97, exit 0, record written
+2026-12-04 06:22:20 start  rate__rose1_svc__unet__k1__d1__kreitner; load average 3.97
+2026-12-04 06:22:47 done   rate__rose1_svc__unet__k1__d1__kreitner: wall 27 s, cpu 26 s, peak 436 MB, peak load seen 4.12, exit 0, record written
+2026-12-04 06:22:47 start  rate__rose1_svc__unet__k1__d1__g1s_units_svc; load average 3.95
+2026-12-04 06:23:14 done   rate__rose1_svc__unet__k1__d1__g1s_units_svc: wall 27 s, cpu 26 s, peak 435 MB, peak load seen 3.95, exit 0, record written
+2026-12-04 06:23:14 start  rate__rose1_svc__unet__k1__d1__r2_units_all_svc; load average 3.63
+2026-12-04 06:23:41 done   rate__rose1_svc__unet__k1__d1__r2_units_all_svc: wall 27 s, cpu 26 s, peak 435 MB, peak load seen 3.63, exit 0, record written
+2026-12-04 06:23:41 start  base__rose1_svc__unet__k1__d2__scratch; load average 3.38
+2026-12-04 06:24:09 done   base__rose1_svc__unet__k1__d2__scratch: wall 28 s, cpu 27 s, peak 438 MB, peak load seen 3.59, exit 0, record written
+2026-12-04 06:24:09 start  rate__rose1_svc__unet__k1__d2__nullcurves; load average 3.59
+2026-12-04 06:24:37 done   rate__rose1_svc__unet__k1__d2__nullcurves: wall 28 s, cpu 27 s, peak 436 MB, peak load seen 3.75, exit 0, record written
+2026-12-04 06:24:37 start  rate__rose1_svc__unet__k1__d2__kreitner; load average 3.75
+2026-12-04 06:25:05 done   rate__rose1_svc__unet__k1__d2__kreitner: wall 28 s, cpu 26 s, peak 440 MB, peak load seen 4.03, exit 0, record written
+2026-12-04 06:25:05 start  rate__rose1_svc__unet__k1__d2__g1s_units_svc; load average 3.94
+2026-12-04 06:25:34 done   rate__rose1_svc__unet__k1__d2__g1s_units_svc: wall 29 s, cpu 28 s, peak 435 MB, peak load seen 4.03, exit 0, record written
+2026-12-04 06:25:34 start  rate__rose1_svc__unet__k1__d2__r2_units_all_svc; load average 3.88
+2026-12-04 06:26:02 done   rate__rose1_svc__unet__k1__d2__r2_units_all_svc: wall 28 s, cpu 27 s, peak 441 MB, peak load seen 4.05, exit 0, record written
+2026-12-04 06:26:03 tables written after the block rose1_svc k1: base scratch, RATE: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/results.md
+2026-12-04 06:26:03 start  base__giarratano__unet__k1__d0__scratch; load average 3.69
+2026-12-04 06:26:29 done   base__giarratano__unet__k1__d0__scratch: wall 26 s, cpu 25 s, peak 388 MB, peak load seen 3.69, exit 0, record written
+2026-12-04 06:26:29 start  rate__giarratano__unet__k1__d0__nullcurves; load average 3.68
+2026-12-04 06:26:57 done   rate__giarratano__unet__k1__d0__nullcurves: wall 28 s, cpu 26 s, peak 389 MB, peak load seen 3.88, exit 0, record written
+2026-12-04 06:26:57 start  rate__giarratano__unet__k1__d0__kreitner; load average 3.88
+2026-12-04 06:27:24 done   rate__giarratano__unet__k1__d0__kreitner: wall 27 s, cpu 26 s, peak 388 MB, peak load seen 3.92, exit 0, record written
+2026-12-04 06:27:24 start  rate__giarratano__unet__k1__d0__g1_units_svc; load average 3.92
+2026-12-04 06:27:53 done   rate__giarratano__unet__k1__d0__g1_units_svc: wall 29 s, cpu 27 s, peak 386 MB, peak load seen 3.93, exit 0, record written
+2026-12-04 06:27:53 start  rate__giarratano__unet__k1__d0__g1_sprouts_svc; load average 3.68
+2026-12-04 06:28:23 done   rate__giarratano__unet__k1__d0__g1_sprouts_svc: wall 30 s, cpu 28 s, peak 386 MB, peak load seen 3.93, exit 0, record written
+2026-12-04 06:28:23 start  base__giarratano__unet__k1__d1__scratch; load average 3.93
+2026-12-04 06:28:55 done   base__giarratano__unet__k1__d1__scratch: wall 31 s, cpu 29 s, peak 388 MB, peak load seen 3.93, exit 0, record written
+2026-12-04 06:28:55 start  rate__giarratano__unet__k1__d1__nullcurves; load average 3.83
+2026-12-04 06:29:23 done   rate__giarratano__unet__k1__d1__nullcurves: wall 28 s, cpu 27 s, peak 389 MB, peak load seen 3.86, exit 0, record written
+2026-12-04 06:29:23 start  rate__giarratano__unet__k1__d1__kreitner; load average 3.69
+2026-12-04 06:29:51 done   rate__giarratano__unet__k1__d1__kreitner: wall 28 s, cpu 26 s, peak 387 MB, peak load seen 3.79, exit 0, record written
+2026-12-04 06:29:51 start  rate__giarratano__unet__k1__d1__g1_units_svc; load average 3.44
+2026-12-04 06:30:19 done   rate__giarratano__unet__k1__d1__g1_units_svc: wall 28 s, cpu 27 s, peak 387 MB, peak load seen 3.44, exit 0, record written
+2026-12-04 06:30:19 start  rate__giarratano__unet__k1__d1__g1_sprouts_svc; load average 3.44
+2026-12-04 06:30:48 done   rate__giarratano__unet__k1__d1__g1_sprouts_svc: wall 29 s, cpu 28 s, peak 388 MB, peak load seen 3.44, exit 0, record written
+2026-12-04 06:30:48 start  base__giarratano__unet__k1__d2__scratch; load average 3.33
+2026-12-04 06:31:16 done   base__giarratano__unet__k1__d2__scratch: wall 28 s, cpu 27 s, peak 391 MB, peak load seen 3.33, exit 0, record written
+2026-12-04 06:31:16 start  rate__giarratano__unet__k1__d2__nullcurves; load average 3.27
+2026-12-04 06:31:45 done   rate__giarratano__unet__k1__d2__nullcurves: wall 29 s, cpu 27 s, peak 388 MB, peak load seen 3.27, exit 0, record written
+2026-12-04 06:31:45 start  rate__giarratano__unet__k1__d2__kreitner; load average 3.10
+2026-12-04 06:32:12 done   rate__giarratano__unet__k1__d2__kreitner: wall 27 s, cpu 26 s, peak 386 MB, peak load seen 3.17, exit 0, record written
+2026-12-04 06:32:12 start  rate__giarratano__unet__k1__d2__g1_units_svc; load average 2.77
+2026-12-04 06:32:41 done   rate__giarratano__unet__k1__d2__g1_units_svc: wall 29 s, cpu 28 s, peak 389 MB, peak load seen 2.77, exit 0, record written
+2026-12-04 06:32:41 start  rate__giarratano__unet__k1__d2__g1_sprouts_svc; load average 2.59
+2026-12-04 06:33:08 done   rate__giarratano__unet__k1__d2__g1_sprouts_svc: wall 27 s, cpu 26 s, peak 388 MB, peak load seen 2.59, exit 0, record written
+2026-12-04 06:33:09 tables written after the block giarratano k1: base scratch, RATE: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/results.md
+2026-12-04 06:33:10 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/results.md
+2026-12-04 06:33:10 queue ended (every job has a record): 80 jobs run in this call in 100.0 min, 0 failed , 0 jobs of the plan without a record; waited 6.2 min for the machine in all

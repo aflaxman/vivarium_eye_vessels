@@ -1,0 +1,94 @@
+A4 (my counters). saved = the files; built = the built box as field.build leaves it. fp = field proper.
+| build | eye | field | saved fp: on no way (not on the cut / on the cut) | blind ends fp | islands fp (mm) | bare tips fp / tips | saved, off the cut: on no way, blind | built: on no way (in what is saved; in fp) | built: blind ends, box / fp | flagged left (box / saved) | second method |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A_6802_3 | 6802 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 141 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6804_m4 | 6804 | 4 mm at (0.80, -0.50) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 198 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6931_3 | 6931 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 143 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | 0 otherwise |
+| A_6931_3_h00 | 6931 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 143 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6931_3_h03 | 6931 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 143 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6931_3_h06 | 6931 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 143 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6931_3_h15 | 6931 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 143 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6932_m4 | 6932 | 4 mm at (-0.60, 0.70) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 264 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6933_3 | 6933 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 173 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6933_6 | 6933 | 6 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 475 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6933_s3 | 6933 | 3 mm at (1.20, 0.90) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 114 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6934_6 | 6934 | 6 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 427 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_6934_odd | 6934 | 2.37 mm at (-0.83, 1.31) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 76 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_7122_3 | 7122 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 159 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| A_7122_6 | 7122 | 6 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 423 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| G_6701_6 | 6701 | 6 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 398 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| G_6803_3 | 6803 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 150 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| G_6928_m4 | 6928 | 4 mm at (0.50, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 221 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| c1_6933 | 6933 | 2 mm at (-2.00, 1.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 74 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| c2_6933 | 6933 | 2 mm at (1.00, 2.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 35 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| p1_A_6929_3 | 6929 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 144 | 0, 0 | 0 (0; 0) | - / 0 | 0 / 0 | 0 otherwise |
+| p1_F_6929_3 | 6929 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 144 | 0, 0 | 70 (47; 47) | - / 3 | 0 / 0 | 873 otherwise |
+| p1_G_6929_3 | 6929 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 144 | 0, 0 | 0 (0; 0) | - / 0 | 0 / 0 | 873 otherwise |
+| p1_G_6930_disc | 6930 | 4.5 mm at (4.94, 0.26) | 0 (0 / 0) | 0 | 0 (0.0000) | 21 / 187 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| p4_A_6701_3 | 6701 | 3 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 0 / 136 | 0, 0 | 0 (0; 0) | 0 / 0 | 0 / 0 | - |
+| p4_F_6701_6 | 6701 | 6 mm at (0.00, 0.00) | 0 (0 / 0) | 0 | 0 (0.0000) | 1 / 398 | 0, 0 | 1024 (792; 781) | - / 49 | 0 / 0 | - |
+| p4_F_6803_3 | 6803 | 3 mm at (0.00, 0.00) | 24 (24 / 0) | 0 | 1 (0.2261) | 0 / 150 | 24, 0 | 242 (149; 149) | - / 8 | 0 / 0 | - |
+| p4_F_6928_m4 | 6928 | 4 mm at (0.50, 0.00) | 105 (105 / 0) | 0 | 4 (1.0112) | 0 / 221 | 105, 0 | 666 (636; 587) | 43 / 37 | 0 / 0 | - |
+
+A1 / A3 (my comparison): pieces in the box that both save; only in one / only in two (farthest from the rim, mm); another lumen, label, direction
+A_6931_3 vs A_6931_3_h00 (halos [1.0, 0.0]): [127228, 126849] in both 120014; only 7214 (0.5971) / 6835 (0.6473); lumen 1388 (3.79 um), label 54, direction 937, unit 0; field proper {'only_in_one': 119, 'only_in_two': 113}; NOT THE SAME
+A_6931_3 vs A_6931_3_h03 (halos [1.0, 0.3]): [127228, 127171] in both 126975; only 253 (0.1842) / 196 (0.2276); lumen 109 (2.3 um), label 2, direction 31, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; NOT THE SAME
+A_6931_3 vs A_6931_3_h06 (halos [1.0, 0.6]): [127228, 127228] in both 127226; only 2 (0.008) / 2 (0.0076); lumen 3 (0.0558 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; NOT THE SAME
+A_6931_3 vs A_6931_3_h15 (halos [1.0, 1.5]): [127228, 127228] in both 127228; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+A_6933_3 vs A_6933_6 (halos [1.0, 1.0]): [151929, 151929] in both 151929; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+A_6933_3 vs A_6933_s3 (halos [1.0, 1.0]): [80450, 80450] in both 80450; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+A_6933_s3 vs A_6933_6 (halos [1.0, 1.0]): [163357, 163357] in both 163357; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+A_6934_odd vs A_6934_6 (halos [1.0, 1.0]): [99727, 99727] in both 99727; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+A_7122_3 vs A_7122_6 (halos [1.0, 1.0]): [142201, 142201] in both 142201; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+R_6802_3 vs R_6802_3_h00 (halos [1.0, 0.0]): [136889, 136437] in both 130847; only 6042 (0.4468) / 5590 (0.4685); lumen 1248 (2.71 um), label 24, direction 793, unit 0; field proper {'only_in_one': 13, 'only_in_two': 27}; NOT THE SAME
+R_6802_3 vs R_6802_3_h03 (halos [1.0, 0.3]): [136889, 136761] in both 136143; only 746 (0.3323) / 618 (0.3056); lumen 226 (2.43 um), label 0, direction 52, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; NOT THE SAME
+R_6929_3 vs R_6929_3_h00 (halos [1.0, 0.0]): [144283, 143860] in both 137775; only 6508 (0.4668) / 6085 (0.467); lumen 1370 (4.1 um), label 60, direction 937, unit 0; field proper {'only_in_one': 2, 'only_in_two': 18}; NOT THE SAME
+R_6929_3 vs R_6929_3_h03 (halos [1.0, 0.3]): [144283, 144274] in both 143545; only 738 (0.3029) / 729 (0.2904); lumen 308 (3.21 um), label 6, direction 65, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; NOT THE SAME
+R_6931_3 vs R_6931_3_h00 (halos [1.0, 0.0]): [127228, 126849] in both 120014; only 7214 (0.5971) / 6835 (0.6473); lumen 1388 (3.79 um), label 54, direction 937, unit 0; field proper {'only_in_one': 119, 'only_in_two': 113}; NOT THE SAME
+R_6931_3 vs R_6931_3_h03 (halos [1.0, 0.3]): [127228, 127171] in both 126975; only 253 (0.1842) / 196 (0.2276); lumen 109 (2.3 um), label 2, direction 31, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; NOT THE SAME
+c1_6933 vs A_6933_6 (halos [1.0, 1.0]): [73878, 73878] in both 73878; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+c2_6933 vs A_6933_6 (halos [1.0, 1.0]): [92112, 92112] in both 92112; only 0 (None) / 0 (None); lumen 0 (0 um), label 0, direction 0, unit 0; field proper {'only_in_one': 0, 'only_in_two': 0}; THE SAME
+
+builds (my drivers): name, eye, halo, hash seed, s, MB, md5 nodes/segments/layers
+A_6802_3 6802 1.0 434 14.67 453.1 98c177f3 80d323cd 36254721 | removal left standing flagged: 0 | lay ok: True
+A_6804_m4 6804 1.0 436 29.58 610.6 dcc65406 3d99b4f9 bf70183f | removal left standing flagged: 0 | lay ok: True
+A_6931_3 6931 1.0 431 21.23 442.5 25dd5c63 e306f725 5b902963 | removal left standing flagged: 0 | lay ok: True
+A_6931_3_h00 6931 0.0 452 11.4 311.3 f4efc137 4049438f 434efa2e | removal left standing flagged: 0 | lay ok: True
+A_6931_3_h03 6931 0.3 451 12.45 347.6 8fdecf38 b985ec91 9224a8e6 | removal left standing flagged: 0 | lay ok: True
+A_6931_3_h06 6931 0.6 432 19.05 387.7 841eecfb ce2fd020 0995b83c | removal left standing flagged: 0 | lay ok: True
+A_6931_3_h15 6931 1.5 433 35.94 524.7 25dd5c63 13c6e404 8281756c | removal left standing flagged: 0 | lay ok: True
+A_6931_3_revive_on 6931 1.0 511 25.49 402.4 25dd5c63 e306f725 5b902963 | removal left standing flagged: None | lay ok: None
+A_6931_3b 6931 1.0 777 22.97 402.9 25dd5c63 e306f725 5b902963 | removal left standing flagged: None | lay ok: None
+A_6932_m4 6932 1.0 435 30.63 627.2 72d8e692 5664c41b 4adcb823 | removal left standing flagged: 0 | lay ok: True
+A_6933_3 6933 1.0 438 24.9 529.7 9cc0a64d cae34f40 3f1e4e0a | removal left standing flagged: 0 | lay ok: True
+A_6933_6 6933 1.0 437 68.06 817.2 8838007a 81323fd7 a1632fdf | removal left standing flagged: 0 | lay ok: True
+A_6933_s3 6933 1.0 439 30.38 557.4 82b1771e ea3b017e 45d43935 | removal left standing flagged: 0 | lay ok: True
+A_6934_6 6934 1.0 440 65.14 823.9 1aa5e16e d2a3a781 af5b231d | removal left standing flagged: 0 | lay ok: True
+A_6934_odd 6934 1.0 441 31.19 408.8 77c50fa6 52695cf3 2458dbdd | removal left standing flagged: 0 | lay ok: True
+A_7122_3 7122 1.0 455 18.29 511.9 199efef8 3b2391e3 4996d4bc | removal left standing flagged: 0 | lay ok: True
+A_7122_6 7122 1.0 456 32.69 785.0 563347dd 060f1b95 a737953c | removal left standing flagged: 0 | lay ok: True
+G_6701_6 6701 1.0 504 56.55 715.6 91447266 b8b79c8a 081edc97 | removal left standing flagged: 0 | lay ok: True
+G_6803_3 6803 1.0 501 29.08 499.6 46024e1c 0cdca2b5 97accd56 | removal left standing flagged: 0 | lay ok: True
+G_6928_m4 6928 1.0 502 41.36 557.1 1dd91dfc a7d2f132 b17cf2c0 | removal left standing flagged: 0 | lay ok: True
+R_6802_3 6802 1.0 472 14.73 412.3 98c177f3 80d323cd 36254721 | removal left standing flagged: None | lay ok: None
+R_6802_3_h00 6802 0.0 482 8.28 308.0 1e8aee7a 8d800cbd c5b3f98d | removal left standing flagged: None | lay ok: None
+R_6802_3_h03 6802 0.3 492 10.15 334.2 fc01dfde d3fbd697 f26ccb74 | removal left standing flagged: None | lay ok: None
+R_6929_3 6929 1.0 479 14.12 479.8 84c0ce99 b84c0866 94261b5b | removal left standing flagged: None | lay ok: None
+R_6929_3_h00 6929 0.0 489 8.0 360.0 cb450554 6b627383 96e279db | removal left standing flagged: None | lay ok: None
+R_6929_3_h03 6929 0.3 499 10.49 392.5 4ce0621a bca29e13 861440ec | removal left standing flagged: None | lay ok: None
+R_6931_3 6931 1.0 471 18.84 400.6 25dd5c63 e306f725 5b902963 | removal left standing flagged: None | lay ok: None
+R_6931_3_h00 6931 0.0 481 7.18 294.5 f4efc137 4049438f 434efa2e | removal left standing flagged: None | lay ok: None
+R_6931_3_h03 6931 0.3 491 7.74 324.2 8fdecf38 b985ec91 9224a8e6 | removal left standing flagged: None | lay ok: None
+S_7122_6 7122 1.0 503 67.87 783.9 563347dd 060f1b95 a737953c | removal left standing flagged: 0 | lay ok: True
+c1_6933 6933 1.0 461 24.06 361.6 77b40bd3 d251c560 e1c774f3 | removal left standing flagged: 0 | lay ok: True
+c2_6933 6933 1.0 462 17.21 420.4 991a9f40 3e2467ca f5ffd3bb | removal left standing flagged: 0 | lay ok: True
+p1_A_6929_3 6929 1.0 423 36.74 518.8 84c0ce99 b84c0866 94261b5b | removal left standing flagged: 0 | lay ok: True
+p1_F_6929_3 6929 1.0 421 27.1 485.3 2453ac41 c93c388c 94261b5b | removal left standing flagged: 0 | lay ok: True
+p1_G_6929_3 6929 1.0 422 37.05 488.6 2453ac41 9e786f49 94261b5b | removal left standing flagged: 0 | lay ok: True
+p1_G_6930_disc 6930 1.0 428 66.43 695.2 ea1bea2a c573181a 0c6e99ef | removal left standing flagged: 0 | lay ok: True
+p4_A_6701_3 6701 1.0 427 35.31 506.8 c575bd37 b04625e3 34335f06 | removal left standing flagged: 0 | lay ok: True
+p4_F_6701_6 6701 1.0 425 63.3 724.6 a79d9dee a3d44aab 081edc97 | removal left standing flagged: 0 | lay ok: True
+p4_F_6803_3 6803 1.0 424 42.99 499.6 5691a9b5 ec6436ee 97accd56 | removal left standing flagged: 0 | lay ok: True
+p4_F_6928_m4 6928 1.0 426 52.25 549.2 e1f3a5bb 3c5d66b8 b17cf2c0 | removal left standing flagged: 0 | lay ok: True
+rv_off_6929_3 6929 1.0 453 17.14 521.0 b35492e8 0adcad4c 94261b5b | removal left standing flagged: 1839 | lay ok: True
+rv_on_6929_3 6929 1.0 454 23.94 522.1 f3f5798e 80c506d7 94261b5b | removal left standing flagged: 1839 | lay ok: True

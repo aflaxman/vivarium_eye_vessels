@@ -1,0 +1,10 @@
+## 10. Faults repaired (against round 1's bed in the delivered refined prototype)
+
+1. **The bed is in its layer.** Share of its length below the border to the ganglion cell layer 16.8 % -> 0 (C5: at most 1 %); largest step of depth over two pieces 24.5 um -> 0.35 um (1.24 um in a 6 mm field).
+2. **It no longer runs through other lumens.** Judge B's count with the bed in the pair 142 +- 56 per 3 mm field -> 0 in all eight (474 and 508 -> 0 and 1 on two disc fields); in space by a second count of mine 305 to 996 pieces of the bed per field -> 0 to 3. Vessels not drawn through drawn lumens (row 72) 14.2 -> 1.7 per mm2; lumens side by side with a drawn vessel 0.436 -> 0.017 mm/mm2, the bed with itself 0.174 -> 0.
+3. **It is rule 2.2, eye by eye and side by side.** In the ring 0.83 to 1.04 of what the rule asks (before 0.53 to 1.20); the spread between eyes 1.60 where the rule has 1.64 (before 2.18); temporal 1.39 where the rule has 1.59 (before 0.55).
+4. **The capillaries follow the fibres.** Angle to the fibre axis 16.8 -> 0.5 degrees; the tangle of wavy lines that crossed each other is gone (crossings of the bed with itself at one depth 19.8 -> 0 per field; slivers under 100 um2 50.8 -> 2.8 per mm2).
+5. **Beyond the disc margin it has the published spacing and the amount of the rule**: 31.6 to 38.5 um on four circles in three eyes (Yu 2015: 30 to 42; before 46 to 57 um), and 0.84 to 1.02 of rule 2.2 from the margin to 1.25 mm (before 0.64 to 0.75).
+6. **The other beds no longer depend on it.** Built without any bed 0, the beds 1 to 3 and their ties are the same piece for piece (four eyes). Before, 122 to 637 pieces of the superficial bed per field carried blood only through round 1's bed.
+7. **How it joins the rest is a rule now**: links to bed 1 that land on its nodes, tried against every lumen in their way; before, the bed met other vessels wherever it happened to cross them (3.5 points per mm) and 0.09 points per mm sat on drawn vessels.
+8. The pressure the solve needs at the arterial roots falls a little (67.8 -> 64.0 mmHg, in every eye); no flow row of another bed gets worse beyond the per-vessel effect of the landings.

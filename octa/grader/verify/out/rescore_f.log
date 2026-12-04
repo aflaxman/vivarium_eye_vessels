@@ -1,0 +1,1 @@
+g1l_units_dvc on rose1_dvc s0: record 0.4774 mine 0.4774 (largest difference per picture 0.00018; marked 0.0638 against graders 0.0352); at the graders' fraction (thr 0.752) {'dev': 0.48034498213869614, 'train_part': 0.48838193354434123, 'val_part': 0.44016022511047054}; validation part at the record's threshold 0.4366; best on grid ('0.75', 0.4774054185133745); 24 s

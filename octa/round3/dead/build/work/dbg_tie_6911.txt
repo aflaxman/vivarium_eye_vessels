@@ -1,0 +1,60 @@
+after the removal : dead top branches that reach what is saved: 1 mm 3.35 field 0.681
+    0.572 41 3.3496 {1: 3.3105, 4: 0.0391} one node: a junction of a live vessel [[0.596, -1.5095]] [0.3439, -1.8976, 0.6296, -1.4021]
+after the ties of bare tips : dead top branches that reach what is saved: 1 mm 3.35 field 0.681
+    0.572 41 3.3496 {1: 3.3105, 4: 0.0391} one node: a junction of a live vessel [[0.596, -1.5095]] [0.3439, -1.8976, 0.6296, -1.4021]
+ties of bare tips made: 55
+   tie 2.1204 3.0803 -> 2.1648 3.0614 bed 1 role 1 kind 1
+   tie -2.9242 0.2454 -> -2.9596 0.2596 bed 1 role 1 kind 1
+   tie -0.0788 -2.9321 -> -0.0507 -2.9527 bed 1 role 1 kind 1
+   tie 2.9006 0.7053 -> 2.9005 0.7003 bed 1 role 1 kind 1
+   tie 2.9357 0.28 -> 2.9156 0.2688 bed 1 role 1 kind 1
+   tie 2.9583 0.0973 -> 2.9641 0.0956 bed 1 role 1 kind 1
+   tie -3.1029 -1.4372 -> -3.0953 -1.4274 bed 1 role 1 kind 1
+   tie 2.9743 0.473 -> 2.988 0.4665 bed 1 role 1 kind 1
+   tie -2.9382 1.0062 -> -2.9289 0.9876 bed 1 role 1 kind 1
+   tie -2.2645 -3.0825 -> -2.2791 -3.1033 bed 1 role 1 kind 1
+   tie 1.2748 3.0473 -> 1.2668 3.0001 bed 1 role 1 kind 1
+   tie -2.8584 -3.0279 -> -2.8557 -3.011 bed 1 role 1 kind 1
+   tie 2.9539 1.7608 -> 2.9462 1.7539 bed 1 role 1 kind 1
+   tie 0.2113 3.1439 -> 0.2132 3.1229 bed 1 role 1 kind 1
+   tie -0.4788 2.949 -> -0.4808 2.945 bed 1 role 1 kind 1
+   tie 2.9828 -2.9143 -> 2.9924 -2.9179 bed 1 role 1 kind 1
+   tie -2.9724 -0.3374 -> -2.9792 -0.3458 bed 1 role 1 kind 1
+   tie -2.9012 -1.1038 -> -2.8967 -1.0943 bed 1 role 1 kind 1
+   tie -3.0549 -2.312 -> -3.0322 -2.2465 bed 1 role 1 kind 1
+   tie 0.0565 3.0692 -> 0.0738 3.081 bed 1 role 1 kind 1
+   tie 3.1239 -2.5648 -> 3.0899 -2.5559 bed 1 role 1 kind 1
+   tie -3.006 -1.6913 -> -2.9774 -1.6828 bed 1 role 1 kind 1
+   tie -3.085 1.0303 -> -3.0447 1.0246 bed 4 role 6 kind 1
+   tie 2.6147 3.046 -> 2.6237 3.0327 bed 1 role 1 kind 1
+   tie -2.9631 0.6709 -> -2.965 0.6723 bed 1 role 1 kind 1
+   tie 2.078 -2.9107 -> 2.0926 -2.9246 bed 1 role 1 kind 1
+   tie -1.9082 -2.9968 -> -1.9152 -2.995 bed 1 role 1 kind 1
+   tie -3.1233 -0.6181 -> -3.1266 -0.6605 bed 1 role 1 kind 1
+   tie -2.9596 0.2596 -> -2.9242 0.2454 bed 1 role 2 kind 2
+   tie -1.5429 1.8298 -> -1.4934 1.8059 bed 1 role 2 kind 2
+   tie -3.0879 -0.4705 -> -3.078 -0.4938 bed 1 role 2 kind 2
+   tie 2.9545 -2.2 -> 2.9691 -2.2006 bed 1 role 2 kind 2
+   tie 3.037 0.7523 -> 3.038 0.7688 bed 1 role 2 kind 2
+   tie 3.0064 -2.0477 -> 3.0491 -2.0198 bed 1 role 2 kind 2
+   tie -0.6311 2.9368 -> -0.6287 2.9383 bed 1 role 2 kind 2
+   tie 0.2109 -1.7068 -> 0.2298 -1.6859 bed 1 role 2 kind 2
+   tie 0.0172 1.1647 -> 0.0756 1.1763 bed 1 role 2 kind 2
+   tie 2.9136 -1.597 -> 2.9274 -1.6326 bed 1 role 2 kind 2
+   tie -3.0089 3.0132 -> -3.0104 3.0491 bed 1 role 2 kind 2
+   tie 3.0016 2.5077 -> 3.0044 2.5017 bed 4 role 7 kind 2
+   tie -2.1036 2.8883 -> -2.0883 2.9605 bed 4 role 7 kind 2
+   tie 0.7793 -2.9239 -> 0.783 -2.9357 bed 4 role 7 kind 2
+   tie -1.2794 1.3873 -> -1.2596 1.3654 bed 1 role 2 kind 2
+   tie -2.8785 2.0996 -> -2.9263 2.0766 bed 1 role 2 kind 2
+   tie -1.3338 1.6737 -> -1.3368 1.6723 bed 4 role 7 kind 2
+   tie 0.704 2.9864 -> 0.7121 2.9882 bed 1 role 2 kind 2
+   tie 1.1173 0.0001 -> 1.1338 0.0518 bed 1 role 2 kind 2
+   tie -1.0272 1.6978 -> -0.9988 1.7078 bed 1 role 2 kind 2
+   tie -2.2821 -2.1555 -> -2.264 -2.1152 bed 1 role 2 kind 2
+   tie -2.9792 -0.3458 -> -2.9724 -0.3374 bed 1 role 2 kind 2
+   tie -0.5801 0.7078 -> -0.575 0.6763 bed 1 role 2 kind 2
+   tie 0.2135 2.9185 -> 0.2112 2.9479 bed 1 role 2 kind 2
+   tie 2.8159 3.1144 -> 2.7893 3.1375 bed 4 role 7 kind 2
+   tie 0.2764 0.3927 -> 0.2317 0.4431 bed 1 role 2 kind 2
+   tie -3.1419 -0.8988 -> -3.1254 -0.8644 bed 1 role 2 kind 2

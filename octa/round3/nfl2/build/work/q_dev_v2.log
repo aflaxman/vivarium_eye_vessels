@@ -1,0 +1,15 @@
+03:21:14 v2 eye6001_3mm_fovea exit 0 load 5.61 "seconds_make": 14.57, "seconds_nfl": 3.08, "peak_memory_mb": 509.5
+03:21:31 v2 eye6002_3mm_fovea exit 0 load 5.72 "seconds_make": 16.42, "seconds_nfl": 3.35, "peak_memory_mb": 499.6
+03:21:47 v2 eye6003_3mm_fovea exit 0 load 5.93 "seconds_make": 15.11, "seconds_nfl": 2.93, "peak_memory_mb": 491.6
+03:22:02 v2 eye6004_3mm_fovea exit 0 load 5.72 "seconds_make": 13.09, "seconds_nfl": 2.13, "peak_memory_mb": 417.9
+03:22:18 v2 eye6005_3mm_fovea exit 0 load 5.56 "seconds_make": 15.75, "seconds_nfl": 3.8, "peak_memory_mb": 480.8
+03:22:34 v2 eye6006_3mm_fovea exit 0 load 5.51 "seconds_make": 14.11, "seconds_nfl": 2.6, "peak_memory_mb": 429.5
+03:22:50 v2 eye6007_3mm_fovea exit 0 load 5.47 "seconds_make": 15.01, "seconds_nfl": 2.74, "peak_memory_mb": 463.4
+03:23:03 v2 eye6008_3mm_fovea exit 0 load 5.21 "seconds_make": 11.99, "seconds_nfl": 2.19, "peak_memory_mb": 469.5
+03:23:23 v2 eye6001_4p5mm_disc exit 0 load 4.93 "seconds_make": 18.56, "seconds_nfl": 6.8, "peak_memory_mb": 669.2
+03:23:42 v2 eye6002_4p5mm_disc exit 0 load 4.73 "seconds_make": 17.75, "seconds_nfl": 6.2, "peak_memory_mb": 658.9
+03:24:01 v2 eye6003_4p5mm_disc exit 0 load 4.67 "seconds_make": 17.86, "seconds_nfl": 5.65, "peak_memory_mb": 626.1
+03:24:16 v2 eye6004_4p5mm_disc exit 0 load 4.52 "seconds_make": 13.69, "seconds_nfl": 4.08, "peak_memory_mb": 561.6
+03:24:46 v2 eye6001_6mm_fovea exit 0 load 4.28 "seconds_make": 28.46, "seconds_nfl": 7.15, "peak_memory_mb": 767.3
+03:25:11 v2 eye6005_6mm_fovea exit 0 load 4.70 "seconds_make": 24.92, "seconds_nfl": 6.32, "peak_memory_mb": 694.3
+03:25:11 q_dev v2 done

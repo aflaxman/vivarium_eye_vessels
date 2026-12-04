@@ -92,9 +92,10 @@ def main() -> None:
                 ax.axhline(y, color=GRID, linewidth=0.6, zorder=0)
                 if r is None:
                     continue
-                for key, colour, marker, size in ((own_key, BLUE, "o", 7.2), (gr_key, ORANGE, "D", 6.2)):
+                # the two readings sit a little above and below the row's line, so that neither hides the other where they agree
+                for key, colour, marker, size, dy in ((own_key, BLUE, "o", 7.2, -0.17), (gr_key, ORANGE, "D", 6.2, 0.17)):
                     v = [x for x in (r.get(key) or []) if x is not None]
-                    ax.plot(v, [y] * len(v), linestyle="none", marker=marker, markersize=size, markerfacecolor=colour, markeredgecolor=SURFACE, markeredgewidth=1.4, zorder=3)
+                    ax.plot(v, [y + dy] * len(v), linestyle="none", marker=marker, markersize=size, markerfacecolor=colour, markeredgecolor=SURFACE, markeredgewidth=1.4, zorder=3)
                 a, b = mean(r.get(own_key)), mean(r.get(gr_key))
                 ax.text(1.012, y, ("-" if a is None else f"{a:.3f}") + "  /  " + ("-" if b is None else f"{b:.3f}"), transform=ax.get_yaxis_transform(), ha="left", va="center",
                         fontsize=7.5, color=INK2)

@@ -1,0 +1,271 @@
+1c1
+< """The few-label test of protocol section 7 in its DEVELOPMENT FORM. This module loads PyTorch (through the harness).
+---
+> """The THIRD few-label experiment: the first test's cell with BOTH ARMS AT THE SAME RATE. This module loads PyTorch.
+3,13c3,14
+<   few_labels_dev(test, k, draw, init)   what experiments.few_labels() does, with ONE difference: the network is scored
+<                                         on the real VALIDATION part, not on the test part. The k images are the draw
+<                                         of the harness (datasets.few_label_draw, from the training part); steps,
+<                                         window, batch, learning rates and seed are the harness's; the threshold comes
+<                                         from the k images. init = "scratch" or the tag of a simulated set, whose
+<                                         network of seed 0 (experiments.weights_path) is trained further.
+<   zero_shot(test, init)                 the saved network of a tag on the same validation part, not trained further,
+<                                         with the threshold of its own record (taken from its simulated validation
+<                                         pictures); it must give that record's scores of the validation images again.
+<   blind_timing(test, k, init)           what a cell costs, and nothing else: the code path of a cell on a draw that
+<                                         is in no plan; every score is dropped before the function returns.
+---
+> A copy of eval/few_rate/build/code/fd_core.py (the second experiment's copy of the first test's module), changed in
+> five places; the changes are listed in ../log.md and in logs/diff_fd_core.txt:
+>   1. the variants are the two rates: `fast` (from scratch AND from a saved network at 0.002) and `slow` (both at
+>      0.0003); the steps are the first test's for k. Nothing else of a training is touched: the same call of the
+>      harness's train.run_and_score(), the same draw, the same seed (100 + draw), the same windows, the same
+>      threshold rule, the same scored images.
+>   2. a start is a NAMED saved network of the plan (fd_plan: `starts`): its tag, the seed of its pre-training and its
+>      SHA-256, so that the second training of a simulated set is a start of its own. A run refuses any other file.
+>   3. zero_shot() of the first test is back (the reading of a saved network before any label), for any start of the
+>      plan; it must give the scores of the network's own development record again or nothing is written.
+>   4. names: the function is few_labels_equal(); the stage of a record is "few_labels_equal".
+>   5. the loss of every step is kept, as in the second experiment (unchanged from its copy).
+19,20c20,21
+< record goes to few_dev/runs/ with every field the harness gives it plus: trained_on, scored_ids, addendum_sha256,
+< init_weights (file, SHA-256, seed of the pre-training), the SHA-256 of the code that ran, and the clock.
+---
+> record goes to few_equal/build/runs/ with every field the harness gives it plus: variant, trained_on, scored_ids,
+> addendum_sha256, init_weights (file, SHA-256, seed of the pre-training, which training), the SHA-256 of the code.
+22,38c23,29
+< RULES ENFORCED HERE (GuardError; fd_guards.py): no test part can be loaded in this process; the trained images
+< are of the training part; the scored images are exactly the validation part and share nothing with the trained
+< ones. In the real folder of the experiment (fd_paths.STRICT) a run must be a cell of the plan block of the
+< addendum, with the real data, and every number of the plan must be the harness's own constant; a record of another
+< addendum is refused, not pooled. The networks that are trained further are never written to disk, for any test:
+< nothing that saw a real label is kept (for ROSE that is a term of its use), so there is nothing to delete.
+< 
+< THREE THINGS ARE ADDED TO A RECORD that the harness does not compute (coordinator's note of 01:33 UTC, 4 December):
+<   threshold_at_end_of_grid   the threshold from the k images is the lowest or the highest of the harness's grid;
+<   output_check               the highest output of the network on the scored pictures and the share of pixels that
+<                              have it: a network whose output has a CEILING marks a fixed share or nothing for every
+<                              threshold above it (two networks of the grader stage did: grader/verify/out/ceiling.json);
+<                              and the number of scored pictures on which nothing is marked at the threshold;
+<   wider_grid                 a second reading with the grid widened at both ends (0.002 to 0.998), the threshold
+<                              still from the k images. The first reading stays the harness's, which is section 7.
+< For them the harness's predict() is watched during the call: its outputs for the k images and for the scored images
+< are kept in memory until the record is written, and the harness computes exactly what it computes without that.
+---
+> RULES ENFORCED HERE (GuardError; fd_guards.py, the first test's file unchanged): no test part can be loaded in this
+> process; the trained images are of the training part; the scored images are exactly the validation part and share
+> nothing with the trained ones. In the real folder of the experiment (fd_paths.STRICT) a run must be a cell of the
+> plan block of the addendum, with the real data, every base number of the plan must be the harness's own constant
+> and every variant must be what its name says; a record of another addendum is refused, not pooled. The networks
+> that are trained further are never written to disk, for any test: nothing that saw a real label is kept (for ROSE
+> that is a term of its use), so there is nothing to delete.
+40,41c31,32
+< A root of its own (FEW_DEV_ROOT, set by the planted tests only) has an addendum of its own with a plan of its own
+< (tiny steps, synthetic pictures); records of such a root can never land in the real runs folder.
+---
+> A root of its own (FEW_EQUAL_ROOT, set by the planted tests only) has an addendum of its own with a plan of its own;
+> records of such a root can never land in the real runs folder.
+69,70d59
+< BLIND_DRAW = 7  # a draw of no plan (the plans use 0, 1, 2): the timing runs train on it and keep nothing but seconds
+< ZERO_TOLERANCE = 1e-9  # a zero-shot reading must give the scores of the network's own record again to this
+72a62
+> ZERO_TOLERANCE = 1e-9  # a zero-shot reading must give the scores of the network's own record again to this
+133,135c123,126
+<     too (the very lists that are passed to the harness; nothing else about the call changes)."""
+<     box: dict = {}
+<     save, predict = train.save_record, train.predict
+---
+>     too (the very lists that are passed to the harness; nothing else about the call changes). train.loss_fn is
+>     watched as well: the loss of every step is kept as a number, and the harness gets its own tensor back."""
+>     box: dict = {"losses": []}
+>     save, predict, loss_fn = train.save_record, train.predict, train.loss_fn
+148c139,144
+<     train.save_record, train.predict = keep, watched
+---
+>     def watched_loss(logits, y, v):  # noqa: ANN001, ANN202
+>         out = loss_fn(logits, y, v)
+>         box["losses"].append(float(out.detach()))
+>         return out
+> 
+>     train.save_record, train.predict, train.loss_fn = keep, watched, watched_loss
+152c148
+<         train.save_record, train.predict = save, predict
+---
+>         train.save_record, train.predict, train.loss_fn = save, predict, loss_fn
+178,197d173
+< def start_check(test: str, init: str, *, net: str = fd_plan.NET, limit: int = 25) -> dict:
+<     """Has the saved network of a start a ceiling of its output on REAL pictures? Real TRAINING pictures only (the
+<     first `limit` of the part); no label is used and no score is computed. Needs no addendum: it is made before it."""
+<     pool = REAL.train_pool(test)[:limit]
+<     weights = ex.weights_path(init, test, net, ex.SEED)
+<     if not weights.exists():
+<         return {"test": test, "init": init, "weights": str(weights), "exists": False}
+<     ref = REAL.zero_reference(init, test, net, ex.SEED)
+<     model = models.build(net)
+<     model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
+<     probs = train.predict(model, pool)
+<     check = output_check(probs, pool, ref["threshold"])
+<     masks = [np.ones(p.shape, bool) if s.valid is None else s.valid for p, s in zip(probs, pool)]
+<     return {"test": test, "init": init, "weights": str(weights), "exists": True, "sha256": file_sha256(weights), "pretraining_seed": ex.SEED,
+<             "record": ref["record"], "threshold": ref["threshold"], "threshold_at_end_of_grid": ref["threshold"] in (min(train.THRESHOLDS), max(train.THRESHOLDS)),
+<             "pictures": f"{len(pool)} real training pictures ({pool[0].sid} to {pool[-1].sid}); no label read, no score",
+<             "marks_at_its_threshold": float(np.mean([(p[m] >= ref["threshold"]).mean() for p, m in zip(probs, masks)])),
+<             **{k: v for k, v in check.items() if k != "per_image"}}
+< 
+< 
+244,245c220,222
+< def _check_numbers(plan: dict, source, test: str, k: int | None, draw: int | None, init: str, net: str) -> None:  # noqa: ANN001
+<     """The cell must be one of the plan; in the real folder every number of the plan must be the harness's own."""
+---
+> def _check_numbers(plan: dict, source, variant: str | None, test: str, k: int | None, draw: int | None, init: str, net: str) -> None:  # noqa: ANN001
+>     """The cell must be one of the plan; in the real folder every base number of the plan must be the harness's own
+>     and every variant must be what its name says."""
+249,251c226,232
+<     if k is not None:
+<         guards.require(k in plan["ks"][test] and str(k) in plan["steps"], f"k = {k} is not in the plan for {test} ({plan['ks'][test]})")
+<         guards.require(draw in plan["draws"], f"draw {draw} is not in the plan ({plan['draws']})")
+---
+>     if k is None:
+>         guards.require((test, init) in fd_plan.zero_cells(plan), f"the reading of {init} on {test} before any label is no reading of the plan")
+>     else:
+>         guards.require(variant in plan["variants"], f"{variant!r} is no variant of the plan ({sorted(plan['variants'])})")
+>         guards.require((variant, test, k, draw, init) in fd_plan.cells(plan), f"the cell ({variant}, {test}, k = {k}, draw {draw}, {init}) is no cell of the plan: "
+>                        "this experiment runs the cells that its addendum lists and no other")
+>         guards.require(draw in plan["draws"] and str(k) in plan["steps"], f"draw {draw} or k = {k} is not in the plan")
+259c240
+<     guards.require(source is REAL, "in the real folder of the experiment a run uses the real sets; the planted tests have a root of their own (FEW_DEV_ROOT)")
+---
+>     guards.require(source is REAL, "in the real folder of the experiment a run uses the real sets; the planted tests have a root of their own (FEW_EQUAL_ROOT)")
+267a249,254
+>     want = {"fast": (1, ex.LR_SCRATCH, ex.LR_SCRATCH),  # every arm at the harness's rate of training from scratch (0.002)
+>             "slow": (1, ex.LR_FINETUNE, ex.LR_FINETUNE)}  # every arm at the harness's rate of training further (0.0003)
+>     guards.require(set(plan["variants"]) == set(want), f"the variants of the plan are {sorted(plan['variants'])}, not {sorted(want)}")
+>     for name, v in plan["variants"].items():
+>         guards.require((v["steps_factor"], v["lr_scratch"], v["lr_pretrained"]) == want[name], f"the variant {name!r} of the plan is not what its name says: "
+>                        f"{(v['steps_factor'], v['lr_scratch'], v['lr_pretrained'])}, expected {want[name]} (steps factor, rate from scratch, rate from a saved network)")
+273,274c260,262
+<     seed = plan["pretraining_seed"]
+<     path = source.weights(init, test, net, seed)
+---
+>     start = plan["starts"][test][init]
+>     seed = start["seed"]
+>     path = source.weights(start["tag"], test, net, seed)
+278,280c266,268
+<     guards.require(sha == plan["weights_sha256"][test][init], f"the saved network {path} is not the file the addendum names for {init} on {test} "
+<                    f"(SHA-256 {sha}, addendum {plan['weights_sha256'][test][init]}): it was trained again or replaced after the rules were fixed")
+<     return Path(path), {"file": str(path), "sha256": sha, "pretraining_seed": seed, "tag": init}
+---
+>     guards.require(sha == start["sha256"], f"the saved network {path} is not the file the addendum names for {init} on {test} "
+>                    f"(SHA-256 {sha}, addendum {start['sha256']}): it was trained again or replaced after the rules were fixed")
+>     return Path(path), {"file": str(path), "sha256": sha, "pretraining_seed": seed, "tag": start["tag"], "training": start["training"], "set": start["set"], "start": init}
+283,284c271,273
+< def few_labels_dev(test: str, k: int, draw: int, init: str = SCRATCH, *, net: str = fd_plan.NET, source=None) -> dict:  # noqa: ANN001
+<     """One cell: k real training images, from scratch or from the saved network of `init`; scored on the validation part."""
+---
+> def few_labels_equal(variant: str, test: str, k: int, draw: int, init: str = SCRATCH, *, net: str = fd_plan.NET, source=None) -> dict:  # noqa: ANN001
+>     """One cell: k real training images, from scratch or from the saved network of `init`, with the steps and the rate
+>     of the variant; scored on the validation part."""
+287,288c276,277
+<     _check_numbers(plan, source, test, k, draw, init, net)
+<     name = fd_plan.record_name({"kind": "few", "test": test, "k": k, "draw": draw, "init": init})
+---
+>     _check_numbers(plan, source, variant, test, k, draw, init, net)
+>     name = fd_plan.record_name({"kind": "few", "variant": variant, "test": test, "k": k, "draw": draw, "init": init})
+301,302c290
+<     steps = int(plan["steps"][str(k)])
+<     lr = plan["lr_scratch"] if init == SCRATCH else plan["lr_finetune"]
+---
+>     steps, lr = fd_plan.numbers(plan, variant, k, init)
+305c293,294
+<         "stage": "few_labels_dev", "k": k, "draw": draw, "init": init, "train_ids": ids,
+---
+>         "stage": "few_labels_equal", "variant": variant, "steps_factor": plan["variants"][variant]["steps_factor"], "steps_of_the_first_test": int(plan["steps"][str(k)]),
+>         "k": k, "draw": draw, "init": init, "train_ids": ids,
+319a309,314
+>     losses = box["losses"]
+>     guards.require(len(losses) == steps == rec["steps"] and rec["lr"] == lr and float(np.mean(losses[:20])) == rec["loss_first"] and float(np.mean(losses[-50:])) == rec["loss_last"],
+>                    "the losses that were watched are not the ones the harness trained on (their number, or the means of the first 20 and of the last 50 steps)")
+>     rec["losses"] = [round(x, 6) for x in losses]
+>     twentieth = steps // 20
+>     rec["loss_by_twentieth"] = [float(np.mean(losses[i * twentieth:(i + 1) * twentieth])) for i in range(20)]  # the curve: the mean loss of every twentieth of the steps
+329c324
+<     """The saved network of `init` on the validation part, not trained further (the row every table starts from)."""
+---
+>     """The saved network of the start `init` on the validation part, not trained further (the row every table starts from)."""
+333,334c328,329
+<     _check_numbers(plan, source, test, None, None, init, net)
+<     name = fd_plan.record_name({"kind": "zero", "test": test, "init": init})
+---
+>     _check_numbers(plan, source, None, test, None, None, init, net)
+>     name = fd_plan.zero_name(test, init)
+343c338,339
+<     ref = source.zero_reference(init, test, net, plan["pretraining_seed"])
+---
+>     start = plan["starts"][test][init]
+>     ref = source.zero_reference(start["tag"], test, net, start["seed"])
+345,346c341
+<     guards.require(thr == plan["zero_shot_threshold"][test][init], f"the threshold of the record {ref['record']} ({thr}) is not the one the addendum names "
+<                    f"({plan['zero_shot_threshold'][test][init]})")
+---
+>     guards.require(thr == start["zero_threshold"], f"the threshold of the record {ref['record']} ({thr}) is not the one the addendum names ({start['zero_threshold']})")
+351,352c346,347
+<     # are the same network, but their outputs differ in the last digits of float32 (up to 2e-4 of an output), which moves
+<     # a pixel or two that sit on the threshold. The reading takes the form of its record, so it is that record's number.
+---
+>     # are the same network, but their outputs differ in the last digits of float32, which moves a pixel or two that sit
+>     # on the threshold. The reading takes the form of its record, so it is that record's number (as in the first test).
+360,368c355,361
+<     worst = None
+<     if ref.get("rows") is not None:  # the weights file must be the network of that record: the same scores of the same images
+<         worst = 0.0
+<         for row in rows:
+<             guards.require(row["sid"] in ref["rows"], f"the record {ref['record']} has no score of the validation image {row['sid']}")
+<             old = ref["rows"][row["sid"]]
+<             worst = max([worst] + [abs(v - old[key]) for key, v in row.items() if key != "sid"])
+<         guards.require(worst <= ZERO_TOLERANCE, f"{weights} does not give the scores of its record {ref['record']} again on the validation images "
+<                        f"(largest difference {worst:.3g}): the file is not that network, or the code or the pictures have changed. Nothing is written.")
+---
+>     worst = 0.0
+>     for row in rows:  # the weights file must be the network of that record: the same scores of the same images
+>         guards.require(row["sid"] in ref["rows"], f"the record {ref['record']} has no score of the validation image {row['sid']}")
+>         old = ref["rows"][row["sid"]]
+>         worst = max([worst] + [abs(v - old[key]) for key, v in row.items() if key != "sid"])
+>     guards.require(worst <= ZERO_TOLERANCE, f"{weights} does not give the scores of its record {ref['record']} again on the validation images "
+>                    f"(largest difference {worst:.3g}): the file is not that network, or the code or the pictures have changed. Nothing is written.")
+375,376c368,370
+<         "stage": "zero_shot_dev", "k": 0, "draw": None, "init": init, "train_ids": [],
+<         "train_source": f"simulated set {init}, no real label; not trained further", "select_on": "simulated validation pictures (the threshold of the network's own record)",
+---
+>         "stage": "zero_shot_equal", "variant": "zero", "k": 0, "draw": None, "init": init, "train_ids": [],
+>         "train_source": f"simulated set {start['tag']} (training {start['training']}, seed {start['seed']}), no real label; not trained further",
+>         "select_on": "simulated validation pictures (the threshold of the network's own record)",
+387,415d380
+< 
+< 
+< def blind_timing(test: str, k: int, init: str = SCRATCH, *, net: str = fd_plan.NET) -> dict:
+<     """What one cell costs on this machine: the code path of a cell on a draw of no plan; nothing but seconds is returned."""
+<     source = REAL
+<     if fd_paths.ADDENDUM.exists():
+<         guards.require(BLIND_DRAW not in fd_plan.load()[0]["draws"], "the draw of the timing runs must be in no plan")
+<     t_start = time.time()
+<     info = replace(source.info(test), crop=ex.FEW_CROP)
+<     pool = source.train_pool(test)
+<     ids = source.draw(test, k, BLIND_DRAW)
+<     chosen = datasets.subset(pool, ids)
+<     scored = source.val_part(test)
+<     guards.check_run(source.split(test), chosen, scored)
+<     init_weights = None if init == SCRATCH else ex.weights_path(init, test, net, ex.SEED)
+<     t_loaded = time.time()
+<     with harness_call(select=chosen, scored=scored) as box:
+<         train.run_and_score("blind_timing", info, net, chosen, chosen, scored, ex.steps_few(k), ex.LR_SCRATCH if init == SCRATCH else ex.LR_FINETUNE,
+<                             100 + BLIND_DRAW, {"stage": "blind_timing"}, init_weights=init_weights)
+<     rec = box.pop("record")
+<     t_after = time.perf_counter()
+<     output_check(box["scored_probs"], scored, rec["threshold"])  # the work a cell does after the harness's call, for its seconds only
+<     wider_grid(box["select_probs"], chosen, box["scored_probs"], scored, info)
+<     out = {key: rec[key] for key in ("test_set", "net", "n_train", "n_test", "steps", "batch", "crop", "lr", "seed", "train_time_s", "eval_time_s", "threads")}
+<     out["after_call_s"] = round(time.perf_counter() - t_after, 2)
+<     del rec, box  # threshold, outputs, scores and losses of this run are not kept anywhere
+<     out.update(k=k, init=init, draw=BLIND_DRAW, load_data_s=round(t_loaded - t_start, 2), in_function_s=round(time.time() - t_start, 2),
+<                load_average=os.getloadavg()[0], ended_utc=utc())
+<     return out

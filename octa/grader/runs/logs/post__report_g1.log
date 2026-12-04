@@ -1,0 +1,141 @@
+
+==== started 2026-12-03 22:56:19 UTC, load average 5.56 ====
+results.json and tables.md written: 0 of 30 trainings have a record, 0 read again
+==== ended 2026-12-03 22:56:24 UTC, exit 0 ====
+
+==== started 2026-12-03 23:06:00 UTC, load average 5.42 ====
+results.json and tables.md written: 1 of 30 trainings have a record, 1 read again
+==== ended 2026-12-03 23:06:05 UTC, exit 0 ====
+
+==== started 2026-12-03 23:16:30 UTC, load average 5.13 ====
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/report_g1.py", line 429, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/report_g1.py", line 417, in main
+    doc = build()
+          ^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/report_g1.py", line 256, in build
+    "queue": queue_state(), "tests": {}}
+             ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/grader/runs/code/report_g1.py", line 248, in queue_state
+    "wall_min": round(sum(x["wall_s"] for x in trains) / 60.0, 1), "cpu_min": round(sum(x["cpu_user_s"] + x["cpu_sys_s"] for x in trains) / 60.0, 1),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+==== ended 2026-12-03 23:16:35 UTC, exit 1 ====
+
+==== started 2026-12-03 23:21:20 UTC, load average 3.94 ====
+results.json and tables.md written: 3 of 30 trainings have a record, 3 read again
+==== ended 2026-12-03 23:21:25 UTC, exit 0 ====
+
+==== started 2026-12-03 23:26:21 UTC, load average 4.91 ====
+results.json and tables.md written: 4 of 30 trainings have a record, 4 read again
+==== ended 2026-12-03 23:26:26 UTC, exit 0 ====
+
+==== started 2026-12-03 23:30:41 UTC, load average 3.89 ====
+results.json and tables.md written: 5 of 30 trainings have a record, 5 read again
+==== ended 2026-12-03 23:30:46 UTC, exit 0 ====
+
+==== started 2026-12-03 23:34:21 UTC, load average 4.95 ====
+results.json and tables.md written: 6 of 30 trainings have a record, 6 read again
+==== ended 2026-12-03 23:34:26 UTC, exit 0 ====
+
+==== started 2026-12-03 23:39:11 UTC, load average 4.64 ====
+results.json and tables.md written: 7 of 30 trainings have a record, 7 read again
+==== ended 2026-12-03 23:39:16 UTC, exit 0 ====
+
+==== started 2026-12-03 23:43:51 UTC, load average 3.15 ====
+results.json and tables.md written: 8 of 30 trainings have a record, 8 read again
+==== ended 2026-12-03 23:43:56 UTC, exit 0 ====
+
+==== started 2026-12-03 23:48:37 UTC, load average 2.98 ====
+results.json and tables.md written: 9 of 30 trainings have a record, 9 read again
+==== ended 2026-12-03 23:48:42 UTC, exit 0 ====
+
+==== started 2026-12-03 23:53:07 UTC, load average 4.94 ====
+results.json and tables.md written: 10 of 30 trainings have a record, 10 read again
+==== ended 2026-12-03 23:53:12 UTC, exit 0 ====
+
+==== started 2026-12-03 23:57:07 UTC, load average 4.60 ====
+results.json and tables.md written: 11 of 30 trainings have a record, 11 read again
+==== ended 2026-12-03 23:57:12 UTC, exit 0 ====
+
+==== started 2026-12-04 00:00:42 UTC, load average 6.40 ====
+results.json and tables.md written: 12 of 30 trainings have a record, 12 read again
+==== ended 2026-12-04 00:00:47 UTC, exit 0 ====
+
+==== started 2026-12-04 00:05:18 UTC, load average 8.59 ====
+results.json and tables.md written: 13 of 30 trainings have a record, 13 read again
+==== ended 2026-12-04 00:05:23 UTC, exit 0 ====
+
+==== started 2026-12-04 00:10:08 UTC, load average 9.60 ====
+results.json and tables.md written: 14 of 30 trainings have a record, 14 read again
+==== ended 2026-12-04 00:10:13 UTC, exit 0 ====
+
+==== started 2026-12-04 00:14:48 UTC, load average 7.70 ====
+results.json and tables.md written: 15 of 30 trainings have a record, 15 read again
+==== ended 2026-12-04 00:14:53 UTC, exit 0 ====
+
+==== started 2026-12-04 00:19:49 UTC, load average 4.63 ====
+results.json and tables.md written: 16 of 30 trainings have a record, 16 read again
+==== ended 2026-12-04 00:19:54 UTC, exit 0 ====
+
+==== started 2026-12-04 00:23:59 UTC, load average 5.55 ====
+results.json and tables.md written: 17 of 30 trainings have a record, 17 read again
+==== ended 2026-12-04 00:24:04 UTC, exit 0 ====
+
+==== started 2026-12-04 00:27:19 UTC, load average 8.05 ====
+results.json and tables.md written: 18 of 30 trainings have a record, 18 read again
+==== ended 2026-12-04 00:27:24 UTC, exit 0 ====
+
+==== started 2026-12-04 00:31:55 UTC, load average 7.69 ====
+results.json and tables.md written: 19 of 30 trainings have a record, 19 read again
+==== ended 2026-12-04 00:32:00 UTC, exit 0 ====
+
+==== started 2026-12-04 00:36:30 UTC, load average 7.87 ====
+results.json and tables.md written: 20 of 30 trainings have a record, 20 read again
+==== ended 2026-12-04 00:36:35 UTC, exit 0 ====
+
+==== started 2026-12-04 00:41:11 UTC, load average 6.75 ====
+results.json and tables.md written: 21 of 30 trainings have a record, 21 read again
+==== ended 2026-12-04 00:41:16 UTC, exit 0 ====
+
+==== started 2026-12-04 00:45:46 UTC, load average 6.58 ====
+results.json and tables.md written: 22 of 30 trainings have a record, 22 read again
+==== ended 2026-12-04 00:45:51 UTC, exit 0 ====
+
+==== started 2026-12-04 00:49:41 UTC, load average 4.22 ====
+results.json and tables.md written: 23 of 30 trainings have a record, 23 read again
+==== ended 2026-12-04 00:49:46 UTC, exit 0 ====
+
+==== started 2026-12-04 00:52:51 UTC, load average 3.49 ====
+results.json and tables.md written: 24 of 30 trainings have a record, 24 read again
+==== ended 2026-12-04 00:52:56 UTC, exit 0 ====
+
+==== started 2026-12-04 00:56:36 UTC, load average 3.22 ====
+results.json and tables.md written: 25 of 30 trainings have a record, 25 read again
+==== ended 2026-12-04 00:56:41 UTC, exit 0 ====
+
+==== started 2026-12-04 01:04:31 UTC, load average 3.87 ====
+results.json and tables.md written: 26 of 30 trainings have a record, 26 read again
+==== ended 2026-12-04 01:04:41 UTC, exit 0 ====
+
+==== started 2026-12-04 01:08:41 UTC, load average 5.00 ====
+results.json and tables.md written: 27 of 30 trainings have a record, 27 read again
+==== ended 2026-12-04 01:08:46 UTC, exit 0 ====
+
+==== started 2026-12-04 01:11:46 UTC, load average 4.40 ====
+results.json and tables.md written: 28 of 30 trainings have a record, 28 read again
+==== ended 2026-12-04 01:11:51 UTC, exit 0 ====
+
+==== started 2026-12-04 01:15:32 UTC, load average 4.94 ====
+results.json and tables.md written: 29 of 30 trainings have a record, 29 read again
+==== ended 2026-12-04 01:15:37 UTC, exit 0 ====
+
+==== started 2026-12-04 01:19:47 UTC, load average 5.13 ====
+results.json and tables.md written: 30 of 30 trainings have a record, 30 read again
+==== ended 2026-12-04 01:19:52 UTC, exit 0 ====
+
+==== started 2026-12-04 01:20:02 UTC, load average 4.80 ====
+results.json and tables.md written: 30 of 30 trainings have a record, 30 read again
+==== ended 2026-12-04 01:20:07 UTC, exit 0 ====

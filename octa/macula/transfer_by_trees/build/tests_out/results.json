@@ -1,0 +1,496 @@
+{
+ "sections": {
+  "rule": {
+   "checks": [
+    {
+     "test": "three differences of one sign, mean above spread and floor: better",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the same below zero: worse",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "two up and one down: nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "one sign but the mean under the spread: nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "one sign, above the spread, under the floor: nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the same differences with a floor of 0.004: better",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "three differences of exactly zero: nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "two seeds only: no reading",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "just above the floor: better; just under it: nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the floor of ROSE-1 deep (0.066) stops a difference of five points",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "mean and spread of a cell are the mean and the standard deviation (n - 1)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "both readings must pass in one direction",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the word of a test from its two pairs",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "a pair passes (i) and (ii) by chance in about 21 of 100 cases",
+     "holds": true,
+     "detail": "0.2112; either pair of a test 0.3595; one of eight 0.8317"
+    }
+   ],
+   "code_sha256": {
+    "transfer_by_trees": {
+     "tt_core.py": "1cfceb6723526eb964643ae70a5ee18d8e2ce253ad30d43a9c0736f0c48a1dbc",
+     "tt_plan.py": "747b614caff1703a9cdaf22752fca1f9a72fbde8c3cb2368f9ffb270e84a66d6",
+     "tt_paths.py": "8a8221e2eef9e453172875ffaf44f19314449922907c9faa057d2dca12545463",
+     "tt_run_one.py": "261a693a0500692bdb6827dcf33bc374513f0f1839177355e2a939251fa3caf6",
+     "tt_rule.py": "3c20f1c876262259a7b5de0e6c9436e579b6f94b4471c475583d297f1c2439f9"
+    },
+    "few_dev": {
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    }
+   },
+   "ended_utc": "2026-12-04 04:21:17"
+  },
+  "guards": {
+   "checks": [
+    {
+     "test": "the harness's loader refuses the TEST part of giarratano",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "load_part refuses the TEST part of giarratano",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the harness's loader refuses the TEST part of octa500_3m",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "load_part refuses the TEST part of octa500_3m",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the harness's loader refuses the TEST part of rose1_svc",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "load_part refuses the TEST part of rose1_svc",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the harness's loader refuses the TEST part of rose1_dvc",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "load_part refuses the TEST part of rose1_dvc",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses a ROSE-1 test image (superficial)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses a ROSE-1 test label (deep)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses Giarratano region 31",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses Giarratano label 55",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses OCTA-500 eye 10451 in the test folder",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses OCTA-500 eye 10451 under the name of the validation folder",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses a file of ROSE-2",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list refuses the 6 mm set of OCTA-500",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list lets through Giarratano region 22 (validation)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list lets through OCTA-500 eye 10441 (validation)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list lets through ROSE-1 train folder 26 (validation)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the file white list lets through a picture of a simulated set",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the scored images may be exactly the validation part",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "a test image among the scored images is refused",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "a part of the validation part is refused (a choice of images)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the validation part with a training image added is refused",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the splits of this stage's guards are the harness's and those of eval/splits.json",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "PyTorch was not loaded by any of this",
+     "holds": true,
+     "detail": ""
+    }
+   ],
+   "code_sha256": {
+    "transfer_by_trees": {
+     "tt_core.py": "1cfceb6723526eb964643ae70a5ee18d8e2ce253ad30d43a9c0736f0c48a1dbc",
+     "tt_plan.py": "747b614caff1703a9cdaf22752fca1f9a72fbde8c3cb2368f9ffb270e84a66d6",
+     "tt_paths.py": "8a8221e2eef9e453172875ffaf44f19314449922907c9faa057d2dca12545463",
+     "tt_run_one.py": "261a693a0500692bdb6827dcf33bc374513f0f1839177355e2a939251fa3caf6",
+     "tt_rule.py": "3c20f1c876262259a7b5de0e6c9436e579b6f94b4471c475583d297f1c2439f9"
+    },
+    "few_dev": {
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    }
+   },
+   "ended_utc": "2026-12-04 04:21:17"
+  },
+  "queue": {
+   "checks": [
+    {
+     "test": "the plan has 18 jobs and seed 0 of every set comes first",
+     "holds": true,
+     "detail": "['tbt_U_g1lumen_units_inner__octa500_3m__unet__s0', 'tbt_S_g1lumen_units_inner__octa500_3m__unet__s0', 'tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s0'] ..."
+    },
+    {
+     "test": "within a seed: test by test, U then S then B*",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "--max-jobs 5 makes the first five records of the order",
+     "holds": true,
+     "detail": "2026-12-04 09:43:03 queue ended (--max-jobs 5 reached): 5 jobs run in this call in 0.1 min, 0 failed , 13 jobs of the plan without a record; waited 0.0 min for "
+    },
+    {
+     "test": "a job that fails is logged, the queue goes on and ends with exit 1",
+     "holds": true,
+     "detail": "exit 1, 17 records"
+    },
+    {
+     "test": "started again, the queue makes the missing record and nothing else",
+     "holds": true,
+     "detail": "exit 0, 18 records"
+    },
+    {
+     "test": "tables: a pair that passes in both readings reads better",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "tables: a pair that passes in reading 1 only reads nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "tables: a pair below zero in both readings reads worse",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "tables: a pair under the floor reads nothing",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "tables: the word of each test",
+     "holds": true,
+     "detail": "S better, S worse"
+    },
+    {
+     "test": "tables: means and seeds of U are the planted ones",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the queue refuses records made under another addendum",
+     "holds": true,
+     "detail": "NOT STARTED: 18 records in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad"
+    },
+    {
+     "test": "the table maker refuses records made under another addendum",
+     "holds": true,
+     "detail": ""
+    }
+   ],
+   "code_sha256": {
+    "transfer_by_trees": {
+     "tt_core.py": "1cfceb6723526eb964643ae70a5ee18d8e2ce253ad30d43a9c0736f0c48a1dbc",
+     "tt_plan.py": "747b614caff1703a9cdaf22752fca1f9a72fbde8c3cb2368f9ffb270e84a66d6",
+     "tt_paths.py": "8a8221e2eef9e453172875ffaf44f19314449922907c9faa057d2dca12545463",
+     "tt_run_one.py": "261a693a0500692bdb6827dcf33bc374513f0f1839177355e2a939251fa3caf6",
+     "tt_rule.py": "3c20f1c876262259a7b5de0e6c9436e579b6f94b4471c475583d297f1c2439f9"
+    },
+    "few_dev": {
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    }
+   },
+   "ended_utc": "2026-12-04 09:43:24"
+  },
+  "equiv": {
+   "checks": [
+    {
+     "test": "the set has the fingerprint of the harness's record",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the training ran through the queue and wrote its record",
+     "holds": true,
+     "detail": "2026-12-04 04:36:04 queue ended (every job has a record): 1 jobs run in this call in 13.8 min, 0 failed , 0 jobs of the plan without a record; waited 10.8 min for the machine in all"
+    },
+    {
+     "test": "the same threshold and the same score on the simulated validation pictures as the harness's record",
+     "holds": true,
+     "detail": "0.2 and 0.985247; record 0.2 and 0.985247"
+    },
+    {
+     "test": "every score of every validation image is the harness's record's",
+     "holds": true,
+     "detail": "largest difference 0 over 9 images"
+    },
+    {
+     "test": "the same loss at the start and at the end",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the record holds the validation images only and both readings",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "nothing was written into the harness's folders",
+     "holds": true,
+     "detail": ""
+    }
+   ],
+   "code_sha256": {
+    "transfer_by_trees": {
+     "tt_core.py": "1cfceb6723526eb964643ae70a5ee18d8e2ce253ad30d43a9c0736f0c48a1dbc",
+     "tt_plan.py": "747b614caff1703a9cdaf22752fca1f9a72fbde8c3cb2368f9ffb270e84a66d6",
+     "tt_paths.py": "8a8221e2eef9e453172875ffaf44f19314449922907c9faa057d2dca12545463",
+     "tt_run_one.py": "261a693a0500692bdb6827dcf33bc374513f0f1839177355e2a939251fa3caf6",
+     "tt_rule.py": "3c20f1c876262259a7b5de0e6c9436e579b6f94b4471c475583d297f1c2439f9"
+    },
+    "few_dev": {
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    }
+   },
+   "ended_utc": "2026-12-04 04:36:04"
+  },
+  "planted": {
+   "checks": [
+    {
+     "test": "a copy of a set keeps its fingerprint, shifted labels change it",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "nine trainings have a record, the three of the changed set have none and were refused",
+     "holds": true,
+     "detail": "2026-12-04 06:45:03 queue ended (every job has a record): 12 jobs run in this call in 82.6 min, 3 failed ['tbt_changed_g1lumen_units_inner__octa500_3m__unet__s0', 'tbt_changed_g1lumen_units_inner__oct"
+    },
+    {
+     "test": "the copy gives the record of U again, image by image, in both readings, for the three seeds",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "the copy against U reads 'nothing' (three differences of zero)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "labels shifted by 3 px read 'worse'",
+     "holds": true,
+     "detail": "reading 1: -0.3302 (sd 0.0245); reading 2: -0.2595 (sd 0.0482)"
+    },
+    {
+     "test": "three seeds of one set differ (the seed is not ignored)",
+     "holds": true,
+     "detail": ""
+    },
+    {
+     "test": "no network of a test was kept",
+     "holds": true,
+     "detail": ""
+    }
+   ],
+   "code_sha256": {
+    "transfer_by_trees": {
+     "tt_core.py": "1cfceb6723526eb964643ae70a5ee18d8e2ce253ad30d43a9c0736f0c48a1dbc",
+     "tt_plan.py": "747b614caff1703a9cdaf22752fca1f9a72fbde8c3cb2368f9ffb270e84a66d6",
+     "tt_paths.py": "8a8221e2eef9e453172875ffaf44f19314449922907c9faa057d2dca12545463",
+     "tt_run_one.py": "261a693a0500692bdb6827dcf33bc374513f0f1839177355e2a939251fa3caf6",
+     "tt_rule.py": "3c20f1c876262259a7b5de0e6c9436e579b6f94b4471c475583d297f1c2439f9"
+    },
+    "few_dev": {
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d",
+     "simset.py": "6302466e74dda6f8e1931f420925e3fa6af9f3356aef1578847839c4f326096a"
+    }
+   },
+   "ended_utc": "2026-12-04 06:45:03"
+  }
+ },
+ "sections_required": [
+  "rule",
+  "guards",
+  "queue",
+  "equiv",
+  "planted"
+ ]
+}

@@ -1,0 +1,15 @@
+layouts done
+eye 6001 done
+eye 6002 done
+eye 6003 done
+eye 6004 done
+layout base {'n': 24, 'true_mm_per_mm2': 26.85, 'rule_factor': 1.03, 'merged_at_0_um': 26.85, 'merged_at_10_um': 26.57, 'merged_at_20_um': 25.98, 'merged_at_30_um': 25.38}
+layout add25 {'n': 24, 'true_mm_per_mm2': 33.68, 'rule_factor': 1.03, 'merged_at_0_um': 33.68, 'merged_at_10_um': 32.11, 'merged_at_20_um': 30.25, 'merged_at_30_um': 28.28}
+layout add50 {'n': 24, 'true_mm_per_mm2': 40.36, 'rule_factor': 1.02, 'merged_at_0_um': 40.36, 'merged_at_10_um': 37.25, 'merged_at_20_um': 33.86, 'merged_at_30_um': 30.19}
+layout add100 {'n': 24, 'true_mm_per_mm2': 53.82, 'rule_factor': 1.01, 'merged_at_0_um': 53.82, 'merged_at_10_um': 46.41, 'merged_at_20_um': 39.11, 'merged_at_30_um': 31.79}
+layout less25 {'n': 24, 'true_mm_per_mm2': 20.3, 'rule_factor': 1.03, 'merged_at_0_um': 20.3, 'merged_at_10_um': 20.1, 'merged_at_20_um': 19.94, 'merged_at_30_um': 19.8}
+network as_is {'n': 16, 'true_mm_per_mm2': 39.83, 'rule_factor': 1.03, 'merged_at_0_um': 39.83, 'merged_at_10_um': 36.44, 'merged_at_20_um': 33.06, 'merged_at_30_um': 28.14}
+network no_nfl {'n': 16, 'true_mm_per_mm2': 35.4, 'rule_factor': 1.03, 'merged_at_0_um': 35.4, 'merged_at_10_um': 33.43, 'merged_at_20_um': 31.49, 'merged_at_30_um': 27.57}
+network thin20 {'n': 16, 'true_mm_per_mm2': 30.32, 'rule_factor': 1.03, 'merged_at_0_um': 30.32, 'merged_at_10_um': 28.09, 'merged_at_20_um': 26.19, 'merged_at_30_um': 23.69}
+network thin20_no_nfl {'n': 16, 'true_mm_per_mm2': 25.89, 'rule_factor': 1.03, 'merged_at_0_um': 25.89, 'merged_at_10_um': 24.69, 'merged_at_20_um': 23.92, 'merged_at_30_um': 22.26}
+network thin10_no_nfl {'n': 16, 'true_mm_per_mm2': 18.17, 'rule_factor': 1.03, 'merged_at_0_um': 18.17, 'merged_at_10_um': 17.42, 'merged_at_20_um': 16.91, 'merged_at_30_um': 15.99}

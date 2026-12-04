@@ -1,0 +1,55 @@
+# Audit, 2026-12-04 14:47:56 UTC
+addendum: SHA-256 0bbb0227df0e2b64f8dcc6e97d91eaeacb7d30609126f7e50f2cd8149d365c3d; modified 2026-12-04 07:56:09.90, changed 2026-12-04 07:56:09.90
+HOLDS the addendum's SHA-256 is the one the task text names
+HOLDS the addendum was written once (modification time = change time)  [2026-12-04 07:56:09.90 / 2026-12-04 07:56:09.90]
+HOLDS 260 records  [260]
+HOLDS every record carries the addendum's SHA-256  [Counter({'0bbb0227df0e': 260})]
+HOLDS 243 trainings and 17 readings before any label  [243 / 17]
+HOLDS the plan as I typed it from the addendum's section 3 has 270 trainings, each cell once  [270]
+HOLDS the plan block of the addendum holds exactly those 270 cells  [270 in the block; 0 differ]
+HOLDS every training record is a cell of the plan, and no cell has two records  [0 outside the plan]
+cells of the plan without a record: 27: Counter({('slow', 'giarratano', 1, 'a start'): 12, ('slow', 'rose1_svc', 1, 'a start'): 12, ('slow', 'giarratano', 1, 'scratch'): 3})
+records by block (have, planned): {"a1": [30, 30], "a5": [30, 30], "a20": [30, 30], "b1": [24, 24], "b5": [24, 24], "b20": [24, 24], "c1": [6, 6], "c5": [6, 6], "c20": [6, 6], "d5 rose1_svc": [30, 30], "d5 giarratano": [30, 30], "d1s rose1_svc": [3, 3], "d1s giarratano": [0, 3], "d1p rose1_svc": [0, 12], "d1p giarratano": [0, 12]}
+HOLDS every block is whole or has no record at all (a cut never leaves a block or a draw half done)
+HOLDS the blocks without a record are the LAST ones of the order (d1s giarratano, d1p rose1_svc, d1p giarratano)
+HOLDS per record (243 trainings: name, rate by the variant, steps, seed 100 + draw, one thread, window 64, batch 4, 118,305 parameters, the k images are my draw and of the training part, the scored images are exactly the validation part in its order on both grids and in the output check, the saved network is the plan's by file and SHA-256, nothing kept, thresholds of their grids, the wider grid never loses more than the tie on the k images, summary = mean of rows, losses; 17 readings: scored images, saved network, threshold, zero difference to the development record; all started after the addendum)  [{}]
+HOLDS one version of the code among the records, equal to the files as they are now (six of the stage, six of the harness)  [1 versions]
+HOLDS the harness files are those the first test's records name
+HOLDS no two records overlap in time (started / ended)  [[]]
+first record started 07:58:30 UTC (fewequal__fast__octa500_3m__unet__k1__d0__scratch); the addendum was written 2026-12-04 07:56:09.90: 140 s before; last record ended 14:25:44 UTC
+HOLDS the first record of the experiment started after the addendum was written
+HOLDS the 17 saved networks are, now, the files the addendum names (SHA-256)
+HOLDS nothing in eval/weights is newer than the addendum (no network was written there by this experiment)  [2026-12-04 01:19:05]
+saved networks of the second trainings (file time): {"octa500_3m|nullcurves_t2": "2026-12-03 04:46:21.69", "octa500_3m|kreitner_t2": "2026-12-03 04:42:32.84", "octa500_3m|g1lumen_units_inner_t2": "2026-12-04 00:18:48.26", "octa500_3m|g1_units_inner_t2": "2026-12-04 00:09:18.54"}
+HOLDS by its development record every one of the 17 saved networks is of a run on a simulated set alone ('no real label'), 2,000 steps at 0.002, threshold on simulated validation pictures, with the seed the plan names (0 for a first training, 1 for a second)
+HOLDS the two trainings of each of the four OCTA-500 sets were made from the same simulated set (same folder, same number of pictures; same fingerprint where both records carry one)  [{"nullcurves": {"same fingerprint of the simulated set": false, "same folder": true, "n_train": [270, 270], "seeds": [0, 1], "fingerprints": ["", ""]}, "kreitner": {"same fingerprint of the simulated set": false, "same folder": true, "n_train": [450, 450], "seeds": [0, 1], "fingerprints": ["", ""]}, "g1lumen_units_inner": {"same fingerprint of the simulated set": true, "same folder": true, "n_train": [87, 87], "seeds": [0, 1], "fingerprints": ["40fc4a16ed2adf87", "40fc4a16ed2adf87"]}, "g1_units_inner": {"same fingerprint of the simulated set": true, "same folder": true, "n_train": [87, 87], "seeds": [0, 1], "fingerprints": ["c5e9567ebbec4002", "c5e9567ebbec4002"]}}]
+provenance of the second trainings: {"octa500_3m|nullcurves_t2": {"stage": "simulated_dev", "steps": 2000, "lr": 0.002, "seed": 1, "weights_from_run": null, "record_written": "2026-12-03 04:46:21", "weights_file_time": "2026-12-03 04:46:21"}, "octa500_3m|kreitner_t2": {"stage": "simulated_dev", "steps": 2000, "lr": 0.002, "seed": 1, "weights_from_run": null, "record_written": "2026-12-03 04:42:32", "weights_file_time": "2026-12-03 04:42:32"}, "octa500_3m|g1lumen_units_inner_t2": {"stage": "simulated_dev", "steps": 2000, "lr": 0.002, "seed": 1, "weights_from_run": null, "record_written": "2026-12-04 00:18:48", "weights_file_time": "2026-12-04 00:18:48"}, "octa500_3m|g1_units_inner_t2": {"stage": "simulated_dev", "steps": 2000, "lr": 0.002, "seed": 1, "weights_from_run": null, "record_written": "2026-12-04 00:09:18", "weights_file_time": "2026-12-04 00:09:18"}}
+HOLDS the 17 readings before any label give the validation rows of the networks' own development records again (largest difference 0), and the 12 of first trainings are the first test's readings  [[]]
+HOLDS the cells that the first test also holds are its records again, field for field (OCTA-500 45, ROSE-1 superficial 15, Giarratano 15)  [{'giarratano': 15, 'octa500_3m': 45, 'rose1_svc': 15}; differ: []; 35 fields compared]
+queue's job list: {'tests': 1, 'few': 243, 'compare': 1, 'tables': 162, 'zero': 3}; 10814.3 s = 180.24 min of jobs; failed 0; gave way 0; jobs beside which another PyTorch process was seen: 0
+HOLDS no job failed, none gave way, none was busy, and beside none of them another process with PyTorch was seen
+HOLDS each of the 243 trainings was run once by the queue
+HOLDS the trainings ran in the order of the plan block (planted cells first, then block by block, draw by draw)
+  block z: OCTA-500, readings before any label                     spent before    1.84 min + planned  0.33 =    2.17  ran True  fits the budget True
+  block a1: OCTA-500 k=1, scratch and the first training of four s spent before    2.06 min + planned 13.50 =   15.55  ran True  fits the budget True
+  block a5: OCTA-500 k=5, scratch and the first training of four s spent before   16.84 min + planned 16.00 =   32.84  ran True  fits the budget True
+  block a20: OCTA-500 k=20, scratch and the first training of four spent before   35.00 min + planned 26.00 =   61.00  ran True  fits the budget True
+  block b1: OCTA-500 k=1, the second training of four starts, both spent before   65.41 min + planned 10.80 =   76.21  ran True  fits the budget True
+  block b5: OCTA-500 k=5, the second training of four starts, both spent before   78.00 min + planned 12.80 =   90.80  ran True  fits the budget True
+  block b20: OCTA-500 k=20, the second training of four starts, bo spent before   93.17 min + planned 20.80 =  113.97  ran True  fits the budget True
+  block c1: OCTA-500 k=1, the stroke-label arm, both rates         spent before  119.11 min + planned  2.70 =  121.81  ran True  fits the budget True
+  block c5: OCTA-500 k=5, the stroke-label arm, both rates         spent before  122.96 min + planned  3.20 =  126.16  ran True  fits the budget True
+  block c20: OCTA-500 k=20, the stroke-label arm, both rates       spent before  127.40 min + planned  5.20 =  132.60  ran True  fits the budget True
+  block dz rose1_svc: readings before any label                    spent before  134.91 min + planned  0.33 =  135.24  ran True  fits the budget True
+  block d5 rose1_svc: k=5, scratch and four starts, both rates     spent before  135.04 min + planned 16.00 =  151.04  ran True  fits the budget True
+  block dz giarratano: readings before any label                   spent before  157.49 min + planned  0.33 =  157.83  ran True  fits the budget True
+  block d5 giarratano: k=5, scratch and four starts, both rates    spent before  157.54 min + planned 16.00 =  173.54  ran True  fits the budget True
+  block d1s rose1_svc: k=1, scratch at 0.0003                      spent before  178.62 min + planned  1.35 =  179.97  ran True  fits the budget True
+  block d1s giarratano: k=1, scratch at 0.0003                     spent before  180.24 min + planned  1.35 =  181.59  ran False  fits the budget False
+  block d1p rose1_svc: k=1, four starts at 0.0003                  spent before  180.24 min + planned  5.40 =  185.64  ran False  fits the budget False
+  block d1p giarratano: k=1, four starts at 0.0003                 spent before  180.24 min + planned  5.40 =  185.64  ran False  fits the budget False
+HOLDS the budget rule, replayed from the queue's job list: every block that ran fitted (spent so far + its planned minutes <= 180) when it began; the first block that did not run did not fit; no block after it ran
+planned minutes of all blocks: 157.5; minutes of jobs spent: 180.24
+wall seconds of a training (min, mean, max) by k: {"1": [28.1, 32.30476190476187, 41.1], "5": [34.1, 40.99750000000001, 52.2], "20": [53.1, 63.856666666666634, 81.3]}; planned {0: 20, 1: 27, 5: 32, 20: 52}
+the colleague's planted tests (tests_out/results.json): {"guards": {"checks": 23, "hold": 23, "ended_utc": "2026-12-04 07:56:16", "addendum": "0bbb0227df0e", "code_is_the_records": true}, "plan": {"checks": 57, "hold": 57, "ended_utc": "2026-12-04 07:56:16", "addendum": "0bbb0227df0e", "code_is_the_records": true}, "refusals": {"checks": 22, "hold": 22, "ended_utc": "2026-12-04 07:57:56", "addendum": "0bbb0227df0e", "code_is_the_records": true}, "weights": {"checks": 14, "hold": 14, "ended_utc": "2026-12-04 07:57:57", "addendum": "0bbb0227df0e", "code_is_the_records": true}, "tables": {"checks": 21, "hold": 21, "ended_utc": "2026-12-04 11:28:15", "addendum": "0bbb0227df0e", "code_is_the_records": true}, "reproduce": {"checks": 11, "hold": 11, "ended_utc": "2026-12-04 08:01:46", "addendum": "0bbb0227df0e", "code_is_the_records": true}}
+25 of 25 checks hold

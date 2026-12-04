@@ -41,7 +41,7 @@ def main() -> None:
     whole = name != "giarratano"
     path = fl.out_dir(name) / (f"check__{name}__{kind}" + (f"__{opts['tag']}" if "tag" in opts else "") + ".jsonl")
     rows = fl.load_rows(path)
-    labels = opts["labels"].split(",") if "labels" in opts else ([l for l in dict.fromkeys(r["label"] for r in rows) if (l.startswith(("fit:", "fit8:", "ne:")) or l in ("spec", "vl"))] if target == "real" else [l for l in dict.fromkeys(r["label"] for r in rows) if l.startswith(f"{target}:")])
+    labels = opts["labels"].split(",") if "labels" in opts else ([l for l in dict.fromkeys(r["label"] for r in rows) if (l.startswith(("fit:", "fit8:", "ne:", "d14:")) or l in ("spec", "vl"))] if target == "real" else [l for l in dict.fromkeys(r["label"] for r in rows) if l.startswith(f"{target}:")])
     keys = sorted({r["key"] for r in rows})
     if target == "real":
         real = sf.real_rows(name)

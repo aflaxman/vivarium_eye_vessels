@@ -1,0 +1,1728 @@
+{
+ "addendum_sha256": "8553805c0bfaf732efc46b0c9d70fe611b4aa35208bbe5167c84b187461880a3",
+ "written_utc": "2026-12-04 09:30:35",
+ "records": 36,
+ "reference_records": 7,
+ "jobs_of_the_plan": 36,
+ "tests": {
+  "octa500_3m": {
+   "title": "OCTA-500 3 mm, large vessels (Dice, 10 validation eyes 10441 to 10450)",
+   "score": "Dice",
+   "floor": 0.01,
+   "set": "g1lumen_units_inner",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1lumen_units_inner",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8662933887468542,
+       "1": 0.8664228448982259,
+       "2": 0.869740485698815
+      },
+      "mean": 0.8674855731146317,
+      "sd": 0.001953884028163693,
+      "thresholds": {
+       "0": 0.1,
+       "1": 0.1,
+       "2": 0.15
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.06607405644044322,
+       "1": 0.06438603704986148,
+       "2": 0.0643395083102493
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8711717101698799,
+       "1": 0.867951667879382,
+       "2": 0.8712928585783022
+      },
+      "mean": 0.8701387455425214,
+      "sd": 0.0018950331824715073,
+      "thresholds": {
+       "0": 0.4,
+       "1": 0.3,
+       "2": 0.45
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.0593933950831025,
+       "1": 0.059266793628808864,
+       "2": 0.05868247922437673
+      }
+     },
+     "label_fraction_real": 0.0623376904432133,
+     "label_fraction_of_the_set": 0.07679045475530932,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999957084655762,
+      "1": 0.9999992847442627,
+      "2": 0.9999985694885254
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 202.70546515899696,
+      "1": 218.4714226920005,
+      "2": 220.7638696319991
+     }
+    },
+    "S": {
+     "tag": "tbt_S_g1lumen_units_inner",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8754287147345075,
+       "1": 0.877497652945187,
+       "2": 0.8768181484971722
+      },
+      "mean": 0.8765815053922889,
+      "sd": 0.0010545739894474398,
+      "thresholds": {
+       "0": 0.35,
+       "1": 0.35,
+       "2": 0.35
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.06158024584487535,
+       "1": 0.061301073407202214,
+       "2": 0.061796658587257615
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8749585870326498,
+       "1": 0.8769153037933007,
+       "2": 0.8767980915799723
+      },
+      "mean": 0.8762239941353077,
+      "sd": 0.0010974406714401234,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.45,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.05947671398891966,
+       "1": 0.05987383137119114,
+       "2": 0.05978943040166205
+      }
+     },
+     "label_fraction_real": 0.0623376904432133,
+     "label_fraction_of_the_set": 0.07273669584009934,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999942779541016,
+      "1": 1.0,
+      "2": 0.9999995231628418
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 198.85048760599966,
+      "1": 225.77383786000064,
+      "2": 214.74443402399993
+     }
+    },
+    "Bs": {
+     "tag": "tbt_Bs_g1lumen_units_inner",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8752508914613835,
+       "1": 0.8768574787582899,
+       "2": 0.8751556270090983
+      },
+      "mean": 0.8757546657429239,
+      "sd": 0.0009562511380975134,
+      "thresholds": {
+       "0": 0.25,
+       "1": 0.25,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.06351172957063711,
+       "1": 0.06337106128808864,
+       "2": 0.06406682825484764
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8763709248945938,
+       "1": 0.8770246701197968,
+       "2": 0.8760163485421618
+      },
+      "mean": 0.8764706478521841,
+      "sd": 0.000511504254316614,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.05973316308864265,
+       "1": 0.0595275709833795,
+       "2": 0.06008050554016621
+      }
+     },
+     "label_fraction_real": 0.0623376904432133,
+     "label_fraction_of_the_set": 0.07879326762345973,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999959468841553,
+      "1": 0.9999985694885254,
+      "2": 0.9999979734420776
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 197.96866733000206,
+      "1": 227.50971852399744,
+      "2": 223.95070087899876
+     }
+    }
+   },
+   "pairs": {
+    "S": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.009135325987653209,
+       0.011074808046961149,
+       0.007077662798357198
+      ],
+      "mean": 0.009095932277657185,
+      "sd": 0.001998863785479071,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.0037868768627699056,
+       0.008963635913918688,
+       0.005505233001670162
+      ],
+      "mean": 0.006085248592786252,
+      "sd": 0.0026366687567584255,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    },
+    "Bs": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.00895750271452922,
+       0.010434633860064046,
+       0.005415141310283311
+      ],
+      "mean": 0.008269092628292193,
+      "sd": 0.0025795847920645544,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.005199214724713852,
+       0.00907300224041474,
+       0.004723489963859628
+      ],
+      "mean": 0.00633190230966274,
+      "sd": 0.002385749386419059,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    }
+   },
+   "note": "The validation eyes of OCTA-500 were not used to fit the renderer or a label rule of these sets.",
+   "reads": "nothing",
+   "reference": {
+    "tag": "g1lumen_units_inner",
+    "seeds": [
+     0,
+     1
+    ],
+    "reading_1": {
+     "per_seed": {
+      "0": 0.8737289363209122,
+      "1": 0.8763621286261355
+     },
+     "mean": 0.8750455324735238,
+     "thresholds": {
+      "0": 0.5,
+      "1": 0.5
+     },
+     "end_of_grid": {
+      "0": false,
+      "1": false
+     }
+    },
+    "reading_2": {
+     "per_seed": {
+      "0": 0.8737289363209122,
+      "1": 0.8763621286261355
+     },
+     "mean": 0.8750455324735238,
+     "thresholds": {
+      "0": 0.5,
+      "1": 0.5
+     },
+     "end_of_grid": {
+      "0": false,
+      "1": false
+     }
+    },
+    "known_before_reading_1": [
+     0.873729,
+     0.876362
+    ],
+    "reading_1_mean_for_near": 0.8750455324735238,
+    "U_minus_reference_reading_1": -0.007559959358892088,
+    "near": true,
+    "U_minus_reference_reading_2": -0.004906786931002438
+   }
+  },
+  "giarratano": {
+   "title": "Giarratano, every visible vessel (Dice, 9 validation regions 22 to 30)",
+   "score": "Dice",
+   "floor": 0.01,
+   "set": "g1_units_svc",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8498300176065002,
+       "1": 0.8474487265160403,
+       "2": 0.8436007266860419
+      },
+      "mean": 0.8469598236028609,
+      "sd": 0.003143292205127079,
+      "thresholds": {
+       "0": 0.2,
+       "1": 0.1,
+       "2": 0.1
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.43894323015202136,
+       "1": 0.44710112841980976,
+       "2": 0.4530719585664641
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8536815041704483,
+       "1": 0.8550897180729392,
+       "2": 0.8519973997073883
+      },
+      "mean": 0.8535895406502586,
+      "sd": 0.0015482090250560862,
+      "thresholds": {
+       "0": 0.35,
+       "1": 0.3,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.41866924284506696,
+       "1": 0.4120677856941593,
+       "2": 0.42137959720377305
+      }
+     },
+     "label_fraction_real": 0.3713051295468878,
+     "label_fraction_of_the_set": 0.4521564907902696,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999966621398926,
+      "1": 0.9999996423721313,
+      "2": 0.9999998807907104
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 188.227681012002,
+      "1": 190.83422017299745,
+      "2": 191.1512791460009
+     }
+    },
+    "S": {
+     "tag": "tbt_S_g1_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8468381854672667,
+       "1": 0.8484170761763465,
+       "2": 0.8483302652894831
+      },
+      "mean": 0.8478618423110321,
+      "sd": 0.0008875748040927435,
+      "thresholds": {
+       "0": 0.15,
+       "1": 0.25,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.43167089320935476,
+       "1": 0.41457687611533767,
+       "2": 0.42265426880811496
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.8492533489771741,
+       "1": 0.8484170761763465,
+       "2": 0.8483302652894831
+      },
+      "mean": 0.8486668968143345,
+      "sd": 0.0005097338884102814,
+      "thresholds": {
+       "0": 0.2,
+       "1": 0.25,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.42227857612473,
+       "1": 0.41457687611533767,
+       "2": 0.42265426880811496
+      }
+     },
+     "label_fraction_real": 0.3713051295468878,
+     "label_fraction_of_the_set": 0.4445128922294394,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.999997615814209,
+      "1": 0.9999998807907104,
+      "2": 0.9999997615814209
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 185.6721561660015,
+      "1": 175.72457145299995,
+      "2": 195.61122683300346
+     }
+    },
+    "Bs": {
+     "tag": "tbt_Bs_g1_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.8450774784896351,
+       "1": 0.8473267063044253,
+       "2": 0.8458498438609012
+      },
+      "mean": 0.8460846762183204,
+      "sd": 0.001142854372951694,
+      "thresholds": {
+       "0": 0.15,
+       "1": 0.1,
+       "2": 0.2
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.4414120677856942,
+       "1": 0.4403789129063854,
+       "2": 0.4306511559258812
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.848728259935167,
+       "1": 0.8519160809256642,
+       "2": 0.8474797116625477
+      },
+      "mean": 0.8493746841744597,
+      "sd": 0.0022877371532892595,
+      "thresholds": {
+       "0": 0.25,
+       "1": 0.2,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.42461323780005095,
+       "1": 0.41921936427430934,
+       "2": 0.4225871808289391
+      }
+     },
+     "label_fraction_real": 0.3713051295468878,
+     "label_fraction_of_the_set": 0.4475853312955708,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999986886978149,
+      "1": 0.9999998807907104,
+      "2": 0.9999998807907104
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 186.69918130400038,
+      "1": 176.76453343200046,
+      "2": 198.2863071690008
+     }
+    }
+   },
+   "pairs": {
+    "S": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       -0.0029918321392334857,
+       0.0009683496603062336,
+       0.0047295386034411635
+      ],
+      "mean": 0.0009020187081713038,
+      "sd": 0.003861112713048709,
+      "floor": 0.01,
+      "one_sign": false,
+      "mean_above_spread": false,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       -0.004428155193274219,
+       -0.006672641896592668,
+       -0.0036671344179052268
+      ],
+      "mean": -0.004922643835924038,
+      "sd": 0.001562580578528282,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    },
+    "Bs": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       -0.004752539116865129,
+       -0.00012202021161500376,
+       0.0022491171748593164
+      ],
+      "mean": -0.0008751473845402721,
+      "sd": 0.003561066990497361,
+      "floor": 0.01,
+      "one_sign": false,
+      "mean_above_spread": false,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       -0.004953244235281318,
+       -0.0031736371472750324,
+       -0.004517688044840651
+      ],
+      "mean": -0.004214856475799,
+      "sd": 0.0009276478676344401,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    }
+   },
+   "note": "The validation part of Giarratano is NOT clean for this project's pictures (the stroke of an 'all' label was fitted on regions 1 to 30); it is clean for THIS comparison, because the three sets share one renderer and one label rule.",
+   "reads": "nothing",
+   "reference": {
+    "tag": "g1_units_svc",
+    "seeds": [
+     0,
+     1
+    ],
+    "reading_1": {
+     "per_seed": {
+      "0": 0.8433585809332278,
+      "1": 0.841885418575623
+     },
+     "mean": 0.8426219997544254,
+     "thresholds": {
+      "0": 0.2,
+      "1": 0.15
+     },
+     "end_of_grid": {
+      "0": false,
+      "1": false
+     }
+    },
+    "reading_2": {
+     "per_seed": {
+      "0": 0.8447536775230012,
+      "1": 0.8457226983082119
+     },
+     "mean": 0.8452381879156066,
+     "thresholds": {
+      "0": 0.25,
+      "1": 0.25
+     },
+     "end_of_grid": {
+      "0": false,
+      "1": false
+     }
+    },
+    "known_before_reading_1": [
+     0.843359,
+     0.841885
+    ],
+    "reading_1_mean_for_near": 0.8426219997544254,
+    "U_minus_reference_reading_1": 0.004337823848435507,
+    "near": true,
+    "U_minus_reference_reading_2": 0.00835135273465204
+   }
+  },
+  "rose1_svc": {
+   "title": "ROSE-1 superficial, thick vessels and thin lines (Dice, 5 validation images train_26 to train_30)",
+   "score": "Dice",
+   "floor": 0.01,
+   "set": "g1s_units_svc",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1s_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.6663437426046144,
+       "1": 0.6643657480485317,
+       "2": 0.6619925404849205
+      },
+      "mean": 0.6642340103793555,
+      "sd": 0.002178590388695651,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1451714614999891,
+       "1": 0.14273816513362472,
+       "2": 0.14086807141148583
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.6744094631736316,
+       "1": 0.6735387635771136,
+       "2": 0.6739662678971664
+      },
+      "mean": 0.6739714982159706,
+      "sd": 0.00043537336163370906,
+      "thresholds": {
+       "0": 0.25,
+       "1": 0.25,
+       "2": 0.2
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.17093743884141172,
+       "1": 0.16948050536021048,
+       "2": 0.1752473525126666
+      }
+     },
+     "label_fraction_real": 0.18988627220736295,
+     "label_fraction_of_the_set": 0.1897525581478651,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999997615814209,
+      "1": 1.0,
+      "2": 0.9999998807907104
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 207.03445425500104,
+      "1": 222.91255281100166,
+      "2": 232.02107318699927
+     }
+    },
+    "S": {
+     "tag": "tbt_S_g1s_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.6673951116724368,
+       "1": 0.670004764553971,
+       "2": 0.6658272905555063
+      },
+      "mean": 0.6677423889273048,
+      "sd": 0.0021102780316284283,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1462391545436754,
+       "1": 0.14704155522212797,
+       "2": 0.14497140496227195
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.67533231829688,
+       "1": 0.6767421917123104,
+       "2": 0.6742458302143712
+      },
+      "mean": 0.6754401134078538,
+      "sd": 0.0012516668972057643,
+      "thresholds": {
+       "0": 0.25,
+       "1": 0.3,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.1728988627220736,
+       "1": 0.16729075608324093,
+       "2": 0.17120708026181314
+      }
+     },
+     "label_fraction_real": 0.18988627220736295,
+     "label_fraction_of_the_set": 0.1788965984891903,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 207.66599315799976,
+      "1": 221.45111479499974,
+      "2": 229.202690883998
+     }
+    },
+    "Bs": {
+     "tag": "tbt_Bs_g1s_units_svc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.6657258782191101,
+       "1": 0.666954912272663,
+       "2": 0.6648876658700246
+      },
+      "mean": 0.6658561521205993,
+      "sd": 0.0010397621792324896,
+      "thresholds": {
+       "0": 0.5,
+       "1": 0.5,
+       "2": 0.5
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.14574336225455017,
+       "1": 0.14522147563441842,
+       "2": 0.14454084850066323
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.6747720668577272,
+       "1": 0.6748995183736053,
+       "2": 0.6725707878797142
+      },
+      "mean": 0.6740807910370156,
+      "sd": 0.0013092528875354352,
+      "thresholds": {
+       "0": 0.25,
+       "1": 0.25,
+       "2": 0.25
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.17198121208167524,
+       "1": 0.1725183203948942,
+       "2": 0.1698284297736317
+      }
+     },
+     "label_fraction_real": 0.18988627220736295,
+     "label_fraction_of_the_set": 0.18776131216766956,
+     "ceiling": {
+      "0": false,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.9999995231628418,
+      "1": 1.0,
+      "2": 0.9999998807907104
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 204.65848152400213,
+      "1": 211.92909832199803,
+      "2": 235.04639673899874
+     }
+    }
+   },
+   "pairs": {
+    "S": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.0010513690678224386,
+       0.005639016505439298,
+       0.0038347500705857573
+      ],
+      "mean": 0.0035083785479491647,
+      "sd": 0.0023111720037805993,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.0009228551232484117,
+       0.0032034281351968064,
+       0.00027956231720482894
+      ],
+      "mean": 0.001468615191883349,
+      "sd": 0.0015364369071956005,
+      "floor": 0.01,
+      "one_sign": true,
+      "mean_above_spread": false,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    },
+    "Bs": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       -0.0006178643855042631,
+       0.0025891642241313573,
+       0.002895125385104058
+      ],
+      "mean": 0.0016221417412437174,
+      "sd": 0.0019459248813629233,
+      "floor": 0.01,
+      "one_sign": false,
+      "mean_above_spread": false,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.00036260368409557486,
+       0.00136075479649167,
+       -0.0013954800174521553
+      ],
+      "mean": 0.00010929282104502984,
+      "sd": 0.0013954685171667428,
+      "floor": 0.01,
+      "one_sign": false,
+      "mean_above_spread": false,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    }
+   },
+   "note": "The validation part of ROSE-1 is NOT clean for this project's pictures (the renderer's numbers were fitted on all 30 scans of the training folder); it is clean for THIS comparison, because the three sets share one renderer and one label rule.",
+   "reads": "nothing",
+   "reference": {
+    "tag": "g1s_units_svc",
+    "seeds": [
+     0
+    ],
+    "reading_1": {
+     "per_seed": {
+      "0": 0.672511678472721
+     },
+     "mean": 0.672511678472721,
+     "thresholds": {
+      "0": 0.25
+     },
+     "end_of_grid": {
+      "0": false
+     }
+    },
+    "reading_2": {
+     "per_seed": {
+      "0": 0.6743015015735982
+     },
+     "mean": 0.6743015015735982,
+     "thresholds": {
+      "0": 0.2
+     },
+     "end_of_grid": {
+      "0": false
+     }
+    },
+    "known_before_reading_1": [
+     0.672512
+    ],
+    "reading_1_mean_for_near": 0.672511678472721,
+    "U_minus_reference_reading_1": -0.008277668093365498,
+    "near": true,
+    "U_minus_reference_reading_2": -0.00033000335762767286
+   }
+  },
+  "rose1_dvc": {
+   "title": "ROSE-1 deep, centre lines about the zone (cl-F1 within 3 px, 5 validation images train_26 to train_30)",
+   "score": "cl-F1 within 3 px",
+   "floor": 0.066,
+   "set": "g1_units_dvc",
+   "roots": {
+    "U": {
+     "tag": "tbt_U_g1_units_dvc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.37739726235587573,
+       "1": 0.5663202638462482,
+       "2": 0.5698308562640435
+      },
+      "mean": 0.5045161274887225,
+      "sd": 0.11010215923985384,
+      "thresholds": {
+       "0": 0.75,
+       "1": 0.95,
+       "2": 0.95
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": true,
+       "2": true
+      },
+      "marked_fraction": {
+       "0": 0.06794093983082175,
+       "1": 0.025826864113771282,
+       "2": 0.027947028508056627
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.37739726235587573,
+       "1": 0.5627789934822298,
+       "2": 0.5818596704644305
+      },
+      "mean": 0.507345308767512,
+      "sd": 0.11294197241581784,
+      "thresholds": {
+       "0": 0.75,
+       "1": 0.98,
+       "2": 0.98
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.06794093983082175,
+       "1": 0.01730271598495227,
+       "2": 0.017615847957031337
+      }
+     },
+     "label_fraction_real": 0.030502098419118447,
+     "label_fraction_of_the_set": 0.04095648462126276,
+     "ceiling": {
+      "0": true,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.7766405344009399,
+      "1": 0.9999676942825317,
+      "2": 0.9999079704284668
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 205.1920564889988,
+      "1": 213.2019218719979,
+      "2": 231.68402880800204
+     }
+    },
+    "S": {
+     "tag": "tbt_S_g1_units_dvc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.47623068311167216,
+       "1": 0.6780815256778461,
+       "2": 0.6479912341137285
+      },
+      "mean": 0.6007678143010823,
+      "sd": 0.10889664455468615,
+      "thresholds": {
+       "0": 0.75,
+       "1": 0.95,
+       "2": 0.95
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": true,
+       "2": true
+      },
+      "marked_fraction": {
+       "0": 0.05879705134059625,
+       "1": 0.027868745515036857,
+       "2": 0.032365668558505666
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.47623068311167216,
+       "1": 0.6780815256778461,
+       "2": 0.6612034694995026
+      },
+      "mean": 0.6051718927630069,
+      "sd": 0.11198479296249081,
+      "thresholds": {
+       "0": 0.75,
+       "1": 0.95,
+       "2": 0.98
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.05879705134059625,
+       "1": 0.027868745515036857,
+       "2": 0.022702067975732272
+      }
+     },
+     "label_fraction_real": 0.030502098419118447,
+     "label_fraction_of_the_set": 0.04031222139968797,
+     "ceiling": {
+      "0": true,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.7852113842964172,
+      "1": 0.9999959468841553,
+      "2": 0.9999806880950928
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 208.6103158119986,
+      "1": 242.29476679000072,
+      "2": 210.90896632300064
+     }
+    },
+    "Bs": {
+     "tag": "tbt_Bs_g1_units_dvc",
+     "seeds_done": [
+      0,
+      1,
+      2
+     ],
+     "reading_1": {
+      "per_seed": {
+       "0": 0.3979565996489203,
+       "1": 0.6482338537482455,
+       "2": 0.6540836618244714
+      },
+      "mean": 0.5667580384072124,
+      "sd": 0.14621559205086254,
+      "thresholds": {
+       "0": 0.75,
+       "1": 0.95,
+       "2": 0.95
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": true,
+       "2": true
+      },
+      "marked_fraction": {
+       "0": 0.07446234805488508,
+       "1": 0.030623871963815864,
+       "2": 0.028971231000065233
+      }
+     },
+     "reading_2": {
+      "per_seed": {
+       "0": 0.3979565996489203,
+       "1": 0.6532614852364638,
+       "2": 0.658686903566285
+      },
+      "mean": 0.5699683294838896,
+      "sd": 0.1489912252168807,
+      "thresholds": {
+       "0": 0.75,
+       "1": 0.98,
+       "2": 0.98
+      },
+      "end_of_grid": {
+       "0": false,
+       "1": false,
+       "2": false
+      },
+      "marked_fraction": {
+       "0": 0.07446234805488508,
+       "1": 0.021529997608019658,
+       "2": 0.020712375236479875
+      }
+     },
+     "label_fraction_real": 0.030502098419118447,
+     "label_fraction_of_the_set": 0.04134018192600375,
+     "ceiling": {
+      "0": true,
+      "1": false,
+      "2": false
+     },
+     "highest_output": {
+      "0": 0.7892106771469116,
+      "1": 0.9999644756317139,
+      "2": 0.9999483823776245
+     },
+     "pictures_with_nothing_marked": {
+      "0": 0,
+      "1": 0,
+      "2": 0
+     },
+     "train_time_s": {
+      "0": 229.21385261999967,
+      "1": 221.43924143899858,
+      "2": 207.04328244999851
+     }
+    }
+   },
+   "pairs": {
+    "S": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.09883342075579643,
+       0.11176126183159785,
+       0.07816037784968499
+      ],
+      "mean": 0.09625168681235975,
+      "sd": 0.016948565240382792,
+      "floor": 0.066,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "better"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.09883342075579643,
+       0.11530253219561626,
+       0.07934379903507205
+      ],
+      "mean": 0.09782658399549492,
+      "sd": 0.018000497571573577,
+      "floor": 0.066,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": true,
+      "reads": "better"
+     },
+     "reads": "better"
+    },
+    "Bs": {
+     "reading_1": {
+      "n": 3,
+      "d": [
+       0.020559337293044544,
+       0.08191358990199726,
+       0.08425280556042791
+      ],
+      "mean": 0.06224191091848991,
+      "sd": 0.036117110771830385,
+      "floor": 0.066,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reading_2": {
+      "n": 3,
+      "d": [
+       0.020559337293044544,
+       0.09048249175423395,
+       0.07682723310185446
+      ],
+      "mean": 0.06262302071637765,
+      "sd": 0.03706253660463133,
+      "floor": 0.066,
+      "one_sign": true,
+      "mean_above_spread": true,
+      "not_under_floor": false,
+      "reads": "nothing"
+     },
+     "reads": "nothing"
+    }
+   },
+   "note": "The validation part of ROSE-1 is NOT clean for this project's pictures (the renderer's numbers were fitted on all 30 scans of the training folder); it is clean for THIS comparison, because the three sets share one renderer and one label rule.",
+   "reads": "S better",
+   "reference": {
+    "tag": "g1_units_dvc",
+    "seeds": [
+     0,
+     1
+    ],
+    "reading_1": {
+     "per_seed": {
+      "0": 0.5817308924532336,
+      "1": 0.6623974715974429
+     },
+     "mean": 0.6220641820253383,
+     "thresholds": {
+      "0": 0.85,
+      "1": 0.95
+     },
+     "end_of_grid": {
+      "0": false,
+      "1": true
+     }
+    },
+    "reading_2": {
+     "per_seed": {
+      "0": 0.5817308924532336,
+      "1": 0.6572584627162111
+     },
+     "mean": 0.6194946775847223,
+     "thresholds": {
+      "0": 0.85,
+      "1": 0.96
+     },
+     "end_of_grid": {
+      "0": false,
+      "1": false
+     }
+    },
+    "known_before_reading_1": [
+     0.581731,
+     0.662397
+    ],
+    "reading_1_mean_for_near": 0.6220641820253383,
+    "U_minus_reference_reading_1": -0.11754805453661576,
+    "near": true,
+    "U_minus_reference_reading_2": -0.11214936881721027
+   }
+  }
+ },
+ "versions_of_the_code_among_the_records": 1,
+ "pictures": {
+  "note": "One superficial picture per eye and kind of trees (the first acquisition as it lies in the sets), 24 eyes, measured by `measure_picture` of the macula harness (`octa/macula/harness/mh_pictures.py`, unchanged). In a cell: mean +- SD between eyes. In a difference: mean +- SD of the 24 differences eye by eye. Real: the harness's own reference of ROSE-1 (the 30 scans of the training folder, which hold this project's training and validation parts and no test image; numbers only). These pictures are the sets' own (renderer of round 2, form 'all'), not the harness's instrument: the counts of bright lines hang on how bright a renderer shows a thin vessel, and neither renderer is fitted for that.",
+  "pictures_measured": {
+   "U": 24,
+   "S": 24,
+   "Bs": 24
+  },
+  "device": "angiovue_3mm",
+  "rows": [
+   {
+    "quantity": "bright lines at or above 0.50 of the plateau across the circle of 1.2 mm",
+    "real": "20.0 +- 4.1 (mean and SD of 30 scans)",
+    "U": "42.5 +- 5.5 (24 eyes)",
+    "U_mean": 42.458333333333336,
+    "U_sd": 5.524484368357999,
+    "U_n": 24,
+    "S": "31.8 +- 5.8 (24 eyes)",
+    "S_mean": 31.75,
+    "S_sd": 5.847704863783145,
+    "S_n": 24,
+    "Bs": "38.7 +- 5.6 (24 eyes)",
+    "Bs_mean": 38.666666666666664,
+    "Bs_sd": 5.5924379584256965,
+    "Bs_n": 24,
+    "S_minus_U": "-10.7 +- 5.2; lower in 22 of 24 eyes, higher in 1",
+    "S_minus_U_mean": -10.708333333333334,
+    "S_minus_U_sd": 5.237649378728281,
+    "S_lower_in": 22,
+    "S_higher_in": 1,
+    "Bs_minus_U": "-3.8 +- 4.5; lower in 17 of 24 eyes, higher in 4",
+    "Bs_minus_U_mean": -3.7916666666666665,
+    "Bs_minus_U_sd": 4.452445997686985,
+    "Bs_lower_in": 17,
+    "Bs_higher_in": 4
+   },
+   {
+    "quantity": "the same across the circle of 0.8 mm",
+    "real": "15.2 +- 3.5 (mean and SD of 30 scans)",
+    "U": "23.1 +- 3.8 (24 eyes)",
+    "U_mean": 23.125,
+    "U_sd": 3.7684329576790585,
+    "U_n": 24,
+    "S": "18.1 +- 3.7 (24 eyes)",
+    "S_mean": 18.125,
+    "S_sd": 3.6631241121301863,
+    "S_n": 24,
+    "Bs": "21.6 +- 4.7 (24 eyes)",
+    "Bs_mean": 21.583333333333332,
+    "Bs_sd": 4.689643229840454,
+    "Bs_n": 24,
+    "S_minus_U": "-5.0 +- 3.9; lower in 21 of 24 eyes, higher in 0",
+    "S_minus_U_mean": -5.0,
+    "S_minus_U_sd": 3.867366253554276,
+    "S_lower_in": 21,
+    "S_higher_in": 0,
+    "Bs_minus_U": "-1.5 +- 4.6; lower in 17 of 24 eyes, higher in 7",
+    "Bs_minus_U_mean": -1.5416666666666667,
+    "Bs_minus_U_sd": 4.606037310980549,
+    "Bs_lower_in": 17,
+    "Bs_higher_in": 7
+   },
+   {
+    "quantity": "bright lines at or above 0.60 of the plateau across the circle of 1.2 mm",
+    "real": "14.9 +- 2.8 (mean and SD of 30 scans)",
+    "U": "30.2 +- 4.3 (24 eyes)",
+    "U_mean": 30.25,
+    "U_sd": 4.3363980244076945,
+    "U_n": 24,
+    "S": "21.0 +- 3.2 (24 eyes)",
+    "S_mean": 21.041666666666668,
+    "S_sd": 3.1551085789442395,
+    "S_n": 24,
+    "Bs": "27.1 +- 3.9 (24 eyes)",
+    "Bs_mean": 27.083333333333332,
+    "Bs_sd": 3.9000185804091028,
+    "Bs_n": 24,
+    "S_minus_U": "-9.2 +- 3.5; lower in 24 of 24 eyes, higher in 0",
+    "S_minus_U_mean": -9.208333333333334,
+    "S_minus_U_sd": 3.526041833911327,
+    "S_lower_in": 24,
+    "S_higher_in": 0,
+    "Bs_minus_U": "-3.2 +- 2.8; lower in 21 of 24 eyes, higher in 2",
+    "Bs_minus_U_mean": -3.1666666666666665,
+    "Bs_minus_U_sd": 2.8232985128664,
+    "Bs_lower_in": 21,
+    "Bs_higher_in": 2
+   },
+   {
+    "quantity": "spokes among all crossings of the circle of 1.2 mm (the thin-twigs counter: straight over 200 um, within 20 degrees of the radius)",
+    "real": "4.0 +- 2.0 (mean and SD of 30 scans)",
+    "U": "12.4 +- 3.8 (24 eyes)",
+    "U_mean": 12.375,
+    "U_sd": 3.8313637031854544,
+    "U_n": 24,
+    "S": "7.6 +- 2.3 (24 eyes)",
+    "S_mean": 7.583333333333333,
+    "S_sd": 2.263446134944921,
+    "S_n": 24,
+    "Bs": "11.1 +- 2.8 (24 eyes)",
+    "Bs_mean": 11.125,
+    "Bs_sd": 2.8023670119320947,
+    "Bs_n": 24,
+    "S_minus_U": "-4.8 +- 3.4; lower in 21 of 24 eyes, higher in 1",
+    "S_minus_U_mean": -4.791666666666667,
+    "S_minus_U_sd": 3.3876908470759726,
+    "S_lower_in": 21,
+    "S_higher_in": 1,
+    "Bs_minus_U": "-1.2 +- 3.2; lower in 14 of 24 eyes, higher in 6",
+    "Bs_minus_U_mean": -1.25,
+    "Bs_minus_U_sd": 3.193063133405452,
+    "Bs_lower_in": 14,
+    "Bs_higher_in": 6
+   },
+   {
+    "quantity": "the same on the circle of 0.8 mm",
+    "real": "1.7 +- 1.3 (mean and SD of 30 scans)",
+    "U": "6.4 +- 2.6 (24 eyes)",
+    "U_mean": 6.416666666666667,
+    "U_sd": 2.5693285650851116,
+    "U_n": 24,
+    "S": "3.8 +- 2.1 (24 eyes)",
+    "S_mean": 3.8333333333333335,
+    "S_sd": 2.1196116680157253,
+    "S_n": 24,
+    "Bs": "5.7 +- 2.8 (24 eyes)",
+    "Bs_mean": 5.666666666666667,
+    "Bs_sd": 2.7923290367138613,
+    "Bs_n": 24,
+    "S_minus_U": "-2.6 +- 2.6; lower in 19 of 24 eyes, higher in 4",
+    "S_minus_U_mean": -2.5833333333333335,
+    "S_minus_U_sd": 2.586195235689187,
+    "S_lower_in": 19,
+    "S_higher_in": 4,
+    "Bs_minus_U": "-0.8 +- 2.5; lower in 14 of 24 eyes, higher in 9",
+    "Bs_minus_U_mean": -0.75,
+    "Bs_minus_U_sd": 2.471577563454951,
+    "Bs_lower_in": 14,
+    "Bs_higher_in": 9
+   },
+   {
+    "quantity": "straight radial lines among all crossings of the circle of 1.2 mm (the verification's counter: 3 um rms from a line over 150 um); a row the addendum does not name",
+    "real": "2.1 +- 1.6 (mean and SD of 30 scans)",
+    "U": "8.8 +- 2.8 (24 eyes)",
+    "U_mean": 8.833333333333334,
+    "U_sd": 2.792329036713862,
+    "U_n": 24,
+    "S": "5.7 +- 2.0 (24 eyes)",
+    "S_mean": 5.708333333333333,
+    "S_sd": 1.9886453039512946,
+    "S_n": 24,
+    "Bs": "8.0 +- 2.9 (24 eyes)",
+    "Bs_mean": 8.041666666666666,
+    "Bs_sd": 2.896462109820045,
+    "Bs_n": 24,
+    "S_minus_U": "-3.1 +- 2.8; lower in 19 of 24 eyes, higher in 2",
+    "S_minus_U_mean": -3.125,
+    "S_minus_U_sd": 2.8178391351005736,
+    "S_lower_in": 19,
+    "S_higher_in": 2,
+    "Bs_minus_U": "-0.8 +- 2.0; lower in 14 of 24 eyes, higher in 5",
+    "Bs_minus_U_mean": -0.7916666666666666,
+    "Bs_minus_U_sd": 2.021174145771767,
+    "Bs_lower_in": 14,
+    "Bs_higher_in": 5
+   },
+   {
+    "quantity": "vessels that stand out from the local bed on the circle of 1.2 mm (the thin-twigs counter)",
+    "real": "13.7 +- 2.9 (mean and SD of 30 scans)",
+    "U": "24.0 +- 5.5 (24 eyes)",
+    "U_mean": 24.0,
+    "U_sd": 5.493078648943437,
+    "U_n": 24,
+    "S": "23.5 +- 4.5 (24 eyes)",
+    "S_mean": 23.458333333333332,
+    "S_sd": 4.510655661071195,
+    "S_n": 24,
+    "Bs": "27.4 +- 3.9 (24 eyes)",
+    "Bs_mean": 27.416666666666668,
+    "Bs_sd": 3.9333210513195613,
+    "Bs_n": 24,
+    "S_minus_U": "-0.5 +- 7.5; lower in 10 of 24 eyes, higher in 13",
+    "S_minus_U_mean": -0.5416666666666666,
+    "S_minus_U_sd": 7.483193730339814,
+    "S_lower_in": 10,
+    "S_higher_in": 13,
+    "Bs_minus_U": "+3.4 +- 5.7; lower in 5 of 24 eyes, higher in 18",
+    "Bs_minus_U_mean": 3.4166666666666665,
+    "Bs_minus_U_sd": 5.679227340792566,
+    "Bs_lower_in": 5,
+    "Bs_higher_in": 18
+   },
+   {
+    "quantity": "closed share at the cut that leaves 15 mm/mm2 of line",
+    "real": "0.089 (median; SD 0.035; 30 scans)",
+    "U": "0.414 +- 0.034 (24 eyes)",
+    "U_mean": 0.4144756862002916,
+    "U_sd": 0.03421237999660917,
+    "U_n": 24,
+    "S": "0.415 +- 0.036 (24 eyes)",
+    "S_mean": 0.4154590168098531,
+    "S_sd": 0.03568219805932249,
+    "S_n": 24,
+    "Bs": "0.411 +- 0.031 (24 eyes)",
+    "Bs_mean": 0.4113163605966652,
+    "Bs_sd": 0.031219640426703284,
+    "Bs_n": 24,
+    "S_minus_U": "+0.001 +- 0.052; lower in 13 of 24 eyes, higher in 11",
+    "S_minus_U_mean": 0.0009833306095614405,
+    "S_minus_U_sd": 0.051671559709247736,
+    "S_lower_in": 13,
+    "S_higher_in": 11,
+    "Bs_minus_U": "-0.003 +- 0.029; lower in 14 of 24 eyes, higher in 10",
+    "Bs_minus_U_mean": -0.003159325603626512,
+    "Bs_minus_U_sd": 0.029230548363401075,
+    "Bs_lower_in": 14,
+    "Bs_higher_in": 10
+   },
+   {
+    "quantity": "rater's closed share (picture enlarged twice, cut 0.4 W)",
+    "real": "0.008 (median; SD 0.006; 30 scans)",
+    "U": "0.348 +- 0.090 (24 eyes)",
+    "U_mean": 0.34837897745027435,
+    "U_sd": 0.09023606358036275,
+    "U_n": 24,
+    "S": "0.279 +- 0.096 (24 eyes)",
+    "S_mean": 0.27853318729433635,
+    "S_sd": 0.09647820617766352,
+    "S_n": 24,
+    "Bs": "0.318 +- 0.096 (24 eyes)",
+    "Bs_mean": 0.3181705454430579,
+    "Bs_sd": 0.09647751039437079,
+    "Bs_n": 24,
+    "S_minus_U": "-0.070 +- 0.045; lower in 23 of 24 eyes, higher in 1",
+    "S_minus_U_mean": -0.06984579015593807,
+    "S_minus_U_sd": 0.044804141433815184,
+    "S_lower_in": 23,
+    "S_higher_in": 1,
+    "Bs_minus_U": "-0.030 +- 0.037; lower in 20 of 24 eyes, higher in 4",
+    "Bs_minus_U_mean": -0.030208432007216467,
+    "Bs_minus_U_sd": 0.037010487756399216,
+    "Bs_lower_in": 20,
+    "Bs_higher_in": 4
+   },
+   {
+    "quantity": "share of the line in links at 14 mm/mm2",
+    "real": "0.312 (median; SD 0.026; 25 scans)",
+    "U": "0.492 +- 0.032 (24 eyes)",
+    "U_mean": 0.4921004490911411,
+    "U_sd": 0.03249730354988883,
+    "U_n": 24,
+    "S": "0.453 +- 0.028 (24 eyes)",
+    "S_mean": 0.45258198765242447,
+    "S_sd": 0.028364146115815406,
+    "S_n": 24,
+    "Bs": "0.478 +- 0.028 (24 eyes)",
+    "Bs_mean": 0.4780412253705246,
+    "Bs_sd": 0.028416425240155405,
+    "Bs_n": 24,
+    "S_minus_U": "-0.040 +- 0.034; lower in 20 of 24 eyes, higher in 4",
+    "S_minus_U_mean": -0.039518461438716596,
+    "S_minus_U_sd": 0.034395343781186,
+    "S_lower_in": 20,
+    "S_higher_in": 4,
+    "Bs_minus_U": "-0.014 +- 0.024; lower in 17 of 24 eyes, higher in 7",
+    "Bs_minus_U_mean": -0.01405922372061654,
+    "Bs_minus_U_sd": 0.0235015407747413,
+    "Bs_lower_in": 17,
+    "Bs_higher_in": 7
+   },
+   {
+    "quantity": "length of line at 0.5 W (mm/mm2)",
+    "real": "7.6 (median; SD 1.3; 30 scans)",
+    "U": "9.4 +- 1.0 (24 eyes)",
+    "U_mean": 9.449822571388632,
+    "U_sd": 0.9697294984218945,
+    "U_n": 24,
+    "S": "8.3 +- 1.0 (24 eyes)",
+    "S_mean": 8.345641083012167,
+    "S_sd": 0.9901725287652052,
+    "S_n": 24,
+    "Bs": "9.1 +- 0.9 (24 eyes)",
+    "Bs_mean": 9.084225745892821,
+    "Bs_sd": 0.8515654595078275,
+    "Bs_n": 24,
+    "S_minus_U": "-1.1 +- 0.5; lower in 24 of 24 eyes, higher in 0",
+    "S_minus_U_mean": -1.1041814883764653,
+    "S_minus_U_sd": 0.5012664503682553,
+    "S_lower_in": 24,
+    "S_higher_in": 0,
+    "Bs_minus_U": "-0.4 +- 0.3; lower in 20 of 24 eyes, higher in 4",
+    "Bs_minus_U_mean": -0.3655968254958107,
+    "Bs_minus_U_sd": 0.33692420807486506,
+    "Bs_lower_in": 20,
+    "Bs_higher_in": 4
+   }
+  ],
+  "written_utc": "2026-12-04 05:26:18"
+ }
+}

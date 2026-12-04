@@ -1,0 +1,23 @@
+6001 done
+6002 done
+6003 done
+6004 done
+6005 done
+6006 done
+6007 done
+6008 done
+ValueError: zero-size array to reduction operation maximum which has no identity
+6001__off: 11838 sites, 234 steps, 61108 nodes, growth 6.43 s, geometry 0.69 s, 568 + 49 leaves
+6002__off: 11650 sites, 211 steps, 59823 nodes, growth 5.55 s, geometry 0.67 s, 589 + 49 leaves
+11__off: 11664 sites, 217 steps, 60377 nodes, growth 5.88 s, geometry 0.86 s, 550 + 49 leaves
+6001__S__h101: 11838 sites, 234 steps, 60589 nodes, growth 6.98 s, geometry 0.72 s, 654 + 49 leaves
+6001__S0__h101: 11838 sites, 234 steps, 60436 nodes, growth 6.84 s, geometry 0.71 s, 654 + 49 leaves
+6001__Bm__h101: 11838 sites, 234 steps, 60944 nodes, growth 8.3 s, geometry 0.65 s, 740 + 49 leaves
+6001__B0__h101: 11838 sites, 234 steps, 60968 nodes, growth 8.12 s, geometry 0.78 s, 740 + 49 leaves
+6001__Bs__h101: 11838 sites, 234 steps, 60642 nodes, growth 8.93 s, geometry 0.86 s, 740 + 49 leaves
+6005__S__h101: 12169 sites, 255 steps, 61461 nodes, growth 8.76 s, geometry 0.88 s, 640 + 49 leaves
+6005__S0__h101: 12169 sites, 255 steps, 61325 nodes, growth 9.03 s, geometry 0.73 s, 640 + 49 leaves
+6005__Bm__h101: 12169 sites, 255 steps, 61854 nodes, growth 8.03 s, geometry 0.74 s, 726 + 49 leaves
+6005__B0__h101: 12169 sites, 255 steps, 61840 nodes, growth 8.38 s, geometry 1.12 s, 726 + 49 leaves
+6005__Bs__h101: 12169 sites, 255 steps, 61473 nodes, growth 9.87 s, geometry 0.75 s, 726 + 49 leaves
+Fri Dec  4 01:41:19 UTC 2026

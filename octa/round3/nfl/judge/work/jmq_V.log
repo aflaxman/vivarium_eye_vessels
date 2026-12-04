@@ -1,0 +1,8 @@
+6001_fovea3 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.033 by bed {'superficial': 0.033} | examples [[1.8866, 0.6894, 1, 21.5], [1.895, 0.6801, 1, 11.4]] | one-sided parts 0
+6001_fovea3 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+01:37:37 exit 0 6001_fovea3.json load 3.65
+6002_fovea3 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 5 mm 0.512 by bed {'deep': 0.512} | examples [[-1.867, 0.6399, 3, 177.5], [-1.7597, 0.6407, 3, 164.0], [-1.7672, 0.6824, 3, 114.0]] | one-sided parts 0
+6002_fovea3 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 4 mm 0.335 by bed {'deep': 0.335} | examples [[-1.7597, 0.6407, 3, 164.0], [-1.7672, 0.6824, 3, 114.0], [-1.7024, 0.6907, 3, 35.4]] | one-sided parts 0
+01:41:41 exit 0 6002_fovea3.json load 3.76
+6004_fovea3 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 2 mm 0.272 by bed {'deep': 0.272} | examples [[-0.8769, -1.8537, 3, 242.2], [-0.8393, -1.8076, 3, 30.2]] | one-sided parts 0
+6004_fovea3 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 1 mm 0.03 by bed {'deep': 0.03} | examples [[-0.8393, -1.8076, 3, 30.2]] | one-sided parts 0

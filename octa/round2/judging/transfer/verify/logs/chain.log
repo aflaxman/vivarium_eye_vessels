@@ -1,0 +1,26 @@
+==== 22:55:18 start v1_tables
+==== 22:55:23 exit 0
+==== 22:55:23 start v7_summary
+==== 22:55:26 exit 0
+==== 22:55:26 start v5c_slabs sprouts 6323
+==== 22:56:36 exit 0
+==== 22:56:36 start v5c_slabs units 6324
+==== 22:58:11 exit 0
+==== 22:58:11 start v5_sets
+==== 23:00:02 exit 0
+==== 23:00:02 start v6_effects
+==== 23:00:06 exit 0
+==== 23:00:06 start v8_wrong
+==== 23:05:13 exit 0
+==== 23:05:13 chain ended
+==== 23:05:27 start v8_wrong (second start)
+==== 23:07:56 exit 0
+==== 23:07:56 start v1_tables (again)
+==== 23:07:59 exit 0
+==== 23:07:59 start v7_summary (again)
+==== 23:08:03 exit 0
+==== 23:08:03 start retrain lobules svc s0
+==== 23:15:39 exit 0
+==== 23:15:39 start v3_compare
+==== 23:15:44 exit 0
+==== 23:15:44 chain 2 ended

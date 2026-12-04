@@ -1,0 +1,4 @@
+G_e6701_f6 | field proper | on no way 0 0.0 mm {} | blind 0 | bare tips 0 | islands 0 0.0 | one-sided {'one side or ': (72, 0.0)}
+G_e6701_f6 | what is saved | on no way 11 1.251 mm {'nerve fibre layer': 0.2731881619657556, 'superficial': 0.2542457695591371, 'intermediate': 0.13590119008620039, 'deep': 0.49956787720182916, 'connecting': 0.08859043710345711} | blind 0 | bare tips 0 | islands 0 0.0 | one-sided {'one side or ': (72, 8.978)}
+G_e6701_f6 | what is saved less a rim of 50 um | on no way 7 0.488 mm {'superficial': 0.03283859071420978, 'intermediate': 0.13590119008620039, 'deep': 0.2311474375977268, 'connecting': 0.08859043710345711} | blind 0 | bare tips 0 | islands 0 0.0 | one-sided {'one side or ': (72, 2.562)}
+G_e6701_f6 seconds 4.3

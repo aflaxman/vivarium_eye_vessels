@@ -1,0 +1,146 @@
+04:07:02 eye 6302 checkU (U): 210 steps, 61038 rows, in the field 7.25 mm/mm2 (2.70 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:07:02 eye 6302: development 5.5 s CPU, everything 7.1 s CPU, 7.6 s wall
+04:07:54 eye 6501 U (U): 228 steps, 60981 rows, in the field 6.67 mm/mm2 (2.27 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+04:07:56 eye 6501 S (S): 228 steps, 60499 rows, in the field 5.85 mm/mm2 (1.92 of 18.2 um and more); closing 1.0 s, with tables 2.3 s
+04:08:01 eye 6501 Bs (Bs): 228 steps, 60606 rows, in the field 6.06 mm/mm2 (2.32 of 18.2 um and more); closing 2.7 s, with tables 4.1 s
+04:08:01 eye 6501: development 6.0 s CPU, everything 13.8 s CPU, 14.6 s wall
+04:10:33 eye 6502 U (U): 205 steps, 60084 rows, in the field 7.36 mm/mm2 (2.82 of 18.2 um and more); closing 0.1 s, with tables 2.0 s
+04:10:36 eye 6502 S (S): 205 steps, 59530 rows, in the field 6.61 mm/mm2 (2.73 of 18.2 um and more); closing 1.0 s, with tables 2.5 s
+04:10:40 eye 6502 Bs (Bs): 205 steps, 59674 rows, in the field 6.64 mm/mm2 (2.89 of 18.2 um and more); closing 2.5 s, with tables 4.0 s
+04:10:40 eye 6502: development 5.7 s CPU, everything 14.1 s CPU, 14.9 s wall
+04:13:20 eye 6503 U (U): 240 steps, 61001 rows, in the field 7.59 mm/mm2 (3.33 of 18.2 um and more); closing 0.0 s, with tables 2.1 s
+04:13:23 eye 6503 S (S): 240 steps, 60654 rows, in the field 6.99 mm/mm2 (2.52 of 18.2 um and more); closing 1.4 s, with tables 2.9 s
+04:13:27 eye 6503 Bs (Bs): 240 steps, 60692 rows, in the field 6.72 mm/mm2 (3.22 of 18.2 um and more); closing 2.6 s, with tables 4.1 s
+04:13:27 eye 6503: development 7.4 s CPU, everything 16.5 s CPU, 16.9 s wall
+04:16:09 eye 6504 U (U): 245 steps, 60685 rows, in the field 7.32 mm/mm2 (3.19 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+04:16:12 eye 6504 S (S): 245 steps, 60276 rows, in the field 6.51 mm/mm2 (2.99 of 18.2 um and more); closing 1.1 s, with tables 2.5 s
+04:16:16 eye 6504 Bs (Bs): 245 steps, 60297 rows, in the field 6.40 mm/mm2 (2.96 of 18.2 um and more); closing 2.5 s, with tables 4.0 s
+04:16:16 eye 6504: development 6.6 s CPU, everything 14.7 s CPU, 15.6 s wall
+04:18:42 eye 6505 U (U): 215 steps, 59825 rows, in the field 6.66 mm/mm2 (2.31 of 18.2 um and more); closing 0.0 s, with tables 1.3 s
+04:18:44 eye 6505 S (S): 215 steps, 59469 rows, in the field 5.80 mm/mm2 (1.90 of 18.2 um and more); closing 1.0 s, with tables 2.2 s
+04:18:48 eye 6505 Bs (Bs): 215 steps, 59456 rows, in the field 6.02 mm/mm2 (2.32 of 18.2 um and more); closing 2.3 s, with tables 3.7 s
+04:18:48 eye 6505: development 5.3 s CPU, everything 12.5 s CPU, 12.7 s wall
+04:21:54 eye 6506 U (U): 224 steps, 61207 rows, in the field 7.12 mm/mm2 (2.49 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:21:56 eye 6506 S (S): 224 steps, 60765 rows, in the field 6.41 mm/mm2 (2.27 of 18.2 um and more); closing 1.1 s, with tables 2.4 s
+04:22:00 eye 6506 Bs (Bs): 224 steps, 60846 rows, in the field 6.46 mm/mm2 (2.48 of 18.2 um and more); closing 2.5 s, with tables 3.8 s
+04:22:00 eye 6506: development 5.7 s CPU, everything 13.5 s CPU, 14.0 s wall
+04:24:24 eye 6507 U (U): 245 steps, 61600 rows, in the field 8.42 mm/mm2 (2.93 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+04:24:27 eye 6507 S (S): 245 steps, 61075 rows, in the field 7.23 mm/mm2 (2.75 of 18.2 um and more); closing 1.0 s, with tables 2.3 s
+04:24:32 eye 6507 Bs (Bs): 245 steps, 61081 rows, in the field 6.97 mm/mm2 (3.00 of 18.2 um and more); closing 3.1 s, with tables 5.1 s
+04:24:32 eye 6507: development 6.8 s CPU, everything 15.7 s CPU, 16.1 s wall
+04:27:05 eye 6508 U (U): 216 steps, 61164 rows, in the field 7.92 mm/mm2 (2.87 of 18.2 um and more); closing 0.0 s, with tables 1.7 s
+04:27:07 eye 6508 S (S): 216 steps, 60626 rows, in the field 6.72 mm/mm2 (2.13 of 18.2 um and more); closing 1.1 s, with tables 2.4 s
+04:27:11 eye 6508 Bs (Bs): 216 steps, 60739 rows, in the field 6.97 mm/mm2 (2.98 of 18.2 um and more); closing 2.4 s, with tables 3.8 s
+04:27:11 eye 6508: development 5.4 s CPU, everything 13.4 s CPU, 14.0 s wall
+04:29:37 eye 6509 U (U): 233 steps, 61439 rows, in the field 7.93 mm/mm2 (3.26 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+04:29:39 eye 6509 S (S): 233 steps, 60944 rows, in the field 7.26 mm/mm2 (2.76 of 18.2 um and more); closing 1.0 s, with tables 2.4 s
+04:29:43 eye 6509 Bs (Bs): 233 steps, 60977 rows, in the field 7.20 mm/mm2 (3.09 of 18.2 um and more); closing 2.5 s, with tables 3.8 s
+04:29:43 eye 6509: development 6.0 s CPU, everything 13.7 s CPU, 14.2 s wall
+04:32:27 eye 6510 U (U): 255 steps, 60432 rows, in the field 6.46 mm/mm2 (2.19 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:32:30 eye 6510 S (S): 255 steps, 59967 rows, in the field 5.99 mm/mm2 (1.88 of 18.2 um and more); closing 1.1 s, with tables 2.2 s
+04:32:34 eye 6510 Bs (Bs): 255 steps, 60003 rows, in the field 5.66 mm/mm2 (2.23 of 18.2 um and more); closing 2.6 s, with tables 3.9 s
+04:32:34 eye 6510: development 6.4 s CPU, everything 14.1 s CPU, 14.6 s wall
+04:34:56 eye 6511 U (U): 231 steps, 61253 rows, in the field 6.44 mm/mm2 (2.69 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:34:59 eye 6511 S (S): 231 steps, 60873 rows, in the field 6.04 mm/mm2 (2.46 of 18.2 um and more); closing 1.0 s, with tables 2.6 s
+04:35:03 eye 6511 Bs (Bs): 231 steps, 60942 rows, in the field 5.87 mm/mm2 (2.68 of 18.2 um and more); closing 2.7 s, with tables 4.1 s
+04:35:03 eye 6511: development 6.1 s CPU, everything 14.4 s CPU, 15.5 s wall
+04:37:42 eye 6512 U (U): 199 steps, 60516 rows, in the field 7.59 mm/mm2 (2.76 of 18.2 um and more); closing 0.0 s, with tables 1.7 s
+04:37:44 eye 6512 S (S): 199 steps, 60011 rows, in the field 6.40 mm/mm2 (2.52 of 18.2 um and more); closing 1.1 s, with tables 2.6 s
+04:37:48 eye 6512 Bs (Bs): 199 steps, 60097 rows, in the field 6.65 mm/mm2 (2.76 of 18.2 um and more); closing 2.4 s, with tables 3.7 s
+04:37:48 eye 6512: development 5.4 s CPU, everything 13.4 s CPU, 13.8 s wall
+04:40:31 eye 6513 U (U): 237 steps, 61776 rows, in the field 7.48 mm/mm2 (3.15 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+04:40:33 eye 6513 S (S): 237 steps, 61223 rows, in the field 6.62 mm/mm2 (2.80 of 18.2 um and more); closing 1.1 s, with tables 2.5 s
+04:40:37 eye 6513 Bs (Bs): 237 steps, 61310 rows, in the field 6.73 mm/mm2 (3.16 of 18.2 um and more); closing 2.5 s, with tables 4.0 s
+04:40:37 eye 6513: development 6.5 s CPU, everything 14.5 s CPU, 15.1 s wall
+04:43:03 eye 6514 U (U): 216 steps, 61082 rows, in the field 7.87 mm/mm2 (3.12 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:43:06 eye 6514 S (S): 216 steps, 60663 rows, in the field 7.24 mm/mm2 (2.88 of 18.2 um and more); closing 1.1 s, with tables 2.4 s
+04:43:10 eye 6514 Bs (Bs): 216 steps, 60726 rows, in the field 7.09 mm/mm2 (3.19 of 18.2 um and more); closing 2.5 s, with tables 3.9 s
+04:43:10 eye 6514: development 5.4 s CPU, everything 13.4 s CPU, 14.0 s wall
+04:45:36 eye 6515 U (U): 223 steps, 60461 rows, in the field 7.21 mm/mm2 (2.60 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+04:45:38 eye 6515 S (S): 223 steps, 59970 rows, in the field 6.23 mm/mm2 (2.38 of 18.2 um and more); closing 1.0 s, with tables 2.3 s
+04:45:42 eye 6515 Bs (Bs): 223 steps, 60112 rows, in the field 6.38 mm/mm2 (2.66 of 18.2 um and more); closing 2.6 s, with tables 3.8 s
+04:45:42 eye 6515: development 5.6 s CPU, everything 13.1 s CPU, 14.2 s wall
+04:48:01 eye 6516 U (U): 230 steps, 61188 rows, in the field 7.36 mm/mm2 (3.27 of 18.2 um and more); closing 0.0 s, with tables 1.3 s
+04:48:03 eye 6516 S (S): 230 steps, 60571 rows, in the field 6.21 mm/mm2 (2.79 of 18.2 um and more); closing 1.1 s, with tables 2.4 s
+04:48:08 eye 6516 Bs (Bs): 230 steps, 60643 rows, in the field 6.21 mm/mm2 (3.15 of 18.2 um and more); closing 2.7 s, with tables 3.9 s
+04:48:08 eye 6516: development 5.9 s CPU, everything 13.6 s CPU, 14.5 s wall
+04:50:35 eye 6517 U (U): 225 steps, 60167 rows, in the field 6.76 mm/mm2 (2.78 of 18.2 um and more); closing 0.0 s, with tables 1.3 s
+04:50:37 eye 6517 S (S): 225 steps, 59763 rows, in the field 6.15 mm/mm2 (2.74 of 18.2 um and more); closing 1.0 s, with tables 2.2 s
+04:50:41 eye 6517 Bs (Bs): 225 steps, 59836 rows, in the field 6.39 mm/mm2 (2.92 of 18.2 um and more); closing 2.3 s, with tables 3.6 s
+04:50:41 eye 6517: development 5.9 s CPU, everything 13.0 s CPU, 14.3 s wall
+04:53:10 eye 6518 U (U): 245 steps, 60582 rows, in the field 7.32 mm/mm2 (2.72 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:53:13 eye 6518 S (S): 245 steps, 60101 rows, in the field 6.38 mm/mm2 (2.40 of 18.2 um and more); closing 1.0 s, with tables 2.3 s
+04:53:17 eye 6518 Bs (Bs): 245 steps, 60160 rows, in the field 6.71 mm/mm2 (2.80 of 18.2 um and more); closing 2.4 s, with tables 3.9 s
+04:53:17 eye 6518: development 6.3 s CPU, everything 14.1 s CPU, 14.7 s wall
+04:55:41 eye 6519 U (U): 246 steps, 60810 rows, in the field 6.67 mm/mm2 (2.45 of 18.2 um and more); closing 0.0 s, with tables 1.3 s
+04:55:43 eye 6519 S (S): 246 steps, 60324 rows, in the field 6.16 mm/mm2 (2.05 of 18.2 um and more); closing 1.0 s, with tables 2.2 s
+04:55:47 eye 6519 Bs (Bs): 246 steps, 60346 rows, in the field 5.92 mm/mm2 (2.52 of 18.2 um and more); closing 2.4 s, with tables 3.6 s
+04:55:47 eye 6519: development 6.3 s CPU, everything 13.6 s CPU, 14.2 s wall
+04:58:29 eye 6520 U (U): 247 steps, 60970 rows, in the field 6.87 mm/mm2 (3.78 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+04:58:32 eye 6520 S (S): 247 steps, 60514 rows, in the field 7.00 mm/mm2 (3.31 of 18.2 um and more); closing 1.0 s, with tables 2.5 s
+04:58:37 eye 6520 Bs (Bs): 247 steps, 60461 rows, in the field 6.41 mm/mm2 (3.59 of 18.2 um and more); closing 2.5 s, with tables 3.9 s
+04:58:37 eye 6520: development 6.1 s CPU, everything 14.0 s CPU, 18.0 s wall
+05:01:58 eye 6521 U (U): 212 steps, 60533 rows, in the field 7.45 mm/mm2 (2.87 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:02:01 eye 6521 S (S): 212 steps, 59998 rows, in the field 6.38 mm/mm2 (2.47 of 18.2 um and more); closing 1.0 s, with tables 2.4 s
+05:02:07 eye 6521 Bs (Bs): 212 steps, 60082 rows, in the field 6.48 mm/mm2 (2.91 of 18.2 um and more); closing 2.7 s, with tables 4.2 s
+05:02:07 eye 6521: development 5.4 s CPU, everything 13.5 s CPU, 17.6 s wall
+05:04:54 eye 6522 U (U): 213 steps, 60379 rows, in the field 6.42 mm/mm2 (2.60 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+05:04:56 eye 6522 S (S): 213 steps, 59894 rows, in the field 5.58 mm/mm2 (2.22 of 18.2 um and more); closing 1.0 s, with tables 2.3 s
+05:05:00 eye 6522 Bs (Bs): 213 steps, 59995 rows, in the field 5.79 mm/mm2 (2.63 of 18.2 um and more); closing 2.2 s, with tables 3.8 s
+05:05:00 eye 6522: development 5.2 s CPU, everything 12.7 s CPU, 13.0 s wall
+05:08:01 eye 6523 U (U): 238 steps, 61197 rows, in the field 7.18 mm/mm2 (3.21 of 18.2 um and more); closing 0.0 s, with tables 2.0 s
+05:08:06 eye 6523 S (S): 238 steps, 60796 rows, in the field 6.31 mm/mm2 (2.66 of 18.2 um and more); closing 1.5 s, with tables 3.4 s
+05:08:13 eye 6523 Bs (Bs): 238 steps, 60882 rows, in the field 6.59 mm/mm2 (3.04 of 18.2 um and more); closing 3.3 s, with tables 4.8 s
+05:08:13 eye 6523: development 7.1 s CPU, everything 17.4 s CPU, 25.6 s wall
+05:11:28 eye 6524 U (U): 237 steps, 60538 rows, in the field 7.20 mm/mm2 (3.23 of 18.2 um and more); closing 0.0 s, with tables 1.7 s
+05:11:32 eye 6524 S (S): 237 steps, 60096 rows, in the field 6.60 mm/mm2 (2.75 of 18.2 um and more); closing 1.1 s, with tables 2.7 s
+05:11:38 eye 6524 Bs (Bs): 237 steps, 60118 rows, in the field 6.38 mm/mm2 (3.09 of 18.2 um and more); closing 2.5 s, with tables 4.1 s
+05:11:38 eye 6524: development 6.5 s CPU, everything 15.1 s CPU, 20.2 s wall
+05:15:51 eye 6503 U2 (U): 240 steps, 61001 rows, in the field 7.59 mm/mm2 (3.33 of 18.2 um and more); closing 0.0 s, with tables 1.7 s
+05:15:51 eye 6503: development 6.7 s CPU, everything 8.4 s CPU, 14.7 s wall
+05:16:55 eye 6512 U2 (U): 199 steps, 60516 rows, in the field 7.59 mm/mm2 (2.76 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:16:55 eye 6512: development 5.3 s CPU, everything 6.8 s CPU, 7.1 s wall
+05:17:52 eye 6524 U2 (U): 237 steps, 60538 rows, in the field 7.20 mm/mm2 (3.23 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:17:52 eye 6524: development 6.2 s CPU, everything 7.7 s CPU, 8.4 s wall
+05:19:33 eye 6501 U2 (U): 228 steps, 60981 rows, in the field 6.67 mm/mm2 (2.27 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:19:33 eye 6501: development 5.8 s CPU, everything 7.4 s CPU, 7.9 s wall
+05:20:28 eye 6502 U2 (U): 205 steps, 60084 rows, in the field 7.36 mm/mm2 (2.82 of 18.2 um and more); closing 0.1 s, with tables 1.6 s
+05:20:28 eye 6502: development 5.0 s CPU, everything 6.6 s CPU, 7.0 s wall
+05:21:25 eye 6504 U2 (U): 245 steps, 60685 rows, in the field 7.32 mm/mm2 (3.19 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+05:21:25 eye 6504: development 6.1 s CPU, everything 7.6 s CPU, 7.8 s wall
+05:22:24 eye 6505 U2 (U): 215 steps, 59825 rows, in the field 6.66 mm/mm2 (2.31 of 18.2 um and more); closing 0.0 s, with tables 1.3 s
+05:22:24 eye 6505: development 5.6 s CPU, everything 6.9 s CPU, 7.2 s wall
+05:25:35 eye 6506 U2 (U): 224 steps, 61207 rows, in the field 7.12 mm/mm2 (2.49 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+05:25:35 eye 6506: development 5.6 s CPU, everything 7.0 s CPU, 7.2 s wall
+05:26:28 eye 6507 U2 (U): 245 steps, 61600 rows, in the field 8.42 mm/mm2 (2.93 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+05:26:28 eye 6507: development 6.1 s CPU, everything 7.5 s CPU, 7.8 s wall
+05:27:22 eye 6508 U2 (U): 216 steps, 61164 rows, in the field 7.92 mm/mm2 (2.87 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:27:22 eye 6508: development 5.3 s CPU, everything 7.0 s CPU, 7.1 s wall
+05:28:15 eye 6509 U2 (U): 233 steps, 61439 rows, in the field 7.93 mm/mm2 (3.26 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:28:15 eye 6509: development 5.9 s CPU, everything 7.4 s CPU, 7.9 s wall
+05:29:16 eye 6510 U2 (U): 255 steps, 60432 rows, in the field 6.46 mm/mm2 (2.19 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:29:16 eye 6510: development 6.5 s CPU, everything 8.1 s CPU, 9.3 s wall
+05:30:20 eye 6511 U2 (U): 231 steps, 61253 rows, in the field 6.44 mm/mm2 (2.69 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:30:20 eye 6511: development 6.4 s CPU, everything 7.9 s CPU, 9.2 s wall
+05:31:32 eye 6513 U2 (U): 237 steps, 61776 rows, in the field 7.48 mm/mm2 (3.15 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+05:31:32 eye 6513: development 6.3 s CPU, everything 7.7 s CPU, 9.2 s wall
+05:32:33 eye 6514 U2 (U): 216 steps, 61082 rows, in the field 7.87 mm/mm2 (3.12 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:32:33 eye 6514: development 5.5 s CPU, everything 7.0 s CPU, 7.3 s wall
+05:33:29 eye 6515 U2 (U): 223 steps, 60461 rows, in the field 7.21 mm/mm2 (2.60 of 18.2 um and more); closing 0.0 s, with tables 1.8 s
+05:33:29 eye 6515: development 5.6 s CPU, everything 7.5 s CPU, 7.7 s wall
+05:34:29 eye 6516 U2 (U): 230 steps, 61188 rows, in the field 7.36 mm/mm2 (3.27 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+05:34:29 eye 6516: development 6.1 s CPU, everything 7.5 s CPU, 8.1 s wall
+05:35:21 eye 6517 U2 (U): 225 steps, 60167 rows, in the field 6.76 mm/mm2 (2.78 of 18.2 um and more); closing 0.0 s, with tables 1.3 s
+05:35:21 eye 6517: development 5.4 s CPU, everything 6.8 s CPU, 7.0 s wall
+05:36:15 eye 6518 U2 (U): 245 steps, 60582 rows, in the field 7.32 mm/mm2 (2.72 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:36:15 eye 6518: development 6.1 s CPU, everything 7.7 s CPU, 8.1 s wall
+05:37:10 eye 6519 U2 (U): 246 steps, 60810 rows, in the field 6.67 mm/mm2 (2.45 of 18.2 um and more); closing 0.0 s, with tables 1.2 s
+05:37:10 eye 6519: development 6.7 s CPU, everything 8.0 s CPU, 9.5 s wall
+05:38:18 eye 6520 U2 (U): 247 steps, 60970 rows, in the field 6.87 mm/mm2 (3.78 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:38:18 eye 6520: development 6.8 s CPU, everything 8.4 s CPU, 10.4 s wall
+05:39:25 eye 6521 U2 (U): 212 steps, 60533 rows, in the field 7.45 mm/mm2 (2.87 of 18.2 um and more); closing 0.0 s, with tables 1.6 s
+05:39:25 eye 6521: development 5.5 s CPU, everything 7.1 s CPU, 7.4 s wall
+05:40:19 eye 6522 U2 (U): 213 steps, 60379 rows, in the field 6.42 mm/mm2 (2.60 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:40:19 eye 6522: development 5.4 s CPU, everything 6.9 s CPU, 7.2 s wall
+05:41:16 eye 6523 U2 (U): 238 steps, 61197 rows, in the field 7.18 mm/mm2 (3.21 of 18.2 um and more); closing 0.0 s, with tables 1.5 s
+05:41:16 eye 6523: development 6.0 s CPU, everything 7.6 s CPU, 9.8 s wall

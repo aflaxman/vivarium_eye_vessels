@@ -22,5 +22,7 @@ ne:W-D17 W-D17 {'lmax': 8.0, 'smooth': 0.0, 'cv': 0.52, 'depth': 0.0, 'pairs': 1
 ne:W-I1 W-I1 {'lmax': 8.0, 'smooth': 0.0, 'cv': 0.503, 'depth': 0.0, 'pairs': 1.0, 'lnb': -1.667}
 ne:W-light W-light {'twide': 1.0, 'smooth': 0.0, 'cv': 0.627, 'wcap': 0.339, 'pairs': 1.0, 'lnb': -1.775}
 ne:LN-D17 LN-D17 {'smooth': 0.0, 'cv': 0.497, 'lnb': -1.82}
+d14:W-D17 W-D17 {'lmax': 8.0, 'smooth': 0.0, 'depth': 14.0, 'cv': 0.372, 'pairs': 1.0, 'lnb': -1.329}
+d14:W-I1 W-I1 {'lmax': 8.0, 'smooth': 0.0, 'depth': 14.0, 'cv': 0.372, 'pairs': 1.0, 'lnb': -1.357}
 fit8:W-D17+1um W-D17 {'lmax': 8.0, 'cv': 0.9, 'depth': 0.0, 'smooth': 0.104, 'pairs': 1.0, 'lnb': -1.612, 'dlum': 1.0}
 fit8:W-I1+1um W-I1 {'lmax': 8.0, 'cv': 0.541, 'depth': 0.0, 'smooth': 0.021, 'pairs': 1.0, 'lnb': -1.711, 'dlum': 1.0}

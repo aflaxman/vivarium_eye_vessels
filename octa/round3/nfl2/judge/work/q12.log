@@ -1,0 +1,79 @@
+07:56:01 nfl2 6003_patch3_halo1.5 exit 0 load 3.73 "seconds_make": 17.34, "seconds_process": 17.98 "peak_memory_mb": 602.9
+07:56:09 nfl2 6003_patch3_halo0.2 exit 0 load 3.99 "seconds_make": 7.01, "seconds_process": 7.71 "peak_memory_mb": 410.6
+6003_patch3_halo0.2 against 6003_patch3_halo1.5
+   the other beds (everything but the nerve fibre bed and the links) | 119251 | NOW only 1496 (15.42 mm) | REF only 1484 (15.39 mm) | lumen 426 label 2 unit 0 link 116098 | farthest inside um 428
+   drawn vessels (role 0) | 9297 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9297 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 33332 | NOW only 6 (0.06 mm) | REF only 8 (0.07 mm) | lumen 61 label 0 unit 0 link 33145 | farthest inside um 350
+     of it the terminal ring (role 4) | 173 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 35740 | NOW only 11 (0.10 mm) | REF only 11 (0.10 mm) | lumen 15 label 0 unit 0 link 35718 | farthest inside um 112
+   deep bed, not drawn (bed label 3) | 36146 | NOW only 1443 (14.86 mm) | REF only 1399 (14.54 mm) | lumen 350 label 2 unit 0 link 33304 | farthest inside um 428
+   vessels between beds (bed label 4) without the links | 4736 | NOW only 36 (0.40 mm) | REF only 66 (0.68 mm) | lumen 0 label 0 unit 0 link 4634 | farthest inside um 308
+   nerve fibre bed (bed label 0, not drawn) | 28917 | NOW only 16 (0.16 mm) | REF only 21 (0.21 mm) | lumen 40 label 0 unit 0 link 28880 | farthest inside um 169
+   links | 11925 | NOW only 8 (0.04 mm) | REF only 20 (0.14 mm) | lumen 1 label 0 unit 0 link 11897 | farthest inside um 80
+07:56:10 exit 0 6003_patch3_halo0.2_roles.json load 4.07
+a_in_b pieces 158568 without 1519 other lumen 468 other label 2 | inside um [0.26257877935353946, 86.11197757644985, 252.54753635251998, 426.8487625723454] | by bed {'nerve fibre layer': 16, 'superficial': 6, 'intermediate': 11, 'deep': 1442, 'connecting': 44} drawn 0
+b_in_a pieces 158573 without 1524 other lumen 468 other label 2 | inside um [0.0006366320670636583, 82.41501316993372, 229.37658861232717, 397.7621354110372] | by bed {'nerve fibre layer': 21, 'superficial': 8, 'intermediate': 11, 'deep': 1398, 'connecting': 86} drawn 0
+07:56:11 exit 0 6003_patch3_halo0.2_saved.json load 4.07
+07:56:21 nfl2 6003_patch3_halo0.4 exit 0 load 4.30 "seconds_make": 8.3, "seconds_process": 8.84 "peak_memory_mb": 434.9
+6003_patch3_halo0.4 against 6003_patch3_halo1.5
+   the other beds (everything but the nerve fibre bed and the links) | 117826 | NOW only 71 (0.76 mm) | REF only 113 (1.16 mm) | lumen 67 label 1 unit 0 link 117469 | farthest inside um 290
+   drawn vessels (role 0) | 9297 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9297 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 33326 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33153 | farthest inside um None
+     of it the terminal ring (role 4) | 173 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 35729 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 5 label 0 unit 0 link 35729 | farthest inside um 112
+   deep bed, not drawn (bed label 3) | 34773 | NOW only 70 (0.75 mm) | REF only 107 (1.12 mm) | lumen 62 label 1 unit 0 link 34596 | farthest inside um 290
+   vessels between beds (bed label 4) without the links | 4701 | NOW only 1 (0.01 mm) | REF only 6 (0.04 mm) | lumen 0 label 0 unit 0 link 4694 | farthest inside um 20
+   nerve fibre bed (bed label 0, not drawn) | 28901 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 28901 | farthest inside um None
+   links | 11917 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11917 | farthest inside um None
+07:56:22 exit 0 6003_patch3_halo0.4_roles.json load 4.30
+a_in_b pieces 158531 without 71 other lumen 67 other label 1 | inside um [0.9041311671782459, 25.195301161928057, 63.44914499443452, 91.17864819805632] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 70, 'connecting': 1} drawn 0
+b_in_a pieces 158573 without 113 other lumen 67 other label 1 | inside um [1.8996902333299204, 32.81176065203451, 62.350618243388915, 91.5193934205224] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 107, 'connecting': 6} drawn 0
+07:56:24 exit 0 6003_patch3_halo0.4_saved.json load 4.30
+07:56:36 nfl2 6003_patch3_halo0.6 exit 0 load 4.68 "seconds_make": 11.76, "seconds_process": 12.3 "peak_memory_mb": 457.8
+6003_patch3_halo0.6 against 6003_patch3_halo1.5
+   the other beds (everything but the nerve fibre bed and the links) | 117780 | NOW only 25 (0.27 mm) | REF only 25 (0.26 mm) | lumen 25 label 0 unit 0 link 117557 | farthest inside um 105
+   drawn vessels (role 0) | 9297 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9297 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 33326 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33153 | farthest inside um None
+     of it the terminal ring (role 4) | 173 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 35729 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35729 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34728 | NOW only 25 (0.27 mm) | REF only 25 (0.26 mm) | lumen 25 label 0 unit 0 link 34678 | farthest inside um 105
+   vessels between beds (bed label 4) without the links | 4700 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4700 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 28901 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 28901 | farthest inside um None
+   links | 11917 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11917 | farthest inside um None
+07:56:38 exit 0 6003_patch3_halo0.6_roles.json load 4.68
+a_in_b pieces 158573 without 25 other lumen 25 other label 0 | inside um [1.3296854377218281, 36.81388714749456, 61.31826012044501, 91.17864819805632] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 25, 'connecting': 0} drawn 0
+b_in_a pieces 158573 without 25 other lumen 25 other label 0 | inside um [1.9468967873899068, 30.78259919378379, 62.46212758610988, 71.4014630298383] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 25, 'connecting': 0} drawn 0
+07:56:40 exit 0 6003_patch3_halo0.6_saved.json load 4.94
+07:56:56 nfl2 6003_patch3_halo0.8 exit 0 load 4.88 "seconds_make": 14.28, "seconds_process": 15.32 "peak_memory_mb": 487.6
+6003_patch3_halo0.8 against 6003_patch3_halo1.5
+   the other beds (everything but the nerve fibre bed and the links) | 117755 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 117582 | farthest inside um None
+   drawn vessels (role 0) | 9297 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9297 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 33326 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33153 | farthest inside um None
+     of it the terminal ring (role 4) | 173 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 35729 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35729 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34703 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34703 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4700 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4700 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 28901 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 28901 | farthest inside um None
+   links | 11917 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11917 | farthest inside um None
+07:56:57 exit 0 6003_patch3_halo0.8_roles.json load 4.88
+a_in_b pieces 158573 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 158573 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:56:58 exit 0 6003_patch3_halo0.8_saved.json load 4.88
+07:57:15 nfl2 6003_patch3_halo1.0 exit 0 load 4.85 "seconds_make": 16.12, "seconds_process": 16.79 "peak_memory_mb": 521.9
+6003_patch3_halo1.0 against 6003_patch3_halo1.5
+   the other beds (everything but the nerve fibre bed and the links) | 117755 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 117582 | farthest inside um None
+   drawn vessels (role 0) | 9297 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9297 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 33326 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 33153 | farthest inside um None
+     of it the terminal ring (role 4) | 173 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 35729 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35729 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 34703 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 34703 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 4700 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 4700 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 28901 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 28901 | farthest inside um None
+   links | 11917 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 11917 | farthest inside um None
+07:57:17 exit 0 6003_patch3_halo1.0_roles.json load 4.85
+a_in_b pieces 158573 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 158573 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+07:57:19 exit 0 6003_patch3_halo1.0_saved.json load 4.85
+6003_patch3_halo1.5 | revived pieces 29 mm 0.285 {'superficial': 0.28471234925127403} | groups 4 | widest extent mm 0.113 | [(16, 0.155, 0.113, [1.69, 1.79], [-2.84, -2.79]), (9, 0.094, 0.089, [3.52, 3.6], [-1.8, -1.76]), (2, 0.018, 0.018, [1.02, 1.04], [-2.84, -2.83]), (2, 0.018, 0.018, [-0.2, -0.18], [-2.68, -2.68])]
+07:57:23 exit 0 6003_patch3_halo1.5.json load 4.86
+07:57:23 Q12 done

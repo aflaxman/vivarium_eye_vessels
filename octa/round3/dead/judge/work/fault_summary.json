@@ -1,0 +1,1218 @@
+{
+ "3 mm at the fovea": {
+  "6701": {
+   "fields": 1,
+   "before_B": [
+    1,
+    9,
+    0.672
+   ],
+   "before_own_saved": [
+    1,
+    147,
+    1.535,
+    0.606
+   ],
+   "before_islands_blind_onesided_noflow": [
+    1,
+    0,
+    1,
+    9
+   ],
+   "widest": 0.566,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6801": {
+   "fields": 1,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    1,
+    34,
+    0.386,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0.6834,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    2,
+    0.344
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6803": {
+   "fields": 1,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    1,
+    37,
+    0.423,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0.4807,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6702, 6802, 6804": {
+   "fields": 3,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "fresh (6921 to 6936)": {
+   "fields": 16,
+   "before_B": [
+    1,
+    3,
+    0.338
+   ],
+   "before_own_saved": [
+    2,
+    504,
+    5.15,
+    0.338
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "widest": 0.5499,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "after_rim": [
+    23,
+    1.652
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "ALL": {
+   "fields": 22,
+   "before_B": [
+    2,
+    12,
+    1.01
+   ],
+   "before_own_saved": [
+    5,
+    722,
+    7.494,
+    0.944
+   ],
+   "before_islands_blind_onesided_noflow": [
+    1,
+    0,
+    2,
+    10
+   ],
+   "widest": 0.6834,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "after_rim": [
+    25,
+    1.996
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  }
+ },
+ "4 mm about (0.5, 0)": {
+  "6701": {
+   "fields": 1,
+   "before_B": [
+    1,
+    15,
+    1.535
+   ],
+   "before_own_saved": [
+    1,
+    147,
+    1.535,
+    1.535
+   ],
+   "before_islands_blind_onesided_noflow": [
+    1,
+    0,
+    1,
+    15
+   ],
+   "widest": 0.566,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6801": {
+   "fields": 1,
+   "before_B": [
+    1,
+    17,
+    1.126
+   ],
+   "before_own_saved": [
+    1,
+    442,
+    4.651,
+    1.178
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    17
+   ],
+   "widest": 0.6906,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6803": {
+   "fields": 1,
+   "before_B": [
+    1,
+    34,
+    2.774
+   ],
+   "before_own_saved": [
+    1,
+    558,
+    5.878,
+    2.817
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "widest": 0.7578,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6702, 6802, 6804": {
+   "fields": 3,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    1,
+    0.154
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "fresh (6921 to 6936)": {
+   "fields": 16,
+   "before_B": [
+    2,
+    66,
+    5.574
+   ],
+   "before_own_saved": [
+    3,
+    653,
+    6.77,
+    5.574
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    2,
+    36
+   ],
+   "widest": 0.733,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "after_rim": [
+    39,
+    3.653
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "ALL": {
+   "fields": 22,
+   "before_B": [
+    5,
+    132,
+    11.009
+   ],
+   "before_own_saved": [
+    6,
+    1800,
+    18.834,
+    11.104
+   ],
+   "before_islands_blind_onesided_noflow": [
+    1,
+    0,
+    4,
+    68
+   ],
+   "widest": 0.7578,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "after_rim": [
+    40,
+    3.807
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  }
+ },
+ "6 mm at the fovea": {
+  "6701": {
+   "fields": 1,
+   "before_B": [
+    1,
+    15,
+    1.535
+   ],
+   "before_own_saved": [
+    1,
+    147,
+    1.535,
+    1.535
+   ],
+   "before_islands_blind_onesided_noflow": [
+    1,
+    0,
+    1,
+    15
+   ],
+   "widest": 0.566,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    7,
+    0.484
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6801": {
+   "fields": 1,
+   "before_B": [
+    1,
+    59,
+    4.651
+   ],
+   "before_own_saved": [
+    1,
+    442,
+    4.651,
+    4.651
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    59
+   ],
+   "widest": 0.6906,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    6,
+    0.576
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6803": {
+   "fields": 1,
+   "before_B": [
+    1,
+    77,
+    5.878
+   ],
+   "before_own_saved": [
+    1,
+    558,
+    5.878,
+    5.878
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "widest": 0.7578,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "6702, 6802, 6804": {
+   "fields": 3,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    6,
+    0.77
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "fresh (6921 to 6936)": {
+   "fields": 8,
+   "before_B": [
+    2,
+    105,
+    9.411
+   ],
+   "before_own_saved": [
+    2,
+    908,
+    9.411,
+    9.411
+   ],
+   "before_islands_blind_onesided_noflow": [
+    2,
+    0,
+    4,
+    74
+   ],
+   "widest": 0.5499,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "after_rim": [
+    17,
+    1.639
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  },
+  "ALL": {
+   "fields": 14,
+   "before_B": [
+    5,
+    256,
+    21.475
+   ],
+   "before_own_saved": [
+    5,
+    2055,
+    21.475,
+    21.475
+   ],
+   "before_islands_blind_onesided_noflow": [
+    3,
+    0,
+    6,
+    148
+   ],
+   "widest": 0.7578,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    3
+   ],
+   "after_rim": [
+    36,
+    3.469
+   ],
+   "bare_tips": [
+    0,
+    0
+   ]
+  }
+ },
+ "4.5 mm about the nerve head": {
+  "6701": {
+   "fields": 1,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    47,
+    47
+   ]
+  },
+  "6801": {
+   "fields": 1,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    49,
+    49
+   ]
+  },
+  "6803": {
+   "fields": 1,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    1,
+    220,
+    2.288,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0.4807,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    42,
+    42
+   ]
+  },
+  "6702, 6802, 6804": {
+   "fields": 3,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    4,
+    0.521
+   ],
+   "bare_tips": [
+    158,
+    158
+   ]
+  },
+  "fresh (6921 to 6936)": {
+   "fields": 8,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    0,
+    0,
+    0.0,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "widest": 0,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "after_rim": [
+    2,
+    0.125
+   ],
+   "bare_tips": [
+    333,
+    333
+   ]
+  },
+  "ALL": {
+   "fields": 14,
+   "before_B": [
+    0,
+    0,
+    0.0
+   ],
+   "before_own_saved": [
+    1,
+    220,
+    2.288,
+    0.0
+   ],
+   "before_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "widest": 0.4807,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "after_rim": [
+    6,
+    0.646
+   ],
+   "bare_tips": [
+    629,
+    629
+   ]
+  }
+ },
+ "3 mm about (0.137, -0.291)": {
+  "6701": {
+   "fields": 1,
+   "before_B": null,
+   "before_own_saved": null,
+   "before_islands_blind_onesided_noflow": null,
+   "widest": null,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    2,
+    0.323
+   ],
+   "bare_tips": [
+    null,
+    0
+   ]
+  },
+  "6801": {
+   "fields": 1,
+   "before_B": null,
+   "before_own_saved": null,
+   "before_islands_blind_onesided_noflow": null,
+   "widest": null,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    null,
+    0
+   ]
+  },
+  "6803": {
+   "fields": 1,
+   "before_B": null,
+   "before_own_saved": null,
+   "before_islands_blind_onesided_noflow": null,
+   "widest": null,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    5,
+    0.319
+   ],
+   "bare_tips": [
+    null,
+    0
+   ]
+  },
+  "6702, 6802, 6804": {
+   "fields": 3,
+   "before_B": null,
+   "before_own_saved": null,
+   "before_islands_blind_onesided_noflow": null,
+   "widest": null,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    0,
+    0.0
+   ],
+   "bare_tips": [
+    null,
+    0
+   ]
+  },
+  "ALL": {
+   "fields": 6,
+   "before_B": null,
+   "before_own_saved": null,
+   "before_islands_blind_onesided_noflow": null,
+   "widest": null,
+   "after_B": [
+    0,
+    0.0
+   ],
+   "after_own": [
+    0,
+    0,
+    0
+   ],
+   "after_islands_blind_onesided_noflow": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "after_rim": [
+    7,
+    0.642
+   ],
+   "bare_tips": [
+    null,
+    0
+   ]
+  }
+ }
+}

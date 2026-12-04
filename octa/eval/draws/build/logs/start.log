@@ -1,0 +1,4 @@
+2026-12-04 11:47:23 waiting: the other queue's call (pid 19716) of 10 jobs has ended 7 of them
+2026-12-04 11:48:17 waiting: the other queue's call (pid 19716) of 10 jobs has ended 8 of them
+2026-12-04 11:49:20 waiting: the other queue's call (pid 19716) of 10 jobs has ended 9 of them
+2026-12-04 11:50:23 starting the queue: the last of the 10 jobs of the other queue's call (pid 19716) has ended

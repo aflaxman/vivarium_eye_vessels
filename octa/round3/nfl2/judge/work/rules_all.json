@@ -1,0 +1,4719 @@
+{
+ "same_tissue": {
+  "comparisons": 140,
+  "pieces_held_against_each_other": 31569466,
+  "not_the_same": [
+   {
+    "file": "6003_hs3_in_disc45_saved.json",
+    "way": "a_in_b",
+    "region": "saved",
+    "without": 0,
+    "another_lumen": 2,
+    "another_label": 0,
+    "by_bed": {
+     "deep": {
+      "another_lumen": 2
+     }
+    }
+   },
+   {
+    "file": "6003_hs3_in_disc45_saved.json",
+    "way": "b_in_a",
+    "region": "saved",
+    "without": 0,
+    "another_lumen": 2,
+    "another_label": 0,
+    "by_bed": {
+     "deep": {
+      "another_lumen": 2
+     }
+    }
+   }
+  ],
+  "by_kind": {
+   "3 mm at the fovea in the 6 mm field (concentric)": {
+    "comparisons": 24,
+    "pieces": 5526408,
+    "not_the_same": 0,
+    "eyes": [
+     6001,
+     6002,
+     6003,
+     6004,
+     6005,
+     6006,
+     6007,
+     6008,
+     6101,
+     6102,
+     6701,
+     6702
+    ]
+   },
+   "3 mm at the fovea in the 4 mm field about (0.5, 0) (shifted)": {
+    "comparisons": 28,
+    "pieces": 6435264,
+    "not_the_same": 0,
+    "eyes": [
+     6001,
+     6002,
+     6003,
+     6004,
+     6005,
+     6006,
+     6007,
+     6008,
+     6103,
+     6104,
+     6801,
+     6802,
+     6803,
+     6804
+    ]
+   },
+   "the dense nasal 3 mm field about (1.45, 0.45) in the 6 mm field": {
+    "comparisons": 12,
+    "pieces": 3007270,
+    "not_the_same": 0,
+    "eyes": [
+     6001,
+     6003,
+     6005,
+     6007,
+     6101,
+     6701
+    ]
+   },
+   "a 3 mm field whose edge cuts the head (edge 0.2 mm inside the centre) in the 6 mm field beside the head": {
+    "comparisons": 12,
+    "pieces": 2965608,
+    "not_the_same": 0,
+    "eyes": [
+     6002,
+     6004,
+     6801,
+     6802,
+     6803,
+     6804
+    ]
+   },
+   "a 3 mm field whose lower edge cuts the head in the 6 mm field beside the head": {
+    "comparisons": 12,
+    "pieces": 2462272,
+    "not_the_same": 0,
+    "eyes": [
+     6002,
+     6004,
+     6801,
+     6802,
+     6803,
+     6804
+    ]
+   },
+   "the same in a 6 mm field beside the head": {
+    "comparisons": 12,
+    "pieces": 2506528,
+    "not_the_same": 0,
+    "eyes": [
+     6002,
+     6004,
+     6801,
+     6802,
+     6803,
+     6804
+    ]
+   },
+   "a 3 mm field moved on the nerve head in the disc field": {
+    "comparisons": 14,
+    "pieces": 2971578,
+    "not_the_same": 1,
+    "eyes": [
+     6002,
+     6003,
+     6004,
+     6801,
+     6802,
+     6803,
+     6804
+    ]
+   },
+   "a 3 mm field about (0.137, -0.291) in a larger field (odd)": {
+    "comparisons": 24,
+    "pieces": 5460686,
+    "not_the_same": 0,
+    "eyes": [
+     6002,
+     6004,
+     6006,
+     6008,
+     6102,
+     6103,
+     6104,
+     6702,
+     6801,
+     6802,
+     6803,
+     6804
+    ]
+   },
+   "two 3 mm fields at the temporal edge": {
+    "comparisons": 2,
+    "pieces": 233852,
+    "not_the_same": 0,
+    "eyes": [
+     6802
+    ]
+   }
+  },
+  "eyes": [
+   6001,
+   6002,
+   6003,
+   6004,
+   6005,
+   6006,
+   6007,
+   6008,
+   6101,
+   6102,
+   6103,
+   6104,
+   6701,
+   6702,
+   6801,
+   6802,
+   6803,
+   6804
+  ]
+ },
+ "reach": {
+  "6002_fovea3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14791,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8041,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 477.36083160099184,
+    "pieces in either": 128825,
+    "in NOW and not in REF": 1164,
+    "in REF and not in NOW": 1155,
+    "another lumen": 524,
+    "another kind, bed or role": 11
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 278.5793725467545,
+    "pieces in either": 5417,
+    "in NOW and not in REF": 108,
+    "in REF and not in NOW": 101,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 67.2535966724479,
+    "pieces in either": 38563,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 23,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 112.30149606386463,
+    "pieces in either": 40015,
+    "in NOW and not in REF": 7,
+    "in REF and not in NOW": 2,
+    "another lumen": 15,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 477.36083160099184,
+    "pieces in either": 34967,
+    "in NOW and not in REF": 1049,
+    "in REF and not in NOW": 1052,
+    "another lumen": 486,
+    "another kind, bed or role": 11
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9863,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 150502,
+     "without": 1164,
+     "another_lumen": 524
+    },
+    "b_in_a": {
+     "pieces": 150493,
+     "without": 1155,
+     "another_lumen": 524
+    }
+   }
+  },
+  "6002_fovea3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14791,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8041,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 262.52341722015694,
+    "pieces in either": 127929,
+    "in NOW and not in REF": 268,
+    "in REF and not in NOW": 278,
+    "another lumen": 148,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 165.24749706237517,
+    "pieces in either": 5330,
+    "in NOW and not in REF": 21,
+    "in REF and not in NOW": 24,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 240.59329050086296,
+    "pieces in either": 38563,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 8,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 40008,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 262.52341722015694,
+    "pieces in either": 34165,
+    "in NOW and not in REF": 247,
+    "in REF and not in NOW": 254,
+    "another lumen": 140,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9863,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 150483,
+     "without": 268,
+     "another_lumen": 148
+    },
+    "b_in_a": {
+     "pieces": 150493,
+     "without": 278,
+     "another_lumen": 148
+    }
+   }
+  },
+  "6002_fovea3_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14791,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8041,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 127661,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5309,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 38563,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 40008,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33918,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9863,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 150493,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 150493,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6002_fovea3_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14791,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8041,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 127661,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5309,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 38563,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 40008,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33918,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9863,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 150493,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 150493,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6002_fovea3_halo1.5": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14791,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8041,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 127661,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5309,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 38563,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 40008,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33918,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9863,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 150493,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 150493,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6003_disc45_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 117.29952885436035,
+    "pieces in either": 72223,
+    "in NOW and not in REF": 3,
+    "in REF and not in NOW": 16,
+    "another lumen": 44,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 121.19401373590932,
+    "pieces in either": 26134,
+    "in NOW and not in REF": 51,
+    "in REF and not in NOW": 45,
+    "another lumen": 6,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 570.2961961865678,
+    "pieces in either": 194971,
+    "in NOW and not in REF": 3028,
+    "in REF and not in NOW": 2960,
+    "another lumen": 811,
+    "another kind, bed or role": 3
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 438.8045926544812,
+    "pieces in either": 15137,
+    "in NOW and not in REF": 170,
+    "in REF and not in NOW": 209,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 240.4458250549677,
+    "pieces in either": 47483,
+    "in NOW and not in REF": 105,
+    "in REF and not in NOW": 161,
+    "another lumen": 87,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 174.92725232238905,
+    "pieces in either": 51916,
+    "in NOW and not in REF": 273,
+    "in REF and not in NOW": 270,
+    "another lumen": 22,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 570.2961961865678,
+    "pieces in either": 63565,
+    "in NOW and not in REF": 2480,
+    "in REF and not in NOW": 2320,
+    "another lumen": 702,
+    "another kind, bed or role": 3
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 290307,
+     "without": 3079,
+     "another_lumen": 864
+    },
+    "b_in_a": {
+     "pieces": 290246,
+     "without": 3018,
+     "another_lumen": 864
+    }
+   }
+  },
+  "6003_disc45_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 72220,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 26083,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 570.2961961865678,
+    "pieces in either": 192446,
+    "in NOW and not in REF": 503,
+    "in REF and not in NOW": 451,
+    "another lumen": 341,
+    "another kind, bed or role": 3
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 133.79411921794036,
+    "pieces in either": 15006,
+    "in NOW and not in REF": 39,
+    "in REF and not in NOW": 35,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 33.74005007622638,
+    "pieces in either": 47378,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 1,
+    "another lumen": 5,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 106.70645238254428,
+    "pieces in either": 51672,
+    "in NOW and not in REF": 29,
+    "in REF and not in NOW": 23,
+    "another lumen": 2,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 570.2961961865678,
+    "pieces in either": 61520,
+    "in NOW and not in REF": 435,
+    "in REF and not in NOW": 392,
+    "another lumen": 334,
+    "another kind, bed or role": 3
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 290298,
+     "without": 502,
+     "another_lumen": 342
+    },
+    "b_in_a": {
+     "pieces": 290246,
+     "without": 450,
+     "another_lumen": 342
+    }
+   }
+  },
+  "6003_disc45_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 72220,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 26083,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 570.2961961865678,
+    "pieces in either": 192055,
+    "in NOW and not in REF": 112,
+    "in REF and not in NOW": 130,
+    "another lumen": 55,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 30.9430826546504,
+    "pieces in either": 14970,
+    "in NOW and not in REF": 3,
+    "in REF and not in NOW": 13,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 47378,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 51643,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 570.2961961865678,
+    "pieces in either": 61194,
+    "in NOW and not in REF": 109,
+    "in REF and not in NOW": 117,
+    "another lumen": 55,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 290228,
+     "without": 112,
+     "another_lumen": 55
+    },
+    "b_in_a": {
+     "pieces": 290246,
+     "without": 130,
+     "another_lumen": 55
+    }
+   }
+  },
+  "6003_disc45_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 72220,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 26083,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 191943,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14967,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 47378,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 51643,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 61085,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 290246,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 290246,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6003_disc45_halo1.5": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 72220,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 26083,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 191943,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14967,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 47378,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 51643,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 61085,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 290246,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 290246,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6003_fovea3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 73.12991548318459,
+    "pieces in either": 13464,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 6,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 120.75621824862148,
+    "pieces in either": 7133,
+    "in NOW and not in REF": 10,
+    "in REF and not in NOW": 10,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 523.423845278689,
+    "pieces in either": 126522,
+    "in NOW and not in REF": 649,
+    "in REF and not in NOW": 596,
+    "another lumen": 293,
+    "another kind, bed or role": 12
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 367.88415489954104,
+    "pieces in either": 5533,
+    "in NOW and not in REF": 46,
+    "in REF and not in NOW": 30,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 160.74730551979476,
+    "pieces in either": 36492,
+    "in NOW and not in REF": 38,
+    "in REF and not in NOW": 28,
+    "another lumen": 40,
+    "another kind, bed or role": 6
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 128.68511998820108,
+    "pieces in either": 38876,
+    "in NOW and not in REF": 40,
+    "in REF and not in NOW": 31,
+    "another lumen": 10,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 523.423845278689,
+    "pieces in either": 35365,
+    "in NOW and not in REF": 525,
+    "in REF and not in NOW": 507,
+    "another lumen": 243,
+    "another kind, bed or role": 6
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10256,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 146513,
+     "without": 659,
+     "another_lumen": 299
+    },
+    "b_in_a": {
+     "pieces": 146460,
+     "without": 606,
+     "another_lumen": 299
+    }
+   }
+  },
+  "6003_fovea3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 13464,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 7123,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 155.3865340996916,
+    "pieces in either": 125958,
+    "in NOW and not in REF": 85,
+    "in REF and not in NOW": 54,
+    "another lumen": 36,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 3.535641694262903,
+    "pieces in either": 5489,
+    "in NOW and not in REF": 2,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36454,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 38836,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 155.3865340996916,
+    "pieces in either": 34923,
+    "in NOW and not in REF": 83,
+    "in REF and not in NOW": 54,
+    "another lumen": 36,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10256,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 146491,
+     "without": 85,
+     "another_lumen": 36
+    },
+    "b_in_a": {
+     "pieces": 146460,
+     "without": 54,
+     "another_lumen": 36
+    }
+   }
+  },
+  "6003_patch3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 169.22592833894078,
+    "pieces in either": 28917,
+    "in NOW and not in REF": 16,
+    "in REF and not in NOW": 21,
+    "another lumen": 40,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 79.68460694857527,
+    "pieces in either": 11925,
+    "in NOW and not in REF": 8,
+    "in REF and not in NOW": 20,
+    "another lumen": 1,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 427.8935951312128,
+    "pieces in either": 119251,
+    "in NOW and not in REF": 1496,
+    "in REF and not in NOW": 1484,
+    "another lumen": 426,
+    "another kind, bed or role": 2
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 308.0447843624441,
+    "pieces in either": 4736,
+    "in NOW and not in REF": 36,
+    "in REF and not in NOW": 66,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 349.95757464510757,
+    "pieces in either": 33332,
+    "in NOW and not in REF": 6,
+    "in REF and not in NOW": 8,
+    "another lumen": 61,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 111.81982281932501,
+    "pieces in either": 35740,
+    "in NOW and not in REF": 11,
+    "in REF and not in NOW": 11,
+    "another lumen": 15,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 427.8935951312128,
+    "pieces in either": 36146,
+    "in NOW and not in REF": 1443,
+    "in REF and not in NOW": 1399,
+    "another lumen": 350,
+    "another kind, bed or role": 2
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9297,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 158568,
+     "without": 1519,
+     "another_lumen": 468
+    },
+    "b_in_a": {
+     "pieces": 158573,
+     "without": 1524,
+     "another_lumen": 468
+    }
+   }
+  },
+  "6003_patch3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 28901,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11917,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 289.5872981464745,
+    "pieces in either": 117826,
+    "in NOW and not in REF": 71,
+    "in REF and not in NOW": 113,
+    "another lumen": 67,
+    "another kind, bed or role": 1
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 19.61459554317402,
+    "pieces in either": 4701,
+    "in NOW and not in REF": 1,
+    "in REF and not in NOW": 6,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33326,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 111.81982281932501,
+    "pieces in either": 35729,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 5,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 289.5872981464745,
+    "pieces in either": 34773,
+    "in NOW and not in REF": 70,
+    "in REF and not in NOW": 107,
+    "another lumen": 62,
+    "another kind, bed or role": 1
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9297,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 158531,
+     "without": 71,
+     "another_lumen": 67
+    },
+    "b_in_a": {
+     "pieces": 158573,
+     "without": 113,
+     "another_lumen": 67
+    }
+   }
+  },
+  "6003_patch3_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 28901,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11917,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 105.22697894170108,
+    "pieces in either": 117780,
+    "in NOW and not in REF": 25,
+    "in REF and not in NOW": 25,
+    "another lumen": 25,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 4700,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33326,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 35729,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 105.22697894170108,
+    "pieces in either": 34728,
+    "in NOW and not in REF": 25,
+    "in REF and not in NOW": 25,
+    "another lumen": 25,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9297,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 158573,
+     "without": 25,
+     "another_lumen": 25
+    },
+    "b_in_a": {
+     "pieces": 158573,
+     "without": 25,
+     "another_lumen": 25
+    }
+   }
+  },
+  "6003_patch3_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 28901,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11917,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 117755,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 4700,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33326,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 35729,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34703,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9297,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 158573,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 158573,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6003_patch3_halo1.0": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 28901,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11917,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 117755,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 4700,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33326,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 35729,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34703,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9297,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 158573,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 158573,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6005_fovea3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 50.085168848431394,
+    "pieces in either": 12743,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 12,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 7782,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 289.7800160049955,
+    "pieces in either": 122838,
+    "in NOW and not in REF": 743,
+    "in REF and not in NOW": 697,
+    "another lumen": 327,
+    "another kind, bed or role": 3
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 226.69582908650065,
+    "pieces in either": 6160,
+    "in NOW and not in REF": 40,
+    "in REF and not in NOW": 45,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 123.39911973313811,
+    "pieces in either": 34331,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 43,
+    "another kind, bed or role": 3
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 148.3283039010832,
+    "pieces in either": 39261,
+    "in NOW and not in REF": 42,
+    "in REF and not in NOW": 27,
+    "another lumen": 34,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 289.7800160049955,
+    "pieces in either": 32181,
+    "in NOW and not in REF": 661,
+    "in REF and not in NOW": 625,
+    "another lumen": 250,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10905,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 142666,
+     "without": 743,
+     "another_lumen": 339
+    },
+    "b_in_a": {
+     "pieces": 142620,
+     "without": 697,
+     "another_lumen": 339
+    }
+   }
+  },
+  "6005_fovea3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 12743,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 7782,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 274.26286865088946,
+    "pieces in either": 122197,
+    "in NOW and not in REF": 102,
+    "in REF and not in NOW": 107,
+    "another lumen": 64,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 67.62778941162462,
+    "pieces in either": 6125,
+    "in NOW and not in REF": 5,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 1.8720538125918118,
+    "pieces in either": 34331,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 1,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39219,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 274.26286865088946,
+    "pieces in either": 31617,
+    "in NOW and not in REF": 97,
+    "in REF and not in NOW": 107,
+    "another lumen": 63,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10905,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 142615,
+     "without": 102,
+     "another_lumen": 64
+    },
+    "b_in_a": {
+     "pieces": 142620,
+     "without": 107,
+     "another_lumen": 64
+    }
+   }
+  },
+  "6005_fovea3_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 12743,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 7782,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 52.39296244742708,
+    "pieces in either": 122095,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 9,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 6120,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34331,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39219,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 52.39296244742708,
+    "pieces in either": 31520,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 9,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10905,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 142620,
+     "without": 0,
+     "another_lumen": 9
+    },
+    "b_in_a": {
+     "pieces": 142620,
+     "without": 0,
+     "another_lumen": 9
+    }
+   }
+  },
+  "6005_fovea3_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 12743,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 7782,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 122095,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 6120,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34331,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39219,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 31520,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10905,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 142620,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 142620,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6005_fovea3_halo1.5": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 12743,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 7782,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 122095,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 6120,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34331,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39219,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 31520,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10905,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 142620,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 142620,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6005_nasal3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 98.84834325301827,
+    "pieces in either": 24206,
+    "in NOW and not in REF": 60,
+    "in REF and not in NOW": 15,
+    "another lumen": 22,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 61.78804488767664,
+    "pieces in either": 11482,
+    "in NOW and not in REF": 7,
+    "in REF and not in NOW": 14,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 446.92385396161313,
+    "pieces in either": 118238,
+    "in NOW and not in REF": 1292,
+    "in REF and not in NOW": 1374,
+    "another lumen": 559,
+    "another kind, bed or role": 15
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 254.06722223393552,
+    "pieces in either": 5492,
+    "in NOW and not in REF": 71,
+    "in REF and not in NOW": 136,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 131.6365959061515,
+    "pieces in either": 34330,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 2,
+    "another lumen": 19,
+    "another kind, bed or role": 4
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 159.10339476473945,
+    "pieces in either": 37186,
+    "in NOW and not in REF": 11,
+    "in REF and not in NOW": 11,
+    "another lumen": 15,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 446.92385396161313,
+    "pieces in either": 31909,
+    "in NOW and not in REF": 1210,
+    "in REF and not in NOW": 1225,
+    "another lumen": 525,
+    "another kind, bed or role": 11
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9321,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 152523,
+     "without": 1359,
+     "another_lumen": 581
+    },
+    "b_in_a": {
+     "pieces": 152567,
+     "without": 1403,
+     "another_lumen": 581
+    }
+   }
+  },
+  "6005_nasal3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 24146,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11475,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 376.4362907092777,
+    "pieces in either": 117196,
+    "in NOW and not in REF": 250,
+    "in REF and not in NOW": 361,
+    "another lumen": 116,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 137.61233202325764,
+    "pieces in either": 5430,
+    "in NOW and not in REF": 9,
+    "in REF and not in NOW": 51,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34330,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 37175,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 376.4362907092777,
+    "pieces in either": 30940,
+    "in NOW and not in REF": 241,
+    "in REF and not in NOW": 310,
+    "another lumen": 116,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9321,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 152456,
+     "without": 250,
+     "another_lumen": 116
+    },
+    "b_in_a": {
+     "pieces": 152567,
+     "without": 361,
+     "another_lumen": 116
+    }
+   }
+  },
+  "6005_nasal3_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 24146,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11475,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 116946,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5421,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34330,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 37175,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 30699,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9321,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 152567,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 152567,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6005_nasal3_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 24146,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 11475,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 116946,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5421,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 34330,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 37175,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 30699,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9321,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 152567,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 152567,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6801_fovea3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 178.44600861826754,
+    "pieces in either": 14147,
+    "in NOW and not in REF": 98,
+    "in REF and not in NOW": 0,
+    "another lumen": 8,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 160.39462318520802,
+    "pieces in either": 8564,
+    "in NOW and not in REF": 54,
+    "in REF and not in NOW": 0,
+    "another lumen": 11,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 415.41702851664076,
+    "pieces in either": 130791,
+    "in NOW and not in REF": 1884,
+    "in REF and not in NOW": 1837,
+    "another lumen": 431,
+    "another kind, bed or role": 6
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 336.33292305482576,
+    "pieces in either": 5946,
+    "in NOW and not in REF": 96,
+    "in REF and not in NOW": 132,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 206.91360566861673,
+    "pieces in either": 41522,
+    "in NOW and not in REF": 53,
+    "in REF and not in NOW": 4,
+    "another lumen": 12,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 96.59709418412632,
+    "pieces in either": 39300,
+    "in NOW and not in REF": 4,
+    "in REF and not in NOW": 4,
+    "another lumen": 2,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 415.41702851664076,
+    "pieces in either": 34889,
+    "in NOW and not in REF": 1731,
+    "in REF and not in NOW": 1697,
+    "another lumen": 417,
+    "another kind, bed or role": 6
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9134,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 151665,
+     "without": 2036,
+     "another_lumen": 450
+    },
+    "b_in_a": {
+     "pieces": 151466,
+     "without": 1837,
+     "another_lumen": 450
+    }
+   }
+  },
+  "6801_fovea3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14049,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8510,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 414.4978988428987,
+    "pieces in either": 129279,
+    "in NOW and not in REF": 372,
+    "in REF and not in NOW": 368,
+    "another lumen": 162,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 208.4582172779872,
+    "pieces in either": 5859,
+    "in NOW and not in REF": 9,
+    "in REF and not in NOW": 11,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 41469,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39296,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 414.4978988428987,
+    "pieces in either": 33521,
+    "in NOW and not in REF": 363,
+    "in REF and not in NOW": 357,
+    "another lumen": 162,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9134,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 151470,
+     "without": 372,
+     "another_lumen": 162
+    },
+    "b_in_a": {
+     "pieces": 151466,
+     "without": 368,
+     "another_lumen": 162
+    }
+   }
+  },
+  "6801_fovea3_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14049,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8510,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 44.72355254341309,
+    "pieces in either": 128909,
+    "in NOW and not in REF": 2,
+    "in REF and not in NOW": 1,
+    "another lumen": 7,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 41469,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39296,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 44.72355254341309,
+    "pieces in either": 33160,
+    "in NOW and not in REF": 2,
+    "in REF and not in NOW": 1,
+    "another lumen": 7,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9134,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 151467,
+     "without": 2,
+     "another_lumen": 7
+    },
+    "b_in_a": {
+     "pieces": 151466,
+     "without": 1,
+     "another_lumen": 7
+    }
+   }
+  },
+  "6801_fovea3_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14049,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8510,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 128907,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 41469,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39296,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33158,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9134,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 151466,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 151466,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6801_fovea3_halo1.5": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 14049,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8510,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 128907,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 41469,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 39296,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 33158,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 9134,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 151466,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 151466,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6802_disc45_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 246.7039047270987,
+    "pieces in either": 51185,
+    "in NOW and not in REF": 8,
+    "in REF and not in NOW": 83,
+    "another lumen": 91,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 233.99268675699858,
+    "pieces in either": 19072,
+    "in NOW and not in REF": 109,
+    "in REF and not in NOW": 120,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 595.9518400929697,
+    "pieces in either": 173318,
+    "in NOW and not in REF": 3914,
+    "in REF and not in NOW": 4128,
+    "another lumen": 1085,
+    "another kind, bed or role": 16
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 520.4087574011958,
+    "pieces in either": 14279,
+    "in NOW and not in REF": 310,
+    "in REF and not in NOW": 376,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 287.21587428213,
+    "pieces in either": 37097,
+    "in NOW and not in REF": 227,
+    "in REF and not in NOW": 294,
+    "another lumen": 144,
+    "another kind, bed or role": 14
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 512.9127260731208,
+    "pieces in either": 47084,
+    "in NOW and not in REF": 588,
+    "in REF and not in NOW": 532,
+    "another lumen": 102,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 595.9518400929697,
+    "pieces in either": 58141,
+    "in NOW and not in REF": 2789,
+    "in REF and not in NOW": 2926,
+    "another lumen": 839,
+    "another kind, bed or role": 2
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16717,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 239244,
+     "without": 4029,
+     "another_lumen": 1176
+    },
+    "b_in_a": {
+     "pieces": 239544,
+     "without": 4329,
+     "another_lumen": 1176
+    }
+   }
+  },
+  "6802_disc45_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 177.5724893522157,
+    "pieces in either": 51177,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 18,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 184.6772754435815,
+    "pieces in either": 18963,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 13,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 345.9023864321753,
+    "pieces in either": 169851,
+    "in NOW and not in REF": 447,
+    "in REF and not in NOW": 441,
+    "another lumen": 189,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 151.1802183440567,
+    "pieces in either": 13994,
+    "in NOW and not in REF": 25,
+    "in REF and not in NOW": 20,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 46496,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 345.9023864321753,
+    "pieces in either": 55774,
+    "in NOW and not in REF": 422,
+    "in REF and not in NOW": 421,
+    "another lumen": 189,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16717,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 239519,
+     "without": 447,
+     "another_lumen": 189
+    },
+    "b_in_a": {
+     "pieces": 239544,
+     "without": 472,
+     "another_lumen": 189
+    }
+   }
+  },
+  "6802_disc45_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 51177,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 18963,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 169404,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 13969,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 46496,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 55352,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16717,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 239544,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 239544,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6802_disc45_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 51177,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 18963,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 169404,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 13969,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 46496,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 55352,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16717,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 239544,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 239544,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6802_disc45_halo1.5": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 51177,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 18963,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 169404,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 13969,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36870,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 46496,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 55352,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 16717,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 239544,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 239544,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6804_nasal3_halo0.2": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 77.31877047720647,
+    "pieces in either": 20107,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 25,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10017,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 460.8033667997211,
+    "pieces in either": 116775,
+    "in NOW and not in REF": 1061,
+    "in REF and not in NOW": 1249,
+    "another lumen": 373,
+    "another kind, bed or role": 6
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 224.91578748832586,
+    "pieces in either": 5394,
+    "in NOW and not in REF": 83,
+    "in REF and not in NOW": 125,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 49.31348541112901,
+    "pieces in either": 35391,
+    "in NOW and not in REF": 1,
+    "in REF and not in NOW": 1,
+    "another lumen": 11,
+    "another kind, bed or role": 6
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 38.03555224723843,
+    "pieces in either": 36532,
+    "in NOW and not in REF": 8,
+    "in REF and not in NOW": 10,
+    "another lumen": 1,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 460.8033667997211,
+    "pieces in either": 30608,
+    "in NOW and not in REF": 969,
+    "in REF and not in NOW": 1113,
+    "another lumen": 361,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 145650,
+     "without": 1061,
+     "another_lumen": 398
+    },
+    "b_in_a": {
+     "pieces": 145838,
+     "without": 1249,
+     "another_lumen": 398
+    }
+   }
+  },
+  "6804_nasal3_halo0.4": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 20107,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10017,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 339.7829629216045,
+    "pieces in either": 116059,
+    "in NOW and not in REF": 345,
+    "in REF and not in NOW": 401,
+    "another lumen": 119,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 224.91578748832586,
+    "pieces in either": 5354,
+    "in NOW and not in REF": 43,
+    "in REF and not in NOW": 49,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 35390,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36524,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": 339.7829629216045,
+    "pieces in either": 29941,
+    "in NOW and not in REF": 302,
+    "in REF and not in NOW": 352,
+    "another lumen": 119,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 145782,
+     "without": 345,
+     "another_lumen": 119
+    },
+    "b_in_a": {
+     "pieces": 145838,
+     "without": 401,
+     "another_lumen": 119
+    }
+   }
+  },
+  "6804_nasal3_halo0.6": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 20107,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10017,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 115714,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5311,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 35390,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36524,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 29639,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 145838,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 145838,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  },
+  "6804_nasal3_halo0.8": {
+   "the_bed": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 20107,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 10017,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "other_beds": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 115714,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "between_beds_without_links": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 5311,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "superficial": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 35390,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "intermediate": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 36524,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "deep": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 29639,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "drawn": {
+    "farthest inside the edge of what both save, of a piece that differs (um)": null,
+    "pieces in either": 8850,
+    "in NOW and not in REF": 0,
+    "in REF and not in NOW": 0,
+    "another lumen": 0,
+    "another kind, bed or role": 0
+   },
+   "same_tissue_saved": {
+    "a_in_b": {
+     "pieces": 145838,
+     "without": 0,
+     "another_lumen": 0
+    },
+    "b_in_a": {
+     "pieces": 145838,
+     "without": 0,
+     "another_lumen": 0
+    }
+   }
+  }
+ },
+ "other_beds": {
+  "6002_disc45_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 16636,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 48606,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 50725,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 58083,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 16046,
+    "only in the first": 7861,
+    "mm only in the first": 32.145074807336755,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2295.3346220970234
+   },
+   "the bed": {
+    "pieces in either": 77415,
+    "only in the first": 77415,
+    "mm only in the first": 770.5172323671784,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2280.809855271325
+   },
+   "links": {
+    "pieces in either": 29559,
+    "only in the first": 29559,
+    "mm only in the first": 102.39038590752142,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1982.481307811696
+   },
+   "drawn and the three beds: pieces": 174050,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6002_fovea6_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 28666,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 112873,
+    "only in the first": 6,
+    "mm only in the first": 0.058840036459346254,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2390.063619640504
+   },
+   "intermediate": {
+    "pieces in either": 114050,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 110139,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 14791,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 67281,
+    "only in the first": 67281,
+    "mm only in the first": 668.9760061792026,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2775.505101589581
+   },
+   "links": {
+    "pieces in either": 27820,
+    "only in the first": 27820,
+    "mm only in the first": 111.09138240807877,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2779.681246692895
+   },
+   "drawn and the three beds: pieces": 365728,
+   "drawn and the three beds: not the same piece with the same lumen and label": 6
+  },
+  "6004_fovea3_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 10223,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 38438,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 38380,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 31628,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 5513,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 8847,
+    "only in the first": 8847,
+    "mm only in the first": 88.5062323734557,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1158.3921490705777
+   },
+   "links": {
+    "pieces in either": 4754,
+    "only in the first": 4754,
+    "mm only in the first": 17.344946640765546,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1172.856330699382
+   },
+   "drawn and the three beds: pieces": 118669,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6005_fovea6_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 31212,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 105479,
+    "only in the first": 15,
+    "mm only in the first": 0.15730561647292007,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 152.8371003893727
+   },
+   "intermediate": {
+    "pieces in either": 111265,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 99727,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 16988,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 59641,
+    "only in the first": 59641,
+    "mm only in the first": 592.9469488255902,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2868.247151436178
+   },
+   "links": {
+    "pieces in either": 26408,
+    "only in the first": 26408,
+    "mm only in the first": 103.0587913823322,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2876.519470082067
+   },
+   "drawn and the three beds: pieces": 347683,
+   "drawn and the three beds: not the same piece with the same lumen and label": 15
+  },
+  "6006_fovea3_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 10584,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 34025,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 36803,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 29963,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 6196,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 12568,
+    "only in the first": 12568,
+    "mm only in the first": 124.88960029849143,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1340.2132268169205
+   },
+   "links": {
+    "pieces in either": 7066,
+    "only in the first": 7066,
+    "mm only in the first": 28.970678915531675,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1380.2009149947778
+   },
+   "drawn and the three beds: pieces": 111375,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6102_fovea6_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 29403,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 108267,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 119192,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 103068,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 16623,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 48486,
+    "only in the first": 48486,
+    "mm only in the first": 482.81100925174303,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2876.4190668540946
+   },
+   "links": {
+    "pieces in either": 22498,
+    "only in the first": 22498,
+    "mm only in the first": 84.92842251260993,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2847.373429076613
+   },
+   "drawn and the three beds: pieces": 359930,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6104_fovea3_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 9469,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 36992,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 37551,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 32458,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 5546,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 6304,
+    "only in the first": 6304,
+    "mm only in the first": 63.249262048993565,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1119.2772092458067
+   },
+   "links": {
+    "pieces in either": 3750,
+    "only in the first": 3750,
+    "mm only in the first": 15.334207169968938,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1126.781089817885
+   },
+   "drawn and the three beds: pieces": 116470,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6701_fovea6_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 28820,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 113717,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 107727,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 105515,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 16958,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 45352,
+    "only in the first": 45352,
+    "mm only in the first": 450.74142652619975,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2729.2686951981827
+   },
+   "links": {
+    "pieces in either": 19885,
+    "only in the first": 19885,
+    "mm only in the first": 76.76760806867054,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2740.743637802148
+   },
+   "drawn and the three beds: pieces": 355779,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6801_fovea3_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 9134,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 41469,
+    "only in the first": 1,
+    "mm only in the first": 0.009187305938108424,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 182.2755790645081
+   },
+   "intermediate": {
+    "pieces in either": 39296,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 33158,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 5850,
+    "only in the first": 3,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 186.35334420691163
+   },
+   "the bed": {
+    "pieces in either": 14049,
+    "only in the first": 14049,
+    "mm only in the first": 139.76130357358807,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1297.224458162097
+   },
+   "links": {
+    "pieces in either": 8510,
+    "only in the first": 8510,
+    "mm only in the first": 28.289814573819484,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1301.791245165402
+   },
+   "drawn and the three beds: pieces": 123057,
+   "drawn and the three beds: not the same piece with the same lumen and label": 1
+  },
+  "6801_m4_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 14412,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 65317,
+    "only in the first": 1,
+    "mm only in the first": 0.009187305938108424,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 682.2755790645081
+   },
+   "intermediate": {
+    "pieces in either": 61264,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 53223,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 8719,
+    "only in the first": 3,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 686.3533442069116
+   },
+   "the bed": {
+    "pieces in either": 31968,
+    "only in the first": 31968,
+    "mm only in the first": 317.7527373191084,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2071.884928442389
+   },
+   "links": {
+    "pieces in either": 16689,
+    "only in the first": 16689,
+    "mm only in the first": 54.482358583231715,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2068.714962800834
+   },
+   "drawn and the three beds: pieces": 194216,
+   "drawn and the three beds: not the same piece with the same lumen and label": 1
+  },
+  "6802_disc45_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 16717,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 36870,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 46496,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 55352,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 13969,
+    "only in the first": 5134,
+    "mm only in the first": 26.325318678067408,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2270.6152926979476
+   },
+   "the bed": {
+    "pieces in either": 51177,
+    "only in the first": 51177,
+    "mm only in the first": 508.81509958398567,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2263.948731137031
+   },
+   "links": {
+    "pieces in either": 18963,
+    "only in the first": 18963,
+    "mm only in the first": 81.36691355469793,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1918.6785382866258
+   },
+   "drawn and the three beds: pieces": 155435,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6803_fovea3_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 9931,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 37345,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 38599,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 32948,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 5902,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 14760,
+    "only in the first": 14760,
+    "mm only in the first": 146.60283503804578,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1385.4648208112358
+   },
+   "links": {
+    "pieces in either": 7718,
+    "only in the first": 7718,
+    "mm only in the first": 28.405893857683083,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1392.3363356704592
+   },
+   "drawn and the three beds: pieces": 118823,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "6803_m4_now_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 14834,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 59097,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 58899,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 52548,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 8746,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 31960,
+    "only in the first": 31960,
+    "mm only in the first": 317.0478707973616,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2219.9463539699373
+   },
+   "links": {
+    "pieces in either": 15342,
+    "only in the first": 15342,
+    "mm only in the first": 54.89210454555878,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2224.9499159861575
+   },
+   "drawn and the three beds: pieces": 185378,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "probe_revive_off_6002_fovea6_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 28666,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 112867,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 114050,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 110139,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 14791,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 67267,
+    "only in the first": 67267,
+    "mm only in the first": 668.8271231158002,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2775.505101589581
+   },
+   "links": {
+    "pieces in either": 27821,
+    "only in the first": 27821,
+    "mm only in the first": 111.16302810978974,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2779.681246692895
+   },
+   "drawn and the three beds: pieces": 365722,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "probe_revive_off_6005_fovea6_vs_no_bed0": {
+   "drawn": {
+    "pieces in either": 31212,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 105464,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 111265,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 99727,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 16988,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 59621,
+    "only in the first": 59621,
+    "mm only in the first": 592.7605409994916,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2868.247151436178
+   },
+   "links": {
+    "pieces in either": 26387,
+    "only in the first": 26387,
+    "mm only in the first": 103.02857976966808,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 2876.519470082067
+   },
+   "drawn and the three beds: pieces": 347668,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "probe_text_6001_disc45": {
+   "drawn": {
+    "pieces in either": 16474,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 62381,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 53551,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 61280,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 14599,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 38,
+    "mm only in the second": 0.05581815527126183,
+    "another lumen": 41,
+    "another label": 0,
+    "farthest inside (um)": 2193.535794686293
+   },
+   "the bed": {
+    "pieces in either": 75903,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 67,
+    "mm only in the second": 0.6186405107964859,
+    "another lumen": 120,
+    "another label": 0,
+    "farthest inside (um)": 2189.447902648949
+   },
+   "links": {
+    "pieces in either": 28692,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "drawn and the three beds: pieces": 193686,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "probe_text_6001_fovea3": {
+   "drawn": {
+    "pieces in either": 10966,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 45839,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 40615,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 34934,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 5455,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 16411,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "links": {
+    "pieces in either": 9462,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "drawn and the three beds: pieces": 132354,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "probe_text_6002_disc45": {
+   "drawn": {
+    "pieces in either": 16636,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 48606,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 50725,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 58083,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 16046,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 29,
+    "mm only in the second": 0.12076941295028149,
+    "another lumen": 60,
+    "another label": 0,
+    "farthest inside (um)": 2283.6787443450175
+   },
+   "the bed": {
+    "pieces in either": 77430,
+    "only in the first": 15,
+    "mm only in the first": 0.15725090078427975,
+    "only in the second": 139,
+    "mm only in the second": 1.3018700435430615,
+    "another lumen": 147,
+    "another label": 0,
+    "farthest inside (um)": 2277.950281791878
+   },
+   "links": {
+    "pieces in either": 29559,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 6,
+    "mm only in the second": 0.024015739957511315,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": 1822.9637601831591
+   },
+   "drawn and the three beds: pieces": 174050,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  },
+  "probe_text_6002_fovea3": {
+   "drawn": {
+    "pieces in either": 9863,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "superficial": {
+    "pieces in either": 38563,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "intermediate": {
+    "pieces in either": 40008,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "deep": {
+    "pieces in either": 33918,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "between beds without the links (the ties of the bed among them)": {
+    "pieces in either": 5309,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "the bed": {
+    "pieces in either": 14791,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "links": {
+    "pieces in either": 8041,
+    "only in the first": 0,
+    "mm only in the first": 0.0,
+    "only in the second": 0,
+    "mm only in the second": 0.0,
+    "another lumen": 0,
+    "another label": 0,
+    "farthest inside (um)": null
+   },
+   "drawn and the three beds: pieces": 122352,
+   "drawn and the three beds: not the same piece with the same lumen and label": 0
+  }
+ }
+}

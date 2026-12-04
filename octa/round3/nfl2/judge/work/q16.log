@@ -1,0 +1,17 @@
+6101 ring A 5.16 B 5.16 window 17.94 thickness ring 22.7 um dT 2.8e-14 dL 1.8e-14
+6102 ring A 3.76 B 3.76 window 16.71 thickness ring 20.4 um dT 2.1e-14 dL 1.7e-14
+6103 ring A 3.99 B 3.99 window 18.19 thickness ring 20.7 um dT 2.1e-14 dL 1.6e-14
+6104 ring A 1.37 B 1.37 window 14.11 thickness ring 16.2 um dT 2.1e-14 dL 1.6e-14
+6701 ring A 2.22 B 2.22 window 15.76 thickness ring 16.9 um dT 1.4e-14 dL 1.8e-14
+6702 ring A 2.66 B 2.66 window 16.76 thickness ring 19.2 um dT 1.4e-14 dL 1.4e-14
+6801 ring A 5.08 B 5.08 window 21.78 thickness ring 21.4 um dT 2.8e-14 dL 1.6e-14
+6802 ring A 2.65 B 2.65 window 14.93 thickness ring 18.8 um dT 2.1e-14 dL 1.6e-14
+6803 ring A 6.71 B 6.71 window 21.26 thickness ring 24.8 um dT 2.8e-14 dL 1.6e-14
+6804 ring A 3.66 B 3.66 window 18.46 thickness ring 20.3 um dT 2.8e-14 dL 1.6e-14
+07:54:56 exit 0 expect_judging.json load 2.88
+07:55:09 step2a 6001_fovea3 exit 0 load 2.77 "seconds_make": 12.28, "seconds_process": 12.83 "peak_memory_mb": 483.4
+07:55:23 step2a 6005_fovea3 exit 0 load 2.96 "seconds_make": 12.28, "seconds_process": 12.93 "peak_memory_mb": 458.8
+07:55:41 step2a 6002_disc45 exit 0 load 3.53 "seconds_make": 17.86, "seconds_process": 18.37 "peak_memory_mb": 617.0
+6002_disc45 {'on the head, 0.55 to 1.0 disc radii': (17.8, 35.1), '0 to 0.25 mm beyond the margin': (35.1, 35.1), '0.25 to 0.75 mm beyond': (34.3, 34.7), '0.75 to 1.25 mm beyond': (33.2, 33.4)} spacing [31.6, 33.6, 35.2, 37.0] removal share on head 0.48066332470851386 bare tips head/saved [30, 114]
+07:55:43 exit 0 step2a_6002_disc45.json load 3.53
+07:55:43 Q16 done

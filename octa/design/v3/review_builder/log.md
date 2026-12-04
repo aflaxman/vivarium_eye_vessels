@@ -105,6 +105,40 @@ Times are UTC, read from the clock (`date -u`).
   700ee0730affff89d3b136c343b90dda), so the review is of the text before the note of 22:04
   was worked in; the finding D4 says what that note asks of the interface of section 4.
   The worktree of the base is as it was (commit 6acab4b, `git status --short` empty);
-  nothing was written outside `review_builder`; `review_builder/cache` holds one link.
-  Disk: 11 GB free. The result is handed back as the structured answer; the report is
+  nothing was written outside `review_builder`. Disk: 11 GB free.
+- 23:00 (clock read 23:00:59) One proposal of the report was held against the code before
+  it was handed on: "step 9h is not run in the superficial bed" (finding E1). The doubt:
+  the chain of the ring has more pieces in the files than the rule lays nodes (240 against
+  211 in eye 6001), and if growth had put pieces of its own into the chain, only 9h could
+  have given them the role, and the proposal would break the chain in the reference eyes.
+  - `r14_ring_extra_nodes.py`: the extra nodes lie between two laid nodes and have two
+    pieces in the whole network: they are the middles that the courses make of pieces
+    longer than 12.5 um. Two short pieces (1.98 um in eye 6002, 1.38 um in eye 6003) are
+    parts of a laid piece that a crossing cut.
+  - `r15_ring_relabel.py`: the prototype run on the field of 3 mm of eyes 6001, 6002, 6003
+    and 6006 (one process each, one after the other, 22:57 to 23:00, about 15 s and under
+    700 MB each) with a copy of `bedgrow.py` that records what 9h marks. In the three
+    reference eyes 9h marks 211 / 261 / 234 pieces in the superficial bed, all fixed
+    capillaries of the chain, and gives no grown piece the role. In eye 6006 it marks 196,
+    of which 27 are grown capillaries (28 in the file: one is cut by its course). The copy
+    stood in `review_builder/checks/tmp_proto` and is deleted; the two lines that were
+    added to it are in the head of the check. Nothing in the prototype's folder or its
+    cache was written (no file there is newer than this review's first file).
+  So the proposal stands, and the report says on what. One sentence of finding E2 was
+  made exact with what the same look showed: a node that a crossing made on a fixed vessel
+  is a grown node, and in eye 6003 a capillary between beds stands on such a node of the
+  ring.
+  - `r16_smooth_lines.py 0 100` (23:03): the test that the report proposes in the place of
+    test 5 holds on the base: the smooth lines `zone_radius(theta, 0 / 2 / 32)` are nested
+    in 720 directions of the eyes of the seeds 0 to 99 (by at least 4.5 um and 67 um), and
+    none is NaN.
+  - 23:05 (clock read 23:05:15) One guess of the first pass had no entry in the report
+    (C3: the places at which the vessel on top and the numbers of a course are drawn). Read
+    in the code (`field.py`, line 151; `assemble.py`, `courses`) and entered with its text.
+    The wave table, the lines of the work packages C, D, H1, H2, K, I, J and the tests 21,
+    22, 28 to 35, 42 to 44, 47, 50, 54, 63 to 65 read once more against what the report
+    says of them: it stands.
+  Looked for notes of the coordinator once more at 23:00 and 23:05: none new. The specification is
+  unchanged (same md5). `review_builder/cache` holds four links (eyes 6001, 6002, 6003,
+  6006) and no data. The result is handed back as the structured answer; the report is
   `review_builder/review.md`.

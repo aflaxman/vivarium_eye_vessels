@@ -1,0 +1,59 @@
+07:43:00 nfl2 6803_m4 exit 0 load 3.88 "seconds_make": 17.54, "seconds_process": 18.19 "peak_memory_mb": 560.6
+nfl 6803_m4 A not solved 0.0 | ring, three beds: red cells median 0.701834036543967 mean 1.2645393616503964 SD/mean 1.9077107432411178 below a tenth 0.13648262566551755 flow pL/s 25.210898779174823 | root p 74.63503344086935 max 888.0878872294915
+nfl 6803_m4 B not solved 0.0 | ring, three beds: red cells median 0.6020454045244175 mean 1.0116849914345947 SD/mean 1.2134365416716955 below a tenth 0.1223147288439244 flow pL/s 22.04442967866015 | root p 51.94070522032204 max 643.3127206895857
+nfl 6803_m4 C not solved 0.0 | ring, three beds: red cells median 0.7736886785418241 mean 1.5565203116326762 SD/mean 1.3973862678790723 below a tenth 0.14240276702337343 flow pL/s 27.004764206501047 | root p 100.42203843501329 max 263.1302850095467
+2.4 s
+07:43:04 exit 0 nfl2_6803_m4.json load 3.89
+6803_m4 | revived pieces 601 mm 5.952 {'superficial': 5.952414985409982} | groups 9 | widest extent mm 0.758 | [(558, 5.547, 0.758, [1.18, 1.86], [1.83, 2.16]), (9, 0.096, 0.056, [-0.37, -0.34], [2.35, 2.4]), (7, 0.078, 0.075, [2.85, 2.9], [0.12, 0.18]), (8, 0.073, 0.055, [-0.47, -0.43], [2.37, 2.4]), (7, 0.052, 0.049, [-1.18, -1.16], [-2.4, -2.36])]
+07:43:09 exit 0 6803_m4.json load 3.82
+{"probe": "no_bed0", "seed": 6803, "side": 4.0, "centre": [0.5, 0.0], "halo": null, "seconds_make": 13.07, "peak_memory_mb": 443.2, "pythonhashseed": "0", "segments": 194124, "md5": {"_nodes.parquet": "8d3917ca9759740db5759bc1b7eeddb0", "_segments.parquet": "3ac3f449391185f9b5cf8ef40bc967fc", "_layers.npz": "40522606e2adf6b6aa454e8fe8d5e68a"}}
+07:43:23 exit 0 6803_m4.build.json load 3.69
+probe_no_bed0_6803_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 34 mm 2.774 by bed {'superficial': 2.774} | one-sided parts 1 | nfl lumens through {} | 0.7 s
+07:43:24 exit 0 probe_no_bed0_6803_m4.json load 3.63
+probe_no_bed0_6803_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 77 mm 5.878 by bed {'superficial': 5.878} | examples [[1.8141, 2.0146, 1, 394.2], [1.2527, 1.8984, 1, 310.2], [1.3124, 1.8917, 1, 209.8]] | one-sided parts 1
+probe_no_bed0_6803_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 77 mm 5.878 by bed {'superficial': 5.878} | examples [[1.8141, 2.0146, 1, 394.2], [1.2527, 1.8984, 1, 310.2], [1.3124, 1.8917, 1, 209.8]] | one-sided parts 1
+07:43:26 exit 0 probe_no_bed0_6803_m4.json load 3.63
+probe_no_bed0_6803_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 264 pcs 2.8165 mm {'superficial': 2.8165} | saved-rim 558 pcs 5.8779 mm {'superficial': 5.8779} | strict field 264 pcs 2.8165 mm | no drawn node inside the way: field 1096 pcs {'superficial': 11.6209} | 4.5 s
+07:43:32 exit 0 probe_no_bed0_6803_m4.json load 3.58
+6803_m4 against 6803_m4
+   the other beds (everything but the nerve fibre bed and the links) | 194124 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 23629 | farthest inside um None
+   drawn vessels (role 0) | 14834 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14834 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 59097 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 49 | farthest inside um None
+     of it the terminal ring (role 4) | 250 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 58899 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 52548 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 8746 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8746 | farthest inside um None
+   nerve fibre bed (bed label 0, not drawn) | 31960 | NOW only 31960 (317.05 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2220
+   links | 15342 | NOW only 15342 (54.89 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2225
+07:43:33 exit 0 6803_m4_now_vs_no_bed0.json load 3.58
+07:43:33 Q17 eye 6803 done
+07:43:52 nfl2 6801_m4 exit 0 load 3.71 "seconds_make": 17.57, "seconds_process": 18.09 "peak_memory_mb": 580.8
+nfl 6801_m4 A not solved 0.0 | ring, three beds: red cells median 0.7860596382954584 mean 1.3789054521036839 SD/mean 1.4476228918123217 below a tenth 0.12200639511415226 flow pL/s 21.1688503114692 | root p 94.50440403294503 max 815.0678682245424
+nfl 6801_m4 B not solved 0.0 | ring, three beds: red cells median 0.7595920858193781 mean 1.2680814729516687 SD/mean 1.2016912260269388 below a tenth 0.11429430107534233 flow pL/s 20.415750555487893 | root p 64.1114188690218 max 240.07483839526915
+nfl 6801_m4 C not solved 0.0 | ring, three beds: red cells median 0.693385860997553 mean 1.3112610066761627 SD/mean 1.3488221308605794 below a tenth 0.12777521461113264 flow pL/s 22.74965127909327 | root p 105.03536449542085 max 255.4685831488131
+2.2 s
+07:43:55 exit 0 nfl2_6801_m4.json load 3.89
+6801_m4 | revived pieces 487 mm 4.908 {'superficial': 4.908450201970243, 'between beds': 0.0} | groups 11 | widest extent mm 0.691 | [(442, 4.46, 0.691, [0.22, 0.68], [-2.33, -1.82]), (13, 0.136, 0.122, [2.47, 2.49], [-2.4, -2.28]), (6, 0.072, 0.07, [2.82, 2.85], [2.34, 2.4]), (6, 0.066, 0.063, [-1.44, -1.39], [2.36, 2.4]), (5, 0.06, 0.058, [-0.28, -0.25], [2.35, 2.4])]
+07:44:01 exit 0 6801_m4.json load 4.06
+{"probe": "no_bed0", "seed": 6801, "side": 4.0, "centre": [0.5, 0.0], "halo": null, "seconds_make": 14.71, "peak_memory_mb": 443.9, "pythonhashseed": "0", "segments": 202931, "md5": {"_nodes.parquet": "a5ab1e73c2f90ace7682535832f46fdf", "_segments.parquet": "7e9e991ed8d437da6dfb4f2bec85bdb8", "_layers.npz": "fc084b717bb51ad9d20b1725902d2180"}}
+07:44:16 exit 0 6801_m4.build.json load 4.20
+probe_no_bed0_6801_m4 | blind ends 0 | islands 0 | tips with nothing 0 | on no way 17 mm 1.126 by bed {'superficial': 1.126} | one-sided parts 0 | nfl lumens through {} | 1.3 s
+07:44:19 exit 0 probe_no_bed0_6801_m4.json load 4.27
+probe_no_bed0_6801_m4 | what is saved | blind ends 0 | islands 0 | tips with nothing 0 | on no way 59 mm 4.651 by bed {'superficial': 4.651} | examples [[0.5863, -2.0859, 1, 268.7], [0.2357, -1.8769, 1, 210.1], [0.4304, -2.1958, 1, 187.1]] | one-sided parts 0
+probe_no_bed0_6801_m4 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 0 | on no way 59 mm 4.651 by bed {'superficial': 4.651} | examples [[0.5863, -2.0859, 1, 268.7], [0.2357, -1.8769, 1, 210.1], [0.4304, -2.1958, 1, 187.1]] | one-sided parts 0
+07:44:22 exit 0 probe_no_bed0_6801_m4.json load 4.27
+probe_no_bed0_6801_m4 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 109 pcs 1.1778 mm {'superficial': 1.1778} | saved-rim 442 pcs 4.6513 mm {'superficial': 4.6513} | strict field 109 pcs 1.1778 mm | no drawn node inside the way: field 951 pcs {'superficial': 10.0336} | 7.0 s
+07:44:30 exit 0 probe_no_bed0_6801_m4.json load 4.38
+6801_m4 against 6801_m4
+   the other beds (everything but the nerve fibre bed and the links) | 202935 | NOW only 4 (0.01 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 23158 | farthest inside um 686
+   drawn vessels (role 0) | 14412 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 14412 | farthest inside um None
+   superficial bed, not drawn (bed label 1) | 65317 | NOW only 1 (0.01 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 30 | farthest inside um 682
+     of it the terminal ring (role 4) | 223 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   intermediate bed, not drawn (bed label 2) | 61264 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   deep bed, not drawn (bed label 3) | 53223 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um None
+   vessels between beds (bed label 4) without the links | 8719 | NOW only 3 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 8716 | farthest inside um 686
+   nerve fibre bed (bed label 0, not drawn) | 31968 | NOW only 31968 (317.75 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2072
+   links | 16689 | NOW only 16689 (54.48 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0 | farthest inside um 2069
+07:44:32 exit 0 6801_m4_now_vs_no_bed0.json load 4.38
+07:44:32 Q17 eye 6801 done
+07:44:32 Q17 done

@@ -1,0 +1,115 @@
+2026-12-04 14:46:11 checker's queue started (pid 8734): 8 jobs to run; load average 4.26; other queues: ['21131: els/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/code/dr_queue.py']
+2026-12-04 14:46:11 scheduling group of this queue: /autogroup-8822 nice -5
+2026-12-04 14:46:11 waiting before own__fast__octa500_3m__k1__d1__scratch: another process has PyTorch loaded: [(8602, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:46:53 waited 42 s before own__fast__octa500_3m__k1__d1__scratch; load average now 4.66
+2026-12-04 14:46:53 start  own__fast__octa500_3m__k1__d1__scratch; load average 4.66
+2026-12-04 14:47:26 done   own__fast__octa500_3m__k1__d1__scratch: wall 33 s, cpu 32 s, peak 482 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:47:27 turn   another queue started its job 2 s after the end of mine
+2026-12-04 14:47:27 waiting before own__slow__octa500_3m__k1__d1__scratch: another process has PyTorch loaded: [(9144, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:48:30 waited 63 s before own__slow__octa500_3m__k1__d1__scratch; load average now 4.45
+2026-12-04 14:48:30 start  own__slow__octa500_3m__k1__d1__scratch; load average 4.45
+2026-12-04 14:49:04 done   own__slow__octa500_3m__k1__d1__scratch: wall 34 s, cpu 32 s, peak 492 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:49:05 turn   another queue started its job 1 s after the end of mine
+2026-12-04 14:49:05 waiting before own__fast__octa500_3m__k1__d1__g1lumen_units_inner_t2: another process has PyTorch loaded: [(9944, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:50:09 waited 64 s before own__fast__octa500_3m__k1__d1__g1lumen_units_inner_t2; load average now 5.11
+2026-12-04 14:50:09 start  own__fast__octa500_3m__k1__d1__g1lumen_units_inner_t2; load average 5.11
+2026-12-04 14:50:45 done   own__fast__octa500_3m__k1__d1__g1lumen_units_inner_t2: wall 36 s, cpu 35 s, peak 486 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:50:46 turn   another queue started its job 1 s after the end of mine
+2026-12-04 14:50:46 waiting before own__slow__octa500_3m__k1__d1__g1lumen_units_inner_t2: another process has PyTorch loaded: [(10683, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:51:54 waited 68 s before own__slow__octa500_3m__k1__d1__g1lumen_units_inner_t2; load average now 5.65
+2026-12-04 14:51:54 start  own__slow__octa500_3m__k1__d1__g1lumen_units_inner_t2; load average 5.65
+2026-12-04 14:52:30 done   own__slow__octa500_3m__k1__d1__g1lumen_units_inner_t2: wall 36 s, cpu 34 s, peak 487 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:52:30 turn   another queue started its job 0 s after the end of mine
+2026-12-04 14:52:30 waiting before theirs__slow__octa500_3m__k20__d0__kreitner_t2: another process has PyTorch loaded: [(11500, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:53:34 waited 64 s before theirs__slow__octa500_3m__k20__d0__kreitner_t2; load average now 5.92
+2026-12-04 14:53:34 start  theirs__slow__octa500_3m__k20__d0__kreitner_t2; load average 5.92
+2026-12-04 14:54:35 done   theirs__slow__octa500_3m__k20__d0__kreitner_t2: wall 61 s, cpu 59 s, peak 510 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:54:36 turn   another queue started its job 1 s after the end of mine
+2026-12-04 14:54:36 waiting before theirs__slow__giarratano__k5__d2__g1_sprouts_svc: another process has PyTorch loaded: [(12385, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:55:36 waited 60 s before theirs__slow__giarratano__k5__d2__g1_sprouts_svc; load average now 6.10
+2026-12-04 14:55:36 start  theirs__slow__giarratano__k5__d2__g1_sprouts_svc; load average 6.10
+2026-12-04 14:56:16 done   theirs__slow__giarratano__k5__d2__g1_sprouts_svc: wall 39 s, cpu 37 s, peak 389 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:56:17 turn   another queue started its job 1 s after the end of mine
+2026-12-04 14:56:17 waiting before own__slow__giarratano__k5__d2__scratch: another process has PyTorch loaded: [(12938, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:57:18 waited 61 s before own__slow__giarratano__k5__d2__scratch; load average now 5.79
+2026-12-04 14:57:18 start  own__slow__giarratano__k5__d2__scratch; load average 5.79
+2026-12-04 14:57:55 done   own__slow__giarratano__k5__d2__scratch: wall 37 s, cpu 35 s, peak 388 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:57:56 turn   another queue started its job 1 s after the end of mine
+2026-12-04 14:57:56 waiting before theirs__slow__rose1_svc__k1__d0__scratch: another process has PyTorch loaded: [(13525, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:58:34 waited 39 s before theirs__slow__rose1_svc__k1__d0__scratch; load average now 5.45
+2026-12-04 14:58:34 start  theirs__slow__rose1_svc__k1__d0__scratch; load average 5.45
+2026-12-04 14:59:06 done   theirs__slow__rose1_svc__k1__d0__scratch: wall 32 s, cpu 31 s, peak 436 MB, exit 0; identical to the colleague's record: True
+2026-12-04 14:59:08 turn   another queue started its job 2 s after the end of mine
+2026-12-04 14:59:08 waiting before own__slow__octa500_3m__k20__d0__scratch: another process has PyTorch loaded: [(13879, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 14:59:47 waited 40 s before own__slow__octa500_3m__k20__d0__scratch; load average now 5.68
+2026-12-04 14:59:47 start  own__slow__octa500_3m__k20__d0__scratch; load average 5.68
+2026-12-04 15:00:54 done   own__slow__octa500_3m__k20__d0__scratch: wall 66 s, cpu 63 s, peak 508 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:00:54 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:00:54 waiting before own__slow__octa500_3m__k20__d0__g1lumen_units_inner: another process has PyTorch loaded: [(14646, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:01:40 waited 46 s before own__slow__octa500_3m__k20__d0__g1lumen_units_inner; load average now 5.04
+2026-12-04 15:01:40 start  own__slow__octa500_3m__k20__d0__g1lumen_units_inner; load average 5.04
+2026-12-04 15:02:50 done   own__slow__octa500_3m__k20__d0__g1lumen_units_inner: wall 70 s, cpu 68 s, peak 508 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:02:51 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:02:51 waiting before own__slow__octa500_3m__k20__d1__scratch: another process has PyTorch loaded: [(15269, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:03:31 waited 40 s before own__slow__octa500_3m__k20__d1__scratch; load average now 4.95
+2026-12-04 15:03:31 start  own__slow__octa500_3m__k20__d1__scratch; load average 4.95
+2026-12-04 15:04:44 done   own__slow__octa500_3m__k20__d1__scratch: wall 73 s, cpu 70 s, peak 510 MB, exit 0; identical to the colleague's record: False
+2026-12-04 15:04:44 checker's queue ended (the result of own__slow__octa500_3m__k20__d1__scratch is NOT identical to the colleague's record: the checker looks before another turn is taken): 11 jobs run in 8.6 min of jobs, gave way 0 times, waited 9.8 min for the machine in all; 10 jobs without a result
+2026-12-04 15:07:11 checker's queue started (pid 16672): 11 jobs to run; load average 4.59; other queues: ['21131: els/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/draws/build/code/dr_queue.py']
+2026-12-04 15:07:11 scheduling group of this queue: /autogroup-9038 nice -5
+2026-12-04 15:07:12 waiting before own__slow__octa500_3m__k20__d1__g1lumen_units_inner: another process has PyTorch loaded: [(16650, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:07:52 waited 41 s before own__slow__octa500_3m__k20__d1__g1lumen_units_inner; load average now 4.42
+2026-12-04 15:07:52 start  own__slow__octa500_3m__k20__d1__g1lumen_units_inner; load average 4.42
+2026-12-04 15:09:01 done   own__slow__octa500_3m__k20__d1__g1lumen_units_inner: wall 69 s, cpu 67 s, peak 513 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:09:02 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:09:02 waiting before own__slow__octa500_3m__k20__d2__scratch: another process has PyTorch loaded: [(17702, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:09:43 waited 42 s before own__slow__octa500_3m__k20__d2__scratch; load average now 5.40
+2026-12-04 15:09:43 start  own__slow__octa500_3m__k20__d2__scratch; load average 5.40
+2026-12-04 15:10:47 done   own__slow__octa500_3m__k20__d2__scratch: wall 63 s, cpu 61 s, peak 509 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:10:48 turn   another queue started its job 2 s after the end of mine
+2026-12-04 15:10:48 waiting before own__slow__octa500_3m__k20__d2__g1lumen_units_inner: another process has PyTorch loaded: [(18350, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:11:31 waited 43 s before own__slow__octa500_3m__k20__d2__g1lumen_units_inner; load average now 6.42
+2026-12-04 15:11:31 start  own__slow__octa500_3m__k20__d2__g1lumen_units_inner; load average 6.42
+2026-12-04 15:12:42 done   own__slow__octa500_3m__k20__d2__g1lumen_units_inner: wall 70 s, cpu 67 s, peak 509 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:12:42 turn   another queue started its job 0 s after the end of mine
+2026-12-04 15:12:42 waiting before own__fast__octa500_3m__k20__d0__scratch: another process has PyTorch loaded: [(18972, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:13:21 waited 40 s before own__fast__octa500_3m__k20__d0__scratch; load average now 7.09
+2026-12-04 15:13:21 start  own__fast__octa500_3m__k20__d0__scratch; load average 7.09
+2026-12-04 15:14:34 done   own__fast__octa500_3m__k20__d0__scratch: wall 72 s, cpu 70 s, peak 509 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:14:35 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:14:35 waiting before own__fast__octa500_3m__k20__d0__g1lumen_units_inner: another process has PyTorch loaded: [(19616, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:15:23 waited 48 s before own__fast__octa500_3m__k20__d0__g1lumen_units_inner; load average now 7.25
+2026-12-04 15:15:23 start  own__fast__octa500_3m__k20__d0__g1lumen_units_inner; load average 7.25
+2026-12-04 15:16:48 done   own__fast__octa500_3m__k20__d0__g1lumen_units_inner: wall 85 s, cpu 83 s, peak 510 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:16:49 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:16:49 waiting before own__slow__giarratano__k5__d2__g1_sprouts_svc: another process has PyTorch loaded: [(20237, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:17:29 waited 40 s before own__slow__giarratano__k5__d2__g1_sprouts_svc; load average now 6.84
+2026-12-04 15:17:29 start  own__slow__giarratano__k5__d2__g1_sprouts_svc; load average 6.84
+2026-12-04 15:18:15 done   own__slow__giarratano__k5__d2__g1_sprouts_svc: wall 46 s, cpu 45 s, peak 388 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:18:16 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:18:16 waiting before own__slow__octa500_3m__k1__d0__scratch: another process has PyTorch loaded: [(20769, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:18:52 waited 37 s before own__slow__octa500_3m__k1__d0__scratch; load average now 6.20
+2026-12-04 15:18:52 start  own__slow__octa500_3m__k1__d0__scratch; load average 6.20
+2026-12-04 15:19:27 done   own__slow__octa500_3m__k1__d0__scratch: wall 34 s, cpu 33 s, peak 489 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:19:28 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:19:28 waiting before own__slow__octa500_3m__k1__d2__scratch: another process has PyTorch loaded: [(21266, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:20:00 waited 32 s before own__slow__octa500_3m__k1__d2__scratch; load average now 6.15
+2026-12-04 15:20:00 start  own__slow__octa500_3m__k1__d2__scratch; load average 6.15
+2026-12-04 15:20:34 done   own__slow__octa500_3m__k1__d2__scratch: wall 34 s, cpu 33 s, peak 489 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:20:35 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:20:35 waiting before own__fast__octa500_3m__k1__d0__scratch: another process has PyTorch loaded: [(21627, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:21:14 waited 39 s before own__fast__octa500_3m__k1__d0__scratch; load average now 7.26
+2026-12-04 15:21:14 start  own__fast__octa500_3m__k1__d0__scratch; load average 7.26
+2026-12-04 15:21:53 done   own__fast__octa500_3m__k1__d0__scratch: wall 39 s, cpu 37 s, peak 486 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:21:54 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:21:54 waiting before own__fast__octa500_3m__k1__d2__scratch: another process has PyTorch loaded: [(22217, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:22:32 waited 38 s before own__fast__octa500_3m__k1__d2__scratch; load average now 8.00
+2026-12-04 15:22:32 start  own__fast__octa500_3m__k1__d2__scratch; load average 8.00
+2026-12-04 15:23:12 done   own__fast__octa500_3m__k1__d2__scratch: wall 40 s, cpu 38 s, peak 490 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:23:15 turn   another queue started its job 2 s after the end of mine
+2026-12-04 15:23:15 waiting before zero__none__all__k0__d0__17_saved_networks_and_refusals: another process has PyTorch loaded: [(22527, 'val/venv/bin/python -I -B /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]
+2026-12-04 15:23:52 waited 38 s before zero__none__all__k0__d0__17_saved_networks_and_refusals; load average now 7.65
+2026-12-04 15:23:52 start  zero__none__all__k0__d0__17_saved_networks_and_refusals; load average 7.65
+2026-12-04 15:24:09 done   zero__none__all__k0__d0__17_saved_networks_and_refusals: wall 17 s, cpu 16 s, peak 349 MB, exit 0; identical to the colleague's record: True
+2026-12-04 15:24:11 turn   another queue started its job 1 s after the end of mine
+2026-12-04 15:24:11 checker's queue ended (every job has its result): 11 jobs run in 9.5 min of jobs, gave way 0 times, waited 7.3 min for the machine in all; 0 jobs without a result

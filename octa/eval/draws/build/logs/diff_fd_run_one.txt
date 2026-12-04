@@ -1,0 +1,20 @@
+--- few_equal/build/code/fd_run_one.py
++++ draws/build/code/fd_run_one.py
+@@ -1,2 +1,2 @@
+-"""ONE job of the third few-label experiment, in a process of its own.
++"""ONE job of the experiment on two draws of one simulated set, in a process of its own.
+ 
+@@ -5,6 +5,4 @@
+ 
+-A copy of eval/few_rate/build/code/fd_run_one.py; the variants are `fast` and `slow`, the function is
+-few_labels_equal(), and the kind `zero` of the first test is back: the readings of saved networks before any label,
+-several in ONE process (so that they cost the machine one turn, not one each). The changes are listed in ../log.md
+-and logs/diff_fd_run_one.txt.
++A copy of eval/few_equal/build/code/fd_run_one.py (the third few-label experiment's); the function it calls is
++few_labels_draws(). Nothing else is changed. The changes are listed in ../log.md and logs/diff_fd_run_one.txt.
+ 
+@@ -82,3 +80,3 @@
+                 return 0
+-            rec = fd_core.few_labels_equal(args.variant, args.test, args.k, args.draw, args.init)
++            rec = fd_core.few_labels_draws(args.variant, args.test, args.k, args.draw, args.init)
+         except fd_guards.GuardError as exc:

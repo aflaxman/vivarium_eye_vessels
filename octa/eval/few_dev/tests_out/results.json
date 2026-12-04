@@ -1,0 +1,1360 @@
+{
+ "sections": {
+  "guards": {
+   "started_utc": "2026-12-04 02:20:22",
+   "ended_utc": "2026-12-04 02:20:23",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "guards",
+     "test": "the guard is installed on both doors of the harness",
+     "holds": true,
+     "result": "datasets.load and datasets._grey are wrapped in this process"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of giarratano through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of giarratano: this experiment reads the training and vali"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of giarratano through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of giarratano: only the training and validation parts are "
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of octa500_3m through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of octa500_3m: this experiment reads the training and vali"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of octa500_3m through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of octa500_3m: only the training and validation parts are "
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_svc through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_svc: this experiment reads the training and valid"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_svc through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_svc: only the training and validation parts are r"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_dvc through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and valid"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_dvc through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_dvc: only the training and validation parts are r"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set rose2, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'rose2': the tests of this experiment are ('giarratano"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set octa500_6m, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'octa500_6m': the tests of this experiment are ('giarr"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set rose1_svc_dvc, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'rose1_svc_dvc': the tests of this experiment are ('gi"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set rose1_svc_thick, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'rose1_svc_thick': the tests of this experiment are ('"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the loader of ROSE-O",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "guards",
+     "test": "no file was opened by any of the refused calls",
+     "holds": true,
+     "result": "0 files opened"
+    },
+    {
+     "section": "guards",
+     "test": "refused before the file is touched: 24 paths of test parts and of sets outside the experiment (a link into a test folder among them)",
+     "holds": true,
+     "result": "not refused: []; the opener was called 0 times"
+    },
+    {
+     "section": "guards",
+     "test": "let through: 8 paths of training and validation parts and one outside the real sets",
+     "holds": true,
+     "result": "the opener was called 8 times"
+    },
+    {
+     "section": "guards",
+     "test": "an honest run passes and names its images",
+     "holds": true,
+     "result": "{'trained_on': ['a1', 'a2'], 'scored_ids': ['b1', 'b2']}"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a TEST image trained on",
+     "holds": true,
+     "result": "refused: a TEST image would be trained on: ['c1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a VALIDATION image trained on",
+     "holds": true,
+     "result": "refused: a VALIDATION image would be trained on: ['b1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a trained image that is of no part",
+     "holds": true,
+     "result": "refused: trained images that are not of the training part: ['zz']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a trained image scored",
+     "holds": true,
+     "result": "refused: an image would be scored that was trained on: ['a1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a TEST image scored",
+     "holds": true,
+     "result": "refused: a TEST image would be scored: ['c1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: fewer images scored than the validation part",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['b1'], validation part ['b1'"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the validation part scored in another order",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['b2', 'b1'], validation part"
+    },
+    {
+     "section": "guards",
+     "test": "refused: an image of the training part scored beside the validation part",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['b1', 'b2', 'a2'], validatio"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a scored image of a unit that was trained on",
+     "holds": true,
+     "result": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['unit-a1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a scored picture that is a trained picture under another name",
+     "holds": true,
+     "result": "refused: the scored image b2 is, pixel for pixel, the trained image a1"
+    },
+    {
+     "section": "guards",
+     "test": "refused: an image drawn twice",
+     "holds": true,
+     "result": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "section": "guards",
+     "test": "refused: nothing to train on",
+     "holds": true,
+     "result": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a split of the harness that is not the one this stage was written for",
+     "holds": true,
+     "result": "the split of giarratano (val) in the harness's datasets.py is not the one this stage was w"
+    },
+    {
+     "section": "guards",
+     "test": "loading the training and validation parts of the four tests gives exactly the images of the splits",
+     "holds": true,
+     "result": "8 parts"
+    },
+    {
+     "section": "guards",
+     "test": "and opens no file of a test part (every file the harness really opened was recorded below the guard)",
+     "holds": true,
+     "result": "510 files opened; in a test folder or with a test number: 0"
+    },
+    {
+     "section": "guards",
+     "test": "python -O (which removes assert statements) does not switch the guards off",
+     "holds": true,
+     "result": "exit 1; fd_guards.GuardError: refused to load the part 'test' of rose1_svc: this experiment reads the training and val"
+    }
+   ]
+  },
+  "tables": {
+   "started_utc": "2026-12-04 02:20:23",
+   "ended_utc": "2026-12-04 02:20:24",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "tables",
+     "test": "records of another addendum, with other scored images or another draw are left out and named",
+     "holds": true,
+     "result": "48 used; not used: ['under_other_rules.json', '_k20__d2__B_other_draw', 'd2__B_scored_elsewhere']"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: A minus scratch, k = 1: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.05, 0.04, 0.06], mean 0.05, SD 0.01, 'up'; table: [0.05, 0.04, 0.06], 0.0500000, 0.0100000, 'up'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: B minus scratch, k = 1: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.01, -0.01, 0.02], mean 0.0066667, SD 0.0152753, 'nothing'; table: [0.01, -0.01, 0.02], 0.0066667, 0.0152753, 'nothing' (the draws do not agree in sign)"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: A minus scratch, k = 5: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.003, 0.005, 0.004], mean 0.004, SD 0.001, 'nothing'; table: [0.003, 0.005, 0.004], 0.0040000, 0.0010000, 'nothing' (the mean is under the floor of 0.010)"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: B minus scratch, k = 5: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [-0.02, -0.06, -0.1], mean -0.06, SD 0.04, 'down'; table: [-0.02, -0.06, -0.1], -0.0600000, 0.0400000, 'down'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: C minus scratch, k = 5: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.03, 0.04, 0.05], mean 0.04, SD 0.01, 'nothing'; table: [0.03, 0.04, 0.05], 0.0400000, 0.0100000, 'nothing' (it does not hold with the wider grid)"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: A minus scratch, k = 20: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.03, 0.01, 0.07], mean 0.0366667, SD 0.0305505, 'up'; table: [0.03, 0.01, 0.07], 0.0366667, 0.0305505, 'up'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: B minus scratch, k = 20: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.01, 0.01], mean 0.01, SD 0.0, 'incomplete'; table: [0.01, 0.01], 0.0100000, 0.0000000, 'incomplete' (2 of 3 draws)"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: D minus scratch, k = 1: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.1, 0.1, 0.1], mean 0.1, SD 0.0, 'up'; table: [0.1, 0.1, 0.1], 0.1000000, 0.0000000, 'up'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: B minus A, k = 1: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [-0.04, -0.05, -0.04], mean -0.0433333, SD 0.0057735, 'down'; table: [-0.04, -0.05, -0.04], -0.0433333, 0.0057735, 'down'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: B minus A, k = 5: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [-0.023, -0.065, -0.104], mean -0.064, SD 0.0405093, 'down'; table: [-0.023, -0.065, -0.104], -0.0640000, 0.0405093, 'down'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: C minus A, k = 1: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [-0.01, -0.01, -0.01], mean -0.01, SD 0.0, 'not read'; table: [-0.01, -0.01, -0.01], -0.0100000, 0.0000000, 'not read' (the addendum takes this pair out of the reading)"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: C minus B, k = 1: per-draw differences, mean, SD and reading",
+     "holds": true,
+     "result": "expected [0.03, 0.04, 0.03], mean 0.0333333, SD 0.0057735, 'up'; table: [0.03, 0.04, 0.03], 0.0333333, 0.0057735, 'up'"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: mean and SD over the draws of a start (A, k = 1: 0.75, 0.76, 0.77)",
+     "holds": true,
+     "result": "0.760000 \u00b1 0.010000"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: thresholds at an end of the grid are counted (B, k = 1: all three)",
+     "holds": true,
+     "result": "3 of 3"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: 'carried' needs the same direction at two or more k",
+     "holds": true,
+     "result": "A-scratch: carried, up; B-A: carried, down; B-scratch: at one k only; C-scratch: carried, up"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: better use of labels only for a gain that remains at the largest k or is well above a point or two",
+     "holds": true,
+     "result": "A: speaks for better use of labels: the gain remains at k = 20 and the gain is well; B: no more than a saving of training time can be read"
+    },
+    {
+     "section": "tables",
+     "test": "table by hand: a ceiling is named with its run and marked in its cells, and the cells are read all the same",
+     "holds": true,
+     "result": "['CEILING: D, k = 1, draw 2: highest output 0.750000 on 5.000% of the pixels']"
+    },
+    {
+     "section": "tables",
+     "test": "the tables are written as text: one block per test and no number across tests",
+     "holds": true,
+     "result": "100 lines; /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/tables/results.md"
+    },
+    {
+     "section": "tables",
+     "test": "the rule of one cell on seven cases worked out by hand",
+     "holds": true,
+     "result": "[([0.02, 0.03, 0.04], 'up'), ([-0.02, -0.03, -0.04], 'down'), ([0.02, 0.03, -0.001], 'nothing'), ([0.001, 0.002, 0.003], 'nothing'), ([0.01, 0.05, 0.12], 'up'), ([0.01, 0.01, 0.2], 'nothing'), ([0.04, 0.05, 0.06], 'nothing')]"
+    }
+   ]
+  },
+  "queue": {
+   "started_utc": "2026-12-04 02:25:42",
+   "ended_utc": "2026-12-04 02:26:53",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "queue",
+     "test": "the queue refuses to start without an addendum",
+     "holds": true,
+     "result": "NOT STARTED: no addendum at /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpa"
+    },
+    {
+     "section": "queue",
+     "test": "a job by itself refuses to run without an addendum (nothing is trained, PyTorch is not loaded)",
+     "holds": true,
+     "result": "2026-12-04 02:25:42 NOT RUN: no addendum at /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scr"
+    },
+    {
+     "section": "queue",
+     "test": "the queue refuses to start beside a record that another addendum made",
+     "holds": true,
+     "result": "NOT STARTED: 1 records in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "section": "queue",
+     "test": "the jobs come in the order of the plan: zero-shot readings, then k by k, draw by draw, the starts of a draw together",
+     "holds": true,
+     "result": "9 jobs: ['zero__hand__unet__A', 'hand__unet__k5__d0__scratch', 'hand__unet__k5__d0__A', 'hand__unet__k5__d1__scratch'] ..."
+    },
+    {
+     "section": "queue",
+     "test": "the queue stops after --max-jobs and leaves the rest",
+     "holds": true,
+     "result": "3 records after the first call"
+    },
+    {
+     "section": "queue",
+     "test": "started again, the queue runs only the jobs that have no record, each once, and ends with every record",
+     "holds": true,
+     "result": "9 records, 9 runs of the child"
+    },
+    {
+     "section": "queue",
+     "test": "never two jobs at once",
+     "holds": true,
+     "result": "9 jobs, 0 overlaps"
+    },
+    {
+     "section": "queue",
+     "test": "every job ran at nice 5 (five above the queue, which runs at 0) and with one thread",
+     "holds": true,
+     "result": "the queue of this test ran at nice 0, its jobs at [5]; OMP_NUM_THREADS ['1']"
+    },
+    {
+     "section": "queue",
+     "test": "the log has a line with the clock for every start and every end",
+     "holds": true,
+     "result": "9 starts, 9 ends, 29 lines"
+    },
+    {
+     "section": "queue",
+     "test": "the job list of the log carries the SHA-256 of the addendum",
+     "holds": true,
+     "result": "9 jobs"
+    },
+    {
+     "section": "queue",
+     "test": "the tables are written after every block and at the end",
+     "holds": true,
+     "result": "5 times"
+    },
+    {
+     "section": "queue",
+     "test": "a third start finds nothing to do",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "queue",
+     "test": "the queue of the experiment starts only if every section of the planted tests holds on the code as it is (the rule on hand-made results)",
+     "holds": true,
+     "result": "{'every section holds on this code': True, 'a check that does not hold': True, 'a section that was not run': True, 'a section that ran on other code': True, 'no results at all': True}"
+    },
+    {
+     "section": "queue",
+     "test": "the files that count as 'the code' are the six of this stage that decide a number and six of the harness",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "queue",
+     "test": "jobs that fail are logged as FAILED and three in a row end the queue",
+     "holds": true,
+     "result": "2026-12-04 02:26:12 queue ended (3 jobs failed in a row: see logs/jobs/): 3 jobs run in this call in 0.1 min, 3 failed ['zero__hand__unet__A"
+    },
+    {
+     "section": "queue",
+     "test": "a second copy of the queue is not started while one runs",
+     "holds": true,
+     "result": "another copy of the queue is running (pid 30999); not started"
+    },
+    {
+     "section": "queue",
+     "test": "a process that has PyTorch loaded is seen (libtorch in its memory map)",
+     "holds": true,
+     "result": "pid 31029; seen [31029]"
+    },
+    {
+     "section": "queue",
+     "test": "a job by itself does not load PyTorch beside it: it waits and gives up with status 75",
+     "holds": true,
+     "result": "exit 75; 2026-12-04 02:26:27 NOT RUN few giarratano k5 d0 scratch: another process had PyTorch loaded for 6 s"
+    },
+    {
+     "section": "queue",
+     "test": "the queue waits while another process has PyTorch loaded, says so, and goes on when it is gone",
+     "holds": true,
+     "result": "waiting before zero__hand__unet__A: another process has PyTorch loaded: [(31029, '/tmp/claude-0/-home-user-viv; waited 21 s before zero__hand__unet__A; load average now 1.98; tables written after the block hand, zero-shot readings: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2; tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8d; queue ended (--max-jobs 1 reached): 1 jobs run in this call in 0.4 min, 0 failed , 8 jobs of the plan without "
+    },
+    {
+     "section": "queue",
+     "test": "and its job started only after that process had ended",
+     "holds": true,
+     "result": "the sleeper had PyTorch loaded for 25 s; the job started 27.4 s after it had loaded it"
+    }
+   ]
+  },
+  "harness": {
+   "started_utc": "2026-12-04 02:21:34",
+   "ended_utc": "2026-12-04 02:21:52",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "harness",
+     "test": "harness twin: giarratano k5 d0 scratch: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.55 / 0.55, 9 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: giarratano k5 d0 scratch: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: giarratano k5 d0 scratch: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['15', '16', '19', '4', '8'], scored on 22 to 30"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: giarratano k5 d0 scratch",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: giarratano k5 d0 kreitner: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.4 / 0.4, 9 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: giarratano k5 d0 kreitner: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: giarratano k5 d0 kreitner: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['15', '16', '19', '4', '8'], scored on 22 to 30"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: giarratano k5 d0 kreitner",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: giarratano k5 d1 scratch: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.45 / 0.45, 9 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: giarratano k5 d1 scratch: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: giarratano k5 d1 scratch: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['1', '3', '5', '6', '7'], scored on 22 to 30"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: giarratano k5 d1 scratch",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: giarratano k5 d1 kreitner: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.35 / 0.35, 9 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: giarratano k5 d1 kreitner: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: giarratano k5 d1 kreitner: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['1', '3', '5', '6', '7'], scored on 22 to 30"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: giarratano k5 d1 kreitner",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: octa500_3m k1 d0 scratch: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.35 / 0.35, 10 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: octa500_3m k1 d0 scratch: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: octa500_3m k1 d0 scratch: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['10374'], scored on 10441 to 10450"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: octa500_3m k1 d0 scratch",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: octa500_3m k1 d0 kreitner: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.6 / 0.6, 10 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: octa500_3m k1 d0 kreitner: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: octa500_3m k1 d0 kreitner: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['10374'], scored on 10441 to 10450"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: octa500_3m k1 d0 kreitner",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: octa500_3m k1 d1 scratch: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.25 / 0.25, 10 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: octa500_3m k1 d1 scratch: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: octa500_3m k1 d1 scratch: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['10377'], scored on 10441 to 10450"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: octa500_3m k1 d1 scratch",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "harness twin: octa500_3m k1 d1 kreitner: same threshold, scores per image and losses as the harness's call written out again",
+     "holds": true,
+     "result": "threshold 0.85 / 0.85, 10 validation images, 3 steps"
+    },
+    {
+     "section": "harness",
+     "test": "record fields: octa500_3m k1 d1 kreitner: every field of a harness few-label record, and the new ones",
+     "holds": true,
+     "result": "missing: []"
+    },
+    {
+     "section": "harness",
+     "test": "record ids: octa500_3m k1 d1 kreitner: trained on the draw, scored on exactly the validation part, nothing shared",
+     "holds": true,
+     "result": "trained on ['10377'], scored on 10441 to 10450"
+    },
+    {
+     "section": "harness",
+     "test": "a run that has its record is not run again: octa500_3m k1 d1 kreitner",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "harness",
+     "test": "nothing written into eval/runs",
+     "holds": true,
+     "result": "186 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "harness",
+     "test": "nothing written into eval/runs_dev",
+     "holds": true,
+     "result": "133 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "harness",
+     "test": "nothing written into eval/weights",
+     "holds": true,
+     "result": "125 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "harness",
+     "test": "nothing written into eval/code",
+     "holds": true,
+     "result": "39 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "harness",
+     "test": "nothing written into eval/code/__pycache__",
+     "holds": true,
+     "result": "35 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "harness",
+     "test": "no network that saw a real label is on disk in the root of the runs",
+     "holds": true,
+     "result": "0 weight files under /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/harness"
+    },
+    {
+     "section": "harness",
+     "test": "harness: the test process ended in order",
+     "holds": true,
+     "result": "exit 0; started 2026-12-04 02:21:34, ended 2026-12-04 02:21:52 UTC; waited 0.0 s for the machine"
+    }
+   ]
+  },
+  "guards_run": {
+   "started_utc": "2026-12-04 02:21:52",
+   "ended_utc": "2026-12-04 02:21:58",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "guards_run",
+     "test": "the harness's door to the test part of giarratano is shut in this process",
+     "holds": true,
+     "result": "experiments.real('giarratano', 'test') -> GuardError: refused to load the part 'test' of giarratano: this experiment reads t"
+    },
+    {
+     "section": "guards_run",
+     "test": "the harness's door to the test part of octa500_3m is shut in this process",
+     "holds": true,
+     "result": "experiments.real('octa500_3m', 'test') -> GuardError: refused to load the part 'test' of octa500_3m: this experiment reads t"
+    },
+    {
+     "section": "guards_run",
+     "test": "the harness's door to the test part of rose1_svc is shut in this process",
+     "holds": true,
+     "result": "experiments.real('rose1_svc', 'test') -> GuardError: refused to load the part 'test' of rose1_svc: this experiment reads th"
+    },
+    {
+     "section": "guards_run",
+     "test": "the harness's door to the test part of rose1_dvc is shut in this process",
+     "holds": true,
+     "result": "experiments.real('rose1_dvc', 'test') -> GuardError: refused to load the part 'test' of rose1_dvc: this experiment reads th"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a VALIDATION image among the trained (the plan itself lists it) (scratch)",
+     "holds": true,
+     "result": "refused: a VALIDATION image would be trained on: ['v00']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a VALIDATION image among the trained (the plan itself lists it) (leak)",
+     "holds": true,
+     "result": "refused: a VALIDATION image would be trained on: ['v00']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a VALIDATION image among the trained (the draw is not the addendum's) (scratch)",
+     "holds": true,
+     "result": "the images of draw 0 (k = 2, planted) are not those the addendum lists"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a VALIDATION image among the trained (the draw is not the addendum's) (leak)",
+     "holds": true,
+     "result": "the images of draw 0 (k = 2, planted) are not those the addendum lists"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a TEST image among the trained (the plan itself lists it) (scratch)",
+     "holds": true,
+     "result": "refused: a TEST image would be trained on: ['t00']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a TEST image among the trained (the plan itself lists it) (leak)",
+     "holds": true,
+     "result": "refused: a TEST image would be trained on: ['t00']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a trained image among the scored (scratch)",
+     "holds": true,
+     "result": "refused: an image would be scored that was trained on: ['p02']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a trained image among the scored (leak)",
+     "holds": true,
+     "result": "refused: an image would be scored that was trained on: ['p02']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a TEST image among the scored (scratch)",
+     "holds": true,
+     "result": "refused: a TEST image would be scored: ['t00']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a TEST image among the scored (leak)",
+     "holds": true,
+     "result": "refused: a TEST image would be scored: ['t00']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: only a part of the validation part scored (scratch)",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['v00', 'v01', 'v02'], validation part "
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: only a part of the validation part scored (leak)",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['v00', 'v01', 'v02'], validation part "
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a scored picture that is a trained picture under another name (scratch)",
+     "holds": true,
+     "result": "refused: the scored image v00 is, pixel for pixel, the trained image p02"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a scored picture that is a trained picture under another name (leak)",
+     "holds": true,
+     "result": "refused: the scored image v00 is, pixel for pixel, the trained image p02"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a scored image of a unit that was trained on (scratch)",
+     "holds": true,
+     "result": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['unit-p02']"
+    },
+    {
+     "section": "guards_run",
+     "test": "refused: a scored image of a unit that was trained on (leak)",
+     "holds": true,
+     "result": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['unit-p02']"
+    },
+    {
+     "section": "guards_run",
+     "test": "no refused run trained anything or left a record",
+     "holds": true,
+     "result": "0 trainings started, 0 records"
+    },
+    {
+     "section": "guards_run",
+     "test": "the honest run of the same cell is made",
+     "holds": true,
+     "result": "trained on ['p02', 'p03']"
+    },
+    {
+     "section": "guards_run",
+     "test": "a record made under another addendum is refused, not used",
+     "holds": true,
+     "result": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/"
+    },
+    {
+     "section": "guards_run",
+     "test": "this root is not the real folder of the experiment",
+     "holds": true,
+     "result": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/guards_run"
+    },
+    {
+     "section": "guards_run",
+     "test": "guards: the test process ended in order",
+     "holds": true,
+     "result": "exit 0; started 2026-12-04 02:21:52, ended 2026-12-04 02:21:57 UTC; waited 0.0 s for the machine"
+    }
+   ]
+  },
+  "same_twice": {
+   "started_utc": "2026-12-04 02:21:58",
+   "ended_utc": "2026-12-04 02:22:40",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "same_twice",
+     "test": "two processes, same draw and seed, same record: giarratano, k = 1, draw 2, scratch",
+     "holds": true,
+     "result": "41 fields equal (threshold, every score of every image, losses, output check, wider grid, ids, hashes); only times differ"
+    },
+    {
+     "section": "same_twice",
+     "test": "two processes, same draw and seed, same record: giarratano, k = 1, draw 2, kreitner",
+     "holds": true,
+     "result": "41 fields equal (threshold, every score of every image, losses, output check, wider grid, ids, hashes); only times differ"
+    },
+    {
+     "section": "same_twice",
+     "test": "two processes, same draw and seed, same record: rose1_dvc, k = 5, draw 1, scratch",
+     "holds": true,
+     "result": "41 fields equal (threshold, every score of every image, losses, output check, wider grid, ids, hashes); only times differ"
+    },
+    {
+     "section": "same_twice",
+     "test": "two processes, same draw and seed, same record: rose1_dvc, k = 5, draw 1, g1_units_dvc",
+     "holds": true,
+     "result": "41 fields equal (threshold, every score of every image, losses, output check, wider grid, ids, hashes); only times differ"
+    }
+   ]
+  },
+  "planted": {
+   "started_utc": "2026-12-04 02:22:40",
+   "ended_utc": "2026-12-04 02:23:38",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "planted",
+     "test": "planted: zero-shot reading of 'noise' written",
+     "holds": true,
+     "result": "Dice 0.000 on the synthetic validation pictures"
+    },
+    {
+     "section": "planted",
+     "test": "planted: zero-shot reading of 'leak' written",
+     "holds": true,
+     "result": "Dice 0.899 on the synthetic validation pictures"
+    },
+    {
+     "section": "planted",
+     "test": "planted: every tiny run has its record",
+     "holds": true,
+     "result": "18 runs of 30 steps"
+    },
+    {
+     "section": "planted",
+     "test": "planted: the test process ended in order",
+     "holds": true,
+     "result": "exit 0; started 2026-12-04 02:22:40, ended 2026-12-04 02:23:37 UTC; waited 0.0 s for the machine"
+    },
+    {
+     "section": "planted",
+     "test": "PLANTED LEAK: the network 'pre-trained' on the validation labels shows a gain over scratch, and the tables report it",
+     "holds": true,
+     "result": "k = 2: +0.073 \u00b1 0.003 (+0.071 / +0.077 / +0.071) \u2192 up; k = 4: +0.083 \u00b1 0.019 (+0.104 / +0.076 / +0.068) \u2192 up"
+    },
+    {
+     "section": "planted",
+     "test": "PLANTED NOISE: the network pre-trained on noise shows no gain over scratch in the tables",
+     "holds": true,
+     "result": "k = 2: -0.093 \u00b1 0.003 (-0.094 / -0.095 / -0.089) \u2192 down; k = 4: -0.082 \u00b1 0.012 (-0.068 / -0.091 / -0.087) \u2192 down"
+    },
+    {
+     "section": "planted",
+     "test": "the tables set the two against each other on the same draws: leak minus noise",
+     "holds": true,
+     "result": "k = 2: +0.166 \u00b1 0.006 (+0.165 / +0.172 / +0.160) \u2192 up; k = 4: +0.165 \u00b1 0.009 (+0.172 / +0.167 / +0.155) \u2192 up"
+    },
+    {
+     "section": "planted",
+     "test": "the tables start from the zero-shot reading of each pre-trained network",
+     "holds": true,
+     "result": "before any label: leak 0.899, noise 0.000"
+    }
+   ]
+  },
+  "real_plan": {
+   "started_utc": "2026-12-04 02:23:38",
+   "ended_utc": "2026-12-04 02:23:38",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "real_plan",
+     "test": "the draws of the addendum are those of eval/splits.json and of datasets.few_label_draw",
+     "holds": true,
+     "result": "12 (test, k) pairs, draws [0, 1, 2]"
+    },
+    {
+     "section": "real_plan",
+     "test": "the scored images of the addendum are the validation parts of eval/splits.json",
+     "holds": true,
+     "result": "giarratano: 22 to 30; octa500_3m: 10441 to 10450; rose1_svc: train_26 to train_30; rose1_dvc: train_26 to train_30"
+    },
+    {
+     "section": "real_plan",
+     "test": "no image of any draw is of a validation part, and every one is of the training part",
+     "holds": true,
+     "result": "giarratano: 21 different training images in the draws; octa500_3m: 63 different training images in the draws; rose1_svc: 25 different training images in the draws; rose1_dvc: 25 different training images in the draws"
+    },
+    {
+     "section": "real_plan",
+     "test": "the plan block built again from the harness's files is the one in the addendum (saved networks by SHA-256, thresholds of their records)",
+     "holds": true,
+     "result": "16 saved networks"
+    },
+    {
+     "section": "real_plan",
+     "test": "the queue's dry run on the real folder lists the jobs of the addendum and starts nothing",
+     "holds": true,
+     "result": "196 jobs (180 trainings, 16 zero-shot readings); 0 have a record; addendum 83fdcc9197657366"
+    },
+    {
+     "section": "real_plan",
+     "test": "the order is the coordinator's: Giarratano, OCTA-500, ROSE-1 superficial, ROSE-1 deep; within a test k = 5, 1, 20",
+     "holds": true,
+     "result": "first trainings: ['giarratano__unet__k5__d0__scratch', 'giarratano__unet__k5__d0__nullcurves', 'giarratano__unet__k5__d0__kreitner']"
+    }
+   ]
+  },
+  "zero": {
+   "started_utc": "2026-12-04 02:23:38",
+   "ended_utc": "2026-12-04 02:23:50",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "zero",
+     "test": "zero-shot: giarratano, nullcurves: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.8261 on 9 validation images at its threshold 0.5; largest difference to the record 0.0e+00 (as loaded from the file); highest output 1.0000, share of pixels at it 1.3e-05, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: giarratano, kreitner: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.8226 on 9 validation images at its threshold 0.5; largest difference to the record 0.0e+00 (as loaded from the file); highest output 1.0000, share of pixels at it 1.3e-05, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: giarratano, g1_units_svc: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.8434 on 9 validation images at its threshold 0.2; largest difference to the record 0.0e+00 (channels_last); highest output 1.0000, share of pixels at it 2.7e-05, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: giarratano, g1_sprouts_svc: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.8421 on 9 validation images at its threshold 0.3; largest difference to the record 0.0e+00 (channels_last); highest output 1.0000, share of pixels at it 6.7e-05, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: octa500_3m, nullcurves: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.6040 on 10 validation images at its threshold 0.45; largest difference to the record 0.0e+00 (as loaded from the file); highest output 0.9991, share of pixels at it 1.1e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: octa500_3m, kreitner: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.7869 on 10 validation images at its threshold 0.55; largest difference to the record 0.0e+00 (as loaded from the file); highest output 1.0000, share of pixels at it 1.1e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: octa500_3m, g1lumen_units_inner: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.8737 on 10 validation images at its threshold 0.5; largest difference to the record 0.0e+00 (channels_last); highest output 1.0000, share of pixels at it 3.2e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: octa500_3m, g1_units_inner: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.8329 on 10 validation images at its threshold 0.15; largest difference to the record 0.0e+00 (channels_last); highest output 0.9999, share of pixels at it 1.1e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_svc, nullcurves: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.4991 on 5 validation images at its threshold 0.45; largest difference to the record 0.0e+00 (as loaded from the file); highest output 1.0000, share of pixels at it 4.3e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_svc, kreitner: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.6676 on 5 validation images at its threshold 0.5; largest difference to the record 0.0e+00 (as loaded from the file); highest output 1.0000, share of pixels at it 6.5e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_svc, g1s_units_svc: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.6725 on 5 validation images at its threshold 0.25; largest difference to the record 0.0e+00 (channels_last); highest output 1.0000, share of pixels at it 1.9e-04, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_svc, r2_units_all_svc: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "dice 0.6517 on 5 validation images at its threshold 0.45; largest difference to the record 0.0e+00 (channels_last); highest output 1.0000, share of pixels at it 1.4e-04, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_dvc, nullcurves: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "cl_f1 0.1765 on 5 validation images at its threshold 0.5; largest difference to the record 0.0e+00 (as loaded from the file); highest output 1.0000, share of pixels at it 7.8e-05, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_dvc, kreitner: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "cl_f1 0.1571 on 5 validation images at its threshold 0.5; largest difference to the record 0.0e+00 (as loaded from the file); highest output 0.9994, share of pixels at it 2.2e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_dvc, g1_units_dvc: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "cl_f1 0.5817 on 5 validation images at its threshold 0.85; largest difference to the record 0.0e+00 (channels_last); highest output 0.9841, share of pixels at it 2.2e-06, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero-shot: rose1_dvc, g1old_units_dvc: the saved network gives its development record's scores of the validation images again",
+     "holds": true,
+     "result": "cl_f1 0.5378 on 5 validation images at its threshold 0.95 (END OF GRID); largest difference to the record 0.0e+00 (channels_last); highest output 1.0000, share of pixels at it 9.6e-05, ceiling: False"
+    },
+    {
+     "section": "zero",
+     "test": "zero: the test process ended in order",
+     "holds": true,
+     "result": "exit 0; started 2026-12-04 02:23:38, ended 2026-12-04 02:23:50 UTC; waited 0.0 s for the machine"
+    }
+   ]
+  },
+  "pilot": {
+   "started_utc": "2026-12-04 02:23:50",
+   "ended_utc": "2026-12-04 02:25:40",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "pilot",
+     "test": "pilot again: giarratano, k = 1, draw 0, after the earlier simulator: the harness's own record pilot__ft__giarratano__k1__lr0.0003, per image",
+     "holds": true,
+     "result": "dice 0.786599 here, 0.786599 in the harness's record of 2 December; threshold 0.05 / 0.05; largest difference of any score of any image 0.0e+00; training 25 s"
+    },
+    {
+     "section": "pilot",
+     "test": "pilot again: giarratano, k = 5, draw 0, after the earlier simulator: the harness's own record pilot__ft__giarratano__k5__lr0.0003, per image",
+     "holds": true,
+     "result": "dice 0.829881 here, 0.829881 in the harness's record of 2 December; threshold 0.5 / 0.5; largest difference of any score of any image 0.0e+00; training 30 s"
+    },
+    {
+     "section": "pilot",
+     "test": "pilot again: octa500_3m, k = 1, draw 0, after the earlier simulator: the harness's own record pilot__ft__octa500_3m__k1__lr0.0003, per image",
+     "holds": true,
+     "result": "dice 0.884991 here, 0.884991 in the harness's record of 2 December; threshold 0.5 / 0.5; largest difference of any score of any image 0.0e+00; training 23 s"
+    },
+    {
+     "section": "pilot",
+     "test": "pilot again: octa500_3m, k = 5, draw 0, after the earlier simulator: the harness's own record pilot__ft__octa500_3m__k5__lr0.0003, per image",
+     "holds": true,
+     "result": "dice 0.891600 here, 0.891600 in the harness's record of 2 December; threshold 0.5 / 0.5; largest difference of any score of any image 0.0e+00; training 26 s"
+    },
+    {
+     "section": "pilot",
+     "test": "pilot: the test process ended in order",
+     "holds": true,
+     "result": "exit 0; started 2026-12-04 02:23:50, ended 2026-12-04 02:25:40 UTC; waited 0.0 s for the machine"
+    }
+   ]
+  },
+  "rehearsal": {
+   "started_utc": "2026-12-04 02:26:53",
+   "ended_utc": "2026-12-04 02:28:16",
+   "code_sha256": {
+    "few_dev": {
+     "fd_core.py": "251abcb5d1d21a5375bf93fe618b2cf06ea7df7599d2247437669727471af929",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "f275dc67cf9fddf4434353869c493387351cc489832b34127a29e5c68bd88694",
+     "fd_paths.py": "94bc4aad86bd8609207fd87a733980d6dd07373e691d320d4f19a4b06bb36ef5",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "35816a57b3adde946b96aed90f1f20c521ab45135993afba69db3bfa1e8fcad7"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "rehearsal",
+     "test": "rehearsal: the queue with its real job script runs a small plan to its end, one record per job",
+     "holds": true,
+     "result": "14 records of 14 jobs (2 zero-shot readings, 12 runs of 4 steps); exit 0"
+    },
+    {
+     "section": "rehearsal",
+     "test": "rehearsal: every record carries the addendum's SHA-256, its images and the three additions",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "rehearsal",
+     "test": "rehearsal: the tables are built from the real records: a zero-shot row, three draws per cell, a paired difference with a reading, the note on the validation parts",
+     "holds": true,
+     "result": "14 of 14 jobs in the tables; 84 lines"
+    },
+    {
+     "section": "rehearsal",
+     "test": "rehearsal: no network that saw a real label was written to disk",
+     "holds": true,
+     "result": ""
+    }
+   ]
+  }
+ }
+}

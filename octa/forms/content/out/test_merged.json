@@ -1,0 +1,93 @@
+{
+ "angle 0, pair 8 um apart": {
+  "0": 2.0,
+  "10": 1.0,
+  "20": 1.0,
+  "30": 1.0,
+  "expected_10": 1,
+  "expected_20": 1,
+  "expected_30": 1
+ },
+ "angle 0, pair 16 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 1.0,
+  "30": 1.0,
+  "expected_10": 2,
+  "expected_20": 1,
+  "expected_30": 1
+ },
+ "angle 0, pair 26 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 2.0,
+  "30": 1.0,
+  "expected_10": 2,
+  "expected_20": 2,
+  "expected_30": 1
+ },
+ "angle 0, pair 36 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 2.0,
+  "30": 2.0,
+  "expected_10": 2,
+  "expected_20": 2,
+  "expected_30": 2
+ },
+ "angle 0, pair 46 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 2.0,
+  "30": 2.0,
+  "expected_10": 2,
+  "expected_20": 2,
+  "expected_30": 2
+ },
+ "angle 27, pair 8 um apart": {
+  "0": 2.0,
+  "10": 1.0,
+  "20": 1.0,
+  "30": 1.0,
+  "expected_10": 1,
+  "expected_20": 1,
+  "expected_30": 1
+ },
+ "angle 27, pair 16 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 1.0,
+  "30": 1.0,
+  "expected_10": 2,
+  "expected_20": 1,
+  "expected_30": 1
+ },
+ "angle 27, pair 26 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 2.0,
+  "30": 1.0,
+  "expected_10": 2,
+  "expected_20": 2,
+  "expected_30": 1
+ },
+ "angle 27, pair 36 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 2.0,
+  "30": 2.0,
+  "expected_10": 2,
+  "expected_20": 2,
+  "expected_30": 2
+ },
+ "angle 27, pair 46 um apart": {
+  "0": 2.0,
+  "10": 2.0,
+  "20": 2.0,
+  "30": 2.0,
+  "expected_10": 2,
+  "expected_20": 2,
+  "expected_30": 2
+ },
+ "passed": true
+}

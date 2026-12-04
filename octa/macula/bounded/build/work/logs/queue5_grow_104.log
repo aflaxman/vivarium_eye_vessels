@@ -1,0 +1,6 @@
+104 U: 231 steps, 60738 nodes, development 6.14 s, closing 0.0 s, geometry 0.82 s, shared left 0
+104 S: 231 steps, 60281 nodes, development 6.14 s, closing 1.13 s, geometry 0.79 s, shared left 0, moved in round 1: 855, last round with a move: 16
+104 S0: 231 steps, 60182 nodes, development 6.14 s, closing 1.35 s, geometry 0.69 s, shared left 0, moved in round 1: 661, last round with a move: 28
+104 Bm: 231 steps, 60645 nodes, development 6.14 s, closing 1.61 s, geometry 0.76 s, shared left 0, moved in round 1: 252, last round with a move: 36, taken back: 1934
+104 B0: 231 steps, 60669 nodes, development 6.14 s, closing 1.85 s, geometry 0.72 s, shared left 0, moved in round 1: 176, last round with a move: 19, taken back: 1195
+104 Bs: 231 steps, 60420 nodes, development 6.14 s, closing 2.69 s, geometry 0.69 s, shared left 0, moved in round 1: 479, last round with a move: 36, taken back: 19640

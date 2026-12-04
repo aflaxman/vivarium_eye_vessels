@@ -1,0 +1,9 @@
+05:15:01 pinned engine, eye 6501: 228 steps, 60981 rows, growth 5.88 s CPU, 543 + 49 leaves
+05:15:11 pinned engine, eye 6508: 216 steps, 61164 rows, growth 5.44 s CPU, 533 + 49 leaves
+05:15:23 pinned engine, eye 6516: 230 steps, 61188 rows, growth 6.31 s CPU, 538 + 49 leaves
+05:15:35 pinned engine, eye 6524: 237 steps, 60538 rows, growth 6.5 s CPU, 533 + 49 leaves
+eye 6501: state 540 of 543 leaves of the pinned run equal in U (differ: ['/#keys', '/mesh/#keys', '/params/#keys'] []); node table 49 of 49 (differ: [] [])
+eye 6508: state 530 of 533 leaves of the pinned run equal in U (differ: ['/#keys', '/mesh/#keys', '/params/#keys'] []); node table 49 of 49 (differ: [] [])
+eye 6516: state 535 of 538 leaves of the pinned run equal in U (differ: ['/#keys', '/mesh/#keys', '/params/#keys'] []); node table 49 of 49 (differ: [] [])
+eye 6524: state 530 of 533 leaves of the pinned run equal in U (differ: ['/#keys', '/mesh/#keys', '/params/#keys'] []); node table 49 of 49 (differ: [] [])
+leaves that differ and are no list of keys: 0

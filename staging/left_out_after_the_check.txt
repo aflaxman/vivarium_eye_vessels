@@ -1,0 +1,26 @@
+# Files that were in the copy when the two checks of the second snapshot read it and were left out after them.
+# Paths are relative to octa/. Lines that start with # are ignored.
+
+# Named by a check as to be removed: a second listing of the processes of the machine (it is on the deny list now).
+eval/e35_design/scout/machine_after.txt
+
+# Left by a check for the owner of the project to decide, and not in the first snapshot: tables of the new material
+# that hold statistics of ROSE-1 under a general name (the first of them also one number of the raw volume without
+# its citation).
+forms/fit/out/presets_fitted.json
+forms/fit/out/fit__angiovue_3mm__A_noedge.json
+forms/fit/out/fit__angiovue_3mm__B_noedge.json
+forms/fit/out/fit__angiovue_3mm__real_l8_d14.json
+forms/fit/out/fit__angiovue_3mm__real_noedge_d14.json
+forms/verify/out/check_cost.json
+
+# The numbers of these tables in another form: the logs of four of the fits, and one table written out as a
+# document.
+forms/fit/out/fit__angiovue_3mm__A_noedge.log
+forms/fit/out/fit__angiovue_3mm__B_noedge.log
+forms/fit/out/fit__angiovue_3mm__real_l8_d14.log
+forms/fit/out/fit__angiovue_3mm__real_noedge_d14.log
+forms/verify/out/check_cost.md
+
+# Beside octa/: the diff of the instrument with all its files, package_side_branches/octa-instrument_78feeba_on_19c8f28.diff.
+# In its place: the same diff without the sections of six files, and the diff of the first snapshot.

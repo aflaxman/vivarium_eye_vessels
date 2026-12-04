@@ -1,0 +1,144 @@
+110c110
+<     if len(rs) < 2:
+---
+>     if not rs:
+113a114,115
+>     if len(rs) == 1:  # second builder, 14:10 UTC: a test of which one k was run whole (group d) has its rate effect read too (addendum 4.2); nothing can be said over k
+>         return line + ". No other k was run at both rates on this test"
+117a120,165
+> def group_d_words(test: str, t: dict, plan: dict) -> str:
+>     """Second builder, 14:10 UTC. The last item of section 5 of the addendum, for a test of group d: whether what the second experiment's check wrote from two experiments has a
+>     counterpart at the k that this experiment ran whole there. A fixed form of words, filled from results.json: the statements of the sets are counted, nothing is chosen."""
+>     if test not in plan["not_clean_for_the_projects_pictures"]:
+>         return ""
+>     out = []
+>     for k, kd in t["k"].items():
+>         sets = kd["sets"]
+>         if any(s["statement"] == "incomplete" for s in sets.values()):
+>             continue
+>         by: dict[str, list[str]] = {}
+>         for sname, s in sets.items():
+>             by.setdefault(s["statement"], []).append(f"`{sname}`" + (" ‡" if sname in plan["project_sets"][test] else ""))
+>         counts = "; ".join(f"**{st}**: {', '.join(names)}" for st, names in by.items())
+>         fast = [x for s in sets.values() for x in s["fast_means"]]
+>         slow = [x for s in sets.values() for x in s["slow_means"]]
+>         rate = {i: kd["rate_effect"][i]["reading"] for i in kd["rate_effect"] if kd["rate_effect"][i]["n"] == 3}
+>         starts = ", ".join(f"`{i}`" + (" ‡" if i in plan["project_sets"][test] else "") + f" {f4(kd['rate_effect'][i]['mean'])} {r}" for i, r in rate.items() if i != "scratch")
+>         out.append(f"**What the second experiment's check wrote from two experiments, held against k = {k} here** (addendum 5; ONE TRAINING per set; ‡ a set of the project, for whose pictures this validation part is not clean). "
+>                    f"(i) 'At equal rates no start differs from scratch by a point at twenty labels': at k = {k} the statements are {counts}. The mean differences to scratch run from {f4(min(fast))} to {f4(max(fast))} "
+>                    f"with both arms at 0.002 and from {f4(min(slow))} to {f4(max(slow))} with both at 0.0003. "
+>                    f"(ii) 'On Giarratano with one label the low rate protects what a pre-trained network knows': at k = {k} on this test the rate effect (an arm at 0.002 minus the same arm at 0.0003) reads "
+>                    f"{rate.get('scratch', 'not run')} for training from scratch ({f4(kd['rate_effect']['scratch']['mean']) if 'scratch' in rate else '–'}) and, for the starts: {starts}. "
+>                    "A start is read as protected by the low rate only where its rate effect reads down.")
+>     return "\n\n".join(out)
+> 
+> 
+> def ks_with_a_start(t: dict) -> list[str]:
+>     """Second builder, 14:28 UTC: the k of a test at which this experiment ran at least one start at one rate with three draws (a k at which it ran training from scratch alone has no difference to word)."""
+>     return [k for k, kd in t["k"].items() if any(s[r] != "incomplete" for s in kd["sets"].values() for r in RATE)]
+> 
+> 
+> def scratch_alone_words(t: dict) -> list[str]:
+>     """Second builder, 14:28 UTC: a k at which this experiment ran training from scratch and no start: one fixed sentence, from results.json."""
+>     out = []
+>     for k, kd in t["k"].items():
+>         if k in ks_with_a_start(t):
+>             continue
+>         for r, a in kd["arms"].get("scratch", {}).items():
+>             if a["n"] == 3:
+>                 out.append(f"**k = {k}: training from scratch at {RATE[r]} is the one arm that was run here** (the block of the starts at k = {k} was cut by the budget rule): Dice {a['mean']:.4f} ± {a['sd']:.4f} "
+>                            f"({' / '.join(f'{x:.4f}' for x in a['per_draw'])}). No start was run at k = {k} in this experiment, so no difference is formed inside it and nothing is read. The tables set this mean beside the "
+>                            "records of the two earlier experiments; every difference formed that way is marked † and is a description (addendum 4.11; section 6).")
+>     return out
+> 
+> 
+130a179,182
+>             ups = [k for k in t["k"] if (d := t["k"][k]["rate_effect"].get("scratch")) and d.get("n") == 3 and d["reading"] == "up"]
+>             if ups:  # second builder, 14:10 UTC: the sentence that section 5 of the addendum fixes for this outcome ('The rate.')
+>                 L += [f"By section 5 of the addendum: at k = {', '.join(ups)}, where training from scratch at 0.0003 reads below training from scratch at 0.002, the first test's unequal difference "
+>                       "(a start at 0.0003 minus scratch at 0.002) holds a rate effect of that size. The tables print its two parts: start minus scratch with both at 0.0003, and scratch at 0.0003 minus scratch at 0.002.", ""]
+135,136c187,188
+<             for k, kd in t["k"].items():
+<                 L.append(f"  - {set_sentence(test, k, sname, kd)}")
+---
+>             for k in ks_with_a_start(t):
+>                 L.append(f"  - {set_sentence(test, k, sname, t['k'][k])}")
+139a192,198
+>         group_d = group_d_words(test, t, plan)
+>         if group_d:
+>             L += ["", group_d]
+>         alone = scratch_alone_words(t)
+>         if alone:
+>             L += [""] + alone
+>         where = ("on this validation part of OCTA-500" if clean else "on the validation part of OCTA-500 and by 0.076 to 0.082 of cl-F1 on that of ROSE-1 deep; for this test nothing of the kind was measured")
+142c201
+<               "simulated set again moved its score before any label by 0.003 to 0.004 of Dice on this validation part of OCTA-500; passed on, not verified here; the two trainings of a set do not show it).", ""]
+---
+>               f"simulated set again moved its score before any label by 0.003 to 0.004 of Dice {where}; passed on, not verified here; the two trainings of a set do not show it).", ""]
+147,148c206,207
+<             for k, kd in t["k"].items():
+<                 L.append(f"  - {pair_sentence(k, kd['pairs'][n])}")
+---
+>             for k in ks_with_a_start(t):
+>                 L.append(f"  - {pair_sentence(k, t['k'][k]['pairs'][n])}")
+159a219,223
+> def mark_of(plan: dict, test: str, sname: str) -> str:
+>     """Second builder, 14:29 UTC: the double dagger of a set of the project on a test whose validation part is not clean for its pictures."""
+>     return " ‡" if test in plan["not_clean_for_the_projects_pictures"] and sname in plan["project_sets"][test] else ""
+> 
+> 
+162c226
+<     ks = list(t["k"])
+---
+>     ks = ks_with_a_start(t)
+175c239,240
+<         L.append(f"| `{sname}` | " + " | ".join(cells) + f" | {t['over_k']['sets'][sname]['carried']} |")
+---
+>         over = t["over_k"]["sets"][sname]["carried"]
+>         L.append(f"| `{sname}`{mark_of(plan, test, sname)} | " + " | ".join(cells) + f" | {'one k was run whole' if over == 'incomplete' and len(ks) == 1 else over} |")
+186a252,259
+> 
+>     def beyond(i: str) -> str:  # second builder, 14:10 UTC: the row of the second check's table F6.3; a description, no reading is made of it
+>         if i == "scratch" or kd["vs_scratch"][i]["fast"]["n"] != 3 or kd["vs_scratch"][i]["slow"]["n"] != 3:
+>             return ""
+>         d = [a - b for a, b in zip(kd["vs_scratch"][i]["fast"]["per_draw"], kd["vs_scratch"][i]["slow"]["per_draw"])]
+>         return f"{f4(sum(d) / 3)} ({' / '.join(f4(x) for x in d)})"
+> 
+>     L.append("| more than it gives scratch (per draw; a description) | " + " | ".join(beyond(i) for i in inits) + " |")
+198c271
+<     ks = list(t["k"])
+---
+>     ks = ks_with_a_start(t)
+202c275
+<         L.append(f"| `{sname}` minus scratch | " + " | ".join(f"{pt(t['k'][k]['sets'][sname]['fast_means'])} / {pt(t['k'][k]['sets'][sname]['slow_means'])}" for k in ks) + " |")
+---
+>         L.append(f"| `{sname}`{mark_of(plan, test, sname)} minus scratch | " + " | ".join(f"{pt(t['k'][k]['sets'][sname]['fast_means'])} / {pt(t['k'][k]['sets'][sname]['slow_means'])}" for k in ks) + " |")
+270a344,367
+> def arm_words(doc: dict, plan: dict, test: str, k: str, init: str, rate: str) -> str:
+>     """Second builder, 14:29 UTC: one arm of one cell as a table row, from results.json (for a k at which one arm was run)."""
+>     a = doc["tests"][test]["k"][k]["arms"][init][rate]
+>     head = "| arm | Dice on the validation part (mean ± SD; draw 0 / 1 / 2) | thresholds | score on the k trained images | end loss | marked share |"
+>     row = (f"| {'from scratch' if init == 'scratch' else init} at {RATE[rate]} | {a['mean']:.4f} ± {a['sd']:.4f} ({' / '.join(f'{x:.4f}' for x in a['per_draw'])}) | "
+>            f"{' / '.join(str(x) for x in a['thresholds'])} | {a['fit']:.4f} | {a['end_loss']:.4f} | {a['marked']:.3f} |")
+>     return "\n".join([head, "|---|---|---|---|---|---|", row])
+> 
+> 
+> def second_words() -> str:
+>     """Second builder, 14:15 UTC: what its own computation (code/fe_second.py -> second.json) found, in a fixed form of words."""
+>     s = json.loads((fd_paths.REAL_ROOT / "second.json").read_text())
+>     a, c = s["A"], s["C"]
+>     blocks = c["records_by_block"]
+>     whole = sum(v.split(" of ")[0] == v.split(" of ")[1] for v in blocks.values())
+>     return (f"- The second builder's computation (`code/fe_second.py`, code of its own: it imports nothing of the table maker, of the first test's rule or of `fe_check.py`; written after numbers were seen). "
+>             f"Part A, the tables 'start by rate' of ROSE-1 superficial and Giarratano, in which this experiment's means stand beside the two earlier experiments' and which `fe_check.py` does not cover: "
+>             f"{a['agree']} values agree with `results.json` (the means and the experiment each comes from, what the higher rate gives, a start against scratch at each rate, the first test's unequal difference, "
+>             f"the readings, the marks and the daggers); {len(a['differ'])} differ. Part B, the ranges, counts and means that sections 0, 6 and 9 state: computed from the records and held against the text by eye, sentence by sentence. "
+>             f"Part C: {c['trainings_with_a_record']} of the {c['trainings_planned']} planned trainings and {s['readings']} readings have a record; {whole} of the {len(blocks)} blocks are whole and the others have none "
+>             f"({', '.join(k.split(':')[0] for k, v in blocks.items() if v.split(' of ')[0] == '0')}); records that are no cell of the plan: {len(c['records_that_are_no_cell_of_the_plan'])}; "
+>             f"records that overlap in time: {len(c['records_that_overlap_in_time'])}; versions of the code among the records: {c['versions_of_the_code']}; first record started {c['first_and_last_record'][0]} UTC, last ended {c['first_and_last_record'][1]} UTC.")
+> 
+> 
+281a379
+>     text = text.replace("<<SECOND-CHECK>>", second_words())
+285a384
+>     text = re.sub(r"<<ARM (\w+) (\d+) (\w+) (\w+)>>", lambda m: arm_words(doc, plan, m.group(1), m.group(2), m.group(3), m.group(4)), text)

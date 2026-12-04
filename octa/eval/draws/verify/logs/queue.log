@@ -1,0 +1,86 @@
+2026-12-04 15:57:41 queue of the check started (pid 2942): 23 jobs in the list, 0 done; budget 45 min of jobs, 0.0 spent; load average 6.98
+2026-12-04 15:57:41 start  cell_fast_k20_d1_null_s0; load average 6.98
+2026-12-04 15:59:56 done   cell_fast_k20_d1_null_s0: wall 136 s, cpu 68 s, peak 508 MB, peak load seen 8.01, exit 0, result written
+2026-12-04 15:59:56 start  cell_slow_k5_d2_null_s1; load average 7.80
+2026-12-04 16:01:22 done   cell_slow_k5_d2_null_s1: wall 86 s, cpu 50 s, peak 488 MB, peak load seen 7.99, exit 0, result written
+2026-12-04 16:01:22 start  cell_fast_k5_d0_U_s2; load average 6.95
+2026-12-04 16:02:41 done   cell_fast_k5_d0_U_s2: wall 79 s, cpu 46 s, peak 486 MB, peak load seen 7.29, exit 0, result written
+2026-12-04 16:02:41 start  cell_slow_k20_d1_U_s2; load average 7.29
+2026-12-04 16:04:35 done   cell_slow_k20_d1_U_s2: wall 114 s, cpu 68 s, peak 509 MB, peak load seen 7.29, exit 0, result written
+2026-12-04 16:04:35 start  zero_probe; load average 6.44
+2026-12-04 16:07:35 done   zero_probe: wall 180 s, cpu 117 s, peak 526 MB, peak load seen 6.56, exit 0, result written
+2026-12-04 16:07:35 start  pretrain_null_s0_again; load average 6.07
+2026-12-04 16:13:05 done   pretrain_null_s0_again: wall 330 s, cpu 250 s, peak 566 MB, peak load seen 7.00, exit 0, result written
+2026-12-04 16:13:05 start  probe_slow_k1_d0_U_s0; load average 4.69
+2026-12-04 16:13:47 done   probe_slow_k1_d0_U_s0: wall 41 s, cpu 39 s, peak 486 MB, peak load seen 4.75, exit 0, result written
+2026-12-04 16:13:47 start  probe_slow_k1_d0_null_s0; load average 4.59
+2026-12-04 16:14:24 done   probe_slow_k1_d0_null_s0: wall 37 s, cpu 35 s, peak 487 MB, peak load seen 4.59, exit 0, result written
+2026-12-04 16:14:24 start  probe_slow_k1_d0_U_s1; load average 4.43
+2026-12-04 16:14:57 done   probe_slow_k1_d0_U_s1: wall 33 s, cpu 31 s, peak 484 MB, peak load seen 4.48, exit 0, result written
+2026-12-04 16:14:57 start  probe_slow_k1_d0_null_s1; load average 4.31
+2026-12-04 16:15:33 done   probe_slow_k1_d0_null_s1: wall 36 s, cpu 35 s, peak 481 MB, peak load seen 4.31, exit 0, result written
+2026-12-04 16:15:33 start  probe_slow_k1_d0_U_s2; load average 4.17
+2026-12-04 16:16:12 done   probe_slow_k1_d0_U_s2: wall 39 s, cpu 33 s, peak 484 MB, peak load seen 4.36, exit 0, result written
+2026-12-04 16:16:12 start  probe_slow_k1_d0_null_s2; load average 4.36
+2026-12-04 16:16:54 done   probe_slow_k1_d0_null_s2: wall 42 s, cpu 34 s, peak 487 MB, peak load seen 4.68, exit 0, result written
+2026-12-04 16:16:54 start  probe_slow_k1_d1_U_s0; load average 4.68
+2026-12-04 16:17:35 done   probe_slow_k1_d1_U_s0: wall 40 s, cpu 34 s, peak 481 MB, peak load seen 5.97, exit 0, result written
+2026-12-04 16:17:35 start  probe_slow_k1_d1_null_s0; load average 5.97
+2026-12-04 16:18:17 done   probe_slow_k1_d1_null_s0: wall 42 s, cpu 34 s, peak 486 MB, peak load seen 5.97, exit 0, result written
+2026-12-04 16:18:17 start  probe_slow_k1_d1_U_s1; load average 5.49
+2026-12-04 16:18:51 done   probe_slow_k1_d1_U_s1: wall 34 s, cpu 31 s, peak 484 MB, peak load seen 5.65, exit 0, result written
+2026-12-04 16:18:51 start  probe_slow_k1_d1_null_s1; load average 4.80
+2026-12-04 16:19:25 done   probe_slow_k1_d1_null_s1: wall 34 s, cpu 33 s, peak 487 MB, peak load seen 4.80, exit 0, result written
+2026-12-04 16:19:25 start  probe_slow_k1_d1_U_s2; load average 4.35
+2026-12-04 16:20:00 done   probe_slow_k1_d1_U_s2: wall 35 s, cpu 33 s, peak 483 MB, peak load seen 4.37, exit 0, result written
+2026-12-04 16:20:00 start  probe_slow_k1_d1_null_s2; load average 4.24
+2026-12-04 16:20:38 done   probe_slow_k1_d1_null_s2: wall 38 s, cpu 33 s, peak 484 MB, peak load seen 4.53, exit 0, result written
+2026-12-04 16:20:38 start  probe_slow_k1_d2_U_s0; load average 4.49
+2026-12-04 16:21:14 done   probe_slow_k1_d2_U_s0: wall 35 s, cpu 33 s, peak 484 MB, peak load seen 4.67, exit 0, result written
+2026-12-04 16:21:14 start  probe_slow_k1_d2_null_s0; load average 4.43
+2026-12-04 16:21:49 done   probe_slow_k1_d2_null_s0: wall 35 s, cpu 33 s, peak 488 MB, peak load seen 4.43, exit 0, result written
+2026-12-04 16:21:49 start  probe_slow_k1_d2_U_s1; load average 3.95
+2026-12-04 16:22:22 done   probe_slow_k1_d2_U_s1: wall 33 s, cpu 32 s, peak 489 MB, peak load seen 3.95, exit 0, result written
+2026-12-04 16:22:22 start  probe_slow_k1_d2_null_s1; load average 3.93
+2026-12-04 16:22:56 done   probe_slow_k1_d2_null_s1: wall 34 s, cpu 32 s, peak 489 MB, peak load seen 3.93, exit 0, result written
+2026-12-04 16:22:56 start  probe_slow_k1_d2_U_s2; load average 3.66
+2026-12-04 16:23:29 done   probe_slow_k1_d2_U_s2: wall 33 s, cpu 31 s, peak 487 MB, peak load seen 3.68, exit 0, result written
+2026-12-04 16:23:29 start  probe_slow_k1_d2_null_s2; load average 3.33
+2026-12-04 16:24:03 done   probe_slow_k1_d2_null_s2: wall 34 s, cpu 33 s, peak 484 MB, peak load seen 3.33, exit 0, result written
+2026-12-04 16:24:03 start  probe_fast_k5_d0_U_s0; load average 2.81
+2026-12-04 16:24:43 done   probe_fast_k5_d0_U_s0: wall 40 s, cpu 38 s, peak 492 MB, peak load seen 2.86, exit 0, result written
+2026-12-04 16:24:43 start  probe_fast_k5_d0_null_s0; load average 2.85
+2026-12-04 16:25:22 done   probe_fast_k5_d0_null_s0: wall 39 s, cpu 37 s, peak 488 MB, peak load seen 3.19, exit 0, result written
+2026-12-04 16:25:22 start  probe_fast_k5_d0_U_s1; load average 2.94
+2026-12-04 16:25:59 done   probe_fast_k5_d0_U_s1: wall 37 s, cpu 35 s, peak 488 MB, peak load seen 2.94, exit 0, result written
+2026-12-04 16:25:59 start  probe_fast_k5_d0_null_s1; load average 2.11
+2026-12-04 16:26:36 done   probe_fast_k5_d0_null_s1: wall 37 s, cpu 36 s, peak 489 MB, peak load seen 2.11, exit 0, result written
+2026-12-04 16:26:36 start  probe_fast_k5_d0_U_s2; load average 1.93
+2026-12-04 16:27:16 done   probe_fast_k5_d0_U_s2: wall 40 s, cpu 37 s, peak 489 MB, peak load seen 1.93, exit 0, result written
+2026-12-04 16:27:16 start  probe_fast_k5_d0_null_s2; load average 1.92
+2026-12-04 16:27:54 done   probe_fast_k5_d0_null_s2: wall 38 s, cpu 36 s, peak 490 MB, peak load seen 1.95, exit 0, result written
+2026-12-04 16:27:54 start  probe_fast_k5_d1_U_s0; load average 1.97
+2026-12-04 16:28:35 done   probe_fast_k5_d1_U_s0: wall 40 s, cpu 38 s, peak 495 MB, peak load seen 2.30, exit 0, result written
+2026-12-04 16:28:35 start  probe_fast_k5_d1_null_s0; load average 2.25
+2026-12-04 16:29:15 done   probe_fast_k5_d1_null_s0: wall 40 s, cpu 37 s, peak 492 MB, peak load seen 2.25, exit 0, result written
+2026-12-04 16:29:15 start  probe_fast_k5_d1_U_s1; load average 1.99
+2026-12-04 16:29:56 done   probe_fast_k5_d1_U_s1: wall 41 s, cpu 40 s, peak 489 MB, peak load seen 2.54, exit 0, result written
+2026-12-04 16:29:56 start  probe_fast_k5_d1_null_s1; load average 2.54
+2026-12-04 16:30:41 done   probe_fast_k5_d1_null_s1: wall 45 s, cpu 44 s, peak 488 MB, peak load seen 3.53, exit 0, result written
+2026-12-04 16:30:41 start  probe_fast_k5_d1_U_s2; load average 3.53
+2026-12-04 16:31:22 done   probe_fast_k5_d1_U_s2: wall 41 s, cpu 39 s, peak 489 MB, peak load seen 3.81, exit 0, result written
+2026-12-04 16:31:22 start  probe_fast_k5_d1_null_s2; load average 3.24
+2026-12-04 16:32:06 done   probe_fast_k5_d1_null_s2: wall 44 s, cpu 42 s, peak 489 MB, peak load seen 3.24, exit 0, result written
+2026-12-04 16:32:06 start  probe_fast_k5_d2_U_s0; load average 2.83
+2026-12-04 16:32:47 done   probe_fast_k5_d2_U_s0: wall 41 s, cpu 39 s, peak 492 MB, peak load seen 2.83, exit 0, result written
+2026-12-04 16:32:47 start  probe_fast_k5_d2_null_s0; load average 2.42
+2026-12-04 16:33:28 done   probe_fast_k5_d2_null_s0: wall 41 s, cpu 40 s, peak 486 MB, peak load seen 2.42, exit 0, result written
+2026-12-04 16:33:28 start  probe_fast_k5_d2_U_s1; load average 2.29
+2026-12-04 16:34:11 done   probe_fast_k5_d2_U_s1: wall 43 s, cpu 42 s, peak 492 MB, peak load seen 2.95, exit 0, result written
+2026-12-04 16:34:11 start  probe_fast_k5_d2_null_s1; load average 2.95
+2026-12-04 16:34:55 done   probe_fast_k5_d2_null_s1: wall 44 s, cpu 42 s, peak 491 MB, peak load seen 3.21, exit 0, result written
+2026-12-04 16:34:55 start  probe_fast_k5_d2_U_s2; load average 3.16
+2026-12-04 16:35:40 done   probe_fast_k5_d2_U_s2: wall 44 s, cpu 42 s, peak 488 MB, peak load seen 3.16, exit 0, result written
+2026-12-04 16:35:40 start  probe_fast_k5_d2_null_s2; load average 2.92
+2026-12-04 16:36:24 done   probe_fast_k5_d2_null_s2: wall 44 s, cpu 43 s, peak 487 MB, peak load seen 3.01, exit 0, result written
+2026-12-04 16:36:24 queue of the check ended (every job of the list has its result): 42 jobs run in this call in 38.7 min; waited 0.0 min for the machine; 38.7 min of jobs in all calls; failed none

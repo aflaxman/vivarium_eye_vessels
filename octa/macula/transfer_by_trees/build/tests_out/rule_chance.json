@@ -1,0 +1,22 @@
+{
+ "what": "three trainings per set, independent and normal with the SD between trainings of one set as the unit; a difference is a changed set's training minus U's of the same seed (SD of one difference: 1.41)",
+ "a_pair_passes_by_chance_no_floor": 0.211172,
+ "one_sign_in_all_three_by_chance": 0.2501125,
+ "at_least_one_of_the_two_pairs_of_a_test_passes_no_floor": 0.3595215,
+ "at_least_one_of_the_eight_pairs_of_four_tests_passes_no_floor": 0.8317255334058524,
+ "a_pair_passes_by_chance_with_a_floor_of": {
+  "0.5 SD between trainings": 0.1951295,
+  "1 SD between trainings": 0.125514,
+  "1.5 SD between trainings": 0.0504285,
+  "2 SD between trainings": 0.012885,
+  "3 SD between trainings": 0.0002445
+ },
+ "a_true_difference_is_read": {
+  "1 SD between trainings": 0.4053705,
+  "2 SD between trainings": 0.744619,
+  "3 SD between trainings": 0.9368785,
+  "5 SD between trainings": 0.999227,
+  "8 SD between trainings": 1.0
+ },
+ "note": "the two readings of a pair are of the same networks, so asking for both lowers these chances by an amount that this simulation does not know; they are upper bounds for the rule"
+}

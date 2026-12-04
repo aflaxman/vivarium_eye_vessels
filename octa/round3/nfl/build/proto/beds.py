@@ -597,7 +597,9 @@ PARAMS["nfl"] = dict(
     step=0.020,  # mm (rpc_step); written as two pieces of 10 um
     join_every=0.14, join_reach=0.07, join_same=0.040,  # mm (rpc_join_every, rpc_join_reach, rpc_join_same)
     wall_um=4.0,  # a capillary ends this far before the wall of a drawn vessel (rpc_wall)
-    depth_gap_um=2.0,  # (not in the specification) "the lumen of the vessel holds the depth of the sheet": widened by the radius of a capillary of the eye and this gap
+    depth_gap_um=1.0,  # (not in the specification) "the lumen of the vessel holds the depth of the sheet": widened by the radius of the widest capillary of the eye (1.45 x half its lumen) and this gap
+    at_a_wall="interrupt",  # (not in the specification) "interrupt": a capillary is not made where a drawn lumen is in its way and goes on beyond; "end": the text of item 4, it ends at the first such place
+    least_part=0.04,  # mm (not in the specification): a part of a capillary between two interruptions shorter than this is not made
     link_every=0.30, link_reach=0.12, link_keep=0.2,  # mm, mm, share of the edge's length kept from its junctions (rpc_link_every, rpc_link_reach)
     lumen_sd=0.13,  # log SD of the lumen between vessels (specification 5.3)
     fibre_raphe=(-8.0, 0.0), fibre_fovea=0.08, fibre_nasal=(2.0, 3.0),  # the fibre axis of specification 2.1

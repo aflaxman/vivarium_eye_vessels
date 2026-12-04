@@ -1,0 +1,70 @@
+
+==== started 2026-12-04 11:51:30 UTC, load average 2.28 ====
+  ok   the planted addendum has another SHA-256 than the real one
+  ok   a record made under another addendum is refused, not used
+  ok   a reading with no label made under another addendum is refused
+  ok   a draw of the labelled images that the plan does not have (3) is refused
+  ok   a k that the plan does not have (2) is refused
+  ok   a test that the plan does not have (ROSE-1 superficial) is refused
+  ok   a test that the plan does not have (ROSE-1 deep) is refused
+  ok   a test that the plan does not have (Giarratano) is refused
+  ok   a variant of the second experiment ('base') is refused
+  ok   a start that the plan does not have (the earlier simulator's network, `kreitner`) is refused
+  ok   a reading with no label of a network from scratch is refused
+  ok   a reading with no label on a test that the plan does not have is refused
+  ok   a VALIDATION image planted as the draw of a cell is refused before any training (from scratch)
+  ok   a VALIDATION image planted as the draw of a cell is refused before any training (from a saved network)
+  ok   a TEST identifier planted as the draw of a cell is refused before any training (from scratch)
+  ok   a TEST identifier planted as the draw of a cell is refused before any training (from a saved network)
+  ok   images that are not the draw the addendum lists are refused
+  ok   a saved network with another SHA-256 than the addendum's is refused
+  ok   a network of the null set that is named by the SHA-256 of a network of U is refused
+  ok   a start of the null set whose FILE is a network of U is refused (the SHA-256 is not the addendum's)
+  ok   a reading with no label at another threshold than its record's is refused
+  ok   a reading with no label held against the record of ANOTHER training of the same set is refused (the record names another file)
+  ok   a reading with no label that does not give the scores of its record again is refused (the earlier set's first network against its second network's record)
+  ok   the harness's own loader of the test part of octa500_3m is refused
+  ok   the harness's own loader of the test part of rose1_svc is refused
+  ok   the harness's own loader of the test part of giarratano is refused
+  ok   no training was started by any refusal
+  ok   no record was written by any refusal
+section refusals: 28 of 28 checks hold (2026-12-04 11:51:36 UTC)
+  ok   `U_s0`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set U, seed 0
+  ok   `U_s1`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set U, seed 1
+  ok   `U_s2`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set U, seed 2
+  ok   `null_s0`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set null, seed 0
+  ok   `null_s1`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set null, seed 1
+  ok   `null_s2`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set null, seed 2
+  ok   `earlier_s0`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set earlier, seed 0
+  ok   `earlier_s1`: the file loads into the harness's U-Net with every key (118305 parameters) and has the addendum's SHA-256; set earlier, seed 1
+  ok   `U_s0` and `U_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.888)
+  ok   `U_s0` and `U_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.922)
+  ok   `U_s0` and `null_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.861)
+  ok   `U_s0` and `null_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.931)
+  ok   `U_s0` and `null_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.893)
+  ok   `U_s0` and `earlier_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.865)
+  ok   `U_s0` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.950)
+  ok   `U_s1` and `U_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.869)
+  ok   `U_s1` and `null_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.899)
+  ok   `U_s1` and `null_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.885)
+  ok   `U_s1` and `null_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.888)
+  ok   `U_s1` and `earlier_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.933)
+  ok   `U_s1` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.871)
+  ok   `U_s2` and `null_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.901)
+  ok   `U_s2` and `null_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.946)
+  ok   `U_s2` and `null_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.851)
+  ok   `U_s2` and `earlier_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.888)
+  ok   `U_s2` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.872)
+  ok   `null_s0` and `null_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.921)
+  ok   `null_s0` and `null_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.852)
+  ok   `null_s0` and `earlier_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.823)
+  ok   `null_s0` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.937)
+  ok   `null_s1` and `null_s2` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.867)
+  ok   `null_s1` and `earlier_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.844)
+  ok   `null_s1` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.787)
+  ok   `null_s2` and `earlier_s0` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.852)
+  ok   `null_s2` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.889)
+  ok   `earlier_s0` and `earlier_s1` are two files and two networks (32 of 32 tensors differ; outputs on one real training picture differ by up to 0.896)
+  ok   28 pairs of the eight networks compared; the two that are nearest on that picture: null_s1 and earlier_s1 (0.787)
+section weights: 37 of 37 checks hold (2026-12-04 11:51:37 UTC)
+==== ended 2026-12-04 11:51:38 UTC, exit 0 ====

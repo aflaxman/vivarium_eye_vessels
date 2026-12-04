@@ -1,0 +1,19 @@
+W-D17    cost 2.68 | cv 0.23 [0.15, 0.328]; B 0.2 [0.2, 0.376]; depth 7.19 [3.28, 20]; smooth 0.0606 [0, 0.367]; lmax 4 [4, 9.78]; pairs 3 [1, 3] (17 s)
+    misses (SD): {'aroma:ridge_over_V': 0.022, 'aroma:ridge_beading_cv': -0.043, 'aroma:wide_grain_cv': 0.129, 'aroma:wide_edge_um': -1.5, 'aroma:V_over_W': 0.639}
+    surface residual (SD): {'aroma:ridge_over_V': 0.549, 'aroma:ridge_beading_cv': 0.619, 'aroma:wide_grain_cv': 0.87, 'aroma:wide_edge_um': 0.15, 'aroma:V_over_W': 0.933}
+    cost by P: {'1': 2.34, '2': 2.44, '3': 2.68}  lowest in bootstrap: {'1': 0.42, '2': 0.36, '3': 0.22}
+    share of bootstrap minima at the box: {'cv': 0.22, 'B': 0.91, 'depth': 0.1, 'smooth': 0.09, 'lmax': 0.78, 'pairs': 0.94}
+W-I1     cost 2.96 | cv 0.219 [0.15, 0.308]; B 0.2 [0.2, 0.329]; depth 8.25 [0, 20]; smooth 0.0625 [0, 0.176]; lmax 4 [4, 14]; pairs 3 [1, 3] (34 s)
+    misses (SD): {'aroma:ridge_over_V': 0.103, 'aroma:ridge_beading_cv': 0.004, 'aroma:wide_grain_cv': -0.036, 'aroma:wide_edge_um': -1.444, 'aroma:V_over_W': 0.929}
+    surface residual (SD): {'aroma:ridge_over_V': 0.563, 'aroma:ridge_beading_cv': 0.623, 'aroma:wide_grain_cv': 0.66, 'aroma:wide_edge_um': 0.127, 'aroma:V_over_W': 0.979}
+    cost by P: {'1': 2.52, '2': 2.75, '3': 2.96}  lowest in bootstrap: {'1': 0.545, '2': 0.25, '3': 0.205}
+    share of bootstrap minima at the box: {'cv': 0.21, 'B': 0.88, 'depth': 0.2, 'smooth': 0.15, 'lmax': 0.81, 'pairs': 0.96}
+W-light  cost 3.33 | cv 0.216 [0.172, 0.358]; B 0.2 [0.2, 0.206]; smooth 0 [0, 0.102]; wcap 0.363 [0, 0.4]; twide 0.6 [0.6, 1.4]; pairs 3 [1, 3] (46 s)
+    misses (SD): {'aroma:ridge_over_V': 0.113, 'aroma:ridge_beading_cv': 0.152, 'aroma:wide_grain_cv': -1.029, 'aroma:wide_edge_um': -1.085, 'aroma:V_over_W': 1.027}
+    surface residual (SD): {'aroma:ridge_over_V': 0.39, 'aroma:ridge_beading_cv': 0.699, 'aroma:wide_grain_cv': 0.543, 'aroma:wide_edge_um': 0.133, 'aroma:V_over_W': 0.591}
+    cost by P: {'1': 4.16, '2': 3.43, '3': 3.33}  lowest in bootstrap: {'1': 0.225, '2': 0.395, '3': 0.38}
+    share of bootstrap minima at the box: {'cv': 0.0, 'B': 0.97, 'smooth': 0.53, 'wcap': 0.47, 'twide': 0.79, 'pairs': 0.94}
+LN-D17   cost 6.60 | cv 0.209 [0.12, 0.242]; B 0.2 [0.2, 0.318]; smooth 0.0592 [0, 0.244] (48 s)
+    misses (SD): {'aroma:ridge_over_V': -0.435, 'aroma:ridge_beading_cv': -0.96, 'aroma:wide_grain_cv': 1.105, 'aroma:wide_edge_um': -1.533, 'aroma:V_over_W': 1.384}
+    surface residual (SD): {'aroma:ridge_over_V': 0.324, 'aroma:ridge_beading_cv': 0.675, 'aroma:wide_grain_cv': 0.361, 'aroma:wide_edge_um': 0.087, 'aroma:V_over_W': 0.783}
+    share of bootstrap minima at the box: {'cv': 0.09, 'B': 0.54, 'smooth': 0.42}

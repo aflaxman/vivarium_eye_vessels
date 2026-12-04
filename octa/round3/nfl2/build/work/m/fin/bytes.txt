@@ -1,0 +1,15 @@
+eye6001_3mm_fovea nodes:same segments:same layers:same
+eye6001_4p5mm_disc nodes:same segments:same layers:same
+eye6001_6mm_fovea nodes:same segments:same layers:same
+eye6002_3mm_fovea nodes:same segments:same layers:same
+eye6002_4p5mm_disc nodes:same segments:same layers:same
+eye6003_3mm_fovea nodes:same segments:same layers:same
+eye6003_4p5mm_disc nodes:same segments:same layers:same
+eye6004_3mm_fovea nodes:same segments:same layers:same
+eye6004_4p5mm_disc nodes:same segments:same layers:same
+eye6005_3mm_fovea nodes:same segments:same layers:same
+eye6005_6mm_fovea nodes:same segments:same layers:same
+eye6006_3mm_fovea nodes:same segments:same layers:same
+eye6007_3mm_fovea nodes:same segments:same layers:same
+eye6008_3mm_fovea nodes:same segments:same layers:same
+14 of 14 with the same bytes in all three files

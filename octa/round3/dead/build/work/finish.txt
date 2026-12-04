@@ -1,0 +1,27 @@
+design.md 955 lines; not filled: []
+BUILT : The three fields with the second judge's wiring rows and solve and the same tissue on the pairs: 12 eyes (6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6904, 6906, 6911, 6912); the odd field for 10 of them. For 12 more eyes (6901, 6902, 6903, 6905, 6907, 6908, 6909, 6910, 6913, 6914, 6915, 6916) only the 6 mm field was built with the frozen copy, with the judge's wiring rows and without the solve: the queue was cut for time. Fields at the nerve head with the frozen copy: 4 eyes (6001, 6003, 6005, 6904). For the fields that were not built with the frozen copy, what the rule leaves and takes i
+RIM : 3 mm at the fovea: 29 vessels (2.8 mm) in 8 of 12 fields, where the delivered networks of the same fields have 24 (2.4 mm) in 6; 4 mm about (0.5, 0): 11 vessels (1.2 mm) in 5 of 12 fields, where the delivered networks of the same fields have 14 (2.0 mm) in 5; 6 mm at the fovea: 34 vessels (3.8 mm) in 16 of 24 fields, where the delivered networks of the same fields have 32 (4.7 mm) in 16.
+TIPS : mended 16 / 127 / 570 in 12 / 12 / 24 fields of 3 / 4 / 6 mm; delivered 13 / 97 / 386; with the order alone 14 / 123 / 558. Nearly all of the increase is the order: a tip that only round 1's bed 0 touched is bare when the ties are made, and is tied to a node of the three beds within 0.08 mm or left bare. None is in a field proper of the macula by the judge's row.
+COST : 3 mm at the fovea: build 12 s in the median and 19 s at most, peak 353 MB and 372 MB at most (12 fields); 4 mm about (0.5, 0): build 16 s in the median and 22 s at most, peak 450 MB and 472 MB at most (12 fields); 6 mm at the fovea: build 22 s in the median and 33 s at most, peak 561 MB and 597 MB at most (24 fields) (with two to five queues of this stage and other work on the machine).
+MEASURED : nothing left standing on no way in what is saved in 62 fields of 24 eyes built with the copy (12 of 3 mm, 12 of 4 mm, 24 of 6 mm, 10 odd, 4 at the nerve head), and by the census scan in none of the 96 fields of the 24 eyes (in the built box, outside what is saved, one field of the 96 holds a dead part wider than the bound: eye 6916 at 6 mm, 1.9 mm, cut by the box in the corner of the halo); by the second judge's rows 0 vessels on no way, 0 blind ends and 0 islands in every field proper. Taken out of what is saved: 0.85 % of the length not drawn in a 3 mm field (0.56 to 1.21), 0.87 % in a 4 mm 
+STILL : 3 mm at the fovea: superficial 0.148 (0.127 to 0.177), intermediate 0.100 (0.086 to 0.111), deep 0.101 (0.081 to 0.127); 4 mm about (0.5, 0): superficial 0.154 (0.133 to 0.177), intermediate 0.102 (0.093 to 0.113), deep 0.103 (0.084 to 0.133); 6 mm at the fovea: superficial 0.164 (0.147 to 0.176), intermediate 0.107 (0.099 to 0.118), deep 0.107 (0.096 to 0.120)
+A1_TOTAL : 15,617,458 pieces held against each other in 8 rows of pairs: 0 without the same piece, 0 with another lumen, 0 with another label
+A4_TOTAL : {"fields": 62, "left_saved": 0, "left_box": 1, "no_way": 0, "blind": 0, "islands": 0}
+| field | fields built (eyes) | left standing on no way: in what is saved / in the built box (fields) | judge B, field proper: vessels on no way / blind ends / islands / bare tips of drawn vessels | taken on a branch wider than 0.5 mm, of what is saved: fields; mm | taken out of what is saved, % of the length not drawn: mean (least to most) | pieces of what is saved decided otherwise on the smaller box |
+|---|---|---|---|---|---|---|
+| 3 mm at the fovea | 12 | 0 / 0 | 0 / 0 / 0 / 0 | 3; 4.14 | 0.85 (0.56 to 1.21) | 0 |
+| 4 mm about (0.5, 0) | 12 | 0 / 0 | 0 / 0 / 0 / 0 | 4; 7.46 | 0.87 (0.64 to 1.17) | 0 |
+| 6 mm at the fovea | 24 | 0 / 1 | 0 / 0 / 0 / 0 | 7; 10.41 | 0.85 (0.63 to 1.19) | 0 |
+| 3 mm about (0.137, -0.291) | 10 | 0 / 0 | 0 / 0 / 0 / 0 | 2; 5.36 | 0.81 (0.57 to 1.18) | 0 |
+| 4.5 mm about the nerve head | 4 | 0 / 0 | 0 / 0 / 0 / 165 | 3; 5.60 | 0.76 (0.60 to 0.87) | 0 |
+  | eye and field | halo 0.6 mm: pieces of what is saved without the same piece (each way); another lumen; in the field proper; how far inside what is saved | halo 0.8 mm | halo 1.5 mm |
+  |---|---|---|---|
+  | 6001, 3 mm at the fovea | 25 and 0; 0; 0; 0.12 mm (deep 25) | 0 and 0; 0; 0 | 0 and 0; 0; 0 |
+  | 6002, 3 mm at the fovea | 0 and 0; 0; 0 | 0 and 0; 0; 0 | 0 and 0; 0; 0 |
+  | 6003, 3 mm about its case | 2 and 2; 17; 0; 0.10 mm (deep 2) | 0 and 0; 10; 0 | 0 and 0; 0; 0 |
+  | 6007, 3 mm at the fovea | 76 and 83; 55; 0; 0.13 mm (deep 70, connecting 6) | 0 and 0; 0; 0 | 0 and 0; 0; 0 |
+  | 6904, 3 mm about its case | 0 and 62; 4; 0; 0.17 mm | 0 and 0; 13; 0 | 0 and 0; 0; 0 |
+  | 6911, 4 mm about (0.5, 0) | 0 and 0; 10; 0 | 0 and 0; 0; 0 | 0 and 0; 0; 0 |
+  | 6912, 3 mm at the fovea | 0 and 0; 0; 0 | 0 and 0; 0; 0 | 0 and 0; 0; 0 |
+spec_step11_amended.md 151 lines; not filled: []
+findings.md 82 lines; not filled: []

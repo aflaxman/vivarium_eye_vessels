@@ -1,0 +1,1018 @@
+{
+ "sections": {
+  "guards": {
+   "started_utc": "2026-12-04 04:48:14",
+   "ended_utc": "2026-12-04 04:48:16",
+   "code_sha256": {
+    "few_rate": {
+     "fd_core.py": "4d8cf54935e12aeb024573c61c623a541bfc9c1da2e718ac92684ce72d70884e",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "2b0ab8074ad384f92c30174cfa1953a1dca6a39c6e534b75b119720837ea8dc5",
+     "fd_paths.py": "98369034b9f72ced5db95ffea7c58435fa0c00e3a38d5a9f64e519b6187d6213",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "dde4fef15cfe8bb71edb9d12c2ed8a23ac1dccad6f4baebbffe637b2cc97dcc4"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "guards",
+     "test": "the guard is the file of this folder and is installed on both doors of the harness",
+     "holds": true,
+     "result": "datasets.load and datasets._grey are wrapped in this process"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of giarratano through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of giarratano: this experiment reads the training and vali"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of giarratano through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of giarratano: only the training and validation parts are "
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of octa500_3m through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of octa500_3m: this experiment reads the training and vali"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of octa500_3m through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of octa500_3m: only the training and validation parts are "
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_svc through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_svc: this experiment reads the training and valid"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_svc through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_svc: only the training and validation parts are r"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_dvc through datasets.load",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and valid"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the TEST part of rose1_dvc through fd_guards.load_part",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_dvc: only the training and validation parts are r"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set rose2, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'rose2': the tests of this experiment are ('giarratano"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set octa500_6m, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'octa500_6m': the tests of this experiment are ('giarr"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set rose1_svc_dvc, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'rose1_svc_dvc': the tests of this experiment are ('gi"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the set rose1_svc_thick, which is no part of this experiment",
+     "holds": true,
+     "result": "refused to load 'rose1_svc_thick': the tests of this experiment are ('"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the loader of ROSE-O",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "guards",
+     "test": "no file was opened by any of the refused calls",
+     "holds": true,
+     "result": "0 files opened"
+    },
+    {
+     "section": "guards",
+     "test": "refused before the file is touched: 24 paths of test parts and of sets outside the experiment (a link into a test folder among them)",
+     "holds": true,
+     "result": "not refused: []; the opener was called 0 times"
+    },
+    {
+     "section": "guards",
+     "test": "let through: 8 paths of training and validation parts and one outside the real sets",
+     "holds": true,
+     "result": "the opener was called 8 times"
+    },
+    {
+     "section": "guards",
+     "test": "an honest run passes and names its images",
+     "holds": true,
+     "result": "{'trained_on': ['a1', 'a2'], 'scored_ids': ['b1', 'b2']}"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a TEST image trained on",
+     "holds": true,
+     "result": "refused: a TEST image would be trained on: ['c1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a VALIDATION image trained on",
+     "holds": true,
+     "result": "refused: a VALIDATION image would be trained on: ['b1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a trained image that is of no part",
+     "holds": true,
+     "result": "refused: trained images that are not of the training part: ['zz']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a trained image scored",
+     "holds": true,
+     "result": "refused: an image would be scored that was trained on: ['a1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a TEST image scored",
+     "holds": true,
+     "result": "refused: a TEST image would be scored: ['c1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: fewer images scored than the validation part",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['b1'], validation part ['b1'"
+    },
+    {
+     "section": "guards",
+     "test": "refused: the validation part scored in another order",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['b2', 'b1'], validation part"
+    },
+    {
+     "section": "guards",
+     "test": "refused: an image of the training part scored beside the validation part",
+     "holds": true,
+     "result": "refused: the scored images are not exactly the validation part (scored ['b1', 'b2', 'a2'], validatio"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a scored image of a unit that was trained on",
+     "holds": true,
+     "result": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['unit-a1']"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a scored picture that is a trained picture under another name",
+     "holds": true,
+     "result": "refused: the scored image b2 is, pixel for pixel, the trained image a1"
+    },
+    {
+     "section": "guards",
+     "test": "refused: an image drawn twice",
+     "holds": true,
+     "result": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "section": "guards",
+     "test": "refused: nothing to train on",
+     "holds": true,
+     "result": "nothing to train on, or an image is drawn twice"
+    },
+    {
+     "section": "guards",
+     "test": "refused: a split of the harness that is not the one this stage was written for",
+     "holds": true,
+     "result": "the split of giarratano (val) in the harness's datasets.py is not the one this stage was w"
+    },
+    {
+     "section": "guards",
+     "test": "loading the training and validation parts of the two tests of this experiment gives exactly the images of the splits",
+     "holds": true,
+     "result": "4 parts"
+    },
+    {
+     "section": "guards",
+     "test": "and opens no file of a test part (every file the harness really opened was recorded below the guard)",
+     "holds": true,
+     "result": "150 files opened; in a test folder or with a test number: 0"
+    },
+    {
+     "section": "guards",
+     "test": "python -O (which removes assert statements) does not switch the guards off",
+     "holds": true,
+     "result": "exit 1; fd_guards.GuardError: refused to load the part 'test' of rose1_svc: this experiment reads the training and val"
+    }
+   ],
+   "other_code_sha256": {
+    "fr_tables.py": "58e32fe57dd78b6319235ac7e700983da815aec0ef0b563a4a6c252d5b409e1f",
+    "fd_tables.py": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826",
+    "fd_queue.py": "852874eca25ffa29c887d9d35a50a5cece8ac4829d6dabed9a0dcf02e83de985",
+    "fr_tests.py": "8a0cd95d3e6cc8ee6fd4a1238683d266f3b1e01424a5d1140317a94c73956832",
+    "fr_tests_torch.py": "8f33087f8d75e3eaf203c4a7e54e81e5c23967295f41575236961e927e7d9802",
+    "fr_make_addendum.py": "13a83a4f50ec1f06981c087792ccb3ead91cf29f1429c8bf3322d4a05bd34c1f"
+   }
+  },
+  "copies": {
+   "started_utc": "2026-12-04 04:48:16",
+   "ended_utc": "2026-12-04 04:48:16",
+   "code_sha256": {
+    "few_rate": {
+     "fd_core.py": "4d8cf54935e12aeb024573c61c623a541bfc9c1da2e718ac92684ce72d70884e",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "2b0ab8074ad384f92c30174cfa1953a1dca6a39c6e534b75b119720837ea8dc5",
+     "fd_paths.py": "98369034b9f72ced5db95ffea7c58435fa0c00e3a38d5a9f64e519b6187d6213",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "dde4fef15cfe8bb71edb9d12c2ed8a23ac1dccad6f4baebbffe637b2cc97dcc4"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "copies",
+     "test": "the kept original of fd_guards.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "b35c036aaeb1206f"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_tables.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "568f2df5317f2d2a"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_machine.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "8d25f5f9878c2f0c"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_paths.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "94bc4aad86bd8609"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_plan.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "f275dc67cf9fddf4"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_core.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "251abcb5d1d21a53"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_run_one.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "35816a57b3adde94"
+    },
+    {
+     "section": "copies",
+     "test": "the kept original of fd_queue.py is the first test's file as it lies there now",
+     "holds": true,
+     "result": "b60038afd096a35c"
+    },
+    {
+     "section": "copies",
+     "test": "fd_guards.py of this folder is the first test's file, byte for byte",
+     "holds": true,
+     "result": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a"
+    },
+    {
+     "section": "copies",
+     "test": "fd_tables.py of this folder is the first test's file, byte for byte",
+     "holds": true,
+     "result": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826"
+    },
+    {
+     "section": "copies",
+     "test": "fd_machine.py of this folder is the first test's file, byte for byte",
+     "holds": true,
+     "result": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891"
+    },
+    {
+     "section": "copies",
+     "test": "fd_paths.py is a changed copy, and its changes are written down line by line",
+     "holds": true,
+     "result": "14 lines of the first test's file removed or changed, 23 lines added: logs/diff_fd_paths.txt"
+    },
+    {
+     "section": "copies",
+     "test": "fd_plan.py is a changed copy, and its changes are written down line by line",
+     "holds": true,
+     "result": "26 lines of the first test's file removed or changed, 56 lines added: logs/diff_fd_plan.txt"
+    },
+    {
+     "section": "copies",
+     "test": "fd_core.py is a changed copy, and its changes are written down line by line",
+     "holds": true,
+     "result": "177 lines of the first test's file removed or changed, 79 lines added: logs/diff_fd_core.txt"
+    },
+    {
+     "section": "copies",
+     "test": "fd_run_one.py is a changed copy, and its changes are written down line by line",
+     "holds": true,
+     "result": "60 lines of the first test's file removed or changed, 20 lines added: logs/diff_fd_run_one.txt"
+    },
+    {
+     "section": "copies",
+     "test": "fd_queue.py is a changed copy, and its changes are written down line by line",
+     "holds": true,
+     "result": "73 lines of the first test's file removed or changed, 49 lines added: logs/diff_fd_queue.txt"
+    },
+    {
+     "section": "copies",
+     "test": "the harness's files (train, datasets, metrics, models, experiments, paths) are the ones the first test's records were made with",
+     "holds": true,
+     "result": "train.py 15ad03b10f; datasets.py bf4ac114ba; metrics.py c2dfbfddc0; models.py 2d7ad01712; experiments.py b7f4ff6fd9; paths.py 138e7d1bc6"
+    },
+    {
+     "section": "copies",
+     "test": "the guards that the first test's records were made with are this folder's fd_guards.py",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "copies",
+     "test": "the rule functions of the first test read as its addendum says (one sign, mean above spread, floor, wider grid)",
+     "holds": true,
+     "result": "six cells and three sequences"
+    }
+   ],
+   "other_code_sha256": {
+    "fr_tables.py": "58e32fe57dd78b6319235ac7e700983da815aec0ef0b563a4a6c252d5b409e1f",
+    "fd_tables.py": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826",
+    "fd_queue.py": "852874eca25ffa29c887d9d35a50a5cece8ac4829d6dabed9a0dcf02e83de985",
+    "fr_tests.py": "8a0cd95d3e6cc8ee6fd4a1238683d266f3b1e01424a5d1140317a94c73956832",
+    "fr_tests_torch.py": "8f33087f8d75e3eaf203c4a7e54e81e5c23967295f41575236961e927e7d9802",
+    "fr_make_addendum.py": "13a83a4f50ec1f06981c087792ccb3ead91cf29f1429c8bf3322d4a05bd34c1f"
+   }
+  },
+  "tables": {
+   "started_utc": "2026-12-04 04:48:16",
+   "ended_utc": "2026-12-04 04:48:16",
+   "code_sha256": {
+    "few_rate": {
+     "fd_core.py": "4d8cf54935e12aeb024573c61c623a541bfc9c1da2e718ac92684ce72d70884e",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "2b0ab8074ad384f92c30174cfa1953a1dca6a39c6e534b75b119720837ea8dc5",
+     "fd_paths.py": "98369034b9f72ced5db95ffea7c58435fa0c00e3a38d5a9f64e519b6187d6213",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "dde4fef15cfe8bb71edb9d12c2ed8a23ac1dccad6f4baebbffe637b2cc97dcc4"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "tables",
+     "test": "the table maker runs on the hand-made records and writes both files",
+     "holds": true,
+     "result": "cratchpad/octa/eval/few_rate/build/tests_out/tables/results.json: 40 of 40 jobs have a record; 1 records not used; 24 records of the first test read beside them"
+    },
+    {
+     "section": "tables",
+     "test": "records: 40 of this experiment used (40 jobs planned), the one of another addendum listed and not used; 24 of the first test read, the one of another addendum left out",
+     "holds": true,
+     "result": "40 used; not used: ['fewrate__foreign.json: made under another addendum (eeeeeeeeeeee)']; first test: 24 read"
+    },
+    {
+     "section": "tables",
+     "test": "first test, null set minus scratch at k = 20: -0.012 / -0.012 / -0.011, mean -0.01167, reads down",
+     "holds": true,
+     "result": "-0.01167 down"
+    },
+    {
+     "section": "tables",
+     "test": "first test, earlier simulator minus scratch: mean -0.00533, nothing (under the floor)",
+     "holds": true,
+     "result": "-0.00533 nothing (the mean is under the floor of 0.010)"
+    },
+    {
+     "section": "tables",
+     "test": "RATE, null set minus base scratch: +0.002 / +0.003 / +0.001, nothing (under the floor); formed inside this experiment",
+     "holds": true,
+     "result": "+0.00200 nothing"
+    },
+    {
+     "section": "tables",
+     "test": "RATE, earlier simulator minus base scratch: +0.015 / +0.016 / +0.015, reads up",
+     "holds": true,
+     "result": "+0.01533 up"
+    },
+    {
+     "section": "tables",
+     "test": "RATE, a start whose gain does not hold with the wider grid: nothing",
+     "holds": true,
+     "result": "nothing (it does not hold with the wider grid)"
+    },
+    {
+     "section": "tables",
+     "test": "LONG, null set minus LONG scratch: -0.012 / -0.013 / -0.011, reads down; lower on its training images in every draw (0.82 against 0.83)",
+     "holds": true,
+     "result": "-0.01200 down fit -0.010"
+    },
+    {
+     "section": "tables",
+     "test": "LONG, earlier simulator: mixed signs, nothing; not lower on its training images (0.83 against 0.83)",
+     "holds": true,
+     "result": "nothing (the draws do not agree in sign)"
+    },
+    {
+     "section": "tables",
+     "test": "\u2020 the first test's start minus SLOW scratch (both 0.0003): +0.048 / +0.045 / +0.048, marked as formed between the experiments",
+     "holds": true,
+     "result": "+0.04700 up"
+    },
+    {
+     "section": "tables",
+     "test": "SLOW minus base, from scratch: -0.060 / -0.057 / -0.059, reads down, inside this experiment",
+     "holds": true,
+     "result": "-0.05867 down"
+    },
+    {
+     "section": "tables",
+     "test": "LONG minus base, from scratch: +0.010 in every draw, reads up (the mean is on the floor, not under it)",
+     "holds": true,
+     "result": "+0.01000 up"
+    },
+    {
+     "section": "tables",
+     "test": "\u2020 RATE minus the first test's run of the same start: +0.014 / +0.015 / +0.012, marked",
+     "holds": true,
+     "result": "+0.01367"
+    },
+    {
+     "section": "tables",
+     "test": "statement, null set: RATE 'no difference shown; the cost that the first test read is not read', LONG 'still below and still fits worse'; the variants do NOT agree",
+     "holds": true,
+     "result": "no difference to from scratch is shown; the cost t | STILL BELOW from scratch, and still lower on its o"
+    },
+    {
+     "section": "tables",
+     "test": "share of the first test's deficit that is gone, null set: RATE 1 - 0.002 / -0.01167 = 117 %, LONG 1 - (-0.012 / -0.01167) = -3 %",
+     "holds": true,
+     "result": "1.171, -0.029"
+    },
+    {
+     "section": "tables",
+     "test": "statement, a start that reads down under LONG and is lower on its training images: 'has not taken the handicap out'",
+     "holds": true,
+     "result": "STILL BELOW from scratch, and still lower on its own training images i"
+    },
+    {
+     "section": "tables",
+     "test": "statement, earlier simulator: RATE 'HELPS', LONG 'no difference'; no share where... the first test's differences are all negative, so a share is formed (388 %)",
+     "holds": true,
+     "result": "3.875"
+    },
+    {
+     "section": "tables",
+     "test": "the verdict: (a) SLOW reads down, (b) three of three starts mended under RATE: THE HANDICAP WAS REAL",
+     "holds": true,
+     "result": "THE HANDICAP WAS REAL: the rate alone co; 3 of 3"
+    },
+    {
+     "section": "tables",
+     "test": "base cells: identical to the first test's record in draws 0 and 1, DIFFERENT in draw 2 (a last loss was planted), and the planted start cell identical",
+     "holds": true,
+     "result": "{('kreitner', 0): True, ('scratch', 0): True, ('scratch', 1): True, ('scratch', 2): False}"
+    },
+    {
+     "section": "tables",
+     "test": "k = 1, RATE, null set minus base scratch: -0.010 / -0.020 / -0.015, reads down",
+     "holds": true,
+     "result": "-0.01500 down"
+    },
+    {
+     "section": "tables",
+     "test": "k = 1, \u2020 RATE minus the first test's run of the null set: -0.060 in every draw, reads down (the low rate protected)",
+     "holds": true,
+     "result": "-0.06000 down"
+    },
+    {
+     "section": "tables",
+     "test": "over k under RATE: earlier simulator minus scratch carried up (k = 1 and 20 both up); null set at one k only; LONG has one k: nothing can be carried",
+     "holds": true,
+     "result": "carried, up; at one k only; one k only: nothing can be carried"
+    },
+    {
+     "section": "tables",
+     "test": "pairs under RATE: earlier simulator minus null set +0.013 / +0.013 / +0.014, reads up",
+     "holds": true,
+     "result": "+0.01333 up"
+    },
+    {
+     "section": "tables",
+     "test": "rule 7: the earlier simulator under RATE reads up at k = 20: 'speaks for better use of labels'; the null set does not",
+     "holds": true,
+     "result": "speaks for better use of labels: the gain remains at k = 20"
+    },
+    {
+     "section": "tables",
+     "test": "the markdown names the first test's column, marks numbers formed between the experiments with a dagger, and says what is identical",
+     "holds": true,
+     "result": "243 lines"
+    }
+   ],
+   "other_code_sha256": {
+    "fr_tables.py": "58e32fe57dd78b6319235ac7e700983da815aec0ef0b563a4a6c252d5b409e1f",
+    "fd_tables.py": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826",
+    "fd_queue.py": "852874eca25ffa29c887d9d35a50a5cece8ac4829d6dabed9a0dcf02e83de985",
+    "fr_tests.py": "8a0cd95d3e6cc8ee6fd4a1238683d266f3b1e01424a5d1140317a94c73956832",
+    "fr_tests_torch.py": "8f33087f8d75e3eaf203c4a7e54e81e5c23967295f41575236961e927e7d9802",
+    "fr_make_addendum.py": "13a83a4f50ec1f06981c087792ccb3ead91cf29f1429c8bf3322d4a05bd34c1f"
+   }
+  },
+  "refusals": {
+   "started_utc": "2026-12-04 04:49:21",
+   "ended_utc": "2026-12-04 04:49:23",
+   "code_sha256": {
+    "few_rate": {
+     "fd_core.py": "4d8cf54935e12aeb024573c61c623a541bfc9c1da2e718ac92684ce72d70884e",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "2b0ab8074ad384f92c30174cfa1953a1dca6a39c6e534b75b119720837ea8dc5",
+     "fd_paths.py": "98369034b9f72ced5db95ffea7c58435fa0c00e3a38d5a9f64e519b6187d6213",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "dde4fef15cfe8bb71edb9d12c2ed8a23ac1dccad6f4baebbffe637b2cc97dcc4"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "refusals",
+     "test": "refused: a record under another addendum (it is neither returned nor made again)",
+     "holds": true,
+     "result": "the record /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/tests_out/"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a cell that is no cell of the plan (LONG on Giarratano)",
+     "holds": true,
+     "result": "the cell (long, giarratano, k = 20, draw 0, scratch) is no cell of the plan: this experiment runs the cells that its addendum lists and no o"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a cell that is no cell of the plan (SLOW at k = 1)",
+     "holds": true,
+     "result": "the cell (slow, rose1_svc, k = 1, draw 0, scratch) is no cell of the plan: this experiment runs the cells that its addendum lists and no oth"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a cell that is no cell of the plan (RATE from scratch)",
+     "holds": true,
+     "result": "the cell (rate, rose1_svc, k = 20, draw 0, scratch) is no cell of the plan: this experiment runs the cells that its addendum lists and no ot"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a variant that the plan does not have",
+     "holds": true,
+     "result": "'fast' is no variant of the plan (['base', 'long', 'rate', 'slow'])"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a test that the plan does not have",
+     "holds": true,
+     "result": "octa500_3m is no test of the plan (['rose1_svc', 'giarratano'])"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a start that the plan does not have",
+     "holds": true,
+     "result": "'g1_units_svc' is no start of rose1_svc in the plan (['scratch', 'nullcurves', 'kreitner', 'g1s_units_svc', 'r2_units_all_svc'])"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a draw that the plan does not have",
+     "holds": true,
+     "result": "the cell (rate, rose1_svc, k = 20, draw 3, kreitner) is no cell of the plan: this experiment runs the cells that its addendum lists and no o"
+    },
+    {
+     "section": "refusals",
+     "test": "the test addendum of this root lists a validation region as a draw (the plant)",
+     "holds": true,
+     "result": "['22']"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a VALIDATION image among the trained, through the real function",
+     "holds": true,
+     "result": "refused: a VALIDATION image would be trained on: ['22']"
+    },
+    {
+     "section": "refusals",
+     "test": "the test addendum of this root lists a test identifier as a draw (the plant)",
+     "holds": true,
+     "result": "['31']"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a TEST image among the trained, through the real function",
+     "holds": true,
+     "result": "refused: a TEST image would be trained on: ['31']"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a scored picture that is a trained picture under another name, through the real function",
+     "holds": true,
+     "result": "refused: the scored image 22 is, pixel for pixel, the trained image 9"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a draw that is not the one the addendum lists",
+     "holds": true,
+     "result": "the images of draw 0 (k = 20, giarratano) are not those the addendum lists"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: the TEST part of rose1_svc through the harness's loader",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; the TEST parts are kept for one "
+    },
+    {
+     "section": "refusals",
+     "test": "refused: the TEST part of giarratano through the harness's loader",
+     "holds": true,
+     "result": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; the TEST parts are kept for one"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: the TEST part of octa500_3m through the harness's loader",
+     "holds": true,
+     "result": "refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; the TEST parts are kept for one"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: the TEST part of rose1_dvc through the harness's loader",
+     "holds": true,
+     "result": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and validation parts only; the TEST parts are kept for one "
+    },
+    {
+     "section": "refusals",
+     "test": "refused: the harness's own few-label function, which scores the test part",
+     "holds": true,
+     "result": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; the TEST parts are kept for one"
+    },
+    {
+     "section": "refusals",
+     "test": "refused: a saved network that is not the file the addendum names",
+     "holds": true,
+     "result": "the saved network /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/nullcurves"
+    },
+    {
+     "section": "refusals",
+     "test": "no training was started by any of these cases",
+     "holds": true,
+     "result": "0 calls of train.fit"
+    },
+    {
+     "section": "refusals",
+     "test": "no record was written by any of these cases",
+     "holds": true,
+     "result": "[]"
+    },
+    {
+     "section": "refusals",
+     "test": "the guards are the first test's file, loaded from this folder",
+     "holds": true,
+     "result": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build/code/fd_guards.py"
+    },
+    {
+     "section": "refusals",
+     "test": "refusals: the test process ended in order",
+     "holds": true,
+     "result": "exit 0; started 2026-12-04 04:49:21, ended 2026-12-04 04:49:23 UTC; waited 0.0 s for the machine"
+    },
+    {
+     "section": "refusals",
+     "test": "the queue does not start without an addendum",
+     "holds": true,
+     "result": "NOT STARTED: no addendum at /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b"
+    },
+    {
+     "section": "refusals",
+     "test": "a job does not run without an addendum (and does not load PyTorch)",
+     "holds": true,
+     "result": "2026-12-04 04:49:23 NOT RUN: no addendum at /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8"
+    },
+    {
+     "section": "refusals",
+     "test": "the queue does not start beside a record of another addendum (--dry-run)",
+     "holds": true,
+     "result": "NOT STARTED: 1 records in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "section": "refusals",
+     "test": "the queue does not start beside a record of another addendum (a real start)",
+     "holds": true,
+     "result": "NOT STARTED: 1 records in /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "section": "refusals",
+     "test": "the queue's dry run of the plan: 83 jobs, the three planted cells first, then ROSE-1 superficial k = 20",
+     "holds": true,
+     "result": "83 jobs; first: base__rose1_svc__unet__k20__d0__scratch"
+    }
+   ],
+   "other_code_sha256": {
+    "fr_tables.py": "58e32fe57dd78b6319235ac7e700983da815aec0ef0b563a4a6c252d5b409e1f",
+    "fd_tables.py": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826",
+    "fd_queue.py": "852874eca25ffa29c887d9d35a50a5cece8ac4829d6dabed9a0dcf02e83de985",
+    "fr_tests.py": "8a0cd95d3e6cc8ee6fd4a1238683d266f3b1e01424a5d1140317a94c73956832",
+    "fr_tests_torch.py": "b672277d8f044455eb8a21b72d2ec070c15109e8330e9a0649aa708d6b3909fd",
+    "fr_make_addendum.py": "13a83a4f50ec1f06981c087792ccb3ead91cf29f1429c8bf3322d4a05bd34c1f"
+   }
+  },
+  "plan": {
+   "started_utc": "2026-12-04 04:50:19",
+   "ended_utc": "2026-12-04 04:50:19",
+   "code_sha256": {
+    "few_rate": {
+     "fd_core.py": "4d8cf54935e12aeb024573c61c623a541bfc9c1da2e718ac92684ce72d70884e",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "2b0ab8074ad384f92c30174cfa1953a1dca6a39c6e534b75b119720837ea8dc5",
+     "fd_paths.py": "98369034b9f72ced5db95ffea7c58435fa0c00e3a38d5a9f64e519b6187d6213",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "dde4fef15cfe8bb71edb9d12c2ed8a23ac1dccad6f4baebbffe637b2cc97dcc4"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "plan",
+     "test": "the plan block of the addendum is what the generator makes from the first test's plan block",
+     "holds": true,
+     "result": "addendum 0df52a6dc423f4b8"
+    },
+    {
+     "section": "plan",
+     "test": "it names the first test's addendum as it lies there",
+     "holds": true,
+     "result": "83fdcc9197657366"
+    },
+    {
+     "section": "plan",
+     "test": "starts, scored images, draws, saved networks, floors and every base number are the first test's",
+     "holds": true,
+     "result": "tests ['rose1_svc', 'giarratano'], k ['1', '20']"
+    },
+    {
+     "section": "plan",
+     "test": "the variants are what the addendum says: base (1, 0.002, 0.0003), RATE (1, -, 0.002), LONG (4, 0.002, 0.0003), SLOW (1, 0.0003, -)",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "plan",
+     "test": "steps and rates of the cells: RATE k = 20 from a start 1,000 at 0.002; LONG k = 20 4,000 at 0.0003 and 0.002 from scratch; SLOW 1,000 at 0.0003; RATE k = 1 500 at 0.002",
+     "holds": true,
+     "result": ""
+    },
+    {
+     "section": "plan",
+     "test": "the eight saved networks exist and have the SHA-256 the addendum names",
+     "holds": true,
+     "result": "wrong or missing: []"
+    },
+    {
+     "section": "plan",
+     "test": "83 jobs, no name twice: base 14, RATE 48, LONG 15, SLOW 6",
+     "holds": true,
+     "result": "{'base': 14, 'rate': 48, 'long': 15, 'slow': 6}"
+    },
+    {
+     "section": "plan",
+     "test": "the order of the blocks: planted, ROSE-1 k = 20, Giarratano k = 20, LONG, ROSE-1 k = 1, Giarratano k = 1",
+     "holds": true,
+     "result": "['planted', 'rose1_svc k20: base scratch, RATE, SLOW', 'giarratano k20: base scratch, RATE, SLOW', 'rose1_svc k20: LONG', 'rose1_svc k1: base scratch, RATE', 'giarratano k1: base scratch, RATE']"
+    },
+    {
+     "section": "plan",
+     "test": "the first test has, with its own constants and these very images, every cell that stands beside a cell of this plan",
+     "holds": true,
+     "result": "60 records of the first test read (2 tests x 2 k x 3 draws x 5 starts); missing: []"
+    },
+    {
+     "section": "plan",
+     "test": "the queue's dry run in the real folder lists the 83 jobs under this addendum",
+     "holds": true,
+     "result": "83 jobs, 0 have a record; addendum 0df52a6dc423f4b83f8d86eceacc6ae8dd3231bbbc20908c554cf5177daf6794"
+    }
+   ],
+   "other_code_sha256": {
+    "fr_tables.py": "58e32fe57dd78b6319235ac7e700983da815aec0ef0b563a4a6c252d5b409e1f",
+    "fd_tables.py": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826",
+    "fd_queue.py": "852874eca25ffa29c887d9d35a50a5cece8ac4829d6dabed9a0dcf02e83de985",
+    "fr_tests.py": "8a0cd95d3e6cc8ee6fd4a1238683d266f3b1e01424a5d1140317a94c73956832",
+    "fr_tests_torch.py": "b672277d8f044455eb8a21b72d2ec070c15109e8330e9a0649aa708d6b3909fd",
+    "fr_make_addendum.py": "9382fab6b88beb12ec17b5d14010dd730757c9119806d641dc963faf07eeea0c"
+   }
+  },
+  "reproduce": {
+   "started_utc": "2026-12-04 04:50:19",
+   "ended_utc": "2026-12-04 04:52:34",
+   "code_sha256": {
+    "few_rate": {
+     "fd_core.py": "4d8cf54935e12aeb024573c61c623a541bfc9c1da2e718ac92684ce72d70884e",
+     "fd_guards.py": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+     "fd_plan.py": "2b0ab8074ad384f92c30174cfa1953a1dca6a39c6e534b75b119720837ea8dc5",
+     "fd_paths.py": "98369034b9f72ced5db95ffea7c58435fa0c00e3a38d5a9f64e519b6187d6213",
+     "fd_machine.py": "8d25f5f9878c2f0c640ba18bbf509c48a6259556bda996a627b9620d7f67c891",
+     "fd_run_one.py": "dde4fef15cfe8bb71edb9d12c2ed8a23ac1dccad6f4baebbffe637b2cc97dcc4"
+    },
+    "harness": {
+     "train.py": "15ad03b10fa4231eace5c744d9a80bd6058081743b3b212b50242b14f76a11de",
+     "datasets.py": "bf4ac114ba3ee76ade1fffccba7c04e17dde2a3bc0cb5d3d8ce2bfbd5639509e",
+     "metrics.py": "c2dfbfddc0425fb5d5086508bfa3cfa485a983aad564ede00a1b537c9d86f2f5",
+     "models.py": "2d7ad0171297ede1cfc81d6ac38465a6e0e69dea81530eae6f89dccf12876dd3",
+     "experiments.py": "b7f4ff6fd9d38930bc7b814a9c2454f050424294a0814901517a99d4d0d4d052",
+     "paths.py": "138e7d1bc6635646e938aaaca4dbae7467a9926314a504ea5c9c5dc7b7e69f5d"
+    }
+   },
+   "checks": [
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, scratch: the job script the queue uses ran and wrote its record",
+     "holds": true,
+     "result": "exit 0; base__rose1_svc__unet__k20__d0__scratch.log"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, scratch: the first test's record again, number for number (threshold, score on the trained images, every score of every validation image on both grids, first and last loss, the output check)",
+     "holds": true,
+     "result": "dice 0.7614126408683921 here, 0.7614126408683921 in the first test; largest difference of a score 0.0; fields that differ: []"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, scratch: the record holds the loss of every step, and it is the harness's (the last 50 give loss_last, the first 20 loss_first, to the rounding of the stored list)",
+     "holds": true,
+     "result": "1000 losses; last 50: 0.532628, loss_last 0.532628"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, scratch: made under this addendum, by the code as it is, in the real folder, with no network kept",
+     "holds": true,
+     "result": "lr 0.002, steps 1000, seed 100"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, g1s_units_svc: the job script the queue uses ran and wrote its record",
+     "holds": true,
+     "result": "exit 0; base__rose1_svc__unet__k20__d0__g1s_units_svc.log"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, g1s_units_svc: the first test's record again, number for number (threshold, score on the trained images, every score of every validation image on both grids, first and last loss, the output check)",
+     "holds": true,
+     "result": "dice 0.743321018421333 here, 0.743321018421333 in the first test; largest difference of a score 0.0; fields that differ: []"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, g1s_units_svc: the record holds the loss of every step, and it is the harness's (the last 50 give loss_last, the first 20 loss_first, to the rounding of the stored list)",
+     "holds": true,
+     "result": "1000 losses; last 50: 0.557255, loss_last 0.557255"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell rose1_svc k = 20, draw 0, g1s_units_svc: made under this addendum, by the code as it is, in the real folder, with no network kept",
+     "holds": true,
+     "result": "lr 0.0003, steps 1000, seed 100"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell giarratano k = 1, draw 0, kreitner: the job script the queue uses ran and wrote its record",
+     "holds": true,
+     "result": "exit 0; base__giarratano__unet__k1__d0__kreitner.log"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell giarratano k = 1, draw 0, kreitner: the first test's record again, number for number (threshold, score on the trained images, every score of every validation image on both grids, first and last loss, the output check)",
+     "holds": true,
+     "result": "dice 0.7865994181686389 here, 0.7865994181686389 in the first test; largest difference of a score 0.0; fields that differ: []"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell giarratano k = 1, draw 0, kreitner: the record holds the loss of every step, and it is the harness's (the last 50 give loss_last, the first 20 loss_first, to the rounding of the stored list)",
+     "holds": true,
+     "result": "500 losses; last 50: 0.239476, loss_last 0.239476"
+    },
+    {
+     "section": "reproduce",
+     "test": "planted cell giarratano k = 1, draw 0, kreitner: made under this addendum, by the code as it is, in the real folder, with no network kept",
+     "holds": true,
+     "result": "lr 0.0003, steps 500, seed 100"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing written into eval/runs",
+     "holds": true,
+     "result": "186 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing written into eval/runs_dev",
+     "holds": true,
+     "result": "133 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing written into eval/weights",
+     "holds": true,
+     "result": "125 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing written into eval/code",
+     "holds": true,
+     "result": "39 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing of this stage appeared in the first test's folder",
+     "holds": true,
+     "result": "new entries there, not of this stage: []"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing written into eval/few_dev/runs",
+     "holds": true,
+     "result": "196 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "reproduce",
+     "test": "nothing written into eval/few_dev/code",
+     "holds": true,
+     "result": "17 entries, unchanged in name, size and time"
+    },
+    {
+     "section": "reproduce",
+     "test": "no network and no array is on disk in the folder of this experiment",
+     "holds": true,
+     "result": "0 weight or array files under /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_rate/build"
+    }
+   ],
+   "other_code_sha256": {
+    "fr_tables.py": "58e32fe57dd78b6319235ac7e700983da815aec0ef0b563a4a6c252d5b409e1f",
+    "fd_tables.py": "568f2df5317f2d2aafa8f198735d0d27d3fc98b56a380b1a99a42f6f9516f826",
+    "fd_queue.py": "852874eca25ffa29c887d9d35a50a5cece8ac4829d6dabed9a0dcf02e83de985",
+    "fr_tests.py": "8a0cd95d3e6cc8ee6fd4a1238683d266f3b1e01424a5d1140317a94c73956832",
+    "fr_tests_torch.py": "b672277d8f044455eb8a21b72d2ec070c15109e8330e9a0649aa708d6b3909fd",
+    "fr_make_addendum.py": "9382fab6b88beb12ec17b5d14010dd730757c9119806d641dc963faf07eeea0c"
+   }
+  }
+ }
+}

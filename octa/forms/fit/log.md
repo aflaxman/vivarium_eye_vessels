@@ -440,3 +440,423 @@ Misses at the minimum of the declared fit (ridges over V, beading, grain of wide
    wide. The light's form asks for 0.20 to 0.43.
 4. Depth and limit: not decided. P: 3 is lowest under D17 and I1 (by 0.4 to 0.9: under the rule's 1): stays.
 Running: the checks of the scans (12 OCTAGON check eyes, 10 ROSE-1 check scans; eleven labels each).
+
+## 22:56 The check of the 12 OCTAGON check eyes
+
+**Run**: `make_check_forms.py triton_3mm extra=fit8:real_l8,ne:real_noedge`; `run_check.py octagon self_w part=check`
+(eleven labels, one seed, whole of `stats.measure`; 410 s); `choose.py octagon self_w target=real` ->
+`out/choose__octagon__self_w__real.md` (every statistic, every pair of forms).
+**Result** (miss in SDs between real fit eyes; in brackets in SEs of the 12 pairs; `fit` every number free, `fit8`
+limit held, `ne` the variant with the edge out and the smoothing at the preset's):
+
+| statistic (real mean) | spec | vl | fit W-D17 | fit W-I1 | fit W-light | fit LN-D17 | fit8 W-D17 | fit8 W-I1 | ne W-D17 | ne W-I1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| in the cost: ridges over V (0.502) | +0.49 | +1.23 | +1.10 | +0.37 | +0.45 | +1.37 | +1.15 | +1.02 | +0.75 | +0.75 |
+| in the cost: judge's beading (0.158) | -0.35 | +1.67 | -0.68 | -0.58 | -1.78 | +0.06 | -0.35 | -1.07 | -0.70 | +0.08 |
+| in the cost: grain of wide vessels (0.060) | +0.79 | +1.29 | +0.19 | +0.30 | +0.62 | +1.26 | +0.15 | +1.15 | -0.01 | +0.25 |
+| in the cost: edge of wide vessels (20.4 um) | -1.91 | -1.80 | -1.02 | -0.62 | -0.93 | -1.05 | -0.87 | -0.50 | -1.87 | -1.71 |
+| in the cost: V over W (0.999) | -1.06 | -0.80 | +0.95 | +1.14 | +0.40 | -0.08 | +0.76 | +0.92 | -0.31 | -0.30 |
+| width of ridges (20.6 um) | -1.90 (-7.8) | -1.37 (-5.8) | +0.24 (+0.9) | +0.89 (+3.2) | +0.57 (+2.2) | +0.39 (+1.6) | +0.37 (+1.5) | +1.12 (+5.0) | -1.88 (-8.1) | -1.76 (-7.0) |
+| closed share (0.164) | -0.87 (-3.1) | -1.88 (-6.0) | -2.09 (-7.1) | -2.57 (-8.8) | -1.15 (-4.3) | -1.90 (-6.0) | -2.13 (-6.8) | -2.05 (-6.4) | -1.37 (-4.9) | -1.48 (-4.8) |
+| free ends per mm (24.0) | +2.15 (+8.8) | +3.10 (+12.7) | +3.50 (+10.2) | +3.67 (+10.7) | -0.14 (-0.4) | +3.04 (+8.8) | +3.47 (+9.2) | +2.41 (+9.3) | +2.60 (+9.4) | +2.49 (+10.1) |
+| beading along strands (0.181) | +2.93 | +4.66 | +4.81 | +6.31 | +1.48 | +5.33 | +5.44 | +4.51 | +3.31 | +3.59 |
+| bead correlation at 1 px (0.315) | +3.42 | +2.57 | +4.35 | +5.68 | +5.95 | +5.53 | +5.16 | +5.65 | +3.69 | +2.87 |
+| cut for 15 mm/mm2 (0.330 W) | -0.29 (-2.0) | -0.77 (-5.0) | -1.80 (-9.8) | -2.52 (-11.7) | +0.31 (+2.0) | -1.80 (-10.4) | -2.01 (-13.1) | -1.05 (-6.4) | -0.54 (-3.6) | -0.25 (-1.7) |
+| dimmest tenth of ridges over V (0.383) | +0.13 | -0.23 | -1.57 | -1.49 | +0.46 | -1.54 | -1.59 | -0.93 | -0.56 | +0.05 |
+| floor grain (0.053 W) | -0.38 | -0.36 | -1.08 | -1.77 | -1.22 | -1.37 | -1.64 | -1.21 | -0.23 | +0.05 |
+
+**Reading.**
+1. **What every form misses alike is larger than what sets the forms apart**, on the check eyes as in stage 1's
+   first look: at equal length of line the rendered beds are too open (closed share 0.05 to 0.12 for 0.16), have
+   2 to 4 SD too many free ends (28 to 31 per mm for 24), bead 3 to 6 SD too much by the continuity measure
+   (0.21 to 0.23 for 0.181) with too high a correlation, and have runs a fifth too short. These are statistics
+   of the lines' continuity on a tracer's layout with lumens that step from stretch to stretch; the judge's
+   beading, which is in the cost, is met. The two measures of beading do not agree on what "as beaded as
+   real" is: one more thing a preset cannot claim.
+2. **D17 against I1: no difference that the check eyes carry.** In the variant, where both are treated alike,
+   they differ by under 0.2 SD in the width of ridges, the closed share, the free ends and the beading along
+   strands; I1 is nearer in the judge's beading and the dimmest tenth of ridges (+0.08 against -0.70; +0.05
+   against -0.56), D17 in the grain of wide vessels. Not decided; stage 1 said six scans would not, and twelve
+   do not.
+3. **The smoothing**: at the preset's the ridges are 1.6 to 1.9 um too narrow under every form (-7 to -8 SE)
+   and the edge of wide vessels 3.4 to 3.7 um too sharp; with the fitted +0.13 to +0.15 px (D17) the ridges are
+   right (+0.2 to +0.4 um) and with I1's +0.20 px 0.9 to 1.1 um too wide. So on the Triton the capillaries ask for
+   the smoothing as well as the wide vessels: about +0.13 px. But the fits that take it need a CV of 0.42 to
+   0.55 for the judge's beading and then miss the cut for 15 mm/mm2 by 1 to 2.5 SD and the dimmest tenth of
+   ridges by 0.9 to 1.6 SD (lines broken into bright beads), where the variant at the raw range's CV (0.28 to
+   0.30) has both right (cut -0.25 to -0.54 SD; dimmest tenth +0.05 to -0.56). Smoothing after the merge and a
+   higher CV is not what the real pictures do. Hypothesis: the blur that is missing sits before the
+   speckle is taken (it was refuted for the beam on AngioVue regions, where no more width was needed; it
+   was not probed on the Triton).
+4. The light's form with its fitted tail under a capillary (0.21) is the nearest in the free ends (-0.14 SD),
+   the closed share and the beading along strands, and the farthest in the judge's beading (-1.78) and the
+   bead correlation (+5.95): a tail under capillaries closes lines, and the price shows elsewhere.
+5. The specification's preset as it stands (log-normal 0.30, B 0.50, preset blur) is as near as any fitted
+   form on the check eyes except in the widths (ridges -1.9 um, edge -3.7 um) and V over W (-1.06 SD, -8.1 SE).
+Running: the check of the 10 ROSE-1 check scans.
+
+## 23:01 The check of the 10 ROSE-1 check scans
+
+**Run**: `run_check.py rose1 self_w part=check` (eleven labels, one seed; 454 s; rows restricted), `choose.py rose1 self_w
+target=real` -> `out/choose__rose1__self_w__real.md` (means over the scans).
+**Result** (miss in SD, in SE of the ten pairs; real mean in brackets): width of ridges (20.9 um, SD 0.5): spec -5.4 SD
+(-2.7 um), vl -2.8 (-1.4 um), fit W-D17 -1.0, fit W-I1 -4.1, fit8 W-D17 -0.8, fit8 W-I1 -3.0, ne W-D17 -4.8 (-2.4 um), ne W-I1
+-3.8 (-1.9 um). Closed share (0.081): every label within 0.8 SD. Free ends per mm (20.1): spec -0.3, vl +0.1, fit W-D17
+-2.2, fit W-I1 -0.9, fit8 W-D17 +0.9, fit8 W-I1 -0.1, ne W-D17 -1.1 (-3.0 SE), ne W-I1 -0.3. Beading along strands (0.202): spec
++1.0, vl +1.7, fit8 W-D17 +3.2, fit8 W-I1 +0.7, ne W-D17 -0.3, ne W-I1 +0.6. Cost statistics on the check scans: ridges
+over V (0.553) -0.3 to -2.1 under every label; judge's beading (0.174) spec +1.3, vl +3.5, fit W-D17 -1.9, fit W-I1 -1.2,
+fit8 W-D17 +2.4, fit8 W-I1 +1.0, ne W-D17 -0.2, ne W-I1 +1.2; grain of wide vessels (0.116 real on the check scans, 0.097
+on the fit scans) -0.2 to -2.5; edge (20.5 um) -1.0 to -1.9 everywhere; V over W +0.5 to +1.7 everywhere. Floor level
+-0.8 to -1.6 SD, grain -1.1 to -2.4 SD, black share +1.2 to +3.2 SD under every label.
+**Reading.** (1) D17 against I1 on ROSE-1: mixed (D17 nearer in brightness, judge's beading, closed share, cut;
+I1 in width and free ends); not decided. (2) On the tracer's layouts ridges are 1.4 to 2.7 um too narrow at the
+preset's smoothing under every form, as on OCTAGON; on the hand layouts of the Giarratano regions they were
+right. The comparison of the two kinds of layout on the same regions is queued. (3) The grain of wide vessels
+differs between the fit and check halves of ROSE-1 by 0.019, more than the fits move it: no number may rest
+on it alone. (4) The floor is too low and too smooth under every form: last question.
+Running: fits with the correlation along depth held at the raw volume's values; the planted test of the
+choice on the OCTAGON check eyes; a beam probe on OCTAGON; hand against tracer layouts; the floor; AROMA.
+
+## 23:02 The correlation along depth held at the raw volume's values
+
+**Question**: the pictures leave `speckle_depth_um` open (interval = box, minimum at 0). What do they say of the
+raw volume's value, and which CV goes with it?
+**Run**: `fit_device.py angiovue_3mm ... fixed=lmax:8,smooth:0,depth:14 drop=wide_edge_um tag=real_noedge_d14` and the same
+with the declared cost (`real_l8_d14`); `fit_device.py triton_3mm ... depth:4.2 ... tag=real_noedge_d4`.
+**Result** (variant; cost with the depth held against cost with the depth free, which chose 0):
+AngioVue, 14 um: W-D17 3.38 against 2.77, CV 0.37 [0.31, 0.44], B 0.27 [0.18, 0.39]; W-I1 8.94 against 3.16, CV 0.37 [0.30, 0.43],
+B 0.26 [0.14, 0.36], with the grain of wide vessels +2.0 SD and V over W +1.9 SD. With the declared cost: W-D17 7.78
+against 6.91; W-I1 11.99 against 7.00. Triton, 4.2 um: W-D17 1.33 against 1.29 (CV 0.31, B 0.59); W-I1 1.47 against 1.32 (CV
+0.30, B 0.46).
+**Reading.** On the Triton 4 um along depth changes nothing. On the AngioVue 14 um costs D17 0.6 to 0.9 (not
+decided: a preset may carry it, and the CV that goes with it is 0.37 to 0.42, the bottom of the raw range,
+with a constant of 0.22 to 0.27) and costs I1 5.0 to 5.8, through the grain of wide vessels and V over W. That
+is the one place where the two counts of looks answer differently to a number, and it rests on the
+statistic of which the last entry said that nothing should rest on it alone (its real value differs by
+0.019 between the fit and the check scans). A hypothesis, then: **if the AngioVue's looks are correlated over
+14 um, as the raw volume says a split spectrum makes them, the pictures prefer D17 to I1 at a limit of 8.**
+
+## 23:08 The choice, planted, on the 12 OCTAGON check eyes
+
+**Run**: `run_check.py octagon self_w part=check labels=truth:A,A:W-D17,A:W-I1,A:LN-D17,truth:B,B:... tag=planted` (285 s);
+`choose.py octagon self_w target=A|B tag=planted` -> `out/choose__octagon__self_w__A__planted.md`, `__B__planted.md`.
+**Result** (the planted truth rendered on the check layouts against each form's fit to it; miss in SDs between
+real eyes, in SEs of the 12 pairs):
+
+| statistic kept out | A (truth D17): fit of W-D17 | A: fit of W-I1 | A: fit of LN-D17 | B (truth I1): fit of W-D17 | B: fit of W-I1 | B: fit of LN-D17 |
+|---|---|---|---|---|---|---|
+| width of ridges | -0.42 (-8.0) | +0.40 (+6.3) | +0.03 (+0.4) | -0.81 (-10.6) | +0.07 (+1.0) | -0.08 (-1.3) |
+| closed share | -0.04 (-0.3) | +0.43 (+2.1) | +0.10 (+0.6) | +0.10 (+0.6) | +0.63 (+5.6) | +0.22 (+1.6) |
+| free ends per mm | +0.74 (+6.6) | +0.08 (+0.5) | +0.19 (+1.3) | +1.28 (+5.0) | -0.40 (-1.9) | +0.65 (+3.2) |
+| beading along strands | -0.02 (-0.1) | -0.38 (-1.5) | +0.37 (+1.3) | +0.67 (+3.7) | -1.57 (-6.1) | +0.98 (+6.1) |
+| bead correlation at 1 px | -1.46 (-4.2) | +0.45 (+1.5) | -0.11 (-0.3) | -1.50 (-3.9) | -0.84 (-2.2) | -0.07 (-0.2) |
+| cut for 15 mm/mm2 | -0.01 (-0.1) | -0.46 (-7.6) | -0.40 (-6.5) | -0.93 (-9.7) | +0.59 (+6.7) | -1.07 (-12.8) |
+| dimmest tenth of ridges over V | -0.22 (-2.0) | -0.58 (-4.2) | -0.54 (-5.9) | -0.64 (-5.2) | +0.33 (+2.5) | -0.64 (-4.5) |
+| (in the cost) judge's beading | -0.06 (-0.3) | -0.86 (-4.4) | +0.25 (+1.3) | -0.19 (-0.8) | -1.51 (-8.1) | +0.20 (+0.8) |
+
+**Reading.** With a D17 truth the fit of the right form is the nearer in five of the seven statistics kept
+out (cut, dimmest tenth, closed share, beading along strands, and the judge's beading) and the farther in
+free ends and bead correlation. With an I1 truth the right form's own fit misses its truth by 1.5 SD in both
+measures of beading and by 0.6 SD in the closed share and the cut, the wrong form's by 0.8 to 1.3 SD in width,
+cut and free ends: no winner. **So on scans too the choice does not return a planted form reliably, and a
+form's own fit can miss its own truth by up to 1.5 SD in a statistic kept out.** That is the yardstick for
+the real check eyes: there D17 and I1 differ by under 0.8 SD everywhere when treated alike (not decided),
+while every form misses the closed share by 1.4 to 2.6 SD, the free ends by 2.2 to 3.7 SD and the beading along
+strands by 3 to 6 SD, which is more than a fit's imprecision explains: those are misses of the model or of the
+layouts, shared by all forms.
+
+## 23:10 A probe of the beam on the Triton: width through the beam costs less beading than width through smoothing
+
+**Question**: on OCTAGON's tracer layouts the ridges are 1.6 to 1.9 um too narrow at the preset's smoothing, and
+smoothing after the merge buys the width at a price in beading that the CV then has to pay. Does a wider beam
+(before the speckle) buy it cheaper?
+**Run**: `beam_probe.py octagon self_w ne:W-D17 n=5 seeds=1 beams=8.6,11,14 smooth=0.13` (5 fit eyes; the variant's W-D17:
+CV 0.30, B 0.59, preset smoothing; `out/beam_probe__octagon__self_w.md`).
+**Result** (mean of 5 eyes):
+
+| statistic | real | beam 8.6 um | 11 um | 14 um | 8.6 um with + 0.13 px of smoothing |
+|---|---|---|---|---|---|
+| width of ridges (um) | 20.7 | 18.7 | 19.9 | 21.4 | 20.7 |
+| edge of wide vessels (um) | 19.7 | 16.2 | 17.0 | 18.2 | 17.7 |
+| judge's beading | 0.159 | 0.152 | 0.146 | 0.140 | 0.131 |
+| grain of wide vessels | 0.073 | 0.059 | 0.058 | 0.053 | 0.039 |
+| beading along strands | 0.180 | 0.205 | 0.200 | 0.195 | 0.198 |
+| closed share | 0.110 | 0.086 | 0.088 | 0.078 | 0.067 |
+| free ends per mm | 24.4 | 29.3 | 28.6 | 28.1 | 28.0 |
+| cut for 15 mm/mm2 (W) | 0.345 | 0.323 | 0.320 | 0.318 | 0.315 |
+
+**Reading.** The real width of ridges is reached with a beam of about 12.5 um (between the columns) or with
++0.13 px of smoothing. Through the beam it costs 0.009 of the judge's beading and 0.004 of the grain of wide
+vessels; through smoothing 0.021 and 0.020: **the same width for 0.4 of the beading and a fifth of the grain.**
+Either way the edge of wide vessels gains 1.5 um and stays 2 um short. So on the Triton the missing width
+is better placed in front of the speckle than behind it, and the CV can then stay in the raw range. A
+hypothesis for stage 3, with one fact beside it that I give from memory and did not check: the makers state
+a lateral resolution of 15 um for the AngioVue and 20 um for the Triton and the PLEX Elite; if those are 1/e2
+widths, 8.6 um FWHM (D5) is the AngioVue's and the Triton's is 11.8 um. On the AngioVue's hand layouts no
+more width was wanted (22:31). Whether OCTAGON's missing width is the beam or the tracer's layout is what
+the next entry (the same regions laid out by hand and by the tracer) has to say.
+
+## 23:14 Hand layouts against the tracer's layouts of the same regions; the lumen of a thin line; one lumen for all
+
+**Question**: only if a fit on hand layouts and one on the tracer's agree may the tracer-layout fits of the
+Triton and the PLEX Elite be believed. Two surfaces fitted separately cannot say (a region's cost pins the
+constant to a factor of four), so the comparison is made directly: the SAME 21 fit regions, the SAME numbers
+and seeds, laid out by hand (`hand_w`) and by the tracer (`self_w`, made now with the colleague's
+`width_lumens.py apply giarratano self`: typical ridge 22.9 um, 30 % of the thin length over 9 um; 30 new layout
+files beside the colleague's); likewise every thin lumen + 1 um, and the hand layout with one lumen (`hand`).
+**Run**: `run_check.py giarratano hand_w|self_w|hand part=fit labels=fit8:W-D17,fit8:W-I1,vl[,+1um] seeds=3 tag=kind`;
+`kind_bias.py giarratano hand_w self_w`, `... hand_w hand`, `... hand_w hand_w suffix=+1um` -> `out/kind_bias__giarratano__*.md`.
+(A fault of mine in `kind_bias.py` for the lumen case, two label sets under one key, found by its own traceback
+and mended before any number was read.)
+**Result** (second kind - first kind, mean over 21 regions; the three labels agree, range given; in brackets SDs
+between real regions, and SEs of the 21 pairs):
+
+| statistic | tracer - hand (both with lumens from widths) | thin lumens + 1 um | one lumen of 6.5 um - lumens from widths |
+|---|---|---|---|
+| width of ridges | **-1.25 to -1.35 um** (-1.3 to -1.4 SD; -6.6 to -7.2 SE) | +0.21 um (+0.2 SD; +3.0 to +3.4 SE) | -2.6 to -2.7 um (-2.7 to -2.8 SD) |
+| ridges over W | **-0.033 to -0.042** (-1.0 to -1.2 SD; -3.9 to -5.7 SE) | +0.015 to +0.017 (+0.4 to +0.5 SD) | +0.016 to +0.021 (+0.5 to +0.6 SD) |
+| judge's beading | +0.010 to +0.011 (+0.5 to +0.6 SD; +4.5 SE) | -0.003 to -0.006 (-0.2 to -0.3 SD) | +0.009 to +0.019 (+0.4 to +1.0 SD) |
+| beading along strands | +0.005 to +0.008 (+0.2 to +0.3 SD) | -0.010 to -0.012 (-0.4 to -0.5 SD; -10 to -19 SE) | +0.004 to +0.007 |
+| bead correlation at 1 px | -0.035 to -0.042 (-1.1 to -1.3 SD) | | -0.09 to -0.11 (-2.8 to -3.5 SD) |
+| closed share at equal length | -0.017 to -0.037 (-0.3 to -0.6 SD; -3.1 to -4.1 SE) | +0.006 (+0.1 SD) | -0.020 to -0.024 (-0.3 SD) |
+| free ends per mm | 0.0 to +1.4 | -0.5 to -0.9 | +5.6 to +5.9 (+1.4 SD) |
+| cut for 15 mm/mm2 | -0.018 to -0.023 W (-0.3 SD; -4.5 to -5.3 SE) | +0.019 to +0.024 W (+0.3 SD) | +0.052 to +0.066 W (+0.7 to +0.9 SD) |
+| floor level | -0.015 to -0.019 W (-0.6 to -0.7 SD; -6 to -8 SE) | | +0.019 to +0.030 W |
+
+Against the real regions the same forms sit, on hand layouts / on the tracer's: width of ridges +0.07 to +0.16 SD
+/ -1.20 to -1.32 SD under I1 and `vl`; ridges over W -0.13 to -0.18 / -1.18 to -1.33 SD; judge's beading -0.25 to +0.40 /
++0.24 to +0.97 SD.
+**Reading.**
+1. **The two kinds of layout do not agree.** At the same numbers a tracer's layout renders ridges 1.3 um
+   narrower, 0.035 to 0.04 W dimmer, 0.01 more beaded, a bed 0.02 to 0.04 less closed and a floor 0.017 W lower
+   than the hand layout of the same region, each at 3 to 7 SE. (The tracer draws 20.8 mm/mm2 where the hand drew
+   26.8: fewer neighbours under the beam of every line.)
+2. **So a fit on tracer layouts is biased, by this much**: it asks for 1.3 um of width that the hand layout
+   does not ask for, which is +0.07 px of smoothing (0.2 px are 3.5 um) or +2.2 um of beam; it asks for
+   brighter ridges by one SD, which on scans is about what 0.8 um of lumen or a constant lower by a factor
+   of 1.3 to 1.4 gives; and it asks for 0.5 SD less beading (a CV lower by a few hundredths). The fits of the
+   Triton (and of ROSE-1's scans, which are tracer layouts too) carry these biases: of the Triton's fitted
+   +0.13 px, about +0.07 px is the tracer's; its constant (0.46 to 0.68) and the AngioVue's (0.18 to 0.23) are
+   LOW by a factor of about 1.3, which moves the AngioVue's to 0.24 to 0.30, beside the published 0.32, and the
+   Triton's to 0.6 to 0.9, above the published 0.50. These corrections are measured on 21 AngioVue regions and
+   carried over to scans and to another device by assumption.
+3. The lumen of a thin line: +1 um makes ridges 0.016 W brighter, 0.2 um wider, the cut 0.02 W higher and the
+   beading along strands 0.011 lower; under I1 the regions' cost statistics return a constant 1.7 times as
+   large for it (stage 1: 0.11 of the constant per um, a factor of 1.5 at 0.32). So **the constant is known to a
+   factor of 1.5 to 1.7 per um of what one assumes for the lumen of a traced capillary.**
+4. One lumen for every thin line (stage 1's first layouts) makes ridges 2.6 to 2.7 um narrower and adds 5.7 free
+   ends per mm: the lumens from ridge widths are worth more than any choice of form.
+Running: ROSE-1 with thin lumens + 1 um and ROSE-1's hand layouts (4 fit scans); then the floor; then AROMA.
+
+## 23:17 ROSE-1: thin lumens + 1 um, and ROSE-1's hand layouts (4 fit scans); what one SD of brightness is worth
+
+**Run**: `run_check.py rose1 self_w part=fit n=4 labels=fit8:W-D17,fit8:W-I1,+1um tag=kind`; `run_check.py rose1 hand ... tag=kind`;
+`kind_bias.py rose1 self_w self_w suffix=+1um`, `kind_bias.py rose1 self_w hand` (means in `out/kind_bias__rose1__*.md`; rows
+restricted); `sens.py` (`out/sensitivities.json`: slopes of the surfaces at the fits with the limit held).
+**Result.**
+- Thin lumens + 1 um on the tracer's layouts: ridges over V +0.019 (D17) and +0.034 (I1), which is +0.4 and +0.65 SD;
+  judge's beading -0.002 to -0.003; width of ridges +0.07 and +0.26 um; free ends -1.4 to -1.8 per mm; cut +0.016 to +0.020
+  W. On ROSE-1's surfaces one unit of ln B is -1.3 to -1.4 SD of the ridges over V (and +3.3 to +3.5 SD of the judge's
+  beading), so + 1 um of lumen is a constant larger by a factor of 1.3 to 1.6 (regions under I1: 1.7; stage 1: 1.5).
+- Slopes for the smoothing on ROSE-1: + 0.1 px is -3.5 to -4.4 SD of the judge's beading, -2.5 to -3.4 SD of the
+  grain of wide vessels and +0.5 to +0.6 SD (+1.1 um) of the edge of wide vessels: the edge cannot be bought.
+- ROSE-1's hand layouts (10.3 mm/mm2 of line; thick strokes as vessels with lumens from the stroke's width)
+  against the tracer's: edge of wide vessels +1.6 to +2.0 um softer (-0.2 and -0.8 SD from real, where the
+  tracer's layouts are at -1.2 and -1.6); ridges 2.4 to 2.6 um wider; judge's beading -0.017 to -0.021 (-2.5 to
+  -3.1 SD); V over W -0.12 to -0.14; and at equal length of line nothing can be read (closed share +0.32: a cut
+  for 15 mm/mm2 does not exist on a layout that holds 10).
+**Reading.** (1) The constant moves by a factor of 1.3 to 1.7 per um of assumed lumen, on scans as on regions.
+(2) Correction of 23:14, point 2: the tracer's dimmer ridges (0.035 to 0.04 W) are what 0.8 to 1.8 um of lumen
+give on scans, so a tracer-layout fit has its constant low by a factor of 1.3 to 2, not 1.3 to 1.4: the AngioVue's
+0.18 to 0.23 then stand for 0.24 to 0.46 (the published 0.32 inside), the Triton's 0.46 to 0.68 for 0.6 and more
+(above the published 0.50). (3) **How a wide vessel is laid out moves the edge of wide vessels by as much as
+the whole miss**: with the hand's strokes, whose width changes along a vessel, the edge is 1.6 to 2.0 um softer
+than with the tracer's pieces of one width, and nearly real. So the "edge too sharp" of every fit is at least
+in part the layout of the wide vessels (pieces of one lumen), not the instrument: the edge is no handle on
+`smooth_px`, and the hypothesis of 22:31 (a wide lumen's own soft edge) has a rival that needs no new physics.
+(4) ROSE-1's hand layouts cannot carry a fit of the bed (too few lines).
+
+## 23:20 The floor between the lines of real layouts, against the thickness of the slab
+
+**Question**: what the real floor needs between the capillaries of a real layout as the slab thickens, and
+whether the model's black point or a mask on weak signal makes the growth of grain that the update put into
+`scale_per_um`.
+**Run**: `floor.py rose1 self_w fit8:W-I1 n=6` (78 s; rows restricted), `floor.py octagon self_w fit8:W-I1 n=6` (87 s);
+`out/floor__rose1__self_w.md`, `out/floor__octagon__self_w.md` (all variants, also the grain and the ring's measure).
+**Result** (mean, SD over W, black share; core | slope | edge between lines | ring between lines; SD ring / core):
+AngioVue real 0.030, 0.041, 0.38 | 0.087, 0.068, 0.06 | 0.118, 0.078, 0.02 | 0.121, 0.088, 0.03; 2.12 (slope / core 1.65). No noise:
+0.001 in the ring. Family of 3.9 (version 1): ring 0.068, 0.041; 1.18. With three times the cells: 0.099, 0.042; 1.21. Cut
+0.25: 0.068, 0.042; 1.13. Display's black point: 0.070, 0.042; 1.19. `vl` without growth 0.049, 0.039; 1.13. `vl`: 0.131, 0.102; 2.92;
+slope 0.069, 0.074 with 0.20 black.
+Triton real 0.027, 0.039, 0.41 | 0.069, 0.067, 0.16 | 0.097, 0.078, 0.10 | 0.144, 0.098, 0.04; 2.53 (slope / core 1.74). No noise:
+0.010. Family (version 1): slope 0.085, 0.069; ring 0.129, 0.070; 1.91 (slope / core 1.86). Three times the cells: ring 0.185,
+0.072. Cut 0.25: 0.128, 0.071; 1.82. Black point: 0.133, 0.073; 1.93. `vl` without growth 0.111, 0.069. `vl`: slope 0.100, 0.096; ring
+0.200, 0.125; 3.40. The measure of the whole ring (level, grain): real 0.176, 0.054; `vl` 0.181, 0.048; family 0.133, 0.034.
+**Reading.** (1) A cut (mask or black point) changes nothing in the family of 3.9: the rows are the family's own
+to within 0.004 W, as the algebra says they must be (an exponential tail times a constant). (2) With one
+scale the SD of the full slab is 1.1 to 1.2 times the core's (AngioVue) and 1.8 to 1.9 times (Triton); real 2.1 and
+2.5. (3) The update's growing scale makes the growth and overshoots (2.9 and 3.4; between the lines of the
+Triton's ring 0.200 +- 0.125 for 0.144 +- 0.098). (4) On the Triton the family is right on the vessel-free slope of
+the pit and short only between the lines: the growth there is where the vessels are, not in the noise. On
+the AngioVue it is too smooth already on the vessel-free slope. (5) The AngioVue's grain statistic sits on a
+lattice of three grey levels (0.000, 0.023, 0.044): the SD is what can be read.
+Running: AROMA (PLEX Elite): curve and layouts with lumens from widths, real statistics, design on 6 fit scans.
+
+## 23:27 PLEX Elite (AROMA): layouts with lumens from widths, a design on 6 fit scans, the fits
+
+**Runs**: `aroma_prep.py fit=6 check=6 real=18` (the curve from ridge excess to lumen for the PLEX preset, which the
+colleague's script does not make: ridge 12.8 to 29.1 um for lumens of 6.5 to 30 um; layouts `self_w` for 6 fit and 6
+check scans, typical ridge 23.5 to 28.2 um, 26 to 32 % of the thin length over 9 um; real statistics of 18 fit and 6
+check scans; 36 s); `run_design.py aroma self_w n=6 m=8 mln=5 truths=0` (48 rows per Weibull form; no planted truths:
+no time); `fit_device.py plex_3mm target=real` and the two other fits; `out/tables__plex_3mm.md`.
+A fault of mine found by this set: with six scans a bootstrap draw can hold no scan that has a grain of wide
+vessels (4 of 24 real AROMA scans have none), which made the cost undefined and stopped the fit of the fourth
+form. Mended (`surface.coefficients`: such a draw leaves the statistic out) and the three fits run again; the
+first three forms' numbers were the same before and after.
+**Result.**
+
+| fit | form | cost | CV | B | depth (um) | smooth + | looks_max | P (cost at 1, 2, 3) |
+|---|---|---|---|---|---|---|---|---|
+| declared | W-D17 | 2.68 | 0.23 [0.15, 0.33] | 0.20 [0.20, 0.38] (box) | 7.2 [3.3, 20] | 0.06 [0, 0.37] | 4 [4, 9.8] (box) | 3 (2.34, 2.44, 2.68) |
+| | W-I1 | 2.96 | 0.22 [0.15, 0.31] | 0.20 [0.20, 0.33] (box) | 8.3 [0, 20] | 0.06 [0, 0.18] | 4 [4, 14] (box) | 3 (2.52, 2.75, 2.96) |
+| | W-light | 3.33 | 0.22 [0.17, 0.36] | 0.20 [0.20, 0.21] (box) | - | 0 [0, 0.10] | - | 3 (4.16, 3.43, 3.33) |
+| | LN-D17 | 6.60 | 0.21 [0.12, 0.24] | 0.20 [0.20, 0.32] (box) | - | 0.06 [0, 0.24] | (8) | - |
+| limit held | W-D17 | 3.50 | 0.15 [0.15, 0.25] (box) | 0.20 [0.20, 0.25] (box) | 13.4 [4.3, 20] | 0 [0, 0.14] | (8) | 3 (3.06, 3.26, 3.50) |
+| | W-I1 | 3.69 | 0.16 [0.15, 0.28] | 0.20 [0.20, 0.22] (box) | 11.1 [0, 20] | 0 [0, 0.11] | (8) | 3 (3.17, 3.58, 3.69) |
+| variant | W-D17 | 0.93 | 0.15 [0.15, 0.25] (box) | 0.20 [0.20, 0.30] (box) | 13.2 [0, 20] | (0) | (8) | 3 (1.51, 1.13, 0.93) |
+| | W-I1 | 1.19 | 0.16 [0.15, 0.27] | 0.20 [0.20, 0.54] (box) | 11.1 [0, 20] | (0) | (8) | 3 (1.79, 1.51, 1.19) |
+| | W-light | 2.98 | 0.23 [0.17, 0.34] | 0.20 [0.20, 0.27] (box) | - | (0) | - | 3 (4.11, 3.42, 2.98) |
+| | LN-D17 | 4.06 | 0.21 [0.12, 0.25] | 0.23 [0.20, 0.30] | - | (0) | (8) | - |
+
+Misses of the declared fit (ridges over V, beading, grain of wide vessels, edge, V over W): W-D17 +0.02, -0.04, +0.13,
+-1.50, +0.64; W-I1 +0.10, 0.00, -0.04, -1.44, +0.93; W-light +0.11, +0.15, -1.03, -1.09, +1.03; LN-D17 -0.44, -0.96, +1.11, -1.53, +1.38.
+**Reading.** **Under every form the constant lies on the lower edge of its box (0.20) and the CV at or near
+its lower edge (0.15 to 0.23): the fit wants to leave the box, away from the published 0.55 and the raw
+range of 0.41 to 0.46** (the renderer update on networks: 0.44 and 0.30). These are not numbers for a preset. What
+the layouts lack for this device, each a hypothesis: the PLEX slab is 140 um deep and holds three beds, and a
+layout puts every line at one depth, so that lines which cross in the real picture at different depths are
+one lumen here and the real ridges are brighter than any constant in the box gives; the tracer's bias adds
+its factor of 1.3 to 2; the display has a local background and a removal of row offsets, which change what
+"over V" means; six scans. The log-normal form is the worst again (6.6 against 2.7 to 3.3; 4.1 against 0.9 to 3.0).
+D17 against I1: costs within 0.3 of each other. The edge of wide vessels is 4.3 to 6.1 um too sharp here (1.1 to 1.5 SD; the SD between real AROMA scans is 4.0 um, twice the other devices').
+
+## 23:29 The check of 6 AROMA check scans
+
+**Run**: `make_check_forms.py plex_3mm extra=fit8:real_l8,ne:real_noedge`; `run_check.py aroma self_w part=check n=6` (eleven
+labels, one seed; 165 s); `choose.py aroma self_w target=real` -> `out/choose__aroma__self_w__real.md`.
+**Result** (miss in SD between real fit scans, in SE of the six pairs): ridges over V (0.519): spec -3.43 (-19), vl -2.84
+(-18), fitted forms +0.5 to +1.9; judge's beading (0.170): spec +4.65, vl +3.51, fitted -0.3 to -3.4; width of ridges (22.4
+um): spec -5.3, vl -5.1, fitted -3.0 to -3.6 (-3.7 to -4.5 um); free ends per mm (19.8): -6.5 (spec, vl), -7.5 to -8.2 (fitted);
+gaps per run -7.7 to -10; dimmest tenth of ridges over V: spec -3.0, fitted +1.3 to +3.3; closed share within 0.4 SD.
+D17 and I1 agree to 0.2 SD in every statistic.
+**Reading**: nothing fits. The presets as they stand are 3 SD too dim and 4 SD too beaded on these layouts; the
+fitted forms (constant on the edge of the box) are too bright, 4 um too narrow in their ridges and far too
+continuous. For the PLEX Elite the layouts themselves are the fault to mend first (one depth for every line
+in a slab of 140 um with three beds; the ridges of this device are 2 um wider than the others' to begin
+with); the numbers of 23:27 are a record of that and not for a preset.
+
+## 23:34 The fits with 14 um along depth on the check parts; the sheet
+
+**Question**: at 23:02 the AngioVue's fit scans accepted 14 um along depth under D17 and not under I1. Do the check
+parts bear that?
+**Run**: `make_check_forms.py angiovue_3mm extra=...,d14:real_noedge_d14`; `run_check.py giarratano hand_w part=check
+labels=d14:W-D17,d14:W-I1 seeds=3`; `run_check.py rose1 self_w part=check labels=d14:W-D17,d14:W-I1`; `choose.py` for both
+(the tables now hold the `d14` columns); `sheet.py` -> `sheets/check_forms.png`.
+**Result** (miss in SD; variant with 0 um -> with 14 um). Regions: judge's beading D17 -0.80 -> -1.31 (-5.4 SE), I1 -0.39 ->
+-0.48; width of ridges D17 -0.91 -> -0.99, I1 -0.25 -> -0.81; cut D17 +0.54 -> +0.83, I1 +0.39 -> +0.55; closed share unchanged.
+ROSE-1 check scans: ridges over V D17 -0.74 -> -0.15, I1 -1.23 -> -0.89; judge's beading D17 -0.15 -> -1.09, I1 +1.16 -> +1.07;
+grain of wide vessels D17 -2.51 -> -1.80, I1 -2.54 -> -1.27; cut D17 +0.15 -> +0.56, I1 -0.27 -> -0.05; width -4.8 -> -5.2 and
+-3.8 -> -4.6.
+**Reading**: the hypothesis of 23:02 does not survive. On the check scans, whose wide vessels are grainier than
+the fit scans' (0.116 against 0.097), 14 um brings I1's grain nearer to real, where on the fit scans it had
+pushed it 2 SD too high; on the regions 14 um with the CV that goes with it (0.37) beads too little under
+D17. The pictures say nothing firm about the correlation along depth, and nothing about D17 against I1
+through it.
+**The sheet** (Giarratano check regions 22 to 25, parts of two OCTAGON check eyes; real, layout, the
+specification's preset, the three fitted forms). By eye (an AI model's; weak evidence): the three fitted
+forms cannot be told apart; in the regions the fat stretches of the layout come out as short bright pieces
+and the hand's skeleton as right angles where the real vessel is one curved band; in the OCTAGON eyes the
+rendered bed is a field of short beaded pieces where the real one is a finer and more continuous mesh, and
+the trunks are right. What separates rendering from real is the layout and the continuity, not the form.
+
+## 23:36 The planted truths through the variant fit (the one whose CVs go into section 8)
+
+**Question**: the CVs I propose come from the variant (edge out of the cost, smoothing held, limit 8). Does that
+fit return a planted CV and constant when the smoothing is held at its true value?
+**Run**: `fit_device.py angiovue_3mm target=A fixed=lmax:8,smooth:0.15 drop=wide_edge_um tag=A_noedge`, `target=B ... smooth:0.25`,
+and the Triton's two (`smooth:0.15`, `smooth:0.22`); forms W-D17, W-I1, LN-D17; bootstrap 150.
+**Result** (the planted form's own fit):
+
+| truth | CV planted -> returned | B planted -> returned | depth planted -> returned | cost; of the other count of looks; of LN-D17 |
+|---|---|---|---|---|
+| AngioVue A (D17) | 0.55 -> 0.58 [0.41, 0.71] | 0.27 -> 0.29 [0.15, 0.44] | 8 -> 0.7 [0, 17.8] | 0.13; 0.07; 2.25 |
+| AngioVue B (I1) | 0.62 -> 0.71 [0.53, 0.82] | 0.17 -> 0.46 [0.14, 0.50] | 13 -> 0 [0, 19.5] | 0.16; 0.82; 2.08 |
+| Triton A (D17) | 0.36 -> 0.32 [0.20, 0.37] | 0.45 -> 0.67 [0.30, 0.80] | 6 -> 0 [0, 18.3] | 0.02; 0.31; 0.13 |
+| Triton B (I1) | 0.40 -> 0.30 [0.24, 0.44] | 0.36 -> 0.52 [0.24, 0.71] | 10 -> 20 [0, 20] | 0.10; 0.11; 0.14 |
+
+P on the AngioVue: 1 is now told from 2 and 3 for a D17 truth (0.13, 1.05, 2.24) and nearly for an I1 truth (0.16, 1.45,
+0.77); on the Triton not (within 0.3).
+**Reading**: every planted CV and constant lies inside its interval. The CV's point estimate is good to 0.1;
+the constant's can be off by a factor of 1.5 to 2.7, because the correlation along depth, which does not come
+back, trades against it (AngioVue B: CV 0.71 and B 0.46 at 0 um stand for CV 0.62 and B 0.17 at 13 um). So the
+intervals of section 8 are honest and the point values of the constant are soft, which is why the published
+constants stay. The cost still does not tell the count of looks (0.07 against 0.13; 0.11 against 0.10), and the
+log-normal form is told on the AngioVue only.
+
+## 23:39 The answer, the presets file, the tests once more; state at the end of stage 2
+
+- `fit_answer.md` assembled from its parts (`out/answer_part_*.md`); every number of its fit tables was held once
+  more against the fit files at two decimals (eight intervals that I had rounded from three printed digits
+  were set to the files' values); `code/presets.py` -> `out/presets_fitted.json` (every fit of the three devices
+  with intervals, the notes beside them).
+- Tests on the final code: `test_surface.py` 13 of 13, `test_fit.py` 26 of 26. The colleague's `forms.py`, `layouts.py`,
+  `stats.py`, `cases.py` have the md5 sums they had at 21:29 (39a65edd, dc3084d5, cd08a2c1, 59a8889f).
+- No note from the coordinator in `octa/forms/` before the answer was written. The queue is stopped; nothing is
+  running. Written: 8 MB in this folder, 0.6 MB under `octa/restricted/forms/fit/`.
+- Corrections made on the way and kept visible above: the tracer's bias on the constant (23:14 said a factor of
+  1.3 to 1.4; 23:17 corrected it to 1.3 to 2); the hypothesis of 23:02 on 14 um along depth (taken back at 23:34); the
+  hypothesis of 22:31 on a wide lumen's own soft edge (given a rival at 23:17: the layout of the wide vessel).
+- **Done**: the colleague's tests; planted truths through the declared fit, the fit with the limit held and
+  the variant, on the AngioVue and the Triton; real fits of four forms on three devices; checks on Giarratano
+  22 to 30, 10 ROSE-1 check scans, 12 OCTAGON check eyes, 6 AROMA check scans; the planted test of the choice on
+  regions and on OCTAGON; hand against tracer layouts, the lumen, one lumen for all; two probes of the beam;
+  the floor on two devices; the sheet.
+- **Not done** (section 10 of the answer): fits on more than 10 scans a device; the deep slab and the tail by
+  calibre; a fit with the beam free; planted truths for the PLEX Elite; the planted choice on ROSE-1; a fit of
+  the floor.
+
+## 23:43 Two sentences of the answer made exact on the last reading
+
+- Section 0, point 2: "P = 1 is the pictures' own" on the AngioVue has one exception, which the tables already
+  showed and the short text did not: under I1 with the smoothing free P 3 costs 0.1 to 1.0 less. Added there and
+  in the notes of `out/presets_fitted.json` (written again).
+- Section 6: the renderer update's CVs (AngioVue 0.60, Triton 0.41) are inside the intervals of I1 with the
+  smoothing free ([0.32, 0.83]; [0.31, 0.60]) and ABOVE those with the smoothing at the preset's ([0.30, 0.55];
+  [0.20, 0.35]); the text had said "inside" without saying which. Its constants (0.14, 0.40) are inside both.
+- No note from the coordinator at 23:43. Nothing running.
+
+## 23:46 A statement of the answer corrected: beading against grain does not repeat on ROSE-1's check scans
+
+- **Question.** The answer said in three places that on the AngioVue every form leaves capillaries too smooth
+  for wide vessels that are too grainy, "fit and check scans". Is that so on the check scans?
+- **Run.** Means over scans from the rows under `octa/restricted/forms/fit/` (`real__rose1.jsonl`,
+  `check__rose1__self_w.jsonl`), and the misses at the minimum of every fit (`out/fit__angiovue_3mm__*.json`).
+- **Numbers.** Real, 20 fit scans: judge's beading 0.177, grain of wide vessels 0.097, ratio 1.83. Real, 10 check
+  scans: 0.174, 0.116, ratio 1.50. SD between fit scans: beading 0.0068, grain 0.0093. Fits at their minimum on
+  the fit scans: grain +0.58 to +1.75 SD with beading -0.14 to -0.93 SD in nine of the eleven fits of the table
+  (not I1 with every number free, +0.05 and +0.13; not the light's form in the variant, -0.04 and +0.37).
+  Rendered on the check scans, thirteen labels: beading 0.161 to 0.198, grain 0.093 to 0.121, ratio 1.52 to 1.96.
+- **Reading.** No. On the check scans the renderings bead as much or more for their grain than the real
+  pictures do. The two halves of ROSE-1 differ in the grain of their wide vessels by 2 SDs between scans (why
+  was not looked at), and the miss of the fit scans is smaller than that. So real layouts neither confirm
+  nor refute the renderer update's finding on networks. Sections 0 (point 7), 3.1 (point 5), 6 and 9 (item 4) of the
+  answer say so now; the tables were right before and are unchanged.
+
+## 23:47 One more sentence made exact; state at the end
+
+- "I1 does not ask for a lower constant than D17 on the AngioVue's real layouts" is a statement of point
+  values (0.18 to 0.27 against 0.20 to 0.23); a factor of 1.6, which the planted twins differ by, fits inside
+  either interval. Sections 0 (point 4), 3.1 (point 3) and 6 say so now.
+- `fit_answer.md` assembled again from its parts; `out/presets_fitted.json` is the one of 23:42 (its notes did
+  not hold the corrected sentences). No note from the coordinator. Nothing running; the queue is stopped
+  (`code/stop_spool`). 8 MB written here, 0.6 MB under `octa/restricted/forms/fit/`.

@@ -1,0 +1,13 @@
+6003 Xm2_s10: 215 steps, 61296 nodes, development 0.0 s, closing 3.09 s, geometry 0.63 s, shared left 0, moved in round 1: 235, last round with a move: 40, taken back: 25459
+6003 Xm2_s20: 215 steps, 61135 nodes, development 0.0 s, closing 2.56 s, geometry 0.56 s, shared left 0, moved in round 1: 321, last round with a move: 39, taken back: 20276
+6003 Xm2_s30: 215 steps, 61158 nodes, development 0.0 s, closing 2.69 s, geometry 0.54 s, shared left 0, moved in round 1: 401, last round with a move: 39, taken back: 18282
+6003 Xm2_s50: 215 steps, 61120 nodes, development 0.0 s, closing 2.3 s, geometry 0.53 s, shared left 0, moved in round 1: 480, last round with a move: 40, taken back: 13979
+6003 X02_s10: 215 steps, 61270 nodes, development 0.0 s, closing 2.68 s, geometry 0.58 s, shared left 0, moved in round 1: 203, last round with a move: 29, taken back: 19123
+6003 X02_s20: 215 steps, 61177 nodes, development 0.0 s, closing 2.8 s, geometry 0.53 s, shared left 0, moved in round 1: 289, last round with a move: 40, taken back: 15035
+6003 X02_s30: 215 steps, 61149 nodes, development 0.0 s, closing 2.36 s, geometry 0.6 s, shared left 0, moved in round 1: 333, last round with a move: 38, taken back: 13443
+6003 X02_s50: 215 steps, 61136 nodes, development 0.0 s, closing 2.5 s, geometry 0.58 s, shared left 0, moved in round 1: 377, last round with a move: 27, taken back: 10622
+6003 Y_g3: 215 steps, 61396 nodes, development 0.0 s, closing 1.62 s, geometry 0.54 s, shared left 0, moved in round 1: 231, last round with a move: 23, taken back: 2462
+6003 Y_q10: 215 steps, 61385 nodes, development 0.0 s, closing 1.7 s, geometry 0.57 s, shared left 0, moved in round 1: 230, last round with a move: 24, taken back: 1821
+6003 Y_g3q10: 215 steps, 61379 nodes, development 0.0 s, closing 1.7 s, geometry 0.63 s, shared left 0, moved in round 1: 239, last round with a move: 24, taken back: 2014
+6003 Y_r120: 215 steps, 61380 nodes, development 0.0 s, closing 4.94 s, geometry 0.55 s, shared left 0, moved in round 1: 238, last round with a move: 61, taken back: 6295
+6003 Y_g6_b1: 215 steps, 61300 nodes, development 0.0 s, closing 1.01 s, geometry 0.54 s, shared left 0, moved in round 1: 291, last round with a move: 5, taken back: 0

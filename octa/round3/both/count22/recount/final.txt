@@ -1,0 +1,24 @@
+=== 1. the 22 records beside the files of counts they were read from ===
+records that differ from their files: 0 of 22 eyes x 2 comparisons x 7 numbers and 3 beds
+
+=== 2. the records held against themselves (17 built eyes) ===
+comparisons with a contradiction: 0
+
+=== 3. between 1.0 and 1.5 mm (the middle of a piece) ===
+G_not_A eyes with anything between 1.0 and 1.5: 18 none in [6802, 6804, 6934, 6935] mean 1.0061 most (6924, 2.8223)
+D_not_A eyes with anything between 1.0 and 1.5: 18 none in [6804, 6922, 6934, 6935] mean 0.9735 most (6924, 4.7008)
+either, between 1.0 and 1.5: 19 none in [6804, 6934, 6935]
+5 of 22 = 0.2273 ; 7 of 22 = 0.3182 ; 1 of 14 = 0.0714
+the stage's eleven eyes and the checker's six, which hold something within 1.0 against G / against D:
+   the checker's six [(6929, 0.0, 0.0), (6802, 0.0, 0.0), (6804, 0.0, 0.0), (6931, 0.0, 0.0), (6932, 0.0, 0.0), (6930, 0.5426, 0.7449)]
+
+=== 4. blind ends in the kept networks (a node that one piece only reaches), away from the cut edge ===
+eye 6930 state D: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6930 state A: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6930 state G: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6934 state D: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6934 state A: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6934 state G: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6935 state D: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6935 state A: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}
+eye 6935 state G: nodes of no piece 0; blind ends by (bed, role): {}; {'bed 1, within 1.5 mm of the fovea': 0}

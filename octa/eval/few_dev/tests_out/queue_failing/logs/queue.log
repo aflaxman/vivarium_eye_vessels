@@ -1,0 +1,11 @@
+2026-12-04 02:26:07 queue started (pid 30982): 9 jobs, 0 have a record, 9 to run; load average 2.60; addendum SHA-256 9c595126456d2426edc32eef2793da2094b2c1487f07d767e1f6434e094cb36a
+2026-12-04 02:26:07 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-1295 nice 0
+2026-12-04 02:26:07 start  zero__hand__unet__A; load average 2.60
+2026-12-04 02:26:08 FAILED zero__hand__unet__A: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 2.60, exit 1, record MISSING
+2026-12-04 02:26:09 tables written after the block hand, zero-shot readings: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_failing/results.md
+2026-12-04 02:26:09 start  hand__unet__k5__d0__scratch; load average 2.55
+2026-12-04 02:26:10 FAILED hand__unet__k5__d0__scratch: wall 1 s, cpu 0 s, peak 18 MB, peak load seen 2.55, exit 1, record MISSING
+2026-12-04 02:26:10 start  hand__unet__k5__d0__A; load average 2.55
+2026-12-04 02:26:11 FAILED hand__unet__k5__d0__A: wall 1 s, cpu 0 s, peak 18 MB, peak load seen 2.55, exit 1, record MISSING
+2026-12-04 02:26:12 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_failing/results.md
+2026-12-04 02:26:12 queue ended (3 jobs failed in a row: see logs/jobs/): 3 jobs run in this call in 0.1 min, 3 failed ['zero__hand__unet__A', 'hand__unet__k5__d0__scratch', 'hand__unet__k5__d0__A'], 9 jobs of the plan without a record; waited 0.0 min for the machine in all

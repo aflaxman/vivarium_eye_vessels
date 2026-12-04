@@ -1,0 +1,17 @@
+nfl2 3.0 mm | n 79 | seconds min/median/max [4.8, 11.3, 16.1] | peak MB [303, 472, 552] | heaviest 6002_hca3
+nfl2 4.0 mm | n 15 | seconds min/median/max [13.9, 16.1, 17.7] | peak MB [538, 559, 612] | heaviest 6001_m4
+nfl2 4.5 mm | n 13 | seconds min/median/max [14.6, 18.5, 22.8] | peak MB [565, 638, 690] | heaviest 6001_disc45
+nfl2 6.0 mm | n 24 | seconds min/median/max [18.7, 23.5, 34.7] | peak MB [551, 695, 814] | heaviest 6002_beside6
+before 3.0 mm | n 6 | seconds min/median/max [8.7, 10.7, 11.9] | peak MB [385, 388, 448] | heaviest 6001_fovea3_cost2
+before 4.5 mm | n 4 | seconds min/median/max [14.7, 15.0, 15.2] | peak MB [496, 529, 545] | heaviest 6001_disc45_cost2
+before 6.0 mm | n 2 | seconds min/median/max [24.6, 27.8, 31.0] | peak MB [658, 669, 679] | heaviest 6001_fovea6_cost2
+nfl1 4.5 mm | n 2 | seconds min/median/max [15.9, 16.5, 17.1] | peak MB [523, 534, 546] | heaviest 6803_disc45
+heaviest: nfl2 6002_beside6 814.3 MB | slowest: nfl2 6001_fovea6_cost2 34.71 s
+| field | refined prototype (round 1's bed): seconds; peak MB | mended prototype: seconds; peak MB | more seconds; more MB |
+|---|---|---|---|
+| 6001_disc45 | 15.0, 15.2; 545, 545 | 21.2, 22.8; 687, 685 | +6.9 s (+45 %); +142 MB (+26 %) |
+| 6001_fovea3 | 10.8, 11.0; 444, 448 | 13.3, 14.0; 516, 517 | +2.8 s (+26 %); +71 MB (+16 %) |
+| 6001_fovea6 | 31.0, 24.6; 658, 679 | 30.3, 34.7; 778, 778 | +4.7 s (+17 %); +109 MB (+16 %) |
+| 6003_disc45 | 14.9, 14.7; 514, 496 | 18.5, 19.2; 636, 638 | +4.0 s (+27 %); +132 MB (+26 %) |
+| 6004_fovea3 | 8.7, 10.7; 388, 388 | 13.0, 10.7; 418, 421 | +2.1 s (+22 %); +31 MB (+8 %) |
+| 6007_fovea3 | 10.4, 11.9; 386, 385 | 12.6, 11.4; 467, 467 | +0.8 s (+7 %); +81 MB (+21 %) |

@@ -1,0 +1,95 @@
+{
+ "eye": 7113,
+ "pixel_um": 12.0,
+ "states": {
+  "A_noflow": {
+   "share_of_the_picture_that_is_vessel": 0.5389,
+   "skeleton_mm_per_mm2": 27.46,
+   "deficits": {
+    "whole image (6 x 6 mm)": {
+     "share_beyond_30um_%": 1.061,
+     "deficits_per_mm2": 26.65,
+     "mean_of_the_ten_largest_um2": 4363,
+     "largest_um2": 8784,
+     "deficits_above_28000um2": 0
+    },
+    "centre (1 mm circle)": {
+     "share_beyond_30um_%": 0.697,
+     "deficits_per_mm2": 24.2,
+     "mean_of_the_ten_largest_um2": 418,
+     "largest_um2": 720,
+     "deficits_above_28000um2": 0
+    },
+    "inner ring nasal": {
+     "share_beyond_30um_%": 0.28,
+     "deficits_per_mm2": 12.07,
+     "mean_of_the_ten_largest_um2": 302,
+     "largest_um2": 1008,
+     "deficits_above_28000um2": 0
+    },
+    "inner ring temporal": {
+     "share_beyond_30um_%": 0.516,
+     "deficits_per_mm2": 18.89,
+     "mean_of_the_ten_largest_um2": 518,
+     "largest_um2": 1440,
+     "deficits_above_28000um2": 0
+    },
+    "inner ring superior": {
+     "share_beyond_30um_%": 0.961,
+     "deficits_per_mm2": 22.69,
+     "mean_of_the_ten_largest_um2": 1109,
+     "largest_um2": 2592,
+     "deficits_above_28000um2": 0
+    },
+    "inner ring inferior": {
+     "share_beyond_30um_%": 0.77,
+     "deficits_per_mm2": 25.32,
+     "mean_of_the_ten_largest_um2": 662,
+     "largest_um2": 1440,
+     "deficits_above_28000um2": 0
+    },
+    "outer ring nasal": {
+     "share_beyond_30um_%": 1.022,
+     "deficits_per_mm2": 26.92,
+     "mean_of_the_ten_largest_um2": 1714,
+     "largest_um2": 4464,
+     "deficits_above_28000um2": 0
+    },
+    "outer ring temporal": {
+     "share_beyond_30um_%": 0.953,
+     "deficits_per_mm2": 26.81,
+     "mean_of_the_ten_largest_um2": 1382,
+     "largest_um2": 2736,
+     "deficits_above_28000um2": 0
+    },
+    "outer ring superior": {
+     "share_beyond_30um_%": 0.735,
+     "deficits_per_mm2": 27.15,
+     "mean_of_the_ten_largest_um2": 1008,
+     "largest_um2": 1728,
+     "deficits_above_28000um2": 0
+    },
+    "outer ring inferior": {
+     "share_beyond_30um_%": 0.806,
+     "deficits_per_mm2": 22.68,
+     "mean_of_the_ten_largest_um2": 1253,
+     "largest_um2": 2448,
+     "deficits_above_28000um2": 0
+    },
+    "ring 0.5 to 1.5 mm": {
+     "share_beyond_30um_%": 0.632,
+     "deficits_per_mm2": 19.7,
+     "mean_of_the_ten_largest_um2": 1584,
+     "largest_um2": 2592,
+     "deficits_above_28000um2": 0
+    }
+   },
+   "above_28000um2_outside_the_centre": []
+  }
+ },
+ "orientation": {
+  "quarter_turns": 2,
+  "mirrored": true,
+  "contrast_on_the_drawn_lumens": 0.1724
+ }
+}

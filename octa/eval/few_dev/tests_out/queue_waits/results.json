@@ -1,0 +1,38 @@
+{
+ "written_utc": "2026-12-04 02:26:52",
+ "addendum_sha256": "0c65302a3126dbca767a5ae3263bf69ea1742ed48e73e9b9930c95d2cf516b36",
+ "runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_waits/runs",
+ "records_not_used": [
+  "fewdev__zero__hand__unet__A: not a test or start of the plan"
+ ],
+ "tests": {
+  "hand": {
+   "primary": "dice",
+   "scored_ids": [
+    "v1",
+    "v2"
+   ],
+   "n_scored": 2,
+   "ks": [
+    5,
+    1
+   ],
+   "inits": [
+    "scratch",
+    "A"
+   ],
+   "zero_shot": {},
+   "scores": [],
+   "to_scratch": [],
+   "pairs": [],
+   "flags": [],
+   "to_scratch_carried": [],
+   "pairs_carried": [],
+   "use_of_labels": []
+  }
+ },
+ "jobs_planned": 9,
+ "note": "development form: scored on the real VALIDATION parts alone; no test image; no composite score",
+ "jobs_with_a_record": 0,
+ "versions_of_the_code_among_the_records": 0
+}

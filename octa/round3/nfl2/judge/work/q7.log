@@ -1,0 +1,31 @@
+07:44:32 pair 6001_fovea3, load before 4.38 3.70 3.34
+07:44:44 before 6001_fovea3_cost exit 0 load 4.29 "seconds_make": 10.78, "seconds_process": 11.59 "peak_memory_mb": 444.0
+07:44:58 nfl2 6001_fovea3_cost exit 0 load 4.25 "seconds_make": 13.29, "seconds_process": 13.8 "peak_memory_mb": 516.1
+07:45:13 nfl2 6001_fovea3_cost2 exit 0 load 4.19 "seconds_make": 14.03, "seconds_process": 14.73 "peak_memory_mb": 516.7
+07:45:25 before 6001_fovea3_cost2 exit 0 load 4.27 "seconds_make": 10.98, "seconds_process": 11.56 "peak_memory_mb": 447.8
+07:45:25 pair 6004_fovea3, load before 4.27 3.78 3.39
+07:45:34 before 6004_fovea3_cost exit 0 load 4.08 "seconds_make": 8.74, "seconds_process": 9.23 "peak_memory_mb": 387.9
+07:45:48 nfl2 6004_fovea3_cost exit 0 load 4.07 "seconds_make": 12.98, "seconds_process": 13.52 "peak_memory_mb": 417.7
+07:46:00 nfl2 6004_fovea3_cost2 exit 0 load 4.05 "seconds_make": 10.66, "seconds_process": 11.19 "peak_memory_mb": 420.9
+07:46:11 before 6004_fovea3_cost2 exit 0 load 3.89 "seconds_make": 10.69, "seconds_process": 11.31 "peak_memory_mb": 387.9
+07:46:11 pair 6007_fovea3, load before 3.89 3.75 3.40
+07:46:23 before 6007_fovea3_cost exit 0 load 3.91 "seconds_make": 10.44, "seconds_process": 11.11 "peak_memory_mb": 386.2
+07:46:36 nfl2 6007_fovea3_cost exit 0 load 4.09 "seconds_make": 12.59, "seconds_process": 13.39 "peak_memory_mb": 466.7
+07:46:48 nfl2 6007_fovea3_cost2 exit 0 load 3.92 "seconds_make": 11.36, "seconds_process": 11.87 "peak_memory_mb": 467.1
+07:47:01 before 6007_fovea3_cost2 exit 0 load 3.95 "seconds_make": 11.89, "seconds_process": 12.61 "peak_memory_mb": 385.4
+07:47:01 pair 6001_fovea6, load before 3.95 3.79 3.43
+07:47:34 before 6001_fovea6_cost exit 0 load 4.58 "seconds_make": 30.99, "seconds_process": 32.3 "peak_memory_mb": 658.0
+07:48:05 nfl2 6001_fovea6_cost exit 0 load 4.07 "seconds_make": 30.3, "seconds_process": 30.81 "peak_memory_mb": 777.6
+07:48:41 nfl2 6001_fovea6_cost2 exit 0 load 4.57 "seconds_make": 34.71, "seconds_process": 35.37 "peak_memory_mb": 777.8
+07:49:06 before 6001_fovea6_cost2 exit 0 load 4.37 "seconds_make": 24.64, "seconds_process": 25.32 "peak_memory_mb": 679.4
+07:49:06 pair 6001_disc45, load before 4.37 4.02 3.56
+07:49:22 before 6001_disc45_cost exit 0 load 4.14 "seconds_make": 15.03, "seconds_process": 15.83 "peak_memory_mb": 544.6
+07:49:44 nfl2 6001_disc45_cost exit 0 load 4.21 "seconds_make": 21.21, "seconds_process": 21.85 "peak_memory_mb": 687.3
+07:50:08 nfl2 6001_disc45_cost2 exit 0 load 4.23 "seconds_make": 22.76, "seconds_process": 23.5 "peak_memory_mb": 685.1
+07:50:25 before 6001_disc45_cost2 exit 0 load 4.16 "seconds_make": 15.22, "seconds_process": 15.93 "peak_memory_mb": 544.7
+07:50:25 pair 6003_disc45, load before 4.16 4.03 3.60
+07:50:40 before 6003_disc45_cost exit 0 load 3.90 "seconds_make": 14.93, "seconds_process": 15.46 "peak_memory_mb": 514.0
+07:51:00 nfl2 6003_disc45_cost exit 0 load 3.42 "seconds_make": 18.52, "seconds_process": 19.06 "peak_memory_mb": 635.7
+07:51:20 nfl2 6003_disc45_cost2 exit 0 load 3.09 "seconds_make": 19.22, "seconds_process": 19.92 "peak_memory_mb": 637.9
+07:51:35 before 6003_disc45_cost2 exit 0 load 3.16 "seconds_make": 14.73, "seconds_process": 15.34 "peak_memory_mb": 495.7
+07:51:35 Q7 done

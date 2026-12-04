@@ -1,0 +1,150 @@
+6001_fovea3 against eye6001_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 138237 | NOW only 0 (0.00 mm) | REF only 428 (4.28 mm) | lumen 0 label 0 unit 0 link 16472
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966
+   superficial bed, not drawn (bed label 1) | 46267 | NOW only 0 (0.00 mm) | REF only 428 (4.28 mm) | lumen 0 label 0 unit 0 link 51
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 40615 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 34934 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5455 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5455
+   nerve fibre bed (bed label 0, not drawn) | 34254 | NOW only 17216 (168.13 mm) | REF only 17038 (186.60 mm) | lumen 0 label 0 unit 0 link 0
+   links | 9835 | NOW only 9835 (33.95 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:13:18 exit 0 6001_fovea3_now_vs_delivered.json load 4.44
+6002_fovea3 against eye6002_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 128292 | NOW only 13 (0.08 mm) | REF only 637 (6.21 mm) | lumen 0 label 0 unit 0 link 15212
+   drawn vessels (role 0) | 9863 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9863
+   superficial bed, not drawn (bed label 1) | 39194 | NOW only 7 (0.07 mm) | REF only 637 (6.21 mm) | lumen 0 label 0 unit 0 link 46
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 40008 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 33918 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5309 | NOW only 6 (0.01 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5303
+   nerve fibre bed (bed label 0, not drawn) | 30661 | NOW only 15317 (149.77 mm) | REF only 15344 (168.42 mm) | lumen 0 label 0 unit 0 link 0
+   links | 8415 | NOW only 8415 (30.95 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:13:50 exit 0 6002_fovea3_now_vs_delivered.json load 3.90
+6003_fovea3 against eye6003_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 126352 | NOW only 5 (0.01 mm) | REF only 479 (4.42 mm) | lumen 0 label 0 unit 0 link 15765
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256
+   superficial bed, not drawn (bed label 1) | 36927 | NOW only 0 (0.00 mm) | REF only 473 (4.41 mm) | lumen 0 label 0 unit 0 link 27
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 38836 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 34840 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5493 | NOW only 5 (0.01 mm) | REF only 6 (0.01 mm) | lumen 0 label 0 unit 0 link 5482
+   nerve fibre bed (bed label 0, not drawn) | 25719 | NOW only 13595 (132.94 mm) | REF only 12124 (132.91 mm) | lumen 0 label 0 unit 0 link 0
+   links | 7473 | NOW only 7473 (28.87 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:14:34 exit 0 6003_fovea3_now_vs_delivered.json load 4.41
+6004_fovea3 against eye6004_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 124493 | NOW only 5 (0.06 mm) | REF only 311 (3.22 mm) | lumen 0 label 0 unit 0 link 15766
+   drawn vessels (role 0) | 10223 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10223
+   superficial bed, not drawn (bed label 1) | 38749 | NOW only 5 (0.06 mm) | REF only 311 (3.22 mm) | lumen 0 label 0 unit 0 link 30
+     of it the terminal ring (role 4) | 205 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 38380 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 31628 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5513 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5513
+   nerve fibre bed (bed label 0, not drawn) | 17237 | NOW only 8970 (87.93 mm) | REF only 8267 (89.78 mm) | lumen 0 label 0 unit 0 link 0
+   links | 5030 | NOW only 5030 (17.63 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:15:12 exit 0 6004_fovea3_now_vs_delivered.json load 4.92
+6005_fovea3 against eye6005_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 122393 | NOW only 8 (0.01 mm) | REF only 298 (2.76 mm) | lumen 0 label 0 unit 0 link 17054
+   drawn vessels (role 0) | 10905 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10905
+   superficial bed, not drawn (bed label 1) | 34624 | NOW only 0 (0.00 mm) | REF only 293 (2.75 mm) | lumen 0 label 0 unit 0 link 37
+     of it the terminal ring (role 4) | 220 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 39220 | NOW only 0 (0.00 mm) | REF only 1 (0.01 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 31520 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 6124 | NOW only 8 (0.01 mm) | REF only 4 (0.00 mm) | lumen 0 label 0 unit 0 link 6112
+   nerve fibre bed (bed label 0, not drawn) | 26986 | NOW only 13285 (129.92 mm) | REF only 13701 (147.38 mm) | lumen 0 label 0 unit 0 link 0
+   links | 8118 | NOW only 8118 (31.11 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:15:42 exit 0 6005_fovea3_now_vs_delivered.json load 4.64
+6006_fovea3 against eye6006_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 117945 | NOW only 7 (0.08 mm) | REF only 374 (3.79 mm) | lumen 0 label 0 unit 0 link 16822
+   drawn vessels (role 0) | 10584 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10584
+   superficial bed, not drawn (bed label 1) | 34392 | NOW only 7 (0.08 mm) | REF only 367 (3.76 mm) | lumen 0 label 0 unit 0 link 42
+     of it the terminal ring (role 4) | 202 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 36803 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 29963 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 6203 | NOW only 0 (0.00 mm) | REF only 7 (0.02 mm) | lumen 0 label 0 unit 0 link 6196
+   nerve fibre bed (bed label 0, not drawn) | 25546 | NOW only 13072 (127.92 mm) | REF only 12474 (136.65 mm) | lumen 0 label 0 unit 0 link 0
+   links | 7378 | NOW only 7378 (29.71 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:18:35 exit 0 6006_fovea3_now_vs_delivered.json load 4.51
+6007_fovea3 against eye6007_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 122828 | NOW only 7 (0.07 mm) | REF only 487 (4.69 mm) | lumen 0 label 0 unit 0 link 17028
+   drawn vessels (role 0) | 10838 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10838
+   superficial bed, not drawn (bed label 1) | 36413 | NOW only 7 (0.07 mm) | REF only 487 (4.69 mm) | lumen 0 label 0 unit 0 link 39
+     of it the terminal ring (role 4) | 206 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 38149 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 31277 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 6151 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 6151
+   nerve fibre bed (bed label 0, not drawn) | 22642 | NOW only 11335 (111.18 mm) | REF only 11307 (121.84 mm) | lumen 0 label 0 unit 0 link 0
+   links | 6731 | NOW only 6731 (23.89 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:19:00 exit 0 6007_fovea3_now_vs_delivered.json load 4.43
+6008_fovea3 against eye6008_3mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 128700 | NOW only 0 (0.00 mm) | REF only 122 (1.19 mm) | lumen 0 label 0 unit 0 link 16029
+   drawn vessels (role 0) | 10223 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10223
+   superficial bed, not drawn (bed label 1) | 36373 | NOW only 0 (0.00 mm) | REF only 122 (1.19 mm) | lumen 0 label 0 unit 0 link 62
+     of it the terminal ring (role 4) | 264 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 42446 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 33914 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5744 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5744
+   nerve fibre bed (bed label 0, not drawn) | 17248 | NOW only 9346 (91.60 mm) | REF only 7902 (86.03 mm) | lumen 0 label 0 unit 0 link 0
+   links | 6116 | NOW only 6116 (22.45 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:19:17 exit 0 6008_fovea3_now_vs_delivered.json load 4.65
+6001_fovea6 against eye6001_6mm_fovea
+   the other beds (everything but the nerve fibre bed and the links) | 406288 | NOW only 6 (0.06 mm) | REF only 1376 (13.78 mm) | lumen 0 label 0 unit 0 link 45408
+   drawn vessels (role 0) | 30453 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 30453
+   superficial bed, not drawn (bed label 1) | 132229 | NOW only 6 (0.06 mm) | REF only 1372 (13.74 mm) | lumen 0 label 0 unit 0 link 64
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 115744 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 112967 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 14895 | NOW only 0 (0.00 mm) | REF only 4 (0.04 mm) | lumen 0 label 0 unit 0 link 14891
+   nerve fibre bed (bed label 0, not drawn) | 135042 | NOW only 75602 (738.32 mm) | REF only 59440 (650.58 mm) | lumen 0 label 0 unit 0 link 0
+   links | 33155 | NOW only 33155 (122.79 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:19:36 exit 0 6001_fovea6_now_vs_delivered.json load 4.98
+6001_fovea3 against 6001_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 137809 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 16472
+   drawn vessels (role 0) | 10966 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10966
+   superficial bed, not drawn (bed label 1) | 45839 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 51
+     of it the terminal ring (role 4) | 240 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 40615 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 34934 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5455 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5455
+   nerve fibre bed (bed label 0, not drawn) | 17216 | NOW only 17216 (168.13 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   links | 9835 | NOW only 9835 (33.95 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:19:53 exit 0 6001_fovea3_now_vs_probe_no_bed0.json load 5.04
+6002_fovea3 against 6002_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 127655 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 15225
+   drawn vessels (role 0) | 9863 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 9863
+   superficial bed, not drawn (bed label 1) | 38557 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 53
+     of it the terminal ring (role 4) | 279 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 40008 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 33918 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5309 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5309
+   nerve fibre bed (bed label 0, not drawn) | 15317 | NOW only 15317 (149.77 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   links | 8415 | NOW only 8415 (30.95 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:20:15 exit 0 6002_fovea3_now_vs_probe_no_bed0.json load 4.60
+6003_fovea3 against 6003_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 125873 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 15770
+   drawn vessels (role 0) | 10256 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10256
+   superficial bed, not drawn (bed label 1) | 36454 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 27
+     of it the terminal ring (role 4) | 249 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 38836 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 34840 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5487 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5487
+   nerve fibre bed (bed label 0, not drawn) | 13595 | NOW only 13595 (132.94 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   links | 7473 | NOW only 7473 (28.87 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:20:29 exit 0 6003_fovea3_now_vs_probe_no_bed0.json load 4.45
+6004_fovea3 against 6004_fovea3
+   the other beds (everything but the nerve fibre bed and the links) | 124182 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 15771
+   drawn vessels (role 0) | 10223 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 10223
+   superficial bed, not drawn (bed label 1) | 38438 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 35
+     of it the terminal ring (role 4) | 205 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   intermediate bed, not drawn (bed label 2) | 38380 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   deep bed, not drawn (bed label 3) | 31628 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   vessels between beds (bed label 4) without the links | 5513 | NOW only 0 (0.00 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 5513
+   nerve fibre bed (bed label 0, not drawn) | 8970 | NOW only 8970 (87.93 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+   links | 5030 | NOW only 5030 (17.63 mm) | REF only 0 (0.00 mm) | lumen 0 label 0 unit 0 link 0
+01:20:39 exit 0 6004_fovea3_now_vs_probe_no_bed0.json load 4.38
+a_in_b pieces 164860 without 27051 other lumen 0 other label 0 | inside um [0.023972474335831606, 409.81484598817343, 880.509427529915, 1375.0350589346247] | by bed {'nerve fibre layer': 17216, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 9835} drawn 0
+b_in_a pieces 155275 without 17466 other lumen 0 other label 0 | inside um [0.0035923505214974227, 377.6913549541987, 819.679438190513, 1314.0211665600295] | by bed {'nerve fibre layer': 17038, 'superficial': 428, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+01:20:53 exit 0 st_6001_fovea3_now_vs_delivered_saved.json load 4.15
+a_in_b pieces 143498 without 21411 other lumen 0 other label 0 | inside um [0.05712609191776963, 369.57773903640947, 839.3919121740663, 1370.0613733762832] | by bed {'nerve fibre layer': 13285, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 8126} drawn 0
+b_in_a pieces 136086 without 13999 other lumen 0 other label 0 | inside um [0.01363493066008914, 387.25329891775664, 831.6567458349223, 1349.2727777952302] | by bed {'nerve fibre layer': 13701, 'superficial': 293, 'intermediate': 1, 'deep': 0, 'connecting': 4} drawn 0
+01:21:50 exit 0 st_6005_fovea3_now_vs_delivered_saved.json load 3.05
+01:21:50 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_O.txt done

@@ -1,3 +1,27 @@
+Round 3, third stage (3 and 4 December): this copy of the prototype "combined" with the bed of the nerve fibre layer
+laid by rule 3.6 of the capillary specification
+==========================================================================================================================
+
+What changed against octa/round3/combined/proto (the text below this section is that prototype's README, unchanged):
+
+  nfl.py        new: the bed of the nerve fibre layer (bed 0), its joins, its links to the superficial bed, on the nerve
+                head its places and ties, and the removal of what lies on no way. One call, nfl.lay(...), after the other
+                beds are complete; it reads the drawn vessels and the superficial bed through two interfaces
+                (nfl.drawn_interface, nfl.standing_interface) and changes nothing that stands.
+  field.py      round 1's _radial_capillaries and its call are gone; nfl.lay is called after wire.prune_dead and
+                wire.tie_bare_tips. The beds 1 to 3 are therefore what this prototype builds without a bed 0.
+  beds.py       PARAMS["nfl"] (the numbers of rules 2.2 and 3.6); role 11, "capillary between the nerve fibre bed and the
+                superficial bed" (a link: kind capillary, bed label 4). The names rpc_* of round 1 are read by nothing.
+  hashing.py    seven streams (51040 to 51046).
+  wire.py       the pieces its removal leaves standing on no way are remembered (no link lands on them).
+  assemble.py   a piece of a link is written as laid.
+
+A field is built exactly as before (below). params={"nfl": {"at_a_wall": "end"}} gives the text of item 4 of rule 3.6 (a
+capillary ends at the first wall of a drawn vessel) instead of what is built (it is interrupted and goes on beyond).
+The design, every departure from the text, the reach and what was measured: ../design.md; the log: ../log.md; every
+number: ../measured.json. The cache of grown eyes (../cache) holds links to the cache of octa/round3/combined.
+
+
 Round 3, prototype "combined" (second version, 3 December, after the anatomy judging of the first)
 ===================================================================================================
 

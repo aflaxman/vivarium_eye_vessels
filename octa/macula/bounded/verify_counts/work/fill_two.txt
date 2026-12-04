@@ -1,0 +1,9 @@
+| | B- | B0 | B\* | S | S0 | U |
+|---|---|---|---|---|---|---|
+| eyes run a second time | 16 | 16 | 16 | 10 | 10 | 10 |
+| equal in every leaf of state and node table | 16 | 16 | 16 | 10 | 10 | 10 |
+
+78 of 78 runs are the same eye in the two processes, leaf for leaf (534 to 781 leaves of the state and 49 of
+the node table per run): the three bounded variants on all sixteen eyes; S, S0 and U on the six fresh eyes
+and on 2001, 2004, 0 and 2011. The colleague's finding (30 of 30 and 24 of 24, copy-and-close against a whole
+run) repeats with whole runs on both sides and on the fresh eyes.

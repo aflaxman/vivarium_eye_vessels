@@ -69,3 +69,90 @@
 22:53:37 start choose.py octagon self_w target=real
 22:53:39 end 0 choose.py octagon self_w target=real
 22:53:39 start run_check.py rose1 self_w part=check labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+23:01:14 end 0 run_check.py rose1 self_w part=check labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+23:01:14 start choose.py rose1 self_w target=real
+23:01:16 end 0 choose.py rose1 self_w target=real
+23:01:16 start fit_device.py angiovue_3mm target=real boot=100 forms=W-D17,W-I1 fixed=lmax:8,smooth:0,depth:14 drop=wide_edge_um tag=real_noedge_d14
+23:01:24 end 0 fit_device.py angiovue_3mm target=real boot=100 forms=W-D17,W-I1 fixed=lmax:8,smooth:0,depth:14 drop=wide_edge_um tag=real_noedge_d14
+23:01:24 start fit_device.py angiovue_3mm target=real boot=100 forms=W-D17,W-I1 fixed=lmax:8,depth:14 tag=real_l8_d14
+23:01:37 end 0 fit_device.py angiovue_3mm target=real boot=100 forms=W-D17,W-I1 fixed=lmax:8,depth:14 tag=real_l8_d14
+23:01:37 start fit_device.py triton_3mm target=real boot=100 forms=W-D17,W-I1 fixed=lmax:8,smooth:0,depth:4.2 drop=wide_edge_um tag=real_noedge_d4
+23:01:42 end 0 fit_device.py triton_3mm target=real boot=100 forms=W-D17,W-I1 fixed=lmax:8,smooth:0,depth:4.2 drop=wide_edge_um tag=real_noedge_d4
+23:01:42 start run_check.py octagon self_w part=check labels=truth:A,A:W-D17,A:W-I1,A:LN-D17,truth:B,B:W-D17,B:W-I1,B:LN-D17 seeds=1 tag=planted
+23:06:31 end 0 run_check.py octagon self_w part=check labels=truth:A,A:W-D17,A:W-I1,A:LN-D17,truth:B,B:W-D17,B:W-I1,B:LN-D17 seeds=1 tag=planted
+23:06:31 start choose.py octagon self_w target=A tag=planted
+23:06:32 end 0 choose.py octagon self_w target=A tag=planted
+23:06:32 start choose.py octagon self_w target=B tag=planted
+23:06:33 end 0 choose.py octagon self_w target=B tag=planted
+23:06:33 start beam_probe.py octagon self_w ne:W-D17 n=5 seeds=1 beams=8.6,11,14 smooth=0.13
+23:09:21 end 0 beam_probe.py octagon self_w ne:W-D17 n=5 seeds=1 beams=8.6,11,14 smooth=0.13
+23:09:21 start ../../code/width_lumens.py apply giarratano self
+23:09:27 end 0 ../../code/width_lumens.py apply giarratano self
+23:09:27 start run_check.py giarratano hand_w part=fit labels=fit8:W-D17,fit8:W-I1,vl,fit8:W-D17+1um,fit8:W-I1+1um seeds=3 tag=kind
+23:11:01 end 0 run_check.py giarratano hand_w part=fit labels=fit8:W-D17,fit8:W-I1,vl,fit8:W-D17+1um,fit8:W-I1+1um seeds=3 tag=kind
+23:11:02 start run_check.py giarratano self_w part=fit labels=fit8:W-D17,fit8:W-I1,vl seeds=3 tag=kind
+23:11:53 end 0 run_check.py giarratano self_w part=fit labels=fit8:W-D17,fit8:W-I1,vl seeds=3 tag=kind
+23:11:53 start run_check.py giarratano hand part=fit labels=fit8:W-D17,fit8:W-I1,vl seeds=3 tag=kind
+23:12:46 end 0 run_check.py giarratano hand part=fit labels=fit8:W-D17,fit8:W-I1,vl seeds=3 tag=kind
+23:12:46 start kind_bias.py giarratano hand_w self_w
+23:12:47 end 0 kind_bias.py giarratano hand_w self_w
+23:12:47 start kind_bias.py giarratano hand_w hand
+23:12:49 end 0 kind_bias.py giarratano hand_w hand
+23:12:49 start kind_bias.py giarratano hand_w hand_w suffix=+1um
+23:12:50 end 0 kind_bias.py giarratano hand_w hand_w suffix=+1um
+23:12:50 start run_check.py rose1 self_w part=fit n=4 labels=fit8:W-D17,fit8:W-I1,fit8:W-D17+1um,fit8:W-I1+1um seeds=1 tag=kind
+23:14:24 end 0 run_check.py rose1 self_w part=fit n=4 labels=fit8:W-D17,fit8:W-I1,fit8:W-D17+1um,fit8:W-I1+1um seeds=1 tag=kind
+23:14:24 start run_check.py rose1 hand part=fit n=4 labels=fit8:W-D17,fit8:W-I1 seeds=1 tag=kind
+23:15:10 end 0 run_check.py rose1 hand part=fit n=4 labels=fit8:W-D17,fit8:W-I1 seeds=1 tag=kind
+23:15:11 start kind_bias.py rose1 self_w self_w suffix=+1um
+23:15:14 end 0 kind_bias.py rose1 self_w self_w suffix=+1um
+23:15:14 start kind_bias.py rose1 self_w hand
+23:15:15 end 0 kind_bias.py rose1 self_w hand
+23:15:16 start floor.py rose1 self_w fit8:W-I1 n=6
+23:16:34 end 0 floor.py rose1 self_w fit8:W-I1 n=6
+23:16:34 start floor.py octagon self_w fit8:W-I1 n=6
+23:18:01 end 0 floor.py octagon self_w fit8:W-I1 n=6
+23:18:01 start aroma_prep.py fit=6 check=6 real=18
+23:18:38 end 0 aroma_prep.py fit=6 check=6 real=18
+23:18:38 start run_design.py aroma self_w n=6 m=8 mln=5 truths=0
+23:23:02 end 0 run_design.py aroma self_w n=6 m=8 mln=5 truths=0
+23:23:02 start fit_device.py plex_3mm target=real boot=200
+23:23:41 end 0 fit_device.py plex_3mm target=real boot=200
+23:23:41 start fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+23:24:10 end 0 fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+23:24:10 start fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+23:24:30 end 0 fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+23:24:30 start fit_device.py plex_3mm target=real boot=200
+23:25:19 end 0 fit_device.py plex_3mm target=real boot=200
+23:25:19 start fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+23:25:46 end 0 fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1 tag=real_l8
+23:25:46 start fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+23:26:04 end 0 fit_device.py plex_3mm target=real boot=200 fixed=lmax:8,twide:1,smooth:0 drop=wide_edge_um tag=real_noedge
+23:26:04 start tables.py plex_3mm tags=real,real_l8,real_noedge
+23:26:05 end 0 tables.py plex_3mm tags=real,real_l8,real_noedge
+23:26:05 start make_check_forms.py plex_3mm extra=fit8:real_l8,ne:real_noedge
+23:26:06 end 0 make_check_forms.py plex_3mm extra=fit8:real_l8,ne:real_noedge
+23:26:06 start run_check.py aroma self_w part=check n=6 labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+23:28:37 end 0 run_check.py aroma self_w part=check n=6 labels=spec,vl,fit:W-D17,fit:W-I1,fit:W-light,fit:LN-D17,fit8:W-D17,fit8:W-I1,ne:W-D17,ne:W-I1,ne:W-light seeds=1
+23:28:37 start choose.py aroma self_w target=real
+23:28:39 end 0 choose.py aroma self_w target=real
+23:28:39 start make_check_forms.py angiovue_3mm extra=fit8:real_l8,ne:real_noedge,d14:real_noedge_d14 lumen=fit8:W-D17,fit8:W-I1
+23:28:40 end 0 make_check_forms.py angiovue_3mm extra=fit8:real_l8,ne:real_noedge,d14:real_noedge_d14 lumen=fit8:W-D17,fit8:W-I1
+23:28:40 start run_check.py giarratano hand_w part=check labels=d14:W-D17,d14:W-I1 seeds=3
+23:28:57 end 0 run_check.py giarratano hand_w part=check labels=d14:W-D17,d14:W-I1 seeds=3
+23:28:57 start choose.py giarratano hand_w target=real
+23:28:59 end 0 choose.py giarratano hand_w target=real
+23:28:59 start run_check.py rose1 self_w part=check labels=d14:W-D17,d14:W-I1 seeds=1
+23:30:58 end 0 run_check.py rose1 self_w part=check labels=d14:W-D17,d14:W-I1 seeds=1
+23:30:58 start choose.py rose1 self_w target=real
+23:30:59 end 0 choose.py rose1 self_w target=real
+23:30:59 start sheet.py
+23:31:33 end 0 sheet.py
+23:34:10 start fit_device.py angiovue_3mm target=A boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.15 drop=wide_edge_um tag=A_noedge
+23:34:29 end 0 fit_device.py angiovue_3mm target=A boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.15 drop=wide_edge_um tag=A_noedge
+23:34:29 start fit_device.py angiovue_3mm target=B boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.25 drop=wide_edge_um tag=B_noedge
+23:34:50 end 0 fit_device.py angiovue_3mm target=B boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.25 drop=wide_edge_um tag=B_noedge
+23:34:50 start fit_device.py triton_3mm target=A boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.15 drop=wide_edge_um tag=A_noedge
+23:35:00 end 0 fit_device.py triton_3mm target=A boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.15 drop=wide_edge_um tag=A_noedge
+23:35:00 start fit_device.py triton_3mm target=B boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.22 drop=wide_edge_um tag=B_noedge
+23:35:09 end 0 fit_device.py triton_3mm target=B boot=150 forms=W-D17,W-I1,LN-D17 fixed=lmax:8,smooth:0.22 drop=wide_edge_um tag=B_noedge

@@ -1,0 +1,62 @@
+{
+ "the graphs of test 31": {
+  "text, 'edge'": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes"
+  },
+  "text, 'alone'": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes"
+  },
+  "the copy (wire._decide, remove, 1.0)": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes"
+  },
+  "the prototype's function (wire._no_blood, 1.0)": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes"
+  }
+ },
+ "with the strand with a free end": {
+  "text, 'edge'": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes",
+   "net of 0.95 mm on one node": "stays; counted as left standing",
+   "strand with a free end on that net": "goes"
+  },
+  "text, 'alone'": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes",
+   "net of 0.95 mm on one node": "goes",
+   "strand with a free end on that net": "goes"
+  },
+  "the copy (wire._decide, remove, 1.0)": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes",
+   "net of 0.95 mm on one node": "stays; counted as left standing",
+   "strand with a free end on that net": "goes"
+  },
+  "the prototype's function (wire._no_blood, 1.0)": {
+   "way": "stays",
+   "net of 0.8 mm on one node": "goes",
+   "net of 1.2 mm on one node": "stays; counted as left standing",
+   "small net on the wide one": "goes",
+   "net of 0.95 mm on one node": "stays; counted as left standing",
+   "strand with a free end on that net": "goes"
+  }
+ }
+}

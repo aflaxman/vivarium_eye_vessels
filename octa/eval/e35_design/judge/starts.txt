@@ -1,0 +1,166 @@
+{
+ "U_s0": {
+  "set": "U",
+  "seed": 0,
+  "training": 1,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s0.pt",
+  "sha256": "930f7e7ff8309e8f6742cbb902296e80a9c3b5f285d9ad5ef03004b36530d01c",
+  "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/runs/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s0.json",
+  "record_kind": "tree_builder",
+  "zero_threshold": 0.1,
+  "sha256_now_is_the_plans": true,
+  "loss_last_of_the_pretraining": 0.2562736803293228,
+  "loss_first": 1.3323130071163178,
+  "train_time_s": 202.70546515899696,
+  "n_train": 87,
+  "steps": 2000
+ },
+ "U_s1": {
+  "set": "U",
+  "seed": 1,
+  "training": 2,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/weights/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s1.pt",
+  "sha256": "7e0a5730f328da9ae17a9b47142719fde271b5967cfa0fc16acaf472f7a94709",
+  "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/runs/tbt__tbt_U_g1lumen_units_inner__octa500_3m__unet__s1.json",
+  "record_kind": "tree_builder",
+  "zero_threshold": 0.1,
+  "sha256_now_is_the_plans": true,
+  "loss_last_of_the_pretraining": 0.26435317754745485,
+  "loss_first": 1.3219975531101227,
+  "train_time_s": 218.4714226920005,
+  "n_train": 87,
+  "steps": 2000
+ },
+ "null_s0": {
+  "set": "null",
+  "seed": 0,
+  "training": 1,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s0.pt",
+  "sha256": "cf06242062317491bfc9d1e7794295d56a4a765d4d2df7d8e1ce1edd1a35bf5b",
+  "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s0.json",
+  "record_kind": "tree_check",
+  "zero_threshold": 0.2,
+  "sha256_now_is_the_plans": true,
+  "loss_last_of_the_pretraining": 0.2541289293766022,
+  "loss_first": 1.3326871573925019,
+  "train_time_s": 255.27478754399635,
+  "n_train": 87,
+  "steps": 2000
+ },
+ "null_s1": {
+  "set": "null",
+  "seed": 1,
+  "training": 2,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s1.pt",
+  "sha256": "918e8beb730e8735a38a69edad356edb34e2b4a3454e55133ec0fd48a30e5080",
+  "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/verify/work/trainings/null2_octa500_3m_s1.json",
+  "record_kind": "tree_check",
+  "zero_threshold": 0.2,
+  "sha256_now_is_the_plans": true,
+  "loss_last_of_the_pretraining": 0.26334766775369645,
+  "loss_first": 1.322466790676117,
+  "train_time_s": 251.1284160110008,
+  "n_train": 87,
+  "steps": 2000
+ },
+ "earlier_s0": {
+  "set": "earlier",
+  "seed": 0,
+  "training": 1,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/g1lumen_units_inner__octa500_3m__unet__s0.pt",
+  "sha256": "075030e3ea086faded46c62d74ad0e72cfe029015bd4bd6b59525c6f10e1b814",
+  "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/runs_dev/dev__sim__g1lumen_units_inner__octa500_3m__unet__s0.json",
+  "record_kind": "harness_dev",
+  "zero_threshold": 0.5,
+  "sha256_now_is_the_plans": true,
+  "loss_last_of_the_pretraining": 0.2503733378648758,
+  "loss_first": 1.328479528427124,
+  "train_time_s": 212.33810210999218,
+  "n_train": 87,
+  "steps": 2000
+ },
+ "earlier_s1": {
+  "set": "earlier",
+  "seed": 1,
+  "training": 2,
+  "file": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/weights/g1lumen_units_inner__octa500_3m__unet__s1.pt",
+  "sha256": "5b044dc86a345d789efd2b8405a373933dbaae16f277b26361614ead960fee8f",
+  "record": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/runs_dev/dev__sim__g1lumen_units_inner__octa500_3m__unet__s1.json",
+  "record_kind": "harness_dev",
+  "zero_threshold": 0.5,
+  "sha256_now_is_the_plans": true,
+  "loss_last_of_the_pretraining": 0.2501596334576607,
+  "loss_first": 1.3202087223529815,
+  "train_time_s": 210.52506226699916,
+  "n_train": 87,
+  "steps": 2000
+ }
+}
+E27d plan: budget 150 planned_seconds {'0': 40, '1': 32, '5': 38, '20': 62} draws [0, 1, 2] steps {'1': 500, '5': 600, '20': 1000} threads 1
+E27c plan keys: ['batch', 'blocks', 'budget_minutes', 'chance_of_a_cell', 'draw_ids', 'draws', 'first_addendum_sha256', 'floors', 'inits', 'lr_finetune', 'lr_scratch', 'net', 'not_clean_for_the_projects_pictures', 'pair_floors', 'planned_seconds', 'planted', 'pretraining_seed', 'primary', 'project_sets', 'scored_ids', 'second_addendum_sha256', 'seed_base', 'set_pairs', 'sets', 'starts', 'steps', 'tests', 'threads', 'variants', 'well_above', 'window_px', 'yardsticks']
+E27c inits octa: ['scratch', 'nullcurves', 'nullcurves_t2', 'kreitner', 'kreitner_t2', 'g1lumen_units_inner', 'g1lumen_units_inner_t2', 'g1_units_inner', 'g1_units_inner_t2', 'kreitnerstroke']
+starts {
+"nullcurves": {
+"tag": "nullcurves",
+"seed": 0,
+"training": 1,
+"set": "nullcurves",
+"sha256": "c9d013eb79b65d70d31870cdb7c5375c695b4b60908d500490a11e5379acf951",
+"zero_threshold": 0.45
+},
+"nullcurves_t2": {
+"tag": "nullcurves",
+"seed": 1,
+"training": 2,
+"set": "nullcurves",
+"sha256": "7a794b8c4a77cb64ca06eb80c1d55187fc339eb4b5f62d7a63c92deee373e627",
+"zero_threshold": 0.45
+},
+"kreitner": {
+"tag": "kreitner",
+"seed": 0,
+"training": 1,
+"set": "kreitner",
+"sha256": "bbee08153cc599e06f2f4fb481c07502943495d827d9b9eb1dd9e6102deda779",
+"zero_threshold": 0.55
+},
+"kreitner_t2": {
+"tag": "kreitner",
+"seed": 1,
+"training": 2,
+"set": "kreitner",
+"sha256": "c7a8f0d2349a744220be66290e90862da156dab6ca1ea8659e5ac613722e1436",
+"zero_threshold": 0.55
+},
+"g1lumen_units_inner": {
+"tag": "g1lumen_units_inner",
+"seed": 0,
+"training": 1,
+"set": "g1lumen_units_inner",
+"sha256": "075030e3ea086faded46c62d74ad0e72cfe029015bd4bd6b59525c6f10e1b814",
+"zero_threshold": 0.5
+},
+"g1lumen_units_inner_t2": {
+"tag": "g1lumen_units_inner",
+"seed": 1,
+"training": 2,
+"set": "g1lumen_units_inner",
+"sha256": "5b044dc86a345d789efd2b8405a373933dbaae16f277b26361614ead960fee8f",
+"zero_threshold": 0.5
+},
+"g1_units_inner": {
+"tag": "g1_units_inner",
+"seed": 0,
+"training": 1,
+"set": "g1_units_inner",
+"sha256": "dc58d48f3b786beef650c939a9df424261545feaf345c0d361c1e46ef6105a3d",
+"zero_threshold": 0.15
+},
+"g1_units_inner_t2": {
+"tag": "g1_units_inner",
+"seed": 1,
+"training": 2,
+"set": "g1_units_inner",
+"sha256": "db79eebef87
+nullcurves s0 c9d013eb79b65d70d31870cdb7c5375c695b4b60908d500490a11e5379acf951 dev record: threshold 0.45 loss_last 0.5883514225482941 n_train 270 train_time_s 0.0 weights sha in record None scored part: development part: the real training and validation parts, no test image
+nullcurves s1 7a794b8c4a77cb64ca06eb80c1d55187fc339eb4b5f62d7a63c92deee373e627 dev record: threshold 0.45 loss_last 0.5784727740287781 n_train 270 train_time_s 211.76957566199962 weights sha in record None scored part: development part: the real training and validation parts, no test image

@@ -1,0 +1,38 @@
+04:40:40 x_cand eye6001_3mm_fovea exit 0 load 2.18 "seconds_make": 12.02, "seconds_nfl": 2.91, "peak_memory_mb": 514.7
+04:40:52 x_cand eye6002_3mm_fovea exit 0 load 2.36 "seconds_make": 11.65, "seconds_nfl": 2.43, "peak_memory_mb": 501.1
+04:41:04 x_cand eye6005_3mm_fovea exit 0 load 2.53 "seconds_make": 10.94, "seconds_nfl": 2.37, "peak_memory_mb": 484.3
+04:41:21 x_cand eye6001_4mm_nasal exit 0 load 2.58 "seconds_make": 16.45, "seconds_nfl": 4.63, "peak_memory_mb": 612.6
+04:41:37 x_cand eye6002_4mm_nasal exit 0 load 2.68 "seconds_make": 14.86, "seconds_nfl": 3.58, "peak_memory_mb": 593.4
+04:41:53 x_cand eye6005_4mm_nasal exit 0 load 2.82 "seconds_make": 14.76, "seconds_nfl": 4.06, "peak_memory_mb": 567.9
+04:41:53 q_dev x_cand done
+04:41:54 x_cand bed_eye6001_3mm_fovea.json exit 0 load 2.82
+04:41:55 x_cand bed_eye6001_4mm_nasal.json exit 0 load 2.82
+04:41:55 x_cand bed_eye6002_3mm_fovea.json exit 0 load 3.23
+04:41:56 x_cand bed_eye6002_4mm_nasal.json exit 0 load 3.23
+04:41:57 x_cand bed_eye6005_3mm_fovea.json exit 0 load 3.23
+04:41:58 x_cand bed_eye6005_4mm_nasal.json exit 0 load 3.23
+04:41:59 x_cand ends_eye6001_3mm_fovea.json exit 0 load 3.23
+04:42:00 x_cand ends_eye6001_4mm_nasal.json exit 0 load 3.21
+04:42:01 x_cand ends_eye6002_3mm_fovea.json exit 0 load 3.21
+04:42:02 x_cand ends_eye6002_4mm_nasal.json exit 0 load 3.21
+04:42:02 x_cand ends_eye6005_3mm_fovea.json exit 0 load 3.21
+04:42:03 x_cand ends_eye6005_4mm_nasal.json exit 0 load 3.21
+04:42:24 x_cand nasal_eye6001_4mm_nasal.json exit 0 load 3.15
+04:42:43 x_cand nasal_eye6002_4mm_nasal.json exit 0 load 3.11
+04:43:02 x_cand nasal_eye6005_4mm_nasal.json exit 0 load 3.14
+04:43:02 q_measure x_cand bed ends nasal done
+04:43:02 q_exp x_cand done
+04:43:15 F_cand eye6001_3mm_fovea exit 0 load 3.35 "seconds_make": 12.01, "seconds_nfl": 2.7, "peak_memory_mb": 518.9
+04:43:26 F_cand eye6002_3mm_fovea exit 0 load 3.49 "seconds_make": 11.11, "seconds_nfl": 2.31, "peak_memory_mb": 500.1
+04:43:38 F_cand eye6005_3mm_fovea exit 0 load 3.80 "seconds_make": 10.95, "seconds_nfl": 2.58, "peak_memory_mb": 485.1
+04:43:38 q_dev F_cand done
+04:43:40 F_cand flow_eye6001_3mm_fovea.json exit 0 load 3.81
+04:43:42 F_cand flow_eye6002_3mm_fovea.json exit 0 load 3.81
+04:43:44 F_cand flow_eye6005_3mm_fovea.json exit 0 load 3.81
+04:43:44 q_measure F_cand flow done
+04:43:44 q_flow done
+04:43:56 L_cand eye6001_3mm_fovea exit 0 load 3.86 "seconds_make": 11.89, "seconds_nfl": 2.72, "peak_memory_mb": 515.2
+04:43:56 q_dev L_cand done
+04:44:46 L_cand rendered exit 0
+04:44:46 q_look done
+04:44:46 q_cand done

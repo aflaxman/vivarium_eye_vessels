@@ -1,0 +1,57 @@
+04:06:53 build queue started (pid 5208): eyes 6302; roots checkU; load average 3.46
+04:07:46 eye 6302: done checkU in 53 s; load average 3.87
+04:07:46 build queue ended: 0 eye-and-root jobs without a record
+04:07:46 build queue started (pid 5207): eyes 6501 6502 6503 6504 6505 6506 6507 6508 6509 6510 6511 6512 6513 6514 6515 6516 6517 6518 6519 6520 6521 6522 6523 6524; roots U S Bs; load average 3.87
+04:10:25 eye 6501: done U S Bs in 159 s; load average 4.14
+04:13:10 eye 6502: done U S Bs in 165 s; load average 3.31
+04:16:00 eye 6503: done U S Bs in 170 s; load average 3.55
+04:18:34 eye 6504: done U S Bs in 154 s; load average 3.35
+04:21:11 eye 6505: done U S Bs in 157 s; load average 3.21
+04:24:15 eye 6506: done U S Bs in 184 s; load average 3.18
+04:26:57 eye 6507: done U S Bs in 162 s; load average 3.56
+04:29:29 eye 6508: done U S Bs in 152 s; load average 3.47
+04:32:19 eye 6509: done U S Bs in 170 s; load average 2.73
+04:34:47 eye 6510: done U S Bs in 148 s; load average 3.52
+04:37:16 eye 6511: done U S Bs in 149 s; load average 2.90
+04:40:20 eye 6512: done U S Bs in 184 s; load average 2.12
+04:42:55 eye 6513: done U S Bs in 155 s; load average 3.15
+04:45:28 eye 6514: done U S Bs in 153 s; load average 3.71
+04:47:53 eye 6515: done U S Bs in 145 s; load average 3.57
+04:50:26 eye 6516: done U S Bs in 153 s; load average 3.98
+04:53:02 eye 6517: done U S Bs in 156 s; load average 4.34
+04:55:32 eye 6518: done U S Bs in 150 s; load average 3.66
+04:58:18 eye 6519: done U S Bs in 166 s; load average 4.78
+05:01:48 eye 6520: done U S Bs in 210 s; load average 5.32
+05:04:47 eye 6521: done U S Bs in 179 s; load average 4.37
+05:07:46 eye 6522: done U S Bs in 179 s; load average 5.64
+05:11:17 eye 6523: done U S Bs in 211 s; load average 5.17
+05:14:50 eye 6524: done U S Bs in 213 s; load average 5.20
+05:14:50 build queue ended: 0 eye-and-root jobs without a record
+05:15:35 build queue started (pid 24839): eyes 6503 6512 6524; roots U2; load average 5.44
+05:16:47 eye 6503: done U2 in 72 s; load average 5.15
+05:17:44 eye 6512: done U2 in 57 s; load average 4.75
+05:18:48 eye 6524: done U2 in 64 s; load average 4.60
+05:18:48 build queue ended: 0 eye-and-root jobs without a record
+05:19:24 build queue started (pid 25843): eyes 6501 6502 6503 6504 6505 6506 6507 6508 6509 6510 6511 6512 6513 6514 6515 6516 6517 6518 6519 6520 6521 6522 6523 6524; roots U2; load average 4.33
+05:20:20 eye 6501: done U2 in 56 s; load average 4.53
+05:21:17 eye 6502: done U2 in 57 s; load average 4.33
+05:22:16 eye 6504: done U2 in 59 s; load average 4.11
+05:23:13 eye 6505: done U2 in 57 s; load average 4.64
+05:26:18 eye 6506: done U2 in 185 s; load average 4.25
+05:27:15 eye 6507: done U2 in 57 s; load average 4.63
+05:28:05 eye 6508: done U2 in 50 s; load average 4.47
+05:29:06 eye 6509: done U2 in 61 s; load average 4.43
+05:30:10 eye 6510: done U2 in 64 s; load average 4.87
+05:31:22 eye 6511: done U2 in 72 s; load average 5.09
+05:32:26 eye 6513: done U2 in 64 s; load average 4.82
+05:33:20 eye 6514: done U2 in 54 s; load average 4.10
+05:34:20 eye 6515: done U2 in 60 s; load average 4.18
+05:35:13 eye 6516: done U2 in 53 s; load average 4.07
+05:36:07 eye 6517: done U2 in 54 s; load average 3.79
+05:37:00 eye 6518: done U2 in 53 s; load average 3.95
+05:38:08 eye 6519: done U2 in 68 s; load average 4.55
+05:39:17 eye 6520: done U2 in 69 s; load average 4.46
+05:40:12 eye 6521: done U2 in 55 s; load average 4.08
+05:41:05 eye 6522: done U2 in 53 s; load average 3.88
+05:42:13 eye 6523: done U2 in 68 s; load average 4.55
+05:42:13 build queue ended: 0 eye-and-root jobs without a record

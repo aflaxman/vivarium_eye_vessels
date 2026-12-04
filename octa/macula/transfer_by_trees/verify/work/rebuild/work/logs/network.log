@@ -1,0 +1,12 @@
+09:52:08 built units 6514 {'wall_s': 2.7, 'cpu_s': 2.6, 'peak_mb': 305, 'segments': 181735, 'segments_in_field': 79981, 'megabytes': 10.1, 'load_start': 3.9, 'eye_from_cache': True}
+09:53:15 built units 6514 {'wall_s': 2.8, 'cpu_s': 2.7, 'peak_mb': 299, 'segments': 180968, 'segments_in_field': 79626, 'megabytes': 10.0, 'load_start': 4.7, 'eye_from_cache': True}
+09:54:19 built units 6514 {'wall_s': 3.6, 'cpu_s': 3.0, 'peak_mb': 302, 'segments': 180282, 'segments_in_field': 80007, 'megabytes': 10.0, 'load_start': 4.3, 'eye_from_cache': True}
+09:55:32 built units 6519 {'wall_s': 3.5, 'cpu_s': 2.6, 'peak_mb': 308, 'segments': 178230, 'segments_in_field': 80025, 'megabytes': 9.9, 'load_start': 4.5, 'eye_from_cache': True}
+09:56:40 built units 6519 {'wall_s': 2.7, 'cpu_s': 2.7, 'peak_mb': 297, 'segments': 178236, 'segments_in_field': 79285, 'megabytes': 9.8, 'load_start': 4.5, 'eye_from_cache': True}
+09:57:43 built units 6519 {'wall_s': 3.5, 'cpu_s': 3.5, 'peak_mb': 299, 'segments': 177396, 'segments_in_field': 79362, 'megabytes': 9.7, 'load_start': 4.0, 'eye_from_cache': True}
+09:58:46 built units 6509 {'wall_s': 2.9, 'cpu_s': 2.8, 'peak_mb': 302, 'segments': 183737, 'segments_in_field': 82062, 'megabytes': 10.1, 'load_start': 4.3, 'eye_from_cache': True}
+09:59:47 built units 6509 {'wall_s': 2.6, 'cpu_s': 2.7, 'peak_mb': 301, 'segments': 187719, 'segments_in_field': 83083, 'megabytes': 10.3, 'load_start': 4.2, 'eye_from_cache': True}
+10:00:53 built units 6509 {'wall_s': 3.2, 'cpu_s': 3.1, 'peak_mb': 299, 'segments': 182885, 'segments_in_field': 82069, 'megabytes': 10.1, 'load_start': 4.7, 'eye_from_cache': True}
+10:01:52 built units 6524 {'wall_s': 2.7, 'cpu_s': 2.7, 'peak_mb': 306, 'segments': 173674, 'segments_in_field': 79263, 'megabytes': 9.6, 'load_start': 4.5, 'eye_from_cache': True}
+10:03:03 built units 6524 {'wall_s': 2.9, 'cpu_s': 2.7, 'peak_mb': 294, 'segments': 177853, 'segments_in_field': 80399, 'megabytes': 9.8, 'load_start': 4.7, 'eye_from_cache': True}
+10:04:21 built units 6524 {'wall_s': 3.3, 'cpu_s': 2.8, 'peak_mb': 307, 'segments': 174652, 'segments_in_field': 79273, 'megabytes': 9.6, 'load_start': 4.7, 'eye_from_cache': True}

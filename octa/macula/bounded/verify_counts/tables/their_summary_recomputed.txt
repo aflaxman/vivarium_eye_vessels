@@ -1,0 +1,141 @@
+eyes 22
+--- U
+ n40 mean 1.213 worst (0.5637756917885147, '2011') <0.6: 1 <0.85: 4; largest |diff to U| 0.0000; eyes >0.01 from U 0
+ n60 mean 2.327 worst (1.1144988971391254, '104') <0.6: 0 <0.85: 0
+ w08 mean 32.87 max (45.07814829551684, '2011') >=40: 2 >1.1U: 0 max ratio to U 1.0000
+ card40 < -2: 2 ['2001', '2011']; < -1: 4; card60 < -2: 0
+ thin: radial 0.50 round 0.18 eyes round > 0.5: 0
+ mm_per_mm2_0.8_to_1.5: mean 8.0644 eyes >10% below U 0
+ mm_per_mm2_1.5_to_2: mean 8.1105 eyes >10% below U 0
+ tissue_farther_than_150um_0.8_to_1.5: mean 0.0091 eyes > 3 %: 0
+ tissue_farther_than_150um_1.5_to_2: mean 0.0104 eyes > 3 %: 1
+ supplying: mean 24.09 min 17.00 fewer than U in 0 more in 0 within 14-18: 3
+ side_branches_per_mm: mean 3.09 min 2.36 fewer than U in 0 more in 0
+ rows_on_0.8: mean 29.95 min 21.00 fewer than U in 0 more in 0
+ rows_on_1.0: mean 39.14 min 31.00 fewer than U in 0 more in 0
+ rows_on_1.2: mean 48.64 min 38.00 fewer than U in 0 more in 0
+ rows_on_1.2_ge15: mean 28.59 min 22.00 fewer than U in 0 more in 0
+ straight_radial_on_1.2: mean 15.73 min 10.00 fewer than U in 0 more in 0
+ av_crossings_cut15: mean 21.77 min 12.00 fewer than U in 0 more in 0 <10: 0 >28: 2
+ kept_mm_per_mm2_cut15: mean 4.11 min 3.35 fewer than U in 0 more in 0
+ invariants hold 22; crossings 0; wider 0; shared mine/engine 0/0; max flow err 2.6e-15; site rows other flow 587-665
+--- S
+ n40 mean 0.921 worst (0.38867910013126605, '0') <0.6: 4 <0.85: 8; largest |diff to U| 0.9090; eyes >0.01 from U 19
+ n60 mean 2.075 worst (0.6042418914986435, '2001') <0.6: 0 <0.85: 1
+ w08 mean 38.18 max (60.48028773225769, '2001') >=40: 5 >1.1U: 13 max ratio to U 1.5092
+ card40 < -2: 5 ['2001', '2004', '2007', '2011', '0']; < -1: 11; card60 < -2: 2
+ held within 2.4: channels 7946 same parent 7941 1%: 3.2 10%: 17.6 below photo 26.9 below row 6.9 new 1390 (63.2/eye)
+   worst eye below row 14.2 % (2004); whole eye channels 103281 same parent 103276 to the bit 83799 1e-9 83914 largest rel change 7.39
+ thin: radial 0.11 round 0.62 eyes round > 0.5: 22
+ mm_per_mm2_0.8_to_1.5: mean 7.0302 eyes >10% below U 12
+ mm_per_mm2_1.5_to_2: mean 6.2697 eyes >10% below U 22
+ tissue_farther_than_150um_0.8_to_1.5: mean 0.0344 eyes > 3 %: 11
+ tissue_farther_than_150um_1.5_to_2: mean 0.0401 eyes > 3 %: 18
+ supplying: mean 16.77 min 11.00 fewer than U in 22 more in 0 within 14-18: 16
+ side_branches_per_mm: mean 5.30 min 4.01 fewer than U in 0 more in 22
+ rows_on_0.8: mean 21.09 min 13.00 fewer than U in 21 more in 1
+ rows_on_1.0: mean 25.23 min 15.00 fewer than U in 22 more in 0
+ rows_on_1.2: mean 28.95 min 23.00 fewer than U in 22 more in 0
+ rows_on_1.2_ge15: mean 19.05 min 15.00 fewer than U in 21 more in 1
+ straight_radial_on_1.2: mean 7.05 min 3.00 fewer than U in 22 more in 0
+ av_crossings_cut15: mean 15.23 min 7.00 fewer than U in 18 more in 2 <10: 3 >28: 0
+ kept_mm_per_mm2_cut15: mean 3.44 min 2.87 fewer than U in 22 more in 0
+ invariants hold 22; crossings 0; wider 0; shared mine/engine 0/0; max flow err 2.7e-15; site rows other flow 607-685
+ last round with a move: median 13.0 max 23 eyes moving in round 40: 0; taken back/eye 0
+ rows beyond 4 mm moved >10 um in 11 eyes; largest move beyond 4 mm 191.5 um; >0.1um in 22 eyes; farthest >1um 7.39 mm
+--- S0
+ n40 mean 0.894 worst (0.3987661698471969, '2001') <0.6: 5 <0.85: 11; largest |diff to U| 1.2934; eyes >0.01 from U 18
+ n60 mean 2.091 worst (0.49972421910264836, '2001') <0.6: 1 <0.85: 1
+ w08 mean 39.66 max (60.90447238549063, '2001') >=40: 10 >1.1U: 15 max ratio to U 1.5855
+ card40 < -2: 8 ['2001', '2004', '2007', '2009', '2011', '105', '106', '0']; < -1: 12; card60 < -2: 2
+ held within 2.4: channels 7946 same parent 7941 1%: 4.1 10%: 20.0 below photo 24.2 below row 5.6 new 1566 (71.2/eye)
+   worst eye below row 12.5 % (2001); whole eye channels 103281 same parent 103276 to the bit 83842 1e-9 83998 largest rel change 7.69
+ thin: radial 0.25 round 0.42 eyes round > 0.5: 3
+ mm_per_mm2_0.8_to_1.5: mean 6.5227 eyes >10% below U 21
+ mm_per_mm2_1.5_to_2: mean 5.9958 eyes >10% below U 22
+ tissue_farther_than_150um_0.8_to_1.5: mean 0.0300 eyes > 3 %: 9
+ tissue_farther_than_150um_1.5_to_2: mean 0.0393 eyes > 3 %: 17
+ supplying: mean 18.05 min 12.00 fewer than U in 22 more in 0 within 14-18: 10
+ side_branches_per_mm: mean 4.39 min 3.54 fewer than U in 0 more in 22
+ rows_on_0.8: mean 23.86 min 17.00 fewer than U in 20 more in 2
+ rows_on_1.0: mean 28.27 min 20.00 fewer than U in 22 more in 0
+ rows_on_1.2: mean 32.41 min 24.00 fewer than U in 22 more in 0
+ rows_on_1.2_ge15: mean 21.36 min 12.00 fewer than U in 20 more in 1
+ straight_radial_on_1.2: mean 8.77 min 4.00 fewer than U in 22 more in 0
+ av_crossings_cut15: mean 13.18 min 5.00 fewer than U in 21 more in 1 <10: 4 >28: 0
+ kept_mm_per_mm2_cut15: mean 3.44 min 2.90 fewer than U in 22 more in 0
+ invariants hold 22; crossings 0; wider 0; shared mine/engine 0/0; max flow err 2.4e-15; site rows other flow 604-685
+ last round with a move: median 15.0 max 40 eyes moving in round 40: 2; taken back/eye 0
+ rows beyond 4 mm moved >10 um in 12 eyes; largest move beyond 4 mm 191.5 um; >0.1um in 22 eyes; farthest >1um 7.39 mm
+--- Bm
+ n40 mean 1.213 worst (0.563769831101113, '2011') <0.6: 1 <0.85: 4; largest |diff to U| 0.0093; eyes >0.01 from U 0
+ n60 mean 2.327 worst (1.1141432701508076, '104') <0.6: 0 <0.85: 0
+ w08 mean 32.87 max (45.07814829551684, '2011') >=40: 2 >1.1U: 0 max ratio to U 1.0000
+ card40 < -2: 2 ['2001', '2011']; < -1: 4; card60 < -2: 0
+ held within 2.4: channels 7946 same parent 7946 1%: 100.0 10%: 100.0 below photo 0.0 below row 0.0 new 0 (0.0/eye)
+   worst eye below row 0.0 % (7); whole eye channels 103281 same parent 103281 to the bit 98321 1e-9 103281 largest rel change 5.55e-16
+ thin: radial 0.42 round 0.24 eyes round > 0.5: 0
+ mm_per_mm2_0.8_to_1.5: mean 7.6299 eyes >10% below U 0
+ mm_per_mm2_1.5_to_2: mean 7.8397 eyes >10% below U 0
+ tissue_farther_than_150um_0.8_to_1.5: mean 0.0087 eyes > 3 %: 0
+ tissue_farther_than_150um_1.5_to_2: mean 0.0089 eyes > 3 %: 0
+ supplying: mean 25.77 min 19.00 fewer than U in 1 more in 18 within 14-18: 0
+ side_branches_per_mm: mean 2.64 min 2.09 fewer than U in 22 more in 0
+ rows_on_0.8: mean 27.05 min 20.00 fewer than U in 20 more in 1
+ rows_on_1.0: mean 36.41 min 30.00 fewer than U in 16 more in 6
+ rows_on_1.2: mean 44.55 min 38.00 fewer than U in 20 more in 1
+ rows_on_1.2_ge15: mean 29.95 min 22.00 fewer than U in 4 more in 16
+ straight_radial_on_1.2: mean 14.82 min 9.00 fewer than U in 12 more in 5
+ av_crossings_cut15: mean 22.00 min 12.00 fewer than U in 9 more in 12 <10: 0 >28: 1
+ kept_mm_per_mm2_cut15: mean 4.19 min 3.46 fewer than U in 3 more in 19
+ invariants hold 22; crossings 0; wider 0; shared mine/engine 0/0; max flow err 2.6e-15; site rows other flow 586-660
+ last round with a move: median 17.5 max 39 eyes moving in round 40: 0; taken back/eye 1628
+ rows beyond 4 mm moved >10 um in 0 eyes; largest move beyond 4 mm 0.1 um; >0.1um in 0 eyes; farthest >1um 3.12 mm
+--- B0
+ n40 mean 1.213 worst (0.5637716677691386, '2011') <0.6: 1 <0.85: 4; largest |diff to U| 0.0025; eyes >0.01 from U 0
+ n60 mean 2.327 worst (1.1141444000204108, '104') <0.6: 0 <0.85: 0
+ w08 mean 32.89 max (45.07814829551684, '2011') >=40: 2 >1.1U: 0 max ratio to U 1.0189
+ card40 < -2: 2 ['2001', '2011']; < -1: 4; card60 < -2: 0
+ held within 2.4: channels 7946 same parent 7946 1%: 100.0 10%: 100.0 below photo 0.0 below row 0.0 new 0 (0.0/eye)
+   worst eye below row 0.0 % (7); whole eye channels 103281 same parent 103281 to the bit 99198 1e-9 103281 largest rel change 4.44e-16
+ thin: radial 0.47 round 0.21 eyes round > 0.5: 0
+ mm_per_mm2_0.8_to_1.5: mean 7.6841 eyes >10% below U 0
+ mm_per_mm2_1.5_to_2: mean 7.9187 eyes >10% below U 0
+ tissue_farther_than_150um_0.8_to_1.5: mean 0.0092 eyes > 3 %: 0
+ tissue_farther_than_150um_1.5_to_2: mean 0.0090 eyes > 3 %: 0
+ supplying: mean 24.95 min 17.00 fewer than U in 1 more in 11 within 14-18: 2
+ side_branches_per_mm: mean 2.77 min 2.15 fewer than U in 22 more in 0
+ rows_on_0.8: mean 27.82 min 22.00 fewer than U in 17 more in 3
+ rows_on_1.0: mean 37.32 min 29.00 fewer than U in 15 more in 3
+ rows_on_1.2: mean 45.91 min 39.00 fewer than U in 19 more in 2
+ rows_on_1.2_ge15: mean 29.55 min 22.00 fewer than U in 5 more in 12
+ straight_radial_on_1.2: mean 14.86 min 10.00 fewer than U in 12 more in 6
+ av_crossings_cut15: mean 21.41 min 14.00 fewer than U in 14 more in 8 <10: 0 >28: 0
+ kept_mm_per_mm2_cut15: mean 4.14 min 3.41 fewer than U in 6 more in 16
+ invariants hold 22; crossings 0; wider 0; shared mine/engine 0/0; max flow err 2.6e-15; site rows other flow 584-662
+ last round with a move: median 9.5 max 37 eyes moving in round 40: 0; taken back/eye 1029
+ rows beyond 4 mm moved >10 um in 0 eyes; largest move beyond 4 mm 0.1 um; >0.1um in 0 eyes; farthest >1um 3.12 mm
+--- Bs
+ n40 mean 1.140 worst (0.559129095968661, '2011') <0.6: 1 <0.85: 6; largest |diff to U| 0.3773; eyes >0.01 from U 12
+ n60 mean 2.302 worst (1.1139421332110664, '104') <0.6: 0 <0.85: 0
+ w08 mean 34.24 max (45.657679901168564, '2011') >=40: 3 >1.1U: 0 max ratio to U 1.0841
+ card40 < -2: 2 ['2001', '2011']; < -1: 6; card60 < -2: 0
+ held within 2.4: channels 7946 same parent 7946 1%: 12.8 10%: 50.1 below photo 0.0 below row 0.0 new 0 (0.0/eye)
+   worst eye below row 0.0 % (7); whole eye channels 103281 same parent 103281 to the bit 85147 1e-9 85570 largest rel change 0.3
+ thin: radial 0.30 round 0.41 eyes round > 0.5: 0
+ mm_per_mm2_0.8_to_1.5: mean 7.2138 eyes >10% below U 13
+ mm_per_mm2_1.5_to_2: mean 6.7588 eyes >10% below U 22
+ tissue_farther_than_150um_0.8_to_1.5: mean 0.0163 eyes > 3 %: 2
+ tissue_farther_than_150um_1.5_to_2: mean 0.0246 eyes > 3 %: 8
+ supplying: mean 24.18 min 17.00 fewer than U in 4 more in 10 within 14-18: 2
+ side_branches_per_mm: mean 3.16 min 2.35 fewer than U in 12 more in 10
+ rows_on_0.8: mean 25.00 min 19.00 fewer than U in 22 more in 0
+ rows_on_1.0: mean 32.45 min 26.00 fewer than U in 22 more in 0
+ rows_on_1.2: mean 38.86 min 32.00 fewer than U in 21 more in 1
+ rows_on_1.2_ge15: mean 26.14 min 20.00 fewer than U in 17 more in 2
+ straight_radial_on_1.2: mean 13.27 min 8.00 fewer than U in 18 more in 2
+ av_crossings_cut15: mean 18.32 min 11.00 fewer than U in 16 more in 4 <10: 0 >28: 1
+ kept_mm_per_mm2_cut15: mean 3.82 min 3.27 fewer than U in 22 more in 0
+ invariants hold 22; crossings 0; wider 0; shared mine/engine 0/0; max flow err 2.4e-15; site rows other flow 599-673
+ last round with a move: median 37.5 max 40 eyes moving in round 40: 7; taken back/eye 16898
+ rows beyond 4 mm moved >10 um in 5 eyes; largest move beyond 4 mm 104.4 um; >0.1um in 22 eyes; farthest >1um 5.18 mm

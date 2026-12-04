@@ -1,0 +1,84 @@
+00:31:01 nfl 6001_fovea3 exit 0 load 8.93 "seconds_make": 29.16, "seconds_process": 30.66 "peak_memory_mb": 482.2
+00:31:26 nfl 6002_fovea3 exit 0 load 8.68 "seconds_make": 22.88, "seconds_process": 24.38 "peak_memory_mb": 472.4
+00:31:49 nfl 6003_fovea3 exit 0 load 7.92 "seconds_make": 20.97, "seconds_process": 22.15 "peak_memory_mb": 459.6
+00:32:09 nfl 6004_fovea3 exit 0 load 7.53 "seconds_make": 17.73, "seconds_process": 19.22 "peak_memory_mb": 398.1
+00:32:35 nfl 6005_fovea3 exit 0 load 7.41 "seconds_make": 24.13, "seconds_process": 25.44 "peak_memory_mb": 465.1
+00:32:59 nfl 6006_fovea3 exit 0 load 7.41 "seconds_make": 21.83, "seconds_process": 23.13 "peak_memory_mb": 412.5
+00:33:25 nfl 6007_fovea3 exit 0 load 8.02 "seconds_make": 24.53, "seconds_process": 25.78 "peak_memory_mb": 446.7
+00:33:53 nfl 6008_fovea3 exit 0 load 8.31 "seconds_make": 25.39, "seconds_process": 26.82 "peak_memory_mb": 448.8
+00:34:22 nfl 6001_fovea3_h4242 exit 0 load 8.21 "seconds_make": 26.87, "seconds_process": 28.09 "peak_memory_mb": 486.1
+00:34:58 nfl 6003_fovea3_h977 exit 0 load 8.17 "seconds_make": 24.45, "seconds_process": 25.62 "peak_memory_mb": 467.9
+00:38:00 nfl 6001_fovea6 exit 0 load 8.45 "seconds_make": 63.22, "seconds_process": 65.01 "peak_memory_mb": 714.7
+00:38:43 nfl 6001_m4 exit 0 load 8.09 "seconds_make": 38.33, "seconds_process": 39.81 "peak_memory_mb": 568.1
+00:39:23 nfl 6002_m4 exit 0 load 8.04 "seconds_make": 36.14, "seconds_process": 37.63 "peak_memory_mb": 548.7
+00:39:56 nfl 6003_m4 exit 0 load 7.60 "seconds_make": 28.82, "seconds_process": 30.26 "peak_memory_mb": 546.0
+00:40:25 nfl 6004_m4 exit 0 load 7.19 "seconds_make": 26.62, "seconds_process": 27.65 "peak_memory_mb": 509.0
+00:40:55 nfl 6005_m4 exit 0 load 6.96 "seconds_make": 27.53, "seconds_process": 28.74 "peak_memory_mb": 530.4
+00:41:18 nfl 6006_m4 exit 0 load 6.63 "seconds_make": 20.97, "seconds_process": 21.7 "peak_memory_mb": 513.8
+00:41:42 nfl 6007_m4 exit 0 load 6.42 "seconds_make": 22.04, "seconds_process": 22.81 "peak_memory_mb": 517.2
+00:42:09 nfl 6008_m4 exit 0 load 6.50 "seconds_make": 24.45, "seconds_process": 25.06 "peak_memory_mb": 522.2
+00:42:41 nfl 6101_m4 exit 0 load 6.94 "seconds_make": 28.67, "seconds_process": 29.8 "peak_memory_mb": 514.4
+00:43:15 nfl 6102_m4 exit 0 load 6.78 "seconds_make": 24.51, "seconds_process": 25.4 "peak_memory_mb": 527.3
+00:43:45 nfl 6701_m4 exit 0 load 6.47 "seconds_make": 23.9, "seconds_process": 25.07 "peak_memory_mb": 521.4
+00:44:15 nfl 6702_m4 exit 0 load 6.53 "seconds_make": 22.03, "seconds_process": 23.02 "peak_memory_mb": 513.9
+00:45:23 nfl 6101_fovea3 exit 0 load 6.70 "seconds_make": 19.36, "seconds_process": 20.52 "peak_memory_mb": 405.4
+00:46:21 nfl 6102_fovea3 exit 0 load 6.47 "seconds_make": 17.27, "seconds_process": 18.05 "peak_memory_mb": 446.6
+00:46:57 nfl 6103_fovea3 exit 0 load 5.68 "seconds_make": 10.15, "seconds_process": 10.68 "peak_memory_mb": 412.3
+00:47:32 nfl 6104_fovea3 exit 0 load 5.56 "seconds_make": 10.51, "seconds_process": 11.24 "peak_memory_mb": 397.4
+00:50:24 nfl 6701_fovea3 exit 0 load 4.31 "seconds_make": 10.78, "seconds_process": 11.33 "peak_memory_mb": 445.1
+00:53:05 nfl 6702_fovea3 exit 0 load 3.45 "seconds_make": 9.54, "seconds_process": 10.05 "peak_memory_mb": 395.8
+00:55:48 nfl 6002_fovea6 exit 0 load 3.04 "seconds_make": 22.88, "seconds_process": 23.39 "peak_memory_mb": 693.7
+01:02:53 --- restarted after the machine's restart (second judge takes over)
+there: nfl 6001_fovea3
+there: nfl 6002_fovea3
+there: nfl 6003_fovea3
+there: nfl 6004_fovea3
+there: nfl 6005_fovea3
+there: nfl 6006_fovea3
+there: nfl 6007_fovea3
+there: nfl 6008_fovea3
+there: nfl 6001_fovea3_h4242
+there: nfl 6003_fovea3_h977
+there: nfl 6001_fovea6
+there: nfl 6001_m4
+there: nfl 6002_m4
+there: nfl 6003_m4
+there: nfl 6004_m4
+there: nfl 6005_m4
+there: nfl 6006_m4
+there: nfl 6007_m4
+there: nfl 6008_m4
+there: nfl 6101_m4
+there: nfl 6102_m4
+there: nfl 6701_m4
+there: nfl 6702_m4
+there: nfl 6101_fovea3
+there: nfl 6102_fovea3
+there: nfl 6103_fovea3
+there: nfl 6104_fovea3
+there: nfl 6701_fovea3
+there: nfl 6702_fovea3
+there: nfl 6002_fovea6
+01:03:30 nfl 6003_fovea6 exit 0 load 2.37 "seconds_make": 23.73, "seconds_process": 36.74 "peak_memory_mb": 678.1
+01:04:00 nfl 6004_fovea6 exit 0 load 2.94 "seconds_make": 20.69, "seconds_process": 21.47 "peak_memory_mb": 642.5
+01:04:32 nfl 6005_fovea6 exit 0 load 3.87 "seconds_make": 23.53, "seconds_process": 24.83 "peak_memory_mb": 662.0
+01:05:13 nfl 6006_fovea6 exit 0 load 4.32 "seconds_make": 22.79, "seconds_process": 23.9 "peak_memory_mb": 635.7
+01:05:47 nfl 6007_fovea6 exit 0 load 4.75 "seconds_make": 24.21, "seconds_process": 24.8 "peak_memory_mb": 630.6
+01:06:24 nfl 6008_fovea6 exit 0 load 5.40 "seconds_make": 25.0, "seconds_process": 25.7 "peak_memory_mb": 644.0
+01:07:12 nfl 6101_fovea6 exit 0 load 6.16 "seconds_make": 32.52, "seconds_process": 34.24 "peak_memory_mb": 630.7
+01:07:49 nfl 6102_fovea6 exit 0 load 5.85 "seconds_make": 25.42, "seconds_process": 26.44 "peak_memory_mb": 635.8
+01:08:26 nfl 6701_fovea6 exit 0 load 5.55 "seconds_make": 21.53, "seconds_process": 22.4 "peak_memory_mb": 653.9
+01:09:12 nfl 6702_fovea6 exit 0 load 4.35 "seconds_make": 21.12, "seconds_process": 22.09 "peak_memory_mb": 628.5
+01:09:47 nfl 6001_odd3 exit 0 load 4.10 "seconds_make": 10.68, "seconds_process": 11.15 "peak_memory_mb": 484.5
+01:10:23 nfl 6002_odd3 exit 0 load 4.51 "seconds_make": 10.92, "seconds_process": 11.4 "peak_memory_mb": 475.4
+01:10:55 nfl 6003_odd3 exit 0 load 4.23 "seconds_make": 10.39, "seconds_process": 10.9 "peak_memory_mb": 470.1
+01:11:25 nfl 6004_odd3 exit 0 load 4.39 "seconds_make": 9.67, "seconds_process": 10.17 "peak_memory_mb": 443.7
+01:11:54 nfl 6005_odd3 exit 0 load 4.37 "seconds_make": 11.0, "seconds_process": 11.6 "peak_memory_mb": 458.7
+01:13:17 nfl 6006_odd3 exit 0 load 4.44 "seconds_make": 12.2, "seconds_process": 12.99 "peak_memory_mb": 448.5
+01:13:49 nfl 6007_odd3 exit 0 load 3.98 "seconds_make": 10.54, "seconds_process": 11.05 "peak_memory_mb": 446.2
+01:14:33 nfl 6008_odd3 exit 0 load 4.41 "seconds_make": 14.14, "seconds_process": 15.0 "peak_memory_mb": 458.0
+01:15:11 nfl 6101_odd3 exit 0 load 4.92 "seconds_make": 15.67, "seconds_process": 16.35 "peak_memory_mb": 401.0
+01:15:41 nfl 6102_odd3 exit 0 load 4.64 "seconds_make": 10.26, "seconds_process": 10.81 "peak_memory_mb": 455.8
+01:18:33 nfl 6701_odd3 exit 0 load 4.51 "seconds_make": 10.54, "seconds_process": 11.13 "peak_memory_mb": 451.7
+01:18:59 nfl 6702_odd3 exit 0 load 4.47 "seconds_make": 9.92, "seconds_process": 10.41 "peak_memory_mb": 398.9
+01:18:59 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_A.txt done

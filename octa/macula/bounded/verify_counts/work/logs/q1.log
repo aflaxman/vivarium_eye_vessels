@@ -1,0 +1,340 @@
+02:51:47 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py pin 3001 U work/ident --digest-only
+pin_3001_U: sites 11640 rows 60313 step 197 shared 0 growth 6.4s geometry 1.1s leaves 635
+02:51:58 END rc=0 
+02:51:58 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 3001 U work/ident --digest-only
+study_3001_U: sites 11640 rows 60313 step 197 shared 0 growth 5.1s geometry 0.7s leaves 656
+02:52:08 END rc=0 
+02:52:08 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 3001 S work/ident --digest-only
+study_3001_S: sites 11640 rows 59925 step 197 shared 0 growth 6.5s geometry 0.7s leaves 742
+02:52:19 END rc=0 
+02:52:19 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py pin 2004 U work/ident --digest-only
+pin_2004_U: sites 11726 rows 60527 step 228 shared 0 growth 6.5s geometry 1.0s leaves 560
+02:52:29 END rc=0 
+02:52:29 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 2004 U work/ident --digest-only
+study_2004_U: sites 11726 rows 60527 step 228 shared 0 growth 6.7s geometry 0.8s leaves 581
+02:52:42 END rc=0 
+02:52:42 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 2004 S work/ident --digest-only
+study_2004_S: sites 11726 rows 60153 step 228 shared 0 growth 7.7s geometry 1.1s leaves 667
+02:52:56 END rc=0 
+02:52:56 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py pin 103 U work/ident --digest-only
+pin_103_U: sites 11764 rows 61939 step 230 shared 0 growth 6.2s geometry 1.0s leaves 584
+02:53:07 END rc=0 
+02:53:07 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 103 U work/ident --digest-only
+study_103_U: sites 11764 rows 61939 step 230 shared 0 growth 6.0s geometry 1.1s leaves 605
+02:53:16 END rc=0 
+02:53:16 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 103 S work/ident --digest-only
+study_103_S: sites 11764 rows 61463 step 230 shared 0 growth 7.9s geometry 0.8s leaves 691
+02:53:26 END rc=0 
+02:53:26 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 3001 S0 work/ident --digest-only
+study_3001_S0: sites 11640 rows 59838 step 197 shared 0 growth 7.0s geometry 0.7s leaves 742
+02:53:37 END rc=0 
+02:53:37 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 2004 S0 work/ident --digest-only
+study_2004_S0: sites 11726 rows 59925 step 228 shared 0 growth 7.6s geometry 0.8s leaves 667
+02:53:47 END rc=0 
+02:53:47 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 103 S0 work/ident --digest-only
+study_103_S0: sites 11764 rows 61406 step 230 shared 0 growth 7.8s geometry 0.9s leaves 691
+02:53:58 END rc=0 
+02:53:58 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 3001 NT work/ident --digest-only
+study_3001_NT: sites 11640 rows 59965 step 197 shared 0 growth 6.4s geometry 0.7s leaves 742
+02:54:06 END rc=0 
+02:54:06 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 NT work/ident --digest-only
+bounded_3001_NT: sites 11640 rows 59965 step 197 shared 0 growth 6.6s geometry 1.1s leaves 744
+02:54:15 END rc=0 
+02:54:15 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py study 103 DUR work/ident --digest-only
+study_103_DUR: sites 11764 rows 61212 step 229 shared 0 growth 7.2s geometry 1.0s leaves 607
+02:54:25 END rc=0 
+02:54:25 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 DUR work/ident --digest-only
+bounded_103_DUR: sites 11764 rows 61212 step 229 shared 0 growth 7.3s geometry 1.0s leaves 609
+02:54:34 END rc=0 
+02:54:34 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 B_NOSTAGE work/ident --digest-only
+bounded_3001_B_NOSTAGE: sites 11640 rows 60313 step 197 shared 0 growth 6.7s geometry 1.1s leaves 658
+02:54:43 END rc=0 
+02:54:43 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 U work/eyes
+bounded_3001_U: sites 11640 rows 60313 step 197 shared 0 growth 5.7s geometry 0.9s leaves 658
+02:54:51 END rc=0 
+02:54:51 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 S work/eyes
+bounded_3001_S: sites 11640 rows 59925 step 197 shared 0 growth 6.2s geometry 0.8s leaves 744
+02:55:00 END rc=0 
+02:55:00 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 S0 work/eyes
+bounded_3001_S0: sites 11640 rows 59838 step 197 shared 0 growth 7.3s geometry 1.1s leaves 744
+02:55:09 END rc=0 
+02:55:09 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 Bm work/eyes
+bounded_3001_Bm: sites 11640 rows 60249 step 197 shared 0 growth 8.0s geometry 0.7s leaves 830
+02:55:19 END rc=0 
+02:55:19 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 B0 work/eyes
+bounded_3001_B0: sites 11640 rows 60263 step 197 shared 0 growth 6.9s geometry 0.9s leaves 830
+02:55:28 END rc=0 
+02:55:28 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3001 Bs work/eyes
+bounded_3001_Bs: sites 11640 rows 59967 step 197 shared 0 growth 7.9s geometry 1.1s leaves 830
+02:55:40 END rc=0 
+02:55:40 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3002 U work/eyes
+bounded_3002_U: sites 12069 rows 61609 step 243 shared 0 growth 7.1s geometry 0.8s leaves 630
+02:55:52 END rc=0 
+02:55:52 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3002 S work/eyes
+bounded_3002_S: sites 12069 rows 61239 step 243 shared 0 growth 9.2s geometry 0.8s leaves 716
+02:56:10 END rc=0 
+02:56:28 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3002 S0 work/eyes
+bounded_3002_S0: sites 12069 rows 61102 step 243 shared 0 growth 8.1s geometry 0.9s leaves 716
+02:56:44 END rc=0 
+02:56:44 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3002 Bm work/eyes
+bounded_3002_Bm: sites 12069 rows 61539 step 243 shared 0 growth 9.7s geometry 0.9s leaves 802
+02:57:04 END rc=0 
+02:57:04 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3002 B0 work/eyes
+bounded_3002_B0: sites 12069 rows 61520 step 243 shared 0 growth 8.7s geometry 0.8s leaves 802
+02:57:22 END rc=0 
+02:57:22 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3002 Bs work/eyes
+bounded_3002_Bs: sites 12069 rows 61239 step 243 shared 0 growth 9.8s geometry 0.9s leaves 802
+02:57:43 END rc=0 
+02:57:43 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3003 U work/eyes
+bounded_3003_U: sites 11847 rows 60047 step 212 shared 1 growth 6.2s geometry 0.9s leaves 616
+02:57:58 END rc=0 
+02:57:58 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3003 S work/eyes
+bounded_3003_S: sites 11847 rows 59484 step 212 shared 1 growth 7.4s geometry 0.7s leaves 702
+02:58:13 END rc=0 
+02:58:13 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3003 S0 work/eyes
+bounded_3003_S0: sites 11847 rows 59435 step 212 shared 1 growth 7.1s geometry 0.9s leaves 702
+02:58:28 END rc=0 
+02:58:28 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3003 Bm work/eyes
+bounded_3003_Bm: sites 11847 rows 59927 step 212 shared 1 growth 8.2s geometry 0.9s leaves 788
+02:58:48 END rc=0 
+02:58:48 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3003 B0 work/eyes
+bounded_3003_B0: sites 11847 rows 59929 step 212 shared 1 growth 8.0s geometry 0.9s leaves 788
+02:59:05 END rc=0 
+02:59:05 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3003 Bs work/eyes
+bounded_3003_Bs: sites 11847 rows 59600 step 212 shared 1 growth 8.0s geometry 0.7s leaves 788
+02:59:18 END rc=0 
+02:59:18 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3004 U work/eyes
+bounded_3004_U: sites 11907 rows 60700 step 237 shared 0 growth 6.6s geometry 0.7s leaves 599
+02:59:30 END rc=0 
+02:59:30 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3004 S work/eyes
+bounded_3004_S: sites 11907 rows 60249 step 237 shared 0 growth 7.9s geometry 0.8s leaves 685
+02:59:43 END rc=0 
+02:59:43 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3004 S0 work/eyes
+bounded_3004_S0: sites 11907 rows 60075 step 237 shared 0 growth 7.1s geometry 0.7s leaves 685
+02:59:55 END rc=0 
+02:59:55 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3004 Bm work/eyes
+bounded_3004_Bm: sites 11907 rows 60596 step 237 shared 0 growth 8.3s geometry 0.8s leaves 771
+03:00:06 END rc=0 
+03:00:06 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3004 B0 work/eyes
+bounded_3004_B0: sites 11907 rows 60585 step 237 shared 0 growth 8.4s geometry 0.8s leaves 771
+03:00:20 END rc=0 
+03:00:20 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3004 Bs work/eyes
+bounded_3004_Bs: sites 11907 rows 60316 step 237 shared 0 growth 8.7s geometry 0.7s leaves 771
+03:00:36 END rc=0 
+03:00:36 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3005 U work/eyes
+bounded_3005_U: sites 11797 rows 60027 step 228 shared 0 growth 6.8s geometry 1.1s leaves 628
+03:00:50 END rc=0 
+03:00:50 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3005 S work/eyes
+bounded_3005_S: sites 11797 rows 59648 step 228 shared 0 growth 7.4s geometry 0.9s leaves 714
+03:01:04 END rc=0 
+03:01:04 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3005 S0 work/eyes
+bounded_3005_S0: sites 11797 rows 59482 step 228 shared 0 growth 7.4s geometry 0.8s leaves 714
+03:01:19 END rc=0 
+03:01:21 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3005 Bm work/eyes
+bounded_3005_Bm: sites 11797 rows 59936 step 228 shared 0 growth 7.7s geometry 0.8s leaves 800
+03:01:34 END rc=0 
+03:01:34 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3005 B0 work/eyes
+bounded_3005_B0: sites 11797 rows 59950 step 228 shared 0 growth 7.9s geometry 0.9s leaves 800
+03:01:46 END rc=0 
+03:01:46 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3005 Bs work/eyes
+bounded_3005_Bs: sites 11797 rows 59644 step 228 shared 0 growth 8.2s geometry 0.8s leaves 800
+03:01:59 END rc=0 
+03:01:59 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3006 U work/eyes
+bounded_3006_U: sites 11748 rows 60488 step 222 shared 0 growth 6.5s geometry 0.9s leaves 628
+03:02:09 END rc=0 
+03:02:09 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3006 S work/eyes
+bounded_3006_S: sites 11748 rows 60052 step 222 shared 0 growth 7.3s geometry 0.9s leaves 714
+03:02:23 END rc=0 
+03:02:23 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3006 S0 work/eyes
+bounded_3006_S0: sites 11748 rows 60003 step 222 shared 0 growth 6.7s geometry 0.7s leaves 714
+03:02:34 END rc=0 
+03:02:34 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3006 Bm work/eyes
+bounded_3006_Bm: sites 11748 rows 60372 step 222 shared 0 growth 7.4s geometry 0.7s leaves 800
+03:02:51 END rc=0 
+03:02:51 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3006 B0 work/eyes
+bounded_3006_B0: sites 11748 rows 60391 step 222 shared 0 growth 8.2s geometry 0.7s leaves 800
+03:03:11 END rc=0 
+03:03:11 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 3006 Bs work/eyes
+bounded_3006_Bs: sites 11748 rows 60088 step 222 shared 0 growth 8.5s geometry 0.7s leaves 800
+03:03:32 END rc=0 
+03:03:35 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2001 U work/eyes
+bounded_2001_U: sites 11606 rows 59916 step 212 shared 0 growth 5.6s geometry 1.1s leaves 596
+03:03:50 END rc=0 
+03:03:50 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2001 S work/eyes
+bounded_2001_S: sites 11606 rows 59554 step 212 shared 0 growth 7.2s geometry 1.2s leaves 682
+03:04:03 END rc=0 
+03:04:42 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2001 S0 work/eyes
+bounded_2001_S0: sites 11606 rows 59443 step 212 shared 0 growth 6.5s geometry 1.0s leaves 682
+03:04:55 END rc=0 
+03:04:55 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2001 Bm work/eyes
+bounded_2001_Bm: sites 11606 rows 59807 step 212 shared 0 growth 7.2s geometry 0.9s leaves 768
+03:05:10 END rc=0 
+03:05:10 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2001 B0 work/eyes
+bounded_2001_B0: sites 11606 rows 59824 step 212 shared 0 growth 7.2s geometry 1.0s leaves 768
+03:05:24 END rc=0 
+03:05:24 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2001 Bs work/eyes
+bounded_2001_Bs: sites 11606 rows 59647 step 212 shared 0 growth 7.8s geometry 1.0s leaves 768
+03:05:42 END rc=0 
+03:05:42 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 U work/eyes
+bounded_2011_U: sites 11649 rows 60176 step 222 shared 0 growth 6.1s geometry 0.8s leaves 608
+03:05:55 END rc=0 
+03:05:55 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 S work/eyes
+bounded_2011_S: sites 11649 rows 59649 step 222 shared 0 growth 7.1s geometry 0.8s leaves 694
+03:06:09 END rc=0 
+03:06:09 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 S0 work/eyes
+bounded_2011_S0: sites 11649 rows 59602 step 222 shared 0 growth 7.5s geometry 0.7s leaves 694
+03:06:23 END rc=0 
+03:06:23 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 Bm work/eyes
+bounded_2011_Bm: sites 11649 rows 60028 step 222 shared 0 growth 7.3s geometry 0.9s leaves 780
+03:06:35 END rc=0 
+03:06:35 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 B0 work/eyes
+bounded_2011_B0: sites 11649 rows 60060 step 222 shared 0 growth 7.2s geometry 0.8s leaves 780
+03:06:45 END rc=0 
+03:06:45 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2011 Bs work/eyes
+bounded_2011_Bs: sites 11649 rows 59763 step 222 shared 0 growth 8.3s geometry 0.8s leaves 780
+03:06:56 END rc=0 
+03:06:56 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 0 U work/eyes
+bounded_0_U: sites 12128 rows 61097 step 244 shared 0 growth 6.7s geometry 1.0s leaves 624
+03:07:05 END rc=0 
+03:07:05 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 0 S work/eyes
+bounded_0_S: sites 12128 rows 60566 step 244 shared 0 growth 7.5s geometry 0.8s leaves 710
+03:07:16 END rc=0 
+03:07:16 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 0 S0 work/eyes
+bounded_0_S0: sites 12128 rows 60396 step 244 shared 0 growth 7.9s geometry 0.8s leaves 710
+03:07:29 END rc=0 
+03:07:29 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 0 Bm work/eyes
+bounded_0_Bm: sites 12128 rows 60967 step 244 shared 0 growth 10.0s geometry 0.9s leaves 796
+03:07:42 END rc=0 
+03:07:42 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 0 B0 work/eyes
+bounded_0_B0: sites 12128 rows 60976 step 244 shared 0 growth 7.6s geometry 0.8s leaves 796
+03:07:52 END rc=0 
+03:07:52 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 0 Bs work/eyes
+bounded_0_Bs: sites 12128 rows 60679 step 244 shared 0 growth 8.9s geometry 0.9s leaves 796
+03:08:03 END rc=0 
+03:08:03 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 U work/eyes
+bounded_2004_U: sites 11726 rows 60527 step 228 shared 0 growth 6.0s geometry 0.8s leaves 583
+03:08:11 END rc=0 
+03:08:11 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 S work/eyes
+bounded_2004_S: sites 11726 rows 60153 step 228 shared 0 growth 7.5s geometry 1.0s leaves 669
+03:08:22 END rc=0 
+03:08:22 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 S0 work/eyes
+bounded_2004_S0: sites 11726 rows 59925 step 228 shared 0 growth 6.7s geometry 0.8s leaves 669
+03:08:31 END rc=0 
+03:08:31 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 Bm work/eyes
+bounded_2004_Bm: sites 11726 rows 60380 step 228 shared 0 growth 8.0s geometry 0.8s leaves 755
+03:08:41 END rc=0 
+03:08:41 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 B0 work/eyes
+bounded_2004_B0: sites 11726 rows 60413 step 228 shared 0 growth 7.7s geometry 0.8s leaves 755
+03:08:51 END rc=0 
+03:08:51 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2004 Bs work/eyes
+bounded_2004_Bs: sites 11726 rows 60104 step 228 shared 0 growth 8.0s geometry 0.8s leaves 755
+03:09:02 END rc=0 
+03:09:02 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 104 U work/eyes
+bounded_104_U: sites 11885 rows 60738 step 231 shared 0 growth 6.3s geometry 0.8s leaves 642
+03:09:12 END rc=0 
+03:09:12 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 104 S work/eyes
+bounded_104_S: sites 11885 rows 60281 step 231 shared 0 growth 7.0s geometry 1.0s leaves 728
+03:09:22 END rc=0 
+03:09:22 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 104 S0 work/eyes
+bounded_104_S0: sites 11885 rows 60182 step 231 shared 0 growth 6.8s geometry 0.8s leaves 728
+03:09:31 END rc=0 
+03:09:31 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 104 Bm work/eyes
+bounded_104_Bm: sites 11885 rows 60645 step 231 shared 0 growth 7.7s geometry 0.8s leaves 814
+03:09:41 END rc=0 
+03:09:42 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 104 B0 work/eyes
+bounded_104_B0: sites 11885 rows 60669 step 231 shared 0 growth 8.2s geometry 0.9s leaves 814
+03:09:52 END rc=0 
+03:09:52 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 104 Bs work/eyes
+bounded_104_Bs: sites 11885 rows 60420 step 231 shared 0 growth 8.8s geometry 0.9s leaves 814
+03:10:04 END rc=0 
+03:10:04 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 U work/eyes
+bounded_103_U: sites 11764 rows 61939 step 230 shared 0 growth 6.0s geometry 0.9s leaves 607
+03:10:12 END rc=0 
+03:10:12 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 S work/eyes
+bounded_103_S: sites 11764 rows 61463 step 230 shared 0 growth 7.7s geometry 0.9s leaves 693
+03:10:22 END rc=0 
+03:10:22 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 S0 work/eyes
+bounded_103_S0: sites 11764 rows 61406 step 230 shared 0 growth 7.0s geometry 0.9s leaves 693
+03:10:31 END rc=0 
+03:10:31 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 Bm work/eyes
+bounded_103_Bm: sites 11764 rows 61857 step 230 shared 0 growth 8.5s geometry 0.9s leaves 779
+03:10:42 END rc=0 
+03:10:42 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 B0 work/eyes
+bounded_103_B0: sites 11764 rows 61860 step 230 shared 0 growth 8.1s geometry 0.9s leaves 779
+03:10:52 END rc=0 
+03:10:52 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 103 Bs work/eyes
+bounded_103_Bs: sites 11764 rows 61529 step 230 shared 0 growth 8.8s geometry 0.9s leaves 779
+03:11:04 END rc=0 
+03:11:04 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 7 U work/eyes
+bounded_7_U: sites 11787 rows 61056 step 221 shared 0 growth 5.9s geometry 0.9s leaves 630
+03:11:12 END rc=0 
+03:11:22 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 7 S work/eyes
+bounded_7_S: sites 11787 rows 60612 step 221 shared 0 growth 7.4s geometry 0.8s leaves 716
+03:11:32 END rc=0 
+03:11:32 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 7 S0 work/eyes
+bounded_7_S0: sites 11787 rows 60508 step 221 shared 0 growth 7.6s geometry 0.8s leaves 716
+03:11:43 END rc=0 
+03:11:43 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 7 Bm work/eyes
+bounded_7_Bm: sites 11787 rows 61006 step 221 shared 0 growth 7.4s geometry 1.0s leaves 802
+03:11:54 END rc=0 
+03:11:54 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 7 B0 work/eyes
+bounded_7_B0: sites 11787 rows 61026 step 221 shared 0 growth 7.7s geometry 0.8s leaves 802
+03:12:07 END rc=0 
+03:12:07 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 7 Bs work/eyes
+bounded_7_Bs: sites 11787 rows 60640 step 221 shared 0 growth 8.1s geometry 0.9s leaves 802
+03:12:19 END rc=0 
+03:12:19 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2006 U work/eyes
+bounded_2006_U: sites 11943 rows 60807 step 241 shared 0 growth 6.1s geometry 0.7s leaves 583
+03:12:30 END rc=0 
+03:12:30 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2006 S work/eyes
+bounded_2006_S: sites 11943 rows 60196 step 241 shared 0 growth 7.7s geometry 0.7s leaves 669
+03:12:41 END rc=0 
+03:12:41 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2006 S0 work/eyes
+bounded_2006_S0: sites 11943 rows 60151 step 241 shared 0 growth 7.6s geometry 0.7s leaves 669
+03:12:51 END rc=0 
+03:12:51 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2006 Bm work/eyes
+bounded_2006_Bm: sites 11943 rows 60663 step 241 shared 0 growth 7.8s geometry 0.8s leaves 755
+03:13:03 END rc=0 
+03:13:03 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2006 B0 work/eyes
+bounded_2006_B0: sites 11943 rows 60690 step 241 shared 0 growth 8.1s geometry 0.7s leaves 755
+03:13:14 END rc=0 
+03:13:14 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2006 Bs work/eyes
+bounded_2006_Bs: sites 11943 rows 60307 step 241 shared 0 growth 9.7s geometry 0.8s leaves 755
+03:13:26 END rc=0 
+03:13:26 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2009 U work/eyes
+bounded_2009_U: sites 11905 rows 61613 step 217 shared 0 growth 6.3s geometry 0.9s leaves 602
+03:13:37 END rc=0 
+03:13:37 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2009 S work/eyes
+bounded_2009_S: sites 11905 rows 61166 step 217 shared 0 growth 8.3s geometry 0.7s leaves 688
+03:13:51 END rc=0 
+03:13:51 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2009 S0 work/eyes
+bounded_2009_S0: sites 11905 rows 60988 step 217 shared 0 growth 8.1s geometry 0.7s leaves 688
+03:14:05 END rc=0 
+03:14:05 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2009 Bm work/eyes
+bounded_2009_Bm: sites 11905 rows 61533 step 217 shared 0 growth 8.0s geometry 1.0s leaves 774
+03:14:18 END rc=0 
+03:14:18 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2009 B0 work/eyes
+bounded_2009_B0: sites 11905 rows 61542 step 217 shared 0 growth 8.3s geometry 0.9s leaves 774
+03:14:34 END rc=0 
+03:14:34 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 2009 Bs work/eyes
+bounded_2009_Bs: sites 11905 rows 61267 step 217 shared 0 growth 8.8s geometry 0.6s leaves 774
+03:14:47 END rc=0 
+03:14:47 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 108 U work/eyes
+bounded_108_U: sites 12196 rows 61606 step 235 shared 0 growth 6.7s geometry 0.8s leaves 610
+03:15:01 END rc=0 
+03:15:01 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 108 S work/eyes
+bounded_108_S: sites 12196 rows 61109 step 235 shared 0 growth 7.7s geometry 0.8s leaves 696
+03:15:14 END rc=0 
+03:15:14 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 108 S0 work/eyes
+bounded_108_S0: sites 12196 rows 61047 step 235 shared 0 growth 8.4s geometry 1.0s leaves 696
+03:15:28 END rc=0 
+03:15:28 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 108 Bm work/eyes
+bounded_108_Bm: sites 12196 rows 61506 step 235 shared 0 growth 8.5s geometry 1.1s leaves 782
+03:15:43 END rc=0 
+03:15:43 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 108 B0 work/eyes
+bounded_108_B0: sites 12196 rows 61498 step 235 shared 0 growth 9.9s geometry 1.0s leaves 782
+03:16:00 END rc=0 
+03:16:00 START PYTHONHASHSEED=1 nice -n 15 /opt/vev/bin/python code/vgrow.py bounded 108 Bs work/eyes
+bounded_108_Bs: sites 12196 rows 61166 step 235 shared 0 growth 9.2s geometry 0.8s leaves 782
+03:16:15 END rc=0 
+03:16:15 QUEUE DONE

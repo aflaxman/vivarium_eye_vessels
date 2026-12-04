@@ -1,0 +1,9 @@
+2026-12-04 02:26:12 queue started (pid 30999): 9 jobs, 0 have a record, 9 to run; load average 2.55; addendum SHA-256 68d24aba8dbda2c242e07818b2aa4a5bd4d061337f237de5bbc93e3b30a14345
+2026-12-04 02:26:12 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-1295 nice 0
+2026-12-04 02:26:12 start  zero__hand__unet__A; load average 2.55
+2026-12-04 02:26:15 done   zero__hand__unet__A: wall 3 s, cpu 0 s, peak 17 MB, peak load seen 2.55, exit 0, record written
+2026-12-04 02:26:16 tables written after the block hand, zero-shot readings: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_twice/results.md
+2026-12-04 02:26:16 start  hand__unet__k5__d0__scratch; load average 2.51
+2026-12-04 02:26:19 done   hand__unet__k5__d0__scratch: wall 3 s, cpu 0 s, peak 17 MB, peak load seen 2.51, exit 0, record written
+2026-12-04 02:26:20 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/queue_twice/results.md
+2026-12-04 02:26:20 queue ended (--max-jobs 2 reached): 2 jobs run in this call in 0.1 min, 0 failed , 7 jobs of the plan without a record; waited 0.0 min for the machine in all

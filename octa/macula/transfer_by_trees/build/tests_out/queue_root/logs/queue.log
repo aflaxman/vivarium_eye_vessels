@@ -1,0 +1,63 @@
+2026-12-04 09:42:57 queue started (pid 25269): 18 jobs, 0 have a record, 18 to run; load average 3.68; addendum SHA-256 ec1684ddc4cb1eff0ccfc37ffe8019b8371f98e7067b0e57368ed2da4508602c
+2026-12-04 09:42:57 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-5621 nice 0
+2026-12-04 09:42:57 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0355.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:42:57 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0515.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:42:57 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0814.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:42:57 start  tbt_U_g1lumen_units_inner__octa500_3m__unet__s0; load average 3.68
+2026-12-04 09:42:58 done   tbt_U_g1lumen_units_inner__octa500_3m__unet__s0: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.68, exit 0, record written
+2026-12-04 09:42:58 start  tbt_S_g1lumen_units_inner__octa500_3m__unet__s0; load average 3.68
+2026-12-04 09:42:59 done   tbt_S_g1lumen_units_inner__octa500_3m__unet__s0: wall 1 s, cpu 0 s, peak 18 MB, peak load seen 3.68, exit 0, record written
+2026-12-04 09:42:59 start  tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s0; load average 3.63
+2026-12-04 09:43:00 done   tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s0: wall 1 s, cpu 0 s, peak 18 MB, peak load seen 3.63, exit 0, record written
+2026-12-04 09:43:00 start  tbt_U_g1_units_svc__giarratano__unet__s0; load average 3.63
+2026-12-04 09:43:01 done   tbt_U_g1_units_svc__giarratano__unet__s0: wall 1 s, cpu 0 s, peak 18 MB, peak load seen 3.63, exit 0, record written
+2026-12-04 09:43:01 start  tbt_S_g1_units_svc__giarratano__unet__s0; load average 3.63
+2026-12-04 09:43:02 done   tbt_S_g1_units_svc__giarratano__unet__s0: wall 1 s, cpu 0 s, peak 18 MB, peak load seen 3.63, exit 0, record written
+2026-12-04 09:43:03 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:03 queue ended (--max-jobs 5 reached): 5 jobs run in this call in 0.1 min, 0 failed , 13 jobs of the plan without a record; waited 0.0 min for the machine in all
+2026-12-04 09:43:03 queue started (pid 25284): 18 jobs, 5 have a record, 13 to run; load average 3.63; addendum SHA-256 ec1684ddc4cb1eff0ccfc37ffe8019b8371f98e7067b0e57368ed2da4508602c
+2026-12-04 09:43:03 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-5621 nice 0
+2026-12-04 09:43:03 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0355.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:43:03 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0515.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:43:03 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0814.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:43:03 start  tbt_Bs_g1_units_svc__giarratano__unet__s0; load average 3.63
+2026-12-04 09:43:04 done   tbt_Bs_g1_units_svc__giarratano__unet__s0: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.63, exit 0, record written
+2026-12-04 09:43:05 tables written after the block 'seed 0': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:05 start  tbt_U_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.50
+2026-12-04 09:43:06 done   tbt_U_g1lumen_units_inner__octa500_3m__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.50, exit 0, record written
+2026-12-04 09:43:06 start  tbt_S_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.50
+2026-12-04 09:43:07 FAILED tbt_S_g1lumen_units_inner__octa500_3m__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.50, exit 1, record MISSING
+2026-12-04 09:43:07 start  tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.50
+2026-12-04 09:43:08 done   tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.50, exit 0, record written
+2026-12-04 09:43:08 start  tbt_U_g1_units_svc__giarratano__unet__s1; load average 3.50
+2026-12-04 09:43:09 done   tbt_U_g1_units_svc__giarratano__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.50, exit 0, record written
+2026-12-04 09:43:09 start  tbt_S_g1_units_svc__giarratano__unet__s1; load average 3.38
+2026-12-04 09:43:10 done   tbt_S_g1_units_svc__giarratano__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.38, exit 0, record written
+2026-12-04 09:43:10 start  tbt_Bs_g1_units_svc__giarratano__unet__s1; load average 3.38
+2026-12-04 09:43:11 done   tbt_Bs_g1_units_svc__giarratano__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.38, exit 0, record written
+2026-12-04 09:43:12 tables written after the block 'seed 1': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:12 start  tbt_U_g1lumen_units_inner__octa500_3m__unet__s2; load average 3.38
+2026-12-04 09:43:13 done   tbt_U_g1lumen_units_inner__octa500_3m__unet__s2: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.38, exit 0, record written
+2026-12-04 09:43:13 start  tbt_S_g1lumen_units_inner__octa500_3m__unet__s2; load average 3.38
+2026-12-04 09:43:14 done   tbt_S_g1lumen_units_inner__octa500_3m__unet__s2: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.38, exit 0, record written
+2026-12-04 09:43:14 start  tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s2; load average 3.27
+2026-12-04 09:43:15 done   tbt_Bs_g1lumen_units_inner__octa500_3m__unet__s2: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.27, exit 0, record written
+2026-12-04 09:43:15 start  tbt_U_g1_units_svc__giarratano__unet__s2; load average 3.27
+2026-12-04 09:43:16 done   tbt_U_g1_units_svc__giarratano__unet__s2: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.27, exit 0, record written
+2026-12-04 09:43:16 start  tbt_S_g1_units_svc__giarratano__unet__s2; load average 3.27
+2026-12-04 09:43:17 done   tbt_S_g1_units_svc__giarratano__unet__s2: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.27, exit 0, record written
+2026-12-04 09:43:17 start  tbt_Bs_g1_units_svc__giarratano__unet__s2; load average 3.27
+2026-12-04 09:43:18 done   tbt_Bs_g1_units_svc__giarratano__unet__s2: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.27, exit 0, record written
+2026-12-04 09:43:19 tables written after the block 'seed 2': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:20 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:20 queue ended (every job has a record): 13 jobs run in this call in 0.3 min, 1 failed ['tbt_S_g1lumen_units_inner__octa500_3m__unet__s1'], 1 jobs of the plan without a record; waited 0.0 min for the machine in all
+2026-12-04 09:43:20 queue started (pid 25351): 18 jobs, 17 have a record, 1 to run; load average 3.17; addendum SHA-256 ec1684ddc4cb1eff0ccfc37ffe8019b8371f98e7067b0e57368ed2da4508602c
+2026-12-04 09:43:20 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-5621 nice 0
+2026-12-04 09:43:20 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0355.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:43:20 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0515.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:43:20 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0814.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 09:43:20 start  tbt_S_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.17
+2026-12-04 09:43:21 done   tbt_S_g1lumen_units_inner__octa500_3m__unet__s1: wall 1 s, cpu 0 s, peak 17 MB, peak load seen 3.17, exit 0, record written
+2026-12-04 09:43:22 tables written after the block 'seed 1': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:23 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+2026-12-04 09:43:23 queue ended (every job has a record): 1 jobs run in this call in 0.1 min, 0 failed , 0 jobs of the plan without a record; waited 0.0 min for the machine in all

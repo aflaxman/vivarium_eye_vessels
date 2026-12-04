@@ -1,0 +1,35 @@
+2026-12-04 05:22:30 queue started (pid 26819): 12 jobs, 0 have a record, 12 to run; load average 4.24; addendum SHA-256 ad88bacc21d9b0157e1af9f1728fd01f34d3cdf635624aa5701c2638c63fbe1b
+2026-12-04 05:22:30 the weight of the queue's scheduling group is left as it is (--no-group-weight): /autogroup-3326 nice 0
+2026-12-04 05:22:30 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0355.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 05:22:30 A NOTE FROM THE COORDINATOR lies in the folder: NOTE_FROM_THE_COORDINATOR_0515.md. The queue goes on; whoever runs this stage reads it and says so in log.md.
+2026-12-04 05:22:30 waiting: a queue that has priority is running: [(18874, '/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/venv/bin/python -I -B code/fd_queue.py')]
+2026-12-04 06:37:08 waited 4478 s for a queue that has priority
+2026-12-04 06:37:08 start  tbt_U_g1lumen_units_inner__octa500_3m__unet__s0; load average 2.13
+2026-12-04 06:38:00 done   tbt_U_g1lumen_units_inner__octa500_3m__unet__s0: wall 52 s, cpu 49 s, peak 665 MB, peak load seen 2.53, exit 0, record written
+2026-12-04 06:38:00 start  tbt_copy_g1lumen_units_inner__octa500_3m__unet__s0; load average 2.53
+2026-12-04 06:38:52 done   tbt_copy_g1lumen_units_inner__octa500_3m__unet__s0: wall 52 s, cpu 49 s, peak 663 MB, peak load seen 2.75, exit 0, record written
+2026-12-04 06:38:52 start  tbt_shift_g1lumen_units_inner__octa500_3m__unet__s0; load average 2.75
+2026-12-04 06:39:46 done   tbt_shift_g1lumen_units_inner__octa500_3m__unet__s0: wall 54 s, cpu 51 s, peak 665 MB, peak load seen 2.93, exit 0, record written
+2026-12-04 06:39:46 start  tbt_changed_g1lumen_units_inner__octa500_3m__unet__s0; load average 2.94
+2026-12-04 06:39:49 FAILED tbt_changed_g1lumen_units_inner__octa500_3m__unet__s0: wall 3 s, cpu 2 s, peak 252 MB, peak load seen 2.94, exit 3, record MISSING
+2026-12-04 06:39:50 tables written after the block 'seed 0': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/planted_root/tables.md
+2026-12-04 06:39:50 start  tbt_U_g1lumen_units_inner__octa500_3m__unet__s1; load average 2.94
+2026-12-04 06:40:43 done   tbt_U_g1lumen_units_inner__octa500_3m__unet__s1: wall 52 s, cpu 51 s, peak 663 MB, peak load seen 3.03, exit 0, record written
+2026-12-04 06:40:43 start  tbt_copy_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.02
+2026-12-04 06:41:36 done   tbt_copy_g1lumen_units_inner__octa500_3m__unet__s1: wall 53 s, cpu 51 s, peak 668 MB, peak load seen 3.13, exit 0, record written
+2026-12-04 06:41:36 start  tbt_shift_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.04
+2026-12-04 06:42:26 done   tbt_shift_g1lumen_units_inner__octa500_3m__unet__s1: wall 50 s, cpu 48 s, peak 664 MB, peak load seen 3.28, exit 0, record written
+2026-12-04 06:42:26 start  tbt_changed_g1lumen_units_inner__octa500_3m__unet__s1; load average 3.25
+2026-12-04 06:42:28 FAILED tbt_changed_g1lumen_units_inner__octa500_3m__unet__s1: wall 2 s, cpu 2 s, peak 252 MB, peak load seen 3.25, exit 3, record MISSING
+2026-12-04 06:42:29 tables written after the block 'seed 1': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/planted_root/tables.md
+2026-12-04 06:42:29 start  tbt_U_g1lumen_units_inner__octa500_3m__unet__s2; load average 3.25
+2026-12-04 06:43:19 done   tbt_U_g1lumen_units_inner__octa500_3m__unet__s2: wall 50 s, cpu 48 s, peak 666 MB, peak load seen 3.25, exit 0, record written
+2026-12-04 06:43:19 start  tbt_copy_g1lumen_units_inner__octa500_3m__unet__s2; load average 2.67
+2026-12-04 06:44:09 done   tbt_copy_g1lumen_units_inner__octa500_3m__unet__s2: wall 50 s, cpu 47 s, peak 670 MB, peak load seen 3.23, exit 0, record written
+2026-12-04 06:44:09 start  tbt_shift_g1lumen_units_inner__octa500_3m__unet__s2; load average 3.10
+2026-12-04 06:44:59 done   tbt_shift_g1lumen_units_inner__octa500_3m__unet__s2: wall 50 s, cpu 48 s, peak 664 MB, peak load seen 3.10, exit 0, record written
+2026-12-04 06:44:59 start  tbt_changed_g1lumen_units_inner__octa500_3m__unet__s2; load average 2.54
+2026-12-04 06:45:01 FAILED tbt_changed_g1lumen_units_inner__octa500_3m__unet__s2: wall 2 s, cpu 2 s, peak 252 MB, peak load seen 2.54, exit 3, record MISSING
+2026-12-04 06:45:02 tables written after the block 'seed 2': /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/planted_root/tables.md
+2026-12-04 06:45:03 tables written after the end of the queue: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/planted_root/tables.md
+2026-12-04 06:45:03 queue ended (every job has a record): 12 jobs run in this call in 82.6 min, 3 failed ['tbt_changed_g1lumen_units_inner__octa500_3m__unet__s0', 'tbt_changed_g1lumen_units_inner__octa500_3m__unet__s1', 'tbt_changed_g1lumen_units_inner__octa500_3m__unet__s2'], 3 jobs of the plan without a record; waited 74.6 min for the machine in all

@@ -1,0 +1,2343 @@
+{
+ "eyes": [
+  6701,
+  6702,
+  6801,
+  6802,
+  6803,
+  6804,
+  6921,
+  6922
+ ],
+ "superficial": {
+  "6 mm at the fovea": {
+   "delivered": {
+    "n": 8,
+    "median": 236.8,
+    "mean": 241.03,
+    "sd": 29.77,
+    "least": 200.0,
+    "most": 284.1,
+    "second_largest_median": 223.0,
+    "third_largest_median": 211.9
+   },
+   "bedfirst": {
+    "n": 8,
+    "median": 236.8,
+    "mean": 241.03,
+    "sd": 29.77,
+    "least": 200.0,
+    "most": 284.1,
+    "second_largest_median": 223.0,
+    "third_largest_median": 211.9
+   },
+   "before": {
+    "n": 8,
+    "median": 279.8,
+    "mean": 284.94,
+    "sd": 27.14,
+    "least": 256.1,
+    "most": 331.5,
+    "second_largest_median": 261.9,
+    "third_largest_median": 249.3
+   },
+   "after": {
+    "n": 8,
+    "median": 301.25,
+    "mean": 295.76,
+    "sd": 23.35,
+    "least": 256.1,
+    "most": 331.5,
+    "second_largest_median": 275.5,
+    "third_largest_median": 250.6
+   },
+   "the largest gap of order A was made by": {
+    "the bound": 2,
+    "the order: order B holds a vessel there": 3,
+    "the pattern's own": 3
+   },
+   "the largest gap of order B was made by": {
+    "the pattern's own": 8
+   },
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'delivered'": [
+    5,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'bedfirst'": [
+    5,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'before'": [
+    2,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'bedfirst' than in 'delivered'": [
+    0,
+    8
+   ],
+   "largest gap about a place emptied, before_to_after: by eye (um)": {
+    "6701": 185.6,
+    "6702": null,
+    "6801": 297.0,
+    "6802": null,
+    "6803": 310.7,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, before_to_after": {
+    "n": 3,
+    "median": 297.0,
+    "mean": 264.43,
+    "sd": 68.61,
+    "least": 185.6,
+    "most": 310.7
+   },
+   "largest gap about a place emptied, bedfirst_to_after: by eye (um)": {
+    "6701": 305.5,
+    "6702": 242.9,
+    "6801": 297.0,
+    "6802": 331.5,
+    "6803": 310.7,
+    "6804": 305.7,
+    "6921": 235.3,
+    "6922": 268.2
+   },
+   "largest gap about a place emptied, bedfirst_to_after": {
+    "n": 8,
+    "median": 301.25,
+    "mean": 287.1,
+    "sd": 34.44,
+    "least": 235.3,
+    "most": 331.5
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst: by eye (um)": {
+    "6701": 185.6,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst": {
+    "n": 1,
+    "median": 185.6,
+    "mean": 185.6,
+    "sd": 0.0,
+    "least": 185.6,
+    "most": 185.6
+   }
+  },
+  "4 mm about (0.5, 0)": {
+   "delivered": {
+    "n": 8,
+    "median": 206.1,
+    "mean": 208.47,
+    "sd": 35.03,
+    "least": 175.6,
+    "most": 275.5,
+    "second_largest_median": 186.1,
+    "third_largest_median": 166.5
+   },
+   "bedfirst": {
+    "n": 8,
+    "median": 206.1,
+    "mean": 208.47,
+    "sd": 35.03,
+    "least": 175.6,
+    "most": 275.5,
+    "second_largest_median": 186.1,
+    "third_largest_median": 173.7
+   },
+   "before": {
+    "n": 8,
+    "median": 259.4,
+    "mean": 263.45,
+    "sd": 22.32,
+    "least": 235.3,
+    "most": 305.5,
+    "second_largest_median": 233.4,
+    "third_largest_median": 208.8
+   },
+   "after": {
+    "n": 8,
+    "median": 275.5,
+    "mean": 275.25,
+    "sd": 25.61,
+    "least": 235.3,
+    "most": 310.7,
+    "second_largest_median": 241.7,
+    "third_largest_median": 226.1
+   },
+   "the largest gap of order A was made by": {
+    "the bound": 2,
+    "the order: order B holds a vessel there": 5,
+    "the pattern's own": 1
+   },
+   "the largest gap of order B was made by": {
+    "the pattern's own": 8
+   },
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'delivered'": [
+    7,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'bedfirst'": [
+    7,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'before'": [
+    2,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'bedfirst' than in 'delivered'": [
+    0,
+    8
+   ],
+   "largest gap about a place emptied, before_to_after: by eye (um)": {
+    "6701": 185.6,
+    "6702": null,
+    "6801": 282.8,
+    "6802": null,
+    "6803": 310.7,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, before_to_after": {
+    "n": 3,
+    "median": 282.8,
+    "mean": 259.7,
+    "sd": 65.67,
+    "least": 185.6,
+    "most": 310.7
+   },
+   "largest gap about a place emptied, bedfirst_to_after: by eye (um)": {
+    "6701": 305.5,
+    "6702": 242.9,
+    "6801": 282.8,
+    "6802": 275.5,
+    "6803": 310.7,
+    "6804": 248.5,
+    "6921": 235.3,
+    "6922": 268.2
+   },
+   "largest gap about a place emptied, bedfirst_to_after": {
+    "n": 8,
+    "median": 271.85,
+    "mean": 271.17,
+    "sd": 28.04,
+    "least": 235.3,
+    "most": 310.7
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst: by eye (um)": {
+    "6701": 185.6,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst": {
+    "n": 1,
+    "median": 185.6,
+    "mean": 185.6,
+    "sd": 0.0,
+    "least": 185.6,
+    "most": 185.6
+   }
+  },
+  "3 mm at the fovea": {
+   "delivered": {
+    "n": 8,
+    "median": 177.45,
+    "mean": 182.96,
+    "sd": 22.8,
+    "least": 157.6,
+    "most": 232.6,
+    "second_largest_median": 165.9,
+    "third_largest_median": 160.9
+   },
+   "bedfirst": {
+    "n": 8,
+    "median": 178.9,
+    "mean": 186.46,
+    "sd": 20.37,
+    "least": 168.0,
+    "most": 232.6,
+    "second_largest_median": 165.9,
+    "third_largest_median": 160.9
+   },
+   "before": {
+    "n": 8,
+    "median": 178.9,
+    "mean": 201.47,
+    "sd": 43.46,
+    "least": 157.6,
+    "most": 275.5,
+    "second_largest_median": 171.3,
+    "third_largest_median": 162.9
+   },
+   "after": {
+    "n": 8,
+    "median": 182.25,
+    "mean": 204.97,
+    "sd": 40.45,
+    "least": 168.0,
+    "most": 275.5,
+    "second_largest_median": 171.3,
+    "third_largest_median": 162.9
+   },
+   "the largest gap of order A was made by": {
+    "the bound": 1,
+    "the order: order B holds a vessel there": 3,
+    "the pattern's own": 4
+   },
+   "the largest gap of order B was made by": {
+    "the bound: the delivered network holds a vessel there": 1,
+    "the pattern's own": 7
+   },
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'delivered'": [
+    4,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'bedfirst'": [
+    3,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'before'": [
+    1,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'bedfirst' than in 'delivered'": [
+    1,
+    8
+   ],
+   "largest gap about a place emptied, before_to_after: by eye (um)": {
+    "6701": 185.6,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, before_to_after": {
+    "n": 1,
+    "median": 185.6,
+    "mean": 185.6,
+    "sd": 0.0,
+    "least": 185.6,
+    "most": 185.6
+   },
+   "largest gap about a place emptied, bedfirst_to_after: by eye (um)": {
+    "6701": 144.2,
+    "6702": 169.7,
+    "6801": 130.2,
+    "6802": 275.5,
+    "6803": 250.6,
+    "6804": null,
+    "6921": 226.3,
+    "6922": null
+   },
+   "largest gap about a place emptied, bedfirst_to_after": {
+    "n": 6,
+    "median": 198.0,
+    "mean": 199.42,
+    "sd": 59.76,
+    "least": 130.2,
+    "most": 275.5
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst: by eye (um)": {
+    "6701": 185.6,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst": {
+    "n": 1,
+    "median": 185.6,
+    "mean": 185.6,
+    "sd": 0.0,
+    "least": 185.6,
+    "most": 185.6
+   }
+  },
+  "per 6 mm field, before_to_after": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    0.0,
+    0,
+    1
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    0.0,
+    0,
+    1,
+    3
+   ],
+   "wider than 200 um": [
+    0.0,
+    0,
+    1,
+    2
+   ],
+   "wider than 250 um": [
+    0.0,
+    0,
+    1,
+    2
+   ]
+  },
+  "per 6 mm field, bedfirst_to_after": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    24.5,
+    21,
+    38
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    10.5,
+    5,
+    14,
+    8
+   ],
+   "wider than 200 um": [
+    5.5,
+    2,
+    8,
+    8
+   ],
+   "wider than 250 um": [
+    2.0,
+    0,
+    4,
+    6
+   ]
+  },
+  "per 6 mm field, delivered_to_bedfirst": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    0.0,
+    0,
+    1
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    0.0,
+    0,
+    1,
+    1
+   ],
+   "wider than 200 um": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 250 um": [
+    0.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "per 6 mm field, delivered_to_before": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    24.5,
+    21,
+    38
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    10.0,
+    5,
+    14,
+    8
+   ],
+   "wider than 200 um": [
+    5.0,
+    2,
+    8,
+    8
+   ],
+   "wider than 250 um": [
+    1.5,
+    0,
+    3,
+    6
+   ]
+  },
+  "share of the tissue far from every centre line, %": {
+   "ring 0.5 to 1.5 mm": {
+    "delivered": {
+     "30": {
+      "n": 8,
+      "median": 7.77,
+      "mean": 7.71,
+      "sd": 2.25,
+      "least": 3.82,
+      "most": 10.85
+     },
+     "50": {
+      "n": 8,
+      "median": 1.57,
+      "mean": 1.58,
+      "sd": 0.75,
+      "least": 0.45,
+      "most": 2.82
+     },
+     "75": {
+      "n": 8,
+      "median": 0.2,
+      "mean": 0.21,
+      "sd": 0.15,
+      "least": 0.03,
+      "most": 0.47
+     }
+    },
+    "bedfirst": {
+     "30": {
+      "n": 8,
+      "median": 7.77,
+      "mean": 7.76,
+      "sd": 2.23,
+      "least": 3.82,
+      "most": 10.85
+     },
+     "50": {
+      "n": 8,
+      "median": 1.58,
+      "mean": 1.63,
+      "sd": 0.72,
+      "least": 0.45,
+      "most": 2.82
+     },
+     "75": {
+      "n": 8,
+      "median": 0.21,
+      "mean": 0.23,
+      "sd": 0.14,
+      "least": 0.03,
+      "most": 0.47
+     }
+    },
+    "before": {
+     "30": {
+      "n": 8,
+      "median": 8.35,
+      "mean": 8.02,
+      "sd": 2.3,
+      "least": 3.82,
+      "most": 10.86
+     },
+     "50": {
+      "n": 8,
+      "median": 1.76,
+      "mean": 1.76,
+      "sd": 0.83,
+      "least": 0.45,
+      "most": 2.83
+     },
+     "75": {
+      "n": 8,
+      "median": 0.2,
+      "mean": 0.28,
+      "sd": 0.31,
+      "least": 0.03,
+      "most": 1.0
+     }
+    },
+    "after": {
+     "30": {
+      "n": 8,
+      "median": 8.35,
+      "mean": 8.06,
+      "sd": 2.28,
+      "least": 3.82,
+      "most": 10.86
+     },
+     "50": {
+      "n": 8,
+      "median": 1.84,
+      "mean": 1.81,
+      "sd": 0.8,
+      "least": 0.45,
+      "most": 2.83
+     },
+     "75": {
+      "n": 8,
+      "median": 0.22,
+      "mean": 0.3,
+      "sd": 0.3,
+      "least": 0.03,
+      "most": 1.0
+     }
+    }
+   },
+   "ring 1.5 to 3.0 mm": {
+    "delivered": {
+     "30": {
+      "n": 8,
+      "median": 11.76,
+      "mean": 11.63,
+      "sd": 2.75,
+      "least": 6.78,
+      "most": 15.7
+     },
+     "50": {
+      "n": 8,
+      "median": 3.08,
+      "mean": 2.99,
+      "sd": 1.05,
+      "least": 1.27,
+      "most": 4.74
+     },
+     "75": {
+      "n": 8,
+      "median": 0.5,
+      "mean": 0.44,
+      "sd": 0.21,
+      "least": 0.12,
+      "most": 0.78
+     }
+    },
+    "bedfirst": {
+     "30": {
+      "n": 8,
+      "median": 11.76,
+      "mean": 11.65,
+      "sd": 2.77,
+      "least": 6.78,
+      "most": 15.7
+     },
+     "50": {
+      "n": 8,
+      "median": 3.08,
+      "mean": 3.02,
+      "sd": 1.07,
+      "least": 1.27,
+      "most": 4.74
+     },
+     "75": {
+      "n": 8,
+      "median": 0.5,
+      "mean": 0.45,
+      "sd": 0.22,
+      "least": 0.12,
+      "most": 0.78
+     }
+    },
+    "before": {
+     "30": {
+      "n": 8,
+      "median": 12.92,
+      "mean": 12.93,
+      "sd": 2.83,
+      "least": 7.68,
+      "most": 16.57
+     },
+     "50": {
+      "n": 8,
+      "median": 4.04,
+      "mean": 4.1,
+      "sd": 1.21,
+      "least": 1.9,
+      "most": 5.6
+     },
+     "75": {
+      "n": 8,
+      "median": 0.95,
+      "mean": 1.0,
+      "sd": 0.34,
+      "least": 0.36,
+      "most": 1.49
+     }
+    },
+    "after": {
+     "30": {
+      "n": 8,
+      "median": 13.33,
+      "mean": 13.14,
+      "sd": 2.81,
+      "least": 7.68,
+      "most": 16.57
+     },
+     "50": {
+      "n": 8,
+      "median": 4.33,
+      "mean": 4.29,
+      "sd": 1.24,
+      "least": 1.9,
+      "most": 5.77
+     },
+     "75": {
+      "n": 8,
+      "median": 1.2,
+      "mean": 1.11,
+      "sd": 0.38,
+      "least": 0.36,
+      "most": 1.6
+     }
+    }
+   },
+   "the 6 mm field": {
+    "delivered": {
+     "30": {
+      "n": 8,
+      "median": 11.47,
+      "mean": 11.57,
+      "sd": 2.66,
+      "least": 6.76,
+      "most": 15.09
+     },
+     "50": {
+      "n": 8,
+      "median": 3.09,
+      "mean": 3.15,
+      "sd": 1.01,
+      "least": 1.49,
+      "most": 4.54
+     },
+     "75": {
+      "n": 8,
+      "median": 0.53,
+      "mean": 0.53,
+      "sd": 0.24,
+      "least": 0.25,
+      "most": 0.97
+     }
+    },
+    "bedfirst": {
+     "30": {
+      "n": 8,
+      "median": 11.47,
+      "mean": 11.6,
+      "sd": 2.67,
+      "least": 6.76,
+      "most": 15.09
+     },
+     "50": {
+      "n": 8,
+      "median": 3.09,
+      "mean": 3.17,
+      "sd": 1.04,
+      "least": 1.49,
+      "most": 4.54
+     },
+     "75": {
+      "n": 8,
+      "median": 0.53,
+      "mean": 0.54,
+      "sd": 0.25,
+      "least": 0.25,
+      "most": 0.97
+     }
+    },
+    "before": {
+     "30": {
+      "n": 8,
+      "median": 12.43,
+      "mean": 12.52,
+      "sd": 2.73,
+      "least": 7.41,
+      "most": 16.1
+     },
+     "50": {
+      "n": 8,
+      "median": 3.84,
+      "mean": 3.94,
+      "sd": 1.16,
+      "least": 1.95,
+      "most": 5.55
+     },
+     "75": {
+      "n": 8,
+      "median": 0.86,
+      "mean": 0.93,
+      "sd": 0.34,
+      "least": 0.46,
+      "most": 1.58
+     }
+    },
+    "after": {
+     "30": {
+      "n": 8,
+      "median": 12.67,
+      "mean": 12.65,
+      "sd": 2.71,
+      "least": 7.41,
+      "most": 16.1
+     },
+     "50": {
+      "n": 8,
+      "median": 4.05,
+      "mean": 4.06,
+      "sd": 1.16,
+      "least": 1.95,
+      "most": 5.55
+     },
+     "75": {
+      "n": 8,
+      "median": 0.91,
+      "mean": 1.0,
+      "sd": 0.34,
+      "least": 0.46,
+      "most": 1.58
+     }
+    }
+   }
+  }
+ },
+ "all beds": {
+  "6 mm at the fovea": {
+   "delivered": {
+    "n": 8,
+    "median": 98.1,
+    "mean": 100.05,
+    "sd": 14.28,
+    "least": 86.2,
+    "most": 131.2,
+    "second_largest_median": 89.4,
+    "third_largest_median": 86.2
+   },
+   "bedfirst": {
+    "n": 8,
+    "median": 98.1,
+    "mean": 100.05,
+    "sd": 14.28,
+    "least": 86.2,
+    "most": 131.2,
+    "second_largest_median": 89.4,
+    "third_largest_median": 86.2
+   },
+   "before": {
+    "n": 8,
+    "median": 98.45,
+    "mean": 101.09,
+    "sd": 13.72,
+    "least": 86.2,
+    "most": 131.2,
+    "second_largest_median": 90.3,
+    "third_largest_median": 87.2
+   },
+   "after": {
+    "n": 8,
+    "median": 100.7,
+    "mean": 101.8,
+    "sd": 13.61,
+    "least": 86.2,
+    "most": 131.2,
+    "second_largest_median": 90.3,
+    "third_largest_median": 87.2
+   },
+   "the largest gap of order A was made by": {
+    "the bound": 1,
+    "the order: order B holds a vessel there": 1,
+    "the pattern's own": 6
+   },
+   "the largest gap of order B was made by": {
+    "the pattern's own": 8
+   },
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'delivered'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'bedfirst'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'before'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'bedfirst' than in 'delivered'": [
+    0,
+    8
+   ],
+   "largest gap about a place emptied, before_to_after: by eye (um)": {
+    "6701": 64.0,
+    "6702": null,
+    "6801": 68.4,
+    "6802": null,
+    "6803": 102.4,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, before_to_after": {
+    "n": 3,
+    "median": 68.4,
+    "mean": 78.27,
+    "sd": 21.02,
+    "least": 64.0,
+    "most": 102.4
+   },
+   "largest gap about a place emptied, bedfirst_to_after: by eye (um)": {
+    "6701": 71.6,
+    "6702": 86.5,
+    "6801": 75.5,
+    "6802": 101.2,
+    "6803": 102.4,
+    "6804": 86.2,
+    "6921": 81.6,
+    "6922": 83.5
+   },
+   "largest gap about a place emptied, bedfirst_to_after": {
+    "n": 8,
+    "median": 84.85,
+    "mean": 86.06,
+    "sd": 10.98,
+    "least": 71.6,
+    "most": 102.4
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst: by eye (um)": {
+    "6701": 64.0,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst": {
+    "n": 1,
+    "median": 64.0,
+    "mean": 64.0,
+    "sd": 0.0,
+    "least": 64.0,
+    "most": 64.0
+   }
+  },
+  "4 mm about (0.5, 0)": {
+   "delivered": {
+    "n": 8,
+    "median": 95.7,
+    "mean": 96.81,
+    "sd": 17.07,
+    "least": 80.0,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 80.2
+   },
+   "bedfirst": {
+    "n": 8,
+    "median": 95.7,
+    "mean": 96.81,
+    "sd": 17.07,
+    "least": 80.0,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 80.2
+   },
+   "before": {
+    "n": 8,
+    "median": 98.25,
+    "mean": 99.05,
+    "sd": 15.43,
+    "least": 81.6,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 82.0
+   },
+   "after": {
+    "n": 8,
+    "median": 100.2,
+    "mean": 99.81,
+    "sd": 15.42,
+    "least": 81.6,
+    "most": 131.2,
+    "second_largest_median": 87.1,
+    "third_largest_median": 82.0
+   },
+   "the largest gap of order A was made by": {
+    "the bound": 1,
+    "the order: order B holds a vessel there": 1,
+    "the pattern's own": 6
+   },
+   "the largest gap of order B was made by": {
+    "the pattern's own": 8
+   },
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'delivered'": [
+    1,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'bedfirst'": [
+    1,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'before'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'bedfirst' than in 'delivered'": [
+    0,
+    8
+   ],
+   "largest gap about a place emptied, before_to_after: by eye (um)": {
+    "6701": 64.0,
+    "6702": null,
+    "6801": 53.7,
+    "6802": null,
+    "6803": 102.4,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, before_to_after": {
+    "n": 3,
+    "median": 64.0,
+    "mean": 73.37,
+    "sd": 25.67,
+    "least": 53.7,
+    "most": 102.4
+   },
+   "largest gap about a place emptied, bedfirst_to_after: by eye (um)": {
+    "6701": 71.6,
+    "6702": 79.2,
+    "6801": 75.5,
+    "6802": 86.2,
+    "6803": 102.4,
+    "6804": 67.9,
+    "6921": 81.6,
+    "6922": 83.5
+   },
+   "largest gap about a place emptied, bedfirst_to_after": {
+    "n": 8,
+    "median": 80.4,
+    "mean": 80.99,
+    "sd": 10.59,
+    "least": 67.9,
+    "most": 102.4
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst: by eye (um)": {
+    "6701": 64.0,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst": {
+    "n": 1,
+    "median": 64.0,
+    "mean": 64.0,
+    "sd": 0.0,
+    "least": 64.0,
+    "most": 64.0
+   }
+  },
+  "3 mm at the fovea": {
+   "delivered": {
+    "n": 8,
+    "median": 92.6,
+    "mean": 95.41,
+    "sd": 18.03,
+    "least": 80.0,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 80.2
+   },
+   "bedfirst": {
+    "n": 8,
+    "median": 92.6,
+    "mean": 95.41,
+    "sd": 18.03,
+    "least": 80.0,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 80.2
+   },
+   "before": {
+    "n": 8,
+    "median": 98.25,
+    "mean": 97.45,
+    "sd": 16.92,
+    "least": 80.0,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 80.2
+   },
+   "after": {
+    "n": 8,
+    "median": 98.25,
+    "mean": 97.45,
+    "sd": 16.92,
+    "least": 80.0,
+    "most": 131.2,
+    "second_largest_median": 83.9,
+    "third_largest_median": 80.2
+   },
+   "the largest gap of order A was made by": {
+    "the order: order B holds a vessel there": 1,
+    "the pattern's own": 7
+   },
+   "the largest gap of order B was made by": {
+    "the pattern's own": 8
+   },
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'delivered'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'bedfirst'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'after' than in 'before'": [
+    0,
+    8
+   ],
+   "eyes in which the largest gap is more than 20 um wider in 'bedfirst' than in 'delivered'": [
+    0,
+    8
+   ],
+   "largest gap about a place emptied, before_to_after: by eye (um)": {
+    "6701": 64.0,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, before_to_after": {
+    "n": 1,
+    "median": 64.0,
+    "mean": 64.0,
+    "sd": 0.0,
+    "least": 64.0,
+    "most": 64.0
+   },
+   "largest gap about a place emptied, bedfirst_to_after: by eye (um)": {
+    "6701": 64.5,
+    "6702": 28.8,
+    "6801": 48.7,
+    "6802": 86.2,
+    "6803": 96.3,
+    "6804": null,
+    "6921": 57.7,
+    "6922": null
+   },
+   "largest gap about a place emptied, bedfirst_to_after": {
+    "n": 6,
+    "median": 61.1,
+    "mean": 63.7,
+    "sd": 24.69,
+    "least": 28.8,
+    "most": 96.3
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst: by eye (um)": {
+    "6701": 64.0,
+    "6702": null,
+    "6801": null,
+    "6802": null,
+    "6803": null,
+    "6804": null,
+    "6921": null,
+    "6922": null
+   },
+   "largest gap about a place emptied, delivered_to_bedfirst": {
+    "n": 1,
+    "median": 64.0,
+    "mean": 64.0,
+    "sd": 0.0,
+    "least": 64.0,
+    "most": 64.0
+   }
+  },
+  "per 6 mm field, before_to_after": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    0.0,
+    0,
+    2
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 200 um": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 250 um": [
+    0.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "per 6 mm field, bedfirst_to_after": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    28.0,
+    23,
+    38
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 200 um": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 250 um": [
+    0.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "per 6 mm field, delivered_to_bedfirst": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    0.0,
+    0,
+    1
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 200 um": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 250 um": [
+    0.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "per 6 mm field, delivered_to_before": {
+   "eyes": 8,
+   "parts emptied: median (least to most)": [
+    28.0,
+    23,
+    38
+   ],
+   "gaps wider than 150 um about them: median (least to most); eyes with one": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 200 um": [
+    0.0,
+    0,
+    0,
+    0
+   ],
+   "wider than 250 um": [
+    0.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "share of the tissue far from every centre line, %": {
+   "ring 0.5 to 1.5 mm": {
+    "delivered": {
+     "30": {
+      "n": 8,
+      "median": 0.05,
+      "mean": 0.05,
+      "sd": 0.04,
+      "least": 0.0,
+      "most": 0.12
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "bedfirst": {
+     "30": {
+      "n": 8,
+      "median": 0.05,
+      "mean": 0.05,
+      "sd": 0.04,
+      "least": 0.0,
+      "most": 0.12
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "before": {
+     "30": {
+      "n": 8,
+      "median": 0.06,
+      "mean": 0.05,
+      "sd": 0.04,
+      "least": 0.0,
+      "most": 0.12
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "after": {
+     "30": {
+      "n": 8,
+      "median": 0.06,
+      "mean": 0.05,
+      "sd": 0.04,
+      "least": 0.0,
+      "most": 0.12
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    }
+   },
+   "ring 1.5 to 3.0 mm": {
+    "delivered": {
+     "30": {
+      "n": 8,
+      "median": 0.09,
+      "mean": 0.09,
+      "sd": 0.03,
+      "least": 0.03,
+      "most": 0.13
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "bedfirst": {
+     "30": {
+      "n": 8,
+      "median": 0.09,
+      "mean": 0.09,
+      "sd": 0.03,
+      "least": 0.03,
+      "most": 0.13
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "before": {
+     "30": {
+      "n": 8,
+      "median": 0.1,
+      "mean": 0.1,
+      "sd": 0.04,
+      "least": 0.03,
+      "most": 0.14
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "after": {
+     "30": {
+      "n": 8,
+      "median": 0.1,
+      "mean": 0.1,
+      "sd": 0.04,
+      "least": 0.03,
+      "most": 0.16
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    }
+   },
+   "the 6 mm field": {
+    "delivered": {
+     "30": {
+      "n": 8,
+      "median": 0.12,
+      "mean": 0.13,
+      "sd": 0.06,
+      "least": 0.06,
+      "most": 0.25
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.01
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "bedfirst": {
+     "30": {
+      "n": 8,
+      "median": 0.12,
+      "mean": 0.13,
+      "sd": 0.06,
+      "least": 0.06,
+      "most": 0.25
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.01
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "before": {
+     "30": {
+      "n": 8,
+      "median": 0.14,
+      "mean": 0.14,
+      "sd": 0.06,
+      "least": 0.07,
+      "most": 0.26
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.01
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    },
+    "after": {
+     "30": {
+      "n": 8,
+      "median": 0.14,
+      "mean": 0.14,
+      "sd": 0.06,
+      "least": 0.07,
+      "most": 0.26
+     },
+     "50": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.01
+     },
+     "75": {
+      "n": 8,
+      "median": 0.0,
+      "mean": 0.0,
+      "sd": 0.0,
+      "least": 0.0,
+      "most": 0.0
+     }
+    }
+   }
+  }
+ },
+ "closed spaces: yardstick of the delivered networks (distance bin mm: mean area um2, SD, mean minor axis um, SD, spaces)": {
+  "0.00-0.10": [
+   6899,
+   11895,
+   46.3,
+   51.2,
+   188
+  ],
+  "0.10-0.20": [
+   6100,
+   11949,
+   50.0,
+   49.5,
+   307
+  ],
+  "0.20-0.30": [
+   4149,
+   8608,
+   40.6,
+   33.9,
+   496
+  ],
+  "0.30-0.40": [
+   3717,
+   5754,
+   41.1,
+   29.8,
+   642
+  ],
+  "0.40-0.50": [
+   3022,
+   4313,
+   38.3,
+   30.1,
+   841
+  ],
+  "0.50-0.60": [
+   2873,
+   4681,
+   35.7,
+   29.1,
+   1065
+  ],
+  "0.60-0.70": [
+   3069,
+   7112,
+   35.5,
+   30.4,
+   1137
+  ],
+  "0.70-0.80": [
+   2827,
+   5620,
+   34.6,
+   29.7,
+   1275
+  ],
+  "0.80-0.90": [
+   3066,
+   6393,
+   35.7,
+   29.1,
+   1318
+  ],
+  "0.90-1.00": [
+   2868,
+   6402,
+   34.7,
+   29.4,
+   1466
+  ],
+  "1.00-1.25": [
+   2916,
+   6970,
+   33.9,
+   29.7,
+   4265
+  ],
+  "1.25-1.50": [
+   3571,
+   9401,
+   36.7,
+   35.3,
+   4456
+  ],
+  "1.50-1.75": [
+   3066,
+   7521,
+   34.8,
+   32.0,
+   5400
+  ],
+  "1.75-2.00": [
+   2973,
+   7457,
+   34.2,
+   31.8,
+   6378
+  ],
+  "2.00-2.25": [
+   3397,
+   10383,
+   35.4,
+   37.4,
+   6422
+  ],
+  "2.25-2.50": [
+   3374,
+   9305,
+   35.4,
+   34.9,
+   7020
+  ],
+  "2.50-2.75": [
+   3644,
+   8339,
+   37.8,
+   34.4,
+   6713
+  ],
+  "2.75-3.00": [
+   3920,
+   9712,
+   38.8,
+   38.4,
+   4691
+  ],
+  "3.00-3.25": [
+   4651,
+   13096,
+   42.0,
+   43.2,
+   2679
+  ],
+  "3.25-3.50": [
+   3951,
+   8733,
+   39.1,
+   35.3,
+   1619
+  ],
+  "3.50-99.00": [
+   5103,
+   10688,
+   45.7,
+   45.7,
+   901
+  ]
+ },
+ "closed spaces of the superficial bed": {
+  "delivered": {
+   "within 300 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 23.08,
+     "mean": 26.3,
+     "sd": 17.13,
+     "least": 6.61,
+     "most": 57.48
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 3.0,
+     "mean": 3.25,
+     "sd": 1.67,
+     "least": 1.0,
+     "most": 5.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 26.32,
+     "mean": 25.12,
+     "sd": 13.18,
+     "least": 4.4,
+     "most": 45.56
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 3.5,
+     "mean": 3.75,
+     "sd": 1.58,
+     "least": 1.0,
+     "most": 6.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.06,
+     "mean": 0.07,
+     "sd": 0.04,
+     "least": 0.04,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 236.8,
+     "mean": 283.57,
+     "sd": 140.13,
+     "least": 149.2,
+     "most": 559.47
+    }
+   },
+   "within 1000 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 22.74,
+     "mean": 23.4,
+     "sd": 6.74,
+     "least": 13.68,
+     "most": 31.91
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 24.0,
+     "mean": 24.12,
+     "sd": 5.64,
+     "least": 14.0,
+     "most": 30.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 24.02,
+     "mean": 24.16,
+     "sd": 3.4,
+     "least": 19.06,
+     "most": 28.79
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 28.0,
+     "mean": 29.0,
+     "sd": 3.21,
+     "least": 25.0,
+     "most": 35.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.1,
+     "mean": 0.1,
+     "sd": 0.02,
+     "least": 0.07,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 319.72,
+     "mean": 323.55,
+     "sd": 116.91,
+     "least": 197.38,
+     "most": 559.47
+    }
+   },
+   "1000 to 2500 um from the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 31.36,
+     "mean": 31.09,
+     "sd": 6.02,
+     "least": 21.17,
+     "most": 41.51
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 85.5,
+     "mean": 85.5,
+     "sd": 11.39,
+     "least": 67.0,
+     "most": 103.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 30.93,
+     "mean": 30.97,
+     "sd": 3.11,
+     "least": 27.05,
+     "most": 36.71
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 85.5,
+     "mean": 86.75,
+     "sd": 12.1,
+     "least": 70.0,
+     "most": 112.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.17,
+     "mean": 0.18,
+     "sd": 0.05,
+     "least": 0.1,
+     "most": 0.27
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 466.18,
+     "mean": 517.8,
+     "sd": 195.41,
+     "least": 325.48,
+     "most": 931.82
+    }
+   }
+  },
+  "bedfirst": {
+   "within 300 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 23.08,
+     "mean": 26.3,
+     "sd": 17.13,
+     "least": 6.61,
+     "most": 57.48
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 3.0,
+     "mean": 3.25,
+     "sd": 1.67,
+     "least": 1.0,
+     "most": 5.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 26.32,
+     "mean": 25.12,
+     "sd": 13.18,
+     "least": 4.4,
+     "most": 45.56
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 3.5,
+     "mean": 3.75,
+     "sd": 1.58,
+     "least": 1.0,
+     "most": 6.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.06,
+     "mean": 0.07,
+     "sd": 0.04,
+     "least": 0.04,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 236.8,
+     "mean": 283.57,
+     "sd": 140.13,
+     "least": 149.2,
+     "most": 559.47
+    }
+   },
+   "within 1000 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 22.74,
+     "mean": 23.4,
+     "sd": 6.74,
+     "least": 13.68,
+     "most": 31.91
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 24.0,
+     "mean": 24.12,
+     "sd": 5.64,
+     "least": 14.0,
+     "most": 30.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 24.02,
+     "mean": 24.16,
+     "sd": 3.4,
+     "least": 19.06,
+     "most": 28.79
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 28.0,
+     "mean": 29.0,
+     "sd": 3.21,
+     "least": 25.0,
+     "most": 35.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.1,
+     "mean": 0.1,
+     "sd": 0.02,
+     "least": 0.07,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 319.72,
+     "mean": 323.55,
+     "sd": 116.91,
+     "least": 197.38,
+     "most": 559.47
+    }
+   },
+   "1000 to 2500 um from the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 31.36,
+     "mean": 31.11,
+     "sd": 6.03,
+     "least": 21.17,
+     "most": 41.51
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 85.5,
+     "mean": 85.5,
+     "sd": 11.39,
+     "least": 67.0,
+     "most": 103.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 30.93,
+     "mean": 30.98,
+     "sd": 3.12,
+     "least": 27.05,
+     "most": 36.71
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 85.5,
+     "mean": 86.75,
+     "sd": 12.1,
+     "least": 70.0,
+     "most": 112.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.17,
+     "mean": 0.18,
+     "sd": 0.05,
+     "least": 0.1,
+     "most": 0.27
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 466.18,
+     "mean": 517.8,
+     "sd": 195.41,
+     "least": 325.48,
+     "most": 931.82
+    }
+   }
+  },
+  "before": {
+   "within 300 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 23.08,
+     "mean": 26.3,
+     "sd": 17.13,
+     "least": 6.61,
+     "most": 57.48
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 3.0,
+     "mean": 3.25,
+     "sd": 1.67,
+     "least": 1.0,
+     "most": 5.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 26.32,
+     "mean": 25.12,
+     "sd": 13.18,
+     "least": 4.4,
+     "most": 45.56
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 3.5,
+     "mean": 3.75,
+     "sd": 1.58,
+     "least": 1.0,
+     "most": 6.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.06,
+     "mean": 0.07,
+     "sd": 0.04,
+     "least": 0.04,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 236.8,
+     "mean": 283.57,
+     "sd": 140.13,
+     "least": 149.2,
+     "most": 559.47
+    }
+   },
+   "within 1000 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 22.75,
+     "mean": 23.42,
+     "sd": 6.72,
+     "least": 13.68,
+     "most": 31.91
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 24.0,
+     "mean": 24.12,
+     "sd": 5.64,
+     "least": 14.0,
+     "most": 30.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 24.08,
+     "mean": 24.18,
+     "sd": 3.4,
+     "least": 19.06,
+     "most": 28.79
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 28.0,
+     "mean": 29.0,
+     "sd": 3.21,
+     "least": 25.0,
+     "most": 35.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.1,
+     "mean": 0.1,
+     "sd": 0.02,
+     "least": 0.07,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 319.72,
+     "mean": 323.55,
+     "sd": 116.91,
+     "least": 197.38,
+     "most": 559.47
+    }
+   },
+   "1000 to 2500 um from the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 32.3,
+     "mean": 31.87,
+     "sd": 5.86,
+     "least": 21.86,
+     "most": 41.58
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 86.0,
+     "mean": 85.5,
+     "sd": 11.07,
+     "least": 68.0,
+     "most": 102.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 31.48,
+     "mean": 31.5,
+     "sd": 2.8,
+     "least": 27.81,
+     "most": 36.38
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 83.5,
+     "mean": 86.12,
+     "sd": 11.76,
+     "least": 75.0,
+     "most": 113.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.18,
+     "mean": 0.19,
+     "sd": 0.06,
+     "least": 0.1,
+     "most": 0.27
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 466.18,
+     "mean": 517.76,
+     "sd": 195.3,
+     "least": 325.48,
+     "most": 931.47
+    }
+   }
+  },
+  "after": {
+   "within 300 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 23.08,
+     "mean": 26.3,
+     "sd": 17.13,
+     "least": 6.61,
+     "most": 57.48
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 3.0,
+     "mean": 3.25,
+     "sd": 1.67,
+     "least": 1.0,
+     "most": 5.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 26.32,
+     "mean": 25.12,
+     "sd": 13.18,
+     "least": 4.4,
+     "most": 45.56
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 3.5,
+     "mean": 3.75,
+     "sd": 1.58,
+     "least": 1.0,
+     "most": 6.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.06,
+     "mean": 0.07,
+     "sd": 0.04,
+     "least": 0.04,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 236.8,
+     "mean": 283.57,
+     "sd": 140.13,
+     "least": 149.2,
+     "most": 559.47
+    }
+   },
+   "within 1000 um of the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 22.75,
+     "mean": 23.42,
+     "sd": 6.72,
+     "least": 13.68,
+     "most": 31.91
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 24.0,
+     "mean": 24.12,
+     "sd": 5.64,
+     "least": 14.0,
+     "most": 30.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 24.08,
+     "mean": 24.18,
+     "sd": 3.4,
+     "least": 19.06,
+     "most": 28.79
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 28.0,
+     "mean": 29.0,
+     "sd": 3.21,
+     "least": 25.0,
+     "most": 35.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.1,
+     "mean": 0.1,
+     "sd": 0.02,
+     "least": 0.07,
+     "most": 0.14
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 319.72,
+     "mean": 323.55,
+     "sd": 116.91,
+     "least": 197.38,
+     "most": 559.47
+    }
+   },
+   "1000 to 2500 um from the zone": {
+    "pooled yardstick: share of area %": {
+     "n": 8,
+     "median": 32.62,
+     "mean": 32.06,
+     "sd": 5.87,
+     "least": 21.86,
+     "most": 41.58
+    },
+    "pooled yardstick: spaces": {
+     "n": 8,
+     "median": 85.5,
+     "mean": 85.38,
+     "sd": 11.11,
+     "least": 68.0,
+     "most": 102.0
+    },
+    "own yardstick: share of area %": {
+     "n": 8,
+     "median": 31.54,
+     "mean": 31.56,
+     "sd": 2.82,
+     "least": 27.81,
+     "most": 36.38
+    },
+    "own yardstick: spaces": {
+     "n": 8,
+     "median": 81.0,
+     "mean": 85.25,
+     "sd": 12.09,
+     "least": 75.0,
+     "most": 113.0
+    },
+    "largest space mm2": {
+     "n": 8,
+     "median": 0.24,
+     "mean": 0.22,
+     "sd": 0.06,
+     "least": 0.1,
+     "most": 0.28
+    },
+    "largest minor axis um": {
+     "n": 8,
+     "median": 466.18,
+     "mean": 520.38,
+     "sd": 192.48,
+     "least": 346.4,
+     "most": 931.47
+    }
+   }
+  }
+ }
+}

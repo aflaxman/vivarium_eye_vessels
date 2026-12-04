@@ -1,0 +1,3 @@
+share 0.85 {'asked': np.float64(7984.9), 'left': 7984.0, 'new_blind_ends': 0, 'edges_cut_in_part': 0, 'nonremovable_taken': 0, 'chains_taken': 468, 'passed': True}
+share 0.7 {'asked': np.float64(6575.799999999999), 'left': 6574.0, 'new_blind_ends': 0, 'edges_cut_in_part': 0, 'nonremovable_taken': 0, 'chains_taken': 922, 'passed': True}
+share 0.5 {'asked': np.float64(4697.0), 'left': 4690.0, 'new_blind_ends': 0, 'edges_cut_in_part': 0, 'nonremovable_taken': 0, 'chains_taken': 1433, 'passed': True}

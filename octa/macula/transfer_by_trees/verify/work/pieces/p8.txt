@@ -1,0 +1,34 @@
+## 8. The faults, by severity
+
+**A. What the experiment can be taken to say**
+
+A1. **The three sets of a test are three draws of the capillary bed, and the reading rule does not know it.**
+- *Fault*: the addendum's premise is "three training sets that differ in the trees of the eyes and in nothing else". By what goes in that is true. By what comes out, in the 3 mm field that the sets show, the bed of S and of B\* is very nearly another draw (section 3.5), deep slab most of all, B\* no less than S. The builder measured this in a field 8 mm away, found 6 % and 4 %, wrote "about a twentieth", and kept floors that are the scatter between two trainings of ONE set. With one set per kind of trees, a seed-by-seed difference is then a difference between two draws of the bed, and neither the floor nor the chance of rule 8 covers that.
+- *Evidence*: correlation of the pictures of the same eye and noise seed, U:S 0.35 / 0.36 / 0.24 and U:B\* 0.47 / 0.54 / 0.27 (slab of both / superficial / deep), against 0.88 to 0.93 for the same bed under other noise and 0.04 to 0.07 for another eye; no shift; the same outside 1.4 mm (`work/v_same_pictures*.json`). The null pair (section 6.6): unchanged trees with the bed drawn again read "better" than U on ROSE-1 deep by the addendum's own rule (+0.076 and +0.082; S +0.096 and +0.098), and S and B\* read nothing against the null (`work/v_null_read.json`). The existing set of the unchanged engine lies with S and B\*, not with U, on both tests where the kinds differ (section 6.5).
+- *Remedy*: (1) do not carry "S better on ROSE-1 deep" forward as a finding about trees; say what the row shows: the builder's U set is a low draw, and S, B\*, a re-drawn U and the existing set are alike. (2) For any comparison of trees through this pipeline: a null set beside it (the same trees, the bed drawn again), better several draws per kind, and floors taken from the scatter between draws; a draw costs half an hour of building and a training five minutes. (3) Better: compare trees with a bed that stays where the trees stay. The bed prototype "units" hangs its units on the terminals of the node table and keys a pathway by the row number of a terminal; the package's own base keys randomness by tissue site and lattice cell so that a place has the same bed whatever is built around it. With such a bed the sets would differ where the trees differ. (4) Give U's numbers as those of one draw: on two tests it under-states the unchanged engine (0.8675 against 0.8716 and 0.8750 on OCTA-500; 0.50 against 0.58 and 0.62 on ROSE-1 deep).
+
+**B. Statements that say more, or other, than the numbers bear**
+
+B1. **"Passes by chance in about one case of eight"; "one 'better' among eight pairs is what such an experiment gives fairly often with no true difference"** (answer 6.3; summary).
+- *Fault*: the chance is of trainings that are independent between sets. The records contradict that (the answer's own 6.3 half says so, and then keeps the number).
+- *Evidence*: ROSE-1 deep, kind of trees by seed: SD between seeds of one set 0.12, SD left when seed and kind are taken out 0.024, so the floor is 2.8 of the scatter that a paired difference has, not about one; F of the kinds p 0.02; S above U in 15 of 15 cells of image and seed and at every choice of threshold (`work/v_break.json`, `work/v_regions.json`). As far as training scatter goes the "better" is no one-in-eight accident. It is weak for another reason, A1.
+- *Remedy*: say which scatter a chance is of. The scatter that matters for a difference between sets is that between draws of a set, and the experiment did not measure it.
+
+B2. **"S better; B\* nothing" on ROSE-1 deep reads as if S and B\* differed there.**
+- *Evidence*: in the two seeds without a ceiling B\* is as far above U as S (+0.082, +0.084 against +0.112, +0.078). The two differ in the seed with the damaged networks (+0.021 against +0.099). Inside 0.6 mm, where 82 to 86 % of the graders' lines are, U 0.70, 0.69, 0.71; S 0.76, 0.76, 0.76; B\* 0.75, 0.75, 0.75. B\* is 0.004 under the floor and reads better with either of two validation images left out. The answer does say "the same sign, just under the floor".
+- *Remedy*: say that on this test the two changed kinds are alike and that the word between them hangs on the seed with the ceiling. (With A1 it no longer matters which of them passes.)
+
+B3. **"On Giarratano the changed kinds are, if anything, a few tenths lower."**
+- *Evidence*: one validation region carries it. Region 27: -0.048 (S), -0.036 (B\*); the other eight between -0.003 and +0.006; without region 27 the means are +0.0004 and -0.0003 (`work/v_break.json`).
+- *Remedy*: drop the sentence, or name the region.
+
+B4. **"About a twentieth of the capillary pieces"** (summary and section 9 of the answer) is of a field 8 mm from the fovea and is offered where the reader thinks of the sets. In the field of the sets it is most of the bed. (Part of A1; named here because the sentence will be quoted.)
+
+**C. Small things**
+
+C1. "U lies near the existing set on all four tests": true by the addendum's two floors. By the spread between seeds U differs from it on OCTA-500 (four SDs) and on Giarratano; 0.3 of the 0.76 points on OCTA-500 and all of the 0.8 on ROSE-1 superficial are the threshold that the two simulated validation eyes 6523 and 6524 give (section 5). Remedy: give the difference beside the SD between seeds, and reading 2 beside reading 1.
+C2. The list of what was changed after a number was seen lacks one line that the log has (`code/tt_go.sh`, 05:22). Nothing hangs on it.
+C3. "Up to 5 to 7 % of the pixels of a validation picture have exactly that output": so for U and S; B\*'s seed-0 network has its plateau within 0.002 of its highest output, and exactly at it in one picture. The network is of the same damaged kind.
+C4. Not the builder's: the harness's OCTA-500 loader asks the test folder whether a training or validation eye lies there (a stat call per eye). A loader that looked only in the folder of the part it loads would leave the test folder alone altogether.
+
+**What I looked for and did not find**: a rule, floor, seed, set or threshold changed after the addendum; a record made under another text or with other code; a training before the addendum on a set of the experiment; a test image opened, listed or scored; a file of a set that the pipeline does not give; a branch on the kind of trees outside the variant file; a number of the tables that the records do not give; a saved network that is not its training's.

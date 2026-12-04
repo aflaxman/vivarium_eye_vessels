@@ -1,0 +1,6 @@
+SAME  D_e6001_f6_vs_combined | eye6001_6mm_fovea
+   _nodes.parquet: 443776 rows, 4 columns in both: EQUAL
+      bytes equal
+   _segments.parquet: 465722 rows, 10 columns in both: EQUAL; only in one: ['mended']
+      bytes differ
+   _layers.npz: EQUAL

@@ -32,8 +32,8 @@ library it uses have no path to a test part):
    simulator and of the null set.
 
 ROSE pictures are read; only numbers per picture are written, nothing image-like. PyTorch is loaded: this script
-belongs in the queue's slot (run_queue.py starts it between two trainings); it refuses to run beside another
-process that has PyTorch loaded, whoever starts it.
+belongs in the queue's slot (run_queue.py starts it after a training); it refuses to run beside another process that
+has PyTorch loaded, unless the queue tells it that the other process is a known reading of networks and no training.
 """
 from __future__ import annotations
 
@@ -198,7 +198,7 @@ def main() -> int:
         return 0
     if not args.missing:
         ap.error("--missing or --list")
-    if other_torch():
+    if other_torch() and os.environ.get("G1_BESIDE_READINGS") != "1":  # the queue sets this only beside known READINGS of another session
         print(f"another process has PyTorch loaded ({other_torch()}): not started; this script runs in the queue's slot")
         return 3
     RES.mkdir(parents=True, exist_ok=True)

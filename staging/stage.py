@@ -5,7 +5,7 @@ data derived from pictures, a gate for secrets and identifiers, and replacement 
 and of addresses of persons. Deterministic: the same tree and the same lists give the same copy.
 
 Usage: stage.py SOURCE_ROOT STAGE_ROOT [--extra-deny FILE] [--extra-allow FILE] [--reviewed MANIFEST]
-                [--cuts FILE] [--private-patterns FILE] [--private-names FILE]
+                [--cuts FILE] [--private-patterns FILE] [--private-names FILE] [--overlay DIR]
 
 --extra-deny        paths or patterns (fnmatch, relative to SOURCE_ROOT) that are left out whatever they are
 --extra-allow       paths that someone has opened and found to hold parameters, simulated material or plain
@@ -20,9 +20,12 @@ Usage: stage.py SOURCE_ROOT STAGE_ROOT [--extra-deny FILE] [--extra-allow FILE] 
                     they are identifiers that the script itself must not hold, so the file is not published
 --private-names     exact names of scans and subjects of real data sets, one per line, to be replaced;
                     read from the folders of the data, not published
+--overlay           (added for the second snapshot) a folder whose files are staged as if they lay at the same
+                    relative path under SOURCE_ROOT, in place of the file of the source if there is one. Every
+                    rule and the gate apply to them as to any other file; OVERLAID.tsv names them
 
 Beside STAGE_ROOT it writes MANIFEST.tsv, LEFT_OUT.md, LEFT_OUT_BY_CONTENT.tsv, GATE.tsv, LISTED.tsv,
-addresses_removed.tsv, names_replaced.tsv and passages_cut.tsv. The exit code is 3 when the gate has
+addresses_removed.tsv, names_replaced.tsv, passages_cut.tsv and OVERLAID.tsv. The exit code is 3 when the gate has
 refused a file.
 """
 from __future__ import annotations
@@ -459,6 +462,7 @@ def main() -> None:
     parser.add_argument("--cuts", type=Path)
     parser.add_argument("--private-patterns", type=Path)
     parser.add_argument("--private-names", type=Path)
+    parser.add_argument("--overlay", type=Path)
     args = parser.parse_args()
     source, stage = args.source.resolve(), args.stage.resolve()
     extra_deny = {line.strip() for line in lines_of(args.extra_deny)}
@@ -492,10 +496,16 @@ def main() -> None:
     names_replaced: Counter[tuple[str, str]] = Counter()
     folder_reasons = ("folder of downloads, third-party code, an environment or restricted data", "named by the review",
                       "a link")
-    for path in sorted(source.rglob("*")):
-        if not path.is_file() and not path.is_symlink():
-            continue
-        rel = path.relative_to(source)
+    entries = {path.relative_to(source): path for path in source.rglob("*") if path.is_file() or path.is_symlink()}
+    overlaid: list[tuple[str, str]] = []
+    if args.overlay is not None:
+        overlay = args.overlay.resolve()
+        for path in sorted(overlay.rglob("*")):
+            if path.is_file() or path.is_symlink():
+                rel = path.relative_to(overlay)
+                overlaid.append((rel.as_posix(), "in place of the file of the source" if rel in entries else "added"))
+                entries[rel] = path
+    for rel, path in sorted(entries.items()):
         if set(rel.parts[:-1]) & {"venv", "site-packages", ".git", "__pycache__", "node_modules"}:
             why_not["environment, cache or nested repository"] += 1
             continue
@@ -578,6 +588,7 @@ def main() -> None:
     if missing:
         print(f"FILES WITH A PASSAGE TO CUT WERE NOT COPIED: {missing}")
     (out / "passages_cut.tsv").write_text("".join(f"{p}\t{n}\n" for p, n in cuts_made))
+    (out / "OVERLAID.tsv").write_text("".join(f"{p}\t{how}\n" for p, how in overlaid))
     (out / "names_replaced.tsv").write_text(
         "".join(f"{p}\t{label}\t{count}\n" for (p, label), count in sorted(names_replaced.items())))
     print(f"kept {len(kept)} files, {sum(n for _, n, _ in kept) / 1e6:.1f} MB")

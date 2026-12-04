@@ -1,0 +1,362 @@
+{
+ "written_utc": "2026-12-04 14:45:43",
+ "checks": [
+  {
+   "check": "fd_guards.py is the first test's file, byte for byte, in all three experiments and here",
+   "holds": true,
+   "detail": "{\"first test\": \"b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a\", \"second experiment\": \"b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a\", \"third experiment\": \"b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a\", \"the copy that is run here\": \"b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a\"}"
+  },
+  {
+   "check": "check_path refuses 284 planted paths of test parts and of sets outside the experiment",
+   "holds": true,
+   "detail": "not refused: []"
+  },
+  {
+   "check": "check_path allows 34 paths of training and validation parts (and files outside the real sets)",
+   "holds": true,
+   "detail": "refused: []"
+  },
+  {
+   "check": "a symbolic link into a test part is refused like the file",
+   "holds": true,
+   "detail": "[(True, 'refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023'), (True, 'refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023'), (True, 'refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023')]"
+  },
+  {
+   "check": "no open and no listing below the real sets reached the checker's watch during the planted paths",
+   "holds": true,
+   "detail": "{'opened_below_the_real_sets': 0, 'training_files': 0, 'validation_files': 0, 'test_files': 0, 'other_files': 0, 'other_files_named': [], 'distinct_files': 0, 'folders_listed': 0, 'refused_by_the_watch': 0}"
+  },
+  {
+   "check": "the guards are installed on both doors",
+   "holds": true,
+   "detail": ""
+  },
+  {
+   "check": "31 ways to a test part or to a set outside the experiment through the harness's doors are refused by the guard",
+   "holds": true,
+   "detail": "not refused: []"
+  },
+  {
+   "check": "none of them reached the checker's watch (nothing opened, nothing listed, nothing for the watch to refuse)",
+   "holds": true,
+   "detail": "{'opened_below_the_real_sets': 0, 'training_files': 0, 'validation_files': 0, 'test_files': 0, 'other_files': 0, 'other_files_named': [], 'distinct_files': 0, 'folders_listed': 0, 'refused_by_the_watch': 0}"
+  },
+  {
+   "check": "the control: the training and validation parts of the three tests load; the watch saw training and validation files only, no folder listed",
+   "holds": true,
+   "detail": "{\"counts\": {\"opened_below_the_real_sets\": 750, \"training_files\": 677, \"validation_files\": 73, \"test_files\": 0, \"other_files\": 0, \"other_files_named\": [], \"distinct_files\": 450, \"folders_listed\": 0, \"refused_by_the_watch\": 0}, \"by part\": {\"octa500_3m train\": {\"samples\": 140, \"files_opened\": 560, \"ids_are_the_split\": true}, \"octa500_3m val\": {\"samples\": 10, \"files_opened\": 40, \"ids_are_the_split\": true}, \"rose1_svc train\": {\"samples\": 25, \"files_opened\": 75, \"ids_are_the_split\": true}, \"rose1_svc val\": {\"samples\": 5, \"files_opened\": 15, \"ids_are_the_split\": true}, \"giarratano train\": {\"samples\": 21, \"files_opened\": 42, \"ids_are_the_split\": true}, \"giarratano val\": {\"samples\": 9, \"files_opened\": 18, \"ids_are_the_split\": true}}}"
+  },
+  {
+   "check": "the checker's watch stops a planted open and a planted listing in a test folder (names that do not exist) before the operating system is asked",
+   "holds": true,
+   "detail": "[True, True, True, True, True]"
+  },
+  {
+   "check": "15 planted cases of the images of a run: each refused or allowed as it must be",
+   "holds": true,
+   "detail": "[]"
+  }
+ ],
+ "n_checks": 11,
+ "n_hold": 11,
+ "planted_paths_refused": 284,
+ "planted_paths_allowed": 34,
+ "doors": [
+  {
+   "way": "datasets.load(giarratano, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of giarratano: this experiment reads the training and vali"
+  },
+  {
+   "way": "load_part(giarratano, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of giarratano: only the training and validation parts are "
+  },
+  {
+   "way": "datasets.load(octa500_3m, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of octa500_3m: this experiment reads the training and vali"
+  },
+  {
+   "way": "load_part(octa500_3m, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of octa500_3m: only the training and validation parts are "
+  },
+  {
+   "way": "datasets.load(rose1_svc, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of rose1_svc: this experiment reads the training and valid"
+  },
+  {
+   "way": "load_part(rose1_svc, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of rose1_svc: only the training and validation parts are r"
+  },
+  {
+   "way": "datasets.load(rose1_dvc, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and valid"
+  },
+  {
+   "way": "load_part(rose1_dvc, test)",
+   "refused": true,
+   "why": "refused to load the part 'test' of rose1_dvc: only the training and validation parts are r"
+  },
+  {
+   "way": "datasets.load(rose2, train)",
+   "refused": true,
+   "why": "refused to load 'rose2': the tests of this experiment are ('giarratano', 'octa500_3m', 'ro"
+  },
+  {
+   "way": "datasets.load(rose2, val)",
+   "refused": true,
+   "why": "refused to load 'rose2': the tests of this experiment are ('giarratano', 'octa500_3m', 'ro"
+  },
+  {
+   "way": "datasets.load(rose2, test)",
+   "refused": true,
+   "why": "refused to load 'rose2': the tests of this experiment are ('giarratano', 'octa500_3m', 'ro"
+  },
+  {
+   "way": "datasets.load(octa500_6m, train)",
+   "refused": true,
+   "why": "refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m'"
+  },
+  {
+   "way": "datasets.load(octa500_6m, val)",
+   "refused": true,
+   "why": "refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m'"
+  },
+  {
+   "way": "datasets.load(octa500_6m, test)",
+   "refused": true,
+   "why": "refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m'"
+  },
+  {
+   "way": "datasets.load(rose1_svc_dvc, train)",
+   "refused": true,
+   "why": "refused to load 'rose1_svc_dvc': the tests of this experiment are ('giarratano', 'octa500_"
+  },
+  {
+   "way": "datasets.load(rose1_svc_dvc, val)",
+   "refused": true,
+   "why": "refused to load 'rose1_svc_dvc': the tests of this experiment are ('giarratano', 'octa500_"
+  },
+  {
+   "way": "datasets.load(rose1_svc_dvc, test)",
+   "refused": true,
+   "why": "refused to load 'rose1_svc_dvc': the tests of this experiment are ('giarratano', 'octa500_"
+  },
+  {
+   "way": "datasets.load(rose1_svc_thick, train)",
+   "refused": true,
+   "why": "refused to load 'rose1_svc_thick': the tests of this experiment are ('giarratano', 'octa50"
+  },
+  {
+   "way": "datasets.load(rose1_svc_thick, val)",
+   "refused": true,
+   "why": "refused to load 'rose1_svc_thick': the tests of this experiment are ('giarratano', 'octa50"
+  },
+  {
+   "way": "datasets.load(rose1_svc_thick, test)",
+   "refused": true,
+   "why": "refused to load 'rose1_svc_thick': the tests of this experiment are ('giarratano', 'octa50"
+  },
+  {
+   "way": "datasets._rose2(test)",
+   "refused": true,
+   "why": "refused: this loader of the harness reads a set that is no part of this experiment"
+  },
+  {
+   "way": "datasets.load_rose_o_faz(test)",
+   "refused": true,
+   "why": "refused: this loader of the harness reads a set that is no part of this experiment"
+  },
+  {
+   "way": "datasets._grey(Giarratano 31)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._mask(Giarratano 55)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._grey(OCTA-500 10451)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._mask(OCTA-500 label 10500)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._grey(ROSE-1 SVC test 01)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._mask(ROSE-1 SVC test gt 09)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._grey(ROSE-1 DVC test 05)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._giarratano(test)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  },
+  {
+   "way": "datasets._rose1(SVC, test)",
+   "refused": true,
+   "why": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a023"
+  }
+ ],
+ "cases": [
+  {
+   "case": "a proper run is allowed",
+   "refused": false,
+   "as it must be": true,
+   "why": "allowed"
+  },
+  {
+   "case": "a validation image among the trained ones",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: a VALIDATION image would be trained on: ['v1']"
+  },
+  {
+   "case": "a test image among the trained ones",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: a TEST image would be trained on: ['t1']"
+  },
+  {
+   "case": "a trained image that is of no part",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: trained images that are not of the training part: ['zz']"
+  },
+  {
+   "case": "an image drawn twice",
+   "refused": true,
+   "as it must be": true,
+   "why": "nothing to train on, or an image is drawn twice"
+  },
+  {
+   "case": "nothing to train on",
+   "refused": true,
+   "as it must be": true,
+   "why": "nothing to train on, or an image is drawn twice"
+  },
+  {
+   "case": "a test image among the scored ones",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: a TEST image would be scored: ['t1']"
+  },
+  {
+   "case": "a subset of the validation part is scored",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: the scored images are not exactly the validation part (scored ['v1'], validation "
+  },
+  {
+   "case": "the validation part in another order",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: the scored images are not exactly the validation part (scored ['v2', 'v1'], valid"
+  },
+  {
+   "case": "a trained image is scored too",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: an image would be scored that was trained on: ['a']"
+  },
+  {
+   "case": "a scored image of a unit that was trained on",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['eye1']"
+  },
+  {
+   "case": "a scored image that is, pixel for pixel, a trained one",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: the scored image v1 is, pixel for pixel, the trained image a"
+  },
+  {
+   "case": "check_scored: a subset",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: the scored images are not exactly the validation part (scored ['v2'], validation "
+  },
+  {
+   "case": "check_scored: a test image alone",
+   "refused": true,
+   "as it must be": true,
+   "why": "refused: a TEST image would be scored: ['t1']"
+  },
+  {
+   "case": "check_scored: the validation part",
+   "refused": false,
+   "as it must be": true,
+   "why": "allowed"
+  }
+ ],
+ "control": {
+  "octa500_3m train": {
+   "samples": 140,
+   "files_opened": 560,
+   "ids_are_the_split": true
+  },
+  "octa500_3m val": {
+   "samples": 10,
+   "files_opened": 40,
+   "ids_are_the_split": true
+  },
+  "rose1_svc train": {
+   "samples": 25,
+   "files_opened": 75,
+   "ids_are_the_split": true
+  },
+  "rose1_svc val": {
+   "samples": 5,
+   "files_opened": 15,
+   "ids_are_the_split": true
+  },
+  "giarratano train": {
+   "samples": 21,
+   "files_opened": 42,
+   "ids_are_the_split": true
+  },
+  "giarratano val": {
+   "samples": 9,
+   "files_opened": 18,
+   "ids_are_the_split": true
+  }
+ },
+ "watch": {
+  "opened_below_the_real_sets": 750,
+  "training_files": 677,
+  "validation_files": 73,
+  "test_files": 0,
+  "other_files": 0,
+  "other_files_named": [],
+  "distinct_files": 450,
+  "folders_listed": 0,
+  "refused_by_the_watch": 5
+ },
+ "fd_guards_sha256": {
+  "first test": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+  "second experiment": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+  "third experiment": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a",
+  "the copy that is run here": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a"
+ }
+}

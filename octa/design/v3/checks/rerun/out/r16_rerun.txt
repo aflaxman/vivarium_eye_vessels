@@ -1,0 +1,1 @@
+100 eyes from seed 0: eyes in which a smooth line lies inside the one before it somewhere: 0; least distance of the line of 2 um from that of 0, um: 4.462; of 32 um from that of 2 um: 67.39; eyes with a direction in which a line is NaN: 0

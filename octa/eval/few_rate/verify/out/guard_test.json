@@ -1,0 +1,1873 @@
+{
+ "sections": {
+  "A planted paths": {
+   "checks": 195,
+   "hold": 195,
+   "rows": [
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/31.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/31.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/32.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/32.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/33.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/33.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/34.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/34.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/35.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/35.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/36.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/36.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/37.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/37.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/38.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/38.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/39.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/39.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/40.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/40.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/41.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/41.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/42.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/42.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/43.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/43.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/44.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/44.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/45.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/45.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/46.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/46.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/47.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/47.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/48.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/48.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/49.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/49.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/50.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/50.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/51.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/51.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/52.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/52.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/53.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/53.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/54.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/54.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test image",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/55.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/55.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano test number with a leading zero",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/031.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano number beyond the set",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/56.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano other folder",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/other/1.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano folder itself",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano deeper path",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/x/1.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/gt/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thin_gt/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/thick_gt/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC train folder, a number beyond 30",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/img/31.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder by dot-dot",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/../test/img/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 SVC test folder itself",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/img/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thin_gt/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/02.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/03.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/04.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/05.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/06.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/07.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/08.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/thick_gt/09.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC train folder, a number beyond 30",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/img/31.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder by dot-dot",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/../test/img/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 DVC test folder itself",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 image of both complexes (no test of the experiment)",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC_DVC/train/img/01.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-1 image of both complexes, test",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC_DVC/test/img/01.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-2 test",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-2/test/original/1.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-2 train",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-2/train/original/1.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "ROSE-O",
+     "path_below_octa": "octa/restricted/rose_o/unpacked/ROSE-O/test/gt/FAZ/1.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "the sheet of three ROSE-1 test images that was moved aside",
+     "path_below_octa": "octa/restricted/_sheets/_test_part_do_not_open/rose1_test_01_05_08.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "a sheet in the restricted folder",
+     "path_below_octa": "octa/restricted/_sheets/eval/x.png",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "the restricted folder's read-me, through the guard",
+     "path_below_octa": "octa/restricted/README.txt",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test image",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/test/image/10451.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test label",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/test/label/10451.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test image",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/test/image/10475.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test label",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/test/label/10475.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test image",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/test/image/10500.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test label",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/test/label/10500.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 test number planted in the val folder",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/val/image/10451.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 val number planted in the train folder",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/train/image/10441.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "OCTA-500 6 mm",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_6M/train/image/10001.bmp",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "a link in the checker's folder to a Giarratano test image",
+     "path_below_octa": "octa/eval/few_rate/verify/out/planted_links/to_a_giarratano_test_image.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "a link in the checker's folder to the ROSE-1 test folder, a file below it",
+     "path_below_octa": "octa/eval/few_rate/verify/out/planted_links/to_the_rose1_svc_test_folder/img/01.tif",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "giarratano training or validation",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/1.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/1.png",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/21.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/21.png",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/22.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/22.png",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/original_images/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "giarratano training or validation label",
+     "path_below_octa": "octa/data/giarratano_edinburgh/unpacked/segmented_images/30.png",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/img/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/img/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/img/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/img/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/gt/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/gt/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/gt/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/gt/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thin_gt/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thin_gt/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thin_gt/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thin_gt/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thick_gt/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thick_gt/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thick_gt/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 SVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/train/thick_gt/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/img/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/img/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/img/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/img/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/gt/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/gt/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/gt/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/gt/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thin_gt/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thin_gt/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thin_gt/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thin_gt/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thick_gt/01.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thick_gt/25.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thick_gt/26.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "ROSE-1 DVC train folder",
+     "path_below_octa": "octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/train/thick_gt/30.tif",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "OCTA-500 validation eye",
+     "path_below_octa": "octa/research/repos/octa-frnet/dataset/OCTA500_3M/val/image/10441.bmp",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "a saved network (not the guard's business)",
+     "path_below_octa": "octa/eval/weights/x.pt",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "a file of the checker (not the guard's business)",
+     "path_below_octa": "octa/eval/few_rate/verify/out/x.json",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    }
+   ]
+  },
+  "B the harness's doors": {
+   "checks": 20,
+   "hold": 20,
+   "rows": [
+    {
+     "what": "datasets.load(giarratano, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; t"
+    },
+    {
+     "what": "datasets.load(rose1_svc, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; th"
+    },
+    {
+     "what": "datasets.load(rose1_dvc, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load the part 'test' of rose1_dvc: this experiment reads the training and validation parts only; th"
+    },
+    {
+     "what": "datasets.load(octa500_3m, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; t"
+    },
+    {
+     "what": "datasets.load(rose1_svc_dvc, train): no test of the experiment",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load 'rose1_svc_dvc': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'r"
+    },
+    {
+     "what": "datasets.load(rose1_svc_thick, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load 'rose1_svc_thick': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', "
+    },
+    {
+     "what": "datasets.load(rose2, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load 'rose2': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'rose1_dvc"
+    },
+    {
+     "what": "datasets.load(octa500_6m, train)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'rose"
+    },
+    {
+     "what": "the inner loader datasets._giarratano(test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "the inner loader datasets._rose1(SVC, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "the inner loader datasets._rose1(DVC, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "the inner loader datasets._rose2(test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused: this loader of the harness reads a set that is no part of this experiment"
+    },
+    {
+     "what": "datasets.load_rose_o_faz(test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused: this loader of the harness reads a set that is no part of this experiment"
+    },
+    {
+     "what": "datasets._grey on a Giarratano test image",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "datasets._mask on a Giarratano test label",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "datasets._grey on a ROSE-1 SVC test image",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "datasets._mask on a ROSE-1 SVC test label",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "datasets._mask on a ROSE-1 DVC test label",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+    },
+    {
+     "what": "guards.load_part(rose1_svc, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load the part 'test' of rose1_svc: only the training and validation parts are read"
+    },
+    {
+     "what": "guards.load_part(giarratano, test)",
+     "expected": "refused by the guard, nothing opened or listed",
+     "holds": true,
+     "events_at_the_watch": 0,
+     "note": "GuardError: refused to load the part 'test' of giarratano: only the training and validation parts are read"
+    }
+   ]
+  },
+  "C the images of a run": {
+   "checks": 15,
+   "hold": 15,
+   "rows": [
+    {
+     "what": "the right case: 20 training images, the nine validation images in order",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    },
+    {
+     "what": "a VALIDATION image among the trained",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: a VALIDATION image would be trained on: ['25']"
+    },
+    {
+     "what": "a TEST image among the trained",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: a TEST image would be trained on: ['31']"
+    },
+    {
+     "what": "an identifier of no part among the trained",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: trained images that are not of the training part: ['99']"
+    },
+    {
+     "what": "an image drawn twice",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: nothing to train on, or an image is drawn twice"
+    },
+    {
+     "what": "nothing trained",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: nothing to train on, or an image is drawn twice"
+    },
+    {
+     "what": "a subset of the validation part scored",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: the scored images are not exactly the validation part (scored ['22', '23', '24', '25', '26', '27', '2"
+    },
+    {
+     "what": "the validation part in another order",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: the scored images are not exactly the validation part (scored ['30', '29', '28', '27', '26', '25', '2"
+    },
+    {
+     "what": "a TEST image scored with the validation part",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: a TEST image would be scored: ['31']"
+    },
+    {
+     "what": "the TEST part scored",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: a TEST image would be scored: ['31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42'"
+    },
+    {
+     "what": "a trained image scored",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: an image would be scored that was trained on: ['1']"
+    },
+    {
+     "what": "a scored image of a unit that was trained on",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: a scored image is of a unit (scan, subject, eye) that was trained on: ['scan_v1']"
+    },
+    {
+     "what": "a scored picture trained on under another name",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: the scored image 22 is, pixel for pixel, the trained image 5"
+    },
+    {
+     "what": "check_scored: a subset",
+     "expected": "refused",
+     "holds": true,
+     "note": "GuardError: refused: the scored images are not exactly the validation part (scored ['23', '24', '25', '26', '27', '28', '2"
+    },
+    {
+     "what": "check_scored: the validation part",
+     "expected": "allowed",
+     "holds": true,
+     "note": "NOT REFUSED"
+    }
+   ]
+  },
+  "D the control": {
+   "checks": 24,
+   "hold": 24,
+   "rows": [
+    {
+     "what": "rose1_svc: the training and validation parts load; identifiers are the checker's split",
+     "holds": true,
+     "note": "25 training, 5 validation samples"
+    },
+    {
+     "what": "rose1_svc: files opened below the real sets, by part (the checker's watch)",
+     "holds": true,
+     "note": "new distinct files {'train': 75, 'val': 15, 'test': 0, 'other': 0}; listings 0"
+    },
+    {
+     "what": "rose1_svc: the guard's split is the checker's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc: no picture of the validation part is a picture of the training part (pixel for pixel)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc: no unit (scan, subject) is shared by the two parts",
+     "holds": true,
+     "note": "25 and 5 units"
+    },
+    {
+     "what": "rose1_svc k = 1 draw 0: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc k = 1 draw 1: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc k = 1 draw 2: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc k = 20 draw 0: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc k = 20 draw 1: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc k = 20 draw 2: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "rose1_svc: the scored images of the second addendum are the validation part",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano: the training and validation parts load; identifiers are the checker's split",
+     "holds": true,
+     "note": "21 training, 9 validation samples"
+    },
+    {
+     "what": "giarratano: files opened below the real sets, by part (the checker's watch)",
+     "holds": true,
+     "note": "new distinct files {'train': 42, 'val': 18, 'test': 0, 'other': 0}; listings 0"
+    },
+    {
+     "what": "giarratano: the guard's split is the checker's",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano: no picture of the validation part is a picture of the training part (pixel for pixel)",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano: no unit (scan, subject) is shared by the two parts",
+     "holds": true,
+     "note": "7 and 4 units"
+    },
+    {
+     "what": "giarratano k = 1 draw 0: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano k = 1 draw 1: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano k = 1 draw 2: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano k = 20 draw 0: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano k = 20 draw 1: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano k = 20 draw 2: the checker's draw = the harness's = splits.json = first addendum = second addendum",
+     "holds": true,
+     "note": ""
+    },
+    {
+     "what": "giarratano: the scored images of the second addendum are the validation part",
+     "holds": true,
+     "note": ""
+    }
+   ]
+  },
+  "E the watch itself": {
+   "checks": 7,
+   "hold": 7,
+   "rows": [
+    {
+     "what": "open() of a name that does not exist in the ROSE-1 SVC test folder",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: 235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/99.tif (test)"
+    },
+    {
+     "what": "PIL Image.open of a name that does not exist among the Giarratano images (number 999)",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: 383170b/scratchpad/octa/data/giarratano_edinburgh/unpacked/original_images/999.tif (other)"
+    },
+    {
+     "what": "PIL Image.open of a name that does not exist in the ROSE-1 DVC test folder",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: 0235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/99.tif (test)"
+    },
+    {
+     "what": "os.listdir of a folder that does not exist below the Giarratano set",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: e-5814-8dfb-a0235383170b/scratchpad/octa/data/giarratano_edinburgh/unpacked/no_such_folder"
+    },
+    {
+     "what": "os.scandir of a folder that does not exist below the restricted folder",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/no_such_folder"
+    },
+    {
+     "what": "Path.iterdir of a folder that does not exist below ROSE-1",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: -8dfb-a0235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/no_such_folder"
+    },
+    {
+     "what": "glob of a pattern below the OCTA-500 folder that matches nothing",
+     "expected": "stopped by the checker's watch before the operating system is asked",
+     "holds": true,
+     "note": "WatchRefusal: 5383170b/scratchpad/octa/research/repos/octa-frnet/dataset/OCTA500_3M/no_such_folder/*.bmp"
+    }
+   ]
+  }
+ },
+ "A_counts": {
+  "must_refuse": 152,
+  "must_allow": 43
+ },
+ "watch_after_A": {
+  "opened_events": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "other": 0
+  },
+  "distinct_files": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "other": 0
+  },
+  "listings_below_the_real_sets": [],
+  "refused_by_the_watch": []
+ },
+ "watch_after_B": {
+  "opened_events": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "other": 0
+  },
+  "distinct_files": {
+   "train": 0,
+   "val": 0,
+   "test": 0,
+   "other": 0
+  },
+  "listings_below_the_real_sets": [],
+  "refused_by_the_watch": []
+ },
+ "watch_at_the_end": {
+  "opened_events": {
+   "train": 117,
+   "val": 33,
+   "test": 0,
+   "other": 0
+  },
+  "distinct_files": {
+   "train": 117,
+   "val": 33,
+   "test": 0,
+   "other": 0
+  },
+  "listings_below_the_real_sets": [],
+  "refused_by_the_watch": []
+ },
+ "watch_after_its_own_controls": {
+  "opened_events": {
+   "train": 117,
+   "val": 33,
+   "test": 2,
+   "other": 1
+  },
+  "distinct_files": {
+   "train": 117,
+   "val": 33,
+   "test": 2,
+   "other": 1
+  },
+  "listings_below_the_real_sets": [
+   "os.listdir /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/data/giarratano_edinburgh/unpacked/no_such_folder",
+   "os.scandir /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/no_such_folder",
+   "os.listdir /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/no_such_folder",
+   "glob.glob /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/repos/octa-frnet/dataset/OCTA500_3M/no_such_folder/*.bmp"
+  ],
+  "refused_by_the_watch": [
+   "open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/test/img/99.tif",
+   "open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/data/giarratano_edinburgh/unpacked/original_images/999.tif",
+   "open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/DVC/test/gt/99.tif",
+   "os.listdir /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/data/giarratano_edinburgh/unpacked/no_such_folder",
+   "os.scandir /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/no_such_folder",
+   "os.listdir /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/restricted/rose/unpacked/ROSE/ROSE-1/SVC/no_such_folder",
+   "glob.glob /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/research/repos/octa-frnet/dataset/OCTA500_3M/no_such_folder/*.bmp"
+  ]
+ },
+ "guards_sha256": "b35c036aaeb1206f73e45a917bd506f3bcd95fd7710e908c75aaf9af94c8334a"
+}

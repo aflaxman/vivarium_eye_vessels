@@ -1,0 +1,5 @@
+SAME BYTES: nodes, segments, layers, description (but its clock and memory), PYTHONHASHSEED 1 and 4242
+831ec76ff57bc0696793740bdc3ab2fc  nodes.parquet
+ab846baae7453df2a5b7c2dc2c02539b  segments.parquet
+ac7ceef76f9abed2df47aaf5e376cd22  layers.npz
+66a88e552b8787f15b909503608c0110  description without its clock and memory

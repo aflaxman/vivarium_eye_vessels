@@ -1,0 +1,12 @@
+05:14:50 after-queue started
+05:15:35 pinned engine against U (6501 6508 6516 6524): exit 0 (work/logs/pin.log)
+05:18:48 U built twice (6503 6512 6524): differing comparisons: 0 (work/built_twice.json)
+05:18:49 meta.json of the sets: exit 0 (work/logs/finish.log)
+05:18:55 the grader stage's check of the sets of U: sets with a fault: 0
+05:19:00 the grader stage's check of the sets of S: sets with a fault: 0
+05:19:06 the grader stage's check of the sets of Bs: sets with a fault: 0
+05:19:07 the harness's check (its own functions, no PyTorch): sets that fail: 0
+05:19:08 the roots differ in the trees and in nothing else: checks that do not hold: 0
+05:19:22 sheets: exit 0
+05:19:22 after-queue ended
+05:42:14 the whole U set built twice: differing comparisons: 0 (work/built_twice.json)

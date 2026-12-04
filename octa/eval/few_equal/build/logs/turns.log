@@ -1,0 +1,13 @@
+2026-12-04 08:03:00 turns started (pid 19880)
+2026-12-04 08:07:21 turns started (pid 23169)
+2026-12-04 08:08:23 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 08:09:26 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 08:10:28 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 08:11:28 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 08:12:31 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 08:13:34 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 08:14:35 another queue is there (['21082: 83170b/scratchpad/octa/macula/transfer_by_trees/build/code/tt_queue.py']) but started no job within 30 s of the end of mine; going on
+2026-12-04 09:36:09 another queue is there (['22204: octa/macula/transfer_by_trees/build/code/tt_queue.py --no-group-weight']) but started no job within 30 s of the end of mine; going on
+2026-12-04 10:24:38 another queue is there (['32641: atchpad/octa/eval/venv/bin/python -I -B code/v_queue.py work/jobs.json']) but started no job within 30 s of the end of mine; going on
+2026-12-04 11:14:54 another queue is there (['8981: ad/octa/eval/venv/bin/python -I -B code/v_queue.py work/jobs_null.json']) but started no job within 30 s of the end of mine; going on
+2026-12-04 14:25:51 the queue ended for good after 144 calls (133 of one job, taking turns): exit 0; queue ended (THE BUDGET: 180.2 min of jobs so far, the block 'd1s giarratano: k=1, scratch at 0.0003' is planned at 1.4 min, the budget is 180 min; this block and those after it ar

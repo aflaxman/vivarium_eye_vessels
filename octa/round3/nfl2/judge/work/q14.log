@@ -1,0 +1,55 @@
+08:13:49 mended_6001: eye 6001, 163682 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+08:13:49 pictures of angiovue_3mm: forms VL, seeds (1,)
+08:14:29    angiovue_3mm VL seed 1: acquired in 10 s, measured in 2 s
+08:14:30 network: 1 s
+08:14:30 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6001.md (41 s, peak 1153 MB)
+08:14:30 exit 0 mended_6001 load 4.36
+08:14:31 mended_6001_s2: eye 6001, 163682 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+08:14:31 pictures of angiovue_3mm: forms VL, seeds (2,)
+08:15:22    angiovue_3mm VL seed 2: acquired in 12 s, measured in 3 s
+08:15:24 network: 1 s
+08:15:24 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6001_s2.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6001_s2.md (53 s, peak 1152 MB)
+08:15:24 exit 0 mended_6001_s2 load 4.61
+08:15:25 mended_6002: eye 6002, 150493 pieces (9863 drawn), field 3 mm about (0.0, 0.0)
+08:15:25 pictures of angiovue_3mm: forms VL, seeds (1,)
+08:16:22    angiovue_3mm VL seed 1: acquired in 14 s, measured in 3 s
+08:16:23 network: 2 s
+08:16:23 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6002.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6002.md (58 s, peak 1156 MB)
+08:16:24 exit 0 mended_6002 load 5.22
+08:16:25 mended_6002_s2: eye 6002, 150493 pieces (9863 drawn), field 3 mm about (0.0, 0.0)
+08:16:25 pictures of angiovue_3mm: forms VL, seeds (2,)
+08:17:10    angiovue_3mm VL seed 2: acquired in 10 s, measured in 2 s
+08:17:10 network: 1 s
+08:17:10 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6002_s2.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6002_s2.md (46 s, peak 1157 MB)
+08:17:11 exit 0 mended_6002_s2 load 4.94
+08:17:11 mended_6003: eye 6003, 146460 pieces (10256 drawn), field 3 mm about (0.0, 0.0)
+08:17:11 pictures of angiovue_3mm: forms VL, seeds (1,)
+08:17:44    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+08:17:46 network: 1 s
+08:17:46 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6003.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6003.md (34 s, peak 1096 MB)
+08:17:46 exit 0 mended_6003 load 4.64
+08:17:47 mended_6003_s2: eye 6003, 146460 pieces (10256 drawn), field 3 mm about (0.0, 0.0)
+08:17:47 pictures of angiovue_3mm: forms VL, seeds (2,)
+08:18:22    angiovue_3mm VL seed 2: acquired in 9 s, measured in 2 s
+08:18:23 network: 1 s
+08:18:23 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6003_s2.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6003_s2.md (36 s, peak 1095 MB)
+08:18:23 exit 0 mended_6003_s2 load 4.00
+08:18:24 mended_6004: eye 6004, 137783 pieces (10223 drawn), field 3 mm about (0.0, 0.0)
+08:18:24 pictures of angiovue_3mm: forms VL, seeds (1,)
+08:19:02    angiovue_3mm VL seed 1: acquired in 10 s, measured in 2 s
+08:19:03 network: 1 s
+08:19:03 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6004.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6004.md (40 s, peak 1081 MB)
+08:19:04 exit 0 mended_6004 load 4.65
+08:19:04 mended_6004_s2: eye 6004, 137783 pieces (10223 drawn), field 3 mm about (0.0, 0.0)
+08:19:04 pictures of angiovue_3mm: forms VL, seeds (2,)
+08:19:39    angiovue_3mm VL seed 2: acquired in 9 s, measured in 2 s
+08:19:40 network: 1 s
+08:19:40 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6004_s2.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/mended_6004_s2.md (35 s, peak 1080 MB)
+08:19:40 exit 0 mended_6004_s2 load 4.20
+08:19:40 first_6001: eye 6001, 164860 pieces (10966 drawn), field 3 mm about (0.0, 0.0)
+08:19:40 pictures of angiovue_3mm: forms VL, seeds (1,)
+08:20:18    angiovue_3mm VL seed 1: acquired in 8 s, measured in 2 s
+08:20:20 network: 1 s
+08:20:20 written: /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/first_6001.json and /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl2/judge/work/harness/first_6001.md (39 s, peak 1159 MB)
+08:20:20 exit 0 first_6001 load 3.81
+08:20:20 Q14 done

@@ -1,0 +1,120 @@
+{
+ "probe": "tips_6001",
+ "what": "bare tips on the head take the nearest free point of the bed",
+ "added": {
+  "bare_tips_on_the_head_after_the_rule": 26,
+  "given_a_tie_by_the_probe": 21,
+  "left_bare_after_the_probe": 5
+ },
+ "seconds": 17.4,
+ "nfl": {
+  "rule": "specification 3.6 (version 2), as built in round 3, third stage: design.md",
+  "starting_places": {
+   "candidates_in_the_padded_box": 13661,
+   "stay_after_the_clash_rule": 5818,
+   "of_these_within_reach_of_the_built_box": 4106,
+   "padded_by_mm": 2.1
+  },
+  "capillaries": {
+   "traced": 4106,
+   "end_where_the_sheet_is_not_present": 339,
+   "with_a_piece_at_a_drawn_wall": 1800,
+   "with_a_piece_nearer_than_the_least_gap_to_a_capillary_of_higher_priority": 1059,
+   "parts": 4499,
+   "without_any_length": 304,
+   "at_a_wall": "interrupt"
+  },
+  "length_in_what_is_saved_step_by_step": {
+   "asked_by_rule_2_2_mm": 853.69,
+   "capillaries_as_traced_where_the_sheet_is_mm": 967.8,
+   "capillaries_clear_of_drawn_walls_mm": 825.17,
+   "capillaries_clear_of_a_capillary_of_higher_priority_too_mm": 749.76,
+   "capillaries_where_the_superficial_bed_is_within_the_reach_of_a_link_mm": 740.86,
+   "capillaries_without_parts_under_the_least_length_mm": 738.42,
+   "capillaries_after_the_removal_mm": 651.8,
+   "joins_after_the_removal_mm": 144.3,
+   "bed_made_over_asked": 0.933
+  },
+  "joins": {
+   "places": 9574,
+   "no_neighbour_in_reach": 760,
+   "landing_taken_by_a_join_or_link": 67,
+   "through_a_drawn_lumen": 82,
+   "through_a_capillary_of_the_bed": 285,
+   "one_of_two_within_40um": 1457,
+   "same_landing": 172,
+   "joins": 6751
+  },
+  "links": {
+   "points": 12587,
+   "of_these_ends": 8998,
+   "no_edge_in_reach": 469,
+   "every_edge_in_reach_behind_a_lumen": 1336,
+   "landing_taken_by_another_link": 1571,
+   "lumen_through_another_link": 559,
+   "links": 8652
+  },
+  "nerve_head": {
+   "cells": 37,
+   "cells_where_the_bed_is": 26,
+   "places_without_a_capillary_in_reach": 0,
+   "bare_tips_arterial": 19,
+   "tips_left_bare_arterial": 15,
+   "bare_tips_venous": 14,
+   "tips_left_bare_venous": 11,
+   "places": 26,
+   "feeding": 12,
+   "places_tied": 20,
+   "places_dropped_for_want_of_a_drawn_vessel_in_reach": 6,
+   "of_these_every_vessel_in_reach_behind_another_drawn_lumen": 6,
+   "ties": 27
+  },
+  "removal": {
+   "reach_mm": 0.5,
+   "vessels_taken_out": 3117,
+   "widest_branch_taken_out_mm": 0.47425463944328394,
+   "taken_out_mm": 172.95350881857107,
+   "blind_ends_beyond_the_bound_taken_out_mm": 0.5500000000000009,
+   "left_standing_on_no_way_in_the_built_box": {
+    "pieces": 0,
+    "mm": 0.0
+   },
+   "length_of_the_bed_before_mm": 1517.0383471847995,
+   "length_of_the_bed_before_in_what_is_saved_mm": 888.0616034217151,
+   "taken_out_of_the_bed_in_what_is_saved_mm": 91.96658458497218,
+   "share_of_the_bed_taken_out_in_what_is_saved": 0.10355878942476908,
+   "joins_taken_out": 206,
+   "links_taken_out": 140,
+   "ties_taken_out": 10,
+   "on_the_nerve_head": {
+    "length_of_the_bed_before_mm": 55.03397896367423,
+    "taken_out_mm": 19.43881657174203,
+    "share_taken_out": 0.3532148126991296,
+    "left_standing_on_no_way_mm": 0.0
+   },
+   "left_standing_on_no_way_in_what_is_saved": {
+    "pieces": 0,
+    "mm": 0.0,
+    "where": []
+   }
+  },
+  "made": {
+   "nodes": 181939,
+   "pieces": 192971,
+   "vessels_between_junctions": 24543,
+   "length_in_what_is_saved_mm": {
+    "capillaries": 651.8,
+    "joins": 144.29501883674286,
+    "links": 128.75030660348196,
+    "ties": 3.5006282090909853
+   },
+   "by_sheet_in_what_is_saved_mm": {
+    "0": 453.71141940413565,
+    "1": 259.43793602236025,
+    "2": 82.94566341024695
+   }
+  },
+  "seconds": 5.44,
+  "processor_seconds": 5.27
+ }
+}

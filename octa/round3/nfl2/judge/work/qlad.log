@@ -1,0 +1,81 @@
+6001_fovea3 | field: axis10 0.474 perp10 0.033 | neighbour: has 0.852 angle median 6.28 <5deg 0.422 | across um median 38.8 sd/mean 0.366 | turn/50um median 11.42 p90 29.19 | rungs share 0.135 angle 70.69362760779251 | DENSE ( 0.68 ): angle median 5.92 <5deg 0.442 across sd/mean 0.353 median 36.4
+06:31:50 exit 0 mended_6001.json load 3.08
+eye6001_3mm_fovea | field: axis10 0.834 perp10 0.12 | neighbour: has 0.844 angle median 0.35 <5deg 0.974 | across um median 41.1 sd/mean 0.357 | turn/50um median 0.37 p90 0.76 | rungs share 0.154 angle 85.41169507784598 | DENSE ( 0.72 ): angle median 0.35 <5deg 0.976 across sd/mean 0.342 median 38.7
+06:31:56 exit 0 first_6001.json load 2.99
+eye6001_3mm_fovea | field: axis10 0.283 perp10 0.025 | neighbour: has 0.846 angle median 10.83 <5deg 0.268 | across um median 28.9 sd/mean 0.529 | turn/50um median 9.42 p90 32.36 | rungs share 0.113 angle 55.64581209543771 | DENSE ( 0.8 ): angle median 10.56 <5deg 0.273 across sd/mean 0.521 median 28.2
+06:32:01 exit 0 r1_6001.json load 2.91
+first_6001_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 317 pcs {'nerve fibre bed': 0.11, 'superficial': 2.9698, 'between beds': 0.2238} | 3.4 s
+06:32:16 exit 0 first_6001_fovea3.json load 2.71
+r1_6001_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 131 pcs 1.5101 mm | no drawn node inside the way: field 465 pcs {'superficial': 4.9375} | 3.4 s
+06:32:22 exit 0 r1_6001_fovea3.json load 2.65
+6002_fovea3 | field: axis10 0.447 perp10 0.036 | neighbour: has 0.81 angle median 6.85 <5deg 0.377 | across um median 40.5 sd/mean 0.353 | turn/50um median 11.66 p90 29.17 | rungs share 0.131 angle 67.80768657140489 | DENSE ( 0.64 ): angle median 6.26 <5deg 0.408 across sd/mean 0.335 median 37.6
+06:32:25 exit 0 mended_6002.json load 2.76
+eye6002_3mm_fovea | field: axis10 0.83 perp10 0.126 | neighbour: has 0.814 angle median 0.29 <5deg 0.969 | across um median 41.9 sd/mean 0.349 | turn/50um median 0.31 p90 0.8 | rungs share 0.158 angle 85.84727961046497 | DENSE ( 0.68 ): angle median 0.28 <5deg 0.968 across sd/mean 0.339 median 40.0
+06:32:31 exit 0 first_6002.json load 2.70
+eye6002_3mm_fovea | field: axis10 0.311 perp10 0.021 | neighbour: has 0.832 angle median 11.06 <5deg 0.251 | across um median 34.9 sd/mean 0.487 | turn/50um median 9.02 p90 29.16 | rungs share 0.116 angle 56.633715790221075 | DENSE ( 0.75 ): angle median 10.74 <5deg 0.263 across sd/mean 0.493 median 33.4
+06:32:35 exit 0 r1_6002.json load 2.70
+first_6002_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 38 pcs 0.3838 mm {'deep': 0.3838} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 310 pcs {'nerve fibre bed': 0.4393, 'superficial': 2.6527, 'between beds': 0.1383} | 3.4 s
+06:32:41 exit 0 first_6002_fovea3.json load 2.59
+r1_6002_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 38 pcs 0.3838 mm {'deep': 0.3838} | strict field 117 pcs 1.4476 mm | no drawn node inside the way: field 293 pcs {'superficial': 3.091} | 3.0 s
+06:32:46 exit 0 r1_6002_fovea3.json load 2.54
+6003_fovea3 | field: axis10 0.465 perp10 0.027 | neighbour: has 0.753 angle median 5.62 <5deg 0.46 | across um median 43.4 sd/mean 0.363 | turn/50um median 12.0 p90 33.05 | rungs share 0.128 angle 66.82869054340762 | DENSE ( 0.58 ): angle median 5.25 <5deg 0.486 across sd/mean 0.362 median 40.8
+06:32:49 exit 0 mended_6003.json load 2.54
+eye6003_3mm_fovea | field: axis10 0.848 perp10 0.103 | neighbour: has 0.731 angle median 0.39 <5deg 0.977 | across um median 45.7 sd/mean 0.343 | turn/50um median 0.36 p90 0.75 | rungs share 0.142 angle 85.06108467695194 | DENSE ( 0.59 ): angle median 0.4 <5deg 0.978 across sd/mean 0.338 median 44.1
+06:32:54 exit 0 first_6003.json load 2.50
+eye6003_3mm_fovea | field: axis10 0.322 perp10 0.019 | neighbour: has 0.786 angle median 10.89 <5deg 0.272 | across um median 37.0 sd/mean 0.493 | turn/50um median 8.5 p90 26.79 | rungs share 0.107 angle 54.71836695252969 | DENSE ( 0.63 ): angle median 10.17 <5deg 0.286 across sd/mean 0.491 median 33.6
+06:33:14 exit 0 r1_6003.json load 2.43
+first_6003_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 2 pcs 0.0159 mm {'deep': 0.0159} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 665 pcs {'nerve fibre bed': 0.48, 'superficial': 5.7132, 'between beds': 0.7735} | 2.4 s
+06:33:19 exit 0 first_6003_fovea3.json load 2.40
+r1_6003_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 2 pcs 0.0159 mm {'deep': 0.0159} | strict field 85 pcs 0.9941 mm | no drawn node inside the way: field 489 pcs {'superficial': 5.2818} | 2.2 s
+06:33:30 exit 0 r1_6003_fovea3.json load 2.18
+6004_fovea3 | field: axis10 0.475 perp10 0.021 | neighbour: has 0.645 angle median 5.58 <5deg 0.455 | across um median 39.0 sd/mean 0.368 | turn/50um median 12.56 p90 28.15 | rungs share 0.105 angle 66.07866780142213 | DENSE ( 0.5 ): angle median 5.47 <5deg 0.459 across sd/mean 0.343 median 38.5
+06:33:33 exit 0 mended_6004.json load 2.09
+eye6004_3mm_fovea | field: axis10 0.864 perp10 0.106 | neighbour: has 0.638 angle median 0.27 <5deg 0.962 | across um median 41.9 sd/mean 0.323 | turn/50um median 0.38 p90 0.71 | rungs share 0.124 angle 85.9264698136677 | DENSE ( 0.5 ): angle median 0.27 <5deg 0.969 across sd/mean 0.289 median 41.5
+06:33:45 exit 0 first_6004.json load 2.00
+eye6004_3mm_fovea | field: axis10 0.35 perp10 0.024 | neighbour: has 0.814 angle median 11.07 <5deg 0.269 | across um median 34.7 sd/mean 0.508 | turn/50um median 8.76 p90 28.84 | rungs share 0.094 angle 54.30407809202823 | DENSE ( 0.65 ): angle median 10.48 <5deg 0.288 across sd/mean 0.519 median 33.0
+06:34:09 exit 0 r1_6004.json load 2.12
+first_6004_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 14 pcs 0.1483 mm {'deep': 0.1483} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 503 pcs {'nerve fibre bed': 0.06, 'superficial': 5.2716, 'between beds': 0.1308} | 2.4 s
+06:34:23 exit 0 first_6004_fovea3.json load 2.18
+r1_6004_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 14 pcs 0.1483 mm {'deep': 0.1483} | strict field 129 pcs 1.4619 mm | no drawn node inside the way: field 455 pcs {'superficial': 4.9693} | 2.3 s
+06:34:27 exit 0 r1_6004_fovea3.json load 2.24
+6005_fovea3 | field: axis10 0.511 perp10 0.034 | neighbour: has 0.784 angle median 6.37 <5deg 0.424 | across um median 39.5 sd/mean 0.359 | turn/50um median 9.27 p90 23.46 | rungs share 0.125 angle 72.04074686112759 | DENSE ( 0.57 ): angle median 5.88 <5deg 0.45 across sd/mean 0.349 median 36.6
+06:34:30 exit 0 mended_6005.json load 2.30
+eye6005_3mm_fovea | field: axis10 0.843 perp10 0.114 | neighbour: has 0.785 angle median 0.33 <5deg 0.984 | across um median 39.6 sd/mean 0.353 | turn/50um median 0.41 p90 1.07 | rungs share 0.149 angle 85.68215002525761 | DENSE ( 0.59 ): angle median 0.33 <5deg 0.985 across sd/mean 0.329 median 37.8
+06:34:35 exit 0 first_6005.json load 2.30
+eye6005_3mm_fovea | field: axis10 0.298 perp10 0.022 | neighbour: has 0.814 angle median 11.32 <5deg 0.26 | across um median 32.4 sd/mean 0.477 | turn/50um median 9.34 p90 30.37 | rungs share 0.113 angle 57.03357072775331 | DENSE ( 0.78 ): angle median 10.8 <5deg 0.271 across sd/mean 0.474 median 31.9
+06:34:39 exit 0 r1_6005.json load 2.36
+first_6005_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 280 pcs {'superficial': 3.021} | 2.5 s
+06:34:45 exit 0 first_6005_fovea3.json load 2.46
+r1_6005_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 96 pcs 1.155 mm | no drawn node inside the way: field 364 pcs {'superficial': 3.9238} | 2.5 s
+06:34:59 exit 0 r1_6005_fovea3.json load 2.54
+6006_fovea3 | field: axis10 0.525 perp10 0.023 | neighbour: has 0.796 angle median 4.49 <5deg 0.535 | across um median 44.3 sd/mean 0.357 | turn/50um median 8.73 p90 22.26 | rungs share 0.126 angle 68.1977033306492 | DENSE ( 0.6 ): angle median 4.1 <5deg 0.566 across sd/mean 0.349 median 40.2
+06:35:01 exit 0 mended_6006.json load 2.90
+eye6006_3mm_fovea | field: axis10 0.839 perp10 0.116 | neighbour: has 0.794 angle median 0.38 <5deg 0.973 | across um median 43.0 sd/mean 0.355 | turn/50um median 0.42 p90 0.86 | rungs share 0.151 angle 86.19306132651994 | DENSE ( 0.63 ): angle median 0.38 <5deg 0.97 across sd/mean 0.341 median 40.9
+06:35:04 exit 0 first_6006.json load 2.90
+eye6006_3mm_fovea | field: axis10 0.298 perp10 0.022 | neighbour: has 0.795 angle median 11.26 <5deg 0.25 | across um median 35.8 sd/mean 0.489 | turn/50um median 8.4 p90 29.59 | rungs share 0.098 angle 56.6988369603851 | DENSE ( 0.65 ): angle median 10.26 <5deg 0.268 across sd/mean 0.479 median 33.5
+06:35:09 exit 0 r1_6006.json load 2.83
+first_6006_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 390 pcs {'nerve fibre bed': 0.2458, 'superficial': 3.5658, 'between beds': 0.2498} | 2.6 s
+06:35:14 exit 0 first_6006_fovea3.json load 2.76
+r1_6006_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 97 pcs 1.1308 mm | no drawn node inside the way: field 393 pcs {'superficial': 4.165} | 2.3 s
+06:35:18 exit 0 r1_6006_fovea3.json load 2.70
+6007_fovea3 | field: axis10 0.503 perp10 0.031 | neighbour: has 0.741 angle median 5.51 <5deg 0.468 | across um median 42.5 sd/mean 0.351 | turn/50um median 9.35 p90 23.5 | rungs share 0.126 angle 70.08257525068821 | DENSE ( 0.59 ): angle median 5.36 <5deg 0.472 across sd/mean 0.348 median 40.4
+06:35:21 exit 0 mended_6007.json load 2.64
+eye6007_3mm_fovea | field: axis10 0.853 perp10 0.103 | neighbour: has 0.752 angle median 0.31 <5deg 0.971 | across um median 43.9 sd/mean 0.346 | turn/50um median 0.39 p90 0.86 | rungs share 0.136 angle 86.21982018620591 | DENSE ( 0.6 ): angle median 0.3 <5deg 0.969 across sd/mean 0.35 median 39.8
+06:35:24 exit 0 first_6007.json load 2.64
+eye6007_3mm_fovea | field: axis10 0.261 perp10 0.027 | neighbour: has 0.779 angle median 10.97 <5deg 0.252 | across um median 40.7 sd/mean 0.465 | turn/50um median 8.94 p90 28.82 | rungs share 0.122 angle 57.26171229141033 | DENSE ( 0.61 ): angle median 10.43 <5deg 0.261 across sd/mean 0.47 median 39.1
+06:35:29 exit 0 r1_6007.json load 2.59
+first_6007_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 36 pcs 0.394 mm {'deep': 0.394} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 252 pcs {'nerve fibre bed': 0.2, 'superficial': 2.2558, 'between beds': 0.17} | 2.3 s
+06:35:32 exit 0 first_6007_fovea3.json load 2.54
+r1_6007_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 38 pcs 0.4063 mm {'superficial': 0.0123, 'deep': 0.394} | strict field 106 pcs 1.2871 mm | no drawn node inside the way: field 169 pcs {'superficial': 1.8031} | 2.1 s
+06:35:35 exit 0 r1_6007_fovea3.json load 2.54
+6008_fovea3 | field: axis10 0.52 perp10 0.03 | neighbour: has 0.667 angle median 5.78 <5deg 0.449 | across um median 44.6 sd/mean 0.333 | turn/50um median 8.71 p90 22.82 | rungs share 0.121 angle 68.45033206141646 | DENSE ( 0.42 ): angle median 4.97 <5deg 0.504 across sd/mean 0.318 median 40.3
+06:35:36 exit 0 mended_6008.json load 2.50
+eye6008_3mm_fovea | field: axis10 0.851 perp10 0.103 | neighbour: has 0.685 angle median 0.4 <5deg 0.978 | across um median 46.6 sd/mean 0.301 | turn/50um median 0.39 p90 0.76 | rungs share 0.141 angle 85.85879036247229 | DENSE ( 0.43 ): angle median 0.4 <5deg 0.969 across sd/mean 0.291 median 43.0
+06:35:37 exit 0 first_6008.json load 2.50
+eye6008_3mm_fovea | field: axis10 0.309 perp10 0.034 | neighbour: has 0.632 angle median 12.74 <5deg 0.219 | across um median 39.0 sd/mean 0.47 | turn/50um median 9.86 p90 35.52 | rungs share 0.134 angle 52.273054706301906 | DENSE ( 0.39 ): angle median 12.76 <5deg 0.226 across sd/mean 0.474 median 38.4
+06:35:38 exit 0 r1_6008.json load 2.50
+first_6008_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 0 pcs 0.0 mm | no drawn node inside the way: field 350 pcs {'superficial': 3.7007} | 2.4 s
+06:35:42 exit 0 first_6008_fovea3.json load 2.46
+r1_6008_fovea3 | mine | field proper: blind ends 0 | bare tips 0 | islands certain 0 (in field 0 ) | on no way certain: field 0 pcs 0.0 mm {} | saved-rim 0 pcs 0.0 mm {} | strict field 106 pcs 1.2594 mm | no drawn node inside the way: field 513 pcs {'superficial': 5.4281} | 2.2 s
+06:35:45 exit 0 r1_6008_fovea3.json load 2.46
+06:35:45 qlad done

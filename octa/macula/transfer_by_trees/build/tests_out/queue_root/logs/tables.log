@@ -1,0 +1,42 @@
+
+==== started 2026-12-04 09:43:02 UTC, load average 3.63 ====
+2026-12-04 09:43:02 tables written: 5 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8000, S 0.8200, Bs 0.8200; reads: not yet
+  Giarratano, every visible vessel: U 0.8000, S 0.7800, Bs -; reads: not yet
+==== ended 2026-12-04 09:43:03 UTC, exit 0 ====
+
+==== started 2026-12-04 09:43:04 UTC, load average 3.50 ====
+2026-12-04 09:43:04 tables written: 6 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8000, S 0.8200, Bs 0.8200; reads: not yet
+  Giarratano, every visible vessel: U 0.8000, S 0.7800, Bs 0.8040; reads: not yet
+==== ended 2026-12-04 09:43:05 UTC, exit 0 ====
+
+==== started 2026-12-04 09:43:11 UTC, load average 3.38 ====
+2026-12-04 09:43:11 tables written: 11 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8050, S 0.8200, Bs 0.8300; reads: not yet
+  Giarratano, every visible vessel: U 0.8050, S 0.7825, Bs 0.8095; reads: not yet
+==== ended 2026-12-04 09:43:12 UTC, exit 0 ====
+
+==== started 2026-12-04 09:43:18 UTC, load average 3.27 ====
+2026-12-04 09:43:18 tables written: 17 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8000, S 0.8175, Bs 0.8250; reads: not yet
+  Giarratano, every visible vessel: U 0.8000, S 0.7750, Bs 0.8050; reads: S worse
+==== ended 2026-12-04 09:43:19 UTC, exit 0 ====
+
+==== started 2026-12-04 09:43:19 UTC, load average 3.17 ====
+2026-12-04 09:43:19 tables written: 17 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8000, S 0.8175, Bs 0.8250; reads: not yet
+  Giarratano, every visible vessel: U 0.8000, S 0.7750, Bs 0.8050; reads: S worse
+==== ended 2026-12-04 09:43:20 UTC, exit 0 ====
+
+==== started 2026-12-04 09:43:21 UTC, load average 3.17 ====
+2026-12-04 09:43:21 tables written: 18 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8000, S 0.8250, Bs 0.8250; reads: S better
+  Giarratano, every visible vessel: U 0.8000, S 0.7750, Bs 0.8050; reads: S worse
+==== ended 2026-12-04 09:43:22 UTC, exit 0 ====
+
+==== started 2026-12-04 09:43:22 UTC, load average 3.17 ====
+2026-12-04 09:43:22 tables written: 18 of 18 trainings, 0 reference readings -> /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/macula/transfer_by_trees/build/tests_out/queue_root/tables.md
+  OCTA-500 3 mm, large vessels: U 0.8000, S 0.8250, Bs 0.8250; reads: S better
+  Giarratano, every visible vessel: U 0.8000, S 0.7750, Bs 0.8050; reads: S worse
+==== ended 2026-12-04 09:43:23 UTC, exit 0 ====

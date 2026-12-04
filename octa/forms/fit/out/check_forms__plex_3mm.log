@@ -1,0 +1,14 @@
+spec LN-D17 {'cv': 0.3, 'lnb': -0.598, 'smooth': 0.0}
+vl W-I1 {'cv': 0.3, 'lnb': -0.821, 'smooth': 0.0, 'depth': 0.0, 'lmax': 8.0, 'pairs': 1.0}
+fit:W-D17 W-D17 {'cv': 0.23, 'depth': 7.19, 'smooth': 0.061, 'lmax': 4.0, 'pairs': 3.0, 'lnb': -1.609}
+fit:W-I1 W-I1 {'cv': 0.219, 'depth': 8.248, 'smooth': 0.062, 'lmax': 4.0, 'pairs': 3.0, 'lnb': -1.609}
+fit:W-light W-light {'cv': 0.216, 'smooth': 0.0, 'wcap': 0.363, 'twide': 0.6, 'pairs': 3.0, 'lnb': -1.609}
+fit:LN-D17 LN-D17 {'cv': 0.209, 'smooth': 0.059, 'lnb': -1.609}
+fit8:W-D17 W-D17 {'lmax': 8.0, 'cv': 0.151, 'depth': 13.377, 'smooth': 0.0, 'pairs': 3.0, 'lnb': -1.609}
+fit8:W-I1 W-I1 {'lmax': 8.0, 'cv': 0.163, 'depth': 11.15, 'smooth': 0.0, 'pairs': 3.0, 'lnb': -1.609}
+fit8:W-light W-light {'twide': 1.0, 'cv': 0.227, 'smooth': 0.0, 'wcap': 0.184, 'pairs': 3.0, 'lnb': -1.609}
+fit8:LN-D17 LN-D17 {'cv': 0.209, 'smooth': 0.059, 'lnb': -1.609}
+ne:W-D17 W-D17 {'lmax': 8.0, 'smooth': 0.0, 'cv': 0.15, 'depth': 13.181, 'pairs': 3.0, 'lnb': -1.609}
+ne:W-I1 W-I1 {'lmax': 8.0, 'smooth': 0.0, 'cv': 0.162, 'depth': 11.057, 'pairs': 3.0, 'lnb': -1.609}
+ne:W-light W-light {'twide': 1.0, 'smooth': 0.0, 'cv': 0.228, 'wcap': 0.182, 'pairs': 3.0, 'lnb': -1.609}
+ne:LN-D17 LN-D17 {'smooth': 0.0, 'cv': 0.208, 'lnb': -1.458}

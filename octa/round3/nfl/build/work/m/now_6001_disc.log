@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/build/judge/code/measure_net.py", line 360, in <module>
+    main()
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/build/judge/code/measure_net.py", line 351, in main
+    result[part] = nl.rounded(function(net), 5)
+                              ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/build/judge/code/measure_net.py", line 313, in part_wiring
+    "lumens_side_by_side": r2wiring.lumens_side_by_side(net, st),
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/build/judge/code/r2wiring.py", line 342, in lumens_side_by_side
+    v = d_idx[np.concatenate([np.asarray(h, int) for h in hits])] if len(u) else np.zeros(0, int)
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 105. MiB for an array with shape (13746149,) and data type int64

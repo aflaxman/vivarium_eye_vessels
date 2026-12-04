@@ -1,0 +1,106 @@
+| eye | SUPERFICIAL BED, 6 mm field: largest gap before / with the order alone / after (um across) | place after (mm) | what emptied it | loop about it before -> after (mm2) | largest gap about a place that the bound emptied (um; place) | taken in the field proper by the order / by the bound (mm of the bed, in the plane) | ALL BEDS, 6 mm: largest gap before -> after (um) | what emptied it | largest gap about an emptied place, all beds (um) |
+|---|---|---|---|---|---|---|---|---|---|
+| 6001 | 171 / 231 / 231 | (1.57, 2.41) | the order | 0.002 -> 0.135 | none | 11.9 / 0.0 | 82 -> 89 | the order | 89 |
+| 6002 | 189 / 218 / 218 | (1.77, -2.64) | the order | 0.052 -> 0.124 | none | 15.4 / 0.0 | 86 -> 86 | the pattern's own | 72 |
+| 6003 | 171 / 232 / 232 | (1.34, -2.18) | the order | 0.031 -> 0.098 | none | 8.4 / 0.0 | 112 -> 112 | the pattern's own | 82 |
+| 6004 | 200 / 242 / 242 | (1.32, -2.85) | the order | 0.009 -> 0.187 | none | 8.8 / 0.0 | 122 -> 122 | the pattern's own | 98 |
+| 6005 | 165 / 225 / 225 | (0.61, 1.18) | the order | 0.013 -> 0.093 | none | 8.1 / 0.0 | 94 -> 94 | the pattern's own | 64 |
+| 6006 | 208 / 217 / 217 | (2.13, -0.31) | the order | 0.004 -> 0.152 | none | 10.7 / 0.0 | 97 -> 97 | the pattern's own | 91 |
+| 6007 | 261 / 261 / 261 | (-1.90, 2.65) | the pattern's own | 0.095 -> 0.095 | none | 11.7 / 0.0 | 113 -> 113 | the pattern's own | 86 |
+| 6008 | 192 / 204 / 204 | (2.09, 3.00) | the order | 0.090 -> 0.135 | none | 5.5 / 0.0 | 93 -> 93 | the pattern's own | 56 |
+| 6901 | 273 / 273 / 273 | (-1.63, -2.97) | the pattern's own | 0.112 -> 0.112 | none | 5.7 / 0.0 | 111 -> 111 | the pattern's own | 94 |
+| 6902 | 187 / 197 / 197 | (0.91, -0.86) | the order | 0.009 -> 0.060 | none | 5.5 / 0.0 | 104 -> 104 | the pattern's own | 104 |
+| 6903 | 193 / 273 / 273 | (-2.53, 2.95) | the order | 0.126 -> 0.131 | none | 9.2 / 0.0 | 104 -> 104 | the pattern's own | 57 |
+| 6904 | 265 / 265 / 265 | (-2.45, 2.25) | the pattern's own | 0.098 -> 0.098 | none | 5.8 / 0.0 | 109 -> 109 | the pattern's own | 72 |
+| 6905 | 230 / 230 / 230 | (-1.69, -2.92) | the pattern's own | 0.100 -> 0.100 | none | 8.2 / 0.0 | 88 -> 88 | the pattern's own | 61 |
+| 6906 | 194 / 194 / 194 | (-1.48, -0.45) | the pattern's own | 0.091 -> 0.091 | 190; (-1.17, 2.11) | 9.2 / 0.5 | 80 -> 80 | the pattern's own | 64 |
+| 6907 | 201 / 238 / 238 | (2.14, -0.47) | the order | 0.092 -> 0.101 | none | 5.6 / 0.0 | 104 -> 104 | the pattern's own | 62 |
+| 6908 | 204 / 283 / 283 | (0.27, 2.95) | the order | 0.147 -> 0.168 | none | 6.2 / 0.0 | 96 -> 96 | the pattern's own | 68 |
+| 6909 | 227 / 235 / 235 | (1.93, -2.38) | the order | 0.006 -> 0.085 | none | 12.7 / 0.0 | 94 -> 94 | the pattern's own | 76 |
+| 6910 | 215 / 274 / 274 | (2.92, 2.02) | the order | 0.000 -> 0.212 | none | 7.2 / 0.0 | 121 -> 121 | the pattern's own | 68 |
+| 6911 | 208 / 267 / 267 | (1.85, -2.53) | the order | 0.104 -> 0.130 | 251; (0.35, -2.03) | 9.1 / 7.0 | 85 -> 85 | the pattern's own | 74 |
+| 6912 | 208 / 229 / 229 | (0.11, 1.86) | the order | 0.082 -> 0.109 | 162; (1.13, 0.58) | 12.6 / 0.8 | 90 -> 90 | the pattern's own | 68 |
+| 6913 | 208 / 232 / 232 | (1.75, -1.63) | the order | 0.055 -> 0.083 | none | 10.4 / 0.0 | 96 -> 96 | the pattern's own | 76 |
+| 6914 | 180 / 188 / 188 | (2.67, 0.19) | the order | 0.043 -> 0.087 | none | 11.3 / 0.0 | 136 -> 136 | the pattern's own | 86 |
+| 6915 | 182 / 186 / 186 | (2.57, -2.65) | the order | 0.073 -> 0.074 | none | 14.3 / 0.0 | 89 -> 89 | the pattern's own | 72 |
+| 6916 | 180 / 206 / 206 | (-0.25, 1.66) | the order | 0.006 -> 0.098 | none | 12.9 / 0.0 | 129 -> 129 | the pattern's own | 72 |
+
+| view | field | eyes | largest gap BEFORE: median (least to most), um across | with the ORDER alone | AFTER | eyes whose largest gap after is the pattern's own / the order's / the bound's | eyes in which the largest gap grew by more than 20 um | far from every vessel, 99.9th centile of the tissue: before -> after (um, median of the eyes) | tissue farther than 75 um from every vessel: before -> after (share, median; most) |
+|---|---|---|---|---|---|---|---|---|---|
+| superficial | 6 mm at the fovea | 24 | 201 (165 to 273) | 231 (186 to 283) | 231 (186 to 283) | 5 / 19 / 0 | 13 | 68 -> 78 | 0.00051 -> 0.00128; 0.00242 -> 0.00371 |
+| superficial | 4 mm about (0.5, 0) | 24 | 160 (143 to 215) | 195 (157 to 274) | 195 (157 to 274) | 5 / 18 / 1 | 15 | 62 -> 74 | 0.00003 -> 0.00096; 0.00124 -> 0.00420 |
+| superficial | 3 mm at the fovea | 24 | 160 (129 to 215) | 164 (129 to 225) | 164 (129 to 233) | 18 / 5 / 1 | 6 | 61 -> 66 | 0.00005 -> 0.00016; 0.00193 -> 0.00204 |
+| all beds | 6 mm at the fovea | 24 | 96 (80 to 136) | 96 (80 to 136) | 96 (80 to 136) | 23 / 1 / 0 | 0 | 31 -> 32 | 0.00000 -> 0.00000; 0.00000 -> 0.00000 |
+| all beds | 4 mm about (0.5, 0) | 24 | 94 (80 to 136) | 94 (80 to 136) | 94 (80 to 136) | 22 / 2 / 0 | 0 | 32 -> 32 | 0.00000 -> 0.00000; 0.00000 -> 0.00000 |
+| all beds | 3 mm at the fovea | 24 | 94 (80 to 136) | 94 (80 to 136) | 94 (80 to 136) | 24 / 0 / 0 | 0 | 32 -> 32 | 0.00000 -> 0.00000; 0.00000 -> 0.00000 |
+
+{'eye': 6908, 'by': 'order', 'diameter_um': 282.8, 'x': 0.266, 'y': 2.95, 'before_um': 8.0, 'loop_after_mm2': 0.1683}
+{'eye': 6910, 'by': 'order', 'diameter_um': 273.9, 'x': 2.918, 'y': 2.018, 'before_um': 0.0, 'loop_after_mm2': 0.2119}
+{'eye': 6903, 'by': 'order', 'diameter_um': 273.4, 'x': -2.526, 'y': 2.95, 'before_um': 78.8, 'loop_after_mm2': 0.1306}
+{'eye': 6901, 'by': 'order', 'diameter_um': 268.8, 'x': -0.534, 'y': 2.998, 'before_um': 33.0, 'loop_after_mm2': 0.162}
+{'eye': 6911, 'by': 'order', 'diameter_um': 267.4, 'x': 1.846, 'y': -2.534, 'before_um': 133.2, 'loop_after_mm2': 0.1298}
+{'eye': 6911, 'by': 'bound', 'diameter_um': 251.2, 'x': 0.35, 'y': -2.034, 'before_um': 16.0, 'loop_after_mm2': 0.0798}
+{'eye': 6004, 'by': 'order', 'diameter_um': 241.9, 'x': 1.322, 'y': -2.85, 'before_um': 46.6, 'loop_after_mm2': 0.1869}
+{'eye': 6907, 'by': 'order', 'diameter_um': 237.9, 'x': 2.138, 'y': -0.474, 'before_um': 62.4, 'loop_after_mm2': 0.1014}
+{'eye': 6909, 'by': 'order', 'diameter_um': 235.3, 'x': 1.93, 'y': -2.382, 'before_um': 16.0, 'loop_after_mm2': 0.0848}
+{'eye': 6913, 'by': 'order', 'diameter_um': 232.1, 'x': 1.75, 'y': -1.626, 'before_um': 17.8, 'loop_after_mm2': 0.0826}
+{'eye': 6003, 'by': 'order', 'diameter_um': 232.0, 'x': 1.338, 'y': -2.182, 'before_um': 16.0, 'loop_after_mm2': 0.0983}
+{'eye': 6001, 'by': 'order', 'diameter_um': 230.8, 'x': 1.574, 'y': 2.41, 'before_um': 17.8, 'loop_after_mm2': 0.1348}
+
+{
+ "G_N": "24",
+ "S6_BEFORE": "201 (165 to 273)",
+ "S6_ORDER": "231 (186 to 283)",
+ "S6_AFTER": "231 (186 to 283)",
+ "S6_OWN": "5",
+ "S6_BYORDER": "19",
+ "S6_BYBOUND": "0",
+ "S6_MADE": "19",
+ "S6_GREW": "13",
+ "S4_BEFORE": "160 (143 to 215)",
+ "S4_ORDER": "195 (157 to 274)",
+ "S4_AFTER": "195 (157 to 274)",
+ "S4_OWN": "5",
+ "S4_BYORDER": "18",
+ "S4_BYBOUND": "1",
+ "S4_MADE": "19",
+ "S4_GREW": "15",
+ "S3_BEFORE": "160 (129 to 215)",
+ "S3_ORDER": "164 (129 to 225)",
+ "S3_AFTER": "164 (129 to 233)",
+ "S3_OWN": "18",
+ "S3_BYORDER": "5",
+ "S3_BYBOUND": "1",
+ "S3_MADE": "6",
+ "S3_GREW": "6",
+ "A6_BEFORE": "96 (80 to 136)",
+ "A6_ORDER": "96 (80 to 136)",
+ "A6_AFTER": "96 (80 to 136)",
+ "A6_OWN": "23",
+ "A6_BYORDER": "1",
+ "A6_BYBOUND": "0",
+ "A6_MADE": "1",
+ "A6_GREW": "0",
+ "A4_BEFORE": "94 (80 to 136)",
+ "A4_ORDER": "94 (80 to 136)",
+ "A4_AFTER": "94 (80 to 136)",
+ "A4_OWN": "22",
+ "A4_BYORDER": "2",
+ "A4_BYBOUND": "0",
+ "A4_MADE": "2",
+ "A4_GREW": "0",
+ "A3_BEFORE": "94 (80 to 136)",
+ "A3_ORDER": "94 (80 to 136)",
+ "A3_AFTER": "94 (80 to 136)",
+ "A3_OWN": "24",
+ "A3_BYORDER": "0",
+ "A3_BYBOUND": "0",
+ "A3_MADE": "0",
+ "A3_GREW": "0",
+ "S6_LOOP_BEFORE": "0.064 (0.000 to 0.147)",
+ "S6_LOOP_AFTER": "0.101 (0.060 to 0.212)",
+ "S6_FAR": "0.05 % before and 0.13 % after; 0.24 % and 0.37 %",
+ "A6_EMPTIED": "72 (56 to 104)",
+ "BOUND_GAPS": "eye 6906 190 um at (-1.17, 2.11); eye 6911 251 um at (0.35, -2.03); eye 6912 162 um at (1.13, 0.58)",
+ "WORST": "eye 6908, 283 um across at (0.27, 2.95) mm, made by the order, 8 um there before (`gaps/e6908_largest.png`); eye 6910, 274 um across at (2.92, 2.02) mm, made by the order, 0 um there before (`gaps/e6910_largest.png`); eye 6903, 273 um across at (-2.53, 2.95) mm, made by the order, 79 um there before (`gaps/e6903_largest.png`)"
+}

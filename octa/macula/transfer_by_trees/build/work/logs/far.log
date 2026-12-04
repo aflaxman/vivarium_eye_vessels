@@ -1,0 +1,188 @@
+04:37:25 eye 6501 farU (U): 228 steps, 60981 rows, in the field 6.67 mm/mm2 (2.27 of 18.2 um and more); closing 0.0 s, with tables 1.4 s
+04:37:27 eye 6501 farS (S): 228 steps, 60499 rows, in the field 5.85 mm/mm2 (1.92 of 18.2 um and more); closing 1.0 s, with tables 2.3 s
+04:37:31 eye 6501 farBs (Bs): 228 steps, 60606 rows, in the field 6.06 mm/mm2 (2.32 of 18.2 um and more); closing 2.5 s, with tables 3.8 s
+04:37:31 eye 6501: development 5.8 s CPU, everything 13.3 s CPU, 13.7 s wall
+centre (8.0, 0.0): segments {'farU': 2961, 'farS': 2961, 'farBs': 2961}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 2.7964505696196107, 'radius_um': 32.399445484252226}, 'farBs': {'ends_mm': 2.79645177844709, 'radius_um': 2.982178086106258}}
+centre (7.5, 3.0): segments {'farU': 3038, 'farS': 3038, 'farBs': 3038}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 3.3256854968575666, 'radius_um': 36.294362940021124}, 'farBs': {'ends_mm': 4.652352062508873, 'radius_um': 68.48295511440212}}
+centre (7.5, -3.0): segments {'farU': 2909, 'farS': 2909, 'farBs': 2909}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 3.869181851993607, 'radius_um': 49.91786263878973}, 'farBs': {'ends_mm': 2.51967516083888, 'radius_um': 49.91786263878973}}
+centre (6.0, 5.5): segments {'farU': 2868, 'farS': 2868, 'farBs': 2868}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 4.275735673554776, 'radius_um': 62.16040041626991}, 'farBs': {'ends_mm': 4.27570284166776, 'radius_um': 62.1470941737569}}
+centre (6.0, -5.5): segments {'farU': 2823, 'farS': 2823, 'farBs': 2823}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 4.947244862422439, 'radius_um': 48.81804339976081}, 'farBs': {'ends_mm': 4.419220220596332, 'radius_um': 45.24118669027155}}
+centre (0.0, 7.5): segments {'farU': 2767, 'farS': 2767, 'farBs': 2767}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 2.231001840653512, 'radius_um': 51.517875901653284}, 'farBs': {'ends_mm': 2.231002273140408, 'radius_um': 51.517875901653284}}
+centre (0.0, -7.5): segments {'farU': 2691, 'farS': 2691, 'farBs': 2691}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 4.9452055665995855, 'radius_um': 33.59344342533043}, 'farBs': {'ends_mm': 2.340557484101005, 'radius_um': 33.59344342533043}}
+centre (-7.0, 4.5): segments {'farU': 2984, 'farS': 2984, 'farBs': 2984}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 8.047533111010807e-07, 'radius_um': 0.0}, 'farBs': {'ends_mm': 1.2715063313351038e-07, 'radius_um': 0.0}}
+centre (-7.0, -4.5): segments {'farU': 3113, 'farS': 3113, 'farBs': 3113}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 2.4645708054826798e-05, 'radius_um': 0.0}, 'farBs': {'ends_mm': 5.752391452062966e-08, 'radius_um': 0.0}}
+centre (-8.0, 0.0): segments {'farU': 3345, 'farS': 3345, 'farBs': 3345}; the same as U: {'farS': False, 'farBs': False}; flow too: {'farS': False, 'farBs': False}; largest differences {'farS': {'ends_mm': 8.380220606341027e-08, 'radius_um': 0.0}, 'farBs': {'ends_mm': 1.523172254991323e-09, 'radius_um': 0.0}}
+chosen: None
+centre (8.0, 0.0): segments {'farU': 2961, 'farS': 2961, 'farBs': 2961}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2955 pairs differ, largest 225.180 nm, radius 0.00e+00 um, flow 0.00e+00; farBs: 0 unpaired, 2949 pairs differ, largest 35.988 nm, radius 0.00e+00 um, flow 0.00e+00
+centre (7.5, 3.0): segments {'farU': 3038, 'farS': 3038, 'farBs': 3038}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 3023 pairs differ, largest 639.846 nm, radius 8.79e-02 um, flow 9.01e-01; farBs: 0 unpaired, 3015 pairs differ, largest 72.595 nm, radius 1.02e-02 um, flow 1.04e-01
+centre (7.5, -3.0): segments {'farU': 2909, 'farS': 2909, 'farBs': 2909}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2904 pairs differ, largest 598.299 nm, radius 5.63e-02 um, flow 7.27e-01; farBs: 0 unpaired, 2900 pairs differ, largest 101.255 nm, radius 1.88e-02 um, flow 2.42e-01
+centre (6.0, 5.5): segments {'farU': 2868, 'farS': 2868, 'farBs': 2868}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2868 pairs differ, largest 344.341 nm, radius 3.55e-02 um, flow 2.77e-01; farBs: 0 unpaired, 2865 pairs differ, largest 206.215 nm, radius 2.22e-02 um, flow 1.73e-01
+centre (6.0, -5.5): segments {'farU': 2823, 'farS': 2823, 'farBs': 2823}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 15 unpaired, 2816 pairs differ, largest 4044.131 nm, radius 7.37e-02 um, flow 7.27e-01; farBs: 0 unpaired, 2812 pairs differ, largest 450.766 nm, radius 2.45e-02 um, flow 2.42e-01
+centre (0.0, 7.5): segments {'farU': 2767, 'farS': 2767, 'farBs': 2767}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2763 pairs differ, largest 158.947 nm, radius 0.00e+00 um, flow 0.00e+00; farBs: 0 unpaired, 2762 pairs differ, largest 83.095 nm, radius 0.00e+00 um, flow 0.00e+00
+centre (0.0, -7.5): segments {'farU': 2691, 'farS': 2691, 'farBs': 2691}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 99 unpaired, 2690 pairs differ, largest 14656.838 nm, radius 0.00e+00 um, flow 0.00e+00; farBs: 0 unpaired, 2677 pairs differ, largest 131.873 nm, radius 0.00e+00 um, flow 0.00e+00
+centre (-7.0, 4.5): segments {'farU': 2984, 'farS': 2984, 'farBs': 2984}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2638 pairs differ, largest 1.108 nm, radius 0.00e+00 um, flow 0.00e+00; farBs: 0 unpaired, 2571 pairs differ, largest 0.175 nm, radius 0.00e+00 um, flow 0.00e+00
+centre (-7.0, -4.5): segments {'farU': 3113, 'farS': 3113, 'farBs': 3113}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2981 pairs differ, largest 32.786 nm, radius 0.00e+00 um, flow 0.00e+00; farBs: 0 unpaired, 2602 pairs differ, largest 0.077 nm, radius 0.00e+00 um, flow 0.00e+00
+centre (-8.0, 0.0): segments {'farU': 3345, 'farS': 3345, 'farBs': 3345}; to the last bit the same as U: {'farS': False, 'farBs': False}; paired: farS: 0 unpaired, 2270 pairs differ, largest 0.111 nm, radius 0.00e+00 um, flow 0.00e+00; farBs: 0 unpaired, 1727 pairs differ, largest 0.002 nm, radius 0.00e+00 um, flow 0.00e+00
+chosen: [8.0, 0.0]
+chosen: [-8.0, 0.0]
+04:39:26 far field farU 6501 {'root': 'farU', 'seed': 6501, 'centre': [-8.0, 0.0], 'side_mm': 3.0, 'margin_mm': 0.6, 'nodes': 67032, 'segments': 68561, 'content_sha256': '742cb6d2634ea7b4d0766d351978cb81ff686d35a913dd5716e6f7505d1edd02', 'seconds': 1.8}
+04:39:29 far field farS 6501 {'root': 'farS', 'seed': 6501, 'centre': [-8.0, 0.0], 'side_mm': 3.0, 'margin_mm': 0.6, 'nodes': 67074, 'segments': 68603, 'content_sha256': 'ef251ef6ded5ba01893af90f4adc33391b389fc8fc5d7c2933c4af916e418f86', 'seconds': 1.9}
+04:39:31 far field farBs 6501 {'root': 'farBs', 'seed': 6501, 'centre': [-8.0, 0.0], 'side_mm': 3.0, 'margin_mm': 0.6, 'nodes': 67038, 'segments': 68551, 'content_sha256': '1551b83df183b0cc03ed87e3c3a919f79210820dbb8da8d9b63694b12218bc39', 'seconds': 1.8}
+{
+ "seed": 6501,
+ "roots": {
+  "farU": {
+   "centre": [
+    -8.0,
+    0.0
+   ],
+   "nodes": 67032,
+   "pieces": 68561,
+   "capillary_pieces": 50235,
+   "artery_or_vein_pieces": 18326,
+   "checksum_of_what_the_renderer_reads": "742cb6d2634ea7b4d0766d351978cb81ff686d35a913dd5716e6f7505d1edd02"
+  },
+  "farS": {
+   "centre": [
+    -8.0,
+    0.0
+   ],
+   "nodes": 67074,
+   "pieces": 68603,
+   "capillary_pieces": 50147,
+   "artery_or_vein_pieces": 18456,
+   "checksum_of_what_the_renderer_reads": "ef251ef6ded5ba01893af90f4adc33391b389fc8fc5d7c2933c4af916e418f86",
+   "the_same_checksum_as_U": false,
+   "the_same_pieces_as_U_to_the_last_bit_numbering_apart": false,
+   "paired_with_U": {
+    "pieces_of_U": 68561,
+    "pieces_here": 68603,
+    "pieces_of_U_with_no_piece_within_1_nm": 4848,
+    "pieces_of_U_with_no_piece_within_1_um": 4260,
+    "pieces_here_with_no_piece_of_U_within_1_nm": 4890,
+    "pieces_here_with_no_piece_of_U_within_1_um": 4302,
+    "largest_distance_of_a_pair_nm": 89470.51713263961,
+    "pairs_that_differ_at_all": 16679,
+    "pairs_within_1_um_with_another_radius": 23188,
+    "pairs_within_1_um_of_another_kind_or_bed": 256,
+    "capillary_pieces_of_U_with_no_piece_within_1_um": 4015
+   }
+  },
+  "farBs": {
+   "centre": [
+    -8.0,
+    0.0
+   ],
+   "nodes": 67038,
+   "pieces": 68551,
+   "capillary_pieces": 50197,
+   "artery_or_vein_pieces": 18354,
+   "checksum_of_what_the_renderer_reads": "1551b83df183b0cc03ed87e3c3a919f79210820dbb8da8d9b63694b12218bc39",
+   "the_same_checksum_as_U": false,
+   "the_same_pieces_as_U_to_the_last_bit_numbering_apart": false,
+   "paired_with_U": {
+    "pieces_of_U": 68561,
+    "pieces_here": 68551,
+    "pieces_of_U_with_no_piece_within_1_nm": 3459,
+    "pieces_of_U_with_no_piece_within_1_um": 3050,
+    "pieces_here_with_no_piece_of_U_within_1_nm": 3449,
+    "pieces_here_with_no_piece_of_U_within_1_um": 3040,
+    "largest_distance_of_a_pair_nm": 88644.21050933312,
+    "pairs_that_differ_at_all": 11750,
+    "pairs_within_1_um_with_another_radius": 22635,
+    "pairs_within_1_um_of_another_kind_or_bed": 128,
+    "capillary_pieces_of_U_with_no_piece_within_1_um": 2924
+   }
+  }
+ }
+}
+{
+ "seed": 6501,
+ "roots": {
+  "farU": {
+   "centre": [
+    -8.0,
+    0.0
+   ],
+   "nodes": 67032,
+   "pieces": 68561,
+   "capillary_pieces": 50235,
+   "artery_or_vein_pieces": 18326,
+   "checksum_of_what_the_renderer_reads": "742cb6d2634ea7b4d0766d351978cb81ff686d35a913dd5716e6f7505d1edd02"
+  },
+  "farS": {
+   "centre": [
+    -8.0,
+    0.0
+   ],
+   "nodes": 67074,
+   "pieces": 68603,
+   "capillary_pieces": 50147,
+   "artery_or_vein_pieces": 18456,
+   "checksum_of_what_the_renderer_reads": "ef251ef6ded5ba01893af90f4adc33391b389fc8fc5d7c2933c4af916e418f86",
+   "the_same_checksum_as_U": false,
+   "the_same_pieces_as_U_to_the_last_bit_numbering_apart": false,
+   "paired_with_U": {
+    "pieces_of_U": 68561,
+    "pieces_here": 68603,
+    "pieces_of_U_with_no_piece_within_1_nm": 4848,
+    "pieces_of_U_with_no_piece_within_1_um": 4260,
+    "pieces_here_with_no_piece_of_U_within_1_nm": 4890,
+    "pieces_here_with_no_piece_of_U_within_1_um": 4302,
+    "largest_distance_of_a_pair_nm": 89470.51713263961,
+    "pairs_that_differ_at_all": 16679,
+    "pairs_within_1_um_with_another_radius": 23188,
+    "pairs_within_1_um_of_another_kind_or_bed": 256,
+    "capillary_pieces_of_U_with_no_piece_within_1_um": 4015,
+    "share_of_the_pieces_of_U_with_a_piece_within_1_um": 0.9378655503857879,
+    "radius_of_pairs_within_1_um": {
+     "largest_relative_difference": 1.2303620351733124,
+     "median_relative_difference_of_those_that_differ": 0.006923955020624313,
+     "pairs_that_differ_by_more_than_1_percent": 10546,
+     "pairs_that_differ_by_more_than_1_in_a_million": 21985
+    },
+    "length_of_U_mm": {
+     "all": 701.7790895797363,
+     "with_no_piece_within_1_um": 43.95191375914165
+    }
+   }
+  },
+  "farBs": {
+   "centre": [
+    -8.0,
+    0.0
+   ],
+   "nodes": 67038,
+   "pieces": 68551,
+   "capillary_pieces": 50197,
+   "artery_or_vein_pieces": 18354,
+   "checksum_of_what_the_renderer_reads": "1551b83df183b0cc03ed87e3c3a919f79210820dbb8da8d9b63694b12218bc39",
+   "the_same_checksum_as_U": false,
+   "the_same_pieces_as_U_to_the_last_bit_numbering_apart": false,
+   "paired_with_U": {
+    "pieces_of_U": 68561,
+    "pieces_here": 68551,
+    "pieces_of_U_with_no_piece_within_1_nm": 3459,
+    "pieces_of_U_with_no_piece_within_1_um": 3050,
+    "pieces_here_with_no_piece_of_U_within_1_nm": 3449,
+    "pieces_here_with_no_piece_of_U_within_1_um": 3040,
+    "largest_distance_of_a_pair_nm": 88644.21050933312,
+    "pairs_that_differ_at_all": 11750,
+    "pairs_within_1_um_with_another_radius": 22635,
+    "pairs_within_1_um_of_another_kind_or_bed": 128,
+    "capillary_pieces_of_U_with_no_piece_within_1_um": 2924,
+    "share_of_the_pieces_of_U_with_a_piece_within_1_um": 0.9555140677644726,
+    "radius_of_pairs_within_1_um": {
+     "largest_relative_difference": 0.877804034473391,
+     "median_relative_difference_of_those_that_differ": 0.002809945217195777,
+     "pairs_that_differ_by_more_than_1_percent": 8246,
+     "pairs_that_differ_by_more_than_1_in_a_million": 21946
+    },
+    "length_of_U_mm": {
+     "all": 701.7790895797363,
+     "with_no_piece_within_1_um": 31.367280146259063
+    }
+   }
+  }
+ }
+}

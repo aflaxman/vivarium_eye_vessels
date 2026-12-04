@@ -1,0 +1,14 @@
+triton_3mm eye 6001: scene 31 s
+triton_3mm eye 6001 all: 33 s
+triton_3mm eye 6001 vl: 36 s
+triton_3mm eye 6001 W-D17 pub: 39 s
+triton_3mm eye 6001 W-D17 fit: 44 s
+triton_3mm eye 6001 W-I1 pub: 48 s
+triton_3mm eye 6001 W-I1 fit: 51 s
+triton_3mm eye 6002: scene 86 s
+triton_3mm eye 6002 all: 89 s
+triton_3mm eye 6002 vl: 93 s
+triton_3mm eye 6002 W-D17 pub: 96 s
+triton_3mm eye 6002 W-D17 fit: 100 s
+triton_3mm eye 6002 W-I1 pub: 104 s
+triton_3mm eye 6002 W-I1 fit: 110 s

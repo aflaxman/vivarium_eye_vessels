@@ -1,0 +1,4 @@
+
+==== started 2026-12-04 16:01:22 UTC, load average 6.95 ====
+2026-12-04 16:02:38 draws__fast__octa500_3m__unet__k5__d0__U_s2: dice 0.9018 +- 0.0174 over 10 validation images; trained images 0.9113; loss first/last 0.2518/0.1832; pred/label fraction 0.0582/0.0623 thr 0.4 steps 600 lr 0.002 train 64 s eval 4.1 s; addendum a1f381caf6b2
+==== ended 2026-12-04 16:02:41 UTC, exit 0 ====

@@ -1,0 +1,25 @@
+before_6001_disc45 | blind ends 0 | islands 0 | tips with nothing 18 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {'nfl x nfl': 194, 'nfl x superficial bed': 68, 'nfl x vessel between beds': 5, 'nfl x drawn artery': 125, 'nfl x drawn vein': 82} | 2.6 s
+02:03:46 exit 0 before_6001_disc45.json load 4.11
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/code/jm_head.py", line 24, in <module>
+    import jm_expect as E
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/code/jm_expect.py", line 28, in <module>
+    import nfl as NF
+ModuleNotFoundError: No module named 'nfl'
+02:03:48 exit 0 before_6001_disc45.json load 4.10
+before_6001_disc45 | what is saved | blind ends 0 | islands 0 | tips with nothing 18 | on no way 2 mm 0.213 by bed {'intermediate': 0.213} | examples [[1.7585, 1.4778, 2, 180.0], [1.7968, 1.4508, 2, 32.8]] | one-sided parts 0
+before_6001_disc45 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 18 | on no way 1 mm 0.033 by bed {'intermediate': 0.033} | examples [[1.7968, 1.4508, 2, 32.8]] | one-sided parts 0
+02:03:55 exit 0 before_6001_disc45.json load 4.09
+before_6003_disc45 | blind ends 0 | islands 0 | tips with nothing 25 | on no way 0 mm 0.0 by bed {} | one-sided parts 0 | nfl lumens through {'nfl x nfl': 213, 'nfl x superficial bed': 45, 'nfl x vessel between beds': 1, 'nfl x drawn artery': 144, 'nfl x drawn vein': 105} | 2.9 s
+02:04:02 exit 0 before_6003_disc45.json load 4.08
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/code/jm_head.py", line 24, in <module>
+    import jm_expect as E
+  File "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/code/jm_expect.py", line 28, in <module>
+    import nfl as NF
+ModuleNotFoundError: No module named 'nfl'
+02:04:03 exit 0 before_6003_disc45.json load 4.08
+before_6003_disc45 | what is saved | blind ends 0 | islands 0 | tips with nothing 25 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+before_6003_disc45 | what is saved less a rim of 50 um | blind ends 0 | islands 0 | tips with nothing 25 | on no way 0 mm 0.0 by bed {} | examples [] | one-sided parts 0
+02:04:09 exit 0 before_6003_disc45.json load 4.07
+02:04:09 list /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/round3/nfl/judge/work/list_D2.txt done

@@ -14,12 +14,14 @@ Order, as the task sets it, so that an early stop still answers the first questi
       2's as it stands (round2/judging/sets/r2_<pattern>_all_dvc, nothing copied or changed); its tag here is
       g1old_<pattern>_dvc and not the set's name, because the transfer experiment's report reads every record
       whose tag begins with r2_ and counts them against its 54 planned trainings.
-  B   seed 1 of A (10)
-  C   the variants, seed 0 (8): the stricter cut, the wandering lines, the looser cut, on the units pictures; then
-      the stricter cut on the sprouts pictures.
+  B   seed 1 of A (10), and B2: seed 1 of A2 (2)
+  C   the variants, seed 0 (6): the stricter cut, the wandering lines, the looser cut, on the units pictures.
 (First list, 22:17: the lumen form stood among the variants with one seed; changed at 22:37, before any training,
 for the reason under A. Left out for it: g1s_sprouts_dvc and g1w_sprouts_svc; never in the list: g1l_sprouts_*.
-22:40, still before any training: the order WITHIN a block changed, see mains(); the jobs are the same.)
+22:40, still before any training: the order WITHIN a block changed, see mains(); the jobs are the same.
+00:08 on 4 December, after 13 trainings: the second training of g1_units_dvc lay 6.6 points from the first, so the
+deep comparison needs a second training of the OLD label on the same pictures too: block B2 (seed 1 of A2), in place
+of the two variants of least weight (g1l_units_svc on giarratano, g1s_sprouts_svc on rose1_svc). Still 30 jobs.)
 """
 from __future__ import annotations
 
@@ -36,30 +38,27 @@ def job(block: str, folder: Path, tag: str, test: str, seed: int) -> dict:
     return {"block": block, "set": str(folder), "tag": tag, "test": test, "seed": seed}
 
 
-def mains(block: str, seed: int, with_the_old_deep_label: bool) -> list[dict]:
+def mains(block: str, seed: int, block_of_the_old_deep_label: str) -> list[dict]:
     """Within a block: one pattern after the other, and within a pattern the tests whose outcome is least known first
     (the deep test and its comparison, then OCTA-500 with both forms of large2, then ROSE-1 superficial, then
     Giarratano), so that a queue that is cut short has every label kind for one pattern before it starts the next."""
     out = []
     for d in ("units", "sprouts"):
         out.append(job(block, G / f"g1_{d}_dvc", f"g1_{d}_dvc", "rose1_dvc", seed))
-        if with_the_old_deep_label:
-            out.append(job("A2", R2 / f"r2_{d}_all_dvc", f"g1old_{d}_dvc", "rose1_dvc", seed))
+        out.append(job(block_of_the_old_deep_label, R2 / f"r2_{d}_all_dvc", f"g1old_{d}_dvc", "rose1_dvc", seed))
         out += [job(block, G / f"g1_{d}_inner", f"g1_{d}_inner", "octa500_3m", seed), job(block, G / f"g1lumen_{d}_inner", f"g1lumen_{d}_inner", "octa500_3m", seed),
                 job(block, G / f"g1_{d}_svc", f"g1_{d}_svc", "rose1_svc", seed), job(block, G / f"g1_{d}_svc", f"g1_{d}_svc", "giarratano", seed)]
     return out
 
 
-jobs = mains("A", 0, True)
-jobs += mains("B", 1, False)
+jobs = mains("A", 0, "A2")
+jobs += mains("B", 1, "B2")
 jobs += [job("C", G / "g1s_units_svc", "g1s_units_svc", "rose1_svc", 0),
          job("C", G / "g1s_units_dvc", "g1s_units_dvc", "rose1_dvc", 0),
          job("C", G / "g1w_units_svc", "g1w_units_svc", "rose1_svc", 0),
          job("C", G / "g1s_units_svc", "g1s_units_svc", "giarratano", 0),
          job("C", G / "g1l_units_svc", "g1l_units_svc", "rose1_svc", 0),
-         job("C", G / "g1l_units_dvc", "g1l_units_dvc", "rose1_dvc", 0),
-         job("C", G / "g1l_units_svc", "g1l_units_svc", "giarratano", 0),
-         job("C", G / "g1s_sprouts_svc", "g1s_sprouts_svc", "rose1_svc", 0)]
+         job("C", G / "g1l_units_dvc", "g1l_units_dvc", "rose1_dvc", 0)]
 assert len(jobs) <= 30, len(jobs)
 out = Path(__file__).resolve().parent / "jobs.json"
 tmp = out.with_suffix(".tmp")

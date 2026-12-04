@@ -1,0 +1,1 @@
+t96_w48_c: params 1059937 (8.96x) crop 96 threads 1 steps 30 s/step mean 0.6166 median 0.5993 sd 0.0785 min 0.5193 max 0.7710 peak 694 MB loss first20 1.2438913851976394 last20 1.0112390786409378 load 3.27->3.20

@@ -1,0 +1,12 @@
+04:18:03 L_base 6001 triton_3mm 25 s
+04:18:24 L_base 6001 plex_3mm 21 s
+render queue done L_base [6001]
+04:19:04 L_a6 6001 triton_3mm 25 s
+04:19:27 L_a6 6001 plex_3mm 23 s
+render queue done L_a6 [6001]
+04:20:10 L_a12 6001 triton_3mm 27 s
+04:20:33 L_a12 6001 plex_3mm 22 s
+render queue done L_a12 [6001]
+04:44:24 L_cand 6001 triton_3mm 26 s
+04:44:45 L_cand 6001 plex_3mm 22 s
+render queue done L_cand [6001]

@@ -1,0 +1,1 @@
+fields built twice or more here under different hash seeds: 19 the same bytes: 19 | eyes: [6001, 6003, 6004, 6007, 6101, 6102, 6103, 6104, 6701, 6702, 6801, 6802, 6803, 6804] | against the delivered: 14 of 14

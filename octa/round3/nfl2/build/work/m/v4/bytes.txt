@@ -1,0 +1,3 @@
+eye6001_3mm_fovea nodes:same segments:same layers:same
+eye6003_4p5mm_disc nodes:same segments:same layers:same
+2 of 2 with the same bytes in all three files

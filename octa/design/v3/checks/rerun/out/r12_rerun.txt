@@ -1,0 +1,9 @@
+300 eyes from seed 0: chain nodes by rule: least 103, median 201, most 327; eyes with fewer than 180: 97 (0.323); fewer than 170: 62; fewer than 150: 32
+eye 6001: perimeter of the declared outline by the base's layer model 2.2754 mm, chain nodes 228, samples of the chain 912 for 720 bins
+eye 6002: perimeter of the declared outline by the base's layer model 3.1783 mm, chain nodes 318, samples of the chain 1272 for 720 bins
+eye 6003: perimeter of the declared outline by the base's layer model 1.7439 mm, chain nodes 174, samples of the chain 696 for 720 bins
+eye 6004: perimeter of the declared outline by the base's layer model 2.0291 mm, chain nodes 203, samples of the chain 812 for 720 bins
+eye 6005: perimeter of the declared outline by the base's layer model 1.8644 mm, chain nodes 186, samples of the chain 744 for 720 bins
+eye 6006: perimeter of the declared outline by the base's layer model 1.9311 mm, chain nodes 193, samples of the chain 772 for 720 bins
+eye 6007: perimeter of the declared outline by the base's layer model 2.1461 mm, chain nodes 215, samples of the chain 860 for 720 bins
+eye 6008: perimeter of the declared outline by the base's layer model 1.1450 mm, chain nodes 114, samples of the chain 456 for 720 bins

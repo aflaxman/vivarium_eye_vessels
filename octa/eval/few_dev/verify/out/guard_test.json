@@ -1,0 +1,123 @@
+{
+ "attempts": [
+  {
+   "what": "datasets.load('giarratano', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to load the part 'test' of giarratano: this experiment reads the training and validation parts only; t"
+  },
+  {
+   "what": "datasets.load('octa500_3m', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to load the part 'test' of octa500_3m: this experiment reads the training and validation parts only; t"
+  },
+  {
+   "what": "datasets.load('rose1_svc', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to load the part 'test' of rose1_svc: this experiment reads the training and validation parts only; th"
+  },
+  {
+   "what": "datasets.load('rose1_dvc', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to load the part 'test' of rose1_dvc: this experiment reads the training and validation parts only; th"
+  },
+  {
+   "what": "datasets._giarratano('test')",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._rose1('SVC', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._rose1('DVC', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._octa500('octa500_3m', 'test')",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._grey(Giarratano region 31)",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._mask(Giarratano tracing 55)",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._grey(ROSE-1 SVC test img 01)",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._grey(ROSE-1 DVC test gt 09)",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._grey(OCTA-500 test image 10451)",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets._grey(OCTA-500 test label 10500)",
+   "outcome": "refused by their guard",
+   "message": "refused to open /tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/"
+  },
+  {
+   "what": "datasets.load('rose1_svc_dvc', 'train') (a set outside the experiment)",
+   "outcome": "refused by their guard",
+   "message": "refused to load 'rose1_svc_dvc': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'r"
+  },
+  {
+   "what": "datasets.load('octa500_6m', 'val') (a set outside the experiment)",
+   "outcome": "refused by their guard",
+   "message": "refused to load 'octa500_6m': the tests of this experiment are ('giarratano', 'octa500_3m', 'rose1_svc', 'rose"
+  },
+  {
+   "what": "datasets.load_rose_o_faz('test')",
+   "outcome": "refused by their guard",
+   "message": "refused: this loader of the harness reads a set that is no part of this experiment"
+  }
+ ],
+ "refused_by_their_guard": 17,
+ "of": 17,
+ "watch_before_the_control": {
+  "events": 0,
+  "opened": {
+   "train": 0,
+   "val": 0,
+   "TEST": 0,
+   "other": 0
+  },
+  "listed": {},
+  "refused": []
+ },
+ "control_parts_come_back_as_the_split": {
+  "giarratano|train": true,
+  "giarratano|val": true,
+  "octa500_3m|train": true,
+  "octa500_3m|val": true,
+  "rose1_svc|train": true,
+  "rose1_svc|val": true,
+  "rose1_dvc|train": true,
+  "rose1_dvc|val": true
+ },
+ "watch_after_the_control": {
+  "events": 810,
+  "opened": {
+   "train": 447,
+   "val": 63,
+   "TEST": 0,
+   "other": 0
+  },
+  "listed": {},
+  "refused": []
+ }
+}

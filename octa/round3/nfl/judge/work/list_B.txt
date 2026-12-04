@@ -1,0 +1,46 @@
+303 nfl 6001 3.0 6001_fovea3_halo0.6 --halo 0.6
+306 nfl 6001 3.0 6001_fovea3_halo0.8 --halo 0.8
+309 nfl 6001 3.0 6001_fovea3_halo0.4 --halo 0.4
+312 nfl 6001 3.0 6001_fovea3_halo0.2 --halo 0.2
+315 nfl 6001 3.0 6001_fovea3_halo1.5 --halo 1.5
+318 nfl 6003 3.0 6003_fovea3_halo0.6 --halo 0.6
+321 nfl 6003 3.0 6003_fovea3_halo0.8 --halo 0.8
+324 nfl 6003 3.0 6003_fovea3_halo0.4 --halo 0.4
+327 nfl 6003 3.0 6003_fovea3_halo0.2 --halo 0.2
+330 nfl 6003 3.0 6003_fovea3_halo1.5 --halo 1.5
+333 nfl 6007 3.0 6007_fovea3_halo0.6 --halo 0.6
+336 nfl 6007 3.0 6007_fovea3_halo0.8 --halo 0.8
+339 nfl 6007 3.0 6007_fovea3_halo0.4 --halo 0.4
+342 nfl 6007 3.0 6007_fovea3_halo0.2 --halo 0.2
+345 nfl 6007 3.0 6007_fovea3_halo1.5 --halo 1.5
+401 nfl 6001 4.5 6001_disc45 --centre 4.379850336481855 0.5168442525091866
+402 nfl 6002 4.5 6002_disc45 --centre 4.583872236645949 0.6728996794113589
+403 nfl 6003 4.5 6003_disc45 --centre 4.499662133820238 0.1583319890965607
+404 nfl 6004 4.5 6004_disc45 --centre 5.151671635863851 1.02
+405 nfl 6001 3.0 6001_disc3shift --centre 4.579850336481855 0.6168442525091866
+406 nfl 6001 3.0 6001_headcut3 --centre 1.979850336481855 0.5168442525091866
+407 nfl 6004 3.0 6004_headcut3 --centre 2.751671635863851 1.02
+408 nfl 6001 4.5 6001_disc45_halo0.6 --centre 4.379850336481855 0.5168442525091866 --halo 0.6
+409 nfl 6001 4.5 6001_disc45_halo1.5 --centre 4.379850336481855 0.5168442525091866 --halo 1.5
+348 nfl 6001 3.0 6001_nasal3 --centre 1.45 0.45
+351 nfl 6002 3.0 6002_nasal3 --centre 1.45 0.45
+354 nfl 6005 3.0 6005_nasal3 --centre 1.45 0.45
+357 nfl 6701 3.0 6701_nasal3 --centre 1.45 0.45
+360 nfl 6001 3.0 6001_nasal3_halo0.6 --centre 1.45 0.45 --halo 0.6
+363 nfl 6001 3.0 6001_nasal3_halo0.4 --centre 1.45 0.45 --halo 0.4
+366 nfl 6001 3.0 6001_nasal3_halo0.8 --centre 1.45 0.45 --halo 0.8
+369 nfl 6001 3.0 6001_nasal3_halo1.5 --centre 1.45 0.45 --halo 1.5
+372 nfl 6002 3.0 6002_nasal3_halo0.6 --centre 1.45 0.45 --halo 0.6
+375 nfl 6002 3.0 6002_nasal3_halo0.4 --centre 1.45 0.45 --halo 0.4
+378 nfl 6002 3.0 6002_nasal3_halo0.8 --centre 1.45 0.45 --halo 0.8
+381 nfl 6002 3.0 6002_nasal3_halo1.5 --centre 1.45 0.45 --halo 1.5
+501 before 6001 3.0 6001_fovea3
+502 nfl 6001 3.0 6001_fovea3_cost
+503 before 6004 3.0 6004_fovea3
+504 nfl 6004 3.0 6004_fovea3_cost
+505 before 6001 6.0 6001_fovea6
+506 nfl 6001 6.0 6001_fovea6_cost
+507 before 6007 3.0 6007_fovea3
+508 nfl 6007 3.0 6007_fovea3_cost
+601 nfl 6001 3.0 6001_temporal3 --centre -4.24 4.24
+602 nfl 6001 3.0 6001_temporal3b --centre -3.9 4.0

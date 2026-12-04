@@ -1,0 +1,443 @@
+{
+ "written_utc": "2026-12-04 02:28:15",
+ "addendum_sha256": "80d890c5ff539046fa33e98ac226d373ac1075ef2072e37c2c43c1945dc17590",
+ "runs": "/tmp/claude-0/-home-user-vivarium-eye-vessels/28a2be2f-090e-5814-8dfb-a0235383170b/scratchpad/octa/eval/few_dev/tests_out/rehearsal/runs",
+ "records_not_used": [],
+ "tests": {
+  "giarratano": {
+   "primary": "dice",
+   "scored_ids": [
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+   ],
+   "n_scored": 9,
+   "ks": [
+    1
+   ],
+   "inits": [
+    "scratch",
+    "kreitner"
+   ],
+   "zero_shot": {
+    "kreitner": {
+     "score": 0.8225625471093255,
+     "sd_over_images": 0.05614664910024631,
+     "threshold": 0.5,
+     "threshold_at_end_of_grid": false,
+     "ceiling": false,
+     "highest_output": 0.9999904632568359,
+     "share_at_highest": 1.3417595835178252e-05,
+     "beside": {
+      "cldice": 0.850641562411852,
+      "cl_f1_t1": 0.9071688837999218,
+      "pred_fraction": 0.38405184559030714,
+      "label_fraction": 0.3713051295468878
+     }
+    }
+   },
+   "scores": [
+    {
+     "init": "scratch",
+     "k": 1,
+     "n": 3,
+     "complete": true,
+     "mean": 0.6015639180747362,
+     "sd": 0.17503021931473212,
+     "per_draw": [
+      0.4001453402701491,
+      0.7167125649872161,
+      0.6878338489668434
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.6015639180747362,
+     "wide_sd": 0.17503021931473212,
+     "per_draw_wide": [
+      0.4001453402701491,
+      0.7167125649872161,
+      0.6878338489668434
+     ],
+     "thresholds": [
+      0.45,
+      0.45,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.45,
+      0.45,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 0,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.5680272579193115,
+      0.6909018754959106,
+      0.8382230997085571
+     ],
+     "share_at_highest": [
+      1.3417595835178252e-05,
+      1.3417595835178252e-05,
+      1.3417595835178252e-05
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.1006149175226979,
+     "steps": 4,
+     "lr": 0.002,
+     "train_time_s": 0.23943893999997576,
+     "beside": {
+      "cldice": 0.6314815630808024,
+      "cl_f1_t1": 0.647436541281206,
+      "pred_fraction": 0.4109049273884439,
+      "label_fraction": 0.3713051295468878
+     },
+     "minus_zero_shot": null
+    },
+    {
+     "init": "kreitner",
+     "k": 1,
+     "n": 3,
+     "complete": true,
+     "mean": 0.8307785410816116,
+     "sd": 0.0063182614607412745,
+     "per_draw": [
+      0.8375993379947271,
+      0.8296104572748779,
+      0.82512582797523
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.8307785410816116,
+     "wide_sd": 0.0063182614607412745,
+     "per_draw_wide": [
+      0.8375993379947271,
+      0.8296104572748779,
+      0.82512582797523
+     ],
+     "thresholds": [
+      0.25,
+      0.4,
+      0.5
+     ],
+     "thresholds_wide": [
+      0.25,
+      0.4,
+      0.5
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 0,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.9999797344207764,
+      0.99998939037323,
+      0.9999873638153076
+     ],
+     "share_at_highest": [
+      1.3417595835178252e-05,
+      1.3417595835178252e-05,
+      1.3417595835178252e-05
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.05784262363733624,
+     "steps": 4,
+     "lr": 0.0003,
+     "train_time_s": 0.20738982399992287,
+     "beside": {
+      "cldice": 0.8572680405600622,
+      "cl_f1_t1": 0.9093400958687773,
+      "pred_fraction": 0.40444211872783303,
+      "label_fraction": 0.3713051295468878
+     },
+     "minus_zero_shot": 0.008215993972286117
+    }
+   ],
+   "to_scratch": [
+    {
+     "a": "kreitner",
+     "b": "scratch",
+     "k": 1,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.437453997724578,
+      0.11289789228766178,
+      0.13729197900838663
+     ],
+     "mean": 0.22921462300687545,
+     "sd": 0.1807525815966382,
+     "per_draw_wide": [
+      0.437453997724578,
+      0.11289789228766178,
+      0.13729197900838663
+     ],
+     "wide_mean": 0.22921462300687545,
+     "wide_sd": 0.1807525815966382,
+     "floor": 0.01,
+     "reading": "up",
+     "why": "",
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "pairs": [],
+   "flags": [],
+   "to_scratch_carried": [
+    {
+     "a": "kreitner",
+     "b": "scratch",
+     "over_k": "at one k only",
+     "readings": [
+      "up"
+     ]
+    }
+   ],
+   "pairs_carried": [],
+   "use_of_labels": [
+    {
+     "init": "kreitner",
+     "reading": "speaks for better use of labels: the gain remains at k = 1 and the gain is well above a point or two at k = [1]"
+    }
+   ]
+  },
+  "rose1_dvc": {
+   "primary": "cl_f1",
+   "scored_ids": [
+    "train_26",
+    "train_27",
+    "train_28",
+    "train_29",
+    "train_30"
+   ],
+   "n_scored": 5,
+   "ks": [
+    5
+   ],
+   "inits": [
+    "scratch",
+    "g1_units_dvc"
+   ],
+   "zero_shot": {
+    "g1_units_dvc": {
+     "score": 0.5817308924532336,
+     "sd_over_images": 0.25000332796766894,
+     "threshold": 0.85,
+     "threshold_at_end_of_grid": false,
+     "ceiling": false,
+     "highest_output": 0.9840545058250427,
+     "share_at_highest": 2.1745275838824015e-06,
+     "beside": {
+      "cl_recall": 0.7279449160920176,
+      "cl_precision": 0.49284737002069123,
+      "zone_cl_f1": 0.7481148685370568,
+      "cl_recall_t1": 0.5944107130006746,
+      "zone_pred_fraction": 0.20697190283555694,
+      "pred_fraction": 0.03910452954095723,
+      "label_fraction": 0.030502098419118447
+     }
+    }
+   },
+   "scores": [
+    {
+     "init": "scratch",
+     "k": 5,
+     "n": 3,
+     "complete": true,
+     "mean": 0.13801056640462994,
+     "sd": 0.012856031977303853,
+     "per_draw": [
+      0.12512740131677408,
+      0.15083929237819432,
+      0.13806500551892145
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.13801056640462994,
+     "wide_sd": 0.012856031977303853,
+     "per_draw_wide": [
+      0.12512740131677408,
+      0.15083929237819432,
+      0.13806500551892145
+     ],
+     "thresholds": [
+      0.15,
+      0.15,
+      0.25
+     ],
+     "thresholds_wide": [
+      0.15,
+      0.15,
+      0.25
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 0,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.5143393874168396,
+      0.44533613324165344,
+      0.4730297923088074
+     ],
+     "share_at_highest": [
+      2.1745275838824015e-06,
+      2.1745275838824015e-06,
+      2.1745275838824015e-06
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.041944723478594764,
+     "steps": 4,
+     "lr": 0.002,
+     "train_time_s": 0.22802409200024462,
+     "beside": {
+      "cl_recall": 0.4198075350451674,
+      "cl_precision": 0.0843082807382615,
+      "zone_cl_f1": 0.3459220508423562,
+      "cl_recall_t1": 0.17046184977222253,
+      "zone_pred_fraction": 0.96091307228206,
+      "pred_fraction": 0.9924058248345546,
+      "label_fraction": 0.03050209841911845
+     },
+     "minus_zero_shot": null
+    },
+    {
+     "init": "g1_units_dvc",
+     "k": 5,
+     "n": 3,
+     "complete": true,
+     "mean": 0.5549078672245937,
+     "sd": 0.04705139541785908,
+     "per_draw": [
+      0.5903193530755482,
+      0.5015180408284924,
+      0.5728862077697406
+     ],
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "wide_mean": 0.5549078672245937,
+     "wide_sd": 0.04705139541785908,
+     "per_draw_wide": [
+      0.5903193530755482,
+      0.5015180408284924,
+      0.5728862077697406
+     ],
+     "thresholds": [
+      0.85,
+      0.9,
+      0.85
+     ],
+     "thresholds_wide": [
+      0.85,
+      0.9,
+      0.85
+     ],
+     "at_end_of_grid": 0,
+     "at_end_of_wider_grid": 0,
+     "ceilings": 0,
+     "runs_with_a_picture_on_which_nothing_is_marked": 0,
+     "highest_outputs": [
+      0.9834886193275452,
+      0.9871236085891724,
+      0.9854810833930969
+     ],
+     "share_at_highest": [
+      2.1745275838824015e-06,
+      2.1745275838824015e-06,
+      2.1745275838824015e-06
+     ],
+     "saturated": 0,
+     "sd_over_images": 0.22272001001676298,
+     "steps": 4,
+     "lr": 0.0003,
+     "train_time_s": 0.2121317923335179,
+     "beside": {
+      "cl_recall": 0.6770814769137193,
+      "cl_precision": 0.493412201497527,
+      "zone_cl_f1": 0.7156755249379693,
+      "cl_recall_t1": 0.5161145578065266,
+      "zone_pred_fraction": 0.17445798425909784,
+      "pred_fraction": 0.03375011778691079,
+      "label_fraction": 0.03050209841911845
+     },
+     "minus_zero_shot": -0.026823025228639885
+    }
+   ],
+   "to_scratch": [
+    {
+     "a": "g1_units_dvc",
+     "b": "scratch",
+     "k": 5,
+     "draws": [
+      0,
+      1,
+      2
+     ],
+     "per_draw": [
+      0.4651919517587741,
+      0.35067874845029806,
+      0.4348212022508192
+     ],
+     "mean": 0.41689730081996385,
+     "sd": 0.059323419615438196,
+     "per_draw_wide": [
+      0.4651919517587741,
+      0.35067874845029806,
+      0.4348212022508192
+     ],
+     "wide_mean": 0.41689730081996385,
+     "wide_sd": 0.059323419615438196,
+     "floor": 0.03,
+     "reading": "up",
+     "why": "",
+     "runs_with_a_ceiling": 0,
+     "runs_that_mark_nothing_on_a_picture": 0
+    }
+   ],
+   "pairs": [],
+   "flags": [],
+   "to_scratch_carried": [
+    {
+     "a": "g1_units_dvc",
+     "b": "scratch",
+     "over_k": "at one k only",
+     "readings": [
+      "up"
+     ]
+    }
+   ],
+   "pairs_carried": [],
+   "use_of_labels": [
+    {
+     "init": "g1_units_dvc",
+     "reading": "not read on this test: the from-scratch runs are not a sound yardstick here (addendum)"
+    }
+   ]
+  }
+ },
+ "jobs_planned": 14,
+ "note": "development form: scored on the real VALIDATION parts alone; no test image; no composite score",
+ "jobs_with_a_record": 14,
+ "versions_of_the_code_among_the_records": 1
+}

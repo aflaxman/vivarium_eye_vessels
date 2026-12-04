@@ -1,0 +1,22 @@
+**6.6 A null pair: the SAME trees, the capillary bed drawn again.** This is a test of my own, added because of section 3.5; its rule was written into `verify/log.md` at 10:05 and 10:14, before any training of mine (my first plan, a null with other noise only, was dropped before any training when the correlations showed that it would be no yardstick; the log has both).
+
+- **The set.** The 24 eyes of the experiment grown under `U.json` as whole runs (all 24 have the builder's U digests in every leaf), laid into the bed generator's cache under the numbers 7501 to 7524. The generator keys every draw, and the traits it adds to an eye, by that number, so it builds ANOTHER bed on the trees, landmarks and avascular zone of the U eye; the noise seed is another too. Renderer, device, form, label rules, pictures per eye and layout are the builder's, by copies of its scripts (`code/bnull2/`: two marked lines of `tt_paths.py` changed). The trees are the same: the large-vessel label agrees with U's by a Dice of 0.97 (S 0.45, B\* 0.69). The pictures are about as far from U's as those of B\*, farther in the deep slab: correlation 0.43 (slab of both; S 0.35, B\* 0.47), 0.57 (superficial; 0.36, 0.54), 0.12 (deep; 0.24, 0.27). Label fractions and mean grey are U's to within 2 % (`work/v_null2_sets.json`).
+- **The trainings.** The harness's training of a simulated set exactly as the builder's records name it (U-Net, 2,000 steps, batch 4, rate 0.002, one thread, seeds 0, 1, 2), by the direct calls that gave the builder's saved network again bit for bit (section 4), one at a time through a queue of my own that took turns with the other experiment's queue. Scored on the validation parts alone, behind the guards, in the two readings of the addendum.
+- **The rule, fixed beforehand**: d = null minus the builder's U, seed by seed. (a) If the null pair passes the addendum's rule on a test, another draw of the bed on the same trees gives that word, and the experiment's word on that test is no evidence for the trees. (b) If its mean is under half the floor in both readings and no single difference reaches the floor, the differences of the experiment stand beside that yardstick. (c) Anything else is in between.
+
+**ROSE-1 deep (cl-F1 within 3 px, five validation images; floor 0.066):**
+
+| | seed 0 | seed 1 | seed 2 | mean | minus U: mean (SD; the three) | by the addendum's rule |
+|---|---|---|---|---|---|---|
+| U, reading 1 | 0.3774 | 0.5663 | 0.5698 | 0.5045 | | |
+| **NULL (U's trees, another bed), reading 1** | 0.4961 | 0.6010 | 0.6430 | 0.5800 | **+0.0755** (0.0421; +0.1187, +0.0347, +0.0732) | better |
+| S, reading 1 | 0.4762 | 0.6781 | 0.6480 | 0.6008 | +0.0963 (0.0169) | better |
+| B\*, reading 1 | 0.3980 | 0.6482 | 0.6541 | 0.5668 | +0.0622 (0.0361) | nothing |
+| U, reading 2 | 0.3774 | 0.5628 | 0.5819 | 0.5073 | | |
+| **NULL, reading 2** | 0.4961 | 0.6226 | 0.6496 | 0.5894 | **+0.0821** (0.0319; +0.1187, +0.0598, +0.0677) | better |
+| S, reading 2 | 0.4762 | 0.6781 | 0.6612 | 0.6052 | +0.0978 (0.0180) | better |
+| B\*, reading 2 | 0.3980 | 0.6533 | 0.6587 | 0.5700 | +0.0626 (0.0371) | nothing |
+
+**The null pair reads "better" by the addendum's rule, in both readings: case (a).** A set with the unchanged trees and another draw of the capillary bed scores 7.6 to 8.2 points above the builder's U, between B\* (6.2) and S (9.6 to 9.8). Against the null S reads nothing (+0.021, +0.016) and B\* reads nothing (-0.013, -0.020). The null is above U in 13 of 15 cells of image and seed and has the profile of S and B\*: more recall than U (0.75, 0.70, 0.73 against 0.68, 0.61, 0.64) and a higher score in the graders' zone (zone cl-F1 0.76, 0.73, 0.76 against 0.71, 0.68, 0.69); inside 0.6 mm 0.739, 0.726, 0.752 (U 0.70; S 0.76; B\* 0.75; existing set 0.74). Its seed 0 is the capped kind of network that seed 0 gave the other three (highest output 0.795).
+
+So the experiment's one "better" is what another draw of the bed gives with no tree changed. On this test the builder's U set is a low draw: everything that is not that very set lies 6 to 10 points above it, whatever its trees: S, B\*, the null, and (in the seeds without a ceiling) the existing set of other eyes.

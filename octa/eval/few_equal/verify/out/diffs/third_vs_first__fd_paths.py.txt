@@ -1,0 +1,55 @@
+1c1
+< """Where the development form of the few-label test keeps its things. This module loads no PyTorch.
+---
+> """Where the THIRD few-label experiment (both arms at the same rate) keeps its things. This module loads no PyTorch.
+3c3,7
+<     eval/few_dev/
+---
+> A copy of eval/few_rate/build/code/fd_paths.py (itself a copy of the first test's), changed for another folder (the
+> changes are listed in ../log.md and in logs/diff_fd_paths.txt). The folders of the two earlier experiments,
+> eval/few_dev/ and eval/few_rate/, are READ (their addenda and records) and never written.
+> 
+>     eval/few_equal/build/
+5,10c9,16
+<       code/              this folder (modules fd_*.py: they import the harness in eval/code and change no file of it)
+<       runs/              one JSON record per training and per zero-shot reading (never eval/runs or eval/runs_dev)
+<       logs/              queue.log, queue_jobs.jsonl, one log per job, the two lock files, the blind timings
+<       results.md, results.json   the tables, written by fd_tables.py from runs/
+<       log.md             the running log of the stage
+<       tests_out/         what the planted tests write (synthetic pictures and tiny runs; nothing of a result)
+---
+>       code/              this folder: fd_*.py are copies of the earlier modules (fd_guards.py, fd_machine.py and
+>                          fd_tables.py unchanged from the first test), fe_*.py are new; they import the harness in
+>                          eval/code and change no file of it
+>       runs/              one JSON record per training or reading (never eval/runs, eval/runs_dev or an earlier folder)
+>       logs/              queue.log, queue_jobs.jsonl, one log per job, the two lock files, the diffs of the copies
+>       results.md, results.json   the tables, written by fe_tables.py from runs/
+>       log.md, answer.md  the running log and the answer
+>       tests_out/         what the planted tests write (nothing of a result)
+12c18
+< FEW_DEV_ROOT in the environment moves runs/, logs/, addendum.md and the tables to another folder. Only the planted
+---
+> FEW_EQUAL_ROOT in the environment moves runs/, logs/, addendum.md and the tables to another folder. Only the planted
+22,24c28,30
+< HERE = Path(__file__).resolve().parent  # eval/few_dev/code
+< REAL_ROOT = HERE.parent  # eval/few_dev
+< EVAL = REAL_ROOT.parent  # eval
+---
+> HERE = Path(__file__).resolve().parent  # eval/few_equal/build/code
+> REAL_ROOT = HERE.parent  # eval/few_equal/build
+> EVAL = REAL_ROOT.parent.parent  # eval
+27c33
+< ROOT = Path(os.environ.get("FEW_DEV_ROOT", str(REAL_ROOT))).resolve()
+---
+> ROOT = Path(os.environ.get("FEW_EQUAL_ROOT", str(REAL_ROOT))).resolve()
+39c45,52
+< RESTRICTED_FEW_DEV = OCTA / "restricted" / "few_dev"  # the only place for anything that shows a ROSE picture or label (nothing is written there so far)
+---
+> 
+> FIRST = Path(os.environ.get("FEW_EQUAL_FIRST", str(EVAL / "few_dev"))).resolve()  # the first few-label test: read, never written
+> FIRST_RUNS = FIRST / "runs"
+> FIRST_ADDENDUM = FIRST / "addendum.md"
+> FIRST_CODE = FIRST / "code"
+> SECOND = EVAL / "few_rate" / "build"  # the second experiment: read, never written
+> SECOND_RUNS = SECOND / "runs"
+> SECOND_ADDENDUM = SECOND / "addendum.md"

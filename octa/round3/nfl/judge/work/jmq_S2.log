@@ -1,0 +1,32 @@
+a_in_b pieces 164760 without 617 other lumen 241 other label 0 | inside um [0.02950522407263456, 52.53008247197788, 168.10477604438628, 218.658812778459] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 17, 'deep': 558, 'connecting': 42} drawn 0
+b_in_a pieces 164860 without 717 other lumen 241 other label 0 | inside um [0.03262093495992602, 50.04430799113258, 155.48207641524948, 221.07152395538776] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 13, 'deep': 654, 'connecting': 50} drawn 0
+01:27:54 exit 0 6001_halo0.2_vs_default_saved.json load 3.93
+a_in_b pieces 164880 without 138 other lumen 62 other label 0 | inside um [0.02950522407263456, 41.993815795514095, 97.92685727842246, 133.02766726916926] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 119, 'connecting': 19} drawn 0
+b_in_a pieces 164860 without 118 other lumen 62 other label 0 | inside um [0.03262093495992602, 35.68051991748222, 91.23575244861807, 146.7723759837627] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 113, 'connecting': 5} drawn 0
+01:28:52 exit 0 6001_halo0.4_vs_default_saved.json load 3.72
+a_in_b pieces 164885 without 25 other lumen 0 other label 0 | inside um [0.20923549098750271, 57.50978979275878, 105.20867436582769, 123.78733604177982] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 25, 'connecting': 0} drawn 0
+b_in_a pieces 164860 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+01:29:55 exit 0 6001_halo0.6_vs_default_saved.json load 3.41
+a_in_b pieces 164860 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 164860 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+01:30:52 exit 0 6001_halo0.8_vs_default_saved.json load 3.90
+a_in_b pieces 164860 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 164860 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+01:32:01 exit 0 6001_halo1.5_vs_default_saved.json load 3.89
+a_in_b pieces 146994 without 652 other lumen 293 other label 12 | inside um [0.18424084305390664, 44.79474289685159, 191.15470939867672, 367.88415489954104] | by bed {'nerve fibre layer': 0, 'superficial': 38, 'intermediate': 40, 'deep': 525, 'connecting': 49} drawn 0
+b_in_a pieces 146941 without 599 other lumen 293 other label 12 | inside um [0.3752006484352144, 56.480407687820474, 201.27002118386645, 356.59666974263746] | by bed {'nerve fibre layer': 0, 'superficial': 28, 'intermediate': 31, 'deep': 507, 'connecting': 33} drawn 0
+01:32:39 exit 0 6003_halo0.2_vs_default_saved.json load 3.49
+a_in_b pieces 146972 without 85 other lumen 36 other label 0 | inside um [0.6070123320478515, 35.89512376689874, 84.40040306199147, 97.33176546196364] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 83, 'connecting': 2} drawn 0
+b_in_a pieces 146941 without 54 other lumen 36 other label 0 | inside um [1.217973042120235, 60.11000055703075, 115.61113877758085, 123.39480711555639] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 54, 'connecting': 0} drawn 0
+01:33:03 exit 0 6003_halo0.4_vs_default_saved.json load 3.45
+a_in_b pieces 146972 without 81 other lumen 24 other label 0 | inside um [0.6070123320478515, 36.70688213114559, 84.7596916202229, 97.33176546196364] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 79, 'connecting': 2} drawn 0
+b_in_a pieces 146941 without 50 other lumen 24 other label 0 | inside um [1.217973042120235, 67.32832226078244, 116.01696246888649, 123.39480711555639] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 50, 'connecting': 0} drawn 0
+01:36:31 exit 0 6003_halo0.6_vs_default_saved.json load 2.69
+a_in_b pieces 146941 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 146941 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+01:40:51 exit 0 6003_halo0.8_vs_default_saved.json load 4.43
+a_in_b pieces 146941 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+b_in_a pieces 146941 without 0 other lumen 0 other label 0 | inside um None | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 0, 'deep': 0, 'connecting': 0} drawn 0
+01:45:13 exit 0 6003_halo1.5_vs_default_saved.json load 5.01
+a_in_b pieces 140273 without 1020 other lumen 363 other label 0 | inside um [0.05170794584685723, 62.085721877317425, 182.82830169207034, 307.4571694433523] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 26, 'deep': 939, 'connecting': 55} drawn 0
+b_in_a pieces 140407 without 1154 other lumen 363 other label 0 | inside um [0.04683816578809896, 63.605149414984524, 216.51489131604748, 325.77450292202735] | by bed {'nerve fibre layer': 0, 'superficial': 0, 'intermediate': 30, 'deep': 1037, 'connecting': 87} drawn 0

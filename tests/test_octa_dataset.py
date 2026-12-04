@@ -1,0 +1,2527 @@
+"""A data set of the OCTA instrument: its files, its tables and what it says of itself.
+
+The package has no generator of capillary beds yet, so every data set of these tests is
+made of networks that are given: stand-ins that ``octa_helpers`` builds and
+``as_format`` makes into networks of the exchange format, saved to a directory as a
+command reads them. Three of them make the eyes of the tests: the synthetic network
+with its avascular zone, a little eye with a deep mesh, and a tree. Their pictures are
+of a small pattern, 100 A-scans over 1 mm, which the params of a run put in the place
+of the pattern of a preset.
+
+Four data sets are made once for the whole file (``two_eyes``, ``harness_set``,
+``six_presets``, ``off_the_fovea``); a test that changes a data set works on a copy.
+What is held:
+
+- the tree of a run, that a second run writes nothing, and that two commands with eyes
+  of their own and a closing step give the files of one run, byte for byte but for the
+  seconds of ``times/``;
+- that every scan is rendered with the settings that the instrument has no step for at
+  the values at which their steps do nothing, and that rows, ``run.json`` and README
+  say so;
+- the folders in the layout of the evaluation harness, with whole eyes on either side
+  of the cut that the harness makes;
+- that no real picture is read and that Vivarium is not loaded;
+- the data dictionary against the files, and the README as it is written: its
+  versions, its lines of code, its formulas, and the sentences that follow from a run;
+- the fixation offset of a scene and the side of an eye;
+- what is refused, by the name of the argument.
+"""
+
+import dataclasses
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import types
+from collections.abc import Iterator, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+import pytest
+import yaml
+from click.testing import CliRunner
+from octa_helpers import (
+    PATTERN,
+    Tables,
+    as_format,
+    forked_tree,
+    gate_network,
+    little_eye,
+    network,
+    vessel,
+)
+from PIL import Image
+
+from vivarium_eye_vessels.octa import acquire, dataset, labels, presets, randomise
+from vivarium_eye_vessels.octa.presets import PRESETS, preset
+from vivarium_eye_vessels.retina import geometry, interchange
+from vivarium_eye_vessels.retina import network as provenance
+from vivarium_eye_vessels.retina import plexus
+from vivarium_eye_vessels.retina.dataset import DatasetError, UnusableDirectory
+
+# The small pattern in the place of that of a preset, as the params of a run give it.
+SMALL = {"presets": {"angiovue_3mm": dict(PATTERN)}}
+SMALL_DEVICE = preset("angiovue_3mm", **PATTERN)
+# What every run of these tests asks for unless a test says otherwise.
+ASKED: dict[str, Any] = {"presets": ["angiovue_3mm"], "fields": ["fovea"], "params": SMALL}
+ASKED_OF_A_RUN: dict[str, Any] = {"presets": ["angiovue_3mm"], "params": SMALL}
+SLABS = ("superficial", "deep", "all")
+SHARED = (
+    "README.md",
+    "DATA_DICTIONARY.md",
+    "run.json",
+    "dataset.json",
+    "labels.json",
+    "scans.parquet",
+    "eyes.parquet",
+)
+# What the reader of the evaluation harness asks of a folder: the keys of meta.json,
+# the devices and the slabs that it knows, and the least side of a picture.
+HARNESS_KEYS = ["layout", "name", "pixel_size_um", "device", "slab", "labels"]
+HARNESS_DEVICES = (
+    "optovue_rtvue_xr",
+    "zeiss_plex_elite",
+    "zeiss_cirrus",
+    "topcon_triton",
+    "heidelberg_spectralis",
+    "generic",
+)
+HARNESS_SLABS = ("svc", "dvc", "inner_retina")
+HARNESS_LEAST_SIDE = 96
+# The label folders of each folder of the harness, by the end of its name.
+LABEL_FOLDERS = {
+    "svc": ["all", "thick", "thin"],
+    "inner_retina": ["large"],
+    "dvc": ["thin"],
+}
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to
+    raise where it would otherwise warn. A data set is made there as well."""
+    with np.errstate(all="raise"):
+        yield
+
+
+# ----------------------------------------------------------------------------
+# the networks and the data sets of these tests
+# ----------------------------------------------------------------------------
+def with_speed(tables: Tables, speed: float) -> Tables:
+    """A network of the helpers with one speed for the blood of every piece; NaN for a
+    network without a solved flow."""
+    nodes, segments, meta = tables
+    segments = segments.copy()
+    segments["speed"] = speed
+    if "flow" in segments:
+        segments["flow"] = speed * np.pi * segments["radius"] ** 2
+    return nodes, segments, meta
+
+
+def as_another_eye(tables: Tables, seed: int, pit_width: float) -> Tables:
+    """The network of an eye as that of another: with another seed and another trait."""
+    nodes, segments, meta = tables
+    return nodes, segments, {**meta, "seed": seed, "traits": {"pit_width": pit_width}}
+
+
+def stand_ins() -> dict[int, Tables]:
+    """The networks of the four eyes of these tests, none with a solved flow: the
+    synthetic network with its zone, two little eyes with a deep mesh, and a tree. At
+    the seed 0 of a data set the eyes 0 and 2 are written as left eyes."""
+    still = with_speed(little_eye(), np.nan)
+    return {
+        0: gate_network(named=True),
+        1: still,
+        2: as_another_eye(still, 8, 0.35),
+        3: forked_tree(),
+    }
+
+
+def saved(directory: Path, name: str, tables: Tables) -> None:
+    """Write a network of the helpers to a directory as a network of the exchange
+    format, under the name with which its four files begin."""
+    interchange.save(directory / name, *as_format(tables))
+
+
+def written(out: Path, eyes: Sequence[int], given: Path, **more: Any) -> Path:
+    """A data set of ``eyes`` in ``out``, made of the networks of a directory with
+    what these tests ask for and with what ``more`` puts in its place."""
+    with np.errstate(all="raise"):
+        dataset.write_dataset(out, eyes, networks=given, **{**ASKED, **more})
+    return out
+
+
+@pytest.fixture(scope="module")
+def networks(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A directory with the network of every eye of these tests in the field about its
+    fovea, and the tree a second time in a field that was given by its centre."""
+    directory = tmp_path_factory.mktemp("networks")
+    for eye, tables in stand_ins().items():
+        saved(directory, f"e{eye:05d}_ffovea", tables)
+    saved(directory, "e00003_fc+0100_-0050", forked_tree())
+    return directory
+
+
+@pytest.fixture(scope="module")
+def two_eyes(tmp_path_factory: pytest.TempPathFactory, networks: Path) -> Path:
+    """The data set of a run on two networks: one preset, two scans of each scene."""
+    out = tmp_path_factory.mktemp("two_eyes") / "out"
+    return written(out, [0, 1], networks, scans_per_scene=2)
+
+
+@pytest.fixture(scope="module")
+def harness_set(tmp_path_factory: pytest.TempPathFactory, networks: Path) -> Path:
+    """A data set with enough scans for the folders of the harness, and with every
+    kind of file that a run can write: four eyes, three nominal scans of each, the
+    labels on the fine grid and as pictures, and the networks."""
+    out = tmp_path_factory.mktemp("harness_set") / "out"
+    return written(
+        out,
+        [0, 1, 2, 3],
+        networks,
+        scans_per_scene=3,
+        amount=0.0,
+        fine_labels=True,
+        png_labels=True,
+        keep_networks=True,
+    )
+
+
+@pytest.fixture(scope="module")
+def six_presets(tmp_path_factory: pytest.TempPathFactory, networks: Path) -> Path:
+    """A data set of one eye with each of the six presets, on the small pattern."""
+    out = tmp_path_factory.mktemp("six_presets") / "out"
+    small = {"presets": {name: dict(PATTERN) for name in PRESETS}}
+    return written(out, [3], networks, presets=list(PRESETS), amount=0.0, params=small)
+
+
+@pytest.fixture(scope="module")
+def off_the_fovea(tmp_path_factory: pytest.TempPathFactory, networks: Path) -> Path:
+    """A data set of one eye in a field that was given by its centre."""
+    out = tmp_path_factory.mktemp("off_the_fovea") / "out"
+    return written(out, [3], networks, fields=[(0.1, -0.05)], amount=0.0)
+
+
+def begun(out: Path, eyes: Sequence[int], given: Path, **more: Any) -> Any:
+    """A data set that is begun and has no scan yet: its directory with its run.json,
+    as a run prepares it before its first eye."""
+    asked = {
+        "scans_per_scene": 1,
+        "amount": 1.0,
+        "population": "healthy",
+        "seed": 0,
+        "slabs": None,
+        "legacy_networks": False,
+        "keep_networks": False,
+        "flow": False,
+        "harness": True,
+        "fine_labels": False,
+        "png_labels": False,
+        "fixation": True,
+        "mirror": True,
+        "eye_digits": None,
+        **ASKED,
+        **more,
+    }
+    return dataset._prepared(out, eyes, networks=given, **asked)
+
+
+def joined(names: Sequence[str]) -> str:
+    """Names in a sentence, as a document writes them: `a`, `b` and `c`."""
+    quoted = [f"`{name}`" for name in names]
+    return quoted[0] if len(quoted) == 1 else f"{', '.join(quoted[:-1])} and {quoted[-1]}"
+
+
+def files_of(directory: Path) -> dict[str, bytes]:
+    """Every file under a directory by its place, with its bytes."""
+    return {
+        path.relative_to(directory).as_posix(): path.read_bytes()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+def read_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def scan_ids(
+    eyes: Sequence[int], scans: int, field: str = "fovea", number: int = 0
+) -> list[str]:
+    """The names of the scans of some eyes in one field with one preset."""
+    return [
+        f"e{eye:05d}_f{field}_p{number}_s{scan:03d}" for eye in eyes for scan in range(scans)
+    ]
+
+
+def picture_of(path: Path) -> np.ndarray:
+    with Image.open(path) as picture:
+        assert picture.mode == "L", path
+        return np.asarray(picture).copy()
+
+
+def section(readme: str, heading: str) -> str:
+    """The text of one section of a README, without its heading."""
+    found = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", readme, re.M | re.S)
+    assert found, f"The README has no section {heading!r}."
+    return found.group(1)
+
+
+def sentences(text: str) -> str:
+    """The text of a document as one line, as its sentences read."""
+    return " ".join(text.split())
+
+
+def a_copy(of: Path, tmp_path: Path) -> Path:
+    """A copy of a data set that a test may change."""
+    return Path(shutil.copytree(of, tmp_path / "copy"))
+
+
+# ----------------------------------------------------------------------------
+# the tree of a run, a second run, and several commands for one data set
+# ----------------------------------------------------------------------------
+def test_a_run_writes_the_tree_of_a_data_set(two_eyes: Path) -> None:
+    ids = scan_ids([0, 1], 2)
+    expected = {
+        *SHARED,
+        *(f"scans/{scan}.json" for scan in ids),
+        *(f"times/{scan}.json" for scan in ids),
+        *(f"labels/{scan}.npz" for scan in ids),
+        *(f"images/{slab}/{scan}.png" for slab in SLABS for scan in ids),
+        # the device removes projections from the deep slab alone
+        *(f"raw/deep/{scan}.png" for scan in ids),
+    }
+
+    found = files_of(two_eyes)
+
+    assert set(found) == expected
+    # equal stems in every folder, and pictures and labels of one size
+    for place in found:
+        if place.endswith(".png"):
+            assert picture_of(two_eyes / place).shape == (100, 100), place
+    for scan in ids:
+        with np.load(two_eyes / "labels" / f"{scan}.npz") as arrays:
+            assert len(arrays.files) == 35
+            assert {arrays[name].shape for name in arrays.files} == {(100, 100)}, scan
+    # four scans are too few for a folder of the harness, and the data set says so
+    said = read_json(two_eyes / "dataset.json")
+    assert said["harness"] == {}
+    assert sorted(said["harness_folders_not_written"]) == [
+        "angiovue_3mm__dvc",
+        "angiovue_3mm__inner_retina",
+        "angiovue_3mm__svc",
+    ]
+    assert "fewer than 9 scans" in said["harness_folders_not_written"]["angiovue_3mm__svc"]
+
+
+def test_the_tables_are_the_rows_of_the_scans_and_hold_no_time(two_eyes: Path) -> None:
+    scans = pd.read_parquet(two_eyes / "scans.parquet")
+    rows = [read_json(path) for path in sorted((two_eyes / "scans").glob("*.json"))]
+
+    assert list(scans["id"]) == [row["id"] for row in rows] == scan_ids([0, 1], 2)
+    assert [column.name for column in dataset.TABLES["scans.parquet"][1]][:6] == [
+        "id",
+        "eye",
+        "field",
+        "preset",
+        "scan",
+        "seed",
+    ]
+    for row, (_, of_table) in zip(rows, scans.iterrows()):
+        assert list(row) == [*scans.columns, "network"]
+        assert all(of_table[column] == row[column] for column in scans.columns), row["id"]
+    # the seconds of a scan are in a file of their own: no column is a time, a date or a
+    # path, and the same scans give the same rows
+    for table in ("scans.parquet", "eyes.parquet"):
+        for column in pq.read_schema(two_eyes / table).names:
+            assert not re.search(r"second|time|date|path|directory", column), column
+    assert set(read_json(two_eyes / "times" / f"{rows[0]['id']}.json")) == {
+        "network",
+        "scene",
+        "acquisition",
+        "labels",
+        "files",
+    }
+    # the seed of a scan is a 64-bit word of the seed of the data set, the stream of
+    # the scans, the eye, the field, the number of the preset and the scan
+    for row in rows:
+        words = [0, 7101, row["eye"], 0, 0, 0, 0, row["scan"]]
+        word = np.random.SeedSequence(words).generate_state(1, np.uint64)[0]
+        assert row["seed"] == str(int(word))
+
+
+def test_a_second_run_writes_nothing(two_eyes: Path, networks: Path) -> None:
+    def state() -> dict[str, tuple[int, bytes]]:
+        return {
+            path.relative_to(two_eyes).as_posix(): (
+                path.stat().st_mtime_ns,
+                path.read_bytes(),
+            )
+            for path in sorted(two_eyes.rglob("*"))
+            if path.is_file()
+        }
+
+    before = state()
+
+    written(two_eyes, [0, 1], networks, scans_per_scene=2)
+    dataset.finish_dataset(two_eyes)
+
+    assert state() == before
+
+
+def test_two_commands_with_eyes_of_their_own_give_the_data_set_of_one(
+    two_eyes: Path, networks: Path, tmp_path: Path
+) -> None:
+    """Two commands fill a fresh directory, each with one of the two eyes and without
+    the closing step, the second eye first; the closing step is then run alone. Every
+    file is the file of the one run, to the byte, but for the seconds of the scans."""
+    out = tmp_path / "out"
+    params = tmp_path / "small.yaml"
+    params.write_text(yaml.safe_dump(SMALL, sort_keys=False), encoding="utf-8")
+    asked = ["--presets", "angiovue_3mm", "--fields", "fovea", "--scans-per-scene", "2"]
+    asked += ["--networks", str(networks), "--params", str(params)]
+    runner = CliRunner()
+
+    for eye in ("1", "0"):
+        result = runner.invoke(dataset.main, [str(out), "--eyes", eye, *asked, "--no-finish"])
+        assert result.exit_code == 0, result.output
+        assert "not closed" in result.output
+    # nothing that the scans share is there before the closing step, but run.json
+    assert [name for name in SHARED if (out / name).exists()] == ["run.json"]
+    closed = runner.invoke(dataset.main, [str(out), "--finish"])
+    assert closed.exit_code == 0, closed.output
+
+    one_run, in_pieces = files_of(two_eyes), files_of(out)
+    assert set(in_pieces) == set(one_run)
+    differing = sorted(place for place in one_run if in_pieces[place] != one_run[place])
+    assert all(place.startswith("times/") for place in differing), differing
+    assert differing, "the seconds of two runs are the same to the last digit"
+
+
+def test_a_run_that_was_stopped_is_taken_up_again(
+    two_eyes: Path, networks: Path, tmp_path: Path
+) -> None:
+    """A run is stopped before the row of its last scan is written. The closing step
+    refuses the data set and leaves it without a README; the same command writes the
+    scan that has no row, and no other, and ends with the data set of a whole run."""
+    out = a_copy(two_eyes, tmp_path)
+    last = scan_ids([1], 2)[-1]
+    (out / "scans" / f"{last}.json").unlink()
+    (out / "labels" / f"{last}.npz").unlink()
+    before = {path: path.stat().st_mtime_ns for path in out.rglob("*") if path.is_file()}
+
+    with pytest.raises(DatasetError, match=f"not finished: eye 1 lacks the scans '{last}'"):
+        dataset.finish_dataset(out)
+    assert not (out / "README.md").exists()
+    with pytest.raises(DatasetError, match="not finished"):
+        dataset.check_dictionary(out)
+
+    written(out, [0, 1], networks, scans_per_scene=2)
+
+    whole, taken_up = files_of(two_eyes), files_of(out)
+    differing = sorted(place for place in whole if taken_up.get(place) != whole[place])
+    assert set(taken_up) == set(whole) and differing == [f"times/{last}.json"]
+    # the files of the scans that had their rows were not written a second time
+    rewritten = {
+        path.relative_to(out).as_posix()
+        for path, time in before.items()
+        if path.exists() and path.stat().st_mtime_ns != time
+    }
+    assert all(last in place or "/" not in place for place in rewritten), rewritten
+
+
+def test_every_scan_is_rendered_without_the_settings_that_have_no_step(
+    two_eyes: Path,
+) -> None:
+    """While the acquisition or the labels refuse a setting of a scan, a data set holds
+    every scan with that setting at the value at which its step does nothing: the
+    scans were drawn with motion, and none has it. The rows name the settings, as
+    run.json does, and the README says what the data set is for. Every other setting
+    of a row is the one that the randomiser drew for the seed of the scan."""
+    scans = pd.read_parquet(two_eyes / "scans.parquet")
+    settings = read_json(two_eyes / "run.json")["settings"]
+    off = settings["settings_not_rendered"]
+
+    assert off == dataset._settings_without_a_step() == {"blinks": 0, "motion": 0.0}
+    assert list(scans["settings_not_rendered"]) == ["blinks,motion"] * len(scans)
+    for _, row in scans.iterrows():
+        drawn = randomise.draw(SMALL_DEVICE, int(row["seed"]))
+        assert drawn.motion > 0 and row["motion"] == 0.0 and row["blinks"] == 0
+        for field in dataclasses.fields(drawn):
+            if field.name not in off:
+                assert row[field.name] == getattr(drawn, field.name), field.name
+    head = sentences((two_eyes / "README.md").read_text(encoding="utf-8").split("\n## ")[0])
+    assert "**This is not a data set of the instrument.**" in head
+    assert "no step yet for 2 settings of a scan: `blinks` and `motion`" in head
+    assert "(`blinks` 0, `motion` 0.0)" in head and "`settings_not_rendered`" in head
+    described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
+    assert (
+        "Empty where every setting was rendered."
+        in described["settings_not_rendered"].meaning
+    )
+
+
+# ----------------------------------------------------------------------------
+# the folders of the evaluation harness
+# ----------------------------------------------------------------------------
+def test_a_folder_of_the_harness_is_what_the_harness_reads(harness_set: Path) -> None:
+    run = read_json(harness_set / "run.json")
+    folders = sorted(path.name for path in (harness_set / "harness").iterdir())
+    assert folders == [f"angiovue_3mm__{slab}" for slab in ("dvc", "inner_retina", "svc")]
+    pictures_of = {"svc": "superficial", "inner_retina": "all", "dvc": "deep"}
+
+    for folder in folders:
+        directory = harness_set / "harness" / folder
+        slab = folder.split("__")[1]
+        meta = read_json(directory / "meta.json")
+        assert list(meta) == HARNESS_KEYS
+        assert meta["layout"] == "octa-simset-1"
+        assert meta["name"] == f"vevocta_{run['digest'][:8]}_angiovue_3mm_{slab}"
+        assert meta["pixel_size_um"] == 10.0
+        assert meta["device"] == "optovue_rtvue_xr" and meta["device"] in HARNESS_DEVICES
+        assert meta["slab"] == slab and slab in HARNESS_SLABS
+        # only the label folders of the tests that the folder is for
+        label_folders = sorted(path.name for path in (directory / "labels").iterdir())
+        assert label_folders == LABEL_FOLDERS[slab] == sorted(meta["labels"])
+        assert sorted(path.name for path in directory.iterdir()) == [
+            "images",
+            "labels",
+            "meta.json",
+        ]
+        # the same stems in every folder; pictures and labels of one size; 0 and 255
+        stems = sorted(path.stem for path in (directory / "images").glob("*.png"))
+        assert len(stems) == 10
+        for stem in stems:
+            picture = picture_of(directory / "images" / f"{stem}.png")
+            assert picture.shape == (100, 100) and min(picture.shape) >= HARNESS_LEAST_SIDE
+            original = harness_set / "images" / pictures_of[slab] / f"{stem}.png"
+            assert (
+                directory / "images" / f"{stem}.png"
+            ).read_bytes() == original.read_bytes()
+        for label in label_folders:
+            marked = sorted(
+                path.stem for path in (directory / "labels" / label).glob("*.png")
+            )
+            assert marked == stems, (folder, label)
+            for stem in stems:
+                of_label = picture_of(directory / "labels" / label / f"{stem}.png")
+                assert of_label.shape == (100, 100) and set(np.unique(of_label)) <= {0, 255}
+        # one sentence and more for every label folder, with the tag of its rule
+        for label, said in meta["labels"].items():
+            assert "with the tag `start`" in said and "its record: {" in said, label
+
+        # the cut of the harness: the last tenth of the sorted names, one at the least
+        kept_back = max(1, len(stems) // 10)
+        eye_of = [int(stem[1:6]) for stem in stems]
+        assert not set(eye_of[:-kept_back]) & set(eye_of[-kept_back:]), folder
+        assert set(eye_of[:-kept_back]) == {0, 1, 2} and set(eye_of[-kept_back:]) == {3}
+
+    said = read_json(harness_set / "dataset.json")["harness"]
+    assert sorted(said) == folders
+    for folder in folders:
+        assert said[folder]["training_eyes"] == [0, 1, 2]
+        assert said[folder]["validation_eyes"] == [3]
+        assert said[folder]["training_scans"] == 9 and said[folder]["validation_scans"] == 1
+        assert said[folder]["left_out"] == scan_ids([3], 3)[1:]
+
+
+def test_the_labels_of_a_folder_are_the_labels_of_its_policies(harness_set: Path) -> None:
+    """A label of the harness is the label of its policy in the label file of the scan:
+    vessel where the policy marks a pixel. The folders hold a zone and a deep label:
+    the synthetic network has an avascular zone, and the little eyes a deep mesh."""
+    policy_of = {
+        ("svc", "all"): "policy_all",
+        ("svc", "thick"): "policy_thick",
+        ("svc", "thin"): "policy_thin",
+        ("inner_retina", "large"): "policy_large",
+        ("dvc", "thin"): "policy_deep",
+    }
+    marked: dict[str, int] = {}
+    for (slab, label), policy in policy_of.items():
+        directory = harness_set / "harness" / f"angiovue_3mm__{slab}" / "labels" / label
+        for path in sorted(directory.glob("*.png")):
+            with np.load(harness_set / "labels" / f"{path.stem}.npz") as arrays:
+                assert np.array_equal(picture_of(path) > 127, arrays[policy] > 0), path
+            marked[policy] = marked.get(policy, 0) + int((picture_of(path) > 127).sum())
+
+    assert all(marked[policy] > 100 for policy in policy_of.values()), marked
+    with np.load(harness_set / "labels" / f"{scan_ids([0], 1)[0]}.npz") as arrays:
+        assert arrays["zone_outline"].sum() > 1000 and arrays["zone_superficial"].sum() > 1000
+    with np.load(harness_set / "labels" / f"{scan_ids([1], 1)[0]}.npz") as arrays:
+        assert arrays["policy_deep"].sum() > 100
+
+
+@pytest.mark.parametrize(
+    "eyes, scans, validation_eyes, written_of_them, training, left_out",
+    [
+        # 25 eyes with 2 scans: the cut of the harness falls into the 23rd eye
+        (25, 2, 3, 4, 44, 2),
+        (7, 3, 1, 2, 18, 1),
+        (10, 1, 1, 1, 9, 0),
+        (100, 1, 10, 10, 90, 0),
+        (4, 3, 1, 1, 9, 2),
+    ],
+)
+def test_no_eye_has_pictures_on_both_sides_of_the_cut_of_the_harness(
+    eyes: int,
+    scans: int,
+    validation_eyes: int,
+    written_of_them: int,
+    training: int,
+    left_out: int,
+) -> None:
+    ids_by_eye = {5 * eye: scan_ids([5 * eye], scans) for eye in range(eyes)}
+    every = sorted(name for names in ids_by_eye.values() for name in names)
+    # as the harness cuts the names of all scans, an eye with several scans lies on both
+    # sides: the 23rd of 25 eyes with 2 scans, the last of 7 eyes with 3
+    kept_back = max(1, len(every) // 10)
+    on_both = {name[:6] for name in every[:-kept_back]} & {
+        name[:6] for name in every[-kept_back:]
+    }
+    assert sorted(on_both) == ([f"e{5 * (eyes - validation_eyes):05d}"] if scans > 1 else [])
+
+    split = dataset._harness_split(ids_by_eye)
+
+    assert split is not None
+    in_folder = sorted([*split["training"], *split["validation"]])
+    kept_back = max(1, len(in_folder) // 10)
+    assert in_folder[:-kept_back] == split["training"]
+    assert in_folder[-kept_back:] == split["validation"]
+    of_training = {name[:6] for name in split["training"]}
+    of_validation = {name[:6] for name in split["validation"]}
+    assert not of_training & of_validation
+    assert len(split["validation"]) == written_of_them and len(split["training"]) == training
+    assert len(split["left_out"]) == left_out
+    assert sorted([*in_folder, *split["left_out"]]) == every
+    # the validation eyes are the last tenth of the eyes, rounded, one at the least
+    assert set(split["validation_eyes"]) <= {
+        5 * eye for eye in range(eyes - validation_eyes, eyes)
+    }
+    assert split["training_eyes"] == [5 * eye for eye in range(eyes - validation_eyes)]
+
+
+def test_a_data_set_with_too_few_scans_has_no_folder_of_the_harness() -> None:
+    # fewer than nine scans of the eyes that are not kept back
+    assert dataset._harness_split({eye: scan_ids([eye], 2) for eye in range(5)}) is None
+    assert dataset._harness_split({0: scan_ids([0], 20)}) is None
+    assert dataset._harness_split({eye: scan_ids([eye], 9) for eye in range(2)}) is not None
+
+
+def test_a_scan_that_a_folder_of_the_harness_no_longer_holds_is_taken_out_of_it(
+    harness_set: Path, tmp_path: Path
+) -> None:
+    """A data set that got more eyes is closed again, and the split of a harness
+    folder can then leave out a scan that the folder held before (the scans of the
+    thirteenth of fourteen eyes with three scans each). The closing step takes the
+    picture and the labels of such a scan out of the folder, and leaves the data set
+    as one closing step writes it."""
+    out = a_copy(harness_set, tmp_path)
+    split = read_json(out / "dataset.json")["harness"]["angiovue_3mm__svc"]
+    assert split["left_out"] == ["e00003_ffovea_p0_s001", "e00003_ffovea_p0_s002"]
+    folder = out / "harness" / "angiovue_3mm__svc"
+    of_the_folder = sorted(path.stem for path in (folder / "images").iterdir())
+    held = folder / "images" / f"{of_the_folder[0]}.png"
+    # what an earlier closing step with another split would have left
+    left_behind = [
+        folder / where / f"{split['left_out'][0]}.png"
+        for where in ("images", *(f"labels/{label}" for label in LABEL_FOLDERS["svc"]))
+    ]
+    for path in left_behind:
+        shutil.copyfile(held, path)
+    with pytest.raises(DatasetError, match="scans that their folder of the harness does not"):
+        dataset.check_dictionary(out)
+
+    dataset.finish_dataset(out)
+
+    assert not any(path.exists() for path in left_behind)
+    assert files_of(out) == files_of(harness_set)
+    dataset.check_dictionary(out)
+
+
+def test_the_names_of_the_scans_sort_by_eye(networks: Path, tmp_path: Path) -> None:
+    """A data set that is begun with the eyes 5, 50 and 100000 gives an eye six digits
+    in its names, so that they sort by eye. A later command whose eyes need more digits
+    than the data set has is refused."""
+    job = begun(tmp_path / "out", [5, 50, 100000], networks, scans_per_scene=2)
+    settings = read_json(tmp_path / "out" / "run.json")["settings"]
+    assert settings["eye_digits"] == 6 == job.run.digits
+
+    names = {eye: dataset._expected_ids(settings, eye) for eye in (100000, 5, 50)}
+
+    every = sorted(name for of_eye in names.values() for name in of_eye)
+    assert every == [*names[5], *names[50], *names[100000]]
+    assert names[5][0] == "e000005_ffovea_p0_s000"
+    with pytest.raises(ValueError, match="has 7 digits.*eye_digits"):
+        written(tmp_path / "out", [1000000], networks, scans_per_scene=2)
+    # a data set of small eyes has five digits, and takes no eye of six
+    small = tmp_path / "small"
+    begun(small, [5], networks)
+    assert read_json(small / "run.json")["settings"]["eye_digits"] == 5
+    with pytest.raises(ValueError, match="has 6 digits"):
+        written(small, [100000], networks)
+    assert sorted(path.name for path in small.iterdir()) == ["run.json"]
+
+
+# ----------------------------------------------------------------------------
+# no real picture, no Vivarium
+# ----------------------------------------------------------------------------
+def test_a_data_set_is_made_without_a_real_picture_and_without_vivarium(
+    networks: Path, tmp_path: Path
+) -> None:
+    """A process whose data directory is empty and whose home holds nothing makes a
+    data set and closes it: no real picture is read. It has loaded the instrument, the
+    exchange format and the growth engine, whose rules of a data set it takes, and
+    neither Vivarium nor the validation package, which reads the real data."""
+    empty, home, out = tmp_path / "data", tmp_path / "home", tmp_path / "out"
+    empty.mkdir()
+    home.mkdir()
+    script = "\n".join(
+        [
+            "import sys",
+            "from vivarium_eye_vessels.octa import dataset",
+            f"small = {SMALL!r}",
+            f"dataset.write_dataset({str(out)!r}, [3], ['angiovue_3mm'], ['fovea'],",
+            f"    amount=0.0, networks={str(networks)!r}, params=small)",
+            f"dataset.check_dictionary({str(out)!r})",
+            "print('\\n'.join(sorted(name for name in sys.modules if 'vivarium' in name)))",
+        ]
+    )
+    environment = {**os.environ, "VEV_DATA_DIR": str(empty), "HOME": str(home)}
+
+    made = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=environment,
+    )
+
+    loaded = [name for name in made.stdout.split() if name.startswith("vivarium")]
+    assert "vivarium_eye_vessels.octa.dataset" in loaded
+    assert not [name for name in loaded if name.split(".")[0] == "vivarium"]
+    assert not [name for name in loaded if name.startswith("vivarium_eye_vessels.vnv")]
+    assert (out / "README.md").is_file()
+    assert list(empty.iterdir()) == [] and list(home.iterdir()) == []
+
+
+# ----------------------------------------------------------------------------
+# the data dictionary against the files, and the README as it is written
+# ----------------------------------------------------------------------------
+def test_a_fresh_data_set_fits_its_data_dictionary(
+    two_eyes: Path, harness_set: Path, six_presets: Path, off_the_fovea: Path
+) -> None:
+    for out in (two_eyes, harness_set, six_presets, off_the_fovea):
+        assert dataset.check_dictionary(out) is None
+
+
+def test_a_data_set_with_everything_has_every_file_of_the_dictionary(
+    harness_set: Path, networks: Path
+) -> None:
+    """The data set with the labels on the fine grid, the labels as pictures, the
+    networks and the folders of the harness has a file for every pattern of the data
+    dictionary, and every one of its files is one of a pattern."""
+    patterns = [
+        *dataset.TABLES,
+        *dataset.PICTURES,
+        *dataset.other_files(fine_labels=True, keep_networks=True, harness=True),
+    ]
+    as_expressions = {
+        pattern: re.compile(re.sub(r"<\w+>", "[^/]+", re.escape(pattern)))
+        for pattern in patterns
+    }
+    found = files_of(harness_set)
+
+    for pattern, expression in as_expressions.items():
+        assert any(expression.fullmatch(place) for place in found), pattern
+    for place in found:
+        assert any(
+            expression.fullmatch(place) for expression in as_expressions.values()
+        ), place
+    # without them a data set is described by fewer patterns
+    assert set(dataset.other_files()) < set(dataset.other_files(True, True, True))
+    assert "harness/<folder>/meta.json" not in dataset.other_files(harness=False)
+
+    # the labels on the fine grid: four times the A-scans a side, under a name of their own
+    scan = scan_ids([1], 1)[0]
+    with np.load(harness_set / "labels_fine" / f"{scan}.npz") as fine:
+        with np.load(harness_set / "labels" / f"{scan}.npz") as coarse:
+            assert len(fine.files) == 22 and {fine[name].shape for name in fine.files} == {
+                (400, 400)
+            }
+            assert {name.removesuffix("_fine") for name in fine.files} < set(coarse.files)
+            blocks = fine["lumen_superficial_fine"].reshape(100, 4, 100, 4).mean(axis=(1, 3))
+            assert np.allclose(blocks, coarse["lumen_superficial"], atol=1e-6)
+    # the labels as pictures: 0 and 255 for a truth value, the code for a code
+    with np.load(harness_set / "labels" / f"{scan}.npz") as arrays:
+        as_picture = picture_of(harness_set / "labels_png" / "visible_all" / f"{scan}.png")
+        assert np.array_equal(as_picture, 255 * arrays["visible_all"])
+        kinds = picture_of(harness_set / "labels_png" / "centreline_kind" / f"{scan}.png")
+        assert np.array_equal(kinds, arrays["centreline_kind"]) and set(np.unique(kinds)) == {
+            0,
+            1,
+            2,
+            3,
+        }
+        pictured = sorted(path.name for path in (harness_set / "labels_png").iterdir())
+        assert pictured == sorted(
+            name for name in arrays.files if arrays[name].dtype == np.uint8
+        )
+    # the networks of the scenes, as they were given
+    for eye in range(4):
+        for ending in ("_nodes.parquet", "_segments.parquet", "_layers.npz", ".json"):
+            kept = harness_set / "networks" / f"e{eye:05d}_ffovea_p0{ending}"
+            assert kept.read_bytes() == (networks / f"e{eye:05d}_ffovea{ending}").read_bytes()
+
+
+def test_the_codes_and_units_of_the_dictionary_are_those_of_the_files(
+    harness_set: Path,
+) -> None:
+    """What the data dictionary says of the values of a file is read from its sentences
+    and held against the files: the bytes of a truth value in a label file, the grey
+    levels of a label as a picture and in a folder of the harness, the codes of a kind,
+    and the shares, which lie between 0 and 1."""
+    dictionary = (harness_set / "DATA_DICTIONARY.md").read_text(encoding="utf-8")
+    text = sentences(dictionary)
+    rows = {
+        cells[0].strip("`"): cells[1:]
+        for cells in (
+            [cell.strip() for cell in line.strip("|").split(" | ")]
+            for line in dictionary.splitlines()
+            if line.startswith("| `")
+        )
+    }
+    scan = scan_ids([1], 1)[0]
+
+    in_label_file = re.search(r"held as bytes: (\d) False, (\d) True", text)
+    as_picture = re.search(r"label of truth values: (\d+) False, (\d+) True", text)
+    in_harness = re.search(r"as the harness reads it: (\d+) background, (\d+) vessel", text)
+    assert in_label_file and as_picture and in_harness
+    assert [int(code) for code in in_label_file.groups()] == [0, 1]
+    assert [int(code) for code in as_picture.groups()] == [0, 255]
+    assert [int(code) for code in in_harness.groups()] == [0, 255]
+    with np.load(harness_set / "labels" / f"{scan}.npz") as arrays:
+        described = [name for name in rows if name in arrays.files]
+        assert sorted(described) == sorted(arrays.files)
+        for name in arrays.files:
+            kind, unit = rows[name][0], rows[name][1]
+            assert arrays[name].dtype.name == kind, name
+            values = arrays[name]
+            if unit == "True or False":
+                assert set(np.unique(values)) <= {0, 1}, name
+            elif unit.startswith("share"):
+                assert values.min() >= 0.0 and values.max() <= 1.0, name
+            elif unit.startswith("1 artery"):
+                codes = {int(code) for code in re.findall(r"\b(\d) \w", unit)}
+                assert codes == {0, 1, 2, 3} and set(np.unique(values)) <= codes, name
+            else:
+                assert unit == "um" and values.min() >= 0.0, name
+        widest = float(arrays["calibre"].max())
+    # the calibre of a pixel is a lumen diameter in um: of the vein, or of the artery
+    # where the field of the scan does not hold the vein
+    assert widest == pytest.approx(52.0, abs=1e-4) or widest == pytest.approx(44.0, abs=1e-4)
+    # the columns of the tables, with their types
+    types_of = {"text": pa.string(), "JSON text": pa.string(), "whole number": pa.int64()}
+    types_of.update({"number": pa.float64(), "true or false": pa.bool_()})
+    for table in ("scans.parquet", "eyes.parquet"):
+        schema = pq.read_schema(harness_set / table)
+        for name, of_column in zip(schema.names, schema.types):
+            pattern = re.sub(r"_(superficial|deep|all)$", "_<slab>", name)
+            pattern = re.sub(r"^(anat|trait)_.*", r"\1_<name>", pattern)
+            assert of_column == types_of[rows[pattern][0]], name
+    scans = pd.read_parquet(harness_set / "scans.parquet")
+    assert rows["pixel_um"][1] == "um" and rows["field_mm"][1] == "mm"
+    assert np.allclose(scans["pixel_um"], 1000.0 * scans["field_mm"] / scans["pixels"])
+    for column in ("events", "strips", "blink_bands", "notes"):
+        assert rows[column][0] == "JSON text" and isinstance(
+            json.loads(scans[column][0]), list
+        )
+
+
+def changed_row(out: Path) -> str:
+    path = out / "scans" / f"{scan_ids([0], 1)[0]}.json"
+    path.write_text(json.dumps({**read_json(path), "extra": 1}), encoding="utf-8")
+    return "has the columns \\['extra'\\], which the dictionary does not describe"
+
+
+def changed_label_file(out: Path) -> str:
+    path = out / "labels" / f"{scan_ids([1], 2)[1]}.npz"
+    with np.load(path) as arrays:
+        held = {name: arrays[name] for name in arrays.files}
+    np.savez_compressed(path, **held, extra=np.zeros((100, 100), dtype=np.uint8))
+    return "has the arrays \\['extra'\\], which the data dictionary does not describe"
+
+
+def label_of_another_type(out: Path) -> str:
+    path = out / "labels" / f"{scan_ids([1], 2)[1]}.npz"
+    with np.load(path) as arrays:
+        held = {name: arrays[name] for name in arrays.files}
+    held["calibre"] = held["calibre"].astype(np.float64)
+    np.savez_compressed(path, **held)
+    return "holds 'calibre' in another type or size"
+
+
+def file_of_no_scan(out: Path) -> str:
+    one = out / "images" / "superficial" / f"{scan_ids([0], 1)[0]}.png"
+    shutil.copy(one, one.with_name("e00009_ffovea_p0_s000.png"))
+    return "'images/superficial/e00009_ffovea_p0_s000.png' are of no scan that has its row"
+
+
+def file_without_a_description(out: Path) -> str:
+    (out / "labels" / "summary.json").write_text("{}", encoding="utf-8")
+    return "does not describe the files 'labels/summary.json'"
+
+
+def missing_picture(out: Path) -> str:
+    (out / "raw" / "deep" / f"{scan_ids([0], 1)[0]}.png").unlink()
+    return "'raw/deep/e00000_ffovea_p0_s000.png' are not there"
+
+
+def picture_of_another_size(out: Path) -> str:
+    path = out / "images" / "all" / f"{scan_ids([0], 1)[0]}.png"
+    Image.fromarray(np.zeros((50, 50), dtype=np.uint8)).save(path)
+    return "is a picture of mode L with 50 x 50 pixels"
+
+
+def table_with_a_column_more(out: Path) -> str:
+    table = pq.read_table(out / "scans.parquet")
+    pq.write_table(
+        table.append_column("extra", pa.array([1] * len(table))), out / "scans.parquet"
+    )
+    return "scans.parquet has the columns"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        changed_row,
+        changed_label_file,
+        label_of_another_type,
+        file_of_no_scan,
+        file_without_a_description,
+        missing_picture,
+        picture_of_another_size,
+    ],
+)
+def test_a_data_set_that_its_dictionary_does_not_describe_is_refused(
+    two_eyes: Path, tmp_path: Path, change: Any
+) -> None:
+    """A column that is added to a row, an array that is added to a label file, a file
+    that is added to a folder, and the reverse: the check names what does not fit, and
+    the closing step leaves the data set without a README."""
+    out = a_copy(two_eyes, tmp_path)
+    dataset.check_dictionary(out)
+
+    said = change(out)
+
+    with pytest.raises(DatasetError, match=said):
+        dataset.check_dictionary(out)
+    with pytest.raises(DatasetError, match=said):
+        dataset.finish_dataset(out)
+    assert not (out / "README.md").exists()
+
+
+def test_a_table_that_was_changed_is_refused_and_written_again(
+    two_eyes: Path, tmp_path: Path
+) -> None:
+    out = a_copy(two_eyes, tmp_path)
+
+    said = table_with_a_column_more(out)
+
+    with pytest.raises(DatasetError, match=said):
+        dataset.check_dictionary(out)
+    # the closing step writes the tables from the rows, as they are to be
+    dataset.finish_dataset(out)
+    assert files_of(out) == files_of(two_eyes)
+
+
+def test_a_file_of_something_else_is_named_in_a_note(
+    two_eyes: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A file that something else put under the directory is not held against the data
+    dictionary, whatever it is: a note beside the data set, a file that a file manager
+    left in a folder. The closing step names it and writes the README."""
+    out = a_copy(two_eyes, tmp_path)
+    (out / "notes.txt").write_text("to do", encoding="utf-8")
+    (out / "images" / "superficial" / ".DS_Store").write_bytes(b"\x00")
+
+    dataset.check_dictionary(out)
+    (out / "README.md").unlink()
+    dataset.finish_dataset(out)
+
+    assert (out / "README.md").read_bytes() == (two_eyes / "README.md").read_bytes()
+    note = capsys.readouterr().err
+    assert "also holds 'images/superficial/.DS_Store', 'notes.txt'" in note
+    assert "no files of a data set" in note
+
+
+def test_the_readme_names_the_versions_and_no_place_of_the_machine(
+    two_eyes: Path, networks: Path
+) -> None:
+    readme = (two_eyes / "README.md").read_text(encoding="utf-8")
+    recorded = provenance.package_version()
+    public = recorded.split("+")[0]
+    said = read_json(two_eyes / "dataset.json")
+    run = read_json(two_eyes / "run.json")
+
+    assert f"format version {dataset.FORMAT_VERSION} of the data set" in sentences(readme)
+    assert said["format_version"] == run["settings"]["format_version"] == 1
+    assert said["package"]["version"] == run["settings"]["package"]["version"] == public
+    if recorded != provenance.NO_VERSION:
+        assert f"version `{public}`" in readme
+        if not provenance.runs_as_installed():
+            assert "may be newer than that version" in sentences(readme)
+            assert "may be newer than that version" in said["package"]["note"]
+    # the command, with words in the place of the paths
+    command = (
+        "octa_dataset OUTPUT_DIRECTORY --eyes 0-1 --presets angiovue_3mm --fields fovea "
+        "--scans-per-scene 2 --networks NETWORKS_DIRECTORY --params PARAMS_FILE"
+    )
+    assert f"    {command}\n" in readme and said["command"] == command
+    assert said["params"] == SMALL
+    # no path of the machine, no address of a repository, no commit, in no document
+    for name in (*SHARED[:5], f"scans/{scan_ids([0], 1)[0]}.json"):
+        text = (two_eyes / name).read_text(encoding="utf-8")
+        source = Path(dataset.__file__).resolve().parents[2]
+        for place in (two_eyes, two_eyes.parent.parent, networks, source, Path.cwd()):
+            assert str(place) not in text, (name, place)
+        assert not re.search(r"https?://|github|gitlab|\.git\b", text), name
+        if "+" in recorded:
+            assert recorded.split("+")[1] not in text, name
+
+
+def test_the_lines_of_code_of_the_readme_run(
+    harness_set: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The lines of code of the README are run as they are written, in the directory of
+    the data set. The place that its formula gives a pixel is then held against the
+    network: the pixels that the label of the arteries marks lie on the artery of the
+    little eye, in an eye that is written as it is and in one that is written as a
+    left eye."""
+    readme = (harness_set / "README.md").read_text(encoding="utf-8")
+    of_section = section(readme, "Reading the data").splitlines()
+    code = [line[4:] for line in of_section if line.startswith("    ")]
+    first = code.index("row, column = 0, 0")
+    reading, formula = code[:first], code[first:]
+    assert len(reading) == 9 and len(formula) == 5
+    monkeypatch.chdir(harness_set)
+
+    names: dict[str, Any] = {}
+    exec("\n".join(code), names)
+
+    scans = names["scans"]
+    assert names["scan"]["id"] == scan_ids([0], 1)[0] and bool(names["scan"]["mirrored"])
+    assert (
+        names["picture"].shape == names["lumen"].shape == names["visible"].shape == (100, 100)
+    )
+    assert names["picture"].dtype == np.uint8 and names["visible"].dtype == bool
+    # the centre of the first pixel of a left eye lies at the edge of the largest x
+    scan = names["scan"]
+    assert names["x_mm"] == pytest.approx(scan["centre_x_mm"] + 0.5 - 0.005)
+    assert names["y_mm"] == pytest.approx(scan["centre_y_mm"] + 0.5 - 0.005)
+
+    # the artery of the little eye: through (0, 0.21) at 8 degrees, with a lumen of 44 um
+    direction = np.deg2rad(8.0)
+    for eye, mirrored in ((1, False), (2, True)):
+        scan = scans[scans["id"] == scan_ids([eye], 1)[0]].iloc[0]
+        assert bool(scan["mirrored"]) is mirrored
+        with np.load(f"labels/{scan['id']}.npz") as arrays:
+            row, column = np.nonzero(arrays["lumen_artery"] > 0.5)
+        assert len(row) > 300
+        place = {"scan": scan, "row": row, "column": column}
+        exec("\n".join(formula[1:]), place)
+        off_the_axis = (place["y_mm"] - 0.21) * np.cos(direction) - place["x_mm"] * np.sin(
+            direction
+        )
+        # within the lumen, and half a pixel for the pixels at its edge
+        assert np.abs(off_the_axis).max() < 0.022 + 0.005, eye
+        assert abs(off_the_axis.mean()) < 0.002, eye
+
+
+# ----------------------------------------------------------------------------
+# the fixation offset of a scene and the side of an eye
+# ----------------------------------------------------------------------------
+def test_the_fixation_offsets_of_200_scenes() -> None:
+    fovea = dataset._field("fovea")
+    free = (0.3, 0.3)
+    offsets = np.array([dataset._fixation(0, eye, fovea, 0, free) for eye in range(200)])
+
+    assert offsets.shape == (200, 2)
+    assert np.all(np.abs(offsets.std(axis=0) - dataset.FIXATION_SD_MM) < 0.02)
+    assert np.abs(offsets).max() <= 0.3 and (np.abs(offsets) == 0.3).any()
+    assert np.all(np.abs(offsets.mean(axis=0)) < 0.03)
+    assert np.median(np.hypot(*offsets.T)) == pytest.approx(0.14, abs=0.02)
+    # two normal numbers, x first, of the stream of the fixation with the key of the scene
+    words = [0, dataset.DATASET_STREAMS["fixation"], 17, 0, 0, 0, 0]
+    drawn = np.random.default_rng(np.random.SeedSequence(words)).standard_normal(2)
+    assert dataset._fixation(0, 17, fovea, 0, free) == tuple(
+        float(value) for value in np.clip(0.12 * drawn, -0.3, 0.3)
+    )
+    # a scene has an offset of its own: another eye, field, preset or seed gives another
+    one = dataset._fixation(0, 17, fovea, 0, free)
+    others = [
+        dataset._fixation(0, 18, fovea, 0, free),
+        dataset._fixation(0, 17, dataset._field("disc"), 0, free),
+        dataset._fixation(0, 17, fovea, 1, free),
+        dataset._fixation(1, 17, fovea, 0, free),
+    ]
+    assert len({one, *others}) == 5
+
+    # a network that is given leaves less room: its margin less the border of the preset
+    room = dataset._room_mm
+    field = {"centre": [0.0, 0.0], "side": 3.0, "margin": 0.4}
+    assert room(field, (0.0, 0.0), PRESETS["angiovue_3mm"]) == (0.3, 0.3)
+    wide = {"centre": [0.0, 0.0], "side": 6.0, "margin": 0.4}
+    tightest = room(wide, (0.0, 0.0), PRESETS["triton_6mm"])
+    assert tightest == pytest.approx((0.239, 0.239), abs=0.0005)
+    cut = np.array([dataset._fixation(0, eye, fovea, 3, tightest) for eye in range(200)])
+    assert np.abs(cut).max() == tightest[0]
+    assert np.all(np.abs(cut.std(axis=0) - dataset.FIXATION_SD_MM) < 0.02)
+    # no room along an axis is no offset along it, and room is counted from the field
+    assert room(field, (1.2, 0.0), PRESETS["angiovue_3mm"]) == (0.0, 0.3)
+    assert room(field, (0.1, -0.05), PRESETS["angiovue_3mm"]) == pytest.approx(
+        (0.210, 0.260), abs=0.001
+    )
+    assert dataset._fixation(0, 17, fovea, 0, (0.0, 0.3))[0] == 0.0
+
+
+def test_the_centre_of_a_picture_is_its_field_with_the_fixation_offset(
+    two_eyes: Path, off_the_fovea: Path, networks: Path
+) -> None:
+    scans = pd.read_parquet(two_eyes / "scans.parquet")
+    for _, row in scans.iterrows():
+        offset = dataset._fixation(0, row["eye"], dataset._field("fovea"), 0, (0.3, 0.3))
+        assert (row["fixation_x_mm"], row["fixation_y_mm"]) == offset
+        assert (row["centre_x_mm"], row["centre_y_mm"]) == offset  # the fovea is the origin
+    assert len(set(zip(scans["fixation_x_mm"], scans["fixation_y_mm"]))) == 2
+    # a field that was given by its centre, in a network that leaves less room
+    row = pd.read_parquet(off_the_fovea / "scans.parquet").iloc[0]
+    assert row["id"] == "e00003_fc+0100_-0050_p0_s000" and row["field"] == "c+0100_-0050"
+    assert abs(row["fixation_x_mm"]) <= 0.2091 and abs(row["fixation_y_mm"]) <= 0.2591
+    assert row["centre_x_mm"] == pytest.approx(0.1 + row["fixation_x_mm"])
+    assert row["centre_y_mm"] == pytest.approx(-0.05 + row["fixation_y_mm"])
+    # without the offset the picture is centred on its field
+    made, _ = dataset.scene_of(1, "fovea", SMALL_DEVICE, networks=networks, fixation=False)
+    assert made.grid.centre_mm == (0.0, 0.0)
+
+
+def test_half_of_the_eyes_are_written_as_left_eyes(harness_set: Path) -> None:
+    left = [dataset._is_left(0, eye) for eye in range(200)]
+
+    assert 80 <= sum(left) <= 120
+    assert left[:4] == [True, False, True, False]
+    assert [dataset._is_left(1, eye) for eye in range(200)] != left
+    # one uniform number of the stream of the side, with the eye for its key
+    words = [0, dataset.DATASET_STREAMS["side"], 3]
+    assert left[3] == (np.random.default_rng(np.random.SeedSequence(words)).random() < 0.5)
+    eyes = pd.read_parquet(harness_set / "eyes.parquet")
+    scans = pd.read_parquet(harness_set / "scans.parquet")
+    assert list(eyes["mirrored"]) == left[:4]
+    assert all(
+        scans["mirrored"] == scans["eye"].map(dict(zip(eyes["eye"], eyes["mirrored"])))
+    )
+
+
+def shift_px(picture: np.ndarray, label: np.ndarray) -> tuple[float, float]:
+    """How far a picture lies from a label along x and along y, in pixels: the place of
+    the peak of their correlation, between the pixels by a parabola through the peak
+    and the values beside it."""
+    one = picture.astype(float) - picture.mean()
+    other = label.astype(float) - label.mean()
+    correlation = np.fft.ifft2(np.fft.fft2(one) * np.conj(np.fft.fft2(other))).real
+    peak = np.unravel_index(int(correlation.argmax()), correlation.shape)
+    found = []
+    for axis in (1, 0):
+        along = np.take(correlation, peak[1 - axis], axis=1 - axis)
+        size = len(along)
+        before, at, after = (along[(peak[axis] + step) % size] for step in (-1, 0, 1))
+        part = 0.5 * (before - after) / (before - 2.0 * at + after)
+        whole = peak[axis] if peak[axis] <= size // 2 else peak[axis] - size
+        found.append(float(whole + part))
+    return found[0], found[1]
+
+
+def test_an_eye_that_is_written_as_a_left_eye_is_the_eye_flipped(
+    two_eyes: Path, networks: Path, tmp_path: Path
+) -> None:
+    """Eye 0 is written as a left eye. Without the flip the same command gives the
+    same scan with every picture and every label the other way round, and the same
+    row but for the word that says so. A label lies where its picture lies either
+    way."""
+    as_it_is = written(tmp_path / "out", [0], networks, mirror=False)
+    scan = scan_ids([0], 1)[0]
+
+    flipped, plain = files_of(two_eyes), files_of(as_it_is)
+    pictures = [place for place in plain if place.endswith(f"{scan}.png")]
+    assert len(pictures) == 4
+    for place in pictures:
+        one, other = picture_of(two_eyes / place), picture_of(as_it_is / place)
+        assert np.array_equal(one, other[:, ::-1]) and not np.array_equal(one, other), place
+    with np.load(two_eyes / "labels" / f"{scan}.npz") as left:
+        with np.load(as_it_is / "labels" / f"{scan}.npz") as right:
+            assert left.files == right.files
+            for name in left.files:
+                assert np.array_equal(left[name], right[name][:, ::-1]), name
+            assert not np.array_equal(left["zone_outline"], right["zone_outline"])
+            lumen = {"left": left["lumen_superficial"], "right": right["lumen_superficial"]}
+    row, other_row = (
+        read_json(directory / "scans" / f"{scan}.json") for directory in (two_eyes, as_it_is)
+    )
+    differing = {key for key in row if row[key] != other_row[key]}
+    assert differing == {"mirrored", "run"} and row["mirrored"] and not other_row["mirrored"]
+    assert f"times/{scan}.json" in flipped
+    # the label lies on its picture, and the flipped one does not lie on the other's
+    superficial = f"images/superficial/{scan}.png"
+    for directory, side in ((two_eyes, "left"), (as_it_is, "right")):
+        along_x, along_y = shift_px(picture_of(directory / superficial), lumen[side])
+        assert abs(along_x) < 0.2 and abs(along_y) < 0.2, (side, along_x, along_y)
+    away = shift_px(picture_of(two_eyes / superficial), lumen["right"])
+    assert max(abs(away[0]), abs(away[1])) > 1.0
+    said = read_json(as_it_is / "dataset.json")
+    assert said["command"].endswith("--no-mirror --params PARAMS_FILE")
+    assert "No eye is written as a left eye" in (as_it_is / "README.md").read_text("utf-8")
+
+
+# ----------------------------------------------------------------------------
+# what the README says of a run
+# ----------------------------------------------------------------------------
+def test_the_known_misses_are_as_many_as_the_list_of_what_is_not_met() -> None:
+    assert len(dataset.KNOWN_MISSES) == 21 == len(set(dataset.KNOWN_MISSES))
+    for miss in dataset.KNOWN_MISSES:
+        assert miss[0].isupper() and miss.endswith(".") and "  " not in miss, miss
+
+
+def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
+    six_presets: Path,
+) -> None:
+    readme = (six_presets / "README.md").read_text(encoding="utf-8")
+    settings = read_json(six_presets / "run.json")["settings"]
+    assert list(settings["presets"]) == list(PRESETS)
+
+    # the forms of every preset, as its record holds them
+    forms = section(readme, "The forms of the presets")
+    for name, record in PRESETS.items():
+        scales = " and ".join(f"{zone.scale_per_um:g}" for zone in record.noise)
+        row = (
+            f"| `{name}` | {record.look_law} | {record.speckle_pairs} | "
+            f"{record.looks_rule} | {record.looks_max:g} | {record.speckle_depth_um:g} | "
+            f"{record.tail_by_calibre_um:g} | {scales} |"
+        )
+        assert row in forms, name
+        # where its numbers come from, counted by the kind of their entries
+        kinds = [entry[0] for place, entry in presets.EVIDENCE[name].items()]
+        replaced = settings["presets"][name]["replaced"]
+        assert replaced == sorted(PATTERN)
+        assert f"`{name}`: of {len(kinds) - 4} numbers," in sentences(forms)
+    assert "No number of a preset is fitted for this instrument" in sentences(forms)
+    assert "`angiovue_3mm`: of 76 numbers, 12 published (P), 7 derived (D)," in sentences(
+        forms
+    )
+    # what a preset does not claim: every line that holds for a preset of the run
+    for line, names in presets.NOT_CLAIMED:
+        assert sentences(line) in sentences(forms)
+        if len(names) < 6:
+            assert f"{sentences(line)} (Of {joined(names)}.)" in sentences(forms)
+    assert sentences(forms).count("- that ") + sentences(forms).count("- any number") == 14
+
+    # the labels
+    of_labels = sentences(section(readme, "The labels"))
+    assert (
+        "Every label is drawn from the vessels of the model, and none is read from a picture"
+        in of_labels
+    )
+    assert "`labels/<id>.npz` holds 35 to 41 arrays for a scan" in of_labels
+    assert "`lumen_artery`, `lumen_vein` and `centreline_kind` go by the kind" in of_labels
+    for policy, record in labels.POLICIES.items():
+        assert f"- `{policy}` (slab `{record.slab}`, tag `{record.tag}`): {{" in of_labels
+    # a start value that no training has used, but for the label of the large vessels:
+    # of that one the README says whether its cut was calibrated for these pictures
+    assert of_labels.count("its numbers are start values, which no training has used") == 4
+    large = of_labels[
+        of_labels.index("- `policy_large`") : of_labels.index("- `policy_thick`")
+    ]
+    assert '"tag": "start"}. The record of the package. - In the pictures of' in large
+    assert "no training has used" not in large
+    assert "read off 140 real labels of the training part of OCTA-500" in large
+    assert "140 pictures" in labels.POLICY_EVIDENCE["policy_large"]["lumen_um"]
+    assert "a gain of knowing how those graders label" in large
+    assert of_labels.count("the label is not calibrated for these pictures") == 6
+
+    # the slabs: the rule of every preset, and which slab is for which test
+    slabs = sentences(section(readme, "The slabs"))
+    assert "`angiovue_3mm`: `superficial` from `ILM` to 9 um above `IPL_INL`;" in slabs
+    assert (
+        "`deep` from 9 um above `IPL_INL` to 9 um below `OPL_ONL`, with the removal" in slabs
+    )
+    assert "`plex_6mm`: `superficial` from `ILM` to `ZEISS_IPL`;" in slabs
+    assert "`retina` from `ILM` to `RPE`." in slabs
+    assert slabs.count("the cut of AngioVue, not the published one of Topcon") == 2
+    assert "`superficial` for `giarratano` and `rose1_svc` (`harness/<preset>__svc`)" in slabs
+    assert "`all` for `octa500_3m` (`harness/<preset>__inner_retina`)" in slabs
+    assert "`deep` for `rose1_dvc` (`harness/<preset>__dvc`)" in slabs
+    assert "This data set has no folder of the harness." in slabs
+
+    # the flow and the fields
+    flow = sentences(section(readme, "The flow"))
+    assert "carry no solved flow" in flow and "as if its blood were fast" in flow
+    assert "The slabs are then fuller than real ones." in flow
+    fields = sentences(section(readme, "The fields"))
+    assert "Fields of view: `fovea`;" in fields
+    assert "Every picture is of a field about the fovea." in fields
+
+    # what the pictures have seen of test data
+    seen = sentences(section(readme, "What the pictures have seen of test data"))
+    assert "all 39 scans of ROSE-1, nine of which are its test folder" in seen
+    # the two counts are those of the line of the presets on that folder
+    counted = "all 39 scans of that set, nine of which are its test folder"
+    assert any(counted in line for line, _ in presets.NOT_CLAIMED)
+    assert "a result on the ROSE-1 test folder is not one on unseen data" in seen
+    for name in PRESETS:
+        places = presets.rests_on_all_scans(name)
+        assert (f"`{name}` {len(places)} (" in seen) == bool(places), name
+        for place in places:
+            assert f"`{place}`" in seen, (name, place)
+    assert "the randomiser `speckle_sd`" in seen
+    assert (
+        "`policy_all.expected_level` on the traced regions of Giarratano et al. 2020, its "
+        "regions 31 to 55 among them" in seen
+    )
+    assert "the regions 31 to 55" in labels.POLICY_EVIDENCE["policy_all"]["expected_level"]
+    assert (
+        "`policy_thin.level`, `policy_deep.level` and `policy_deep.ring_um` on ROSE-1, its "
+        "test folder among them" in seen
+    )
+    assert "The consequence is the same for both test parts" in seen
+    assert "are no cleaner than their training parts" in seen
+
+    # the known misses, each once, and what the data are not
+    are_not = section(readme, "What the pictures are not")
+    assert "in 21 points" in sentences(are_not)
+    assert re.findall(r"^(\d+)\. ", are_not, re.M) == [str(number) for number in range(1, 22)]
+    for miss in dataset.KNOWN_MISSES:
+        assert miss in sentences(are_not)
+    for said in (
+        "not pictures of a device and not pictures of a person",
+        "They show no disease.",
+        "one model of the vessels, that of the networks that were given, and of one model",
+        "The labels are exact for the model. They are not gradings",
+        "Nothing of it was validated by ophthalmologists or trained graders.",
+    ):
+        assert said in sentences(are_not), said
+
+    # the real data behind the numbers, each set with its citation
+    real = sentences(section(readme, "The real data behind the numbers"))
+    for cited in (
+        "- ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880):",
+        "- OCTAGON (Diaz et al. 2019, doi:10.1371/journal.pone.0212364; "
+        "doi:10.5281/zenodo.24341401, CC BY-NC 4.0):",
+        "- AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0):",
+        "- UT-FSOCTA (doi:10.5281/zenodo.6476639, for non-commercial research):",
+        "- the Edmond controls (doi:10.17617/3.06MNJD, CC0 1.0):",
+        "- the traced regions of Giarratano et al. 2020 (doi:10.1167/tvst.9.13.5, "
+        "CC BY 4.0):",
+        "- OCTA-500 (Li et al. 2024, doi:10.1016/j.media.2024.103092): `policy_large`:",
+        "- a raw OCT volume of one research system (Jie et al., figshare 2026,",
+    ):
+        assert cited in real, cited
+    assert "released by its authors on request, for academic research use only" in real
+    assert "No picture and no label of a real data set is in this data set" in real
+    assert "The command reads no real picture and writes none." in sentences(readme)
+
+
+def test_every_citation_of_the_evidence_is_that_of_a_set_that_the_readme_knows() -> None:
+    """The README finds the real data behind a number by the words before a citation.
+    Every citation of the evidence of the presets, of the randomiser, of the policies
+    and of what a preset does not claim stands after the name of a set that the module
+    knows, and the entries that are marked as resting on a whole label set name a set
+    with a test part."""
+    entries = {
+        f"{name}.{place}": entry
+        for name, places in presets.EVIDENCE.items()
+        for place, entry in places.items()
+    }
+    entries.update(
+        {f"randomise.{place}": entry for place, entry in randomise.EVIDENCE.items()}
+    )
+    entries.update(
+        {
+            f"{name}.{place}": entry
+            for name, places in labels.POLICY_EVIDENCE.items()
+            for place, entry in places.items()
+        }
+    )
+    entries.update(
+        {f"claim.{number}": line for number, (line, _) in enumerate(presets.NOT_CLAIMED)}
+    )
+
+    found = dataset._cited(entries)
+
+    assert set(found) == {*dataset._REAL_SETS, dataset._RAW_VOLUME}
+    assert sum("doi:" in entry for entry in entries.values()) > 100
+    for name, of_set in found.items():
+        assert "doi:" in of_set["citation"] and of_set["places"], name
+    assert set(dataset._TERMS) <= set(found) and set(dataset._TEST_PARTS) <= set(found)
+    marked = [
+        (place, entry)
+        for place, entry in entries.items()
+        if dataset._ALL_PICTURES in entry and not place.startswith("randomise.")
+    ]
+    assert len(marked) == 4
+    for place, entry in marked:
+        of_sets = [name for name in dataset._TEST_PARTS if name in entry]
+        assert len(of_sets) == 1, place
+        assert ("regions 31 to 55" in entry) == (of_sets[0] != "ROSE-1"), place
+        assert ("test folder" in entry) == (of_sets[0] == "ROSE-1"), place
+    # no number of a preset is one of the raw volume, as the README says
+    assert not [place for place, entry in entries.items() if entry.startswith("R:")]
+    assert (
+        "No number of a preset is a number of that volume"
+        in dataset._TERMS[dataset._RAW_VOLUME]
+    )
+
+
+def test_the_sentence_on_the_flow_follows_the_networks(tmp_path: Path) -> None:
+    """Two runs on the same vessels, one on a network with a solved flow: their READMEs
+    differ in the sentence on the flow and in the command, which names the option, and
+    in nothing else."""
+    readmes = {}
+    for flow in (False, True):
+        given = tmp_path / f"networks_{flow}"
+        given.mkdir()
+        saved(given, "e00003_ffovea", with_speed(forked_tree(), 1.0 if flow else np.nan))
+        out = written(tmp_path / f"out_{flow}", [3], given, amount=0.0, flow=flow)
+        readmes[flow] = (out / "README.md").read_text(encoding="utf-8")
+        rows = pd.read_parquet(out / "scans.parquet")
+        assert list(rows["flow_solved"]) == [flow]
+        assert read_json(out / "run.json")["settings"]["networks"]["flow"] is flow
+
+    without, with_flow = (readmes[flow].splitlines() for flow in (False, True))
+    differing = {line for line in without if line not in with_flow}
+    differing |= {line for line in with_flow if line not in without}
+    of_the_flow = set(section(readmes[False], "The flow").splitlines())
+    of_the_flow |= set(section(readmes[True], "The flow").splitlines())
+    commands = {line for line in differing if line.startswith("    octa_dataset ")}
+    assert len(commands) == 2 and differing - commands <= of_the_flow
+    assert sum("--flow" in line for line in commands) == 1
+    assert "carry a solved flow" in sentences(section(readmes[True], "The flow"))
+    assert "a slow vessel gives less signal than a fast one" in sentences(readmes[True])
+    assert "carry no solved flow" in sentences(section(readmes[False], "The flow"))
+
+
+def test_a_field_away_from_the_fovea_is_said_to_be_one(off_the_fovea: Path) -> None:
+    readme = (off_the_fovea / "README.md").read_text(encoding="utf-8")
+    fields = sentences(section(readme, "The fields"))
+
+    assert "Fields of view: `c+0100_-0050`;" in fields
+    assert "`c+0100_-0050` lies away from the fovea." in fields
+    assert "built and measured on fields within 0.5 mm of the fovea only" in fields
+    assert "--fields 0.1,-0.05 " in readme
+    # the name of a field in a command is read as the field
+    assert dataset._field_as_asked("c+1500_-0250") == "1.5,-0.25"
+    assert dataset._field_as_asked("temporal") == "temporal"
+    assert [field.name for field in dataset._fields("fovea,1.5,-0.25,disc")] == [
+        "fovea",
+        "c+1500_-0250",
+        "disc",
+    ]
+    assert dataset._fields("-0.0004,0.25")[0].name == "c+0000_+0250"
+    # the three numbers that stand for a field in a seed
+    assert dataset._field("fovea").code == (0, 0, 0)
+    assert dataset._field("disc").code == (1, 0, 0)
+    assert dataset._field("temporal").code == (2, 0, 0)
+    assert dataset._field((1.5, -0.25)).code == (3, 1_001_500, 999_750)
+
+
+def a_calibration(out: Path, **other: Any) -> dict[str, Any]:
+    """The record of a calibration that was run for the pictures of a data set of
+    these tests and for the record of the large-vessel label, or for something else in
+    what ``other`` gives."""
+    run = read_json(out / "run.json")["settings"]
+    row = read_json(next(iter(sorted((out / "scans").glob("*.json")))))
+    record = {
+        "preset": run["presets"]["angiovue_3mm"]["digest"],
+        "slab": "all",
+        "pixel_um": 10.0,
+        "network": row["network_parameters"],
+        "eyes": list(range(9000, 9024)),
+        "cut_um": 18.2,
+        "stroke": [18.89, 0.904, 0.51],
+        "reported": {},
+        "package": "0.1.dev1",
+    }
+    return {**record, **other}
+
+
+def test_the_large_label_says_whether_its_cut_was_calibrated_for_these_pictures(
+    harness_set: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With a record of a calibration for the preset, the slab, the size of a pixel
+    and the networks of a data set, whose cut and stroke the policy has, the README,
+    dataset.json and the folder of the harness say that the label is calibrated for
+    these pictures, and by which calibration. With the record taken away, or with one
+    that is for something else, they say that it is not."""
+    out = a_copy(harness_set, tmp_path)
+    assert labels.CALIBRATIONS == ()
+    folder = out / "harness" / "angiovue_3mm__inner_retina" / "meta.json"
+
+    def said() -> tuple[str, str, Any]:
+        dataset.finish_dataset(out)
+        readme = sentences(section((out / "README.md").read_text("utf-8"), "The labels"))
+        of_policy = read_json(out / "dataset.json")["labels"]["policies"]["policy_large"]
+        return readme, read_json(folder)["labels"]["large"], of_policy["calibration"]
+
+    readme, in_folder, record = said()
+    assert "the label is not calibrated for these pictures" in readme
+    assert "The label is not calibrated for these pictures" in in_folder
+    assert record == {"angiovue_3mm": None}
+
+    fitting = a_calibration(out)
+    monkeypatch.setattr(labels, "CALIBRATIONS", (a_calibration(out, slab="deep"), fitting))
+    readme, in_folder, record = said()
+    assert "the label is calibrated for these pictures" in readme
+    assert "not calibrated for these pictures" not in readme
+    assert "read on the eyes 9000-9023, with version 0.1.dev1 of the package" in readme
+    assert "The label is calibrated for these pictures" in in_folder
+    assert record == {"angiovue_3mm": fitting}
+    dataset.check_dictionary(out)
+
+    for other in (
+        {"preset": "0" * 64},
+        {"slab": "superficial"},
+        {"pixel_um": 9.868},
+        {"network": "0" * 64},
+        {"cut_um": 19.8},
+        {"stroke": [18.89, 0.904, 0.6]},
+    ):
+        monkeypatch.setattr(labels, "CALIBRATIONS", (a_calibration(out, **other),))
+        readme, in_folder, record = said()
+        assert "the label is not calibrated for these pictures" in readme, other
+        assert record == {"angiovue_3mm": None}, other
+    # the size of a pixel is compared to a nanometre
+    monkeypatch.setattr(labels, "CALIBRATIONS", (a_calibration(out, pixel_um=10.0004),))
+    assert said()[2] == {"angiovue_3mm": a_calibration(out, pixel_um=10.0004)}
+
+    monkeypatch.setattr(labels, "CALIBRATIONS", ())
+    assert files_of(out) != files_of(harness_set)
+    said()
+    assert files_of(out) == files_of(harness_set)
+
+
+def test_run_json_holds_what_every_scan_shares(two_eyes: Path) -> None:
+    recorded = read_json(two_eyes / "run.json")
+    settings = recorded["settings"]
+
+    as_json = json.dumps(settings, sort_keys=True).encode("utf-8")
+    assert recorded["digest"] == hashlib.sha256(as_json).hexdigest()
+    assert list(recorded) == ["digest", "settings"]
+    rows = pd.read_parquet(two_eyes / "scans.parquet")
+    assert set(rows["run"]) == {recorded["digest"]}
+    assert settings["format_version"] == 1 and settings["seed"] == "0"
+    assert settings["scans_per_scene"] == 2 and settings["eye_digits"] == 5
+    assert settings["amount"] == 1.0 and settings["population"] == "healthy"
+    assert settings["fixation"] is True and settings["mirror"] is True
+    assert settings["fields"] == ["fovea"] and "eyes" not in settings
+    assert settings["networks"] == {
+        "given": True,
+        "legacy": False,
+        "kept": False,
+        "flow": False,
+    }
+    assert settings["params"] == SMALL
+    # the preset with all its numbers, with the names of those that the params replaced,
+    # and with its forms
+    of_device = settings["presets"]["angiovue_3mm"]
+    as_plain = json.loads(json.dumps(dataclasses.asdict(SMALL_DEVICE)))
+    assert of_device["fields"] == as_plain and of_device["number"] == 0
+    assert of_device["digest"] == presets.digest(SMALL_DEVICE)
+    assert of_device["replaced"] == sorted(PATTERN)
+    assert of_device["slabs"] == list(SLABS)
+    assert of_device["forms"] == {
+        "look_law": "lognormal",
+        "speckle_pairs": 1,
+        "looks_rule": "plus_one",
+        "speckle_depth_um": 0.0,
+        "looks_max": 8.0,
+        "tail_by_calibre_um": 0.0,
+        "scale_per_um": [0.0, 0.0],
+    }
+    # the numbers of the randomiser, and every policy record with its tag
+    assert settings["randomise"] == json.loads(json.dumps(randomise.parameters({})))
+    assert list(settings["randomise"]) == list(randomise.PARAMS)
+    assert list(settings["labels"]["policies"]) == list(labels.POLICIES)
+    for name, record in labels.POLICIES.items():
+        assert settings["labels"]["policies"][name] == json.loads(
+            json.dumps(dataclasses.asdict(record))
+        )
+        assert settings["labels"]["policies"][name]["tag"] == "start"
+    assert settings["labels"]["fine"] is False and settings["labels"]["harness"] is True
+    assert of_device["policies"] == list(labels.POLICIES)
+
+
+@pytest.mark.parametrize(
+    "other, differing",
+    [
+        (
+            {"params": {**SMALL, "labels": {"policy_thin": {"level": 2.5, "tag": "mine"}}}},
+            "labels', 'params",
+        ),
+        ({"seed": 1}, "seed"),
+        ({"scans_per_scene": 3}, "scans_per_scene"),
+        ({"amount": 0.5}, "amount"),
+        ({"slabs": ["superficial"]}, "presets"),
+        ({"mirror": False}, "mirror"),
+        ({"params": {**SMALL, "randomise": {"speckle_sd": 0.2}}}, "params', 'randomise"),
+        ({"fields": ["fovea", (0.1, 0.0)]}, "fields"),
+        ({"eye_digits": 6}, "eye_digits"),
+    ],
+)
+def test_a_command_with_other_settings_is_refused_by_the_digest(
+    two_eyes: Path, networks: Path, other: dict[str, Any], differing: str
+) -> None:
+    before = files_of(two_eyes)
+
+    with pytest.raises(UnusableDirectory, match=rf"they differ in \['{differing}'\]"):
+        written(two_eyes, [5], networks, **{"scans_per_scene": 2, **other})
+
+    assert files_of(two_eyes) == before
+
+
+def test_the_order_in_which_a_params_file_lists_its_entries_is_no_setting(
+    networks: Path, tmp_path: Path
+) -> None:
+    """Two commands for one data set have to share their settings, not the order in
+    which their params files list them: the fields of a preset and the policies of the
+    labels in another order give the same digest, and the same order of the labels."""
+    thick = json.loads(json.dumps(dataclasses.asdict(labels.POLICIES["policy_thick"])))
+    mine = {name: {**thick, "tag": "mine"} for name in ("beta", "alpha")}
+    one_way = {"presets": {"angiovue_3mm": dict(PATTERN)}, "labels": mine}
+    other_way = {
+        "labels": dict(reversed(list(mine.items()))),
+        "presets": {"angiovue_3mm": dict(reversed(list(PATTERN.items())))},
+    }
+
+    one = begun(tmp_path / "out", [3], networks, params=one_way)
+    other = begun(tmp_path / "out", [4], networks, params=other_way)
+
+    assert one.run.digest == other.run.digest
+    assert list(one.run.policies["angiovue_3mm"]) == list(other.run.policies["angiovue_3mm"])
+    assert list(one.run.policies["angiovue_3mm"])[-2:] == ["alpha", "beta"]
+    assert one.run.settings["presets"]["angiovue_3mm"]["replaced"] == sorted(PATTERN)
+
+
+# ----------------------------------------------------------------------------
+# the eyes of a data set, and the scene of one
+# ----------------------------------------------------------------------------
+def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
+    harness_set: Path, six_presets: Path, off_the_fovea: Path
+) -> None:
+    eyes = pd.read_parquet(harness_set / "eyes.parquet")
+    given = {eye: as_format(tables) for eye, tables in stand_ins().items()}
+
+    assert list(eyes.columns) == [
+        "eye",
+        "seed",
+        "mirrored",
+        "fovea_x_mm",
+        "fovea_y_mm",
+        "disc_x_mm",
+        "disc_y_mm",
+        "disc_radius_mm",
+        "trait_pit_width",
+        "scenes",
+        "scans",
+        "network_nodes",
+        "network_segments",
+    ]
+    assert list(eyes["eye"]) == [0, 1, 2, 3] and list(eyes["seed"]) == ["0", "7", "8", "3"]
+    assert list(eyes["fovea_x_mm"]) == [0.0, 0.0, 0.0, 0.1]
+    assert list(eyes["fovea_y_mm"]) == [0.0, 0.0, 0.0, -0.2]
+    assert set(eyes["disc_x_mm"]) == {4.6} and set(eyes["disc_radius_mm"]) == {0.9}
+    assert eyes["trait_pit_width"].isna().tolist() == [True, False, False, True]
+    assert list(eyes["trait_pit_width"][1:3]) == [0.3, 0.35]
+    assert list(eyes["scenes"]) == [1] * 4 and list(eyes["scans"]) == [3] * 4
+    assert list(eyes["network_nodes"]) == [len(given[eye][0]) for eye in range(4)]
+    assert list(eyes["network_segments"]) == [len(given[eye][1]) for eye in range(4)]
+    scans = pd.read_parquet(harness_set / "scans.parquet")
+    assert list(scans["network_segments"][::3]) == list(eyes["network_segments"])
+    # the parameters of the networks, by their digest
+    parameters = json.dumps(given[0][2]["parameters"], sort_keys=True).encode("utf-8")
+    assert set(scans["network_parameters"]) == {hashlib.sha256(parameters).hexdigest()}
+    # the README counts a network once for every scene that was made of it: the six
+    # presets of one eye were given one network, and it says so
+    nodes, pieces = sum(eyes["network_nodes"]), sum(eyes["network_segments"])
+    readme = sentences((harness_set / "README.md").read_text(encoding="utf-8"))
+    assert f"of the 4 scenes have {nodes:,} nodes and {pieces:,} pieces." in readme
+    nodes, pieces = len(given[3][0]), len(given[3][1])
+    readme = sentences((six_presets / "README.md").read_text(encoding="utf-8"))
+    assert "two presets of a field may have been given one: so counted" in readme
+    assert f"of the 6 scenes have {6 * nodes:,} nodes and {6 * pieces:,} pieces." in readme
+    of_the_eye = pd.read_parquet(six_presets / "eyes.parquet")
+    assert list(of_the_eye["scenes"]) == [6]
+    assert list(of_the_eye["network_nodes"]) == [6 * nodes]
+    readme = sentences((off_the_fovea / "README.md").read_text(encoding="utf-8"))
+    assert "The network of the one scene of this data set has " in readme
+    readme = sentences((harness_set / "README.md").read_text(encoding="utf-8"))
+    assert "The four files of the network of every scene are in `networks/`." in readme
+    # the columns that follow a name of the description, as the data dictionary lists them
+    described = sentences((harness_set / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
+    assert "of the networks: this data set has `trait_pit_width`." in described
+    described = sentences((six_presets / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
+    assert "of the networks: this data set has no such column." in described
+
+
+def test_the_scene_of_an_eye_is_the_scene_of_a_run(two_eyes: Path, networks: Path) -> None:
+    """``scene_of`` gives the scene that a run builds for an eye, a field and a preset:
+    its centre is that of the row, and the scan of the seed of the row, taken with the
+    settings that a run renders, is the picture of the data set."""
+    row = read_json(two_eyes / "scans" / f"{scan_ids([1], 2)[1]}.json")
+
+    made, described = dataset.scene_of(1, "fovea", SMALL_DEVICE, networks=networks)
+
+    assert made.preset == SMALL_DEVICE
+    assert made.grid.centre_mm == (row["centre_x_mm"], row["centre_y_mm"])
+    counted = [name for name in made.counts if name in row]
+    assert len(counted) == 6 and "segments_in_field" in counted
+    assert {name: made.counts[name] for name in counted} == {
+        name: row[name] for name in counted
+    }
+    drawn = randomise.draw(SMALL_DEVICE, int(row["seed"]))
+    rendered = dataclasses.replace(drawn, **dataset._settings_without_a_step())
+    shot = acquire.acquire(made, int(row["seed"]), rendered)
+    for slab in SLABS:
+        in_file = picture_of(two_eyes / "images" / slab / f"{row['id']}.png")
+        assert np.array_equal(shot.images[slab], in_file), slab
+    assert row["plateau_gain"] == shot.record["plateau_gain"]
+    assert row["lumen_fraction_deep"] == shot.record["counts"]["lumen_fraction"]["deep"]
+    # the description is the caller's own: a plain copy of what the scene holds
+    assert described["seed"] == 7 and described["anat"]["fovea"] == [0.0, 0.0]
+    assert type(described) is dict and type(described["field"]) is dict
+    described["anat"]["fovea"][0] = 9.0
+    assert made.meta["anat"]["fovea"] == [0.0, 0.0]
+    # another seed of the data set is another offset, and so another scene
+    other, _ = dataset.scene_of(1, "fovea", SMALL_DEVICE, seed=1, networks=networks)
+    assert other.grid.centre_mm != made.grid.centre_mm
+
+
+def test_what_is_no_scene_is_refused_by_name(networks: Path) -> None:
+    for arguments, said in (
+        (([1, 2], "fovea", SMALL_DEVICE), "The eye of a scene is one whole number"),
+        ((1, ["fovea", "disc"], SMALL_DEVICE), "A scene is that of one field of view"),
+        ((-1, "fovea", SMALL_DEVICE), "The eye of a scene is one whole number"),
+        (("1-2", "fovea", SMALL_DEVICE), "The eye of a scene is one whole number"),
+        ((1, "macula", SMALL_DEVICE), "A field is one of \\['fovea', 'disc', 'temporal'\\]"),
+        ((1, "fovea", "angiovue_3mm"), "a preset of presets.PRESETS"),
+        ((1, "fovea", dataclasses.replace(SMALL_DEVICE, name="mine")), "got 'mine'"),
+        ((1, "temporal", PRESETS["plex_6mm"]), "The field 'temporal' is offered"),
+        ((1, "fovea", preset("plex_6mm", a_scans=2000, b_scans=2000)), "Field 'a_scans'"),
+    ):
+        with pytest.raises(ValueError, match=said):
+            dataset.scene_of(*arguments, networks=networks)
+    with pytest.raises(ValueError, match="seed"):
+        dataset.scene_of(1, "fovea", SMALL_DEVICE, seed=-1, networks=networks)
+    with pytest.raises(ValueError, match="fixation takes True or False"):
+        dataset.scene_of(1, "fovea", SMALL_DEVICE, networks=networks, fixation=1)
+    with pytest.raises(ValueError, match="takes the sections .* got \\['presets'\\]"):
+        dataset.scene_of(1, "fovea", SMALL_DEVICE, networks=networks, params=SMALL)
+    with pytest.raises(ValueError, match="are for an eye that is grown"):
+        dataset.scene_of(
+            1, "fovea", SMALL_DEVICE, networks=networks, params={"plexus": {"max_steps": 9}}
+        )
+    with pytest.raises(DatasetError, match="no network of eye 9 in the field 'fovea'"):
+        dataset.scene_of(9, "fovea", SMALL_DEVICE, networks=networks)
+    with pytest.raises(DatasetError, match="carries no solved flow"):
+        dataset.scene_of(1, "fovea", SMALL_DEVICE, networks=networks, flow=True)
+    # the field of the preset as it stands is three times the field of the little eye
+    with pytest.raises(DatasetError, match="Eye 1, field 'fovea', preset 'angiovue_3mm'"):
+        dataset.scene_of(1, "fovea", PRESETS["angiovue_3mm"], networks=networks)
+
+
+# ----------------------------------------------------------------------------
+# what a run is not made with
+# ----------------------------------------------------------------------------
+def test_a_run_without_networks_says_that_no_eye_can_be_grown(tmp_path: Path) -> None:
+    """The package has no generator of capillary beds. A run that is to grow its eyes
+    is refused before anything is made, with a sentence that says so, by the function
+    and by the command; so is the scene of an eye."""
+    out = tmp_path / "out"
+    said = "has no generator of capillary beds yet"
+
+    with pytest.raises(ValueError, match=said):
+        dataset.write_dataset(out, [0], ["angiovue_3mm"], ["fovea"])
+    with pytest.raises(ValueError, match=said):
+        dataset.scene_of(0, "fovea", PRESETS["angiovue_3mm"])
+    asked = [str(out), "--eyes", "0", "--presets", "angiovue_3mm", "--fields", "fovea"]
+    result = CliRunner().invoke(dataset.main, asked)
+
+    assert result.exit_code == 2 and said in sentences(result.output)
+    assert "(networks, --networks)" in sentences(result.output)
+    assert not out.exists()
+
+
+def of_preset(**fields: Any) -> dict[str, Any]:
+    """Arguments of a run whose params replace fields of its preset."""
+    return {"params": {"presets": {"angiovue_3mm": fields}}}
+
+
+def of_policies(**policies: Any) -> dict[str, Any]:
+    """Arguments of a run whose params give policies of the labels."""
+    return {"params": {**SMALL, "labels": policies}}
+
+
+A_POLICY = {"slab": "all", "kinds": [1]}
+NOT_TAKEN = [
+    ({"presets": ["nikon"]}, "Unknown preset 'nikon'"),
+    ({"presets": ["plex_3mm", "plex_3mm"]}, "The preset 'plex_3mm' is named twice"),
+    ({"presets": []}, "A data set needs one preset or more"),
+    ({"fields": ["macula"]}, "Unknown field 'macula'"),
+    ({"fields": []}, "A data set needs one field or more"),
+    ({"fields": ["fovea", "fovea"]}, "The field 'fovea' is named twice"),
+    ({"fields": [(0.1, 0.2), (0.1001, 0.2)]}, "is named twice"),
+    ({"fields": [(2000.0, 0.0)]}, "lies within 1,000 mm of the fovea"),
+    ({"fields": "fovea,0.5"}, "two numbers with a comma between"),
+    (
+        {"fields": ["temporal"], "presets": ["plex_6mm"], "params": None},
+        "'temporal' is offered",
+    ),
+    ({"scans_per_scene": 0}, "scans_per_scene takes a whole number from 1 to 1,000"),
+    ({"scans_per_scene": 1001}, "scans_per_scene takes a whole number from 1 to 1,000"),
+    ({"scans_per_scene": 1.5}, "scans_per_scene takes a whole number"),
+    ({"scans_per_scene": True}, "scans_per_scene takes a whole number"),
+    ({"amount": 2.0}, "amount says how far a scan departs"),
+    ({"population": "ill"}, "ill"),
+    ({"seed": -1}, "seed"),
+    ({"seed": 1.5}, "seed"),
+    (
+        {"slabs": ["choroid"]},
+        "The slabs of the preset 'angiovue_3mm': Unknown slab 'choroid'",
+    ),
+    ({"slabs": []}, "needs one slab or more"),
+    ({"legacy_networks": 1}, "legacy_networks takes True or False"),
+    ({"legacy_networks": True, "keep_networks": True}, "cannot be kept as one"),
+    ({"flow": "yes"}, "flow takes True or False"),
+    ({"harness": None}, "harness takes True or False"),
+    ({"fine_labels": 1}, "fine_labels takes True or False"),
+    ({"png_labels": "x"}, "png_labels takes True or False"),
+    ({"fixation": 0}, "fixation takes True or False"),
+    ({"mirror": 0}, "mirror takes True or False"),
+    ({"finish": 0}, "finish takes True or False"),
+    ({"eye_digits": 0}, "eye_digits takes a whole number from 1 to 19"),
+    ({"eye_digits": 2.5}, "eye_digits takes a whole number"),
+    ({"eye_digits": 2, "eyes": [100]}, "has 3 digits"),
+    ({"eyes": [-1]}, "The eyes of a data set are whole numbers from 0 up"),
+    ({"eyes": [0, 0]}, "named twice"),
+    ({"eyes": []}, "The eyes of a data set are whole numbers"),
+    ({"eyes": "3-1"}, "The eyes of a data set are whole numbers"),
+    ({"eyes": [1.5]}, "The eyes of a data set are whole numbers"),
+    ({"eyes": "0-200000"}, "at most 100,000 eyes"),
+    ({"eyes": [2**63]}, "An eye is a whole number from 0 to"),
+    ({"params": [1]}, "The params of a data set are a dict of sections"),
+    ({"params": {"optics": {}}}, "Unknown sections of the params: \\['optics'\\]"),
+    ({"params": {"presets": {"plex_3mm": {}}}}, "which are no presets of this run"),
+    ({"params": {"randomise": {"colour": 1}}}, "Section 'randomise' of the params"),
+    ({"params": {"plexus": {"max_steps": 10}}}, "would act on nothing"),
+    (of_preset(colour=1), "Section 'presets' of the params, preset 'angiovue_3mm'"),
+    (of_preset(name="mine"), "a preset keeps its name"),
+    (of_preset(display={"red": 1}), "Unknown fields \\['red'\\] of 'display'"),
+    (of_preset(noise={2: {}}), "has the zones 0 \\(inner\\) and 1 \\(outer\\)"),
+    (of_preset(slabs={"deep": {"gain": 1.0, "x": 1}}), "Unknown fields \\['x'\\]"),
+    (of_preset(slabs={"mine": {"gain": 1.0}}), "the new slab 'mine' takes the fields"),
+    (of_preset(display={"white": float("nan")}), "what a JSON file does not hold"),
+    (of_policies(policy_thin={"level": 3.0}), "keeps the tag 'start'"),
+    (of_policies(policy_thin={"colour": 1}), "Unknown fields \\['colour'\\] of the policy"),
+    (of_policies(mine={"level": 3.0}), "lacks \\['slab', 'kinds'\\]"),
+    (of_policies(**{"my label": {}}), "a name of letters, digits and underscores"),
+    (of_policies(mine={**A_POLICY, "add": ["yours"]}), "adds the vessels of \\['yours'\\]"),
+    (of_policies(lumen_artery=A_POLICY), "is the name of another label"),
+    (of_policies(mine_fine=A_POLICY), "ends as the name of a label on the fine grid"),
+]
+
+
+@pytest.mark.parametrize("other, said", NOT_TAKEN)
+def test_what_a_run_cannot_be_made_with_is_refused_by_name(
+    networks: Path, tmp_path: Path, other: dict[str, Any], said: str
+) -> None:
+    """What is wrong with an argument is a ``ValueError`` that names it, before a
+    directory is made, a network read or a scan taken."""
+    out = tmp_path / "out"
+    asked = {"eyes": [3], "networks": networks, **ASKED, **other}
+
+    with pytest.raises(ValueError, match=said):
+        dataset.write_dataset(out, **asked)
+
+    assert not out.exists()
+
+
+def test_a_pattern_that_would_take_memory_without_a_bound_is_refused(
+    networks: Path, tmp_path: Path
+) -> None:
+    """A scene and a picture take memory with the square of the side of the pattern
+    and of the picture, and a params file can give any. A data set takes a pattern of
+    1,024 A-scans a side and a picture of 4,096 pixels at the most, and refuses more by
+    the name of the field, before an array is made."""
+    out = tmp_path / "out"
+    for fields, said in (
+        ({"a_scans": 1_000_000, "b_scans": 1_000_000}, "Field 'a_scans' .* is 1,000,000"),
+        ({"a_scans": 1025, "b_scans": 1025}, "Field 'a_scans' .* a data set takes 1,024"),
+        ({"b_scans": 2000}, "Field 'b_scans'"),
+        ({"export_pixels": 10_000_000}, "Field 'export_pixels' .* takes 4,096 at the most"),
+    ):
+        with pytest.raises(ValueError, match=said):
+            written(out, [3], networks, params={"presets": {"angiovue_3mm": fields}})
+        assert not out.exists()
+    for name, record in PRESETS.items():
+        assert dataset._number_of(record) == list(PRESETS).index(name)
+    assert dataset._number_of(preset("plex_3mm", export_pixels=1024)) == 4
+
+
+def test_a_directory_that_cannot_take_the_data_set_is_refused(
+    two_eyes: Path, networks: Path, tmp_path: Path
+) -> None:
+    held = tmp_path / "held"
+    held.mkdir()
+    (held / "notes.txt").write_text("mine", encoding="utf-8")
+    with pytest.raises(UnusableDirectory, match="is not empty and holds no data set"):
+        written(held, [3], networks)
+    assert sorted(path.name for path in held.iterdir()) == ["notes.txt"]
+    with pytest.raises(UnusableDirectory, match="is a file"):
+        written(held / "notes.txt", [3], networks)
+    with pytest.raises(ValueError, match="out takes the directory of the data set"):
+        dataset.write_dataset(None, [3], networks=networks, **ASKED)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="is no directory"):
+        written(tmp_path / "out", [3], tmp_path / "nowhere")
+    assert not (tmp_path / "out").exists()
+    # an empty directory takes a data set, and a run.json that was changed is no run.json
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    out = a_copy(two_eyes, tmp_path)
+    recorded = read_json(out / "run.json")
+    recorded["settings"]["seed"] = "5"
+    (out / "run.json").write_text(json.dumps(recorded), encoding="utf-8")
+    with pytest.raises(DatasetError, match="does not hold the settings of a run with their"):
+        written(out, [0, 1], networks, scans_per_scene=2)
+    with pytest.raises(DatasetError, match="does not hold the settings of a run with their"):
+        dataset.finish_dataset(out)
+    # the closing step is for a data set: any other directory is left as it is
+    (held / "README.md").write_text("mine", encoding="utf-8")
+    for directory in (held, empty, tmp_path / "nowhere"):
+        with pytest.raises(DatasetError, match="holds no data set: it has no run.json"):
+            dataset.finish_dataset(directory)
+        with pytest.raises(DatasetError, match="holds no data set"):
+            dataset.check_dictionary(directory)
+    assert (held / "README.md").read_text(encoding="utf-8") == "mine"
+
+
+def test_a_network_that_a_scene_cannot_be_made_of_stops_the_run(tmp_path: Path) -> None:
+    """A scene whose network is missing, is there twice, cannot be read, does not agree
+    with the flow that the data set is asked for or does not hold the field stops the
+    run with a sentence that names the eye and the field. What was written stays, and
+    the same command goes on from there."""
+    given = tmp_path / "networks"
+    given.mkdir()
+    saved(given, "e00003_ffovea", forked_tree())
+    saved(given, "e00004_ffovea", with_speed(forked_tree(), 1.0))
+    saved(given, "e00005_ffovea", forked_tree())
+    saved(given, "e5_ffovea", forked_tree())
+    saved(given, "e00006_ffovea", forked_tree())
+    (given / "e00006_ffovea_nodes.parquet").write_bytes(b"no table")
+    saved(given, "e00003_fdisc", forked_tree())
+    out = tmp_path / "out"
+
+    for eye, said in (
+        (7, "holds no network of eye 7 in the field 'fovea'"),
+        (4, "Eye 4, field 'fovea', .* carries a solved flow"),
+        (5, "more than one network of eye 5 in the field 'fovea'"),
+        (6, "The network e00006_ffovea cannot be read"),
+    ):
+        with pytest.raises(DatasetError, match=said):
+            written(out, [3, eye], given, amount=0.0)
+    # the scan of the eye before it is written, once, and the data set is not closed
+    assert sorted(path.name for path in (out / "scans").iterdir()) == [
+        "e00003_ffovea_p0_s000.json"
+    ]
+    assert (out / "run.json").is_file() and not (out / "README.md").exists()
+    # the network of the tree does not reach the optic disc of its eye
+    said = "Eye 3, field 'disc', preset 'angiovue_3mm', network e00003_fdisc"
+    with pytest.raises(DatasetError, match=said):
+        written(tmp_path / "disc", [3], given, fields=["disc", "fovea"], amount=0.0)
+    assert len(list((tmp_path / "disc" / "scans").iterdir())) == 1
+
+
+def test_networks_of_before_the_format_give_a_data_set_without_policy_labels(
+    tmp_path: Path,
+) -> None:
+    """A network of before the exchange format had a version is read from its three
+    files. Its pieces have no strand, so the data set has no label of a policy and no
+    folder of the harness, and says so; it has every other label, and fits its data
+    dictionary."""
+    given = tmp_path / "networks"
+    given.mkdir()
+    nodes, segments, meta = little_eye()
+    old = segments.drop(columns=["role", "strand", "tree_segment", "pathway"])
+    nodes.to_parquet(given / "e00001_ffovea_nodes.parquet")
+    old.to_parquet(given / "e00001_ffovea_segments.parquet")
+    described = {name: meta[name] for name in ("seed", "field", "anat", "traits")}
+    (given / "e00001_ffovea.json").write_text(json.dumps(described), encoding="utf-8")
+    with pytest.raises(DatasetError, match="The network e00001_ffovea cannot be read"):
+        written(tmp_path / "as_format", [1], given, flow=True)
+
+    out = written(tmp_path / "out", [1], given, flow=True, legacy_networks=True, amount=0.0)
+
+    dataset.check_dictionary(out)
+    scan = scan_ids([1], 1)[0]
+    with np.load(out / "labels" / f"{scan}.npz") as arrays:
+        assert len(arrays.files) == 30 and not [name for name in arrays if "policy" in name]
+        assert arrays["visible_deep"].sum() > 1000
+    assert not (out / "harness").exists()
+    said = read_json(out / "dataset.json")
+    assert said["harness"] == {} and said["harness_folders_not_written"] == {}
+    assert said["labels"]["policies"] == {}
+    assert said["command"].endswith(
+        "--networks NETWORKS_DIRECTORY --legacy-networks --flow --params PARAMS_FILE"
+    )
+    readme = sentences((out / "README.md").read_text(encoding="utf-8"))
+    assert "networks of before the exchange format had a version" in readme
+    assert "This data set has no label of a policy: none can be made for a network" in readme
+    assert "This data set has no folder of the harness." in readme
+    assert "No label rule of this data set rests on a measurement" in readme
+    row = read_json(out / "scans" / f"{scan}.json")
+    assert row["flow_solved"] is True and row["network_parameters"] == ""
+    assert row["segments_without_speed"] == 0 and "of before" in row["notes"]
+    with pytest.raises(ValueError, match="no label of a policy can be made"):
+        written(
+            tmp_path / "other",
+            [1],
+            given,
+            legacy_networks=True,
+            params={**SMALL, "labels": {"mine": {"slab": "all", "kinds": [1]}}},
+        )
+
+
+def test_a_policy_of_ones_own_gives_a_label_under_its_name(
+    networks: Path, tmp_path: Path
+) -> None:
+    """The params of a run change a record of the policies, with a tag of its own, and
+    give a record under a new name. Both are labels of the data set, described in its
+    dictionary and named in its README; a slab that is not rendered takes the labels of
+    its policies with it. The same params give the preset another form than the one
+    its numbers were set with, and the README says what that means."""
+    thick = json.loads(json.dumps(dataclasses.asdict(labels.POLICIES["policy_thick"])))
+    mine = {
+        "policy_thin": {"level": 3.0, "tag": "tried"},
+        "both_thick": {**thick, "slab": "all", "tag": "mine"},
+    }
+    another_form = {"angiovue_3mm": {**PATTERN, "looks_rule": "at_least_one"}}
+    out = written(
+        tmp_path / "out",
+        [1],
+        networks,
+        slabs=["superficial", "all"],
+        amount=0.0,
+        params={"presets": another_form, "labels": mine},
+    )
+
+    dataset.check_dictionary(out)
+    scan = scan_ids([1], 1)[0]
+    with np.load(out / "labels" / f"{scan}.npz") as arrays:
+        policies = [name for name in arrays.files if "policy" in name or name == "both_thick"]
+        assert policies == [
+            "policy_all",
+            "policy_large",
+            "policy_thick",
+            "policy_thin",
+            "both_thick",
+        ]
+        assert arrays["both_thick"].sum() > 500
+        assert not [name for name in arrays.files if name.endswith("_deep")]
+    of_labels = read_json(out / "labels.json")["labels"]
+    assert of_labels["both_thick"]["slabs"] == "all: the slab of its record"
+    assert of_labels["policy_thin"]["definition"] == labels.LABELS["<policy>"]["definition"]
+    assert of_labels["policy_all"] == {
+        "type": "bool",
+        "type_in_the_file": "uint8",
+        "unit": "True or False",
+        "definition": labels.LABELS["policy_all"]["definition"],
+        "slabs": labels.LABELS["policy_all"]["slabs"],
+        "on_the_fine_grid": False,
+    }
+    said = read_json(out / "dataset.json")
+    assert " --slabs superficial,all --networks " in said["command"]
+    of_policies = said["labels"]["policies"]
+    assert list(of_policies) == [
+        "policy_all",
+        "policy_large",
+        "policy_thick",
+        "policy_thin",
+        "both_thick",
+    ]
+    assert of_policies["policy_thin"]["record"]["tag"] == "tried"
+    assert of_policies["policy_thin"]["evidence"] is None
+    assert of_policies["policy_all"]["evidence"] == labels.POLICY_EVIDENCE["policy_all"]
+    assert said["harness_folders_not_written"]["angiovue_3mm__dvc"] == (
+        "the slab `deep` of its pictures is not rendered"
+    )
+    readme = sentences((out / "README.md").read_text(encoding="utf-8"))
+    assert "- `policy_thin` (slab `superficial`, tag `tried`):" in readme
+    assert (
+        "with fields that the params of the run replaced: for these there is no evidence"
+        in readme
+    )
+    assert "A record that the params of the run gave: there is no evidence for it." in readme
+    assert "`policy_thin.level`" not in section(
+        (out / "README.md").read_text(encoding="utf-8"),
+        "What the pictures have seen of test data",
+    )
+    # the form that the preset of this run holds, and what nobody has done with it
+    assert "| `angiovue_3mm` | lognormal | 1 | at_least_one | 8 | 0 | 0 | 0 and 0 |" in readme
+    assert (
+        "**The preset `angiovue_3mm` of this data set holds `looks_rule` = 'at_least_one', "
+        "and its numbers were set with 'plus_one'.** No number of it was fitted under that "
+        "form, and nobody has held such a picture against a real one." in readme
+    )
+    assert "`looks_rule`" in readme.split("The params of the run replaced")[1].split(":")[0]
+
+
+def test_a_data_set_is_closed_by_the_version_of_the_package_that_made_it(
+    two_eyes: Path, networks: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """What a data set says of its presets, of its labels and of what its pictures do
+    not show is what the package says of them. Another version of the package neither
+    closes nor checks a data set, nor adds a scan to it, and leaves it as it is, with
+    its README. So does a package that knows another format."""
+    out = a_copy(two_eyes, tmp_path)
+    before = files_of(out)
+    monkeypatch.setattr(provenance, "package_version", lambda: "9.9.9+local")
+
+    said = "was begun with version .* of the package, and this is version 9.9.9"
+    with pytest.raises(DatasetError, match=said):
+        dataset.finish_dataset(out)
+    with pytest.raises(DatasetError, match=said):
+        dataset.check_dictionary(out)
+    with pytest.raises(UnusableDirectory, match="they differ in \\['package'\\]"):
+        written(out, [0, 1], networks, scans_per_scene=2)
+    assert files_of(out) == before
+
+    monkeypatch.undo()
+    monkeypatch.setattr(dataset, "FORMAT_VERSION", 2)
+    with pytest.raises(DatasetError, match="has the format version 1; .* closes version 2"):
+        dataset.finish_dataset(out)
+    assert files_of(out) == before
+
+
+def test_the_package_is_named_as_far_as_its_version_is_known() -> None:
+    named = "the Python package `vivarium_eye_vessels`"
+    said = dataset._made_with
+
+    assert (
+        said({"version": "1.2.3", "as_installed": True})
+        == f"Made with {named}, version `1.2.3`."
+    )
+    in_place = said({"version": "1.2.3", "as_installed": False})
+    assert "Its installation records version `1.2.3`, but" in in_place
+    assert "may be newer than that version" in in_place
+    without = said({"version": provenance.NO_VERSION, "as_installed": False})
+    assert "run from its source without an installation and so names no version" in without
+
+
+def test_the_rows_of_another_run_are_refused(two_eyes: Path, tmp_path: Path) -> None:
+    """A data set holds the scans of one run: a row with the digest of another run, a
+    row that is not the row of the scan that its file is named after, and a row of a
+    scan that the run does not make stop the closing step."""
+    out = a_copy(two_eyes, tmp_path)
+    path = out / "scans" / f"{scan_ids([0], 2)[1]}.json"
+    row = read_json(path)
+
+    path.write_text(json.dumps({**row, "run": "0" * 64}), encoding="utf-8")
+    with pytest.raises(DatasetError, match="is the row of a scan of another run"):
+        dataset.finish_dataset(out)
+    assert not (out / "README.md").exists()
+    path.write_text(json.dumps({**row, "id": "e00000_ffovea_p0_s007"}), encoding="utf-8")
+    with pytest.raises(
+        DatasetError, match="is not the row of the scan e00000_ffovea_p0_s001"
+    ):
+        dataset.finish_dataset(out)
+    path.write_text(json.dumps(row), encoding="utf-8")
+    other = path.with_name("e00000_ffovea_p0_s007.json")
+    other.write_text(json.dumps({**row, "id": other.stem}), encoding="utf-8")
+    with pytest.raises(
+        DatasetError, match="is the row of no scan that a run with the settings"
+    ):
+        dataset.finish_dataset(out)
+    other.unlink()
+    path.write_text("{", encoding="utf-8")
+    with pytest.raises(DatasetError, match="e00000_ffovea_p0_s001.json .* cannot be read"):
+        dataset.finish_dataset(out)
+    # with its row as it was, the data set is closed again as it was
+    path.write_bytes((two_eyes / "scans" / path.name).read_bytes())
+    dataset.finish_dataset(out)
+    assert files_of(out) == files_of(two_eyes)
+
+
+# ----------------------------------------------------------------------------
+# the command
+# ----------------------------------------------------------------------------
+def test_the_command_says_what_is_wrong_with_its_arguments(
+    two_eyes: Path, networks: Path, tmp_path: Path
+) -> None:
+    runner = CliRunner()
+    asked = ["--eyes", "3", "--presets", "angiovue_3mm", "--fields", "fovea"]
+    out = str(tmp_path / "out")
+    no_yaml = tmp_path / "params.yaml"
+    no_yaml.write_text("presets: [", encoding="utf-8")
+
+    for arguments, code, said in (
+        ([out, "--presets", "angiovue_3mm"], 2, "A run needs --eyes, --fields."),
+        (
+            [out, "--finish", "--eyes", "3", "--no-mirror"],
+            2,
+            "got --eyes, --no-mirror as well",
+        ),
+        ([out, "--finish", "--params", str(no_yaml)], 2, "got --params as well"),
+        ([out, *asked, "--networks", str(tmp_path / "nowhere")], 2, "nowhere"),
+        (
+            [out, *asked, "--networks", str(networks), "--params", str(no_yaml)],
+            2,
+            "cannot be read",
+        ),
+        (
+            [out, *asked, "--networks", str(networks), "--scans-per-scene", "0"],
+            2,
+            "scans_per_scene",
+        ),
+        ([out, *asked, "--networks", str(networks), "--seed", "x"], 2, "--seed"),
+        (
+            [out, "--eyes", "9", *asked[2:], "--networks", str(networks)],
+            1,
+            "no network of eye 9",
+        ),
+        ([str(tmp_path / "none"), "--finish"], 1, "holds no data set: it has no run.json"),
+        ([out, "--finish"], 1, "has no finished scan"),
+        ([str(two_eyes), *asked, "--networks", str(networks)], 2, "they differ in"),
+    ):
+        result = runner.invoke(dataset.main, arguments)
+        assert result.exit_code == code, (arguments, result.output)
+        assert said in sentences(result.output), (arguments, result.output)
+    # a run that began leaves its run.json; the closing step makes no directory
+    assert sorted(path.name for path in (tmp_path / "out").iterdir()) == ["run.json"]
+    assert not (tmp_path / "none").exists()
+
+
+# ----------------------------------------------------------------------------
+# with a generator of capillary beds
+# ----------------------------------------------------------------------------
+class Generator:
+    """What stands in for the two modules of a generator of capillary beds, and for
+    the growth engine: it gives every scene of an eye a network of two vessels about
+    the centre that it is asked for, and counts what it is asked."""
+
+    def __init__(self, patch: pytest.MonkeyPatch, with_solve: bool = False) -> None:
+        self.asked: list[tuple[Any, ...]] = []
+        self.with_solve = with_solve
+        capillaries = types.ModuleType("vivarium_eye_vessels.retina.capillaries")
+        wiring = types.ModuleType("vivarium_eye_vessels.retina.wiring")
+        capillaries.eye_layers = self.eye_layers  # type: ignore[attr-defined]
+        capillaries.check_field = self.check_field  # type: ignore[attr-defined]
+        capillaries.network = self.network  # type: ignore[attr-defined]
+        wiring.eye_plan = self.eye_plan  # type: ignore[attr-defined]
+        patch.setitem(sys.modules, capillaries.__name__, capillaries)
+        patch.setitem(sys.modules, wiring.__name__, wiring)
+        patch.setattr(plexus, "run", self.run)
+        patch.setattr(geometry, "vessel_nodes", self.vessel_nodes)
+
+    def run(self, seed: int, params: dict[str, Any]) -> dict[str, Any]:
+        self.asked.append(("run", seed, dict(params)))
+        limit = params.get("max_steps", 400)
+        return {
+            "seed": seed,
+            "done": True,
+            "step": min(230, limit),
+            "time_days": 230.0,
+            "params": {"max_steps": limit},
+            "anat": {"fovea": [0.0, 0.0], "disc": [4.6, 0.4], "disc_radius": 0.9},
+        }
+
+    def vessel_nodes(self, state: dict[str, Any], params: dict[str, Any]) -> pd.DataFrame:
+        self.asked.append(("vessel_nodes", state["seed"], dict(params)))
+        return pd.DataFrame({"x": [0.0], "y": [0.0]})
+
+    def eye_layers(self, state: dict[str, Any], layer_params: dict[str, Any]) -> str:
+        self.asked.append(("eye_layers", state["seed"], dict(layer_params)))
+        return "layers"
+
+    def eye_plan(
+        self, state: dict[str, Any], nodes: pd.DataFrame, params: dict[str, Any], **more: Any
+    ) -> str:
+        self.asked.append(("eye_plan", state["seed"], dict(params), more))
+        return f"plan of eye {state['seed']}"
+
+    def check_field(
+        self,
+        state: dict[str, Any],
+        centre: tuple[float, float],
+        side: float,
+        params: dict[str, Any],
+    ) -> float:
+        self.asked.append(("check_field", state["seed"], centre, side))
+        if abs(centre[0]) > 2.0:
+            raise ValueError("the field lies beyond what the model builds")
+        return 0.4
+
+    def network(
+        self,
+        state: dict[str, Any],
+        nodes: pd.DataFrame,
+        centre: tuple[float, float],
+        side: float,
+        params: dict[str, Any],
+        plan: str,
+        flow: bool,
+    ) -> Any:
+        self.asked.append(("network", state["seed"], centre, side, plan, flow))
+        if flow and not self.with_solve:
+            raise NotImplementedError("The capillary model has no solve of the flow yet.")
+        vessels = [
+            vessel((0.0, 0.1), 10.0, 40.0, 40.0, kind=1, speed=5.0 if flow else np.nan),
+            vessel((0.1, 0.0), 80.0, 7.0, 150.0, speed=1.0 if flow else np.nan, bed=3),
+        ]
+        made = network(vessels, side=side, centre=(float(centre[0]), float(centre[1])))
+        made[2]["seed"] = state["seed"]
+        nodes, segments, meta, layer_grid = as_format(made)
+        return nodes, segments, {**meta, "drawn": {"rule": "stems"}}, layer_grid
+
+
+def test_a_run_with_a_generator_grows_its_eyes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With the two modules of a generator in the package a run needs no networks: an
+    eye is grown and its plan made once, and every scene asks for a network of its
+    own, whose side is the field of its preset and whose centre holds the fixation
+    offset of the scene. A field that was given by its centre is first asked of the
+    capillary model. The parameters of the eye reach the engine, the geometry, the
+    layer model and the capillary model, each its own."""
+    generator = Generator(monkeypatch)
+    small = {"presets": {name: dict(PATTERN) for name in ("angiovue_3mm", "plex_3mm")}}
+    of_the_eye = {
+        "plexus": {"max_steps": 300},
+        "geometry": {"min_flow": 2.0},
+        "layers": {"pit": 1.0},
+        "capillaries": {"mesh": 3.0},
+    }
+
+    out = tmp_path / "out"
+    dataset.write_dataset(
+        out,
+        [5, 6],
+        ["plex_3mm", "angiovue_3mm"],
+        [(0.2, 0.1), "fovea"],
+        amount=0.0,
+        keep_networks=True,
+        params={**small, **of_the_eye},
+    )
+
+    dataset.check_dictionary(out)
+    kinds = [asked[0] for asked in generator.asked]
+    assert kinds.count("run") == kinds.count("vessel_nodes") == kinds.count("eye_plan") == 2
+    assert kinds.count("eye_layers") == 2 and kinds.count("network") == 8
+    assert kinds.count("check_field") == 4
+    assert [asked[1:] for asked in generator.asked if asked[0] == "run"] == [
+        (5, {"max_steps": 300}),
+        (6, {"max_steps": 300}),
+    ]
+    assert generator.asked[1] == ("vessel_nodes", 5, {"min_flow": 2.0})
+    assert generator.asked[2] == ("eye_layers", 5, {"pit": 1.0})
+    assert generator.asked[3] == ("eye_plan", 5, {"mesh": 3.0}, {"layers": "layers"})
+    scans = pd.read_parquet(out / "scans.parquet")
+    assert sorted(scans["id"]) == sorted(
+        f"e0000{eye}_f{field}_p{number}_s000"
+        for eye in (5, 6)
+        for field in ("fovea", "c+0200_+0100")
+        for number in (0, 4)
+    )
+    # two presets of one field have two networks, at two centres
+    of_centre = {asked[2]: asked for asked in generator.asked if asked[0] == "network"}
+    assert len(of_centre) == 8
+    checked = {asked[2] for asked in generator.asked if asked[0] == "check_field"}
+    for _, row in scans.iterrows():
+        centre = (row["centre_x_mm"], row["centre_y_mm"])
+        _, eye, _, side, plan, flow = of_centre[centre]
+        assert (eye, side, plan, flow) == (
+            row["eye"],
+            1.0,
+            f"plan of eye {row['eye']}",
+            False,
+        )
+        given_by_centre = row["field"] == "c+0200_+0100"
+        named = (0.2, 0.1) if given_by_centre else (0.0, 0.0)
+        assert centre == pytest.approx(
+            (named[0] + row["fixation_x_mm"], named[1] + row["fixation_y_mm"])
+        )
+        assert (centre in checked) == given_by_centre
+        # the network of every scene is kept under the name of the scene
+        prefix = out / "networks" / row["id"].removesuffix("_s000")
+        assert interchange.load(prefix)[2]["field"]["centre"] == list(centre)
+    said = read_json(out / "dataset.json")
+    assert said["networks"]["drawn"] == [{"rule": "stems"}]
+    assert said["command"] == (
+        "octa_dataset OUTPUT_DIRECTORY --eyes 5-6 --presets angiovue_3mm,plex_3mm "
+        "--fields fovea,0.2,0.1 --amount 0.0 --keep-networks --params PARAMS_FILE"
+    )
+    readme = sentences((out / "README.md").read_text(encoding="utf-8"))
+    assert "were grown by the growth engine of the package" in readme
+    assert "and their 8 networks made by its capillary model" in readme
+    assert "one model of the vessels and of one model of the instrument" in readme
+    eyes = pd.read_parquet(out / "eyes.parquet")
+    assert list(eyes["seed"]) == ["5", "6"] and list(eyes["scenes"]) == [4, 4]
+    # the scene of an eye, in memory, by the same way
+    made, described = dataset.scene_of(5, "fovea", preset("plex_3mm", **PATTERN))
+    assert described["drawn"] == {"rule": "stems"}
+    row = scans[scans["id"] == "e00005_ffovea_p4_s000"].iloc[0]
+    assert made.grid.centre_mm == (row["centre_x_mm"], row["centre_y_mm"])
+
+
+def test_the_fields_that_are_named_lie_about_the_landmarks_of_the_eye(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The field ``disc`` lies about the optic disc of the eye and the field
+    ``temporal`` about one place of every eye, each with the fixation offset of its
+    scene. A field with a name is not asked of the capillary model beforehand: the
+    model answers when the network is asked for. The README says that such fields lie
+    away from the fovea."""
+    generator = Generator(monkeypatch)
+
+    out = tmp_path / "out"
+    dataset.write_dataset(out, [5], fields=["temporal", "disc"], amount=0.0, **ASKED_OF_A_RUN)
+
+    scans = pd.read_parquet(out / "scans.parquet").set_index("field")
+    assert list(scans["id"]) == ["e00005_fdisc_p0_s000", "e00005_ftemporal_p0_s000"]
+    for field, named in (("disc", (4.6, 0.4)), ("temporal", (-4.24, 4.24))):
+        row = scans.loc[field]
+        offset = (row["fixation_x_mm"], row["fixation_y_mm"])
+        assert offset == dataset._fixation(0, 5, dataset._field(field), 0, (0.3, 0.3))
+        assert (row["centre_x_mm"], row["centre_y_mm"]) == pytest.approx(
+            (named[0] + offset[0], named[1] + offset[1])
+        )
+    assert not [asked for asked in generator.asked if asked[0] == "check_field"]
+    fields = sentences(section((out / "README.md").read_text("utf-8"), "The fields"))
+    assert "Fields of view: `disc` and `temporal`;" in fields
+    assert "`disc` and `temporal` lie away from the fovea." in fields
+    # the field `temporal` is for a field of 3 mm at the most
+    with pytest.raises(ValueError, match="The field 'temporal' is offered for a preset"):
+        dataset.write_dataset(tmp_path / "wide", [5], ["plex_6mm"], ["temporal"])
+    assert not (tmp_path / "wide").exists()
+
+
+def test_a_generator_without_a_solve_ends_a_run_with_flow_before_anything_is_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Only the generator knows whether it can solve the flow, and it says so when it
+    is asked for a network. So a run with flow asks for its first network before it
+    makes its directory: without a solve it ends as an error of the arguments, by the
+    function and by the command, and leaves nothing behind. With a solve the first
+    network is the one of the first scene, and is made once."""
+    generator = Generator(monkeypatch)
+    out = tmp_path / "out"
+
+    with pytest.raises(
+        ValueError, match="asked for with a solved flow .* has no solve of the flow yet"
+    ):
+        dataset.write_dataset(out, [5], amount=0.0, flow=True, **ASKED)
+    assert not out.exists()
+    assert [asked[0] for asked in generator.asked] == [
+        "run",
+        "vessel_nodes",
+        "eye_plan",
+        "network",
+    ]
+    asked = [
+        str(out),
+        "--eyes",
+        "5",
+        "--presets",
+        "angiovue_3mm",
+        "--fields",
+        "fovea",
+        "--flow",
+    ]
+    result = CliRunner().invoke(dataset.main, asked)
+    assert result.exit_code == 2 and "has no solve of the flow yet" in sentences(
+        result.output
+    )
+    assert not out.exists()
+
+    solving = Generator(monkeypatch, with_solve=True)
+    dataset.write_dataset(out, [5], amount=0.0, flow=True, **ASKED)
+    assert [asked[0] for asked in solving.asked].count("network") == 1
+    assert solving.asked[-1][-1] is True
+    assert list(pd.read_parquet(out / "scans.parquet")["flow_solved"]) == [True]
+
+
+def test_an_eye_or_a_field_that_cannot_be_made_stops_the_run_by_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    Generator(monkeypatch)
+    out = tmp_path / "out"
+
+    # an eye whose development the step limit of the growth engine ended
+    with pytest.raises(DatasetError, match="Eye 5 is not a finished eye: .*max_steps = 100"):
+        dataset.write_dataset(
+            out,
+            [5],
+            amount=0.0,
+            **{**ASKED, "params": {**SMALL, "plexus": {"max_steps": 100}}},
+        )
+    assert not (out / "scans").exists()
+    # a field that the capillary model does not build
+    with pytest.raises(
+        DatasetError,
+        match="Eye 5, field 'c\\+2500_\\+0000', preset 'angiovue_3mm': the field lies beyond",
+    ):
+        dataset.write_dataset(
+            tmp_path / "far", [5], amount=0.0, **{**ASKED, "fields": [(2.5, 0.0)]}
+        )
+
+
+# ----------------------------------------------------------------------------
+# the names of the module
+# ----------------------------------------------------------------------------
+def test_the_streams_of_the_command_lie_above_those_of_the_instrument() -> None:
+    assert dataset.DATASET_STREAMS == {"scan": 7101, "fixation": 7102, "side": 7103}
+    assert min(dataset.DATASET_STREAMS.values()) > max(randomise.STREAMS.values())
+    assert dataset.FIXATION_SD_MM == 0.12 and dataset.FORMAT_VERSION == 1
+
+
+def test_the_data_dictionary_describes_every_column_once() -> None:
+    kinds = {"text", "whole number", "number", "true or false", "JSON text"}
+    assert list(dataset.TABLES) == ["scans.parquet", "eyes.parquet"]
+    for table, (row, columns) in dataset.TABLES.items():
+        names = [column.name for column in columns]
+        assert len(names) == len(set(names)) and row.endswith("."), table
+        for column in columns:
+            assert column.kind in kinds and column.meaning.endswith("."), column.name
+            assert not re.search(r"second|date|path", column.name), column.name
+    of_scans = [column.name for column in dataset.TABLES["scans.parquet"][1]]
+    settings = [field.name for field in dataclasses.fields(randomise.Acquisition)]
+    first = of_scans.index("signal")
+    assert of_scans[first : first + 14] == settings
+    assert of_scans[first + 14] == "settings_not_rendered"
+    for name in (
+        "centre_x_mm",
+        "fixation_y_mm",
+        "mirrored",
+        "events",
+        "strips",
+        "plateau_gain",
+    ):
+        assert name in of_scans
+    for name in ("white", "beam_um", "limited", "segments_over_15um", "flow_solved", "run"):
+        assert name in of_scans
+    assert of_scans[-1] == "run" and "lumen_fraction_<slab>" in of_scans
+    for place, (depth, values) in dataset.PICTURES.items():
+        assert (
+            place.endswith("/<id>.png") and depth == "8 bit" and values.endswith(".")
+        ), place

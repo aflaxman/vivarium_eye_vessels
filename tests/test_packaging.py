@@ -160,6 +160,36 @@ def test_the_checks_tell_a_packaged_file_from_one_that_is_not() -> None:
     assert not in_wheel(SOURCE / "vnv" / "new_reference.json")
 
 
+def test_the_command_of_the_octa_data_sets_is_declared() -> None:
+    """The module that writes OCTA data sets is a command of the package, and what it
+    imports from outside the package is declared: the test of the console scripts
+    starts it, and the test of the imports reads it, with every other module."""
+    assert (
+        SETUP["CONSOLE_SCRIPTS"]["octa_dataset"] == "vivarium_eye_vessels.octa.dataset:main"
+    )
+    module = PACKAGE / "octa" / "dataset.py"
+    assert module in sorted(PACKAGE.rglob("*.py"))
+    needed = third_party_imports(module)
+    assert {"click", "numpy", "pandas", "pillow", "pyarrow", "pyyaml"} <= needed
+    assert needed <= distribution_names(SETUP["INSTALL_REQUIREMENTS"])
+    # the command says what it writes and how a data set is closed
+    result = CliRunner().invoke(
+        getattr(importlib.import_module("vivarium_eye_vessels.octa.dataset"), "main"),
+        ["--help"],
+    )
+    assert result.exit_code == 0, result.output
+    for option in (
+        "--eyes",
+        "--presets",
+        "--fields",
+        "--networks",
+        "--no-finish",
+        "--finish",
+    ):
+        assert option in result.output, option
+    assert "OUTPUT_DIRECTORY" in result.output
+
+
 @pytest.mark.parametrize("script", sorted(SETUP["CONSOLE_SCRIPTS"]))
 def test_console_script_starts(script: str) -> None:
     module_name, _, attribute = SETUP["CONSOLE_SCRIPTS"][script].partition(":")

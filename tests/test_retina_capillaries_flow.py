@@ -836,8 +836,10 @@ def test_every_piece_has_a_flow_or_lies_in_a_part_that_is_listed(
     that hang together are solved together: a part with a node of a kept vein has a
     flow in every piece and a pressure at every node, and a part without one has
     neither. The description counts the parts that are not solved, their pieces and
-    their length, and no number of the blood is infinite."""
-    nodes, segments, meta, _ = with_blood[fixture]
+    their length, and no number of the blood is infinite. With what is solved and what
+    is not, the field is a network of the format."""
+    nodes, segments, meta, layer_grid = with_blood[fixture]
+    interchange.validate(nodes, segments, meta, layer_grid)
     a, b, role, kind, flow = columns(segments, "a", "b", "role", "kind", "flow")
     pressure = nodes["pressure"].to_numpy()
     kept = role == KEPT

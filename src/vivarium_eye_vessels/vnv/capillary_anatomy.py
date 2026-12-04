@@ -2296,9 +2296,11 @@ def ring_speed(
     farther out: the mean speed over the length of the solved pieces of the ring
     (``ring_mm_s``), the same for the capillaries of the superficial bed at
     ``plateau_um`` outside the outline of the avascular zone (``plateau_mm_s``), and
-    the first over the second (``ratio``)."""
+    the first over the second (``ratio``). A plateau of which a part lies outside field
+    and margin is refused, as a band of :func:`lengths_about_the_zone` is."""
     region = _zone_of_all_vessels(net)
     outside = ndimage.distance_transform_edt(~region) * _ZONE_PIXEL * 1000.0
+    _require_band(net, (outside > plateau_um[0]) & (outside <= plateau_um[1]), *plateau_um)
     solved = np.isfinite(net.speed) & _about_the_fovea(net)
     ring = solved & (net.role == RING)
     bed = solved & (net.role == FIRST_CAPILLARY_ROLE) & (net.bed == interchange.SUPERFICIAL)

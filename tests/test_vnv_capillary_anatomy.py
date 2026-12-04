@@ -3420,6 +3420,12 @@ def test_a_zone_needs_a_tenth_of_a_millimetre_about_the_fovea_in_the_field() -> 
         with pytest.raises(ValueError, match=refused):
             measure(near)
     assert ca.declared_zone(near)["measured_over_declared"] is None
+    # so it is on the other three sides: a field that ends 0.05 mm nasal of the fovea, or
+    # that begins or ends 0.05 mm above or below it
+    for centre in ((-0.45, 0.0), (0.0, 0.45), (0.0, -0.45)):
+        beside = about_the_fovea(axes=None, side=1.0, centre=centre, margin=0.4).network()
+        with pytest.raises(ValueError, match="The fovea, with 0.1 mm about it, does not lie"):
+            ca.avascular_zone(beside)
 
 
 def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> None:
@@ -3462,6 +3468,12 @@ def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> 
     # so is a band that ends 9 um beyond the margin, wherever it stands among the bands
     with pytest.raises(ValueError, match="The band from 200 to 310 um outside the outline"):
         ca.lengths_about_the_zone(net, bands_um=((0, 200), (200, 310)))
+    # and one that begins at the outline
+    with pytest.raises(ValueError, match="The band from 0 to 310 um outside the outline"):
+        ca.lengths_about_the_zone(net, bands_um=((0, 310),))
+    # the plateau that the speed in the ring is held against is such a band too
+    with pytest.raises(ValueError, match="The band from 400 to 1000 um outside the outline"):
+        ca.ring_speed(net)
 
     # a band reaches as far as the picture of 2 mm about the fovea: a network that holds
     # that picture and no more holds every band, and one that holds less not the plateau

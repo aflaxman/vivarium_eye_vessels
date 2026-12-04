@@ -67,17 +67,35 @@ that retina. The package has no Vivarium dependency.
   (``cell_under_beam``), reads the cells at the A-scans (``cells_at_a_scans``, which a
   scene keeps for the width of a beam), counts from the top the looks of blood that each
   A-scan sees (``looks_seen``), gives every cell the speckle of the largest of its looks
-  (``speckle_normals``, ``largest_look``), projects every slab (``project``), merges
-  the volumes and smooths them (``merged``), and displays and exports the pictures
-  (``processed``, ``white_of_shot``, ``grey_levels``, ``exported``). It returns a
-  ``Shot``: the exported picture of every slab that was asked for, the same before the
-  display curve in units of V, the noise-free signal, and a record of what acted where,
-  with the forms of the preset that the pictures were made with (``forms``).
-  The chain has no static noise, no tails, no reflectance and no motion yet, and
-  ``acquire`` refuses a scan that asks for one of them:
-  ``Acquisition(background=0, tails=0, motion=0)`` is the scan with speckle and nothing
-  else, and ``settings_without_a_step()`` gives the settings that are refused, each
-  with the value at which its step does nothing.
+  (``speckle_normals``, ``largest_look``), projects every slab (``project``) and, a
+  second time, the cells above a slab for the tail that the vessels above leave in it,
+  merges the volumes and smooths them (``merged``), composes every slab of its flow,
+  its tail and its static noise, and displays and exports the pictures (``processed``,
+  ``white_of_shot``, ``grey_levels``, ``exported``). It returns a ``Shot``: the
+  exported picture of every slab that was asked for, the same before the display curve
+  in units of V, the noise-free signal, for a slab from which the device removes
+  projections the picture before the removal, and a record of what acted where, with
+  the forms of the preset that the pictures were made with (``forms``), the
+  reflectance of the scan and the masks of where a tail acted. The chain has no motion
+  yet, and ``acquire`` refuses a scan that asks for it, as the nominal scan does:
+  ``Acquisition(motion=0)`` is the nominal scan without it,
+  ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
+  else, and ``settings_without_a_step()`` gives the two settings that are refused,
+  ``motion`` and ``blinks``, each with the value at which its step does nothing.
+- :mod:`~vivarium_eye_vessels.octa.compose` is what a scan lays beside the flow of a
+  slab, and the rule by which a slab is composed. ``reflectance`` gives the reflectance
+  of a scan at every A-scan from its signal strength, its tilt, its vignette and the
+  shadows of its floaters; ``flow_factor`` and ``noise_gain`` what that makes of flow
+  and of noise. ``zone_fields`` draws the random fields of the two noise zones of a
+  preset for a scan, and ``static_noise`` gives the noise of a slab from them: at
+  every A-scan the largest of K values, K growing with the thickness of the tissue
+  there. Given a number in the place of a field it is the level that the noise of a
+  place stays below in that share of all scans. ``tail_weights`` is the weight of the
+  copy that the vessels above a slab leave in it, one number or by the calibre of the
+  vessel. ``composed`` makes the slab of the three: the largest of flow times the flow
+  gain of the slab, tail and noise, and where the device removes projections the flow
+  that stands out from what is left of the tail (``Composition``, with the slab before
+  the removal and three masks).
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

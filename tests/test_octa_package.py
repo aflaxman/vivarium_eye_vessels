@@ -62,6 +62,14 @@ vessel leaves a label at the background at which the noise of the pictures reach
 ridge, and at the tails setting from which the record of a shot marks its flow as
 removed.
 
+A data set is the last seam. It writes the labels of a shot as the arrays of one file
+and describes them from the table of the labels: the names and the types that the
+table gives for the slabs and the policies of a shot are those of the arrays that the
+labels return. And it holds no scan that the acquisition or the labels refuse: while
+either has no step for a setting, a data set renders every scan with that setting at
+the value at which the step does nothing, and takes the settings from the two modules
+that refuse them.
+
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
 for the few of a second list (``TAKEN_FROM_ANOTHER_MODULE``).
@@ -99,6 +107,7 @@ from skimage.morphology import skeletonize
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import acquire as chain
 from vivarium_eye_vessels.octa import compose
+from vivarium_eye_vessels.octa import dataset as ds
 from vivarium_eye_vessels.octa import labels as lb
 from vivarium_eye_vessels.octa import motion, raster, scene
 from vivarium_eye_vessels.octa.acquire import (
@@ -180,6 +189,8 @@ OF_A_PICTURE = (
 )
 # The module that makes the labels of a picture.
 OF_THE_LABELS = ("labels",)
+# The module that writes pictures and labels as a data set.
+OF_A_DATA_SET = ("dataset",)
 # What each of them gives to others: the names that it defines without an underscore
 # before them, in the order in which it defines them. A name more or a name less is a
 # decision about what labels, data sets and reports may build on, and is made here too.
@@ -298,6 +309,20 @@ PUBLIC = {
         "CALIBRATIONS",
         "labels",
     ),
+    "dataset": (
+        "FORMAT_VERSION",
+        "DATASET_STREAMS",
+        "FIXATION_SD_MM",
+        "TABLES",
+        "PICTURES",
+        "other_files",
+        "KNOWN_MISSES",
+        "scene_of",
+        "write_dataset",
+        "check_dictionary",
+        "finish_dataset",
+        "main",
+    ),
 }
 # A name with an underscore before it is its module's own. These are the few that another
 # module of the instrument takes all the same, by the module that takes them and the
@@ -307,10 +332,14 @@ PUBLIC = {
 # interface has a name for neither. And every Gaussian filter of the instrument, the
 # beam, the smoothing and the local background of the acquisition as the fields of the
 # noise of the composition, is refused beyond one and the same number of pixels, which
-# is also where the labels refuse the smoothing and the beam of a shot.
+# is also where the labels refuse the smoothing and the beam of a shot. A data set
+# renders no scan that the labels refuse: it reads the settings that they cannot follow
+# from their own table, which has no reader as that of the acquisition has one, and
+# which goes, with the rule of the data set, when the labels follow every setting.
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_MOST_SIGMA_PX",),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
+    ("dataset", "labels"): ("_WITHOUT_A_STEP",),
     ("labels", "compose"): ("_MOST_SIGMA_PX",),
 }
 
@@ -435,7 +464,7 @@ def test_the_names_that_a_module_gives_to_others_are_those_of_a_list() -> None:
     randomiser's, which must not load the scene, and the acquisition takes them from
     there."""
     directory = Path(octa.__file__).parent
-    assert sorted(PUBLIC) == sorted((*OF_A_PICTURE, *OF_THE_LABELS))
+    assert sorted(PUBLIC) == sorted((*OF_A_PICTURE, *OF_THE_LABELS, *OF_A_DATA_SET))
     for module in PUBLIC:
         found = defined_without_an_underscore(directory / f"{module}.py")
         assert found == list(PUBLIC[module]), (
@@ -498,9 +527,10 @@ def test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_li
     same, where two modules have to compute with one and the same thing and the
     interface has no name for it: the speckle of a scan and the unit of its picture
     have one quantile function for a look, and one depth beyond which a speckle is not
-    correlated; and the filters of the acquisition, of the composition and of the
-    labels have one width beyond which a filter is refused. A name more is a decision,
-    as a public name is, and it is made here."""
+    correlated; the filters of the acquisition, of the composition and of the labels
+    have one width beyond which a filter is refused; and a data set leaves out of a
+    scan the settings that the labels cannot follow, by the table in which the labels
+    hold them. A name more is a decision, as a public name is, and it is made here."""
     sources = {
         source.stem: source
         for source in (
@@ -2598,3 +2628,96 @@ def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() ->
         f"{package}.retina",
         f"{package}.retina.interchange",
     }
+
+
+# ----------------------------------------------------------------------------
+# a data set: the labels of a shot as a file, and the scans that it can hold
+# ----------------------------------------------------------------------------
+def test_the_data_dictionary_of_a_data_set_describes_every_label_of_a_shot() -> None:
+    """A data set writes the labels of a shot as the arrays of one file and describes
+    that file from the table of the labels. For the slabs and the policies of a shot
+    the entries of the table give the names of the arrays that the labels return, each
+    once, each with the type of its array; and a label is there a second time on the
+    fine grid exactly where its entry says so. A truth value is the one type that a
+    file holds as another: as bytes."""
+    device = small_pattern("plex_3mm")
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, 30)), 0.0, 6.5, 55.0),
+            vessel((0.1, 0.0), 80.0, 40.0, 45.0, kind=interchange.ARTERY),
+            vessel((0.0, a_row_of_a_scans(device, 70)), 0.0, 6.5, 150.0, bed=3),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    shot = acquire(made, 5, Acquisition(motion=0.0))
+    records = {
+        name: ds._plain(dataclasses.asdict(record)) for name, record in lb.POLICIES.items()
+    }
+
+    found = lb.labels(made, shot, fine=True)
+    described = ds._labels_described(list(device.slabs), records)
+
+    assert list(device.slabs) == ["superficial", "deep", "all", "retina"]
+    on_picture = [name for name in found if not name.endswith("_fine")]
+    assert sorted(on_picture) == sorted(described) and len(on_picture) == len(described) == 41
+    for name, entry in described.items():
+        assert found[name].dtype.name == entry["dtype"], name
+        assert ds._stored_as(entry) == (
+            "uint8" if entry["dtype"] == "bool" else entry["dtype"]
+        )
+        assert (f"{name}_fine" in found) == (entry["fine"] == "yes"), name
+        if entry["fine"] == "yes":
+            assert found[f"{name}_fine"].dtype.name == entry["dtype"], name
+    # the labels of the policies are described by their own entries of the table, and a
+    # record that is not the table's by the entry of a policy under a name of its own
+    assert all(described[name] == lb.LABELS[name] for name in lb.POLICIES)
+    other = {**records["policy_thin"], "level": 3.0, "tag": "mine"}
+    of_others = ds._labels_described(["superficial"], {"policy_thin": other, "mine": other})
+    assert of_others["policy_thin"] == of_others["mine"] != lb.LABELS["policy_thin"]
+    assert of_others["mine"]["definition"] == lb.LABELS["<policy>"]["definition"]
+    # a slab that is not rendered has no label: the dictionary of such a scan is shorter
+    assert len(ds._labels_described(["superficial"], {})) == 41 - 5 - 3 * 6
+
+
+def test_a_data_set_holds_no_scan_that_the_acquisition_or_the_labels_refuse() -> None:
+    """While the acquisition or the labels have no step for a setting of a scan, a data
+    set renders every scan with that setting at the value at which its step does
+    nothing. The settings are those that the two modules refuse, each at the value that
+    its module gives, and no other: a scan that the randomiser draws with its motion is
+    refused as it is drawn, by the acquisition or by the labels, and is taken by both
+    as a data set renders it, with every other setting as it was drawn. When neither
+    module refuses a setting, nothing is left of this rule: it is taken out of the data
+    set, with its column, and this test with it."""
+    of_the_chain = chain.settings_without_a_step()
+    of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
+
+    off = ds._settings_without_a_step()
+
+    assert off == {**of_the_chain, **of_the_labels} and list(off) == sorted(off)
+    assert off, (
+        "No setting of a scan is refused any more: the rule by which octa/dataset.py "
+        "renders a scan without the settings that have no step is to be taken out."
+    )
+    device = small_pattern("angiovue_3mm")
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, 30)), 0.0, 6.5, 55.0),
+            vessel((0.1, 0.0), 80.0, 40.0, 45.0, kind=interchange.ARTERY),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    with_a_blink = next(
+        scan for scan in (draw(device, seed) for seed in range(200)) if scan.blinks
+    )
+    settings = [field.name for field in dataclasses.fields(Acquisition)]
+    for scan in (draw(device, 0), with_a_blink):
+        assert scan.motion > 0
+        with pytest.raises(NotImplementedError):
+            lb.labels(made, acquire(made, 3, scan), policies=False)
+        rendered = dataclasses.replace(scan, **off)
+        found = lb.labels(made, acquire(made, 3, rendered), policies=False)
+        assert found["visible_superficial"].sum() > 300
+        assert all(getattr(rendered, name) == value for name, value in off.items())
+        kept = [name for name in settings if name not in off]
+        assert len(kept) == len(settings) - len(off)
+        assert all(getattr(rendered, name) == getattr(scan, name) for name in kept)

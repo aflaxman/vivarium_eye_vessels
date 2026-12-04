@@ -8,10 +8,13 @@ takes; a little eye with two capillary beds; the synthetic network on which the 
 the instrument is first checked; and a dense network for what a scan costs. The roles of
 their pieces are read from the tables of the exchange format as they stand when a
 network is made, and two tables of roles are held here for the tests that put one of
-them in the place of the format's own. This is no test file: the test files import it
-by its name, and so do the scripts that a test runs in a process of its own, which is
-why nothing here needs a test to be running but ``cached``, which skips one. The scans
-that such a script makes are made here for that reason: a script imports no test file.
+them in the place of the format's own. A network that is made here has what the
+instrument reads and not all that the exchange format asks: ``as_format`` makes it a
+network of the format, for what reads a network from its files. This is no test file:
+the test files import it by its name, and so do the scripts that a test runs in a
+process of its own, which is why nothing here needs a test to be running but ``cached``,
+which skips one. The scans that such a script makes are made here for that reason: a
+script imports no test file.
 """
 
 import dataclasses
@@ -646,3 +649,140 @@ def forked_tree() -> Tables:
         "avascular_zone": {"outline_mm": None},
     }
     return nodes, segments, meta
+
+
+# ----------------------------------------------------------------------------
+# a network of the tests as a network of the exchange format
+# ----------------------------------------------------------------------------
+# The landmarks that a network of the tests is given where it names none, mm.
+STAND_IN_DISC = {"disc": [4.6, 0.4], "disc_radius": 0.9}
+Network = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray]]
+
+
+def flat_layer_grid(field: dict[str, Any]) -> dict[str, np.ndarray]:
+    """The layer grid of a flat retina over the field and the margin of a network, as
+    the layer file of the exchange format holds it: the surfaces of ``FLAT_DEPTHS_UM``
+    in mm on a grid of 20 um, one value for every y, then for every x."""
+    half = field["side"] / 2 + field["margin"]
+    steps = math.ceil(round(2 * half / interchange.GRID_STEP, 6))
+    grid: dict[str, np.ndarray] = {
+        axis: centre - half + interchange.GRID_STEP * np.arange(steps + 1)
+        for axis, centre in zip("xy", field["centre"])
+    }
+    shape = (len(grid["y"]), len(grid["x"]))
+    for name, array in zip(FLAT_DEPTHS_UM, interchange.SURFACES):
+        grid[array] = np.full(shape, FLAT_DEPTHS_UM[name] / 1000.0, dtype=np.float32)
+    return grid
+
+
+def outline_by_direction(
+    outline: Sequence[Sequence[float]] | None, fovea: Sequence[float]
+) -> list[list[float]]:
+    """An outline about the fovea as the exchange format lists one by direction: pairs
+    of a direction, every two degrees from 0 to 358, and the radius of the outline
+    there in mm, read between its points. Without an outline every radius is 0."""
+    directions = np.arange(0.0, 360.0, interchange.OUTLINE_STEP_DEGREES)
+    radius = np.zeros(len(directions))
+    if outline is not None:
+        points = np.asarray(outline, dtype=float) - np.asarray(fovea, dtype=float)
+        angle = np.rad2deg(np.arctan2(points[:, 1], points[:, 0])) % 360.0
+        order = np.argsort(angle)
+        radius = np.interp(directions, angle[order], np.hypot(*points[order].T), period=360.0)
+    return [[int(degrees), float(mm)] for degrees, mm in zip(directions, radius)]
+
+
+def as_format(tables: Tables, layer_grid: dict[str, np.ndarray] | None = None) -> Network:
+    """A network of these helpers as a network of the exchange format: nodes, segments,
+    description and layer grid, which ``interchange.validate`` passes and
+    ``interchange.save`` writes.
+
+    The pieces, their places, lumens, kinds, beds, roles and speeds are those of
+    ``tables``. What the format asks beyond them is added: the nodes that a piece uses,
+    in the order of the format, with no pressure and no row of a node table; every
+    piece of a bed running from its lower node to its higher one, and the pieces in
+    the order of their nodes; the flow that the speed of a piece gives; for a piece of a
+    bed without a strand a strand of its own, and for a drawn piece without a row of
+    the node table a row of its own; and the keys of the description that a network of
+    the tests does not have, with the landmarks ``STAND_IN_DISC`` where it names no
+    disc. The description says that the flow is solved where a piece has a speed.
+    Without a ``layer_grid`` the surfaces are those of the flat retina
+    (:func:`flat_layer_grid`).
+    """
+    nodes, segments, meta = tables
+    ends = segments[["a", "b"]].to_numpy(dtype=np.int64)
+    used = np.unique(ends)
+    place = nodes[["x", "y", "depth"]].to_numpy(dtype=np.float64)[used]
+    rounded = np.rint(interchange.NM_PER_MM * place)
+    order = np.lexsort((rounded[:, 2], rounded[:, 1], rounded[:, 0]))
+    number = np.full(len(nodes), -1, dtype=np.int64)
+    number[used[order]] = np.arange(len(used))
+    made_nodes = pd.DataFrame(place[order], columns=["x", "y", "depth"])
+    made_nodes["pressure"] = np.nan
+    made_nodes["tree_node"] = np.int64(-1)
+    made_nodes.index = pd.RangeIndex(len(made_nodes), name=interchange.NODE_INDEX)
+
+    role = segments["role"].to_numpy(dtype=np.int8)
+    drawn = np.isin(role, interchange.TREE_ROLES)
+    a, b = number[ends[:, 0]], number[ends[:, 1]]
+    a, b = np.where(drawn, a, np.minimum(a, b)), np.where(drawn, b, np.maximum(a, b))
+    radius = segments["radius"].to_numpy(dtype=np.float64)
+    speed = segments["speed"].to_numpy(dtype=np.float64)
+
+    def names(column: str, named: np.ndarray) -> np.ndarray:
+        """A column of names: those that the pieces have where they are to have one,
+        a name of its own for a piece without one, and -1 for every other piece."""
+        given = segments[column].to_numpy(dtype=np.int64)
+        missing = named & (given < 0)
+        own = max(int(given.max()), -1) + 1 + np.arange(int(missing.sum()))
+        given = np.where(named, given, -1)
+        given[missing] = own
+        return given
+
+    made = pd.DataFrame(
+        {
+            "a": a,
+            "b": b,
+            "radius": radius,
+            "kind": segments["kind"].to_numpy(dtype=np.int8),
+            "bed": segments["bed"].to_numpy(dtype=np.int8),
+            "role": role,
+            "flow": speed * np.pi * radius**2,
+            "speed": speed,
+            "strand": names("strand", ~drawn),
+            "pathway": np.where(np.isin(role, interchange.PATHWAY_ROLES), 0, -1).astype(
+                np.int64
+            ),
+            "tree_segment": names("tree_segment", drawn),
+        }
+    )
+    made = made.sort_values(["a", "b"], kind="stable").reset_index(drop=True)
+
+    field = {"built_beyond": 0.0, "to_fine_edge": 0.0, **meta["field"]}
+    field["centre"] = [float(value) for value in field["centre"]]
+    anat = {**STAND_IN_DISC, **meta["anat"]}
+    outline = meta["avascular_zone"]["outline_mm"]
+    by_direction = outline_by_direction(outline, anat["fovea"])
+    described = {
+        "format_version": interchange.FORMAT_VERSION,
+        "seed": meta["seed"],
+        "field": field,
+        "anat": anat,
+        "traits": dict(meta.get("traits", {})),
+        "roles": list(interchange.ROLES),
+        "avascular_zone": {
+            "outline_mm": outline,
+            "ring_outline_deg_mm": by_direction,
+            "smooth_outline_deg_mm": by_direction,
+            "moved_by_vessels": {},
+        },
+        "pathways": [],
+        "collecting_venules": [],
+        "crossings": [],
+        "removed": {},
+        "flow": {**meta.get("flow", {}), "solved": bool(np.isfinite(speed).any())},
+        "parameters": {"stand_in": "a network of the tests of the instrument"},
+        "provenance": {},
+    }
+    grid = flat_layer_grid(field) if layer_grid is None else layer_grid
+    interchange.validate(made_nodes, made, described, grid)
+    return made_nodes, made, described, grid

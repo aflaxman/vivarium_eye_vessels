@@ -132,13 +132,34 @@ that retina. The package has no Vivarium dependency.
   is expected to show does not follow the reflectance of a scan yet, as the level of
   its noise does; and the labels do not follow motion: a shot with motion or a blink
   is refused, and the acquisition makes none yet.
+- :mod:`~vivarium_eye_vessels.octa.dataset` writes scans with their labels as a data
+  set, and is the command ``octa_dataset``. ``write_dataset(out, eyes, presets, fields,
+  ...)`` builds one scene for every eye, field of view and preset (``scene_of`` gives
+  one in memory), draws and takes its scans, and writes for every scan the pictures
+  of its slabs, one file with all its labels and, last, its row.
+  ``finish_dataset(out)`` writes from the rows what the scans share: two tables, the
+  folders in the layout of the evaluation harness with whole eyes on either side of
+  its cut, a data dictionary and a README that is computed from the run. Several
+  commands with eyes of their own may fill one directory, and a run that was stopped
+  is taken up again. ``TABLES``, ``PICTURES``, ``labels.LABELS`` and ``other_files``
+  are the one source of the data dictionary, and ``check_dictionary(out)`` refuses a
+  data set that they do not describe. ``KNOWN_MISSES`` lists what the pictures are
+  known not to show as real ones do, ``DATASET_STREAMS`` numbers the streams of random
+  numbers of the command, ``FIXATION_SD_MM`` is the spread of the fixation offset of a
+  scene, and ``FORMAT_VERSION`` the version of the layout of a data set. The package
+  has no generator of capillary beds yet: the command reads the networks that it is
+  given and refuses a run without them. While the acquisition or the labels refuse a
+  setting of a scan, every scan of a data set is rendered with that setting at the
+  value at which its step does nothing, and the data set says so.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->
 Surfaces``, ``scene.build_scene(nodes, segments, meta, surfaces, preset, centre) ->
 Scene``, ``randomise.draw(preset, seed, amount, population, only, params) ->
 Acquisition``, ``acquire.acquire(scene, seed, acquisition, slabs) -> Shot`` and
-``labels.labels(scene, shot, slabs, fine, policies) -> dict``. A seed of a scan is a
+``labels.labels(scene, shot, slabs, fine, policies) -> dict``; and for a data set of
+such scans ``dataset.write_dataset(out, eyes, presets, fields, ...)``, which ends with
+``dataset.finish_dataset(out)``. A seed of a scan is a
 whole number from 0 up, of any size; a negative seed, a fraction, text and a truth value
 raise ``ValueError``.
 

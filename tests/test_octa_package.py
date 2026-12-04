@@ -37,6 +37,13 @@ the raster gives the cells of such a lumen. The scene and the measures each writ
 role into a network that they make, and find it by one lookup, which stands in both
 because the measures load nothing of the instrument.
 
+The motion of a scan is drawn from numbers of a preset with two settings of the scan,
+and it is laid on the fine grid of a scene: every number of the motion of a preset acts
+on what is drawn; a plan is drawn for every scan that the randomiser draws, and the
+bound that a plan sets to its events lies far beyond any of them; and a B-scan that is
+displaced as far as the beam of its scan lets it be still has all of its beam on the
+grid, where one that is displaced as far as a scan in focus may be has not.
+
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
 for the few of a second list (``TAKEN_FROM_ANOTHER_MODULE``).
@@ -64,12 +71,12 @@ from octa_helpers import (
     roles,
     tables_of_roles,
 )
-from scipy import ndimage
+from scipy import ndimage, stats
 from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import acquire as chain
-from vivarium_eye_vessels.octa import raster, scene
+from vivarium_eye_vessels.octa import motion, raster, scene
 from vivarium_eye_vessels.octa.acquire import (
     CELL_KEY,
     acquire,
@@ -82,6 +89,7 @@ from vivarium_eye_vessels.octa.presets import (
     LOOK_LAWS,
     LOOKS_RULES,
     PRESETS,
+    Motion,
     Preset,
     looks_gain,
     overlap_b,
@@ -135,7 +143,7 @@ LABEL_SIDE = 240
 LABEL_UM = 10.0
 LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
 # The modules that make a picture of a network.
-OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "acquire")
+OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "motion", "acquire")
 # What each of them gives to others: the names that it defines without an underscore
 # before them, in the order in which it defines them. A name more or a name less is a
 # decision about what labels, data sets and reports may build on, and is made here too.
@@ -203,6 +211,16 @@ PUBLIC = {
         "EVIDENCE",
         "parameters",
         "draw",
+    ),
+    "motion": (
+        "Plan",
+        "reach_px",
+        "plan",
+        "strips_drawn",
+        "strips",
+        "shifts",
+        "texture",
+        "rise",
     ),
     "acquire": (
         "CELL_KEY",
@@ -1209,6 +1227,143 @@ def test_the_beam_of_a_scan_ends_inside_the_fine_grid_of_a_scene() -> None:
     # reads less at the two edges of the field than in its middle
     too_wide = cells_at_a_scans(made, 150.0, 0).lumen.max(axis=0)[middle]
     assert max(too_wide[0], too_wide[-1]) < 0.95 * too_wide[middle]
+
+
+# ----------------------------------------------------------------------------
+# the motion of a scan: what a preset, the randomiser and the beam hand its plan
+# ----------------------------------------------------------------------------
+def test_every_number_of_the_motion_of_a_preset_acts_on_what_is_drawn() -> None:
+    """A preset holds eleven numbers of the motion of its device. Each of them, changed
+    alone, changes what is drawn for a scan, and only what it is a number of: the plan
+    of a volume, the strips of the merged picture, or both where it is the size of a
+    step and the time for which one is held. A number that changed nothing would be one
+    that no step reads, and a number more is given its place here."""
+    acts_on = {
+        "event_rate": (0.9, {"plan"}),
+        "strip_rate": ((0.3, 0.5), {"strips"}),
+        "bright_share": (0.2, {"plan"}),
+        "dark_share": (0.4, {"plan"}),
+        "bright_strength": ((0.3, 0.5), {"plan"}),
+        "dark_gain": ((0.2, 0.9), {"plan"}),
+        "offset_um": (10.0, {"plan", "strips"}),
+        "hold_lines": ((2, 5), {"plan", "strips"}),
+        "raise_share": (0.6, {"plan"}),
+        "raise_mean": (0.05, {"plan"}),
+        "blink_lines": ((3, 5), {"plan"}),
+    }
+    assert list(acts_on) == [field.name for field in dataclasses.fields(Motion)]
+    # a device with two volumes and every kind of line, given raises as well
+    of_device = dataclasses.replace(
+        PRESETS["angiovue_6mm_hd"].motion, raise_share=0.3, raise_mean=0.02
+    )
+    device = dataclasses.replace(PRESETS["angiovue_6mm_hd"], motion=of_device)
+
+    def drawn(preset: Preset, seed: int) -> dict[str, list[Any]]:
+        plans = [motion.plan(preset, seed, volume, 3.0, 2) for volume in (0, 1)]
+        of_plans: list[Any] = []
+        for one in plans:
+            of_plans += [one.offset_um, one.bright, one.gain, one.rise, one.blink]
+        return {"plan": of_plans, "strips": list(motion.strips(preset, seed, 3.0))}
+
+    seeds = range(40)
+    as_it_is = [drawn(device, seed) for seed in seeds]
+    for name, (value, expected) in acts_on.items():
+        assert value != getattr(of_device, name), name
+        other = dataclasses.replace(
+            device, motion=dataclasses.replace(of_device, **{name: value})
+        )
+        changed = set()
+        for seed, before in zip(seeds, as_it_is):
+            after = drawn(other, seed)
+            changed |= {
+                part
+                for part in before
+                if not all(np.array_equal(a, b) for a, b in zip(before[part], after[part]))
+            }
+        assert changed == expected, name
+
+
+def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
+    """The randomiser gives a scan its motion and its blinks, and the plan of the scan is
+    drawn with them. A plan refuses a motion with which a volume would have more events
+    than B-scans, because what is drawn for one would have no bound. The greatest motion
+    that the randomiser can draw lies far below that on every preset, so no scan that is
+    drawn is refused its plan."""
+    shape = PARAMS["motion_shape"]
+    greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
+    assert 25.0 < greatest < 27.0
+    for device in PRESETS.values():
+        rates = (device.motion.event_rate, *device.motion.strip_rate)
+        assert max(rates) * greatest < device.b_scans / 8
+        for scan in (
+            Acquisition(),
+            QUIET,
+            dataclasses.replace(QUIET, motion=greatest, blinks=1),
+            *(draw(device, seed, 1.0, "clinic") for seed in range(40)),
+        ):
+            for volume in range(device.volumes):
+                one = motion.plan(device, 7, volume, scan.motion, scan.blinks)
+                assert len(one.bright) == device.b_scans
+                assert bool(one.blink.any()) == (scan.blinks > 0 and volume == 0)
+                assert bool(one.events) or not one.offset_um.any()
+            rows, columns = motion.strips(device, 7, scan.motion)
+            assert rows.shape == columns.shape == (device.a_scans, 2)
+        # the scan without motion has a plan in which nothing happens
+        still = motion.plan(device, 7, 0, QUIET.motion, QUIET.blinks)
+        assert still.events == () and not still.rise.any() and not still.blink.any()
+    with pytest.raises(ValueError, match="events on its 320 lines"):
+        motion.plan(PRESETS["triton_6mm"], 7, 0, 10.0 * greatest, 0)
+
+
+def test_a_b_scan_displaced_by_its_reach_has_its_beam_on_the_fine_grid_of_a_scene() -> None:
+    """A scene draws the vessels on a grid that ends eight A-scans beyond the field, and
+    beyond it a beam finds nothing. A B-scan may be displaced as far as the beam of its
+    scan leaves room on that grid. In the scan that the randomiser draws furthest out of
+    focus, an A-scan at the edge of the field that is displaced by its reach reads all
+    the lumen under its beam, as one in the middle does; displaced by the 24 fine pixels
+    that a scan in focus may have, it would read less."""
+    strongest_um = max(PARAMS["defocus_range_um"][1], PARAMS["defocus_strong_range_um"][1])
+    device = PRESETS["triton_3mm"]
+    nodes, segments, meta, _ = om.parallel_vessels([45.0], device.field_mm, 90.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    grid, scans = made.grid, device.a_scans
+    width_um = beam_um(device, dataclasses.replace(QUIET, defocus_um=strongest_um))
+    reach = motion.reach_px(device, width_um)
+    assert reach == 16 and motion.reach_px(device, device.beam_fwhm_um) == 24
+
+    # the lumen under the beam on the fine grid, in volume 0: wider along x
+    across, along = beam_sigmas_px(device, width_um)
+    under_beam = np.zeros(grid.shape, dtype=np.float32)
+    for k in grid.k_top + np.flatnonzero(made.occupied):
+        lumen = chain.cell_under_beam(made.cell(int(k)), (across, along), device.overlap_b)[1]
+        np.maximum(under_beam, lumen, out=under_beam)
+    on_the_vessel = int(np.argmax(grid.at_a_scans(under_beam)[:, scans // 2]))
+
+    def read(shift: np.ndarray) -> np.ndarray:
+        """The row of A-scans on the vessel, read through the shifts of a volume: at the
+        fine column c + sx and the fine row r - sy of each A-scan."""
+        columns = grid.margin_px + FINE_PER_A_SCAN * np.arange(scans) + 1
+        r = grid.margin_px + FINE_PER_A_SCAN * on_the_vessel + 1 - shift[on_the_vessel, :, 1]
+        c = columns + shift[on_the_vessel, :, 0]
+        four = under_beam[r, c] + under_beam[r + 1, c] + under_beam[r, c + 1]
+        return 0.25 * (four + under_beam[r + 1, c + 1])
+
+    no_strips = (np.zeros((scans, 2)), np.zeros((scans, 2)))
+    at_rest = read(np.zeros((scans, scans, 2), dtype=np.int64))
+    assert at_rest == pytest.approx(grid.at_a_scans(under_beam)[on_the_vessel], abs=1e-7)
+    assert at_rest.min() > 0.95 and np.ptp(at_rest) < 1e-6
+    for towards in (1.0, -1.0):
+        edge = scans - 1 if towards > 0 else 0
+        offset = np.zeros((scans, 2))
+        offset[on_the_vessel] = (towards * 30 * grid.fine_um, 0.0)
+        by_reach, cut = motion.shifts(grid, 0, offset, no_strips, reach)
+        assert (by_reach[on_the_vessel, :, 0] == towards * reach).all() and cut.any()
+        assert read(by_reach)[edge] == pytest.approx(at_rest[scans // 2], abs=1e-6)
+        # as far as a scan in focus may be displaced, the beam leaves the grid
+        too_far, _ = motion.shifts(grid, 0, offset, no_strips, 24)
+        assert (too_far[on_the_vessel, :, 0] == towards * 24).all()
+        assert read(too_far)[edge] < 0.995 * at_rest[scans // 2]
+        assert read(too_far)[scans // 2] == pytest.approx(at_rest[scans // 2], abs=1e-6)
 
 
 def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:

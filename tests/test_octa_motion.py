@@ -1,0 +1,2173 @@
+"""Motion in a scan of the OCTA instrument: the plan of a volume, the strips of the merged
+picture, the shift of every A-scan, the reach of a displacement and the bright lines.
+
+All of it is arrays, and none of these tests makes a picture. They hold the plan in
+four ways. The rule by which a plan is drawn is written out here a second time
+(``plan_by_the_rule``, ``strips_by_the_rule``), from generators that the test seeds
+itself, and the module has to give that plan. Every generator that the module makes is
+watched: which stream and key it has, and how many numbers each call takes. With
+planted numbers in place of a generator every part of an event, of a raise, of a blink
+and of a strip is held against the value that the rule gives by hand, at the ends of
+its range as well. And the plan of one seed is held as it is (``THE_PLAN_OF_THE_SEED``):
+a change that is not meant to alter the scans of the seeds must leave it.
+
+What a seed means is held over many seeds: the events of a scan with less motion are
+the first events of the same scan with more, on the same B-scans, with steps that are
+smaller by the ratio; the B-scans that are raised with less motion are raised with
+more, by as much; a blink moves no event and the strips of one axis move none of the
+other.
+
+A displacement has one convention, and the tests read a map of the fine grid by it
+themselves (``read_through``): an A-scan that is displaced by (dx, dy), in um in the
+frame of the eye, reads the place of the eye that lies dx to the right of its own and
+dy above it. The reach of a displacement takes the end of the beam from the step that
+lays the beam: the tests ask that step as well, with a lumen of their own, and compute
+no end by a formula.
+
+The rates of the six presets and their reach out of focus stand here a second time.
+"""
+
+import ast
+import dataclasses
+import hashlib
+import inspect
+import json
+import math
+import os
+import random
+import subprocess
+import sys
+import time
+import tracemalloc
+from collections.abc import Callable, Iterator, Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+
+from vivarium_eye_vessels.octa import acquire, motion
+from vivarium_eye_vessels.octa.motion import (
+    Plan,
+    plan,
+    reach_px,
+    rise,
+    shifts,
+    strips,
+    strips_drawn,
+    texture,
+)
+from vivarium_eye_vessels.octa.presets import PRESETS, Preset
+from vivarium_eye_vessels.octa.randomise import QUIET, STREAMS, checked_seed
+from vivarium_eye_vessels.octa.scene import Cell, Grid
+
+NAMES = list(PRESETS)
+A3 = PRESETS["angiovue_3mm"]
+A6 = PRESETS["angiovue_6mm_hd"]
+T3 = PRESETS["triton_3mm"]
+T6 = PRESETS["triton_6mm"]
+P3 = PRESETS["plex_3mm"]
+P6 = PRESETS["plex_6mm"]
+
+# The streams of random numbers that a plan, the strips and the texture are drawn from.
+STREAM_NUMBERS = {"plan": 7001, "strips": 7002, "texture": 7006}
+# The mean number of events in a volume of the nominal scan, and of strips of its merged
+# picture along the rows and along the columns.
+EVENT_RATE = {
+    "angiovue_3mm": 0.35,
+    "angiovue_6mm_hd": 0.45,
+    "triton_3mm": 1.0,
+    "triton_6mm": 1.4,
+    "plex_3mm": 0.95,
+    "plex_6mm": 0.9,
+}
+STRIP_RATE = {
+    "angiovue_3mm": (0.18, 0.22),
+    "angiovue_6mm_hd": (0.11, 0.20),
+    "triton_3mm": (0.0, 0.0),
+    "triton_6mm": (0.0, 0.0),
+    "plex_3mm": (0.0, 0.0),
+    "plex_6mm": (0.0, 0.0),
+}
+# How far an A-scan may be displaced along an axis, in fine pixels: in a scan in focus,
+# and in the scan that is furthest out of focus among those that are drawn, by 20 um.
+REACH_IN_FOCUS = 24
+REACH_OUT_OF_FOCUS = {
+    "angiovue_3mm": 17,
+    "angiovue_6mm_hd": 21,
+    "triton_3mm": 16,
+    "triton_6mm": 23,
+    "plex_3mm": 17,
+    "plex_6mm": 19,
+}
+STRONGEST_DEFOCUS_UM = 20.0
+# Four fine pixels to an A-scan, and eight A-scans of the fine grid beyond the field.
+FINE_PER_A_SCAN = 4
+BESIDE_THE_FIELD = 32
+# The texture of a bright line: its coefficient of variation from A-scan to A-scan.
+TEXTURE_CV = 0.35
+# The greatest uniform number that a generator gives.
+GREATEST = 1.0 - 2.0**-53
+SEEDS = 200
+
+# The plan of volume 0 of the seed 70 with triton_6mm at the nominal motion and with two
+# blinks, the strips of the seed 238 with angiovue_3mm, and the texture of six A-scans
+# of the second volume of the seed 7. Of an event: its B-scan, the kind of its line, the
+# strength, the gain, the width, the step in um and the hold; of a strip: its axis, its
+# line, its step and its hold. They change when the order of the draws, the number of a
+# stream, a key or a rule changes: then the scan of every seed is another scan, and
+# whoever means that writes the new numbers here.
+THE_PLAN_OF_THE_SEED: dict[str, Any] = {
+    "events": [
+        (
+            272,
+            "dark",
+            0.0,
+            0.8274826025646975,
+            1,
+            (-9.684490900344986, -11.57841794880478),
+            4,
+        ),
+        (6, "bright", 0.6609983727515313, 1.0, 1, (4.271551544216461, 8.624309337775015), 5),
+        (
+            206,
+            "bright",
+            0.5025290922701217,
+            1.0,
+            1,
+            (-0.6950682820784548, 6.925313394152478),
+            5,
+        ),
+        (
+            107,
+            "bright",
+            0.5086923950884559,
+            1.0,
+            2,
+            (-1.6998760274042928, -6.816157484318936),
+            11,
+        ),
+    ],
+    "blinks": [(187, 6), (248, 3)],
+    "raised": (262, [0, 1, 2, 3]),
+    "sum_of_raises": 5.097189430522819,
+    "first_raises": [0.04406639641257036, 0.0099971400445031, 0.005227799402430236],
+}
+THE_STRIPS_OF_THE_SEED = (
+    (0, 176, (16.941685534525, -14.367720418192992), 10),
+    (1, 150, (11.041876804936619, -28.17990098397341), 4),
+    (1, 214, (-15.208395089484545, 0.3581097159386948), 7),
+)
+THE_TEXTURE_OF_THE_SEED = (
+    1.4166838911201087,
+    0.7929338283744806,
+    0.7744533811701049,
+    1.1926658758777555,
+    0.623693552599913,
+    0.8871548639274478,
+)
+
+
+@pytest.fixture(autouse=True)
+def numpy_raises() -> Iterator[None]:
+    """Every test runs with numpy set as Vivarium sets it for the whole process: to raise
+    where it would otherwise warn. In a run of all tests that is so anyway; this file run
+    alone is no other."""
+    with np.errstate(all="raise"):
+        yield
+
+
+# ----------------------------------------------------------------------------
+# the rule, a second time
+# ----------------------------------------------------------------------------
+def generator_of(seed: int, stream: str, *key: int) -> np.random.Generator:
+    """The generator of one part of the motion of a scan: made of the seed, the number of
+    the stream and the key of the part."""
+    words = [seed, STREAM_NUMBERS[stream], *key]
+    return np.random.default_rng(np.random.SeedSequence(words))
+
+
+def more_than(count: int, mean: float) -> float:
+    """The probability that a Poisson number of a mean is above a count."""
+    at_most = sum(math.exp(-mean) * mean**k / math.factorial(k) for k in range(count + 1))
+    return 1.0 - at_most
+
+
+def count_at(uniform: float, mean: float) -> int:
+    """The Poisson number that a uniform number gives by the upper tail of the law: it is
+    above k where the number is below the probability of more than k."""
+    count = 0
+    while uniform < more_than(count, mean):
+        count += 1
+    return count
+
+
+def uniform_for(count: int, mean: float) -> float:
+    """A uniform number that gives a count: one in the middle of those that do."""
+    above = 1.0 if count == 0 else more_than(count - 1, mean)
+    return 0.5 * (more_than(count, mean) + above)
+
+
+def between(limits: tuple[float, float], place: float) -> float:
+    """The number at a place from 0 to 1 between two limits."""
+    return limits[0] + (limits[1] - limits[0]) * place
+
+
+def b_scans_of(device: Preset, volume: int) -> int:
+    """The B-scans of a volume: the rows of a picture for volume 0, its columns for 1."""
+    return device.b_scans if volume == 0 else device.a_scans
+
+
+def plan_by_the_rule(
+    device: Preset, seed: int, volume: int, amount: float, blinks: int
+) -> dict[str, Any]:
+    """The plan of a volume by the rule, written out: the events from one generator, the
+    raises from a second and the blinks from a third."""
+    of = device.motion
+    lines = b_scans_of(device, volume)
+    rng = generator_of(seed, "plan", volume, 0)
+    offset, bright, gain = np.zeros((lines, 2)), np.zeros(lines), np.ones(lines)
+    events = []
+    for _ in range(count_at(rng.random(), of.event_rate * amount)):
+        u = rng.random(8)
+        line = 2 + math.floor(u[0] * (lines - 4))
+        is_bright = u[1] < of.bright_share
+        is_dark = not is_bright and u[1] < of.bright_share + of.dark_share
+        strength, dimmed = between(of.bright_strength, u[2]), between(of.dark_gain, u[3])
+        width = 2 if u[4] < 1 / 6 else 1
+        step = (2 * u[5:7] - 1) * of.offset_um * amount
+        least, most = of.hold_lines
+        hold = least + math.floor(u[7] * (most - least + 1))
+        offset[line : line + hold] += step
+        if is_bright:
+            bright[line : line + width] = np.maximum(bright[line : line + width], strength)
+        if is_dark:
+            gain[line : line + width] *= dimmed
+        kind = "bright" if is_bright else "dark" if is_dark else "none"
+        events.append((line, kind, strength, dimmed, width, (step[0], step[1]), hold))
+    two = generator_of(seed, "plan", volume, 1).random((lines, 2))
+    chance = of.raise_share * min(amount, 1 / of.raise_share) if of.raise_share else 0.0
+    raised = np.where(two[:, 0] < chance, -of.raise_mean * np.log1p(-two[:, 1]), 0.0)
+    blink = np.zeros(lines, dtype=bool)
+    bands = []
+    if volume == 0:
+        rng = generator_of(seed, "plan", 0, 2)
+        for _ in range(blinks):
+            start, length = rng.random(2)
+            first = math.floor(start * (lines - 4))
+            least, most = of.blink_lines
+            count = least + math.floor(length * (most - least + 1))
+            blink[first : first + count] = True
+            bands.append((first, count))
+    return {
+        "offset_um": offset,
+        "bright": bright,
+        "gain": gain,
+        "rise": raised,
+        "blink": blink,
+        "events": events,
+        "blinks": bands,
+    }
+
+
+def strips_by_the_rule(
+    device: Preset, seed: int, amount: float
+) -> tuple[list[np.ndarray], list[tuple[Any, ...]]]:
+    """The strips of the merged picture by the rule, written out: for the rows and for
+    the columns a generator each, and of every strip its line, its step and its hold."""
+    of = device.motion
+    of_axis, drawn = [], []
+    for axis in (0, 1):
+        lines = b_scans_of(device, axis)
+        rng = generator_of(seed, "strips", 0, axis)
+        displaced = np.zeros((lines, 2))
+        for _ in range(count_at(rng.random(), of.strip_rate[axis] * amount)):
+            u = rng.random(4)
+            line = 2 + math.floor(u[0] * (lines - 4))
+            step = (2 * u[1:3] - 1) * of.offset_um * amount
+            least, most = of.hold_lines
+            hold = least + math.floor(u[3] * (most - least + 1))
+            displaced[line : line + hold] += step
+            drawn.append((axis, line, (step[0], step[1]), hold))
+        of_axis.append(displaced)
+    return of_axis, drawn
+
+
+def same(left: Any, right: Any) -> bool:
+    """Whether two numbers or arrays are the same but for their last digits."""
+    one, other = np.asarray(left, dtype=float), np.asarray(right, dtype=float)
+    return one.shape == other.shape and bool(np.allclose(one, other, rtol=1e-12, atol=1e-14))
+
+
+def assert_the_plan_of_the_rule(one: Plan, expected: dict[str, Any], note: Any = "") -> None:
+    for name in ("offset_um", "bright", "gain", "rise"):
+        assert same(getattr(one, name), expected[name]), (name, note)
+    assert np.array_equal(one.blink, expected["blink"]), note
+    assert len(one.events) == len(expected["events"]), note
+    for event, by_rule in zip(one.events, expected["events"]):
+        line, kind, strength, dimmed, width, step, hold = by_rule
+        assert list(event) == ["line", "kind", "strength", "gain", "width", "step_um", "hold"]
+        assert (event["line"], event["kind"], event["hold"]) == (line, kind, hold), note
+        # of the strength and the gain an event has the one that its line has, and it
+        # covers no B-scan with a line that it has not
+        assert same(event["strength"], strength if kind == "bright" else 0.0), note
+        assert same(event["gain"], dimmed if kind == "dark" else 1.0), note
+        assert event["width"] == (0 if kind == "none" else width), note
+        assert same(event["step_um"], step), note
+    assert [(band["line"], band["lines"]) for band in one.blinks] == expected["blinks"]
+
+
+def events_of(device: Preset, seeds: Sequence[int], amount: float) -> list[dict[str, Any]]:
+    """The events of the first volume of many scans."""
+    return [event for seed in seeds for event in plan(device, seed, 0, amount, 0).events]
+
+
+def standard_error(share: float, count: int) -> float:
+    """Of the share of ``count`` things that have what a thing has with a probability."""
+    return math.sqrt(share * (1 - share) / count)
+
+
+def arrays_of(one: Plan) -> list[np.ndarray]:
+    return [one.offset_um, one.bright, one.gain, one.rise, one.blink]
+
+
+def same_plan(left: Plan, right: Plan) -> bool:
+    """Whether two plans are the same to the last bit."""
+    alike = all(np.array_equal(a, b) for a, b in zip(arrays_of(left), arrays_of(right)))
+    return alike and left.events == right.events and left.blinks == right.blinks
+
+
+# ----------------------------------------------------------------------------
+# generators that are watched, and numbers that are planted
+# ----------------------------------------------------------------------------
+class Watched:
+    """A generator of the module that notes every call: the law and the size asked for.
+    It has the two calls that the module makes, and no other."""
+
+    def __init__(self, rng: np.random.Generator) -> None:
+        self.rng = rng
+        self.calls: list[tuple[str, Any]] = []
+
+    def random(self, size: Any = None) -> Any:
+        self.calls.append(("uniform", size))
+        return self.rng.random(size)
+
+    def standard_normal(self, size: Any = None) -> Any:
+        self.calls.append(("normal", size))
+        return self.rng.standard_normal(size)
+
+
+Made = list[tuple[str, tuple[int, ...], Watched]]
+
+
+@pytest.fixture
+def watched(monkeypatch: pytest.MonkeyPatch) -> Made:
+    """Every generator that the module makes while a test runs: its stream, its key and
+    the calls that it took."""
+    made: Made = []
+    make = motion.generator
+
+    def watching(seed: Any, stream: str, *key: int) -> Watched:
+        made.append((stream, key, Watched(make(seed, stream, *key))))
+        return made[-1][2]
+
+    monkeypatch.setattr(motion, "generator", watching)
+    return made
+
+
+class Planted:
+    """Stands in for a generator and hands out, call by call, the uniform numbers that a
+    test planted: one number for a call without a size, and for a call with a size one
+    number or one row for all of it, or the whole array. When the planted numbers are
+    used up it gives the greatest uniform number, which is below no probability."""
+
+    def __init__(self, numbers: Sequence[Any]) -> None:
+        self.left = list(numbers)
+        self.sizes: list[Any] = []
+
+    def random(self, size: Any = None) -> Any:
+        self.sizes.append(size)
+        numbers = self.left.pop(0) if self.left else GREATEST
+        if size is None:
+            assert np.ndim(numbers) == 0, "a call for one number was planted an array"
+            return float(numbers)
+        return np.broadcast_to(np.asarray(numbers, dtype=float), np.empty(size).shape).copy()
+
+
+Planting = Callable[[dict[tuple[str, tuple[int, ...]], Sequence[Any]]], dict[Any, Planted]]
+
+
+@pytest.fixture
+def plant(monkeypatch: pytest.MonkeyPatch) -> Planting:
+    """Plants the uniform numbers of the generators that the module makes next, by stream
+    and key: ``plant({("plan", (0, 0)): [count, event, event]})``. What it returns holds
+    the generators that were made since."""
+
+    def planting(
+        numbers: dict[tuple[str, tuple[int, ...]], Sequence[Any]],
+    ) -> dict[Any, Planted]:
+        made: dict[Any, Planted] = {}
+
+        def planted_generator(seed: Any, stream: str, *key: int) -> Planted:
+            checked_seed(seed)
+            assert stream in STREAM_NUMBERS and (stream, key) not in made
+            made[stream, key] = Planted(numbers.get((stream, key), ()))
+            return made[stream, key]
+
+        monkeypatch.setattr(motion, "generator", planted_generator)
+        return made
+
+    return planting
+
+
+def an_event(
+    at: float = 0.5,
+    kind: float = GREATEST,
+    strength: float = 0.0,
+    gain: float = 0.0,
+    wide: float = GREATEST,
+    along_x: float = 0.5,
+    along_y: float = 0.5,
+    hold: float = 0.0,
+) -> list[float]:
+    """The eight uniform numbers of an event in the order in which they are drawn; left
+    to itself an event in the middle of the volume without a line and without a step,
+    held for as few B-scans as an event is."""
+    return [at, kind, strength, gain, wide, along_x, along_y, hold]
+
+
+# ----------------------------------------------------------------------------
+# a plan is the plan that the rule gives
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", NAMES)
+def test_a_plan_is_the_plan_that_the_rule_gives(name: str) -> None:
+    device = PRESETS[name]
+    with_events = 0
+    for seed in range(40):
+        for volume in (0, 1):
+            for amount, blinks in ((1.0, 0), (0.5, 1), (4.0, 3)):
+                one = plan(device, seed, volume, amount, blinks)
+                expected = plan_by_the_rule(device, seed, volume, amount, blinks)
+                assert_the_plan_of_the_rule(one, expected, (seed, volume, amount))
+                with_events += bool(one.events)
+                assert one.offset_um.shape == (b_scans_of(device, volume), 2)
+    assert with_events > 60
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_strips_are_the_strips_that_the_rule_gives(name: str) -> None:
+    device = PRESETS[name]
+    count = 0
+    for seed in range(60):
+        for amount in (1.0, 0.5, 4.0):
+            rows, columns = strips(device, seed, amount)
+            drawn = strips_drawn(device, seed, amount)
+            (by_rule_rows, by_rule_columns), by_rule = strips_by_the_rule(
+                device, seed, amount
+            )
+            assert same(rows, by_rule_rows) and same(columns, by_rule_columns), seed
+            assert len(drawn) == len(by_rule)
+            for strip, (axis, line, step, hold) in zip(drawn, by_rule):
+                assert list(strip) == ["axis", "line", "step_um", "hold"]
+                assert (strip["axis"], strip["line"], strip["hold"]) == (axis, line, hold)
+                assert same(strip["step_um"], step)
+            count += len(drawn)
+    # a device with one volume has no strip, and one with two has some
+    assert (count > 20) == (device.volumes == 2) and (count == 0) == (device.volumes == 1)
+    assert device.motion.strip_rate == STRIP_RATE[name]
+
+
+def test_the_arrays_of_a_plan_are_what_its_events_and_its_blinks_say() -> None:
+    """With much motion events meet on a B-scan. Where they do, their steps add, the
+    stronger bright line stands and the gains of the dark lines multiply; and that is
+    all that the arrays of a plan hold."""
+    met = 0
+    for device in (A6, T3, T6):
+        for seed in range(30):
+            one = plan(device, seed, 0, 12.0, 4)
+            lines = len(one.bright)
+            offset, bright, gain = np.zeros((lines, 2)), np.zeros(lines), np.ones(lines)
+            lined = np.zeros(lines, dtype=int)
+            for event in one.events:
+                first = event["line"]
+                offset[first : first + event["hold"]] += event["step_um"]
+                covered = slice(first, first + event["width"])
+                bright[covered] = np.maximum(bright[covered], event["strength"])
+                gain[covered] *= event["gain"]
+                lined[covered] += 1
+            blink = np.zeros(lines, dtype=bool)
+            for band in one.blinks:
+                blink[band["line"] : band["line"] + band["lines"]] = True
+            assert same(one.offset_um, offset) and same(one.bright, bright)
+            assert same(one.gain, gain) and np.array_equal(one.blink, blink)
+            met += int((lined > 1).sum())
+    assert met > 20
+
+
+def test_the_plan_of_a_seed_is_the_plan_it_was() -> None:
+    one = plan(T6, 70, 0, 1.0, 2)
+
+    held = THE_PLAN_OF_THE_SEED
+    assert len(one.events) == len(held["events"]) >= 3
+    for event, (line, kind, strength, gain, width, step, hold) in zip(
+        one.events, held["events"]
+    ):
+        assert (event["line"], event["kind"], event["width"], event["hold"]) == (
+            line,
+            kind,
+            width,
+            hold,
+        )
+        assert same(event["strength"], strength) and same(event["gain"], gain)
+        assert same(event["step_um"], step)
+    assert {event["kind"] for event in one.events} == {"bright", "dark"}
+    assert [(band["line"], band["lines"]) for band in one.blinks] == held["blinks"]
+    raised = np.flatnonzero(one.rise)
+    assert (len(raised), raised[:4].tolist()) == held["raised"]
+    assert same(one.rise.sum(), held["sum_of_raises"])
+    assert same(one.rise[raised[:3]], held["first_raises"])
+
+    drawn = strips_drawn(A3, 238, 1.0)
+    assert len(drawn) == len(THE_STRIPS_OF_THE_SEED) >= 2
+    for strip, (axis, line, step, hold) in zip(drawn, THE_STRIPS_OF_THE_SEED):
+        assert (strip["axis"], strip["line"], strip["hold"]) == (axis, line, hold)
+        assert same(strip["step_um"], step)
+    assert {strip["axis"] for strip in drawn} == {0, 1}
+
+    assert same(texture((2, 3), 7, 1).ravel(), THE_TEXTURE_OF_THE_SEED)
+
+
+def test_what_was_drawn_is_listed_in_plain_values() -> None:
+    """The events and the blinks of a plan and the strips of a picture go into the record
+    of a shot, and from there into the tables of a data set: they are whole numbers,
+    numbers, words and pairs of numbers of Python, which can be written as they are."""
+    one = plan(T6, 70, 0, 1.0, 2)
+    drawn = strips_drawn(A3, 238, 1.0)
+    of_an_event = {
+        "line": int,
+        "kind": str,
+        "strength": float,
+        "gain": float,
+        "width": int,
+        "step_um": tuple,
+        "hold": int,
+    }
+    of_a_strip = {"axis": int, "line": int, "step_um": tuple, "hold": int}
+    assert len(one.events) == 4 and len(one.blinks) == 2 and len(drawn) == 3
+    for event in one.events:
+        assert {name: type(value) for name, value in event.items()} == of_an_event
+        assert [type(part) for part in event["step_um"]] == [float, float]
+    for band in one.blinks:
+        assert {name: type(value) for name, value in band.items()} == {
+            "line": int,
+            "lines": int,
+        }
+    for strip in drawn:
+        assert {name: type(value) for name, value in strip.items()} == of_a_strip
+        assert [type(part) for part in strip["step_um"]] == [float, float]
+    written = json.loads(
+        json.dumps({"events": one.events, "blinks": one.blinks, "strips": drawn})
+    )
+    assert written["events"][3]["step_um"] == list(one.events[3]["step_um"])
+    assert written["blinks"] == [dict(band) for band in one.blinks]
+    assert [strip["axis"] for strip in written["strips"]] == [0, 1, 1]
+
+
+def test_the_same_call_gives_the_same_plan() -> None:
+    for device in (A3, T6):
+        for volume in (0, 1):
+            first, again = (plan(device, 11, volume, 2.5, 2) for _ in range(2))
+            assert same_plan(first, again) and first is not again
+        for left, right in zip(strips(device, 11, 2.5), strips(device, 11, 2.5)):
+            assert np.array_equal(left, right)
+        assert strips_drawn(device, 11, 2.5) == strips_drawn(device, 11, 2.5)
+    assert np.array_equal(texture((5, 4), 11, 1), texture((5, 4), 11, 1))
+
+
+def digest_of_the_scan(name: str, seed: int) -> str:
+    """A digest of everything that is drawn for the motion of the scan of a seed."""
+    device = PRESETS[name]
+    sha = hashlib.sha256()
+    of_rows, of_columns = motion.strips(device, seed, 1.7)
+    for volume in (0, 1):
+        one = motion.plan(device, seed, volume, 1.7, 2)
+        for array in (one.offset_um, one.bright, one.gain, one.rise, one.blink):
+            sha.update(array.tobytes())
+        sha.update(repr((one.events, one.blinks)).encode())
+        sha.update(motion.texture((7, 5), seed, volume).tobytes())
+    sha.update(of_rows.tobytes() + of_columns.tobytes())
+    sha.update(repr(motion.strips_drawn(device, seed, 1.7)).encode())
+    return sha.hexdigest()
+
+
+def test_a_fresh_process_draws_the_same_plans() -> None:
+    asked = [
+        (name, seed) for name in ("angiovue_3mm", "triton_6mm") for seed in (0, 3, 2**64 + 5)
+    ]
+    script = "\n".join(
+        [
+            "import hashlib",
+            "from vivarium_eye_vessels.octa import motion",
+            "from vivarium_eye_vessels.octa.presets import PRESETS",
+            inspect.getsource(digest_of_the_scan),
+            f"for name, seed in {asked!r}:",
+            "    print(digest_of_the_scan(name, seed))",
+        ]
+    )
+
+    printed = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.split()
+
+    assert printed == [digest_of_the_scan(name, seed) for name, seed in asked]
+    assert len(set(printed)) == len(asked)
+
+
+def test_a_seed_of_any_size_is_a_seed_of_its_own() -> None:
+    """A seed is taken whole: 2^64 + 5 is not the seed 5, whose words it would spell
+    with a stream number that could be taken for part of a seed."""
+    long_seed = 2**64 + 5
+    plans = {seed: plan(T6, seed, 0, 3.0, 1) for seed in (5, long_seed, 2**64 + 6)}
+    assert plans[long_seed].events and plans[5].events
+    assert not same_plan(plans[5], plans[long_seed])
+    assert not same_plan(plans[long_seed], plans[2**64 + 6])
+    assert_the_plan_of_the_rule(plans[long_seed], plan_by_the_rule(T6, long_seed, 0, 3.0, 1))
+    assert not np.array_equal(texture((4, 4), 5, 0), texture((4, 4), long_seed, 0))
+    assert strips_drawn(A3, 5, 9.0) != strips_drawn(A3, long_seed, 9.0)
+
+
+def test_a_pattern_that_is_not_square_has_the_b_scans_of_each_volume() -> None:
+    """The B-scans of the first volume are the rows of a picture and those of the second
+    its columns; the strips along the rows have a number for every row."""
+    device = dataclasses.replace(A3, a_scans=96, b_scans=64)
+    assert len(plan(device, 1, 0, 1.0, 0).bright) == 64
+    assert len(plan(device, 1, 1, 1.0, 0).bright) == 96
+    rows, columns = strips(device, 1, 1.0)
+    assert rows.shape == (64, 2) and columns.shape == (96, 2)
+
+
+# ----------------------------------------------------------------------------
+# the order and the count of the draws
+# ----------------------------------------------------------------------------
+def test_every_part_of_a_plan_has_a_generator_of_its_own(watched: Made) -> None:
+    """The events of a volume, its raises and the blinks are drawn from three generators
+    of the stream of the plan, by the volume and the number of the part. The events take
+    one number for their count and eight for each event, the raises two for every
+    B-scan, a blink two: each by a call of a fixed size."""
+    device, seed = T6, 70
+    one = plan(device, seed, 0, 1.0, 2)
+    assert len(one.events) >= 3
+
+    assert [(stream, key) for stream, key, _ in watched] == [
+        ("plan", (0, 0)),
+        ("plan", (0, 1)),
+        ("plan", (0, 2)),
+    ]
+    events, raises, blinks = (rng.calls for _, _, rng in watched)
+    assert events == [("uniform", None)] + [("uniform", 8)] * len(one.events)
+    assert raises == [("uniform", (device.b_scans, 2))]
+    assert blinks == [("uniform", 2), ("uniform", 2)]
+
+    # the second volume has events and raises of its own and no blink
+    del watched[:]
+    other = plan(device, seed, 1, 1.0, 2)
+    assert [(stream, key) for stream, key, _ in watched] == [
+        ("plan", (1, 0)),
+        ("plan", (1, 1)),
+    ]
+    assert not other.blink.any() and other.blinks == ()
+    assert watched[0][2].calls == [("uniform", None)] + [("uniform", 8)] * len(other.events)
+    # and a scan without a blink makes no generator for one
+    del watched[:]
+    plan(device, seed, 0, 1.0, 0)
+    assert [key for _, key, _ in watched] == [(0, 0), (0, 1)]
+
+
+def test_the_strips_of_each_axis_and_the_texture_have_generators_of_their_own(
+    watched: Made,
+) -> None:
+    device, seed = A3, 238
+    drawn = strips_drawn(device, seed, 1.0)
+    along = [sum(strip["axis"] == axis for strip in drawn) for axis in (0, 1)]
+    assert min(along) >= 1
+
+    assert [(stream, key) for stream, key, _ in watched] == [
+        ("strips", (0, 0)),
+        ("strips", (0, 1)),
+    ]
+    for (_, _, rng), count in zip(watched, along):
+        assert rng.calls == [("uniform", None)] + [("uniform", 4)] * count
+
+    del watched[:]
+    for volume in (0, 1):
+        texture((6, 9), seed, volume)
+    assert [(stream, key) for stream, key, _ in watched] == [
+        ("texture", (0, 0)),
+        ("texture", (1, 0)),
+    ]
+    assert all(rng.calls == [("normal", (6, 9))] for _, _, rng in watched)
+
+
+def test_the_streams_of_the_motion_are_those_of_the_instrument() -> None:
+    assert {name: STREAMS[name] for name in STREAM_NUMBERS} == STREAM_NUMBERS
+    # the numbers of a part are those of the generator of its stream and key
+    lines = T3.b_scans
+    two = generator_of(4, "plan", 1, 1).random((lines, 2))
+    assert same(
+        plan(T3, 4, 1, 1.0, 0).rise[two[:, 0] < 0.3],
+        -0.02 * np.log(1 - two[two[:, 0] < 0.3, 1]),
+    )
+    normals = generator_of(4, "texture", 1, 0).standard_normal((3, 5))
+    sd = math.sqrt(math.log(1 + TEXTURE_CV**2))
+    assert same(texture((3, 5), 4, 1), np.exp(sd * normals - sd**2 / 2))
+
+
+def test_the_count_of_events_is_read_from_the_upper_tail_of_the_poisson_law(
+    plant: Planting,
+) -> None:
+    """There are more than k events where the uniform number is below the probability of
+    more than k: a scan has an event exactly where its number is below the probability
+    of one, as an artifact of a scan is there where its number is below its rate."""
+    mean = EVENT_RATE["triton_6mm"]
+    for count in range(5):
+        edge = more_than(count, mean)
+        for uniform, expected in ((edge * (1 - 1e-9), count + 1), (edge * (1 + 1e-9), count)):
+            made = plant({("plan", (0, 0)): [uniform]})
+            assert len(plan(T6, 1, 0, 1.0, 0).events) == expected, (count, uniform)
+            assert made["plan", (0, 0)].sizes == [None] + [8] * expected
+    assert more_than(0, mean) == pytest.approx(1 - math.exp(-1.4), rel=1e-12)
+    # with twice the motion the mean is twice as large
+    plant({("plan", (0, 0)): [0.5 * (more_than(2, 2.8) + more_than(3, 2.8))]})
+    assert len(plan(T6, 1, 0, 2.0, 0).events) == 3
+    # the least uniform number gives a count that ends, and the greatest gives none
+    plant({("plan", (0, 0)): [0.0]})
+    assert 100 < len(plan(T6, 1, 0, 1.0, 0).events) < 400
+    plant({("plan", (0, 0)): [GREATEST]})
+    assert plan(T6, 1, 0, 1.0, 0).events == ()
+
+
+def test_a_planted_event_begins_on_the_b_scan_of_its_first_number(plant: Planting) -> None:
+    lines = T3.b_scans
+    assert lines == 320
+    for at, line in ((0.0, 2), (GREATEST, 317), (0.5, 160), (1.5 / 316, 3), (0.999, 317)):
+        plant({("plan", (0, 0)): [uniform_for(1, 1.0), an_event(at=at, along_x=1.0)]})
+        one = plan(T3, 0, 0, 1.0, 0)
+        assert [event["line"] for event in one.events] == [line]
+        # held for two B-scans, from its own on
+        assert np.flatnonzero(one.offset_um[:, 0]).tolist() == [line, line + 1]
+
+
+def test_a_planted_event_has_the_line_of_its_second_number(plant: Planting) -> None:
+    of = T3.motion
+    dark_from, none_from = of.bright_share, of.bright_share + of.dark_share
+    assert (dark_from, none_from) == (0.7, pytest.approx(0.85))
+    kinds = (
+        (0.0, "bright"),
+        (float(np.nextafter(dark_from, 0)), "bright"),
+        (dark_from, "dark"),
+        (float(np.nextafter(none_from, 0)), "dark"),
+        (none_from, "none"),
+        (GREATEST, "none"),
+    )
+    for uniform, kind in kinds:
+        numbers = an_event(kind=uniform, strength=0.25, gain=0.5)
+        plant({("plan", (0, 0)): [uniform_for(1, 1.0), numbers]})
+        one = plan(T3, 0, 0, 1.0, 0)
+        (event,) = one.events
+        assert event["kind"] == kind, uniform
+        # a bright line has its strength and a dark one its gain, a quarter and half of
+        # the way through their ranges; the other is as if there were no line
+        strength = 0.15 + 0.25 * 0.85 if kind == "bright" else 0.0
+        gain = 0.75 if kind == "dark" else 1.0
+        assert event["strength"] == pytest.approx(strength, rel=1e-12)
+        assert event["gain"] == pytest.approx(gain, rel=1e-12)
+        assert event["width"] == (0 if kind == "none" else 1)
+        assert one.bright[160] == event["strength"] and one.gain[160] == event["gain"]
+        assert np.count_nonzero(one.bright) == (kind == "bright")
+        assert np.count_nonzero(one.gain != 1.0) == (kind == "dark")
+    # the shares of a preset may come to more than 1: then no event is without a line
+    assert T6.motion.bright_share + T6.motion.dark_share == pytest.approx(1.05)
+    plant({("plan", (0, 0)): [uniform_for(1, 1.4), an_event(kind=GREATEST)]})
+    assert plan(T6, 0, 0, 1.0, 0).events[0]["kind"] == "dark"
+
+
+def test_a_planted_line_covers_two_b_scans_in_one_event_of_six(plant: Planting) -> None:
+    for wide, width in ((0.0, 2), (float(np.nextafter(1 / 6, 0)), 2), (1 / 6, 1), (0.9, 1)):
+        for kind, name in ((0.0, "bright"), (0.75, "dark")):
+            numbers = an_event(kind=kind, strength=1.0, gain=0.0, wide=wide)
+            plant({("plan", (0, 0)): [uniform_for(1, 1.0), numbers]})
+            one = plan(T3, 0, 0, 1.0, 0)
+            assert one.events[0]["width"] == width, wide
+            lined = one.bright > 0 if name == "bright" else one.gain < 1
+            assert np.flatnonzero(lined).tolist() == list(range(160, 160 + width))
+            # the strongest line of the preset, and its darkest
+            assert set(one.bright[lined]) == ({1.0} if name == "bright" else {0.0})
+            assert set(one.gain[lined]) == ({1.0} if name == "bright" else {0.6})
+
+
+def test_a_planted_event_displaces_the_eye_and_holds_it(plant: Planting) -> None:
+    """The two numbers of a step are the displacement along x and along y, from the
+    offset of the preset to the left and downward to as much to the right and upward,
+    times the motion of the scan. The step is held from the B-scan of the event on."""
+    offset_um = T3.motion.offset_um
+    assert offset_um == 12.0 and T3.motion.hold_lines == (2, 11)
+    cases = (
+        (0.75, 0.0, 0.0, (6.0, -12.0), 2),
+        (0.0, 1.0, GREATEST, (-12.0, 12.0), 11),
+        (0.5, 0.25, 0.35, (0.0, -6.0), 5),
+        (0.125, 0.5, 0.95, (-9.0, 0.0), 11),
+    )
+    for along_x, along_y, hold, step, held in cases:
+        for amount in (1.0, 0.5, 3.0):
+            numbers = an_event(at=0.5, along_x=along_x, along_y=along_y, hold=hold)
+            plant({("plan", (0, 0)): [uniform_for(1, amount), numbers]})
+            one = plan(T3, 0, 0, amount, 0)
+            (event,) = one.events
+            expected = (step[0] * amount, step[1] * amount)
+            assert event["step_um"] == pytest.approx(expected, abs=1e-12)
+            assert event["hold"] == held and event["kind"] == "none"
+            displaced = np.zeros((320, 2))
+            displaced[160 : 160 + held] = expected
+            assert same(one.offset_um, displaced)
+    # an event near the end of a volume is held to its last B-scan
+    plant(
+        {
+            ("plan", (0, 0)): [
+                uniform_for(1, 1.0),
+                an_event(at=GREATEST, along_x=1.0, hold=0.9),
+            ]
+        }
+    )
+    one = plan(T3, 0, 0, 1.0, 0)
+    assert one.events[0]["hold"] == 11
+    assert np.flatnonzero(one.offset_um[:, 0]).tolist() == [317, 318, 319]
+
+
+def test_planted_events_that_meet_add_their_steps_and_keep_the_stronger_line(
+    plant: Planting,
+) -> None:
+    def planned(*events: list[float]) -> Plan:
+        plant({("plan", (0, 0)): [uniform_for(len(events), 1.0), *events]})
+        return plan(T3, 0, 0, 1.0, 0)
+
+    # two bright lines on one B-scan, the first two B-scans wide: strengths 0.49 and 0.83
+    one = planned(
+        an_event(kind=0.0, strength=0.4, wide=0.0, along_x=0.75, hold=0.15),
+        an_event(kind=0.0, strength=0.8, along_x=1.0, along_y=0.0, hold=0.35),
+    )
+    assert [event["hold"] for event in one.events] == [3, 5]
+    assert one.bright[159:163].tolist() == pytest.approx([0.0, 0.83, 0.49, 0.0])
+    assert same(
+        one.offset_um[159:166],
+        [[0, 0], [18, -12], [18, -12], [18, -12], [12, -12], [12, -12], [0, 0]],
+    )
+    # in the other order the stronger line stands as well
+    other = planned(
+        an_event(kind=0.0, strength=0.8, along_x=1.0, along_y=0.0, hold=0.35),
+        an_event(kind=0.0, strength=0.4, wide=0.0, along_x=0.75, hold=0.15),
+    )
+    assert same(other.bright, one.bright) and same(other.offset_um, one.offset_um)
+    # two dark lines multiply their gains: 0.69 and 0.81
+    dark = planned(an_event(kind=0.75, gain=0.3, wide=0.0), an_event(kind=0.75, gain=0.7))
+    assert dark.gain[159:163].tolist() == pytest.approx([1.0, 0.69 * 0.81, 0.69, 1.0])
+    assert not dark.bright.any()
+    # a bright line and a dark line on one B-scan are both there
+    both = planned(an_event(kind=0.0, strength=1.0), an_event(kind=0.75, gain=0.0))
+    assert (both.bright[160], both.gain[160]) == (1.0, 0.6)
+    # steps against each other leave the B-scans that have both where they were
+    back = planned(an_event(along_x=1.0, hold=0.35), an_event(along_x=0.0, hold=0.15))
+    assert np.flatnonzero(back.offset_um[:, 0]).tolist() == [163, 164]
+
+
+def test_planted_raises(plant: Planting) -> None:
+    """A B-scan is raised where the first of its two numbers is below the share of the
+    preset times the motion of the scan, by an exponential number that is made of the
+    second: -mean x ln(1 - u)."""
+    of = T3.motion
+    assert (of.raise_share, of.raise_mean) == (0.3, 0.02)
+    numbers = np.tile([GREATEST, 0.5], (320, 1))
+    numbers[5] = (0.1, 0.5)
+    numbers[6] = (float(np.nextafter(0.3, 0)), 1 - math.exp(-2.0))
+    numbers[7] = (0.3, 0.5)
+    numbers[8] = (0.0, 0.0)
+    numbers[9] = (0.2, GREATEST)
+    raised = {}
+    for amount in (1.0, 0.5, 2.0, 4.0, 0.0):
+        made = plant({("plan", (0, 1)): [numbers]})
+        raised[amount] = plan(T3, 0, 0, amount, 0).rise
+        assert made["plan", (0, 1)].sizes == [(320, 2)]
+    assert np.flatnonzero(raised[1.0]).tolist() == [5, 6, 9]
+    assert raised[1.0][[5, 6, 8]].tolist() == pytest.approx([0.02 * math.log(2), 0.04, 0.0])
+    assert raised[1.0][9] == pytest.approx(0.02 * 53 * math.log(2))
+    # with half the motion half as many B-scans are raised, each by as much
+    assert np.flatnonzero(raised[0.5]).tolist() == [5]
+    assert raised[0.5][5] == raised[1.0][5]
+    # with twice the motion twice as many
+    assert np.flatnonzero(raised[2.0]).tolist() == [5, 6, 7, 9]
+    # from the motion at which the share is all of them, every B-scan is raised
+    assert np.count_nonzero(raised[4.0]) == 319 and raised[4.0][8] == 0.0
+    assert raised[4.0][0] == pytest.approx(0.02 * math.log(2))
+    assert not raised[0.0].any()
+    # a preset without raises has none, whatever is drawn
+    plant({("plan", (0, 1)): [(0.0, 0.5)]})
+    assert A3.motion.raise_share == 0.0 and not plan(A3, 0, 0, 1.0, 0).rise.any()
+
+
+def test_planted_blinks(plant: Planting) -> None:
+    """A blink begins on a B-scan from the first to the one that has four after it, and
+    is a whole number of B-scans long, from the least to the greatest of the preset."""
+    assert T3.motion.blink_lines == (3, 12)
+    cases = (
+        ((0.0, 0.0), 0, 3, 3),
+        ((0.5, 0.55), 158, 8, 8),
+        ((GREATEST, GREATEST), 315, 12, 5),
+        ((GREATEST, 0.0), 315, 3, 3),
+    )
+    for numbers, line, count, covered in cases:
+        made = plant({("plan", (0, 2)): [numbers]})
+        one = plan(T3, 0, 0, 1.0, 1)
+        assert one.blinks == ({"line": line, "lines": count},)
+        # a band that is drawn beyond the last B-scan ends there
+        assert np.flatnonzero(one.blink).tolist() == list(range(line, line + covered))
+        assert made["plan", (0, 2)].sizes == [2]
+    # bands that meet are one band
+    plant({("plan", (0, 2)): [(0.5, 0.55), (0.51, 0.0), (0.0, 0.0)]})
+    one = plan(T3, 0, 0, 1.0, 3)
+    assert [band["line"] for band in one.blinks] == [158, 161, 0]
+    assert np.flatnonzero(one.blink).tolist() == [0, 1, 2, *range(158, 166)]
+
+
+def test_planted_strips(plant: Planting) -> None:
+    of = A3.motion
+    assert (of.strip_rate, of.offset_um, A3.b_scans) == ((0.18, 0.22), 30.0, 304)
+    made = plant(
+        {
+            ("strips", (0, 0)): [
+                uniform_for(2, 0.18),
+                [0.0, 0.75, 0.0, 0.0],
+                [0.0, 1.0, 0.5, 0.35],
+            ],
+            ("strips", (0, 1)): [uniform_for(1, 0.22), [GREATEST, 0.5, 0.25, GREATEST]],
+        }
+    )
+    rows, columns = strips(A3, 0, 1.0)
+    assert made["strips", (0, 0)].sizes == [None, 4, 4]
+    assert made["strips", (0, 1)].sizes == [None, 4]
+    # two strips along the rows that begin on one row: their steps add where both are
+    assert same(rows[1:8], [[0, 0], [45, -30], [45, -30], [30, 0], [30, 0], [30, 0], [0, 0]])
+    assert np.flatnonzero(rows.any(axis=1)).tolist() == [2, 3, 4, 5, 6]
+    # one along the columns, on the last column on which a strip begins
+    assert np.flatnonzero(columns.any(axis=1)).tolist() == [301, 302, 303]
+    assert columns[301].tolist() == pytest.approx([0.0, -15.0])
+
+    plant(
+        {
+            ("strips", (0, 0)): [
+                uniform_for(2, 0.18),
+                [0.0, 0.75, 0.0, 0.0],
+                [0.0, 1.0, 0.5, 0.35],
+            ],
+            ("strips", (0, 1)): [uniform_for(1, 0.22), [GREATEST, 0.5, 0.25, GREATEST]],
+        }
+    )
+    assert strips_drawn(A3, 0, 1.0) == (
+        {"axis": 0, "line": 2, "step_um": (15.0, -30.0), "hold": 2},
+        {"axis": 0, "line": 2, "step_um": (30.0, 0.0), "hold": 5},
+        {"axis": 1, "line": 301, "step_um": (0.0, -15.0), "hold": 11},
+    )
+
+
+# ----------------------------------------------------------------------------
+# less motion: the first part of the same scan
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", NAMES)
+def test_the_events_at_half_the_motion_are_the_first_events_of_the_whole(name: str) -> None:
+    device = PRESETS[name]
+    fewer = shared = 0
+    for seed in range(SEEDS):
+        for volume in range(device.volumes):
+            half, whole, more = (
+                plan(device, seed, volume, amount, 0).events for amount in (0.5, 1.0, 3.0)
+            )
+            assert len(half) <= len(whole) <= len(more), seed
+            fewer += len(half) < len(whole)
+            shared += len(half)
+            for smaller, larger, ratio in ((half, whole, 0.5), (whole, more, 1 / 3)):
+                for event, of_larger in zip(smaller, larger):
+                    # on the same B-scans, with the same lines, held as long
+                    for entry in ("line", "kind", "strength", "gain", "width", "hold"):
+                        assert event[entry] == of_larger[entry], (seed, entry)
+                    # and with steps that are smaller by the ratio of the two settings
+                    assert event["step_um"] == pytest.approx(
+                        tuple(ratio * step for step in of_larger["step_um"]), rel=1e-12
+                    )
+                    if ratio == 0.5:
+                        assert event["step_um"] == tuple(
+                            0.5 * step for step in of_larger["step_um"]
+                        )
+    # some scans keep events at half the motion, and some lose one
+    assert shared >= 20 and fewer >= 20
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_strips_at_half_the_motion_are_the_first_strips_of_the_whole(name: str) -> None:
+    device = PRESETS[name]
+    fewer = shared = 0
+    for seed in range(SEEDS):
+        half, whole = (strips_drawn(device, seed, amount) for amount in (0.5, 1.0))
+        for axis in (0, 1):
+            of_half, of_whole = (
+                [strip for strip in drawn if strip["axis"] == axis] for drawn in (half, whole)
+            )
+            assert len(of_half) <= len(of_whole)
+            fewer += len(of_half) < len(of_whole)
+            shared += len(of_half)
+            for strip, of_larger in zip(of_half, of_whole):
+                assert (strip["line"], strip["hold"]) == (
+                    of_larger["line"],
+                    of_larger["hold"],
+                )
+                assert strip["step_um"] == tuple(0.5 * step for step in of_larger["step_um"])
+    if device.volumes == 2:
+        assert shared >= 10 and fewer >= 10
+    else:
+        assert shared == fewer == 0
+
+
+@pytest.mark.parametrize("name", ["triton_3mm", "triton_6mm"])
+def test_the_b_scans_raised_at_half_the_motion_are_raised_at_the_whole_by_as_much(
+    name: str,
+) -> None:
+    device = PRESETS[name]
+    share = device.motion.raise_share
+    for seed in range(40):
+        half, whole, twice, far = (
+            plan(device, seed, 0, amount, 0).rise for amount in (0.5, 1.0, 2.0, 50.0)
+        )
+        for smaller, larger in ((half, whole), (whole, twice), (twice, far)):
+            raised = smaller > 0
+            assert np.array_equal(smaller[raised], larger[raised]), seed
+            assert not (raised & ~(larger > 0)).any()
+        assert 0 < np.count_nonzero(half) < np.count_nonzero(whole) <= np.count_nonzero(twice)
+        # from the motion at which the share is all B-scans, more motion raises no more
+        assert np.count_nonzero(far) >= len(far) - 1
+        if 2.0 * share >= 1:
+            assert np.array_equal(twice, far)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_without_motion_a_plan_has_its_blinks_and_nothing_else(name: str) -> None:
+    device = PRESETS[name]
+    for seed in range(30):
+        for volume in (0, 1):
+            one = plan(device, seed, volume, 0.0, 2)
+            assert one.events == () and not one.offset_um.any() and not one.bright.any()
+            assert (one.gain == 1.0).all() and not one.rise.any()
+            assert one.blink.any() == (volume == 0) and len(one.blinks) == (
+                2 if volume == 0 else 0
+            )
+            still = plan(device, seed, volume, 0.0, 0)
+            assert not still.blink.any() and still.blinks == ()
+        rows, columns = strips(device, seed, 0.0)
+        assert not rows.any() and not columns.any() and strips_drawn(device, seed, 0.0) == ()
+        assert rows.shape == columns.shape == (device.a_scans, 2)
+    # -0.0 is no motion as well
+    assert plan(device, 3, 0, -0.0, 0).events == ()
+
+
+def test_a_blink_moves_no_event_and_no_raise() -> None:
+    for device in (A3, T6):
+        for seed in range(30):
+            without, one, three = (plan(device, seed, 0, 2.0, blinks) for blinks in (0, 1, 3))
+            for with_blinks in (one, three):
+                assert with_blinks.events == without.events
+                for name in ("offset_um", "bright", "gain", "rise"):
+                    assert np.array_equal(getattr(with_blinks, name), getattr(without, name))
+            # the blink of a scan with one is the first of a scan with three
+            assert three.blinks[:1] == one.blinks and len(three.blinks) == 3
+            assert not without.blink.any() and (one.blink <= three.blink).all()
+            assert 3 <= one.blink.sum() <= 12
+
+
+def test_the_second_volume_has_no_blink() -> None:
+    for seed in range(20):
+        first, second = (plan(A6, seed, volume, 1.0, 2) for volume in (0, 1))
+        assert first.blink.any() and len(first.blinks) == 2
+        assert not second.blink.any() and second.blinks == ()
+        # and it is the volume that it is without them
+        assert same_plan(second, plan(A6, seed, 1, 1.0, 0))
+
+
+def test_the_strips_of_the_two_axes_do_not_move_each_other() -> None:
+    """The strips along the rows and those along the columns have a generator each: a
+    device with more strips along the one axis, or with none, has the strips that it
+    had along the other."""
+    rates = A3.motion.strip_rate
+    for seed in range(60):
+        rows, columns = strips(A3, seed, 3.0)
+        for axis, other_rate in ((0, 0.0), (0, 4.0), (1, 0.0), (1, 4.0)):
+            changed = list(rates)
+            changed[1 - axis] = other_rate
+            device = dataclasses.replace(
+                A3, motion=dataclasses.replace(A3.motion, strip_rate=tuple(changed))
+            )
+            kept = strips(device, seed, 3.0)[axis]
+            assert np.array_equal(kept, (rows, columns)[axis]), (seed, axis)
+    assert sum(len(strips_drawn(A3, seed, 3.0)) for seed in range(60)) > 40
+
+
+def test_the_volumes_the_strips_and_the_texture_do_not_move_each_other() -> None:
+    """Every part of the motion of a scan has numbers of its own: a preset without
+    events has the strips and the raises that it had, and the two volumes of a scan
+    have events of their own."""
+    calm = dataclasses.replace(T6, motion=dataclasses.replace(T6.motion, event_rate=0.0))
+    for seed in range(20):
+        assert np.array_equal(
+            plan(calm, seed, 0, 1.0, 1).rise, plan(T6, seed, 0, 1.0, 1).rise
+        )
+        assert plan(calm, seed, 0, 1.0, 1).blinks == plan(T6, seed, 0, 1.0, 1).blinks
+    without_events = dataclasses.replace(
+        A3, motion=dataclasses.replace(A3.motion, event_rate=0.0)
+    )
+    assert strips_drawn(without_events, 238, 1.0) == strips_drawn(A3, 238, 1.0) != ()
+    # the events of the two volumes of a scan are not the same events
+    both = [
+        [plan(A6, seed, volume, 6.0, 0).events for volume in (0, 1)] for seed in range(20)
+    ]
+    with_events = [(first, second) for first, second in both if first and second]
+    assert len(with_events) >= 15
+    assert all(first != second for first, second in with_events)
+    assert all(first[0]["line"] != second[0]["line"] for first, second in with_events)
+    assert not np.array_equal(texture((8, 8), 3, 0), texture((8, 8), 3, 1))
+    assert not np.array_equal(texture((8, 8), 3, 0), texture((8, 8), 4, 0))
+
+
+# ----------------------------------------------------------------------------
+# rates, shares and sizes
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("name", NAMES)
+def test_the_events_of_a_volume_come_at_the_rate_of_the_preset(name: str) -> None:
+    device = PRESETS[name]
+    rate = EVENT_RATE[name]
+    assert device.motion.event_rate == rate
+    for volume in range(device.volumes):
+        for amount in (1.0, 0.5):
+            counts = [
+                len(plan(device, seed, volume, amount, 0).events) for seed in range(SEEDS)
+            ]
+            mean = rate * amount
+            # a Poisson number: within three standard errors of its mean, and with a
+            # variance about as large as its mean
+            assert abs(np.mean(counts) - mean) < 3 * math.sqrt(mean / SEEDS), (volume, amount)
+            assert 0.5 * mean < np.var(counts) < 1.6 * mean
+            # a scan has an event with the probability of one or more
+            with_one = np.mean(np.array(counts) > 0)
+            chance = 1 - math.exp(-mean)
+            assert abs(with_one - chance) < 3 * standard_error(chance, SEEDS)
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "angiovue_6mm_hd"])
+def test_the_strips_of_a_picture_come_at_the_rates_of_the_preset(name: str) -> None:
+    """Along the columns as well as along the rows: a device with two volumes has strips
+    along both, each at a rate of its own."""
+    device = PRESETS[name]
+    counts = np.zeros((SEEDS, 2))
+    for seed in range(SEEDS):
+        for strip in strips_drawn(device, seed, 1.0):
+            counts[seed, strip["axis"]] += 1
+    for axis, rate in enumerate(STRIP_RATE[name]):
+        assert rate > 0
+        assert abs(counts[:, axis].mean() - rate) < 3 * math.sqrt(rate / SEEDS), axis
+    # and with ten times the motion ten times as many
+    more = sum(len(strips_drawn(device, seed, 10.0)) for seed in range(SEEDS)) / SEEDS
+    total = 10 * sum(STRIP_RATE[name])
+    assert abs(more - total) < 3 * math.sqrt(total / SEEDS)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_lines_of_the_events_come_in_the_shares_of_the_preset(name: str) -> None:
+    device = PRESETS[name]
+    of = device.motion
+    events = events_of(device, range(100), 20.0)
+    count = len(events)
+    assert count > 500
+    kinds = [event["kind"] for event in events]
+    bright = of.bright_share
+    dark = min(of.dark_share, 1 - bright)
+    for kind, share in (("bright", bright), ("dark", dark), ("none", 1 - bright - dark)):
+        found = kinds.count(kind) / count
+        if share < 1e-9 or share > 1 - 1e-9:
+            assert found == round(share), kind
+        else:
+            assert abs(found - share) < 3 * standard_error(share, count), kind
+    lined = [event for event in events if event["kind"] != "none"]
+    if lined:
+        wide = sum(event["width"] == 2 for event in lined) / len(lined)
+        assert abs(wide - 1 / 6) < 3 * standard_error(1 / 6, len(lined))
+        assert {event["width"] for event in lined} == {1, 2}
+    assert {event["width"] for event in events if event["kind"] == "none"} <= {0}
+    # the strength of a bright line and the gain of a dark one lie in their ranges,
+    # and the others are those of no line
+    for event in events:
+        low, high = of.bright_strength if event["kind"] == "bright" else (0.0, 0.0)
+        assert low <= event["strength"] <= high
+        low, high = of.dark_gain if event["kind"] == "dark" else (1.0, 1.0)
+        assert low <= event["gain"] <= high
+    strengths = [event["strength"] for event in events if event["kind"] == "bright"]
+    if strengths:
+        middle = sum(of.bright_strength) / 2
+        spread = (of.bright_strength[1] - of.bright_strength[0]) / math.sqrt(12)
+        assert abs(np.mean(strengths) - middle) < 3 * spread / math.sqrt(len(strengths))
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_places_the_steps_and_the_holds_of_the_events(name: str) -> None:
+    device = PRESETS[name]
+    of = device.motion
+    amount = 20.0
+    events = events_of(device, range(100), amount)
+    count, lines = len(events), device.b_scans
+    places = np.array([event["line"] for event in events])
+    # on every B-scan but the two at either end, each as likely as another
+    assert places.min() >= 2 and places.max() <= lines - 3
+    assert places.min() < 12 and places.max() > lines - 13
+    spread = (lines - 4) / math.sqrt(12)
+    assert abs(places.mean() - (lines - 1) / 2) < 3 * spread / math.sqrt(count)
+    # held for 2 to 11 B-scans, each number as often as another
+    holds = np.array([event["hold"] for event in events])
+    least, most = of.hold_lines
+    assert sorted(set(holds.tolist())) == list(range(least, most + 1)) == list(range(2, 12))
+    for hold in range(least, most + 1):
+        assert abs(np.mean(holds == hold) - 0.1) < 3.5 * standard_error(0.1, count), hold
+    # a step lies within the offset of the preset times the motion, along either axis,
+    # and is as often to the one side as to the other
+    steps = np.array([event["step_um"] for event in events])
+    limit = of.offset_um * amount
+    assert np.abs(steps).max() <= limit and np.abs(steps).max() > 0.98 * limit
+    for axis in (0, 1):
+        assert abs(steps[:, axis].mean()) < 3 * limit / math.sqrt(3 * count), axis
+        assert np.std(steps[:, axis]) == pytest.approx(limit / math.sqrt(3), rel=0.08)
+    assert abs(np.corrcoef(steps.T)[0, 1]) < 3 / math.sqrt(count)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_raises_are_exponential_numbers_on_a_share_of_the_b_scans(name: str) -> None:
+    device = PRESETS[name]
+    share, mean = device.motion.raise_share, device.motion.raise_mean
+    raises = np.concatenate([plan(device, seed, 0, 1.0, 0).rise for seed in range(60)])
+    if share == 0:
+        assert not raises.any() and name not in ("triton_3mm", "triton_6mm")
+        return
+    assert (share, mean) == {"triton_3mm": (0.3, 0.02), "triton_6mm": (0.8, 0.02)}[name]
+    raised = raises[raises > 0]
+    assert abs(len(raised) / len(raises) - share) < 3 * standard_error(share, len(raises))
+    # an exponential number has a standard deviation as large as its mean, and a median
+    # of ln 2 times it
+    assert abs(raised.mean() - mean) < 3 * mean / math.sqrt(len(raised))
+    assert raised.std() == pytest.approx(mean, rel=0.05)
+    assert np.median(raised) == pytest.approx(mean * math.log(2), rel=0.05)
+    assert raises.min() == 0.0
+
+
+def test_the_blinks_lie_where_the_rule_puts_them() -> None:
+    device = P6
+    lines = device.b_scans
+    bands = [band for seed in range(300) for band in plan(device, seed, 0, 1.0, 2).blinks]
+    assert len(bands) == 600
+    starts = np.array([band["line"] for band in bands])
+    lengths = np.array([band["lines"] for band in bands])
+    assert starts.min() >= 0 and starts.max() <= lines - 5
+    assert starts.min() < 8 and starts.max() > lines - 13
+    assert sorted(set(lengths.tolist())) == list(range(3, 13))
+    assert abs(lengths.mean() - 7.5) < 3 * math.sqrt(99 / 12 / 600)
+    assert abs(starts.mean() - (lines - 5) / 2) < 3 * (lines - 4) / math.sqrt(12 * 600)
+
+
+def test_a_device_without_lines_has_displacements_alone() -> None:
+    """The presets of PLEX Elite have no bright and no dark line and raise no B-scan: an
+    event of theirs is a displacement that is held, and nothing else."""
+    for device in (P3, P6):
+        assert (device.motion.bright_share, device.motion.dark_share) == (0.0, 0.0)
+        for seed in range(40):
+            one = plan(device, seed, 0, 5.0, 0)
+            assert {event["kind"] for event in one.events} <= {"none"}
+            assert not one.bright.any() and (one.gain == 1.0).all() and not one.rise.any()
+        assert (
+            sum(bool(plan(device, seed, 0, 5.0, 0).offset_um.any()) for seed in range(40))
+            > 30
+        )
+
+
+# ----------------------------------------------------------------------------
+# the record of a plan
+# ----------------------------------------------------------------------------
+def a_plan(lines: int = 6, **changed: Any) -> Plan:
+    """A plan that is made by hand, of a volume in which nothing happens unless a field
+    is given."""
+    fields: dict[str, Any] = {
+        "offset_um": np.zeros((lines, 2)),
+        "bright": np.zeros(lines),
+        "gain": np.ones(lines),
+        "rise": np.zeros(lines),
+        "blink": np.zeros(lines, dtype=bool),
+        "events": (),
+    }
+    return Plan(**{**fields, **changed})
+
+
+def test_a_plan_cannot_be_changed() -> None:
+    for one in (plan(T6, 70, 0, 1.0, 2), a_plan()):
+        assert dataclasses.is_dataclass(one)
+        assert [field.name for field in dataclasses.fields(one)] == [
+            "offset_um",
+            "bright",
+            "gain",
+            "rise",
+            "blink",
+            "events",
+            "blinks",
+        ]
+        with pytest.raises(dataclasses.FrozenInstanceError):
+            one.bright = np.ones(3)  # type: ignore[misc]
+        for array in arrays_of(one):
+            assert not array.flags.writeable
+            with pytest.raises(ValueError, match="read-only"):
+                array[0] = 1
+        assert isinstance(one.events, tuple) and isinstance(one.blinks, tuple)
+        assert one.offset_um.dtype == one.bright.dtype == one.gain.dtype == one.rise.dtype
+        assert one.offset_um.dtype == np.float64 and one.blink.dtype == np.bool_
+    assert repr(plan(T6, 70, 0, 1.0, 2)) == "Plan(b_scans=320, events=4, blinks=2)"
+    assert a_plan().blinks == ()
+
+
+def test_a_plan_keeps_copies_of_what_it_is_made_of() -> None:
+    bright = [0, 1, 0, 0, 0, 0]
+    offset = np.zeros((6, 2), dtype=np.float32)
+    events = [{"line": 1, "kind": "bright"}]
+    one = a_plan(
+        bright=bright, offset_um=offset, events=events, blinks=[{"line": 0, "lines": 3}]
+    )
+
+    offset[2] = 5.0
+    events[0]["line"] = 4
+    events.append({"line": 2})
+
+    assert one.bright.tolist() == [0.0, 1.0, 0.0, 0.0, 0.0, 0.0] and not one.offset_um.any()
+    assert one.events == ({"line": 1, "kind": "bright"},)
+    assert one.blinks == ({"line": 0, "lines": 3},)
+    # whole numbers are taken as the numbers that they are
+    assert a_plan(gain=np.ones(6, dtype=np.int8)).gain.dtype == np.float64
+    # an array of the kind that a plan keeps is copied as well, and stays its owner's
+    gain, blink = np.ones(6), np.zeros(6, dtype=bool)
+    two = np.zeros((6, 2))
+    kept = a_plan(gain=gain, blink=blink, offset_um=two)
+    gain[1], blink[2], two[3] = 0.5, True, 7.0
+    assert (kept.gain == 1.0).all() and not kept.blink.any() and not kept.offset_um.any()
+    assert gain.flags.writeable and blink.flags.writeable and two.flags.writeable
+
+
+@pytest.mark.parametrize(
+    "changed, message",
+    [
+        (
+            {"offset_um": np.zeros(6)},
+            r"'offset_um' of a Plan takes an array of the shape \(B-scans, 2\)",
+        ),
+        ({"offset_um": np.zeros((6, 3))}, r"'offset_um' of a Plan .* got \(6, 3\)"),
+        (
+            {"offset_um": np.zeros((6, 2), dtype=bool)},
+            r"'offset_um' of a Plan .* the type bool",
+        ),
+        ({"bright": np.zeros(5)}, r"'bright' of a Plan .*shape \(6,\) with a strength"),
+        ({"gain": np.ones((6, 1))}, r"'gain' of a Plan .* got one of the shape \(6, 1\)"),
+        ({"rise": np.array(["a"] * 6)}, r"'rise' of a Plan .* with a raise"),
+        ({"blink": np.zeros(6)}, r"'blink' of a Plan .* with True or False .* float64"),
+        (
+            {"blink": np.zeros(7, dtype=bool)},
+            r"'blink' of a Plan .* got one of the shape \(7,\)",
+        ),
+        ({"bright": np.full(6, np.nan)}, "'bright' of a Plan takes finite numbers"),
+        (
+            {"offset_um": np.full((6, 2), np.inf)},
+            "'offset_um' of a Plan takes finite numbers",
+        ),
+        ({"gain": [1, 1, 1, None, 1, 1]}, "'gain' of a Plan"),
+    ],
+)
+def test_a_plan_refuses_arrays_of_another_shape_or_kind(
+    changed: dict[str, Any], message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        a_plan(**changed)
+
+
+# ----------------------------------------------------------------------------
+# the shift of every A-scan: one convention for a displacement
+# ----------------------------------------------------------------------------
+def a_grid(a_scans: int = 125, field_mm: float = 1.0) -> Grid:
+    """The grids of a small pattern: with 125 A-scans over 1 mm a fine pixel is 2 um."""
+    return Grid(centre_mm=(0.3, -0.2), field_mm=field_mm, a_scans=a_scans, k_top=0, cells=1)
+
+
+def no_strips(lines: int) -> tuple[np.ndarray, np.ndarray]:
+    return np.zeros((lines, 2)), np.zeros((lines, 2))
+
+
+def places_of_the_fine_grid(grid: Grid) -> tuple[np.ndarray, np.ndarray]:
+    """x and y of the centre of every fine pixel of a grid, mm in the frame of the eye:
+    column 0 has the smallest x and row 0 the greatest y."""
+    fine_mm = grid.fine_um / 1000.0
+    along = (np.arange(grid.side_px) - BESIDE_THE_FIELD + 0.5) * fine_mm
+    x = grid.centre_mm[0] - grid.field_mm / 2 + along
+    y = grid.centre_mm[1] + grid.field_mm / 2 - along
+    return np.broadcast_to(x[None, :], grid.shape), np.broadcast_to(y[:, None], grid.shape)
+
+
+def read_through(fine_map: np.ndarray, shift: np.ndarray) -> np.ndarray:
+    """A map of the fine grid as the A-scans of a volume read it through their shifts,
+    by the convention: the A-scan in row i and column j has its centre on the corner of
+    the fine rows 32 + 4 i + 1 and + 2 and of the fine columns 32 + 4 j + 1 and + 2, and
+    with the shift (sx, sy) it reads the mean of the four fine pixels that meet sx fine
+    columns to the right of that corner and sy fine rows above it."""
+    rows, columns = np.indices(shift.shape[:2])
+    r = BESIDE_THE_FIELD + FINE_PER_A_SCAN * rows + 1 - shift[..., 1]
+    c = BESIDE_THE_FIELD + FINE_PER_A_SCAN * columns + 1 + shift[..., 0]
+    return 0.25 * (
+        fine_map[r, c] + fine_map[r + 1, c] + fine_map[r, c + 1] + fine_map[r + 1, c + 1]
+    )
+
+
+def test_an_a_scan_reads_the_place_of_the_eye_that_its_displacement_names() -> None:
+    """A displacement is given in um in the frame of the eye, x towards the right of a
+    picture and y towards its top. With an offset of one fine pixel along x an A-scan
+    reads one fine column to the right, with one along y one fine row up: a positive dy
+    is a smaller row. So an A-scan that is displaced by (dx, dy) reads the place of the
+    eye that lies dx to the right of its own and dy above it."""
+    grid = a_grid()
+    f = grid.fine_um
+    assert f == 2.0
+    x_mm, y_mm = places_of_the_fine_grid(grid)
+    own_x, own_y = np.meshgrid(grid.x_mm(), grid.y_mm())
+    at_rest = np.zeros((125, 125, 2), dtype=np.int64)
+    # without a displacement an A-scan reads its own place
+    assert same(read_through(x_mm, at_rest), own_x) and same(
+        read_through(y_mm, at_rest), own_y
+    )
+    assert own_x[0, 0] < own_x[0, 1] and own_y[0, 0] > own_y[1, 0]
+
+    for step, (sx, sy) in (
+        ((f, 0.0), (1, 0)),
+        ((0.0, f), (0, 1)),
+        ((-3 * f, 2 * f), (-3, 2)),
+    ):
+        offset = np.zeros((125, 2))
+        offset[40] = step
+        moved, cut = shifts(grid, 0, offset, no_strips(125), 24)
+        assert moved.shape == (125, 125, 2) and moved.dtype == np.int64
+        assert cut.shape == (125, 125) and cut.dtype == np.bool_ and not cut.any()
+        # the A-scans of B-scan 40 have the shift, and no other has one
+        assert (moved[40] == (sx, sy)).all() and not np.delete(moved, 40, axis=0).any()
+        read_x, read_y = read_through(x_mm, moved), read_through(y_mm, moved)
+        assert same(read_x[40], own_x[40] + step[0] / 1000.0)
+        assert same(read_y[40], own_y[40] + step[1] / 1000.0)
+        assert same(np.delete(read_x, 40, axis=0), np.delete(own_x, 40, axis=0))
+    # one fine column to the right is a greater x, and one fine row up a greater y
+    assert x_mm[0, 1] > x_mm[0, 0] and y_mm[0, 0] > y_mm[1, 0]
+
+
+def test_the_b_scans_of_the_first_volume_are_rows_and_those_of_the_second_columns() -> None:
+    grid = a_grid(20)
+    offset = np.zeros((20, 2))
+    offset[3] = (4 * grid.fine_um, -2 * grid.fine_um)
+    of_rows, _ = shifts(grid, 0, offset, no_strips(20), 24)
+    of_columns, _ = shifts(grid, 1, offset, no_strips(20), 24)
+
+    assert (of_rows[3, :] == (4, -2)).all() and not np.delete(of_rows, 3, axis=0).any()
+    assert (of_columns[:, 3] == (4, -2)).all() and not np.delete(of_columns, 3, axis=1).any()
+    # the displacement is the same displacement of the eye in both: along x and along y
+    assert np.array_equal(of_columns, of_rows.transpose(1, 0, 2))
+
+
+def test_a_strip_displaces_both_volumes_alike() -> None:
+    """A strip belongs to the merged picture: a run of rows, or of columns, that is
+    displaced in each volume, whichever way that volume scans."""
+    grid = a_grid(20)
+    f = grid.fine_um
+    rows, columns = no_strips(20)
+    rows[5:8] = (3 * f, 0.0)
+    columns[11] = (0.0, -2 * f)
+    still = np.zeros((20, 2))
+    first, _ = shifts(grid, 0, still, (rows, columns), 24)
+    second, _ = shifts(grid, 1, still, (rows, columns), 24)
+
+    assert np.array_equal(first, second)
+    expected = np.zeros((20, 20, 2), dtype=np.int64)
+    expected[5:8, :, 0] = 3
+    expected[:, 11, 1] = -2
+    assert np.array_equal(first, expected) and (first[6, 11] == (3, -2)).all()
+    # with an offset of a B-scan the two volumes differ, in that B-scan alone
+    offset = np.zeros((20, 2))
+    offset[6] = (f, f)
+    first, _ = shifts(grid, 0, offset, (rows, columns), 24)
+    second, _ = shifts(grid, 1, offset, (rows, columns), 24)
+    assert (first[6, 11] == (4, -1)).all() and (second[6, 11] == (3, -2)).all()
+    assert (second[5, 6] == (4, 1)).all() and (first[5, 6] == (3, 0)).all()
+
+
+def test_an_offset_and_two_strips_are_added_in_um_and_rounded_once() -> None:
+    grid = a_grid()
+    f = grid.fine_um
+    for part, together in ((0.2, 1), (0.6, 2), (-0.2, -1), (-0.6, -2), (0.4, 1)):
+        offset = np.zeros((125, 2))
+        rows, columns = no_strips(125)
+        offset[30] = rows[30] = columns[70] = (part * f, -part * f)
+        moved, _ = shifts(grid, 0, offset, (rows, columns), 24)
+        # where all three meet their sum is rounded, not each of them
+        assert tuple(moved[30, 70]) == (together, -together), part
+        assert together != 3 * round(part)
+        # where two meet, and where one stands alone
+        assert moved[30, 0, 0] == round(2 * part) and moved[0, 70, 0] == round(part)
+        assert not moved[0, 0].any()
+    # the sum is limited, not its parts: two displacements against each other, each
+    # beyond the reach, leave an A-scan within it
+    offset = np.zeros((125, 2))
+    rows, columns = no_strips(125)
+    offset[30] = (30 * f, 0.0)
+    columns[70] = (-10 * f, 0.0)
+    moved, cut = shifts(grid, 0, offset, (rows, columns), 24)
+    assert moved[30, 70, 0] == 20 and not cut[30, 70]
+    assert moved[30, 0, 0] == 24 and cut[30, 0] and moved[0, 70, 0] == -10
+
+
+def test_a_half_is_rounded_to_the_even_number() -> None:
+    """The sum is rounded with ``numpy.rint``: a displacement of half a fine pixel is
+    none, and one of a fine pixel and a half is two."""
+    grid = a_grid()
+    f = grid.fine_um
+    halves = np.array([0.5, 1.5, 2.5, 3.5, -0.5, -1.5, -2.5, 0.49, 0.51, 1.49, -0.51, 23.5])
+    offset = np.zeros((125, 2))
+    offset[: len(halves), 0] = halves * f
+    offset[: len(halves), 1] = -halves * f
+    moved, cut = shifts(grid, 0, offset, no_strips(125), 24)
+
+    rounded = [0, 2, 2, 4, 0, -2, -2, 0, 1, 1, -1, 24]
+    assert moved[: len(halves), 0, 0].tolist() == rounded == np.rint(halves).tolist()
+    assert moved[: len(halves), 0, 1].tolist() == [-number for number in rounded]
+    assert not cut.any()
+    # whole numbers of numpy, and no negative zero among them
+    assert moved.dtype == np.int64 and not np.signbit(moved[4, 0, 0])
+
+
+def test_no_shift_is_beyond_the_reach_and_the_a_scans_that_were_cut_are_marked() -> None:
+    grid = a_grid(40)
+    f = grid.fine_um
+    offset = np.zeros((40, 2))
+    offset[2] = (24 * f, 0.0)
+    offset[3] = (25 * f, 0.0)
+    offset[4] = (0.0, -24.4 * f)
+    offset[5] = (0.0, -24.6 * f)
+    offset[6] = (100 * f, -100 * f)
+    offset[7] = (1e300, 0.0)
+    for reach in (24, 16, 1, 0):
+        moved, cut = shifts(grid, 0, offset, no_strips(40), reach)
+        assert np.abs(moved).max() == reach
+        asked = np.rint(offset / f)
+        assert np.array_equal(moved[:, 0], np.clip(asked, -reach, reach).astype(int))
+        # the mark says that the reach cut the shift of the A-scan along x or along y
+        beyond = (np.abs(asked) > reach).any(axis=1)
+        assert np.array_equal(cut, np.broadcast_to(beyond[:, None], (40, 40)))
+    moved, cut = shifts(grid, 0, offset, no_strips(40), 24)
+    assert cut[:, 0].tolist() == [False] * 3 + [True, False, True, True, True] + [False] * 32
+    assert moved[6, 0].tolist() == [24, -24] and moved[7, 0].tolist() == [24, 0]
+
+    # and so for the plans and strips of scans with much motion, out of focus
+    cut_somewhere = 0
+    for device in (A3, T3, P6):
+        grid = Grid((0.0, 0.0), device.field_mm, device.a_scans, 0, 1)
+        reach = REACH_OUT_OF_FOCUS[device.name]
+        for seed in range(6):
+            both = strips(device, seed, 6.0)
+            for volume in range(device.volumes):
+                one = plan(device, seed, volume, 6.0, 0)
+                moved, cut = shifts(grid, volume, one.offset_um, both, reach)
+                assert np.abs(moved).max() <= reach
+                along = (
+                    one.offset_um[:, None, :] if volume == 0 else one.offset_um[None, :, :]
+                )
+                asked = np.rint(
+                    (along + both[0][:, None, :] + both[1][None, :, :]) / grid.fine_um
+                )
+                assert np.array_equal(cut, (np.abs(asked) > reach).any(axis=-1))
+                assert np.array_equal(moved[~cut], asked[~cut].astype(int))
+                cut_somewhere += bool(cut.any())
+    assert cut_somewhere >= 5
+
+
+@pytest.mark.parametrize(
+    "changed, message",
+    [
+        ({"volume": 2}, "A scan has the volumes 0 and 1; got 2"),
+        ({"volume": True}, "A scan has the volumes 0 and 1; got True"),
+        ({"volume": -1}, "A scan has the volumes 0 and 1"),
+        (
+            {"offset_um": np.zeros((19, 2))},
+            r"offset_um takes an array of the shape \(20, 2\)",
+        ),
+        ({"offset_um": np.zeros(20)}, r"offset_um takes .* got one of the shape \(20,\)"),
+        ({"offset_um": np.zeros((1, 2))}, "offset_um takes an array"),
+        ({"offset_um": np.zeros((20, 2), dtype=bool)}, "offset_um takes .* the type bool"),
+        ({"strips": (np.zeros((20, 2)), np.zeros((21, 2)))}, r"strips\[1\] takes an array"),
+        ({"strips": (np.zeros((20, 3)), np.zeros((20, 2)))}, r"strips\[0\] takes an array"),
+        ({"strips": np.zeros((20, 2))}, "strips takes two arrays"),
+        ({"strips": (np.zeros((20, 2)),)}, "strips takes two arrays"),
+        (
+            {"reach": -1},
+            "reach of a displacement is a whole number of fine pixels, 0 or more",
+        ),
+        ({"reach": 2.0}, "reach of a displacement is a whole number"),
+        ({"reach": True}, "reach of a displacement is a whole number"),
+        ({"offset_um": np.full((20, 2), np.nan)}, "is a finite number of um"),
+        ({"offset_um": np.full((20, 2), np.inf)}, "is a finite number of um"),
+    ],
+)
+def test_shifts_refuses_what_would_give_a_wrong_array_without_a_word(
+    changed: dict[str, Any], message: str
+) -> None:
+    given: dict[str, Any] = {
+        "grid": a_grid(20),
+        "volume": 0,
+        "offset_um": np.zeros((20, 2)),
+        "strips": no_strips(20),
+        "reach": 24,
+    }
+    assert not shifts(**given)[0].any()
+    with pytest.raises(ValueError, match=message):
+        shifts(**{**given, **changed})
+
+
+def test_displacements_that_are_finite_and_beyond_all_numbers_together_are_refused() -> None:
+    offset = np.full((20, 2), 1e308)
+    rows, columns = np.full((20, 2), 1e308), np.zeros((20, 2))
+    with pytest.raises(ValueError, match="is a finite number of um"):
+        shifts(a_grid(20), 0, offset, (rows, columns), 24)
+    # lists are taken as the arrays that they are, and whole numbers as numbers
+    grid = a_grid(20, field_mm=0.16)
+    assert grid.fine_um == pytest.approx(2.0)
+    moved, _ = shifts(grid, 1, [[2, 0]] * 20, ([[0, 0]] * 20, [[0, -4]] * 20), 24)
+    assert (moved == (1, -2)).all()
+
+
+# ----------------------------------------------------------------------------
+# the reach of a displacement
+# ----------------------------------------------------------------------------
+def out_of_focus(device: Preset, defocus_um: float) -> float:
+    """The width of the beam of a scan that is out of focus, um."""
+    return acquire.beam_um(device, dataclasses.replace(QUIET, defocus_um=defocus_um))
+
+
+def end_of_the_beam(device: Preset, beam_fwhm_um: float, volume: int = 0) -> int:
+    """How far from a lumen the beam step still finds it, in fine pixels along the fast
+    axis of a volume: the step is given one fine column of lumen, across the fast axis,
+    and the columns in which it finds lumen are counted."""
+    across, along = acquire.beam_sigmas_px(device, beam_fwhm_um)
+    cover = np.zeros((161, 161), dtype=np.uint8)
+    cover[:, 80] = 255
+    if volume == 1:
+        cover, sigma_px = cover.T.copy(), (along, across)
+    else:
+        sigma_px = (across, along)
+    looks = np.full(cover.shape, 100, dtype=np.uint8)
+    _, lumen, _ = acquire.cell_under_beam(Cell(cover, cover, looks), sigma_px, 0.32)
+    found = np.flatnonzero(lumen.any(axis=0 if volume == 0 else 1))
+    assert found[0] > 0 and found[-1] < 160 and 80 - found[0] == found[-1] - 80
+    return int(found[-1] - 80)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_reach_of_a_preset_in_focus_and_out_of_focus(name: str) -> None:
+    """Twenty-four fine pixels for every scan in focus. A scan that is out of focus has a
+    wider beam, which needs more of the fine grid beyond the field: with the strongest
+    defocus that is drawn the reach is 16 to 23 fine pixels."""
+    device = PRESETS[name]
+    assert reach_px(device, device.beam_fwhm_um) == REACH_IN_FOCUS == 24
+    assert reach_px(device, out_of_focus(device, 0.0)) == 24
+    blurred = out_of_focus(device, STRONGEST_DEFOCUS_UM)
+    assert blurred == pytest.approx(math.hypot(8.6, 20.0))
+    assert reach_px(device, blurred) == REACH_OUT_OF_FOCUS[name]
+    assert isinstance(reach_px(device, blurred), int)
+    # which is still more than the largest step of one event of the preset
+    largest_step_px = device.motion.offset_um / (1000 * device.field_mm / device.a_scans / 4)
+    assert largest_step_px < REACH_OUT_OF_FOCUS[name]
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_the_reach_takes_the_end_of_the_beam_from_the_step_that_lays_it(name: str) -> None:
+    """The reach is the fine pixels beside the field less those over which the beam is
+    laid, and 24 at the most. The end of the beam is asked of the beam step here, with a
+    lumen of the test's own, and no end is computed by a formula: for the first preset
+    out of focus by 20 um a formula gives 15.995 fine pixels before it is cut to a whole
+    number, and two ways of computing it could fall on either side of 16."""
+    device = PRESETS[name]
+    for defocus_um in (0.0, 3.0, 6.5, 10.0, 14.0, STRONGEST_DEFOCUS_UM, 26.0):
+        width_um = out_of_focus(device, defocus_um)
+        ends = {end_of_the_beam(device, width_um, volume) for volume in (0, 1)}
+        assert len(ends) == 1
+        (end,) = ends
+        assert reach_px(device, width_um) == min(24, BESIDE_THE_FIELD - end), defocus_um
+    in_focus = end_of_the_beam(device, device.beam_fwhm_um)
+    assert 5 <= in_focus <= 7 and BESIDE_THE_FIELD - in_focus > 24
+
+
+def test_a_beam_that_ends_a_hair_from_a_whole_fine_pixel_has_its_own_reach() -> None:
+    """The beam of the first preset, out of focus by 20 um, ends 15 fine pixels from its
+    centre, and a beam that is wider by 30 nm ends 16 from it: the reach of each is the
+    one that the beam step gives it room for."""
+    blurred = out_of_focus(A3, STRONGEST_DEFOCUS_UM)
+    assert end_of_the_beam(A3, blurred) == 15 and reach_px(A3, blurred) == 17
+    wider = out_of_focus(A3, STRONGEST_DEFOCUS_UM + 0.03)
+    assert wider - blurred < 0.03
+    assert end_of_the_beam(A3, wider) == 16 and reach_px(A3, wider) == 16
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_displaced_a_scan_has_all_of_its_beam_on_the_fine_grid(name: str) -> None:
+    """An A-scan reads four fine pixels about its centre. Displaced by its reach, with the
+    beam of its scan laid about them, it reads no fine pixel beyond the grid, at either
+    edge of the field: beyond the grid a beam finds nothing."""
+    device = PRESETS[name]
+    side = FINE_PER_A_SCAN * device.a_scans + 2 * BESIDE_THE_FIELD
+    for defocus_um in (0.0, 5.0, 10.0, 15.0, STRONGEST_DEFOCUS_UM):
+        width_um = out_of_focus(device, defocus_um)
+        reach, end = reach_px(device, width_um), end_of_the_beam(device, width_um)
+        first = BESIDE_THE_FIELD + 1
+        last = BESIDE_THE_FIELD + FINE_PER_A_SCAN * (device.a_scans - 1) + 2
+        assert first - reach - end >= 0 and last + reach + end <= side - 1
+        # and it is the reach that is cut, not the shift of a scan in focus
+        assert (reach < 24) == (BESIDE_THE_FIELD - end < 24)
+
+
+@pytest.mark.parametrize("name", NAMES)
+def test_a_wider_beam_never_has_a_longer_reach(name: str) -> None:
+    device = PRESETS[name]
+    widths = [0.0, 1.0, 5.0, *np.arange(8.6, 80.0, 1.7).tolist(), 120.0, 200.0]
+    reaches = [reach_px(device, width) for width in widths]
+    assert all(0 <= reach <= 24 for reach in reaches)
+    assert all(wider <= narrower for narrower, wider in zip(reaches, reaches[1:]))
+    assert reaches[0] == 24 and reaches[-1] == 0 and len(set(reaches)) > 10
+
+
+def test_a_beam_without_bound_has_no_reach_and_is_laid_nowhere(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A beam whose sigma is as wide as the fine grid beyond the field has no room for a
+    displacement, however wide it is: the reach is 0. The beam step is not asked about
+    such a beam: a filter for a beam without bound would take memory without bound. And
+    where the step is asked, it is given a grid with room for the whole of its filter:
+    what it finds there does not reach the border."""
+    asked, at_the_border = [], []
+    lay = acquire.cell_under_beam
+
+    def watching(
+        cell: Cell, sigma_px: tuple[float, float], overlap_b: float
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        asked.append(max(sigma_px))
+        assert max(sigma_px) < BESIDE_THE_FIELD, "the beam step was asked about this beam"
+        found = lay(cell, sigma_px, overlap_b)
+        lumen = found[1]
+        at_the_border.append(bool(lumen[[0, -1]].any() or lumen[:, [0, -1]].any()))
+        return found
+
+    monkeypatch.setattr(acquire, "cell_under_beam", watching)
+    for device in (A3, T6):
+        for width_um in (400.0, 1e6, 1e12, 1e300, math.inf):
+            assert reach_px(device, width_um) == 0, width_um
+    assert asked == []
+    # about a beam that ends on the grid it is asked, once
+    assert reach_px(A3, 30.0) == 11 and len(asked) == 1 and asked[0] < 6
+    # a beam whose sigma is just below the width of the grid there has no reach either
+    assert reach_px(A3, 185.0) == 0 and 31.5 < asked[-1] < BESIDE_THE_FIELD
+    assert reach_px(A3, 186.0) == 0 and len(asked) == 2
+    assert at_the_border == [False, False]
+    with pytest.raises(ValueError, match="width of a beam is a number of um, 0 or more"):
+        reach_px(A3, -1.0)
+    with pytest.raises(ValueError, match="width of a beam"):
+        reach_px(A3, math.nan)
+
+
+def test_the_reach_is_the_same_whether_the_acquisition_was_loaded_first_or_not() -> None:
+    """The module asks the acquisition for the end of a beam when the reach is asked for,
+    and not when it is loaded: so the acquisition may load this module, and either may
+    be loaded first."""
+    lines = [
+        "import sys",
+        "from vivarium_eye_vessels.octa import motion",
+        "from vivarium_eye_vessels.octa.presets import PRESETS",
+        "assert 'vivarium_eye_vessels.octa.acquire' not in sys.modules",
+        "motion.plan(PRESETS['triton_6mm'], 3, 0, 1.0, 1)",
+        "assert 'vivarium_eye_vessels.octa.acquire' not in sys.modules",
+        "print(motion.reach_px(PRESETS['triton_3mm'], 21.7))",
+        "assert 'vivarium_eye_vessels.octa.acquire' in sys.modules",
+        "print('\\n'.join(sorted(name for name in sys.modules if 'vivarium' in name)))",
+    ]
+    printed = subprocess.run(
+        [sys.executable, "-c", "\n".join(lines)],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.split()
+
+    assert int(printed[0]) == reach_px(T3, 21.7) == 16
+    loaded = printed[1:]
+    # neither Vivarium nor the growth engine: of its package the exchange format alone,
+    # which a scene checks a network against
+    assert "vivarium_eye_vessels.octa.motion" in loaded
+    assert all(name.startswith("vivarium_eye_vessels") for name in loaded)
+    of_the_engine = [name for name in loaded if ".retina." in name or ".components" in name]
+    assert of_the_engine == ["vivarium_eye_vessels.retina.interchange"]
+
+
+# ----------------------------------------------------------------------------
+# bright lines: the texture and the rise
+# ----------------------------------------------------------------------------
+def test_the_texture_is_a_log_normal_number_of_mean_1_at_every_a_scan() -> None:
+    grain = texture((300, 320), 5, 0)
+    assert grain.shape == (300, 320) and grain.dtype == np.float64 and grain.min() > 0
+    count = grain.size
+    assert abs(grain.mean() - 1) < 3 * TEXTURE_CV / math.sqrt(count)
+    assert grain.std() / grain.mean() == pytest.approx(TEXTURE_CV, rel=0.02)
+    # its logarithm is a normal number with the variance ln(1 + cv^2) and the mean that
+    # gives the texture the mean 1
+    logs = np.log(grain)
+    variance = math.log(1 + TEXTURE_CV**2)
+    assert logs.var() == pytest.approx(variance, rel=0.02)
+    assert abs(logs.mean() + variance / 2) < 3 * math.sqrt(variance / count)
+    centred = (logs - logs.mean()) / logs.std()
+    assert abs((centred**3).mean()) < 0.03 and abs((centred**4).mean() - 3) < 0.06
+    # independent from A-scan to A-scan, along a B-scan and across the B-scans
+    assert abs(np.corrcoef(grain[:, 1:].ravel(), grain[:, :-1].ravel())[0, 1]) < 0.012
+    assert abs(np.corrcoef(grain[1:].ravel(), grain[:-1].ravel())[0, 1]) < 0.012
+    # and from volume to volume
+    assert abs(np.corrcoef(grain.ravel(), texture((300, 320), 5, 1).ravel())[0, 1]) < 0.012
+
+
+def test_the_rise_of_planted_lines() -> None:
+    """The rise of a B-scan is the strength of its bright line and its raise together,
+    times the texture at each A-scan, cut to 0 to 1."""
+    bright, raised = np.zeros(6), np.zeros(6)
+    bright[1], bright[4] = 0.5, 0.9
+    raised[1], raised[2] = 0.1, 0.04
+    grain = np.ones((6, 5))
+    grain[1] = (1.0, 0.5, 1.5, 2.0, 0.0)
+    grain[4] = (1.0, 1.2, 0.2, 0.0, 3.0)
+    one = a_plan(bright=bright, rise=raised)
+
+    of_one = rise([one], [grain])
+    expected = np.zeros((6, 5))
+    expected[1] = (0.6, 0.3, 0.9, 1.0, 0.0)
+    expected[2] = 0.04
+    expected[4] = (0.9, 1.0, 0.18, 0.0, 1.0)
+    assert of_one == pytest.approx(expected, abs=1e-15) and of_one.shape == (6, 5)
+    assert of_one.max() == 1.0 and of_one.min() == 0.0
+
+    # The B-scans of a second volume are the columns of the picture, and a line of one of
+    # two volumes shows at half its strength.
+    other_bright = np.zeros(5)
+    other_bright[3] = 0.8
+    other = a_plan(5, bright=other_bright)
+    of_two = rise([one, other], [grain, np.ones((6, 5))])
+    crossed = 0.5 * expected
+    crossed[:, 3] += 0.4
+    assert of_two == pytest.approx(crossed, abs=1e-15)
+    assert of_two[0].tolist() == [0.0, 0.0, 0.0, 0.4, 0.0]
+    assert of_two[1, 3] == pytest.approx(0.5 + 0.4)
+    # a scan without a line and without a raise has no rise
+    assert not rise([a_plan(), a_plan(5)], [grain, grain]).any()
+    # and nothing falls below 0: a strength below nothing, which no preset draws, is none
+    below = rise([a_plan(bright=np.full(6, -0.5), rise=raised)], [grain])
+    assert below.min() == 0.0 and not below.any()
+
+
+def test_the_rise_of_a_drawn_scan() -> None:
+    device, seed = T6, 70
+    one = plan(device, seed, 0, 1.0, 0)
+    shape = (device.b_scans, device.a_scans)
+    grain = texture(shape, seed, 0)
+    raised = rise([one], [grain])
+
+    assert raised.shape == shape and raised.min() >= 0.0 and raised.max() <= 1.0
+    assert same(raised, np.clip((one.bright + one.rise)[:, None] * grain, 0.0, 1.0))
+    # a B-scan with a bright line stands out of the small raises of the others
+    lined = np.flatnonzero(one.bright)
+    assert len(lined) >= 2
+    rows = raised.mean(axis=1)
+    assert rows[lined].min() > 0.4 and np.delete(rows, lined).max() < 0.15
+    assert rows[lined] == pytest.approx(one.bright[lined] + one.rise[lined], rel=0.08)
+    # along a line the rise has the texture: it differs from A-scan to A-scan
+    assert raised[lined[0]].std() / raised[lined[0]].mean() == pytest.approx(0.35, rel=0.2)
+    # a B-scan that is neither lined nor raised is not raised anywhere
+    quiet = (one.bright == 0) & (one.rise == 0)
+    assert quiet.any() and not raised[quiet].any()
+
+
+@pytest.mark.parametrize(
+    "plans, textures, message",
+    [
+        ([], [], "one volume or two"),
+        ([a_plan()] * 3, [np.ones((6, 6))] * 3, "one volume or two"),
+        ([a_plan()], [], "got 1 plans and 0 textures"),
+        ([a_plan()], [np.ones((5, 6))], r"texture of volume 0 .* 6 B-scans .* got \(5, 6\)"),
+        ([a_plan(), a_plan()], [np.ones((6, 5))] * 2, "texture of volume 1 .* along axis 1"),
+        ([a_plan(), a_plan(5)], [np.ones((6, 5)), np.ones((6, 6))], "texture of volume 1"),
+        ([a_plan()], [np.ones(6)], "texture of volume 0"),
+        ([{"bright": np.zeros(6)}], [np.ones((6, 6))], "plan of a volume is a Plan"),
+    ],
+)
+def test_the_rise_refuses_plans_and_textures_that_do_not_belong_together(
+    plans: list[Any], textures: list[Any], message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        rise(plans, textures)
+
+
+# ----------------------------------------------------------------------------
+# what is refused
+# ----------------------------------------------------------------------------
+@pytest.mark.parametrize("seed", [-1, 1.5, 3.0, "7", None, True])
+def test_what_is_no_seed_is_refused(seed: Any) -> None:
+    for draw in (
+        lambda: plan(T3, seed, 0, 1.0, 0),
+        lambda: strips(A3, seed, 1.0),
+        lambda: strips_drawn(A3, seed, 1.0),
+        lambda: texture((4, 4), seed, 0),
+    ):
+        with pytest.raises(ValueError, match="A seed is a whole number from 0 up"):
+            draw()
+
+
+@pytest.mark.parametrize("volume", [2, -1, True, 0.0, "0", None])
+def test_a_volume_that_is_neither_the_first_nor_the_second_is_refused(volume: Any) -> None:
+    with pytest.raises(ValueError, match="A scan has the volumes 0 and 1; got"):
+        plan(A3, 1, volume, 1.0, 0)
+    with pytest.raises(ValueError, match="A scan has the volumes 0 and 1; got"):
+        texture((4, 4), 1, volume)
+    # a whole number of numpy is a volume
+    assert same_plan(plan(A3, 1, np.int64(1), 1.0, 0), plan(A3, 1, 1, 1.0, 0))
+
+
+@pytest.mark.parametrize(
+    "amount", [-0.1, math.nan, math.inf, -math.inf, "1", None, True, 10**400]
+)
+def test_a_motion_that_is_no_finite_number_of_0_or_more_is_refused(amount: Any) -> None:
+    for draw in (
+        lambda: plan(T3, 1, 0, amount, 0),
+        lambda: strips(A3, 1, amount),
+        lambda: strips_drawn(A3, 1, amount),
+    ):
+        with pytest.raises(ValueError, match="motion of a scan is a factor .* got motion = "):
+            draw()
+
+
+def test_the_motion_may_come_in_any_kind_of_number() -> None:
+    assert same_plan(plan(T6, 30, 0, 2, 0), plan(T6, 30, 0, 2.0, 0))
+    assert same_plan(plan(T6, 30, 0, np.float32(0.5), 1), plan(T6, 30, 0, 0.5, np.int8(1)))
+
+
+@pytest.mark.parametrize("blinks", [-1, 1.0, 0.5, "1", None, True])
+def test_blinks_that_are_no_whole_number_of_0_or_more_are_refused(blinks: Any) -> None:
+    with pytest.raises(ValueError, match="blinks of a scan are a whole number of 0 or more"):
+        plan(T3, 1, 0, 1.0, blinks)
+    # in the volume that has none as well
+    with pytest.raises(ValueError, match="got blinks = "):
+        plan(A3, 1, 1, 1.0, blinks)
+
+
+@pytest.mark.parametrize(
+    "field, value, takes",
+    [
+        ("event_rate", -0.1, "0 or more"),
+        ("strip_rate", (0.1, -0.2), "two rates of 0 or more"),
+        ("strip_rate", (-1.0, 0.2), "two rates of 0 or more"),
+        ("bright_share", -0.1, "a share from 0 to 1"),
+        ("bright_share", 1.1, "a share from 0 to 1"),
+        ("dark_share", -0.5, "a share from 0 to 1"),
+        ("dark_share", 2.0, "a share from 0 to 1"),
+        ("bright_strength", (0.9, 0.3), "the least first"),
+        ("bright_strength", (-0.1, 0.3), "of 0 or more"),
+        ("dark_gain", (0.9, 0.6), "the least first"),
+        ("offset_um", -30.0, "0 or more"),
+        ("hold_lines", (11, 2), "the least first"),
+        ("hold_lines", (-1, 2), "of 0 or more"),
+        ("raise_share", 1.5, "a share from 0 to 1"),
+        ("raise_share", -0.3, "a share from 0 to 1"),
+        ("raise_mean", -0.02, "0 or more"),
+        ("blink_lines", (12, 3), "the least first"),
+    ],
+)
+def test_a_number_of_a_preset_with_which_no_plan_can_be_drawn_is_refused(
+    field: str, value: Any, takes: str
+) -> None:
+    """The record of a preset takes any finite number. A plan with a rate below 0, a share
+    of more than all events or a range whose ends are in the wrong order would be drawn
+    without a word, as a plan of another preset."""
+    device = dataclasses.replace(A6, motion=dataclasses.replace(A6.motion, **{field: value}))
+    message = (
+        f"Field 'motion.{field}' of the preset 'angiovue_6mm_hd' is .*; "
+        f"a scan plan takes .*{takes}"
+    )
+    for draw in (
+        lambda: plan(device, 1, 0, 1.0, 0),
+        lambda: plan(device, 1, 1, 0.0, 0),
+        lambda: strips(device, 1, 1.0),
+        lambda: strips_drawn(device, 1, 0.0),
+    ):
+        with pytest.raises(ValueError, match=message):
+            draw()
+
+
+def test_ranges_of_one_number_and_shares_of_all_are_taken() -> None:
+    of = dataclasses.replace(
+        T3.motion,
+        bright_share=1.0,
+        dark_share=1.0,
+        raise_share=1.0,
+        bright_strength=(0.5, 0.5),
+        hold_lines=(4, 4),
+        blink_lines=(0, 0),
+        offset_um=0.0,
+    )
+    one = plan(dataclasses.replace(T3, motion=of), 30, 0, 3.0, 2)
+    assert len(one.events) >= 2
+    assert {(event["kind"], event["strength"], event["hold"]) for event in one.events} == {
+        ("bright", 0.5, 4)
+    }
+    assert not one.offset_um.any() and not one.blink.any() and len(one.blinks) == 2
+    assert np.count_nonzero(one.rise) >= len(one.rise) - 1
+
+
+def test_more_events_than_b_scans_are_refused_before_anything_is_drawn() -> None:
+    """The count of the events of a volume has no bound but that of its mean, the rate of
+    the preset times the motion of the scan, and whatever is drawn for a plan grows with
+    it. A scan cannot have an event on every B-scan: such a mean is refused by the names
+    of the two numbers, where it would otherwise take all the memory there is."""
+    tracemalloc.start()
+    try:
+        before, _ = tracemalloc.get_traced_memory()
+        tracemalloc.reset_peak()
+        began = time.process_time()
+        for amount in (1e4, 1e12, 1e300):
+            message = (
+                "preset 'triton_6mm' would have .* events on its 320 lines, on average "
+                r"\(motion.event_rate x motion\)"
+            )
+            with pytest.raises(ValueError, match=message):
+                plan(T6, 1, 0, amount, 0)
+            with pytest.raises(
+                ValueError, match=r"strips on its 304 lines.*motion.strip_rate"
+            ):
+                strips(A3, 1, amount)
+            with pytest.raises(ValueError, match="strips on its 304 lines"):
+                strips_drawn(A3, 1, amount)
+        for blinks in (321, 10**6, 10**30):
+            with pytest.raises(ValueError, match="one for every B-scan at the most .320 for"):
+                plan(T6, 1, 0, 1.0, blinks)
+        busy = dataclasses.replace(T6, motion=dataclasses.replace(T6.motion, event_rate=1e9))
+        with pytest.raises(ValueError, match="events on its 320 lines"):
+            plan(busy, 1, 0, 1.0, 0)
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert peak - before < 2**20 and time.process_time() - began < 5.0
+
+    # as many as B-scans, on average, are taken: a plan of some hundred events
+    most = T6.b_scans / T6.motion.event_rate
+    assert 250 < len(plan(T6, 1, 0, most, 320).events) < 400
+    with pytest.raises(ValueError, match="events on its 320 lines"):
+        plan(T6, 1, 0, most * 1.001, 0)
+    # a preset without events takes any motion
+    still = dataclasses.replace(T6, motion=dataclasses.replace(T6.motion, event_rate=0.0))
+    assert plan(still, 1, 0, 1e300, 0).events == ()
+
+
+def test_a_pattern_too_small_for_an_event_is_refused_where_one_could_be_drawn() -> None:
+    """An event begins two B-scans from either end of a volume and a blink has four
+    B-scans after its first: a volume of fewer than five B-scans has no B-scan for
+    either. Without motion and without a blink nothing is drawn, and such a pattern has
+    its plan."""
+    tiny = dataclasses.replace(A3, a_scans=4, b_scans=4)
+    still = plan(tiny, 1, 0, 0.0, 0)
+    assert len(still.bright) == 4 and not still.offset_um.any()
+    assert not strips(tiny, 1, 0.0)[0].any()
+    with pytest.raises(ValueError, match="has 4 lines .a_scans, b_scans.: .* need 5 or more"):
+        plan(tiny, 1, 0, 1.0, 0)
+    with pytest.raises(ValueError, match="has 4 lines"):
+        plan(tiny, 1, 0, 0.0, 1)
+    with pytest.raises(ValueError, match="has 4 lines"):
+        strips(tiny, 1, 1.0)
+    # five B-scans have one on which an event can begin
+    small = dataclasses.replace(T6, a_scans=5, b_scans=5)
+    events = [event for seed in range(30) for event in plan(small, seed, 0, 1.0, 1).events]
+    assert len(events) > 20 and {event["line"] for event in events} == {2}
+    assert {plan(small, seed, 0, 0.0, 1).blinks[0]["line"] for seed in range(5)} == {0}
+
+
+# ----------------------------------------------------------------------------
+# the module
+# ----------------------------------------------------------------------------
+def test_no_other_generator_is_read_or_advanced() -> None:
+    numpy_before = np.random.get_state()
+    python_before = random.getstate()
+
+    for seed in range(20):
+        one = plan(T6, seed, 0, 2.0, 1)
+        strips(A3, seed, 2.0)
+        rise([one], [texture((320, 320), seed, 0)])
+
+    numpy_after = np.random.get_state()
+    assert numpy_after[0] == numpy_before[0]
+    assert np.array_equal(numpy_after[1], numpy_before[1])
+    assert numpy_after[2:] == numpy_before[2:]
+    assert random.getstate() == python_before
+
+
+def test_a_preset_is_left_as_it_was() -> None:
+    before = {name: dataclasses.asdict(device) for name, device in PRESETS.items()}
+    for device in PRESETS.values():
+        plan(device, 3, 0, 2.0, 1)
+        strips(device, 3, 2.0)
+        reach_px(device, 15.0)
+    assert {name: dataclasses.asdict(device) for name, device in PRESETS.items()} == before
+
+
+def test_the_module_loads_the_acquisition_where_it_asks_it_and_not_at_its_head() -> None:
+    """What the module imports at its head is the raster, the presets, the randomiser
+    and the scene. The acquisition, which may load this module at its own head, is
+    imported inside a function: where it is asked for the end of a beam."""
+    tree = ast.parse(Path(motion.__file__).read_text(encoding="utf-8"))
+    package = "vivarium_eye_vessels.octa"
+    at_the_head = set()
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            at_the_head |= {alias.name for alias in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            at_the_head |= {f"{node.module}.{alias.name}" for alias in node.names}
+    of_the_instrument = {
+        name.removeprefix(f"{package}.").split(".")[0]
+        for name in at_the_head
+        if name.startswith(package)
+    }
+    assert of_the_instrument == {"raster", "presets", "randomise", "scene"}
+    assert not any("vivarium" in name and package not in name for name in at_the_head)
+    inside = {
+        alias.name
+        for function in ast.walk(tree)
+        if isinstance(function, ast.FunctionDef)
+        for node in ast.walk(function)
+        if isinstance(node, (ast.Import, ast.ImportFrom))
+        for alias in node.names
+    }
+    assert inside == {"acquire"}

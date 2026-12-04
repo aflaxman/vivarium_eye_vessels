@@ -62,6 +62,22 @@ that retina. The package has no Vivarium dependency.
   and ``generator(seed, stream, *key)`` gives the generator of one; a seed is a whole
   number from 0 up (``checked_seed``). One stream, ``plateau``, belongs to no scan: the
   unit V of a preset whose speckle is correlated along depth is computed on it.
+- :mod:`~vivarium_eye_vessels.octa.motion` draws what the movement of the eye leaves in
+  the scan of a seed, as arrays and without a picture. ``plan(preset, seed, volume,
+  motion, blinks)`` gives the ``Plan`` of one volume: for every B-scan its displacement
+  in um, the strength of its bright line, the gain of its dark line, its small raise
+  and whether a blink took it, with the events and the blinks as they were drawn.
+  ``strips(preset, seed, motion)`` gives the displacement of every row and of every
+  column of the merged picture of a device with two volumes, and ``strips_drawn`` lists
+  the strips. ``shifts(grid, volume, offset_um, strips, reach)`` gives the shift of
+  every A-scan of a volume in whole fine pixels, with the A-scans whose shift the reach
+  cut; ``reach_px(preset, beam_fwhm_um)`` is how far the beam of a scan lets an A-scan
+  be displaced; and ``texture`` and ``rise`` say how far the bright lines raise every
+  A-scan towards free flow. A displacement is (dx, dy) in um in the frame of the eye,
+  and an A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to
+  the right of its own place and sy fine rows above it. A seed is the same scan at
+  every ``motion``: the events of less motion are the first events of more. The
+  acquisition does not take a plan yet.
 - :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
   seed, acquisition, slabs)`` lays the beam of the scan over every depth cell
   (``cell_under_beam``), reads the cells at the A-scans (``cells_at_a_scans``, which a

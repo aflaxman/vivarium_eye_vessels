@@ -2,13 +2,14 @@
 
 A hash is whole-number arithmetic, so its numbers are the same on every machine. The
 numbers that are written out in full below hold that: the keys of seeds of several
-lengths, hashes of fixed keys under them, and the first numbers of the published
-generator whose finaliser the hash is. What is made from hashes with a square root, a
-cosine or a normal quantile can differ in its last digit from one numerical library to
-another: where such a number is written out it is compared to nine decimals, and it is
-compared exactly where two calls on one machine have to agree, the lattice of a box
-with the lattice of a larger box, and the noise of a place with the noise of the same
-place elsewhere in an array.
+lengths, hashes of fixed keys under them, the first numbers of the published generator
+whose finaliser the hash is, and hashes with which the pattern of the capillary beds was
+built and measured, under the key of an eye and under names that a hash made. What is
+made from hashes with a square root, a cosine or a normal quantile can differ in its
+last digit from one numerical library to another: where such a number is written out it
+is compared to nine decimals, and it is compared exactly where two calls on one machine
+have to agree, the lattice of a box with the lattice of a larger box, and the noise of a
+place with the noise of the same place elsewhere in an array.
 """
 
 import ast
@@ -27,8 +28,54 @@ SEED = 11
 ALL_64_BITS = 2**64 - 1
 GOLDEN = 0x9E3779B97F4A7C15
 
-# The uses of the hashes in their order: the number of a stream is its place in this list.
-STREAM_NAMES = """
+# The uses of the hashes, each with its number: the five of the layer model, then those
+# of the pattern of the capillary beds under the numbers with which it was built and
+# measured.
+THE_STREAMS = dict(
+    traits=0,
+    ring_noise=1,
+    depth_noise_1=8,
+    depth_noise_2=14,
+    depth_noise_3=20,
+    bed=777,
+    seeds_1=51001,
+    seeds_2=51002,
+    seeds_3=51003,
+    place=51010,
+    wobble=51011,
+    branch=51012,
+    rank=51013,
+    lumen=51014,
+    bridge=51016,
+    axis=51020,
+    swirl=51021,
+    ripple=51022,
+    patch=51023,
+    collecting=51024,
+    edge=51025,
+    second_wave=51026,
+    rim=51027,
+    sleeve=51030,
+    ring=51031,
+    levels=51032,
+    pathway_kind=52001,
+    collecting_begin=52002,
+    crossing=52003,
+    course=52004,
+    warp_x=52005,
+    warp_y=52006,
+    strand=52007,
+    pathway=52008,
+    nfl_points=52010,
+    nfl_capillary=52011,
+    nfl_wave=52012,
+)
+# The table as the module has it, read before any test lists a use of its own.
+THE_TABLE_OF_THE_MODULE = dict(tissue.STREAMS)
+# The uses of an earlier design of the beds, when a stream had the number of its place in
+# this list. The layer model reads five of them, which keep their numbers; of the other
+# 42 the table holds none under the number it had.
+EARLIER_NAMES = """
     traits ring_noise ring_cells
     cells_1 cell_keep_1 cell_priority_1 cell_thin_1 patch_1 depth_noise_1
     cells_2 cell_keep_2 cell_priority_2 cell_thin_2 patch_2 depth_noise_2
@@ -40,6 +87,22 @@ STREAM_NAMES = """
     rpc_length rpc_join places place_move place_pair venous_kind collecting_foot
     collecting_priority crossing swing_side warp_x warp_y lumen edge strand pathway
 """.split()
+READ_BY_THE_LAYER_MODEL = (
+    "traits",
+    "ring_noise",
+    "depth_noise_1",
+    "depth_noise_2",
+    "depth_noise_3",
+)
+NAMED_AGAIN = ("crossing", "warp_x", "warp_y", "lumen", "edge", "strand", "pathway")
+# The numbers under which the tests of this file hash, lay lattices and make noises: they
+# were streams of that earlier table, and every number that is written out in full below
+# was made under one of them. A test lists them for its own time, as a new use is
+# listed, so that each of those numbers stays the number it was.
+THE_USES_OF_THE_TESTS = {
+    f"a use of the tests of tissue, {number}": number
+    for number in (3, 4, 5, 6, 7, 33, 39, 41, 42, 43, 46)
+}
 
 # Seeds of one digit, of more than 63 and more than 64 bits, of 31 digits and of the 4,300
 # digits that a model specification can hold.
@@ -87,6 +150,74 @@ THE_UNIFORM_NUMBERS_OF_FIVE_CELLS = (
     0.4203763734704673,
     0.5586605912620664,
     0.5017428280627868,
+)
+# Hashes with which the pattern of the capillary beds was built and measured, as the
+# generator of that pattern gave them for the eye of seed 6001 under the stream numbers
+# that the table has: the keys of its three beds; under the key of the superficial bed
+# the names of three tips, by the cell of their seed and the number of their arm; under
+# those names the gain, the rank, three knots of the own turn and the name of a branch
+# of each tip; and under the key of the eye one number for each of two places, which are
+# named by their 1 um cells.
+EYE_OF_THE_PATTERN = 6001
+THE_KEY_OF_THAT_EYE = 15136095514296927893
+THE_KEYS_OF_ITS_BEDS = (12986839645281635107, 15719665922390530868, 1410385001961507597)
+TIPS = dict(i=(-3, 0, 41), j=(7, -12, 0), arm=(0, 1, 2))
+THE_NAMES_OF_THREE_TIPS = (15727595818011285066, 12728385519943476296, 5079668609039442818)
+THE_GAINS_OF_THE_TIPS = (0.8976590315058668, 0.5491720873220499, 0.035895558218178136)
+THE_RANKS_OF_THE_TIPS = (12309906986339727193, 2737456780889710186, 4750257879752120274)
+THE_TURNS_OF_THE_TIPS = (-0.38142137041303625, -0.17628270369686233, 1.0076202526639597)
+BRANCHES = (0, 1, 0)
+THE_NAMES_OF_THEIR_BRANCHES = (
+    14744859137680866264,
+    13669246574325372859,
+    14534221849033770746,
+)
+# the uniform numbers of the three tips (columns) at the knots 4 and 5 (rows)
+THE_NUMBERS_OF_TWO_KNOTS = (
+    (0.8753902770762044, 0.9304618399522416, 0.4204108203949002),
+    (0.3860427675203535, 0.2139523232394841, 0.09046024707753653),
+)
+TWO_PLACES = dict(x=(0.31337, -1.20004), y=(-0.0004, 2.5))
+THE_CELLS_OF_THE_PLACES = ((313, -1201), (-1, 2500))
+THE_NUMBERS_OF_THE_PLACES = (0.4235481871508534, 0.7496712327117676)
+# The names of ten pieces of the superficial bed of that eye, by the cells (100, -5) to
+# (109, 4); each mixed once more; and the normal number of each mixed name, which is
+# the number of the strand that the piece would name.
+THE_NAMES_OF_TEN_PIECES = (
+    12946554214877266363,
+    12196971609951039165,
+    15146037106456381833,
+    11029559724491698304,
+    9842495422664618240,
+    7249373645486193352,
+    4205187033328706288,
+    13434038570642254413,
+    17188824380827136036,
+    15991229663837742861,
+)
+THE_TEN_NAMES_MIXED_AGAIN = (
+    3468308341249192135,
+    10377965286046473862,
+    16181624486119574817,
+    5559766512616121944,
+    8122003081216029960,
+    3861771694374706778,
+    16582121228137510578,
+    13051889585009913675,
+    9810526728212912350,
+    11711701918990941900,
+)
+THE_NORMAL_NUMBERS_OF_THE_MIXED_NAMES = (
+    -0.8852260152575202,
+    0.15754068134167212,
+    1.1611405224079236,
+    -0.5203909835105884,
+    -0.1502221657878351,
+    -0.8086888799213434,
+    1.2754138077225554,
+    0.5462249820099664,
+    0.07987011228903113,
+    0.34483990181827767,
 )
 # The first numbers of the splitmix64 generator from the states 0 and 1234567, as they
 # are published (those from 1234567 with the task "Pseudo-random numbers/Splitmix64" of
@@ -179,6 +310,13 @@ def key() -> np.uint64:
     return tissue.seed_key(SEED)
 
 
+@pytest.fixture(autouse=True)
+def the_uses_of_the_tests(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The stream table with the uses of these tests beside its own, for one test."""
+    for name, number in THE_USES_OF_THE_TESTS.items():
+        monkeypatch.setitem(tissue.STREAMS, name, number)
+
+
 def mixed(z: int) -> int:
     """The finaliser of splitmix64 in whole-number arithmetic."""
     z = (z + GOLDEN) & ALL_64_BITS
@@ -222,10 +360,12 @@ def assert_is_the_part_in_the_box(
 
 
 def everything(key: np.uint64) -> list[np.ndarray]:
-    """One result of every public function that takes a key, and the noise."""
+    """One result of every public function that takes a key or names, the noise, and
+    the cells of places."""
     cells = np.arange(-40, 40)
     field = tissue.waves(key, 41, (0.06, 0.25))
     places = np.column_stack([cells * 0.11, cells * -0.07])
+    names = tissue.hash_u64(key, 5, cells)
     return [
         np.asarray(tissue.hash_u64(key, 5)),
         tissue.hash_u64(key, 5, cells, np.int64(2)),
@@ -236,6 +376,12 @@ def everything(key: np.uint64) -> list[np.ndarray]:
         *tissue.square_lattice(key, 33, 0.05, 0.4, (-0.6, 0.3, 0.1, 0.9), 0.2),
         *field,
         tissue.noise(places, field),
+        tissue.hash_u64(names, 5, cells, np.int64(3)),
+        tissue.hash01(names[:, None], 6, cells[None, :7]),
+        tissue.hash_normal(names, 7),
+        tissue.rehash(names),
+        tissue.normal_of(names),
+        *tissue.cell_names(places[:, 0], places[:, 1]),
     ]
 
 
@@ -412,20 +558,28 @@ def test_a_hash_takes_whole_numbers_and_nothing_else(key: np.uint64) -> None:
 def test_a_stream_that_is_not_listed_is_refused_unless_it_is_asked_for(
     key: np.uint64,
 ) -> None:
-    """Two uses that each took a number of their own beyond the list would share every
-    random number without a word, so a use has to be listed first."""
-    last = max(tissue.STREAMS.values())
-    assert last == 46
+    """Two uses that each took a number of their own outside the table would share
+    every random number without a word, so a use has to be listed first. The numbers of
+    the table are not consecutive: one between two of them is no stream either."""
     cells = np.arange(5)
-    listed = tissue.hash_u64(key, last, cells)
-    assert [int(h) for h in listed] == [
-        hash_of_whole_numbers(int(key), last, cell) for cell in range(5)
-    ]
-    refusal = "number of tissue.STREAMS, 0 to 46, one for every use; got {}"
-    for stream in (last + 1, 99, 2**32, 2**64, 10**30):
+    names = tissue.hash_u64(key, THE_STREAMS["bed"], cells)
+    for stream in THE_STREAMS.values():
+        listed = tissue.hash_u64(key, stream, cells)
+        assert [int(h) for h in listed] == [
+            hash_of_whole_numbers(int(key), stream, cell) for cell in range(5)
+        ]
+        # a listed stream is the same number whether or not any stream is asked for
+        again = tissue.hash_u64(key, stream, cells, any_stream=True)
+        np.testing.assert_array_equal(again, listed)
+    refusal = "number of tissue.STREAMS, one for every use; got {}. A new use takes"
+    not_listed = (2, 9, 47, 99, 776, 51000, 51015, 51033, 52009, 2**32, 2**64, 10**30)
+    for stream in not_listed:
+        assert stream not in tissue.STREAMS.values()
         for hashed in (tissue.hash_u64, tissue.hash01, tissue.hash_normal):
             with pytest.raises(ValueError, match=refusal.format(stream)):
                 hashed(key, stream, cells)
+            with pytest.raises(ValueError, match=refusal.format(stream)):
+                hashed(names, stream, np.int64(1))
         with pytest.raises(ValueError, match=refusal.format(stream)):
             tissue.lattice(key, stream, 0.05, (0.0, 1.0, 0.0, 1.0), 0.3)
         with pytest.raises(ValueError, match=refusal.format(stream)):
@@ -433,7 +587,7 @@ def test_a_stream_that_is_not_listed_is_refused_unless_it_is_asked_for(
         with pytest.raises(ValueError, match=refusal.format(stream)):
             tissue.waves(key, stream, (0.1, 0.4))
     # asked for, any whole number of 64 bits is a stream, with the hash of the definition
-    for stream in (last + 1, 99, 2**64 - 1):
+    for stream in (2, 47, 99, 51015, 2**64 - 1):
         asked = tissue.hash_u64(key, stream, cells, any_stream=True)
         assert [int(h) for h in asked] == [
             hash_of_whole_numbers(int(key), stream, cell) for cell in range(5)
@@ -449,8 +603,30 @@ def test_a_stream_that_is_not_listed_is_refused_unless_it_is_asked_for(
         tissue.hash_u64(key, 2**64, cells, any_stream=True)
     with pytest.raises(ValueError, match="stream of a hash.*-1"):
         tissue.hash_u64(key, -1, cells, any_stream=True)
-    # and a listed stream is the same number either way
-    np.testing.assert_array_equal(tissue.hash_u64(key, last, cells, any_stream=True), listed)
+
+
+def test_a_new_use_is_a_stream_once_the_table_lists_it(
+    key: np.uint64, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The table is read when a hash is asked for, so a use that is added to it is a
+    stream from then on: the tests of this file hash under numbers of their own in
+    that way."""
+    cells = np.arange(5)
+    for name, number in THE_USES_OF_THE_TESTS.items():
+        assert tissue.STREAMS[name] == number
+        assert number not in THE_TABLE_OF_THE_MODULE.values()
+    new_use = 60001
+    with pytest.raises(ValueError, match="one for every use; got 60001"):
+        tissue.waves(key, new_use, (0.1, 0.4))
+    monkeypatch.setitem(tissue.STREAMS, "a new use", new_use)
+    vectors, phases = tissue.waves(key, new_use, (0.1, 0.4))
+    assert vectors.shape == (24, 2) and phases.shape == (24,)
+    assert [int(h) for h in tissue.hash_u64(key, new_use, cells)] == [
+        hash_of_whole_numbers(int(key), new_use, cell) for cell in range(5)
+    ]
+    monkeypatch.delitem(tissue.STREAMS, "a new use")
+    with pytest.raises(ValueError, match="one for every use; got 60001"):
+        tissue.hash_u64(key, new_use, cells)
 
 
 def test_hashes_do_not_depend_on_how_numpy_reports_errors(key: np.uint64) -> None:
@@ -461,7 +637,7 @@ def test_hashes_do_not_depend_on_how_numpy_reports_errors(key: np.uint64) -> Non
         ordinary = everything(key)
         with np.errstate(all="raise"):
             strict = everything(tissue.seed_key(SEED))
-    assert len(strict) == len(ordinary) == 14
+    assert len(strict) == len(ordinary) == 21
     for raised, warned in zip(strict, ordinary):
         assert raised.dtype == warned.dtype
         assert raised.tobytes() == warned.tobytes()
@@ -530,6 +706,341 @@ def test_a_trait_is_a_normal_number_cut_off_at_two_standard_deviations(
     # the standard deviation of a normal number that is cut off at two
     assert first.std() == pytest.approx(0.959, abs=0.04)
     assert abs(np.corrcoef(first, second)[0, 1]) < 0.08
+
+
+######################################
+# Names that a hash made, and places #
+######################################
+
+
+def test_the_hashes_of_the_pattern_are_the_numbers_it_was_measured_with() -> None:
+    """Under the key of an eye, under the key of a bed and under an array of names: for
+    the stream numbers of the table the hashes are those with which the pattern of the
+    beds was built and measured. Twenty of them are held here."""
+    stream = tissue.STREAMS
+    eye = tissue.seed_key(EYE_OF_THE_PATTERN)
+    assert isinstance(eye, np.uint64) and int(eye) == THE_KEY_OF_THAT_EYE
+
+    beds = tissue.hash_u64(eye, stream["bed"], np.array([1, 2, 3]))
+    assert beds.dtype == np.uint64
+    assert tuple(int(bed) for bed in beds) == THE_KEYS_OF_ITS_BEDS
+    superficial = tissue.hash_u64(eye, stream["bed"], 1)
+    assert isinstance(superficial, np.uint64) and int(superficial) == THE_KEYS_OF_ITS_BEDS[0]
+
+    # the key of a bed is one number that a hash made; the names of its tips are an array
+    i, j, arm = (np.array(TIPS[name]) for name in ("i", "j", "arm"))
+    tips = tissue.hash_u64(superficial, stream["seeds_1"], i, j, 10 + arm)
+    assert tips.dtype == np.uint64 and tips.shape == (3,)
+    assert tuple(int(tip) for tip in tips) == THE_NAMES_OF_THREE_TIPS
+
+    # and the name of a tip is the key of the numbers that belong to the tip
+    gains = tissue.hash01(tips, stream["wobble"], 7)
+    assert gains.dtype == np.float64 and gains.shape == (3,)
+    assert tuple(gains.tolist()) == THE_GAINS_OF_THE_TIPS
+    ranks = tissue.hash_u64(tips, stream["rank"], 1)
+    assert tuple(int(rank) for rank in ranks) == THE_RANKS_OF_THE_TIPS
+    turns = tissue.hash_normal(tips, stream["wobble"], np.array([0, 1, 2]))
+    np.testing.assert_allclose(turns, THE_TURNS_OF_THE_TIPS, rtol=0, atol=LAST_DIGITS)
+    branches = tissue.hash_u64(tips, stream["branch"], np.array(BRANCHES), 3)
+    assert tuple(int(branch) for branch in branches) == THE_NAMES_OF_THEIR_BRANCHES
+
+    # a place is named by its 1 um cell
+    cell_i, cell_j = tissue.cell_names(np.array(TWO_PLACES["x"]), np.array(TWO_PLACES["y"]))
+    assert (tuple(cell_i.tolist()), tuple(cell_j.tolist())) == THE_CELLS_OF_THE_PLACES
+    numbers = tissue.hash01(eye, stream["place"], cell_i, cell_j, 19)
+    assert tuple(numbers.tolist()) == THE_NUMBERS_OF_THE_PLACES
+
+
+def test_an_array_of_names_as_the_key_is_broadcast_with_the_keys() -> None:
+    bed, seeds, branch, wobble = (
+        tissue.STREAMS[name] for name in ("bed", "seeds_2", "branch", "wobble")
+    )
+    eye = tissue.seed_key(EYE_OF_THE_PATTERN)
+    tips = np.array(THE_NAMES_OF_THREE_TIPS, dtype=np.uint64)
+    knots = np.array([[4], [5]])
+    table = tissue.hash01(tips[None, :], wobble, knots)
+    assert table.shape == (2, 3)
+    assert tuple(tuple(row) for row in table.tolist()) == THE_NUMBERS_OF_TWO_KNOTS
+    # names of one axis against keys of another, without a new axis written out
+    np.testing.assert_array_equal(tissue.hash01(tips, wobble, knots), table)
+
+    # every entry is the hash under the name of that entry alone, by the definition
+    cells = np.arange(-60, 60)
+    names = tissue.hash_u64(tissue.hash_u64(eye, bed, 2), seeds, cells, cells[::-1], 10)
+    assert names.dtype == np.uint64 and len(set(names.tolist())) == len(cells)
+    hashes = tissue.hash_u64(names, branch, cells % 5, np.int64(3))
+    assert hashes.shape == names.shape and hashes.dtype == np.uint64
+    assert [int(h) for h in hashes] == [
+        hash_of_whole_numbers(int(name), branch, int(cell) % 5, 3)
+        for name, cell in zip(names, cells)
+    ]
+    assert [int(h) for h in hashes] == [
+        int(tissue.hash_u64(name, branch, int(cell) % 5, 3))
+        for name, cell in zip(names, cells)
+    ]
+    # the names alone are a key, and so is an array that holds one name or none
+    alone = tissue.hash_u64(names, wobble)
+    assert alone.shape == names.shape
+    assert int(alone[17]) == hash_of_whole_numbers(int(names[17]), wobble)
+    assert tissue.hash_u64(names[:1], wobble, 7).shape == (1,)
+    assert tissue.hash_u64(names[:0], wobble, 7).shape == (0,)
+    assert tissue.hash01(names[:0], wobble, cells[:0]).dtype == np.float64
+    in_a_table = tissue.hash_u64(names.reshape(4, 30), wobble, np.int64(7))
+    np.testing.assert_array_equal(in_a_table.ravel(), tissue.hash_u64(names, wobble, 7))
+    one_name = tissue.hash_u64(np.array(names[3]), wobble, 7)
+    assert int(one_name) == int(tissue.hash_u64(names[3], wobble, 7))
+    # uniform and normal numbers of names are made of the same hashes
+    uniform = tissue.hash01(names, wobble, 7)
+    np.testing.assert_array_equal(
+        uniform, (tissue.hash_u64(names, wobble, 7) >> np.uint64(11)).astype(float) / 2.0**53
+    )
+    np.testing.assert_array_equal(tissue.hash_normal(names, wobble, 7), ndtri(uniform))
+    # however the names lie in memory, and the names are left as they were
+    before = names.copy()
+    backwards = tissue.hash_u64(names[::-1], wobble, 7)
+    np.testing.assert_array_equal(backwards[::-1], tissue.hash_u64(names, wobble, 7))
+    frozen = names.copy()
+    frozen.setflags(write=False)
+    np.testing.assert_array_equal(
+        tissue.hash_u64(frozen, wobble, 7), tissue.hash_u64(names, wobble, 7)
+    )
+    np.testing.assert_array_equal(names, before)
+    # names and keys that cannot be broadcast together are refused by numpy
+    with pytest.raises(ValueError, match="broadcast"):
+        tissue.hash_u64(names, wobble, cells[:7])
+
+
+def test_a_key_is_the_key_of_an_eye_or_names_of_the_type_uint64(key: np.uint64) -> None:
+    """An array of another type is no array of names: whole numbers of another type are
+    keys of a hash, not what a hash made, and a floating-point number is neither."""
+    names = tissue.hash_u64(key, 5, np.arange(4))
+    no_names = (
+        names.astype(np.int64),
+        names.astype(np.uint32),
+        names.astype(float),
+        names.astype(object),
+        names.tolist(),
+        tuple(names),
+        np.arange(4),
+        np.array([True, False]),
+        np.array(["7"]),
+        float(key),
+        0.5,
+        np.float64(3.0),
+        np.float32(3.0),
+        int(key),
+        np.int64(SEED),
+        np.uint32(SEED),
+        True,
+        "7",
+        None,
+    )
+    for wrong in no_names:
+        for hashed in (tissue.hash_u64, tissue.hash01, tissue.hash_normal):
+            with pytest.raises(TypeError, match="seed_key.*array of the type uint64"):
+                hashed(wrong, 5, np.int64(1))
+        for of_names in (tissue.rehash, tissue.normal_of):
+            with pytest.raises(TypeError, match="names that a hash made.*uint64"):
+                of_names(wrong)
+    with pytest.raises(TypeError, match="got an array of the type int64"):
+        tissue.hash_u64(names.astype(np.int64), 5)
+    with pytest.raises(TypeError, match="got 0.5"):
+        tissue.rehash(0.5)
+
+    # a trait, a lattice and a noise belong to one key, as they did: an array of names
+    # would be broadcast with their cells and waves
+    box = (0.0, 0.2, 0.0, 0.2)
+    for several in (names, names[:1], names.tolist(), int(key), float(key)):
+        with pytest.raises(TypeError, match="one unsigned 64-bit number.*seed_key"):
+            tissue.trait(several, 0)
+        with pytest.raises(TypeError, match="one unsigned 64-bit number.*seed_key"):
+            tissue.lattice(several, 3, 0.023, box, 0.45)
+        with pytest.raises(TypeError, match="one unsigned 64-bit number.*seed_key"):
+            tissue.square_lattice(several, 33, 0.05, 0.4, box, 0.2)
+        with pytest.raises(TypeError, match="one unsigned 64-bit number.*seed_key"):
+            tissue.waves(several, 41, (0.06, 0.25))
+    # one name that a hash made is such a key: the key of a bed has its own lattice
+    bed = tissue.hash_u64(key, tissue.STREAMS["bed"], 1)
+    points, _, _ = tissue.lattice(bed, 3, 0.023, box, 0.45)
+    of_the_eye, _, _ = tissue.lattice(key, 3, 0.023, box, 0.45)
+    assert len(points) > 50 and points.tobytes() != of_the_eye.tobytes()
+    assert type(tissue.trait(bed, 0)) is float
+    assert tissue.waves(bed, 41, (0.06, 0.25))[0].shape == (24, 2)
+
+
+def test_rehash_is_the_finaliser_of_splitmix64() -> None:
+    """Once, on names: the published numbers of the generator come out of its states,
+    and of ten names of the pattern the numbers with which it was measured."""
+    assert int(tissue.rehash(np.uint64(0))) == SPLITMIX64_FROM_0[0] == mixed(0)
+    for start, published in ((0, SPLITMIX64_FROM_0), (1234567, SPLITMIX64_FROM_1234567)):
+        states = [(start + count * GOLDEN) & ALL_64_BITS for count in range(len(published))]
+        mixed_again = tissue.rehash(np.array(states, dtype=np.uint64))
+        assert mixed_again.dtype == np.uint64
+        assert tuple(int(number) for number in mixed_again) == published
+        for state, number in zip(states, published):
+            alone = tissue.rehash(np.uint64(state))
+            assert isinstance(alone, np.uint64) and int(alone) == number
+
+    numbers = np.random.default_rng(6)
+    names = numbers.integers(0, ALL_64_BITS, 500, dtype=np.uint64, endpoint=True)
+    names[:3] = (0, ALL_64_BITS, 2**63)
+    before = names.copy()
+    again = tissue.rehash(names)
+    assert again.shape == names.shape and again.dtype == np.uint64
+    assert [int(name) for name in again] == [mixed(int(name)) for name in names]
+    np.testing.assert_array_equal(names, before)
+    assert len(set(again.tolist())) == len(names), "the finaliser is one to one"
+    np.testing.assert_array_equal(tissue.rehash(names.reshape(5, 100)), again.reshape(5, 100))
+    assert tissue.rehash(names[:0]).shape == (0,)
+    # a hash is the finaliser folded over stream and keys: with no key, mixed once
+    key = tissue.seed_key(SEED)
+    assert tissue.hash_u64(key, 7) == tissue.rehash(key ^ tissue.rehash(np.uint64(7)))
+
+    pieces = np.array(THE_NAMES_OF_TEN_PIECES, dtype=np.uint64)
+    assert tuple(int(name) for name in tissue.rehash(pieces)) == THE_TEN_NAMES_MIXED_AGAIN
+
+
+def test_the_normal_number_of_a_name_is_the_one_that_a_hash_gets(key: np.uint64) -> None:
+    """The same conversion as in hash_normal: the normal quantile of the upper 53 bits,
+    held within 2^-53 of 0 and of 1. The number of a strand is that of its name mixed
+    once more, and for ten names of the pattern it is the number that was measured."""
+    cells = np.arange(-5000, 5000)
+    names = tissue.hash_u64(key, 43, cells)
+    normal = tissue.normal_of(names)
+    assert normal.shape == names.shape and normal.dtype == np.float64
+    np.testing.assert_array_equal(normal, tissue.hash_normal(key, 43, cells))
+    np.testing.assert_array_equal(
+        normal, ndtri((names >> np.uint64(11)).astype(float) / 2.0**53)
+    )
+    assert isinstance(tissue.normal_of(names[0]), np.float64)
+    assert float(tissue.normal_of(names[0])) == float(normal[0])
+    np.testing.assert_array_equal(
+        tissue.normal_of(names.reshape(100, 100)), normal.reshape(100, 100)
+    )
+    assert tissue.normal_of(names[:0]).shape == (0,)
+
+    # the two ends: a name whose upper 53 bits are all 0 or all 1 has a finite number
+    ends = tissue.normal_of(np.array([0, 2**11 - 1, ALL_64_BITS], dtype=np.uint64))
+    assert np.isfinite(ends).all()
+    assert ends[0] == ends[1] == ndtri(2.0**-53) and ends[0] < -8.2
+    assert ends[2] == ndtri(1.0 - 2.0**-53) and 8.2 < ends[2] < 8.3
+
+    pieces = np.array(THE_NAMES_OF_TEN_PIECES, dtype=np.uint64)
+    eye = tissue.seed_key(EYE_OF_THE_PATTERN)
+    superficial = tissue.hash_u64(eye, tissue.STREAMS["bed"], 1)
+    named = tissue.hash_u64(
+        superficial, tissue.STREAMS["lumen"], np.arange(100, 110), np.arange(-5, 5)
+    )
+    np.testing.assert_array_equal(named, pieces)
+    np.testing.assert_allclose(
+        tissue.normal_of(tissue.rehash(pieces)),
+        THE_NORMAL_NUMBERS_OF_THE_MIXED_NAMES,
+        rtol=0,
+        atol=LAST_DIGITS,
+    )
+
+
+def test_a_place_is_named_by_the_cell_that_holds_it() -> None:
+    """The index of a cell is the floor of the coordinate over the pitch: a place just
+    below zero lies in the cell -1, not in the cell 0 with its neighbour above."""
+    i, j = tissue.cell_names(np.array([-0.0004, 0.0004, 0.0]), np.array([0.0015, -2.0, 3.25]))
+    assert i.dtype == np.int64 and j.dtype == np.int64
+    assert i.tolist() == [-1, 0, 0] and j.tolist() == [1, -2000, 3250]
+    # by the definition, in the arithmetic of the definition: one division, one floor
+    numbers = np.random.default_rng(8)
+    x, y = numbers.uniform(-12.0, 12.0, (2, 20_000))
+    i, j = tissue.cell_names(x, y)
+    assert i.shape == x.shape and j.shape == y.shape
+    assert i.tolist() == [math.floor(value / 0.001) for value in x.tolist()]
+    assert j.tolist() == [math.floor(value / 0.001) for value in y.tolist()]
+    # every place lies in its cell, to the last digit of the division
+    assert ((x / 0.001 >= i) & (x / 0.001 < i + 1)).all()
+    assert len(set(zip(i.tolist(), j.tolist()))) > 19_990
+    # On the border between two cells the last digit decides, and it is the last digit
+    # of that division: a product with the inverse of the pitch names hundreds of these
+    # places otherwise, and each of them would get another random number.
+    for pitch in (0.001, 0.012, 0.02):
+        on_borders = np.arange(-3000, 3001) * pitch
+        i, j = tissue.cell_names(on_borders, -on_borders, pitch)
+        assert i.tolist() == [math.floor(value / pitch) for value in on_borders.tolist()]
+        assert j.tolist() == [math.floor(-value / pitch) for value in on_borders.tolist()]
+        assert (i != np.floor(on_borders * (1.0 / pitch))).sum() > 100
+        assert np.abs(i - np.arange(-3000, 3001)).max() == 1
+
+    # another pitch: the cells of 20 um, and a pitch given as a whole number of mm
+    i, j = tissue.cell_names(
+        np.array([0.039, 0.040, -0.001]), np.array([1.0, -1.0, 0.0]), 0.02
+    )
+    assert i.tolist() == [1, 2, -1] and j.tolist() == [50, -50, 0]
+    i, j = tissue.cell_names(np.array([2.5, -2.5]), np.array([0.0, 7.0]), 1)
+    assert i.tolist() == [2, -3] and j.tolist() == [0, 7]
+
+    # x and y each keep their shape; a single place gives two whole numbers
+    i, j = tissue.cell_names(x.reshape(100, 200), y[:7])
+    assert i.shape == (100, 200) and j.shape == (7,)
+    i, j = tissue.cell_names(0.31337, -1.20004)
+    assert isinstance(i, np.int64) and isinstance(j, np.int64) and (i, j) == (313, -1201)
+    i, j = tissue.cell_names([0.5, 1.5], (2.5,))
+    assert i.tolist() == [500, 1500] and j.tolist() == [2500]
+    i, j = tissue.cell_names(np.zeros(0), np.zeros((0, 3)))
+    assert i.shape == (0,) and j.shape == (0, 3) and i.dtype == np.int64
+    # whole numbers of mm and single precision are places too
+    i, j = tissue.cell_names(np.array([-2, 3]), np.array([0.25, -0.25], dtype=np.float32))
+    assert i.tolist() == [-2000, 3000] and j.tolist() == [250, -250]
+
+
+def test_the_cell_of_a_place_does_not_depend_on_where_it_stands_in_the_array() -> None:
+    numbers = np.random.default_rng(9)
+    x, y = numbers.uniform(-8.0, 8.0, (2, 3000))
+    i, j = tissue.cell_names(x, y)
+    alone = [tissue.cell_names(float(a), float(b)) for a, b in zip(x[:300], y[:300])]
+    assert [int(cell) for cell, _ in alone] == i[:300].tolist()
+    assert [int(cell) for _, cell in alone] == j[:300].tolist()
+    order = numbers.permutation(len(x))
+    for cells, again in zip(tissue.cell_names(x[order], y[order]), (i[order], j[order])):
+        np.testing.assert_array_equal(cells, again)
+    for length in (2, 3, 5, 7, 8, 9, 15, 16, 17, 31, 33, 63, 65, 127, 129):
+        for start in range(0, 600, 53):
+            part = slice(start, start + length)
+            for cells, whole in zip(tissue.cell_names(x[part], y[part]), (i, j)):
+                np.testing.assert_array_equal(cells, whole[part])
+    for cells, whole in zip(tissue.cell_names(x[::-3], y[::-3]), (i, j)):
+        np.testing.assert_array_equal(cells, whole[::-3])
+    # and the hash of a place under its cell is the hash of that place alone
+    key = tissue.seed_key(SEED)
+    hashes = tissue.hash_u64(key, tissue.STREAMS["place"], i, j, 19)
+    assert [int(h) for h in hashes[:50]] == [
+        int(tissue.hash_u64(key, tissue.STREAMS["place"], *tissue.cell_names(a, b), 19))
+        for a, b in zip(x[:50].tolist(), y[:50].tolist())
+    ]
+
+
+def test_what_has_no_cell_is_refused() -> None:
+    """A pitch that is no length above zero, and a place whose coordinate is no finite
+    number or whose cell has no 64-bit number: as whole numbers they would be
+    anything."""
+    places = np.array([0.5, -0.25])
+    for pitch in (0.0, -0.001, float("nan"), float("inf"), True, "0.001", None, [0.001]):
+        with pytest.raises(ValueError, match="pitch of the cells.*above 0 mm"):
+            tissue.cell_names(places, places, pitch)
+    for nowhere in (float("nan"), float("inf"), -float("inf"), 1e300):
+        for x, y in ((np.array([0.5, nowhere]), places), (places, np.array([nowhere, 0.5]))):
+            with warnings.catch_warnings():
+                warnings.simplefilter("error")
+                with pytest.raises(ValueError, match="A place has a cell where"):
+                    tissue.cell_names(x, y)
+                with np.errstate(all="raise"):
+                    with pytest.raises(ValueError, match="A place has a cell where"):
+                        tissue.cell_names(x, y)
+        with pytest.raises(ValueError, match="A place has a cell where"):
+            tissue.cell_names(nowhere, 0.5)
+    with pytest.raises(ValueError, match="cells of 1e-300 mm"):
+        tissue.cell_names(places, places, 1e-300)
+    # the largest cells that have a number
+    i, j = tissue.cell_names(np.array([9.0e15, -9.0e15]), np.array([0.0, 0.0]))
+    assert i.tolist() == [math.floor(9.0e15 / 0.001), math.floor(-9.0e15 / 0.001)]
+    with pytest.raises(ValueError, match="A place has a cell where"):
+        tissue.cell_names(np.array([1.0e16]), np.array([0.0]))
 
 
 ############
@@ -913,8 +1424,33 @@ def test_nothing_advances_a_generator() -> None:
     assert random.getstate() == python_before
 
 
-def test_the_streams_are_the_listed_uses_in_their_order() -> None:
-    assert len(STREAM_NAMES) == len(set(STREAM_NAMES)) == 47
-    assert list(tissue.STREAMS) == STREAM_NAMES
-    assert list(tissue.STREAMS.values()) == list(range(47))
-    assert all(type(number) is int for number in tissue.STREAMS.values())
+def test_the_streams_are_the_listed_uses_with_their_numbers() -> None:
+    """Name for name and number for number, in the order of the numbers, and no number
+    twice: two uses under one number would share every random number."""
+    assert THE_TABLE_OF_THE_MODULE == THE_STREAMS
+    assert list(THE_TABLE_OF_THE_MODULE) == list(THE_STREAMS)
+    numbers = list(THE_TABLE_OF_THE_MODULE.values())
+    assert len(numbers) == len(set(numbers)) == 37
+    assert numbers == sorted(numbers)
+    assert all(type(number) is int for number in numbers)
+    # what a test lists for itself is gone with the test: the table is the module's
+    assert set(tissue.STREAMS) - set(THE_USES_OF_THE_TESTS) == set(THE_STREAMS)
+
+
+def test_the_streams_of_the_layer_model_keep_their_numbers_and_no_other_does() -> None:
+    """The layers of every eye follow from five numbers, which are those of the places
+    that their names had in the table of an earlier design. Of its other 42 names, 35
+    are gone and seven are names of other uses under other numbers."""
+    assert len(EARLIER_NAMES) == len(set(EARLIER_NAMES)) == 47
+    earlier = {name: number for number, name in enumerate(EARLIER_NAMES)}
+    for name in READ_BY_THE_LAYER_MODEL:
+        assert THE_TABLE_OF_THE_MODULE[name] == earlier[name], name
+    assert [earlier[name] for name in READ_BY_THE_LAYER_MODEL] == [0, 1, 8, 14, 20]
+    others = [name for name in EARLIER_NAMES if name not in READ_BY_THE_LAYER_MODEL]
+    assert len(others) == 42
+    kept = [name for name in others if name in THE_TABLE_OF_THE_MODULE]
+    assert sorted(kept) == sorted(NAMED_AGAIN)
+    for name in NAMED_AGAIN:
+        assert THE_TABLE_OF_THE_MODULE[name] >= 51014 > earlier[name], name
+    # and no number of that table but the five is a stream today
+    assert set(range(47)) & set(THE_TABLE_OF_THE_MODULE.values()) == {0, 1, 8, 14, 20}

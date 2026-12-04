@@ -1100,10 +1100,11 @@ def acquire(
     ``ValueError`` is raised for what is no scene, no seed and no acquisition, for a
     slab that the preset does not have (the message names the slabs that it has), for
     a preset with a number that the chain cannot compute with, by the name of its
-    field, and for a beam that is wider than a filter of the chain may be, by the
-    numbers that make it so. ``NotImplementedError`` is raised for a setting that asks
-    for the part of a scan that the chain does not have yet, as the head of the module
-    says: motion (``motion``, ``blinks``). The nominal scan has it.
+    field, for a beam that is wider than a filter of the chain may be, by the numbers
+    that make it so, and for a scan with more than 1,000 floaters, by the name of the
+    setting. ``NotImplementedError`` is raised for a setting that asks for the part of
+    a scan that the chain does not have yet, as the head of the module says: motion
+    (``motion``, ``blinks``). The nominal scan has it.
     """
     if not isinstance(scene, Scene):
         raise ValueError(

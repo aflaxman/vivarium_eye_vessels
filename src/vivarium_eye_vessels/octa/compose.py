@@ -32,7 +32,8 @@ part in 1e30 of its depth; at a place that several cover, the deepest shadow sta
 Their places, sizes, directions and depths come from a generator of their own, six
 uniform numbers for each floater in turn: the centre along u, the centre along v, the
 length, the width, the angle and the depth. A scan with one floater more has the
-floaters that it had. The sizes and the shapes of floaters are assumed.
+floaters that it had, and no scan has more than 1,000. The sizes and the shapes of
+floaters are assumed.
 
 The reflectance acts twice. The static noise is multiplied by :func:`noise_gain`: 1 +
 2.164 for every decade, the line of Gao et al. 2016 for the mean background of an
@@ -92,9 +93,10 @@ scene, the preset and the settings of a scan before it calls them, and they trus
 caller as the other steps do. What they refuse by themselves, with a ``ValueError``, is
 what would give a wrong array without a word: a slab that the preset of the scene does
 not have, fields that are not one for each noise zone, and shifts of a volume that are
-not whole fine pixels for every A-scan or that read a map beyond the fine grid. And one
-thing that would take memory without bound: a static noise that is correlated over more
-pixels than a filter of the instrument may reach.
+not whole fine pixels for every A-scan or that read a map beyond the fine grid. And
+two things that have no bound otherwise: a static noise that is correlated over more
+pixels than a filter of the instrument may reach, which would take memory with its
+width, and more than 1,000 floaters, each of which is a pass over the picture.
 
 Lengths are um unless a name ends in ``_mm`` or ``_px``; a level of brightness is in
 units of V unless it is given with a ``unit``, by which the levels of a preset are
@@ -145,6 +147,9 @@ _FLOATER_RANGES = (
 # The shadow of a floater ends where its profile has fallen by this many powers of e, to
 # a part in 1e30 of its depth, some twelve widths from its axis.
 _SHADOW_ENDS = 69.0
+# A scan has no more floaters than this: every one is a pass over the picture, and a
+# count without bound would take time without bound.
+_MOST_FLOATERS = 1000
 # The field of a noise zone is kept this far from 0 and from 1.
 _LEAST_SHARE = 1e-9
 # The largest of K values is the quantile of u^(1 / K): that number is kept inside these.
@@ -175,8 +180,15 @@ def reflectance(
     that shape and none of the last three above 0. A part whose setting is 0 is 0
     everywhere, and the scan without any of them has the reflectance 0 at every place.
     The floaters come from the generator of the seed and the stream ``floaters``, six
-    uniform numbers for each in turn.
+    uniform numbers for each in turn. More than 1,000 floaters raise ``ValueError``
+    before a shadow is laid.
     """
+    if acquisition.floaters > _MOST_FLOATERS:
+        raise ValueError(
+            f"A scan has no more than {_MOST_FLOATERS} floaters, each of which is a pass "
+            "over its picture; setting 'floaters' of the acquisition is "
+            f"{acquisition.floaters!r}."
+        )
     rows, columns = shape
     u, v = np.meshgrid(
         (np.arange(columns) + 0.5 - columns / 2.0) / (columns / 2.0),

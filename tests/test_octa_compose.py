@@ -47,6 +47,7 @@ from octa_helpers import (
 )
 from scipy import ndimage
 from scipy.special import ndtr, ndtri
+from scipy.stats import poisson
 
 from vivarium_eye_vessels.octa.acquire import acquire, cells_at_a_scans, merged, project
 from vivarium_eye_vessels.octa.compose import (
@@ -329,6 +330,31 @@ def test_the_shadow_of_a_floater_ends() -> None:
         assert np.abs(in_32_bits[in_32_bits != 0.0]).min() > least
         assert (in_32_bits * np.float32(0.3) <= 0.0).all()
     assert without_shadow >= 10
+
+
+def test_more_floaters_than_a_scan_may_have_are_refused() -> None:
+    """Every floater of a scan is a pass over its picture, so a count without bound
+    would take time without bound. More than 1,000 are refused by the name of the
+    setting before a shadow is laid, by the step and by an acquisition, which makes
+    the reflectance of a scan before it reads a cell; 1,000 are taken. No scan of the
+    randomiser comes near: it draws a Poisson number that is above 0 in a share of the
+    scans, and for no share below 1 is a uniform number below the chance of more than
+    1,000."""
+    sentence = "no more than 1000 floaters.*setting 'floaters' of the acquisition is 1001"
+    with pytest.raises(ValueError, match=sentence):
+        reflectance((20, 20), Acquisition(floaters=1001), 3)
+    made = build_scene(*om.empty_field(1.0), FLAT, small())
+    with pytest.raises(ValueError, match=sentence):
+        acquire(made, 3, dataclasses.replace(NOISY, floaters=1001))
+    total, parts = reflectance((20, 20), Acquisition(floaters=1000), 3)
+    of_fewer = reflectance((20, 20), Acquisition(floaters=999), 3)[1]["floaters"]
+    assert parts["floaters"].max() < -0.3 and np.array_equal(total, parts["floaters"])
+    assert (parts["floaters"] <= of_fewer).all()
+    # the greatest share of scans with a floater that is a number below 1
+    most_often = 1.0 - 2.0**-53
+    mean = -math.log1p(-most_often)
+    assert 36.0 < mean < 37.0 and float(poisson.sf(1000, mean)) == 0.0
+    assert float(poisson.sf(100, mean)) < 1e-15
 
 
 def test_what_the_reflectance_of_a_place_makes_of_its_flow() -> None:

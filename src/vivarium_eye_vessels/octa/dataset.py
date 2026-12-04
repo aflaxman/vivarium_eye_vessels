@@ -569,7 +569,12 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 "the first volume are the rows of A-scans, counted from 0 at the "
                 "superior edge, and those of the second the columns of A-scans, "
                 "counted from 0 at the edge of the smallest x. B-scans and steps are "
-                "in the frame of the eye, before an eye is mirrored.",
+                "in the frame of the eye, before an eye is mirrored. In the pictures "
+                "and the labels of an eye that is written as a left eye a row of "
+                "A-scans keeps its number, and column c of the A-scans lies at column "
+                "pixels - 1 - c where a picture has one pixel for an A-scan, as the "
+                "pictures of the six presets of the package have; x runs from right "
+                "to left there, so a step along x is seen the other way round.",
             ),
             Column(
                 "strips",
@@ -3508,8 +3513,41 @@ def _about(closed: _Closed) -> list[str]:
     ]
 
 
+def _of_what_moved(closed: _Closed) -> list[str]:
+    """The paragraph of a README on what the movement of an eye leaves in a scan, and
+    on what the count of the A-scans whose displacement was cut means."""
+    rows = closed.rows
+    cut = sum(int(row["limited"]) > 0 for row in rows)
+    if cut:
+        counted = (
+            f"{cut:,} of the {_counted(len(rows), 'scan')} of this data set "
+            + ("has" if cut == 1 else "have")
+            + " such A-scans"
+        )
+    else:
+        counted = "No scan of this data set has such an A-scan"
+    return [
+        *_wrapped(
+            "The movement of an eye and its blinks leave their marks in a scan: B-scans "
+            "that were taken beside their place, strips of the merged picture of a "
+            "device with two volumes, bright and dark lines, and bands without signal. "
+            "`events`, `strips` and `blink_bands` of a row list them as they were drawn, "
+            "and the labels of the scan say where each acted in its pictures. The "
+            "displacement of an A-scan is cut to what the beam of its scan lets an "
+            "A-scan be displaced by. `limited` counts the A-scans of a scan whose "
+            "displacement was cut, in every volume of the scan: a B-scan that was cut "
+            "counts with each of its A-scans, and on a device with two volumes an "
+            f"A-scan can count twice. {counted}. Where a row has them, the steps of its "
+            "`events` and `strips` are those that were drawn, and the label "
+            "`displacement_um` holds how far every A-scan did read from its place."
+        ),
+        "",
+    ]
+
+
 def _what_the_pictures_are(closed: _Closed) -> list[str]:
-    """The section of a README on the presets, the eyes, the scans and the networks."""
+    """The section of a README on the presets, the eyes, the scans, what moved in them
+    and the networks."""
     settings, rows = closed.settings, closed.rows
     lines = [
         "## What the pictures are",
@@ -3571,10 +3609,11 @@ def _what_the_pictures_are(closed: _Closed) -> list[str]:
             "settings of its own: the strength of its signal, its speckle, its noise, a "
             "defocus, a tilt and what else the columns of `scans.parquet` name. They "
             f"were drawn for the population `{settings['population']}` at the amount "
-            f"{settings['amount']:g} (from 0, the nominal scan, to 1), from the seed "
-            f"{settings['seed']} of the data set."
+            f"{settings['amount']:g} (from 0, the nominal scan without motion, to 1), "
+            f"from the seed {settings['seed']} of the data set."
         ),
         "",
+        *_of_what_moved(closed),
         *_wrapped(
             "The vessels of a scene are a network of the exchange format of the "
             "package: nodes, straight pieces of vessel with their depths, and the "
@@ -3766,6 +3805,11 @@ def _of_the_labels(closed: _Closed) -> list[str]:
     settings = closed.settings
     names = {name: len(_labels_of(settings, name)) for name in settings["presets"]}
     counts = sorted(set(names.values()))
+    used = _policies_used(settings)
+    of_the_scan = (
+        "where the scan left its marks (the copies of the vessels above a slab, bright "
+        "and dark lines, blinks, displaced B-scans and the reflectance)"
+    )
     lines = [
         "## The labels",
         "",
@@ -3775,12 +3819,17 @@ def _of_the_labels(closed: _Closed) -> list[str]:
             + (f"{counts[0]}" if len(counts) == 1 else f"{counts[0]} to {counts[-1]}")
             + " arrays for a scan, on the grid of its pictures: how much of a pixel "
             "lies over lumen, by slab, by kind of vessel and by bed; centre lines; the "
-            "avascular zone; what a picture is expected to show; where the scan left "
-            "its marks (the copies of the vessels above a slab, bright and dark lines, "
-            "blinks, displaced B-scans and the reflectance); and the labels of the "
-            "policies below. Every label follows its scan: it lies where the picture "
-            "has what it marks, also in a B-scan that the movement of the eye "
-            "displaced. `labels.json` and `DATA_DICTIONARY.md` define each."
+            "avascular zone; the most that the scan can show of a slab, which is more "
+            "than a grader draws; "
+            + (
+                f"{of_the_scan}; and the labels of the policies below, which are the "
+                "labels that imitate a grader."
+                if used
+                else f"and {of_the_scan}."
+            )
+            + " Every label follows its scan: it lies where the picture has what it "
+            "marks, also in a B-scan that the movement of the eye displaced. "
+            "`labels.json` and `DATA_DICTIONARY.md` define each."
         ),
         "",
         *_wrapped(
@@ -3791,7 +3840,6 @@ def _of_the_labels(closed: _Closed) -> list[str]:
         ),
         "",
     ]
-    used = _policies_used(settings)
     if not used:
         lines += [
             *_wrapped(

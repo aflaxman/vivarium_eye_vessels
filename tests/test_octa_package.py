@@ -59,10 +59,12 @@ The labels of a shot are a seam of their own. They are made of the scene and of 
 record of the shot, and have to lie where the picture lies, take every shot that the
 acquisition makes, of a scan with motion as of one without, say where a scan moved as
 its record says it, and be read by the measures as the labels of a public data set
-are. What hides a vessel in them has to be what the composition lays into the picture:
-a vessel leaves a label at the background at which the noise of the pictures reaches
-its ridge, and at the tails setting from which the record of a shot marks its flow as
-removed.
+are. On every preset a scan that the randomiser draws with much motion goes that whole
+way: its labels of a place are those of the same scan without motion, read through the
+shifts of its record. What hides a vessel in them has to be what the composition lays
+into the picture: a vessel leaves a label at the background at which the noise of the
+pictures reaches its ridge, and at the tails setting from which the record of a shot
+marks its flow as removed.
 
 A data set is the last seam. It writes the labels of a shot as the arrays of one file
 and describes them from the table of the labels: the names and the types that the
@@ -96,6 +98,7 @@ from octa_helpers import (
     ROLE_TABLES,
     gate_network,
     instrument_sources,
+    little_eye,
     network,
     roles,
     tables_of_roles,
@@ -2394,6 +2397,101 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
         assert bool(record["blink"].any()) == (scan.blinks > 0)
     assert len(scans) == 19 and displaced >= 10 and with_a_blink >= 1
     assert not lb.labels(made, acquire(made, 5, scans[1]))["displacement_um"].any()
+
+
+def read_through(fine_map: np.ndarray, shift: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """A map of the fine pixels of a field as the A-scans of one volume read it, by the
+    one convention of a displacement: an A-scan with the shift (sx, sy) reads sx fine
+    columns to the right of its place and sy fine rows above it, and each of its sixteen
+    fine pixels with it. Also the fine pixels that read inside the field."""
+    side = fine_map.shape[0]
+    rows, columns = np.indices((side, side))
+    of_a_scan = np.ones((FINE_PER_A_SCAN, FINE_PER_A_SCAN), dtype=np.int64)
+    at_row = rows - np.kron(shift[..., 1], of_a_scan)
+    at_column = columns + np.kron(shift[..., 0], of_a_scan)
+    inside = (at_row >= 0) & (at_row < side) & (at_column >= 0) & (at_column < side)
+    return fine_map[np.clip(at_row, 0, side - 1), np.clip(at_column, 0, side - 1)], inside
+
+
+@pytest.mark.parametrize("name", list(PRESETS))
+def test_the_labels_of_a_drawn_scan_lie_where_each_of_its_a_scans_read(name: str) -> None:
+    """The whole way of a scan with motion, on every preset: the randomiser draws its
+    settings, the acquisition takes it with the motion of its seed and writes into the
+    record of the shot what moved, and the labels are made of the scene and of that
+    record. Held with two scans of healthy eyes, of those that the randomiser draws for
+    twelve seeds the one with the most motion and the first with a blink. Each has a
+    picture of every slab of its preset and its labels on the grid of the pictures, and
+    the labels of where the scan left its marks are the maps of its record. A label that
+    is a function of the place, the lumen of a slab, of a kind and of a bed, is fine
+    pixel by fine pixel the label of the same scan without motion at the place that the
+    A-scan read by the shifts of the record, and on a device with two volumes the mean
+    of what the two read: under the flat layers of these tests that holds for the lumen
+    of a slab as well. Where A-scans were displaced, the label of the scan without
+    motion does not lie on that of the scan."""
+    device = small_pattern(name)
+    made = scene.build_scene(*little_eye(), flat(FLAT_UM), device)
+    drawn = [(seed, draw(device, seed, 1.0, "healthy")) for seed in range(12)]
+    restless = max(drawn, key=lambda one: one[1].motion)
+    with_a_blink = next(one for one in drawn if one[1].blinks > 0)
+    assert restless[1].motion > 2.0 and restless[0] != with_a_blink[0]
+    fine_side = FINE_PER_A_SCAN * device.a_scans
+    of_the_record = {
+        "displacement_um": "displacement_um",
+        "doubling_um": "doubling_um",
+        "blink": "blink",
+        "dark_lines": "line_gain",
+        "bright_lines": "rise",
+        "reflectance_log10": "reflectance_log10",
+    }
+    displaced = 0
+    for seed, scan in (restless, with_a_blink):
+        shot = acquire(made, seed, scan)
+        record = shot.record
+        assert record["acquisition"] == dataclasses.asdict(scan), (name, seed)
+        assert list(shot.images) == list(device.slabs)
+        found = lb.labels(made, shot, fine=True)
+        assert set(lb.POLICIES) <= set(found)
+        for label, array in found.items():
+            on_fine_grid = label.endswith("_fine")
+            shape = (fine_side, fine_side) if on_fine_grid else shot_shape(device)
+            assert array.shape == shape, label
+        # where the scan left its marks, the labels say what its record says
+        for label, entry in of_the_record.items():
+            assert np.array_equal(found[label], record[entry]), (seed, label)
+        for slab in device.slabs:
+            for mask in ("replica", "replica_left", "removed_flow"):
+                assert np.array_equal(found[f"{mask}_{slab}"], record[mask][slab]), (
+                    mask,
+                    slab,
+                )
+        assert bool(found["blink"].any()) == (scan.blinks > 0)
+
+        shifts = [of_volume["shift_px"] for of_volume in record["volumes"]]
+        moved = np.logical_or.reduce([(shift != 0).any(axis=-1) for shift in shifts])
+        assert np.array_equal(found["displacement_um"] > 0, moved)
+        displaced += int(moved.sum())
+        # the same scan of an eye that holds still
+        still = acquire(made, seed, dataclasses.replace(scan, motion=0.0, blinks=0))
+        of_still = lb.labels(made, still, fine=True, policies=False)
+        assert not of_still["displacement_um"].any() and not of_still["blink"].any()
+        of_a_place = [
+            label
+            for label in found
+            if label.endswith("_fine") and label.startswith(("lumen_", "bed_", "no_flow"))
+        ]
+        assert len(of_a_place) == len(device.slabs) + 9
+        beside = 0
+        for label in of_a_place:
+            through = [read_through(of_still[label], shift) for shift in shifts]
+            inside = np.logical_and.reduce([within for _, within in through])
+            read = sum(there.astype(np.float64) for there, _ in through) / len(through)
+            assert np.allclose(found[label][inside], read[inside], rtol=0.0, atol=1e-6), (
+                seed,
+                label,
+            )
+            beside += not np.array_equal(found[label], of_still[label])
+        assert beside >= 7 if moved.any() else beside == 0, (seed, beside)
+    assert displaced >= 1000
 
 
 @pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])

@@ -457,11 +457,35 @@ def test_every_scan_is_rendered_with_every_setting_that_was_drawn(two_eyes: Path
             assert row[field.name] == getattr(drawn, field.name), field.name
     readme = sentences((two_eyes / "README.md").read_text(encoding="utf-8"))
     assert "not a data set of the instrument" not in readme and "no step yet" not in readme
+    # and says in how many of its scans a displacement was cut, by their rows
+    assert said_of_cut_displacements(scans) in readme
     described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
     assert (
         "Empty where every setting was rendered" in described["settings_not_rendered"].meaning
     )
     assert not hasattr(dataset, "_settings_without_a_step")
+
+
+def lined_columns(arrays: dict[str, np.ndarray]) -> set[int]:
+    """The columns of the pictures of a scan that its labels mark as a bright or as a
+    dark line from top to bottom, the rows of a blink left out, in which nothing is
+    raised. A line of the first volume is a row, and a column that is a line in every
+    row is a B-scan of the second volume."""
+    in_a_band = arrays["blink"].astype(bool).all(axis=1)
+    lined = (arrays["bright_lines"] > 0) | (arrays["dark_lines"] < 1)
+    return set(np.flatnonzero(lined[~in_a_band].all(axis=0)).tolist())
+
+
+def said_of_cut_displacements(scans: pd.DataFrame) -> str:
+    """What the README of a data set says of how many of its scans have A-scans whose
+    displacement was cut, by the column ``limited`` of its table."""
+    cut = int((scans["limited"] > 0).sum())
+    if not cut:
+        return "No scan of this data set has such an A-scan."
+    return (
+        f"{cut} of the {len(scans)} scans of this data set "
+        f"{'has' if cut == 1 else 'have'} such A-scans."
+    )
 
 
 def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path) -> None:
@@ -478,7 +502,14 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     this run moves many times as much as its preset and every scan has a blink, so
     that the four scans hold everything that a record can. The labels of such a scan
     say where it moved: the maps of its record are among the arrays of its label
-    file, flipped as its pictures are."""
+    file, flipped as its pictures are.
+
+    A recipient finds a B-scan of a row in a picture by what the data dictionary
+    says: a row of A-scans keeps its number, and in an eye that is written as a left
+    eye a column lies where the formula of the dictionary puts it. That is held with
+    the lines of the second volume, which are columns, and with the bands of the
+    blinks, which are rows. And the README says what the count of the A-scans whose
+    displacement was cut means, with the number of the scans that have such."""
     restless = {
         "event_rate": 3.0,
         "strip_rate": [2.0, 2.0],
@@ -505,8 +536,17 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
 
     device, _ = dataset._device("angiovue_3mm", params["presets"]["angiovue_3mm"])
     randomiser = randomise.parameters(params["randomise"])
+    described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
+    # where the dictionary puts a column of A-scans in an eye that is written flipped
+    flipped = re.search(
+        r"a row of A-scans keeps its number, and column c of the A-scans lies at column "
+        r"(pixels - 1 - c) where a picture has one pixel for an A-scan",
+        described["events"].meaning,
+    )
+    assert flipped and device.export_pixels == device.a_scans
     kinds: set[str] = set()
     events, bands, strips = [0, 0], [0, 0], [0, 0]
+    lines_of_the_second = {True: 0, False: 0}
     furthest_um = 0.0
     for _, row in scans.iterrows():
         seed = int(row["seed"])
@@ -539,13 +579,44 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
         )
         assert not np.array_equal(at_rest.images["superficial"], shot.images["superficial"])
         # and its labels say where it moved, in the frame in which it is written
+        of_the_scan = {
+            "blink": "blink",
+            "displacement_um": "displacement_um",
+            "bright_lines": "rise",
+            "dark_lines": "line_gain",
+        }
         with np.load(out / "labels" / f"{row['id']}.npz") as arrays:
-            in_file = {name: arrays[name] for name in ("blink", "displacement_um")}
+            in_file = {name: arrays[name] for name in of_the_scan}
         for name, array in in_file.items():
-            of_record = record[name][:, ::-1] if row["mirrored"] else record[name]
+            of_record = record[of_the_scan[name]]
+            of_record = of_record[:, ::-1] if row["mirrored"] else of_record
             assert np.array_equal(array, of_record), (row["id"], name)
         assert in_file["blink"].any()
         furthest_um = max(furthest_um, float(in_file["displacement_um"].max()))
+        # a B-scan of the row is found in the files as the data dictionary says: a
+        # band of a blink in its rows, and a line of the second volume in its column,
+        # which in an eye that is written flipped is the column of the formula
+        rows_of_bands = {
+            line
+            for band in as_written["blink_bands"][0]
+            for line in range(band["line"], min(band["line"] + band["lines"], 100))
+        }
+        taken = np.flatnonzero(in_file["blink"].astype(bool).all(axis=1))
+        assert set(taken.tolist()) == rows_of_bands, row["id"]
+        columns = {
+            line
+            for event in as_written["events"][1]
+            for line in range(event["line"], event["line"] + event["width"])
+        }
+        in_the_files = columns
+        if row["mirrored"]:
+            in_the_files = {
+                eval(flipped.group(1), {"pixels": int(row["pixels"]), "c": c})
+                for c in columns
+            }
+            assert in_the_files == {99 - c for c in columns}
+        assert lined_columns(in_file) == in_the_files, row["id"]
+        lines_of_the_second[bool(row["mirrored"])] += len(columns)
         for volume, of_volume in enumerate(as_written["events"]):
             events[volume] += len(of_volume)
             kinds |= {event["kind"] for event in of_volume}
@@ -565,11 +636,32 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     # flipped as in one that is written as it is
     assert min(events) >= 4 and kinds == {"bright", "dark", "none"}
     assert min(strips) >= 2 and bands == [4, 0] and furthest_um > 40.0
+    # lines of the second volume were found at their columns in eyes of either kind
+    assert lines_of_the_second[True] >= 2 and lines_of_the_second[False] >= 2
     cut = scans["limited"] > 0
     assert cut[scans["mirrored"]].any() and cut[~scans["mirrored"]].any()
-    described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
     assert "before an eye is mirrored" in described["events"].meaning
     assert "counted in every volume of the scan" in described["limited"].meaning
+    # the README says what that count means, and how many scans of the data set have
+    # A-scans that were cut
+    of_pictures = sentences(
+        section((out / "README.md").read_text(encoding="utf-8"), "What the pictures are")
+    )
+    for said in (
+        "The displacement of an A-scan is cut to what the beam of its scan lets an A-scan "
+        "be displaced by.",
+        "`limited` counts the A-scans of a scan whose displacement was cut, in every "
+        "volume of the scan: a B-scan that was cut counts with each of its A-scans",
+        "Where a row has them, the steps of its `events` and `strips` are those that "
+        "were drawn, and the label `displacement_um` holds how far every A-scan did "
+        "read from its place.",
+    ):
+        assert said in of_pictures, said
+    assert 2 <= int(cut.sum()) <= 4
+    assert said_of_cut_displacements(scans) in of_pictures
+    assert f"{int(cut.sum())} of the 4 scans of this data set have such A-scans." in (
+        of_pictures
+    )
 
 
 # ----------------------------------------------------------------------------
@@ -1348,6 +1440,17 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         in of_labels
     )
     assert "`labels/<id>.npz` holds 50 to 59 arrays for a scan" in of_labels
+    # what a scan can show is named by what the table of the labels says that it is,
+    # and the labels of the policies as the labels that imitate a grader
+    assert (
+        "the most that the scan can show of a slab, which is more than a grader draws; "
+        "where the scan left its marks (the copies of the vessels above a slab, bright "
+        "and dark lines, blinks, displaced B-scans and the reflectance); and the labels "
+        "of the policies below, which are the labels that imitate a grader." in of_labels
+    )
+    told = labels.LABELS["visible_<slab>"]["definition"]
+    assert "the most that the scan can show of the slab" in told
+    assert "the labels that imitate a grader are those of the policies" in told
     assert "`lumen_artery`, `lumen_vein` and `centreline_kind` go by the kind" in of_labels
     for policy, record in labels.POLICIES.items():
         assert f"- `{policy}` (slab `{record.slab}`, tag `{record.tag}`): {{" in of_labels
@@ -1377,6 +1480,22 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert "`all` for `octa500_3m` (`harness/<preset>__inner_retina`)" in slabs
     assert "`deep` for `rose1_dvc` (`harness/<preset>__dvc`)" in slabs
     assert "This data set has no folder of the harness." in slabs
+
+    # what moved in the scans, and what the count of the A-scans whose displacement
+    # was cut means: at the amount 0 a scan is drawn without motion, so no scan of
+    # this run has such an A-scan
+    scans = pd.read_parquet(six_presets / "scans.parquet")
+    of_pictures = sentences(section(readme, "What the pictures are"))
+    assert (
+        "`events`, `strips` and `blink_bands` of a row list them as they were drawn, and "
+        "the labels of the scan say where each acted in its pictures." in of_pictures
+    )
+    assert "`limited` counts the A-scans of a scan whose displacement was cut" in of_pictures
+    assert "at the amount 0 (from 0, the nominal scan without motion, to 1)" in of_pictures
+    assert randomise.draw(PRESETS["plex_3mm"], 5, 0.0) == randomise.Acquisition(motion=0.0)
+    assert (scans["motion"] == 0.0).all() and not scans["limited"].any()
+    assert said_of_cut_displacements(scans) in of_pictures
+    assert "No scan of this data set has such an A-scan." in of_pictures
 
     # the flow and the fields
     flow = sentences(section(readme, "The flow"))
@@ -2140,6 +2259,10 @@ def test_networks_of_before_the_format_give_a_data_set_without_policy_labels(
     readme = sentences((out / "README.md").read_text(encoding="utf-8"))
     assert "networks of before the exchange format had a version" in readme
     assert "This data set has no label of a policy: none can be made for a network" in readme
+    # so the README names no labels of policies among the arrays of a label file
+    assert "`labels/<id>.npz` holds 45 arrays for a scan" in readme
+    assert "which is more than a grader draws; and where the scan left its marks" in readme
+    assert "the labels of the policies below" not in readme
     assert "This data set has no folder of the harness." in readme
     assert "No label rule of this data set rests on a measurement" in readme
     row = read_json(out / "scans" / f"{scan}.json")

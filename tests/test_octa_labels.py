@@ -168,9 +168,9 @@ def small(name: str = "angiovue_3mm", **changes: Any) -> Preset:
 
 
 def with_settings(shot: Shot, **settings: Any) -> Shot:
-    """A shot whose record says that it was made with other settings: the pictures are
-    those of the shot, which is how a shot can be shown to be refused, or read as the
-    chain will make it once it has the step."""
+    """A shot whose record says that it was made with other settings: the pictures and
+    the rest of the record are those of the shot. That is how a shot is shown to be
+    refused, and how the labels are asked what they make of a setting by itself."""
     acquisition = {**shot.record["acquisition"], **settings}
     return dataclasses.replace(shot, record={**shot.record, "acquisition": acquisition})
 

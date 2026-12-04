@@ -17,12 +17,12 @@ know of the trees. A rule makes it of the node table (``DrawnRule``): a rule may
 rows of the node table out and may lay rows of its own on segments of the node table,
 never wider than the segment; it moves nothing and adds no course that the node table
 does not have. The package has two, and the parameter ``stems`` says which a plan
-takes. :func:`every_row` (``stems`` 0) draws every row as it is. :func:`drawn_table`
-(``stems`` 1) keeps the wider segments as they are and lets every thinner vessel that
-leaves a kept one end in a short stem: the stem follows the course of the node table,
-hands its blood to the capillary beds on its way, thins with the blood that it has
-left and ends where half of it is gone; what the node table has beyond is not drawn,
-its tissue being supplied through the beds.
+takes. :func:`drawn_table` (``stems`` 1, the default) keeps the wider segments as they
+are and lets every thinner vessel that leaves a kept one end in a short stem: the stem
+follows the course of the node table, hands its blood to the capillary beds on its
+way, thins with the blood that it has left and ends where half of it is gone; what
+the node table has beyond is not drawn, its tissue being supplied through the beds.
+:func:`every_row` (``stems`` 0) draws every row as it is.
 
 **Terminals, twigs and pathways.** A terminal is a row of the drawn table that has a
 parent and no child. Its twig is the last unbranched stretch of its tree: the terminal

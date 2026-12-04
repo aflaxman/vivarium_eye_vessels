@@ -2278,9 +2278,11 @@ def test_a_layer_model_of_ones_own_thins_the_bed_of_which_it_asks_nothing(
 ###########################################
 
 # What two builds of the small field may differ in where numpy computes otherwise, as
-# shares of its nodes and of its pieces: three times what it differs in on the machine
-# of the reference with numpy's AVX-512 code switched off (5 nodes of 39,475 and 6
-# pieces of 41,223 without a partner within 1e-9 mm).
+# shares of its nodes and of its pieces: three times what the field of every row differs
+# in on the machine of the reference with numpy's AVX-512 code switched off (5 nodes of
+# 39,475 and 6 pieces of 41,223 without a partner within 1e-9 mm). The field with
+# stems, which the fixture is by default, differs in less there: 1 node of 37,315 and 3
+# pieces of 38,912.
 OTHERWISE = {"nodes_alone": 3 * 5 / 39_475, "pieces_alone": 3 * 6 / 41_223}
 
 
@@ -2404,32 +2406,58 @@ def sampled(network: Any) -> np.ndarray:
 
 
 # The small field of the eye of the fixtures as the package builds it, with every draw
-# its own: measured where numpy computes as it did when the reference networks were
-# made. ``whole`` is ``whole_of`` the field, the rest ``counted`` of it. To be measured
-# again, and said to be, when the pattern is meant to change.
-THE_SMALL_FIELD = {
-    "whole": "6bd1bc56c77167e5b6b0ed179b2c6abf92c98b37e4ca9824c01d4762a6674746",
-    "nodes": 39475,
-    "pieces_by_role": [3318, 0, 1948, 1247, 818, 259, 263, 30513, 264, 356, 1063, 1174],
-    "length_by_bed_mm": [13.3338176, 158.79882, 126.768466, 105.065653, 26.107554],
-    "radius_by_role_um": [
-        9.75298912,
-        0.0,
-        3.94954715,
-        4.56698123,
-        5.99681812,
-        6.61405548,
-        8.41289935,
-        3.11146622,
-        3.05180795,
-        3.07469167,
-        3.24156209,
-        3.24053565,
-    ],
+# its own, under each of the two rules for what a network draws of the node table:
+# measured where numpy computes as it did when the reference networks were made.
+# ``whole`` is ``whole_of`` the field, the rest ``counted`` of it. To be measured again,
+# and said to be, when the pattern is meant to change. The field of every row is the
+# one that was pinned while every row was drawn by default, as it was; the field with
+# stems was measured when kept segments and stems became the default.
+THE_SMALL_FIELD: dict[str, dict[str, Any]] = {
+    "small_field_of_every_row": {
+        "whole": "6bd1bc56c77167e5b6b0ed179b2c6abf92c98b37e4ca9824c01d4762a6674746",
+        "nodes": 39475,
+        "pieces_by_role": [3318, 0, 1948, 1247, 818, 259, 263, 30513, 264, 356, 1063, 1174],
+        "length_by_bed_mm": [13.3338176, 158.79882, 126.768466, 105.065653, 26.107554],
+        "radius_by_role_um": [
+            9.75298912,
+            0.0,
+            3.94954715,
+            4.56698123,
+            5.99681812,
+            6.61405548,
+            8.41289935,
+            3.11146622,
+            3.05180795,
+            3.07469167,
+            3.24156209,
+            3.24053565,
+        ],
+    },
+    "small_field_with_stems": {
+        "whole": "5c1c236649bc1db2f239abde267eb448a6de6b097e5df44a71d6e0ee5b544d35",
+        "nodes": 37315,
+        "pieces_by_role": [1223, 602, 1352, 966, 607, 227, 165, 30854, 264, 332, 1027, 1293],
+        "length_by_bed_mm": [12.5307008, 140.757965, 124.128035, 101.863852, 24.5821341],
+        "radius_by_role_um": [
+            14.2522224,
+            7.42732682,
+            3.95394655,
+            4.57213487,
+            5.92912739,
+            6.73492019,
+            8.3919815,
+            3.11067191,
+            3.05180795,
+            3.16008987,
+            3.24225803,
+            3.26630972,
+        ],
+    },
 }
-# ``sampled`` of that field: two pieces of every role, the places of their nodes to a
+# ``sampled`` of these fields: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
-PIECES_OF_THE_SMALL_FIELD = """
+PIECES_OF_THE_SMALL_FIELD = {
+    "small_field_of_every_row": """
 +0.5270471294 -0.7781384055 +0.0234579589 +0.5190551826 -0.7710536910 +0.0232781750 0.0116334444035 0 1 2
 +1.1329482915 -0.5881664833 +0.0238598339 +1.1219613092 -0.5848117838 +0.0238598339 0.0178598338942 0 1 1
 +0.2332254090 -0.7099004735 +0.0910042590 +0.2406414487 -0.7193892737 +0.0980737900 0.0039324663650 2 2 1
@@ -2452,25 +2480,60 @@ PIECES_OF_THE_SMALL_FIELD = """
 +1.5463476614 -0.8007064657 +0.0170797083 +1.5608700156 -0.7961298639 +0.0171588780 0.0032199920943 10 0 3
 +0.1552251529 +0.6748360235 +0.0713321726 +0.1554139783 +0.6739789573 +0.0824370499 0.0036645524001 11 4 3
 +0.9911259162 -0.8052661298 +0.1439212941 +0.9976124093 -0.8054137295 +0.1364467271 0.0036519923080 11 4 3
-"""
+""",
+    "small_field_with_stems": """
++0.7689123503 -1.3908750561 +0.0309727297 +0.7610000661 -1.3819996234 +0.0311469397 0.0132816505098 0 1 2
++1.3047365683 +0.4488848947 +0.0336093709 +1.3035580220 +0.4385768540 +0.0335144918 0.0123495490817 0 1 2
++0.5167119943 -0.7596657800 +0.0431306511 +0.5091470997 -0.7615480621 +0.0431306511 0.0062190317072 1 1 1
++1.1085687292 -0.8425625621 +0.0305047070 +1.1036111577 -0.8368173828 +0.0304182082 0.0118519520045 1 1 2
++0.3081741634 -0.5333793548 +0.1132510138 +0.3224222386 -0.5327032377 +0.1120521102 0.0039324663650 2 3 1
++1.0272962992 +0.1314426938 +0.1122769624 +1.0298139752 +0.1256329597 +0.1054918667 0.0039324663650 2 2 1
++0.5547373444 -0.2345533125 +0.1016173313 +0.5604539317 -0.2428355742 +0.1027457486 0.0045771329823 3 3 2
++1.0745925609 -0.9268244138 +0.1470968044 +1.0760610482 -0.9204380967 +0.1473842509 0.0045771329823 3 3 2
++0.3085380193 +0.4620544549 +0.0582906023 +0.3103676812 +0.4599046683 +0.0703906007 0.0070913327894 4 4 1
++1.0188817056 +0.1409129542 +0.0757115515 +1.0196844854 +0.1399106967 +0.0636516146 0.0070913327894 4 4 1
++0.2146503509 +0.6047081080 +0.0609802062 +0.2176233147 +0.6041080543 +0.0716988048 0.0056408329007 5 4 2
++1.0032264565 -0.7977274850 +0.0596745485 +1.0038845654 -0.7961143130 +0.0481773480 0.0056408329007 5 4 2
++0.6946678087 +0.6250647975 +0.1506527753 +0.7024667773 +0.6273540759 +0.1502022021 0.0085464374397 6 3 2
++1.1433375878 +0.2938710927 +0.1561879695 +1.1511742263 +0.2869946032 +0.1567418398 0.0089737593117 6 3 2
++0.4042983182 +0.3483966988 +0.0583619188 +0.4171093694 +0.3460272773 +0.0596148469 0.0031108918153 7 2 3
++1.0944294317 +0.2211949680 +0.1579192788 +1.1046300968 +0.2170002395 +0.1576328519 0.0027938159894 7 3 3
+-0.1804122922 +0.2853151769 +0.0395182395 -0.1752080059 +0.2927387575 +0.0402509663 0.0031563870469 8 1 3
++0.1592477310 -0.2583344059 +0.0382650466 +0.1646450545 -0.2529925413 +0.0380224020 0.0026636164715 8 1 3
+-0.1964867087 +0.4892058774 +0.0888402426 -0.1902541975 +0.4958549828 +0.0888092612 0.0031930211914 9 3 3
++0.1916100552 +0.3654476127 +0.0475321727 +0.1990502326 +0.3591257058 +0.0465934098 0.0031178218967 9 2 3
++1.2746485497 +0.1418725482 +0.0100000000 +1.2852664289 +0.1449015410 +0.0100000000 0.0031654690446 10 0 3
++1.5430747004 +0.2464223174 +0.0244196725 +1.5542624915 +0.2487340469 +0.0245958645 0.0034668032005 10 0 3
++0.3617994773 +0.6407591678 +0.1230182617 +0.3701488917 +0.6360772626 +0.1160912778 0.0041465677725 11 4 3
++0.9770674577 -1.1443649658 +0.1340230722 +0.9825339091 -1.1413689776 +0.1424688492 0.0032187819849 11 4 3
+""",
+}
 
 
-def test_the_small_field_is_the_field_that_is_pinned(small_field: Any) -> None:
-    """The small fixture is held as it is, so that a change of the pattern is seen
-    where the reference test cannot see it: in the draws that the package makes by
-    itself, the traits of the eye, the kinds of its pathways, its crossings, the
-    courses and the waviness, and the bed of the nerve fibre layer.
+@pytest.mark.parametrize("fixture", tuple(THE_SMALL_FIELD))
+def test_the_small_field_is_the_field_that_is_pinned(
+    fixture: str, request: pytest.FixtureRequest, capillary_fields: FieldsOfAnEye
+) -> None:
+    """The small field is held as it is under either rule for what a network draws, so
+    that a change of the pattern is seen where the reference test cannot see it: in the
+    draws that the package makes by itself, the traits of the eye, the kinds of its
+    pathways, its crossings, the courses and the waviness, the bed of the nerve fibre
+    layer, and its stems. The small fixture, which is built with the defaults, is the
+    one of the two that is pinned for the rule in force.
 
     Everywhere: its nodes, its pieces by role, its length by bed and the mean lumen of
     every role are the pinned ones within what another numerical library moves, and
-    of the 22 stored pieces all but one at most are in it, the places of their nodes
-    within 1e-9 mm and their lumen within 1e-12 mm, with their labels. Where numpy
-    computes as it did when the numbers were taken, every count is the pinned one,
-    lengths and lumens are the pinned ones to their last stored digit, and so is the
-    hash of what is whole in the field."""
-    made = small_field.result
+    of the stored pieces, two of every role, all but one at most are in it, the places
+    of their nodes within 1e-9 mm and their lumen within 1e-12 mm, with their labels.
+    Where numpy computes as it did when the numbers were taken, every count is the
+    pinned one, lengths and lumens are the pinned ones to their last stored digit, and
+    so is the hash of what is whole in the field."""
+    build = request.getfixturevalue(fixture)
+    in_force = capillary_fields.in_force() == build.params["stems"]
+    assert (request.getfixturevalue("small_field") is build) == in_force
+    made = build.result
     nodes, segments = made[0], made[1]
-    pinned, found = THE_SMALL_FIELD, counted(made)
+    pinned, found = THE_SMALL_FIELD[fixture], counted(made)
     by_role = np.array(pinned["pieces_by_role"])
     assert found["nodes"] == pytest.approx(pinned["nodes"], rel=2e-3)
     moved = np.abs(np.array(found["pieces_by_role"]) - by_role)
@@ -2478,9 +2541,9 @@ def test_the_small_field_is_the_field_that_is_pinned(small_field: Any) -> None:
     assert found["length_by_bed_mm"] == pytest.approx(pinned["length_by_bed_mm"], rel=5e-3)
     assert found["radius_by_role_um"] == pytest.approx(pinned["radius_by_role_um"], rel=2e-3)
 
-    stored = np.array(
-        [line.split() for line in PIECES_OF_THE_SMALL_FIELD.strip().splitlines()], dtype=float
-    )
+    lines = PIECES_OF_THE_SMALL_FIELD[fixture].strip().splitlines()
+    stored = np.array([line.split() for line in lines], dtype=float)
+    assert len(stored) == 2 * np.count_nonzero(by_role)
     assert np.array_equal(np.unique(stored[:, 7]), np.flatnonzero(by_role))
     tree = cKDTree(nodes[["x", "y", "depth"]].to_numpy())
     (far_a, node_a), (far_b, node_b) = tree.query(stored[:, :3]), tree.query(stored[:, 3:6])

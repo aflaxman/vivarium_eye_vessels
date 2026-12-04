@@ -1871,7 +1871,7 @@ def a_request_without_vessels(
     return nerve_fibre.NerveFibreRequest(
         key=tissue.seed_key(of_the_eye.seed),
         layers=of_the_eye,
-        plan=wiring.eye_plan(state, table, layers=of_the_eye),
+        plan=wiring.eye_plan(state, table, sources.pinned_parameters(), of_the_eye),
         box=box,
         drawn=types.SimpleNamespace(
             x=none, y=none, depth=none, radius=none, vtype=no_row, row=no_row
@@ -3178,7 +3178,9 @@ def test_the_prototype_lays_its_nerve_fibre_bed_through_the_interface(seed: int)
     assert again.joins.equals(joins)
     own_layers = layers.Layers.of_state(state)
     of_the_package = dataclasses.replace(
-        request, layers=own_layers, plan=wiring.eye_plan(state, table, layers=own_layers)
+        request,
+        layers=own_layers,
+        plan=wiring.eye_plan(state, table, sources.pinned_parameters(), own_layers),
     )
     with pytest.raises(ValueError, match="in the layers of the reference"):
         sources.reference_nerve_fibre_bed(of_the_package)

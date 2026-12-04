@@ -2,13 +2,16 @@
 
 The rule (``wiring.drawn_table``) keeps the wider segments of the node table as they are
 and lets every thinner vessel that leaves a kept one end in a short stem. It is held
-here in five ways.
+here in six ways.
 
 - A tree is drawn by hand, with numbers that binary floating point holds, so that every
   row of its drawn table can be counted on paper.
 - On two grown eyes the rule is stated a second time, one stem at a time from the text
   of its steps, and what the two statements give is held together row for row; what any
-  drawn table of the rule has to keep is asked of these tables directly.
+  drawn table of the rule has to keep is asked of these tables directly; and what the
+  rule cannot be given is refused by name.
+- The plan of an eye takes the rule where the parameter ``stems`` asks for it, which it
+  does by default, and names the tips of its stems by the tissue.
 - Fields are built with the drawn table, whatever the default of the parameter ``stems``
   is, and held to what the rule promises of a network: every wide segment whole, no wide
   stem, no stem wider than its place in the node table, no drawn vessel across another
@@ -1516,6 +1519,34 @@ def test_a_stem_carries_the_pathway_of_its_twig_and_ends_at_a_terminal(
     assert len(tips) > 30 and (role[last[tips]] == STEM).all()
     assert set(pathway[last[tips]].tolist()) <= set(vessel_of)
     assert len(np.unique(pathway[last[tips]])) == len(tips)
+
+
+def test_a_field_is_built_with_stems_unless_it_is_told_to_draw_every_row(
+    capillary_eye: Eye,
+    small_field: Any,
+    small_field_with_stems: Any,
+    small_field_of_every_row: Any,
+    capillary_fields: FieldsOfAnEye,
+) -> None:
+    """Kept segments and stems are what a network draws by default. The small fixture,
+    which is built with the defaults, is the small field with stems; a field that is
+    given nothing but its eye has stems, and its description says so; and with
+    ``stems`` 0 every row of the node table is drawn."""
+    assert bed_params.PARAMS["stems"] == 1 and capillary_fields.in_force() == STEMS
+    assert small_field is small_field_with_stems
+    assert small_field_with_stems.result[2]["drawn"]["rule"] == "stems"
+    assert small_field_of_every_row.result[2]["drawn"]["rule"] == "every row"
+    state, nodes = capillary_eye
+    assert (
+        wiring.eye_plan(state, nodes).drawn_record
+        == capillary_fields.plan(STEMS).drawn_record
+    )
+    _, segments, meta, _ = capillaries.network(state, nodes, (2.0, 0.6), 0.5)
+    assert meta["drawn"]["rule"] == "stems" and meta["parameters"]["fields"]["stems"] == 1
+    assert (segments["role"] == STEM).sum() > 50
+    _, segments, meta, _ = capillaries.network(state, nodes, (2.0, 0.6), 0.5, {"stems": 0})
+    assert meta["drawn"]["rule"] == "every row" and not (segments["role"] == STEM).any()
+    assert meta["parameters"]["fields"]["stems"] == 0
 
 
 # The fields on which the rule was held against every row drawn when it was designed:

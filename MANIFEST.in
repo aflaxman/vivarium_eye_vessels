@@ -5,7 +5,8 @@ include CHANGELOG.rst
 include python_versions.json
 
 recursive-include src/vivarium_eye_vessels *.py *.yaml *.json
-recursive-include tests *.py
+# the tests read the checksums of their reference data and its pinned parameters
+recursive-include tests *.py *.json
 
 # Regenerated figures are megabytes of the repository, and no build or test reads
 # them or the notebook.

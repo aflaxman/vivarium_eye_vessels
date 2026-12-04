@@ -29,7 +29,9 @@ outer), ``slabs.deep.gain``. An entry begins with the kind of the number and a c
 ``D``  derived, from published numbers or from other numbers of the preset;
 ``F``  fitted on real pictures, or read from them;
 ``E``  a start value from an experiment, to be fitted;
-``A``  assumed.
+``A``  assumed;
+``R``  read on a raw volume of a research system. No entry of the six presets has this
+       kind: none of them holds such a number.
 
 An ``F`` or ``E`` entry names its data set (``Data:``) or its experiment
 (``Experiment:``) and the statistic that was matched (``Statistic:``). A number that is
@@ -43,6 +45,25 @@ methods that were trained on simulated pictures are to be tested: each such numb
 stands as a start value until it has been measured again on the 30 scans of the
 training folder, and no number is to be fitted on the test folder. An entry that sets a
 rendering against ROSE-1 says which part of the set it used.
+``rests_on_all_scans(name)`` gives the places of a preset whose numbers are of that
+kind, and ``NOT_CLAIMED`` what else a preset must not be taken to claim: each of its
+lines completes the sentence "A preset does not claim ..." and stands with the names of
+the presets that it holds for.
+
+**Forms.** Where the evidence has not decided between two rules of the instrument, a
+preset says which of them it holds, as a word or as a number whose 0 means that the
+rule is off: the law of one look (``look_law``, one of ``LOOK_LAWS``, with
+``speckle_pairs``), the rule by which a lumen is given its looks (``looks_rule``, one of
+``LOOKS_RULES``), a weight of the tail that rises with the calibre of the vessel
+(``tail_by_calibre_um``) and a scale of the static noise that grows with the tissue
+(``scale_per_um`` of a zone). Every preset holds the form with which its numbers were
+set: the log-normal law, one look more than the height of a lumen gives, one weight and
+one scale. The forms are not switches that can be thrown one by one: the speckle of a
+preset, the looks that it sees and its overlap constant belong to the law and to the
+rule that they were set with. ``preset()`` takes another form without a word; the
+numbers beside it then were not set for it. ``digest(preset)`` is one text for the
+state of a preset, forms and numbers, by which what was made for its pictures knows
+them again.
 
 A new device is ``preset(name, **changes)`` of the nearest one, or a new entry of
 ``PRESETS`` with its entries in ``EVIDENCE``.
@@ -52,6 +73,8 @@ from __future__ import annotations
 
 import dataclasses
 import functools
+import hashlib
+import json
 import math
 import re
 from collections.abc import Mapping
@@ -61,19 +84,49 @@ from types import NoneType, UnionType
 from typing import Any, get_args, get_origin, get_type_hints
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.special import ndtri
 
+from vivarium_eye_vessels.octa import raster
 from vivarium_eye_vessels.octa.surfaces import SURFACES
+
+# The laws of one look, a reading of the fluctuating signal of moving blood: a
+# log-normal number, or the mean of one to three Weibull variates.
+LOOK_LAWS: tuple[str, ...] = ("lognormal", "weibull")
+# The rules by which a lumen is given its looks: one look and one more for every 5 um of
+# its height, or one for every 5 um of its height and one at the least.
+LOOKS_RULES: tuple[str, ...] = ("plus_one", "at_least_one")
 
 # The families of the static noise: how the upper tail of one resolution cell falls.
 _FAMILIES = ("laplace", "normal")
+# The fields of a record that hold one word of a list, each with its list.
+_WORDS = {"family": _FAMILIES, "look_law": LOOK_LAWS, "looks_rule": LOOKS_RULES}
 # The numbers of a preset that may be infinite: without a limit an A-scan sees every look.
 _MAY_BE_INFINITE = ("looks_max",)
+# The numbers that a record refuses below 0: what is taken from the radius of every
+# lumen, and the two forms whose 0 says that their rule is off.
+_NOT_BELOW_0 = ("scatter_inset_um", "tail_by_calibre_um", "scale_per_um")
+# The most pairs of repeats whose mean one look of the Weibull law can be.
+_MOST_PAIRS = 3
 # The overlap constant of Su 2016, Table 2: its value up to a sampling step (um), its
 # rise per um of step beyond, and its greatest value.
 _OVERLAP_B = (0.32, 11.5, 0.027, 0.63)
 # Points of the unit interval over which the expected largest look is averaged.
 _GAIN_POINTS = 200001
+# The shape of a Weibull variate is looked for between these: a coefficient of variation
+# of 370,000 at the one end and of 0.00013 at the other.
+_WEIBULL_SHAPES = (0.05, 1e4)
+# The mean of two or of three Weibull variates has its distribution from a table: so
+# many nodes for each variate, by the number of variates.
+_WEIBULL_NODES = {2: 1024, 3: 128}
+# The lumen whose plateau is the unit of a picture with speckle that is correlated in
+# depth, um, and the columns over which that plateau is averaged.
+_REFERENCE_LUMEN_UM = 60.0
+_REFERENCE_COLUMNS = 200000
+# The speckle of a cell is correlated over no more depth than this, um: the chain makes
+# the numbers of a cell from those of the cells four sigmas to either side of it, and
+# every one of them has to have a key.
+_MOST_SPECKLE_DEPTH_UM = 500.0
 
 
 # ----------------------------------------------------------------------------
@@ -108,7 +161,10 @@ class Noise:
     where the zone has no thickness and grows by ``cells_per_um`` for every um of it.
     ``corr_fast_px`` and ``corr_slow_px`` are the sigmas of the Gaussian that correlates
     the noise along a row of the picture (along a B-scan of the first volume) and along
-    a column (across those B-scans).
+    a column (across those B-scans). ``scale_per_um`` is a form of the zone: with it
+    above 0 the scale grows with the tissue, to ``scale`` x (1 + ``scale_per_um`` x
+    thickness of the zone in um); 0, which every preset holds, is one scale at every
+    thickness. A value below 0 is refused.
     """
 
     top: tuple[str, float]
@@ -120,6 +176,7 @@ class Noise:
     cells_per_um: float
     corr_fast_px: float
     corr_slow_px: float
+    scale_per_um: float = 0.0
 
     def __post_init__(self) -> None:
         _settle(self)
@@ -198,24 +255,32 @@ class Preset:
     device in the description of a data set.
 
     The signal: ``scatter_inset_um`` is taken from the radius of every lumen before it
-    is drawn. A vessel whose red cells move at the speed v reads ``1 - exp(-
-    flow_alpha_per_ms interscan_ms v / flow_v_ref)`` of its saturated signal, and
+    is drawn (0 or more). A vessel whose red cells move at the speed v reads ``1 -
+    exp(-flow_alpha_per_ms interscan_ms v / flow_v_ref)`` of its saturated signal, and
     ``flow_coupling`` is the power with which the flow signal follows the local
     reflectance. ``beam_fwhm_um`` is the width of the beam, ``scan_duty`` the share of
     a pitch that it travels during one A-scan and ``overlap_b`` the constant B of the
     overlap law. ``speckle_cv`` is the coefficient of variation of one look,
-    ``speckle_corr`` its correlation between neighbouring A-scans along the fast axis,
-    ``speckle_depth_um`` the full width at half maximum of its correlation in depth
-    (0: none) and ``looks_max`` the number of looks of blood that an A-scan sees,
-    counted from the top (it may be infinite).
+    ``speckle_corr`` its correlation between neighbouring A-scans along the fast axis
+    and ``speckle_depth_um`` the full width at half maximum of its correlation in depth
+    (0: none). ``look_law`` is the law of one look, a word of ``LOOK_LAWS``:
+    "lognormal", or "weibull", the mean of ``speckle_pairs`` Weibull variates (1, 2 or
+    3; not read under the other law). ``looks_max`` is the number of looks of blood
+    that an A-scan sees, counted from the top (it may be infinite), and ``looks_rule``
+    the rule by which a lumen is given its looks, a word of ``LOOKS_RULES``: "plus_one",
+    one look and one more for every 5 um of its height, or "at_least_one", one for
+    every 5 um of its height and one at the least.
 
     The picture: ``tail_weight`` is the brightness of the copy of a vessel in a deeper
-    slab as a share of the vessel's own, ``removal_residue`` the share of that copy
-    which the removal of projections leaves, ``smooth_px`` the sigma of the blur beyond
-    the beam. ``slabs`` holds the rule of every slab by its name, ``noise`` the static
-    noise of the inner and of the outer depth zone, ``motion`` and ``display`` the two
-    records of those names, and ``display_gain_sd`` the spread between scans of a gain
-    before the display, as the standard deviation of its logarithm.
+    slab as a share of the vessel's own. With ``tail_by_calibre_um`` above 0 that
+    weight rises with the calibre of the vessel, with this length in um as the scale
+    of the rise; 0 is one weight for every vessel. ``removal_residue`` is the share of
+    the copy which the removal of projections leaves, ``smooth_px`` the sigma of the
+    blur beyond the beam. ``slabs`` holds the rule of every slab by its name, ``noise``
+    the static noise of the inner and of the outer depth zone, ``motion`` and
+    ``display`` the two records of those names, and ``display_gain_sd`` the spread
+    between scans of a gain before the display, as the standard deviation of its
+    logarithm.
 
     The slabs cannot be changed in place; :func:`preset` gives a preset with others.
     """
@@ -239,8 +304,12 @@ class Preset:
     speckle_cv: float
     speckle_corr: float
     speckle_depth_um: float
+    look_law: str
+    speckle_pairs: int
     looks_max: float
+    looks_rule: str
     tail_weight: float
+    tail_by_calibre_um: float
     removal_residue: float
     smooth_px: float
     slabs: Mapping[str, SlabRule]
@@ -285,8 +354,10 @@ def _settle(record: Any) -> None:
     slab rules the dict of a preset that cannot be changed. Refused are a value of
     another kind than the field holds (text or a truth value for a number, a fraction
     for a count, a number for a pair, a dict for a record), a pair of another length,
-    a number that is not finite, and a name that is not known: of a surface, of a noise
-    family.
+    a number that is not finite, a name that is not known (of a surface, of a noise
+    family, of a law of a look, of a rule of the looks), a number of pairs of a look
+    other than 1, 2 or 3, and a number below 0 for the inset of a lumen, for the
+    length by which the weight of a tail rises and for the growth of a noise scale.
     """
     owner = type(record).__name__
     for name, kind in _kinds(type(record)).items():
@@ -355,12 +426,21 @@ def _as_number(value: Any, kind: type, name: str, owner: str) -> float | int:
             raise ValueError(
                 f"Field {name!r} of a {owner} takes a whole number; got {value!r}."
             )
+        if name == "speckle_pairs" and not 1 <= int(value) <= _MOST_PAIRS:
+            raise ValueError(
+                f"Field {name!r} of a {owner} takes 1, 2 or 3, the pairs of repeats whose "
+                f"mean one look of the law 'weibull' is; got {value!r}."
+            )
         return int(value)
     number = float(value) if is_number else math.nan
     if math.isnan(number) or (math.isinf(number) and name not in _MAY_BE_INFINITE):
         finite = "" if name in _MAY_BE_INFINITE else "finite "
         raise ValueError(
             f"Field {name!r} of a {owner} takes a {finite}number; got {value!r}."
+        )
+    if name in _NOT_BELOW_0 and number < 0:
+        raise ValueError(
+            f"Field {name!r} of a {owner} takes a number of 0 or more; got {value!r}."
         )
     return number
 
@@ -388,15 +468,16 @@ def _as_slabs(value: Any, name: str, owner: str) -> _Slabs:
 
 def _known(value: Any, kind: Any, name: str, owner: str) -> Any:
     """The value, unless it holds a name that is not known: the bound of a slab or of a
-    zone names a surface, and the family of a noise is one of two."""
+    zone names a surface, and the family of a noise, the law of a look and the rule of
+    the looks are each one word of a list."""
     if kind == tuple[str, float] and value[0] not in SURFACES:
         raise ValueError(
             f"Field {name!r} of a {owner} begins with the name of a surface; got "
             f"{value[0]!r}. surfaces.SURFACES has: {list(SURFACES)}."
         )
-    if name == "family" and value not in _FAMILIES:
+    if kind is str and name in _WORDS and value not in _WORDS[name]:
         raise ValueError(
-            f"Field {name!r} of a {owner} takes one of {list(_FAMILIES)}; got {value!r}."
+            f"Field {name!r} of a {owner} takes one of {list(_WORDS[name])}; got {value!r}."
         )
     return value
 
@@ -427,15 +508,29 @@ def overlap_b(pitch_um: float) -> float:
     return float(min(most, least + per_um * max(0.0, pitch_um - from_um)))
 
 
-def looks_gain(speckle_cv: float, looks: float) -> float:
+def looks_gain(
+    speckle_cv: float, looks: float, law: str = "lognormal", pairs: int = 1
+) -> float:
     """Expected largest of ``looks`` independent looks at flowing blood.
 
-    A look is one reading of the fluctuating signal of moving blood: a log-normal
-    number of mean 1 with the coefficient of variation ``speckle_cv``. A lumen that an
-    A-scan sees with n looks reads, on average, this many times its noise-free signal.
-    ``looks`` may be a fraction. One look gives 1 to four digits (the mean is taken
-    over 200,001 points), a speckle of 0 gives 1 and no look gives 0. With a speckle of
-    0.45: 1.24, 1.29, 1.74 and 1.89 for 2, 2.3, 8 and 12 looks.
+    A look is one reading of the fluctuating signal of moving blood: a number of mean
+    1 with the coefficient of variation ``speckle_cv``, by the ``law`` of the preset. A
+    lumen that an A-scan sees with n looks reads, on average, this many times its
+    noise-free signal. ``looks`` may be a fraction. One look gives 1 to four digits (the
+    mean is taken over 200,001 points), a speckle of 0 gives 1 and no look gives 0.
+
+    Under the law "lognormal" a look is a log-normal number, and ``pairs`` is not read.
+    With a speckle of 0.45: 1.24, 1.29, 1.74 and 1.89 for 2, 2.3, 8 and 12 looks. Under
+    the law "weibull" a look is the mean of ``pairs`` independent Weibull variates (1,
+    2 or 3), each with the coefficient of variation ``speckle_cv`` x sqrt(``pairs``),
+    so that their mean has ``speckle_cv``. With a speckle of 0.60 and one pair: 1.40,
+    1.96 and 2.13 for 2.3, 8 and 12 looks. A speckle does not carry from one law to the
+    other: the same number gives another largest look.
+
+    ``ValueError`` is raised for a speckle or a number of looks that is no number of 0
+    or more, for a law that ``LOOK_LAWS`` does not have, for pairs other than 1, 2 or
+    3, and under the law "weibull" for a speckle so near 0, or so large, that no
+    Weibull variate has it.
     """
     for value in (speckle_cv, looks):
         if not _is_number(value) or not value >= 0:
@@ -443,11 +538,27 @@ def looks_gain(speckle_cv: float, looks: float) -> float:
                 "The speckle of a look and a number of looks are numbers of 0 or more; "
                 f"got a speckle of {speckle_cv!r} and {looks!r} looks."
             )
+    pairs = _checked_pairs(law, pairs)
     if looks == 0:
         return 0.0
     if speckle_cv == 0:
         return 1.0
-    return _expected_largest(float(speckle_cv), float(looks))
+    if law == "lognormal":
+        return _expected_largest(float(speckle_cv), float(looks))
+    return _expected_largest_weibull(float(speckle_cv), float(looks), pairs)
+
+
+def _checked_pairs(law: Any, pairs: Any) -> int:
+    """The pairs of a look as a whole number, or a ``ValueError`` for a law of a look
+    that is not known and for pairs other than 1, 2 or 3."""
+    if not isinstance(law, str) or law not in LOOK_LAWS:
+        raise ValueError(f"The law of a look is one of {list(LOOK_LAWS)}; got {law!r}.")
+    whole = isinstance(pairs, Integral) and not isinstance(pairs, (bool, np.bool_))
+    if not whole or not 1 <= pairs <= _MOST_PAIRS:
+        raise ValueError(
+            f"A look is the mean of 1, 2 or 3 pairs of repeats; got pairs = {pairs!r}."
+        )
+    return int(pairs)
 
 
 @functools.lru_cache(maxsize=4096)
@@ -464,16 +575,180 @@ def _expected_largest(cv: float, looks: float) -> float:
     return float(np.mean(largest))
 
 
+@functools.lru_cache(maxsize=4096)
+def _expected_largest_weibull(cv: float, looks: float, pairs: int) -> float:
+    """Mean of the largest of ``looks`` numbers that are each the mean of ``pairs``
+    Weibull variates, of mean 1 and coefficient of variation ``cv``: as for the
+    log-normal law, the quantile of one number at u^(1 / n)."""
+    if math.isinf(looks) or math.isinf(cv):
+        return math.inf
+    u = (np.arange(_GAIN_POINTS) + 0.5) / _GAIN_POINTS
+    with np.errstate(all="ignore"):
+        largest = _weibull_quantile(u ** (1.0 / looks), cv, pairs)
+    return float(np.mean(largest))
+
+
+def _weibull_shape(cv: float) -> float:
+    """The shape k of the Weibull variate that has the coefficient of variation ``cv``:
+    Gamma(1 + 2 / k) / Gamma(1 + 1 / k)^2 - 1 = cv^2."""
+
+    def excess(log_shape: float) -> float:
+        inverse = math.exp(-log_shape)
+        ratio = math.lgamma(1.0 + 2.0 * inverse) - 2.0 * math.lgamma(1.0 + inverse)
+        return math.expm1(ratio) - cv * cv
+
+    least, most = (math.log(shape) for shape in _WEIBULL_SHAPES)
+    if not excess(least) > 0.0 > excess(most):
+        raise ValueError(
+            f"No Weibull variate has the coefficient of variation {cv!r}: under the law "
+            "'weibull' the speckle of one of the pairs of a look lies between 0.0002 "
+            "and 100,000, or the speckle is 0."
+        )
+    return math.exp(brentq(excess, least, most, xtol=1e-14))
+
+
+def _weibull_variate(share: np.ndarray, shape: float) -> np.ndarray:
+    """The quantile of a Weibull variate of mean 1 and of the given shape at shares of
+    0 to 1: (-ln(1 - u))^(1 / k) / Gamma(1 + 1 / k)."""
+    return (-np.log1p(-share)) ** (1.0 / shape) / math.gamma(1.0 + 1.0 / shape)
+
+
+@functools.lru_cache(maxsize=2)
+def _weibull_law(cv: float, pairs: int) -> tuple[float, np.ndarray | None, np.ndarray | None]:
+    """What the quantile function of one look of the law "weibull" is made of: the
+    shape of each of its variates and, for the mean of two or three of them, a table
+    of its distribution: the shares of all looks that lie below its values, and the
+    values in rising order.
+
+    The table needs no random number. Each variate is taken at the nodes u = (1 -
+    cos(pi (i + 0.5) / M)) / 2 with the weights pi sin(pi (i + 0.5) / M) / (2 M), the
+    mean of the variates at every pair or triple of nodes has the product of their
+    weights, and below a value lies the weight of all smaller values and half of its
+    own. A table of three variates has two million values. The laws of the two pairs
+    of speckle and number of variates that were asked for last are kept, because the
+    speckle of a scan is another number in every scan.
+    """
+    shape = _weibull_shape(cv * math.sqrt(pairs))
+    if pairs == 1:
+        return shape, None, None
+    nodes = _WEIBULL_NODES[pairs]
+    angle = np.pi * (np.arange(nodes) + 0.5) / nodes
+    weight = np.pi * np.sin(angle) / (2.0 * nodes)
+    with np.errstate(under="ignore"):
+        of_one = _weibull_variate((1.0 - np.cos(angle)) / 2.0, shape)
+        values, weights = of_one, weight
+        for _ in range(pairs - 1):
+            values = np.add.outer(values, of_one).ravel()
+            weights = np.multiply.outer(weights, weight).ravel()
+        values /= pairs
+        order = np.argsort(values, kind="stable")
+        values = values[order]
+        weights = weights[order]
+        del order
+        below = np.cumsum(weights)
+        total = float(below[-1])
+        below -= 0.5 * weights
+        below /= total
+    for array in (below, values):
+        array.flags.writeable = False
+    return shape, below, values
+
+
+def _weibull_quantile(share: np.ndarray, cv: float, pairs: int) -> np.ndarray:
+    """The quantile function of one look of the law "weibull" at shares of 0 to 1: of
+    a number of mean 1 and coefficient of variation ``cv`` that is the mean of
+    ``pairs`` independent Weibull variates.
+
+    For one variate it is the closed form; for two or three the inverse of the table
+    of :func:`_weibull_law`, linear between its values, which ends at the mean of the
+    variates at their last node. Pairs other than 1, 2 or 3 raise ``ValueError``.
+    """
+    shape, below, values = _weibull_law(cv, _checked_pairs("weibull", pairs))
+    if below is None:
+        return _weibull_variate(share, shape)
+    return np.interp(share, below, values)
+
+
 def plateau_gain(preset: Preset, speckle: float = 1.0) -> float:
-    """The unit V of an acquisition: ``looks_gain(speckle_cv x speckle, looks_max)``.
+    """The unit V of an acquisition: the expected largest of the looks that an A-scan
+    sees of a wide vessel.
 
     A vessel with at least ``looks_max`` looks under the beam reads this many times the
     signal of free flow, on average, after the projection. Noise, black and white of a
     preset are given in this unit. ``speckle`` is the speckle setting of the
     acquisition, a factor on ``speckle_cv``: V follows it, so that the setting changes
     the grain of a picture and not the brightness of its wide vessels.
+
+    Where the speckle of the depth cells is independent (``speckle_depth_um`` 0) it is
+    ``looks_gain(speckle_cv x speckle, looks_max, look_law, speckle_pairs)``. Looks that
+    are correlated from cell to cell give a projection fewer independent values, and
+    their largest is lower. With ``speckle_depth_um`` above 0 the unit is therefore the
+    mean, over 200,000 A-scans, of the largest speckle over the cells of a lumen of 60
+    um from its top down: each cell is full of blood and holds 1 + 5 / 60 looks by the
+    rule "plus_one" and 1 look by the rule "at_least_one", and the A-scan sees of them
+    what ``looks_max`` leaves, cell after cell, until nothing is left. The speckle of
+    the cells is that of the chain, on the normal numbers of the stream "plateau". The
+    value is kept for the numbers that it was made of. A preset without a limit on the
+    looks has no unit: the result is infinite. A correlation over more than 500 um,
+    which no acquisition takes, raises ``ValueError``.
     """
-    return looks_gain(preset.speckle_cv * speckle, preset.looks_max)
+    cv = preset.speckle_cv * speckle
+    unit = looks_gain(cv, preset.looks_max, preset.look_law, preset.speckle_pairs)
+    if preset.speckle_depth_um > 0 and cv > 0 and 0 < preset.looks_max < math.inf:
+        if preset.speckle_depth_um > _MOST_SPECKLE_DEPTH_UM:
+            raise ValueError(
+                f"Field 'speckle_depth_um' of the preset {preset.name!r} is "
+                f"{preset.speckle_depth_um!r}; the unit V of a picture takes 0 to "
+                f"{_MOST_SPECKLE_DEPTH_UM:g} um."
+            )
+        unit = _plateau_of_reference_lumen(
+            float(cv),
+            preset.look_law,
+            preset.speckle_pairs,
+            preset.looks_rule,
+            preset.looks_max,
+            preset.speckle_depth_um,
+        )
+    return unit
+
+
+@functools.lru_cache(maxsize=256)
+def _plateau_of_reference_lumen(
+    cv: float, law: str, pairs: int, rule: str, looks_max: float, depth_um: float
+) -> float:
+    """The mean over the A-scans of a reference column of the largest speckle over its
+    cells, for a speckle that is correlated in depth.
+
+    Cell j of the column, counted from the top of the lumen, holds p looks, of which an
+    A-scan sees min(p, ``looks_max`` - j p); the column ends where nothing is left. The
+    normal numbers of cell j are those of the chain for the seed 0, the stream
+    "plateau", volume 0 and the cell j, without a correlation along the fast axis and
+    with the correlation in depth, so that the cells about the column give their
+    numbers as in a scan. One cell stands in memory at a time. More cells than a scene
+    can hold raise ``ValueError``.
+    """
+    # The acquisition imports this module: its steps are taken when they are needed.
+    from vivarium_eye_vessels.octa import acquire, scene
+
+    in_a_cell = 1.0
+    if rule == "plus_one":
+        in_a_cell += raster.DZ_UM / _REFERENCE_LUMEN_UM
+    if looks_max > scene.MOST_CELLS * in_a_cell:
+        raise ValueError(
+            f"With a speckle that is correlated in depth (speckle_depth_um = {depth_um:g}) "
+            "the unit V of a picture is the plateau of a column of blood that holds "
+            f"looks_max = {looks_max:g} looks, which is taller than the "
+            f"{scene.MOST_CELLS} depth cells that a scene has at most."
+        )
+    shape = (1, _REFERENCE_COLUMNS)
+    largest = np.zeros(shape)
+    cell = 0
+    while looks_max - cell * in_a_cell > 0.0:
+        seen = np.full(shape, min(in_a_cell, looks_max - cell * in_a_cell))
+        normals = acquire.speckle_normals(0, "plateau", 0, cell, shape, 0.0, depth_um)
+        np.maximum(largest, acquire.largest_look(normals, seen, cv, law, pairs), out=largest)
+        cell += 1
+    return float(largest.mean())
 
 
 def preset(name: str | None = None, /, **changes: Any) -> Preset:
@@ -489,8 +764,10 @@ def preset(name: str | None = None, /, **changes: Any) -> Preset:
 
     ``ValueError`` is raised, with a message that names the entry, for a name that
     ``PRESETS`` does not have, for a second name among the changes, for a field that
-    ``Preset`` does not have, for a value of another kind than the field holds and for
-    a pair of another length.
+    ``Preset`` does not have, for a value of another kind than the field holds, for a
+    form that is not one of its words and for a pair of another length. A form may be
+    replaced as any field may: the numbers of the preset were set with the form that
+    it had, and no number of it is fitted for another.
     """
     if "name" in changes:
         if name is not None:
@@ -509,6 +786,40 @@ def preset(name: str | None = None, /, **changes: Any) -> Preset:
             f"{list(_kinds(Preset))}."
         )
     return dataclasses.replace(PRESETS[name], **changes)
+
+
+def digest(preset: Preset) -> str:
+    """One text for the state of a preset: SHA-256 of all its fields, forms and numbers,
+    written as JSON with sorted keys.
+
+    Two presets have the same digest exactly when every field of the one is that of the
+    other, in this process and in any other. What is made for the pictures of a preset,
+    such as the calibration of a label, records it and knows by it whether a preset is
+    still the one that it was made for. ``ValueError`` is raised for what is no
+    ``Preset``.
+    """
+    if not isinstance(preset, Preset):
+        raise ValueError(
+            f"A digest is that of a Preset; got a value of the type {type(preset).__name__}."
+        )
+    fields = json.dumps(dataclasses.asdict(preset), sort_keys=True)
+    return hashlib.sha256(fields.encode("utf-8")).hexdigest()
+
+
+def rests_on_all_scans(name: str) -> tuple[str, ...]:
+    """The places of the preset ``name`` whose numbers rest on statistics of all 39
+    scans of ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880), by what
+    ``EVIDENCE`` says of them, in the order of the preset.
+
+    Nine of those scans are the test folder of the set. Until such a number has been
+    measured again on the training folder, a result on that test folder is not one on
+    unseen pictures for a method that was trained on pictures of the preset. A preset
+    that carries such a number from ``angiovue_3mm`` has its place as well.
+    ``ValueError`` is raised for a name that ``PRESETS`` does not have.
+    """
+    if not isinstance(name, str) or name not in EVIDENCE:
+        raise ValueError(f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}.")
+    return tuple(place for place, entry in EVIDENCE[name].items() if _ALL_SCANS in entry)
 
 
 # ----------------------------------------------------------------------------
@@ -575,10 +886,12 @@ def _built(values: dict[str, Any]) -> Preset:
 
 
 # The real pictures, with what is needed to cite them. A number measured on ROSE-1 names
-# the part of the set.
+# the part of the set; the words for the whole set are those by which
+# ``rests_on_all_scans`` finds such a number.
 _ROSE = "ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880)"
+_ALL_SCANS = "all 39 scans"
 _ROSE_ALL = (
-    f"{_ROSE}, all 39 scans, of which 9 are its test folder: the number stands as a "
+    f"{_ROSE}, {_ALL_SCANS}, of which 9 are its test folder: the number stands as a "
     "start value until it is measured again on the 30 scans of the training folder"
 )
 _ROSE_TRAINING = f"{_ROSE}, training folder, 30 scans"
@@ -591,6 +904,14 @@ _OCTAGON = (
 _AROMA = "AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
 _AROMA_3MM = f"{_AROMA}, 109 scans of 3 mm graded Good"
 _AROMA_6MM = f"{_AROMA}, 95 scans of 6 mm graded Good"
+# A raw volume, on which the law of one look can be read as no exported picture shows
+# it. Its record states no licence: forms are named after it, and no number of it is a
+# number of a preset.
+_RAW_VOLUME = (
+    "a raw OCT volume of one research system (Jie et al., figshare 2026, "
+    "doi:10.6084/m9.figshare.30334420.v1; preprint bioRxiv 2026, "
+    "doi:10.64898/2026.09.30.755749)"
+)
 # The pictures of each preset on which numbers were fitted before this chain existed:
 # the superficial pictures, and the pictures of both slabs.
 _SUPERFICIAL = (
@@ -851,6 +1172,36 @@ _row(
     "0.182) and the grain of wide vessels moved away from them (0.134 to 0.146). "
     "Independent cells are the simpler choice.",
 )
+# --- the forms of the look ---------------------------------------------------
+_row(
+    "look_law",
+    _all("lognormal"),
+    "A: lognormal, the law with which every number of this preset was set. It is not the "
+    f"law that {_RAW_VOLUME} shows: there one look has the law of a Weibull variate, or "
+    "of the mean of a few. A preset moves to that law only together with its speckle, "
+    "the looks that it sees and its overlap constant, which are to be fitted together.",
+)
+_ONE_PAIR = (
+    "D: 1: the one pair that the two repeats of a B-scan give. Not read under the law "
+    "lognormal."
+)
+_SIX_PAIRS = (
+    "A: 3: all six pairs of the four repeats of a B-scan, taken as three independent "
+    "ones; which of its pairs the device uses is not known. Not read under the law "
+    "lognormal."
+)
+_row(
+    "speckle_pairs",
+    (1, 1, 3, 3, 3, 1),
+    (_ONE_PAIR, _ONE_PAIR, _SIX_PAIRS, _SIX_PAIRS, _SIX_PAIRS, _ONE_PAIR),
+)
+_row(
+    "looks_rule",
+    _all("plus_one"),
+    "A: plus_one: a lumen has one look and one more for every 5 um of its height, the "
+    "rule with which every number of this preset was set. Which of the two rules is "
+    "right is open.",
+)
 # --- tails, removal, blur ----------------------------------------------------
 _TAIL = (
     f"Data: {_EDMOND}, 80 pairs of a superficial and a deep picture that were exported "
@@ -867,6 +1218,12 @@ _row(
         "reads 0.63 V on wide superficial vessels, as the real pictures do.",
         *(f"F: start value, carried from angiovue_6mm_hd. {_TAIL}",) * 4,
     ),
+)
+_row(
+    "tail_by_calibre_um",
+    _all(0.0),
+    "A: 0: off. The tail of every vessel has one weight, tail_weight, whatever the "
+    "calibre of the vessel; that weight and the residue of the removal were set so.",
 )
 _RESIDUE = "the grey level on wide superficial vessels in the deep picture"
 _row(
@@ -1092,6 +1449,12 @@ _row(
 )
 _row("noise.0.corr_fast_px", (0.6, 0.75, 0.55, 0.55, 0.85, 0.4), _zone("superficial"))
 _row("noise.0.corr_slow_px", (0.6, 0.75, 0.55, 0.55, 0.6, 0.3), _zone("superficial"))
+_ONE_SCALE = (
+    "A: 0: off. The scale of the noise of this zone is one number at every thickness of "
+    "the zone. A scale that grows with the tissue is an option of the record, and no law "
+    "of the instrument."
+)
+_row("noise.0.scale_per_um", _all(0.0), _ONE_SCALE)
 _row(
     "noise.1.top",
     _by_device(_ANGIOVUE_CUT, _ANGIOVUE_CUT, _ZEISS_CUT),
@@ -1113,6 +1476,7 @@ _row(
 )
 _row("noise.1.corr_fast_px", (0.55, 0.7, 0.55, 0.55, 0.7, 0.4), _zone("deep"))
 _row("noise.1.corr_slow_px", (0.55, 0.7, 0.55, 0.55, 0.5, 0.3), _zone("deep"))
+_row("noise.1.scale_per_um", _all(0.0), _ONE_SCALE)
 # --- residual motion ---------------------------------------------------------
 _DETECTOR = "counted with the line detector of the measures"
 _LINES = "the line events per picture along rows"
@@ -1382,3 +1746,100 @@ _row(
 
 PRESETS: dict[str, Preset] = {name: _built(_VALUES[name]) for name in _NAMES}
 EVIDENCE: dict[str, dict[str, str]] = _SOURCES
+
+# ----------------------------------------------------------------------------
+# what a preset must not be taken to claim
+# ----------------------------------------------------------------------------
+# Each line completes the sentence "A preset does not claim ..." and stands with the
+# presets that it holds for. The lines are what trials of the forms on real pictures
+# allow to be said: fits of the numbers of the look on layouts that were traced from
+# real pictures, each held against pictures that the fit had not used.
+_ANGIOVUE = ("angiovue_3mm", "angiovue_6mm_hd")
+_TRITON = ("triton_3mm", "triton_6mm")
+_PLEX = ("plex_3mm", "plex_6mm")
+NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "that pictures chose its count of looks: fits with either rule of the looks on "
+        "layouts of real pictures did not decide between the two.",
+        _NAMES,
+    ),
+    (
+        "that looks_max, speckle_depth_um or the weight of the tail were fitted on "
+        "pictures: a fit that was given one of the first two to find returned the whole "
+        "range that it was allowed, and no deep picture was rendered for the third.",
+        _NAMES,
+    ),
+    (
+        "that smooth_px is pinned by the edge of wide vessels, or by the width of "
+        "capillary ridges on a layout that was traced from a picture: traced from a "
+        "rendering, such a layout gives ridges 0.55 um narrower than the true layout "
+        "does, and traced from a real region 1.3 um narrower than a layout of that "
+        "region that was drawn by hand.",
+        _NAMES,
+    ),
+    (
+        "that its overlap constant is a constant of the device to better than a factor "
+        "of 2: a fitted constant moves by a factor of 1.3 to 1.7 for every um of lumen "
+        "that is given to a traced capillary, and with the kind of layout by a factor "
+        "of up to 2. The 0.32 of angiovue_3mm is a published number (Su 2016), which is "
+        "another thing than a number that these pictures support.",
+        _NAMES,
+    ),
+    (
+        "that its speckle_cv was fitted free of the smoothing (0.1 to 0.25 of it hangs "
+        "on what the soft edge of a vessel is taken for), of the overlap constant or of "
+        "the correlation along depth that it was fitted with.",
+        _NAMES,
+    ),
+    (
+        "that it gives the continuity of a real capillary bed: on layouts traced from "
+        f"pictures of {_OCTAGON} every form of the chain is too open (3 to 6 free ends "
+        "per mm too many; a closed share of 0.03 to 0.05 for a real 0.064), an excess "
+        "that goes with the lumen that is given to a traced line, and on networks every "
+        "form is too closed.",
+        _NAMES,
+    ),
+    (
+        "that 'as beaded as real' is one thing: on the same eyes of a Triton three "
+        "measures of beading give three answers. The beading along a ridge is met (from "
+        "0.7 standard deviations of the real pictures below them to 0.1 above), the "
+        "beading along whole strands is 3.3 to 3.6 standard deviations too high and a "
+        f"third measure 0.4 to 0.8 ({_OCTAGON}).",
+        _NAMES,
+    ),
+    (
+        f"that the grain of wide vessels is known to 0.02: in {_ROSE_TRAINING}, it is "
+        "0.097 on 20 scans and 0.116 on the other 10, or 0.104 on 25 and 0.098 on the "
+        "other five, and that difference turned the order of the two laws of a look "
+        "between the two halves of the set.",
+        _ANGIOVUE,
+    ),
+    (
+        "that scale_per_um is physics, or that a mask on weak signal or a black point "
+        "would do its work in the family of the static noise.",
+        _NAMES,
+    ),
+    (
+        "that its law of a look is what its device does: every preset holds the "
+        f"log-normal law, with which its numbers were set, and {_RAW_VOLUME} shows the "
+        "Weibull law.",
+        _NAMES,
+    ),
+    (
+        "that it is fitted: every number is published, derived, assumed or a start "
+        "value, and its entry in EVIDENCE says which.",
+        _NAMES,
+    ),
+    (
+        f"that the test folder of {_ROSE} is unseen by a method that was trained on its "
+        f"pictures: numbers of the preset rest on statistics of {_ALL_SCANS} of that "
+        "set, nine of which are its test folder (rests_on_all_scans gives their places).",
+        (*_ANGIOVUE, *_TRITON),
+    ),
+    (
+        "that its slabs are the published ones of its device: they are cut as those of "
+        "an AngioVue.",
+        _TRITON,
+    ),
+    ("any number as supported by a fit on real pictures.", _PLEX),
+)

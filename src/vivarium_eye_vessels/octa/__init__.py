@@ -12,18 +12,28 @@ that retina. The package has no Vivarium dependency.
   ``PRESETS`` (AngioVue, Triton and PLEX Elite at 3 and 6 mm), and for every number of
   every preset where it comes from (``EVIDENCE``). ``preset(name, **changes)`` gives a
   preset with fields replaced. None of the presets is fitted yet: their numbers are
-  published values, assumptions and start values.
+  published values, assumptions and start values. A preset also has forms, rules of
+  the chain between which the evidence has not decided: the law of one look
+  (``LOOK_LAWS``) with the pairs of repeats that a look is the mean of, the rule by
+  which a lumen has its looks (``LOOKS_RULES``), a speckle that is correlated along
+  depth, a tail whose weight rises with the calibre and a static noise that grows with
+  the tissue. Every preset keeps the forms with which its numbers were set, and no
+  form is changed alone. ``looks_gain`` is the expected largest of some looks and
+  ``plateau_gain(preset, speckle)`` the unit V of a picture. ``digest(preset)`` is one
+  text for all fields of a preset, ``rests_on_all_scans(name)`` the numbers of a
+  preset that still rest on test pictures of a label set, and ``NOT_CLAIMED`` what a
+  preset must not be taken to claim.
 - :mod:`~vivarium_eye_vessels.octa.surfaces` gives the depth of the surfaces between the
   layers at any place, from the layer file of a network (``from_layer_grid``) or as
   constants (``flat``), and the top and the bottom of a slab by the rule of a preset
   (``slab_bounds``).
 - :mod:`~vivarium_eye_vessels.octa.raster` draws the straight pieces of a network on a
   grid, with numpy alone: how much of every pixel lies over lumen in every depth cell of
-  5 um, how much of that is moving blood, and the looks that the lumen has there
-  (``occupancy``); the same cover without depth for the pieces of a kind or of a bed
-  (``coverage``); and the lines and strokes that labels are made of (``lines``,
-  ``strokes``, ``values_of``). It knows nothing of a device: it is given places in the
-  pixels of its grid and radii and depths in um.
+  5 um, how much of that is moving blood, and the looks that the lumen has there by
+  one of two rules (``occupancy``); the same cover without depth for the pieces of a
+  kind or of a bed (``coverage``); and the lines and strokes that labels are made of
+  (``lines``, ``strokes``, ``values_of``). It knows nothing of a device: it is given
+  places in the pixels of its grid and radii and depths in um.
 - :mod:`~vivarium_eye_vessels.octa.scene` is all of a picture that does not depend on a
   single scan. ``build_scene(nodes, segments, meta, surfaces, preset, centre)`` lays out
   the A-scans of the preset, the fine grid and the depth cells (``Grid``), has the
@@ -34,7 +44,12 @@ that retina. The package has no Vivarium dependency.
   ``check_network`` refuses, by the name of the entry, a network that the instrument
   cannot read; ``border_um`` says how far beyond its field a preset reads one; and
   ``legacy_network`` makes a network of before the exchange format had a version into
-  one that is read.
+  one that is read. The counts of a scene say how many of its pieces are longer than
+  the 15 um that a piece is to be at most (``segments_over_15um``), and its notes that
+  a network was made without a solve of its flow. A role of the exchange format is
+  read by what it is and never by its number or its name: of a piece the instrument
+  asks whether it is a drawn vessel, and where it writes a role itself, it finds the
+  role in the tables of the format.
 - :mod:`~vivarium_eye_vessels.octa.randomise` holds what differs between two scans with
   one device: the frozen record ``Acquisition`` with the fourteen settings of a scan
   (``Acquisition()`` is the nominal scan, ``QUIET`` the scan that shows the noise-free
@@ -45,7 +60,8 @@ that retina. The package has no Vivarium dependency.
   ``PARAMS`` holds the rates and spreads of the settings and ``EVIDENCE`` where each
   comes from. ``STREAMS`` numbers the streams of random numbers of the whole instrument
   and ``generator(seed, stream, *key)`` gives the generator of one; a seed is a whole
-  number from 0 up (``checked_seed``).
+  number from 0 up (``checked_seed``). One stream, ``plateau``, belongs to no scan: the
+  unit V of a preset whose speckle is correlated along depth is computed on it.
 - :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
   seed, acquisition, slabs)`` lays the beam of the scan over every depth cell
   (``cell_under_beam``), reads the cells at the A-scans (``cells_at_a_scans``, which a
@@ -55,11 +71,13 @@ that retina. The package has no Vivarium dependency.
   the volumes and smooths them (``merged``), and displays and exports the pictures
   (``processed``, ``white_of_shot``, ``grey_levels``, ``exported``). It returns a
   ``Shot``: the exported picture of every slab that was asked for, the same before the
-  display curve in units of V, the noise-free signal, and a record of what acted where.
+  display curve in units of V, the noise-free signal, and a record of what acted where,
+  with the forms of the preset that the pictures were made with (``forms``).
   The chain has no static noise, no tails, no reflectance and no motion yet, and
   ``acquire`` refuses a scan that asks for one of them:
   ``Acquisition(background=0, tails=0, motion=0)`` is the scan with speckle and nothing
-  else.
+  else, and ``settings_without_a_step()`` gives the settings that are refused, each
+  with the value at which its step does nothing.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

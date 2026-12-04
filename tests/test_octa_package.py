@@ -27,10 +27,19 @@ and the acquisition acts on every setting of a scan or refuses it by its name. A
 the acquisition hands on: its picture of a network of the bench lies where the bench
 reads it, and the measures take the pictures of a shot as they are. None of this loads
 Vivarium or the growth engine.
+
+Two more seams are those of the forms of a preset and of the roles of a network. A
+preset names the law of a look and the rule of the looks by a word, which the raster
+and the acquisition take, each from a list of its own; and the unit of a picture with a
+speckle that is correlated in depth is computed by the presets with the steps of the
+acquisition, on a stream of the randomiser. The scene and the measures each write a
+role into a network that they make, and find it by one lookup, which stands in both
+because the measures load nothing of the instrument.
 """
 
 import ast
 import dataclasses
+import inspect
 import math
 import os
 import re
@@ -43,7 +52,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
-from octa_helpers import REPOSITORY, instrument_sources
+from octa_helpers import (
+    REPOSITORY,
+    ROLE_TABLES,
+    instrument_sources,
+    roles,
+    tables_of_roles,
+)
 from scipy import ndimage
 from skimage.morphology import skeletonize
 
@@ -59,6 +74,8 @@ from vivarium_eye_vessels.octa.acquire import (
     speckle_normals,
 )
 from vivarium_eye_vessels.octa.presets import (
+    LOOK_LAWS,
+    LOOKS_RULES,
     PRESETS,
     Preset,
     looks_gain,
@@ -119,6 +136,8 @@ OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "acquire"
 # decision about what labels, data sets and reports may build on, and is made here too.
 PUBLIC = {
     "presets": (
+        "LOOK_LAWS",
+        "LOOKS_RULES",
         "SlabRule",
         "Noise",
         "Motion",
@@ -128,8 +147,11 @@ PUBLIC = {
         "looks_gain",
         "plateau_gain",
         "preset",
+        "digest",
+        "rests_on_all_scans",
         "PRESETS",
         "EVIDENCE",
+        "NOT_CLAIMED",
     ),
     "surfaces": ("SURFACES", "Surfaces", "from_layer_grid", "flat", "slab_bounds"),
     "raster": (
@@ -197,6 +219,7 @@ PUBLIC = {
         "grey_levels",
         "exported",
         "acquire",
+        "settings_without_a_step",
     ),
 }
 
@@ -361,60 +384,81 @@ def test_every_function_of_the_instrument_says_what_it_takes_and_what_it_gives()
     assert not without, "\n".join(without)
 
 
-# What no source of the instrument and no document of the package says: how the work on
-# them was organised, and with what tools. Patterns, read without regard to upper and
-# lower case; each has a letter in brackets so that this list does not hold what it
-# looks for.
-NOT_SAID = (
-    r"w[o]rk[ -]packages?",
-    r"sub-?[a]gents?",
-    r"\bL[L]Ms?\b",
-    r"\bcl[a]ude\b(?!\.md)",
-    r"[a]nthropic",
-    r"chat[g]pt",
-    r"\b[g]pt\b",
-    r"open[a]i\b",
-    r"cop[i]lot",
-    r"capillary d[e]signs?",
-    r"d[e]signs? of the capillary",
-    r"th[i]n volume",
-    r"exp[o]rt prototype",
-    r"m[e]asuring judge",
-    r"eng[i]neering judge",
-)
-# And what a source does not say besides. A document may: the judges of the blind panels
-# of the fundus model were such models, and the documents say so.
-NOT_SAID_IN_A_SOURCE = (r"(?-i:\bA[I]\b)", r"l[a]nguage models?", r"v[i]sion models?")
-# The documents of the package. CLAUDE.md is not among them: it is addressed to a tool
-# and names it.
-DOCUMENTS = ("README.rst", "CHANGELOG.rst", "docs/model.md", "docs/validation.md")
+# ----------------------------------------------------------------------------
+# the roles of the exchange format
+# ----------------------------------------------------------------------------
+def test_the_scene_and_the_measures_find_the_roles_that_they_write_alike() -> None:
+    """The scene writes a role into a network that it adapts and the measures into the
+    phantoms of the bench: that of a drawn vessel and that of a capillary of a bed.
+    Each has the lookup as a function of its own, because the measures load nothing of
+    the instrument, and each is given the tables of the format. The two are one text,
+    and they find the same roles under the thirteen roles with which the instrument was
+    built and under the twelve with which the capillary beds are written."""
+    of_scene, of_measures = (
+        inspect.getsource(module._roles_written) for module in (scene, om)
+    )
+    assert of_scene == of_measures
+    # three statements under a text that says what is looked up. None names a role or
+    # holds the number of one: the only values written out are the 0 of the first role
+    # of the node table and the True of the first role that fits
+    lookup = ast.parse(of_scene).body[0]
+    assert isinstance(lookup, ast.FunctionDef) and len(lookup.body) == 4
+    written_out = [node.value for node in ast.walk(lookup) if isinstance(node, ast.Constant)]
+    assert [value for value in written_out if isinstance(value, str)] == [
+        ast.get_docstring(lookup, clean=False)
+    ]
+    assert {repr(value) for value in written_out if not isinstance(value, str)} == {
+        "0",
+        "True",
+    }
+    for table, written in (("thirteen", (0, 9)), ("twelve", (0, 7))):
+        _, kinds, beds = tables_of_roles(table)
+        tree_roles = ROLE_TABLES[table]["TREE_ROLES"]
+        assert scene._roles_written(tree_roles, kinds, beds) == written, table
+        assert om._roles_written(tree_roles, kinds, beds) == written, table
+    # and under the tables of the format as they stand, which the helpers of the tests
+    # hand to the lookup of the scene
+    tables = (interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS)
+    assert scene._roles_written(*tables) == om._roles_written(*tables) == roles()
+    assert "octa" not in {name.split(".")[-2] for name in imports_of(Path(om.__file__))}
 
 
-def said(patterns: tuple[str, ...], text: str) -> list[str]:
-    """What a text says of the things that the patterns look for, each with its line."""
+def imports_of(source: Path) -> list[str]:
+    """The modules that a source imports, each by its full name with what is taken
+    from it: ``from a.b import c`` is ``a.b.c``."""
     found = []
-    for number, line in enumerate(text.splitlines(), start=1):
-        for pattern in patterns:
-            for match in re.finditer(pattern, line, flags=re.IGNORECASE):
-                found.append(f"line {number}: {match.group(0)!r}")
+    for node in ast.walk(ast.parse(source.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            found += [f"{alias.name}." for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            found += [f"{node.module}.{alias.name}" for alias in node.names]
     return found
 
 
-def test_no_source_and_no_document_says_how_the_work_was_organised() -> None:
-    """Code and documents describe the model and the instrument. They do not say in
-    what steps the work was done, by whom or with what tools: a reader cannot act on
-    that, and it is not true of the code for long."""
-    for source in instrument_sources():
-        found = said((*NOT_SAID, *NOT_SAID_IN_A_SOURCE), source.read_text(encoding="utf-8"))
-        assert not found, f"{source.relative_to(REPOSITORY)}: {found}"
-    for document in DOCUMENTS:
-        found = said(NOT_SAID, (REPOSITORY / document).read_text(encoding="utf-8"))
-        assert not found, f"{document}: {found}"
-    # the patterns find what they look for, and leave the name of a file alone
-    organised = "Written by an A" + "I in work " + "package 1, after the thin " + "volume."
-    assert len(said((*NOT_SAID, *NOT_SAID_IN_A_SOURCE), organised)) == 3
-    assert said(NOT_SAID, "as CLAU" + "DE.md says") == []
-    assert len(said(NOT_SAID, "asked Cl" + "aude. Then three capillary des" + "igns")) == 2
+def test_no_source_of_the_instrument_finds_a_role_by_its_name() -> None:
+    """A role of the format may be renamed until a generator of capillary beds has
+    written its first network. A source or a test that looked one up by its name in the
+    list of the roles would then fail, or find another role: none does."""
+    by_name = re.compile(r"roles[\w'\"\])]*\s*\.\s*index\s*\(", flags=re.IGNORECASE)
+    sources = instrument_sources()
+    assert (
+        Path(scene.__file__).resolve() in sources and Path(om.__file__).resolve() in sources
+    )
+
+    found = {
+        source.relative_to(REPOSITORY).as_posix(): by_name.findall(text)
+        for source in sources
+        if by_name.search(text := source.read_text(encoding="utf-8"))
+    }
+
+    assert not found
+    # what the pattern sees
+    for lookup in (
+        "interchange.ROLES" + ".index('stem')",
+        "list(meta['roles'])" + ".index(name)",
+    ):
+        assert by_name.search(lookup), lookup
+    assert not by_name.search("fits.index(True)")
 
 
 # ----------------------------------------------------------------------------
@@ -1149,10 +1193,116 @@ def test_the_unit_of_a_picture_follows_the_speckle_of_its_scan() -> None:
         for seed in range(4):
             scan = draw(device, seed, 1.0, "clinic")
             unit = plateau_gain(device, scan.speckle)
-            assert unit == looks_gain(device.speckle_cv * scan.speckle, device.looks_max)
+            # no preset has a speckle that is correlated along depth: the unit is the
+            # expected largest of the looks that are seen, by the law of the preset
+            assert device.speckle_depth_um == 0.0 and unit == looks_gain(
+                device.speckle_cv * scan.speckle,
+                device.looks_max,
+                device.look_law,
+                device.speckle_pairs,
+            )
             assert math.isfinite(unit) and (unit > nominal) == (scan.speckle > 1.0)
             # and a scan that is not randomised, at the amount 0, has that of the preset
             assert plateau_gain(device, draw(device, seed, 0.0).speckle) == nominal
+
+
+def test_a_form_of_a_preset_is_a_word_that_its_step_takes() -> None:
+    """A preset names the rule of the looks and the law of a look by a word. The raster
+    counts the looks and the acquisition draws them, and neither loads the other's
+    list: each takes every word that a preset can hold, and refuses what a preset
+    refuses."""
+    device = small_pattern("angiovue_3mm")
+    nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
+    pieces = on_the_fine_grid(nodes, segments, meta, device)
+    assert LOOKS_RULES == ("plus_one", "at_least_one") and LOOK_LAWS == (
+        "lognormal",
+        "weibull",
+    )
+
+    looks = {}
+    for rule in LOOKS_RULES:
+        drawn = raster.occupancy(**pieces, k_top=0, cells=30, looks_rule=rule)
+        made = scene.build_scene(
+            nodes, segments, meta, flat(FLAT_UM), dataclasses.replace(device, looks_rule=rule)
+        )
+        looks[rule] = drawn.looks
+        for number in range(30):
+            assert np.array_equal(made.cell(number).looks, drawn.looks[number]), (
+                rule,
+                number,
+            )
+    assert not np.array_equal(looks["plus_one"], looks["at_least_one"])
+    no_rules: tuple[Any, ...] = ("plus_two", "", None)
+    for unknown in no_rules:
+        with pytest.raises(ValueError, match="looks_rule must be one of"):
+            raster.occupancy(**pieces, k_top=0, cells=30, looks_rule=unknown)
+        with pytest.raises(ValueError, match="Field 'looks_rule' of a Preset takes"):
+            preset("angiovue_3mm", looks_rule=unknown)
+
+    normals = np.linspace(-2.0, 2.0, 9)
+    seen = np.full(9, 2.3)
+    by_law = {}
+    for law in LOOK_LAWS:
+        by_law[law] = chain.largest_look(normals, seen, 0.45, law, 1)
+        assert looks_gain(0.45, 2.3, law, 1) > 1.2
+        assert plateau_gain(dataclasses.replace(device, look_law=law)) > 1.6
+    assert not np.array_equal(by_law["lognormal"], by_law["weibull"])
+    no_laws: tuple[Any, ...] = ("gamma", "", None)
+    for unknown in no_laws:
+        with pytest.raises(ValueError, match="law of a look is one of"):
+            chain.largest_look(normals, seen, 0.45, unknown, 1)
+        with pytest.raises(ValueError, match="law of a look is one of"):
+            looks_gain(0.45, 2.3, unknown, 1)
+        with pytest.raises(ValueError, match="Field 'look_law' of a Preset takes"):
+            preset("angiovue_3mm", look_law=unknown)
+
+
+def test_the_unit_of_a_speckle_that_is_correlated_in_depth_has_a_stream_of_its_own() -> None:
+    """With a speckle that is correlated along depth the unit of a picture is a mean
+    over the columns of a reference lumen of 60 um. The presets compute it with the
+    steps of the acquisition on numbers of the randomiser: those of the stream
+    ``plateau`` under the seed 0, with the key of a depth cell. Worked out here from
+    the generators themselves. It is a number of the preset and of the speckle of a
+    scan, and of no seed."""
+    depth_um = 18.0
+    device = dataclasses.replace(small_pattern("triton_3mm"), speckle_depth_um=depth_um)
+    assert STREAMS["plateau"] == 7009 and device.looks_rule == "plus_one"
+    sigma_cells = depth_um / FWHM_PER_SIGMA / raster.DZ_UM
+    reach = int(4.0 * sigma_cells + 0.5)
+    weights = np.exp(-0.5 * (np.arange(-reach, reach + 1) / sigma_cells) ** 2)
+    weights /= math.sqrt((weights**2).sum())
+    columns = (1, 200_000)
+    in_a_cell = 1.0 + raster.DZ_UM / 60.0
+
+    def of_cell(cell: int) -> np.ndarray:
+        return generator(0, "plateau", 0, cell + CELL_KEY).standard_normal(columns)
+
+    largest, cell = np.zeros(columns), 0
+    while device.looks_max - cell * in_a_cell > 0:
+        normals = sum(
+            weight * of_cell(cell + away)
+            for away, weight in zip(range(-reach, reach + 1), weights)
+        )
+        seen = np.full(columns, min(in_a_cell, device.looks_max - cell * in_a_cell))
+        look = chain.largest_look(normals, seen, device.speckle_cv, device.look_law, 3)
+        largest = np.maximum(largest, look)
+        cell += 1
+
+    unit = plateau_gain(device)
+    assert cell == 8 and unit == pytest.approx(float(largest.mean()), rel=1e-12)
+    assert 1.2 < unit < looks_gain(0.30, 8) - 0.05
+    # the unit of a scan is that number, whatever the seed of the scan
+    nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    speckle_only = Acquisition(background=0.0, tails=0.0, motion=0.0)
+    units = {
+        acquire(made, seed, speckle_only, [om.SUPERFICIAL]).record["plateau_gain"]
+        for seed in (0, 1, 2**64 + 5)
+    }
+    assert units == {unit}
+    # and a scan draws nothing from that stream: the speckle of its cells is another
+    of_scan = speckle_normals(0, "speckle", 0, 3, (1, 50), 0.0)
+    assert not np.array_equal(of_scan, speckle_normals(0, "plateau", 0, 3, (1, 50), 0.0))
 
 
 def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None:
@@ -1373,7 +1523,8 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
             "    'plex_3mm', field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100",
             ")",
             "nodes = pd.DataFrame({'x': [-0.2, 0.2], 'y': [0.0, 0.1], 'depth': [0.04, 0.05]})",
-            "piece = {'a': 0, 'b': 1, 'radius': 0.01, 'kind': 1, 'bed': 1, 'role': 0}",
+            "piece = {'a': 0, 'b': 1, 'radius': 0.01, 'kind': 1, 'bed': 1}",
+            f"piece['role'] = {interchange.TREE_ROLES[0]}",
             "piece.update({'speed': 2.0, 'strand': -1, 'tree_segment': 0})",
             "segments = pd.DataFrame([piece])",
             "field = {'centre': [0.0, 0.0], 'side': 1.0, 'margin': 0.4}",

@@ -5,10 +5,12 @@ shots.
 The networks are made here: straight level vessels as the tables and the description
 that the instrument reads, in a field of 1 mm that a small pattern of 100 A-scans a side
 takes; a little eye with two capillary beds; the synthetic network on which the core of
-the instrument is first checked; and a dense network for what a scan costs. This is no
-test file: the test files import it by its name, and so do the scripts that a test runs
-in a process of its own, which is why nothing here needs a test to be running but
-``cached``, which skips one.
+the instrument is first checked; and a dense network for what a scan costs. The roles of
+their pieces are read from the tables of the exchange format as they stand when a
+network is made, and two tables of roles are held here for the tests that put one of
+them in the place of the format's own. This is no test file: the test files import it
+by its name, and so do the scripts that a test runs in a process of its own, which is
+why nothing here needs a test to be running but ``cached``, which skips one.
 """
 
 import hashlib
@@ -25,7 +27,12 @@ import pytest
 from vivarium_eye_vessels.octa.acquire import Shot, acquire
 from vivarium_eye_vessels.octa.presets import Preset, preset
 from vivarium_eye_vessels.octa.randomise import Acquisition
-from vivarium_eye_vessels.octa.scene import FLAT_DEPTHS_UM, Scene, build_scene
+from vivarium_eye_vessels.octa.scene import (
+    FLAT_DEPTHS_UM,
+    Scene,
+    _roles_written,
+    build_scene,
+)
 from vivarium_eye_vessels.octa.surfaces import Surfaces, flat
 from vivarium_eye_vessels.retina import interchange
 from vivarium_eye_vessels.vnv import reference_data
@@ -34,8 +41,6 @@ REPOSITORY = Path(__file__).resolve().parent.parent
 # The package as the repository holds it, which an installed copy is built from.
 SOURCE = REPOSITORY / "src" / "vivarium_eye_vessels"
 ARTERY, VEIN, CAPILLARY = 1, 2, 3
-KEPT_VESSEL = interchange.ROLES.index("kept vessel of the node table")
-CAPILLARY_OF_A_BED = interchange.ROLES.index("capillary of a bed")
 FLAT = flat(FLAT_DEPTHS_UM)
 # Length of the pieces of the networks that are built here, mm.
 PIECE = 0.010
@@ -64,6 +69,90 @@ def instrument_sources() -> list[Path]:
 # ----------------------------------------------------------------------------
 # the networks that the tests build
 # ----------------------------------------------------------------------------
+def roles() -> tuple[int, int]:
+    """The two roles that the networks of the tests hold: that of a drawn vessel, the
+    first role of the node table, and that of a capillary of a bed. Both are read from
+    the tables of the exchange format as they stand when a network is made, by the
+    lookup of the instrument, and neither is a number or a name that is written here."""
+    drawn, of_a_bed = _roles_written(
+        interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS
+    )
+    assert drawn == interchange.TREE_ROLES[0]
+    return drawn, of_a_bed
+
+
+# Two tables of roles of the exchange format, each role with the kinds and the beds that
+# a piece of it can have, and with the constants that go with a table: the thirteen
+# roles with which the instrument was built, and the twelve with which the capillary
+# beds are written. The roles of the format may change until a generator of beds has
+# written its first network, and the instrument reads and writes a network under
+# either, because it finds a role by what it is: a capillary of a bed is the tenth role
+# of the one table and the eighth of the other.
+ROLE_TABLES: dict[str, dict[str, Any]] = {
+    "thirteen": {
+        "roles": (
+            ("kept vessel of the node table", (ARTERY, VEIN), (1,)),
+            ("pathway vessel of the node table", (ARTERY, VEIN), (1,)),
+            ("feeding arteriole", (ARTERY,), (4,)),
+            ("postcapillary venule", (VEIN,), (4,)),
+            ("diving arteriole", (ARTERY,), (4,)),
+            ("terminal arteriole of the deep bed", (ARTERY,), (3,)),
+            ("venule of the intermediate bed", (VEIN,), (4,)),
+            ("collecting venule of the deep bed", (VEIN,), (4,)),
+            ("converging venule of the deep bed", (VEIN,), (3,)),
+            ("capillary of a bed", (CAPILLARY,), (0, 1, 2, 3)),
+            ("terminal ring", (CAPILLARY,), (0, 1, 2, 3)),
+            ("radial capillary of the nerve fibre layer", (CAPILLARY,), (0,)),
+            ("capillary between beds", (CAPILLARY,), (4,)),
+        ),
+        "TREE_ROLES": (0, 1),
+        "PATHWAY_ROLES": (1, 2, 3, 4, 5, 6, 7, 8),
+        "RING_ROLE": 10,
+    },
+    "twelve": {
+        "roles": (
+            ("kept segment of the node table", (ARTERY, VEIN), (1,)),
+            ("stem", (ARTERY, VEIN), (1,)),
+            ("arteriole of a bed", (ARTERY,), (0, 1, 2, 3)),
+            ("venule of a bed", (VEIN,), (0, 1, 2, 3)),
+            ("arteriole between beds", (ARTERY,), (4,)),
+            ("venule between beds", (VEIN,), (4,)),
+            ("collecting venule of the deep bed", (VEIN,), (3,)),
+            ("capillary of a bed", (CAPILLARY,), (1, 2, 3)),
+            ("terminal ring", (CAPILLARY,), (1,)),
+            ("innermost capillary of a deeper bed", (CAPILLARY,), (2, 3)),
+            ("radial capillary of the nerve fibre layer", (CAPILLARY,), (0,)),
+            ("capillary between beds", (CAPILLARY,), (4,)),
+        ),
+        "TREE_ROLES": (0, 1),
+        "PATHWAY_ROLES": (1, 2, 3, 4, 5, 6),
+        "RING_ROLE": 8,
+    },
+}
+
+
+def tables_of_roles(table: str) -> tuple[tuple[str, ...], tuple[Any, ...], tuple[Any, ...]]:
+    """The names, the kinds and the beds of the roles of one of the two tables."""
+    rows = ROLE_TABLES[table]["roles"]
+    return (
+        tuple(name for name, _, _ in rows),
+        tuple(kinds for _, kinds, _ in rows),
+        tuple(beds for _, _, beds in rows),
+    )
+
+
+def with_roles(patch: pytest.MonkeyPatch, table: str) -> tuple[str, ...]:
+    """Put one of the two tables of roles into the exchange format for as long as the
+    patch of a test lasts, and return the names of its roles."""
+    names, kinds, beds = tables_of_roles(table)
+    patch.setattr(interchange, "ROLES", names)
+    patch.setattr(interchange, "ROLE_KINDS", kinds)
+    patch.setattr(interchange, "ROLE_BEDS", beds)
+    for constant in ("TREE_ROLES", "PATHWAY_ROLES", "RING_ROLE"):
+        patch.setattr(interchange, constant, ROLE_TABLES[table][constant])
+    return names
+
+
 def vessel(
     point: tuple[float, float],
     degrees: float,
@@ -97,8 +186,9 @@ def network(
     """Straight vessels as the nodes, the segments and the description that the
     instrument reads: each vessel in pieces of 10 um, of which those are kept whose
     middle lies in the square of field and margin. A capillary is a capillary of a bed
-    and a strand of its own; an artery or a vein is a kept vessel on a row of its own.
+    and a strand of its own; an artery or a vein is a drawn vessel on a row of its own.
     The tables have two columns more than the instrument reads."""
+    drawn_role, capillary_role = roles()
     half = side / 2 + margin
     reach = PIECE * math.ceil(1.5 * half / PIECE)
     along = np.arange(-reach, reach + PIECE / 2, PIECE)
@@ -121,7 +211,7 @@ def network(
                     "radius": each["radius"],
                     "kind": np.int8(each["kind"]),
                     "bed": np.int8(each["bed"]),
-                    "role": np.int8(CAPILLARY_OF_A_BED if capillary else KEPT_VESSEL),
+                    "role": np.int8(capillary_role if capillary else drawn_role),
                     "flow": each["speed"] * math.pi * each["radius"] ** 2,
                     "speed": each["speed"],
                     "strand": np.int64(number if capillary else -1),
@@ -185,8 +275,11 @@ def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     artery, a vein and an artery: through (0, 0.95) at 8 degrees, through (0, -0.85) at
     -6 degrees and through (-1.0, 0) at 96 degrees. Nodes every 0.010 from -2.8 to +2.8
     along each line; a piece is kept when both its nodes lie in the square of half side
-    1.9. No vessel has a speed. The avascular zone is a circle of radius 0.30.
+    1.9. Every piece has the label of the superficial bed, as a capillary of a bed and
+    a drawn vessel of the exchange format have it. No vessel has a speed. The avascular
+    zone is a circle of radius 0.30.
     """
+    drawn_role, capillary_role = roles()
     along = np.arange(-2.8, 2.8 + 1e-9, 0.010)
     places, pieces, count = [], [], 0
 
@@ -208,8 +301,8 @@ def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
                     "b": first + 1,
                     "radius": radius,
                     "kind": np.int8(kind),
-                    "bed": np.int8(0 if capillary else 1),
-                    "role": np.int8(CAPILLARY_OF_A_BED if capillary else KEPT_VESSEL),
+                    "bed": np.int8(interchange.SUPERFICIAL),
+                    "role": np.int8(capillary_role if capillary else drawn_role),
                     "speed": np.nan,
                     "strand": np.int64(-1),
                     "tree_segment": np.int64(-1),
@@ -267,8 +360,9 @@ def dense_network(device: Preset, spacing: float) -> Tables:
         count += len(x)
     nodes = pd.DataFrame(np.concatenate(places), columns=["x", "y", "depth"])
     segments = pd.concat(tables, ignore_index=True)
-    segments["bed"] = 1
-    segments["role"] = np.where(segments["kind"] == CAPILLARY, 9, 0)
+    segments["bed"] = interchange.SUPERFICIAL
+    drawn_role, capillary_role = roles()
+    segments["role"] = np.where(segments["kind"] == CAPILLARY, capillary_role, drawn_role)
     segments["speed"] = 1.3
     segments["strand"] = -1
     segments["tree_segment"] = -1

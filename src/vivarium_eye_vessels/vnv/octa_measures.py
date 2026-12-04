@@ -2259,6 +2259,24 @@ class _Line:
     pieces: int | None = None
 
 
+def _roles_written(
+    tree_roles: Sequence[int],
+    role_kinds: Sequence[Sequence[int]],
+    role_beds: Sequence[Sequence[int]],
+) -> tuple[int, int]:
+    """The two roles that are written into a network that is made here, read from the
+    tables of the exchange format: that of a drawn vessel, the first role of the node
+    table, and that of a capillary of a bed, the first role whose only kind is the
+    capillary and whose beds hold the superficial bed. A role is found by what it is,
+    never by its number or by its name."""
+    capillary, superficial = (interchange.CAPILLARY,), interchange.SUPERFICIAL
+    fits = [
+        tuple(kinds) == capillary and superficial in beds
+        for kinds, beds in zip(role_kinds, role_beds)
+    ]
+    return tree_roles[0], fits.index(True)
+
+
 def _phantom(
     lines: Sequence[_Line], field_mm: float, made_of: dict[str, Any]
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
@@ -2267,12 +2285,15 @@ def _phantom(
 
     A line is cut into pieces of 10 um, counted from its point, and a piece is kept when
     its middle lies in field and margin. A capillary is a capillary of a bed and a strand
-    of its own; an artery or a vein is a kept vessel of the node table on a row of its
-    own. ``made_of`` becomes the parameters of the description.
+    of its own; an artery or a vein is a drawn vessel of the node table on a row of its
+    own. Both roles are read from the tables of the format (:func:`_roles_written`).
+    ``made_of`` becomes the parameters of the description.
     """
     half = field_mm / 2 + PHANTOM_MARGIN_MM
     low, high = np.rint(interchange.NM_PER_MM * -half), np.rint(interchange.NM_PER_MM * half)
-    capillary_role = interchange.ROLES.index("capillary of a bed")
+    drawn_role, capillary_role = _roles_written(
+        interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS
+    )
     places, pieces = [], []
     count = 0
     for number, line in enumerate(lines):
@@ -2300,7 +2321,7 @@ def _phantom(
                     "radius": line.radius,
                     "kind": line.kind,
                     "bed": interchange.SUPERFICIAL,
-                    "role": capillary_role if capillary else interchange.TREE_ROLES[0],
+                    "role": capillary_role if capillary else drawn_role,
                     "flow": line.speed * np.pi * line.radius**2,
                     "speed": line.speed,
                     "strand": number if capillary else -1,

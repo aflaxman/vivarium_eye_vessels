@@ -40,7 +40,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
-from octa_helpers import instrument_sources
+from octa_helpers import instrument_sources, roles, with_roles
 from scipy import ndimage
 from scipy.special import erf
 from skimage.morphology import skeletonize
@@ -956,9 +956,10 @@ REFERENCE_NUMBERS: dict[str, dict[str, float]] = {
     },
 }
 # The reference scan itself, as SHA-256 of its grey levels: the numbers are held for this
-# picture and for no other. Of all digests of pictures in the tests of the instrument it
-# is the one that is carried from machine to machine: the others compare two runs on one
-# machine. The picture is made with filters in floating point and rounded to whole grey
+# picture and for no other. Of the digests of pictures in the tests of the instrument
+# this one, and those of one shot of every preset in the tests of the acquisition, are
+# carried from machine to machine: the others compare two runs on one machine. The
+# picture is made with filters in floating point and rounded to whole grey
 # levels, so a numerical library that rounds a last digit otherwise can move a pixel by
 # one level; with numpy held to three sets of processor instructions on one machine it
 # stayed. Where it moves and neither the generator nor the way the picture is built has
@@ -2521,6 +2522,9 @@ def test_a_phantom_is_a_network_of_the_exchange_format() -> None:
     tangent = np.array([np.sin(np.radians(10.0)), np.cos(np.radians(10.0))])
     normal = np.array([np.cos(np.radians(10.0)), -np.sin(np.radians(10.0))])
     spacing = 3.0 * 0.86 / 14
+    # the roles of a drawn vessel and of a capillary of a bed, as the instrument finds
+    # them in the tables of the format
+    drawn_role, capillary_role = roles()
     for k, (vessel, (point, along, across)) in enumerate(
         zip(sorted(vessels, key=lambda v: v["point"][0]), places, strict=True)
     ):
@@ -2538,7 +2542,7 @@ def test_a_phantom_is_a_network_of_the_exchange_format() -> None:
         pieces = vessel["pieces"]
         capillary = lumens[k] < 10.5
         assert set(pieces["kind"]) == {interchange.CAPILLARY if capillary else 1}
-        assert set(pieces["role"]) == {9 if capillary else 0}
+        assert set(pieces["role"]) == {capillary_role if capillary else drawn_role}
         assert set(pieces["bed"]) == {1} and set(pieces["pathway"]) == {-1}
         assert set(pieces["strand"]) == {k if capillary else -1}
         assert set(pieces["tree_segment"]) == {-1 if capillary else k}
@@ -2559,6 +2563,33 @@ def test_a_phantom_is_a_network_of_the_exchange_format() -> None:
     assert len(places) == 9 and len(vessels_of(far, apart)) == 7
     assert set(apart["tree_segment"]) == set(range(1, 8))
     assert set(far["depth"]) == {0.115}
+
+
+@pytest.mark.parametrize("table, written", [("thirteen", (0, 9)), ("twelve", (0, 7))])
+def test_a_phantom_has_the_roles_of_the_table_in_force(
+    monkeypatch: pytest.MonkeyPatch, table: str, written: tuple[int, int]
+) -> None:
+    """A phantom finds the two roles that it writes in the tables of the format, by what
+    a role is and not by a number or a name: with either table of roles in the place of
+    the format's own, the thirteen with which the measures were built and the twelve
+    with which the capillary beds are written, it is a network of the format."""
+    names = list(with_roles(monkeypatch, table))
+    drawn_role, capillary_role = written
+
+    nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], 1.0, 10.0, speeds=[1.0, 12.0])
+    empty = om.empty_field(1.0)
+
+    interchange.validate(nodes, segments, meta)
+    interchange.validate(*empty)
+    capillary = segments["kind"].to_numpy() == interchange.CAPILLARY
+    assert capillary.any() and not capillary.all()
+    assert np.array_equal(segments["role"], np.where(capillary, capillary_role, drawn_role))
+    assert set(empty[1]["role"]) == {capillary_role}
+    assert meta["roles"] == names == empty[2]["roles"]
+    assert names[capillary_role] == "capillary of a bed"
+    # the lookup of the measures, given the tables
+    tables = (interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS)
+    assert om._roles_written(*tables) == written == roles()
 
 
 def test_a_field_without_vessels_holds_one_piece_far_from_the_field() -> None:

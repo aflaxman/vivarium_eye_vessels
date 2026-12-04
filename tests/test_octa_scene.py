@@ -1,6 +1,6 @@
 """The scene of the OCTA instrument: what is refused, the grids and the depth axis, the
-cells, the slabs, the flow weights, counts and notes, what a scene keeps, and networks
-from before the exchange format had a version.
+cells, the slabs, the flow weights, counts and notes, what a scene keeps, the roles of
+the exchange format, and networks from before the exchange format had a version.
 
 The networks of these tests are made by ``octa_helpers``, which the tests of the
 acquisition share: straight level vessels, as the tables and the description that the
@@ -9,7 +9,9 @@ and a mesh of capillaries with three wide vessels in a field of 3 mm. What a sce
 to hold is worked out a second time with code of the tests' own: places by the formulas
 of the grids, the cells by one call of the raster for all cells at once, the cells of a
 slab by comparing the centre of every cell with its bounds, the lumen of a slab from
-the cells.
+the cells. A role of a piece is never a number of these tests: what makes a network is
+run with each of two tables of roles in the place of the format's own, and has to write
+the roles of that table.
 
 A scene is the first of three steps: it is acquired, and labels are made of it. What
 the later steps decide about an input (a seed, a slab, a setting of an acquisition),
@@ -38,16 +40,21 @@ from octa_helpers import (
     CACHED,
     CAPILLARY,
     FLAT,
+    ROLE_TABLES,
     VEIN,
     WITHOUT_SUMS,
     Tables,
     arrays_of,
     cached,
+    dense_network,
     fingerprint,
     gate_network,
     little_eye,
     network,
+    roles,
+    tables_of_roles,
     vessel,
+    with_roles,
 )
 
 from vivarium_eye_vessels.octa import raster, scene
@@ -67,6 +74,9 @@ from vivarium_eye_vessels.retina import interchange
 # The step of the layer grids of these tests, mm.
 GRID_STEP = 0.02
 MB = 2**20
+# How many roles a piece can have, by the list of the exchange format: a role is a place
+# in that list, and no test holds one as a number.
+ROLES = len(interchange.ROLES)
 
 
 @pytest.fixture(autouse=True)
@@ -86,6 +96,16 @@ def small(name: str = "triton_3mm", **changes: Any) -> Preset:
     that A-scans are 10 um apart and a fine pixel is 2.5 um."""
     pattern = {"field_mm": 1.0, "a_scans": 100, "b_scans": 100, "export_pixels": 100}
     return preset(name, **{**pattern, **changes})
+
+
+def unchecked(device: Preset, **values: Any) -> Preset:
+    """A copy of a preset with fields that its record has not checked, which is how a
+    value that the record refuses can still stand in a preset: the record is frozen, and
+    freezing is not checking."""
+    made = copy.copy(device)
+    for name, value in values.items():
+        object.__setattr__(made, name, value)
+    return made
 
 
 def layer_grid(
@@ -130,9 +150,9 @@ def assert_same_scene(one: Scene, other: Scene) -> None:
     assert one.cell_free_layer_um == other.cell_free_layer_um
 
 
-def cells_at_once(made: Scene) -> raster.Occupancy:
+def cells_at_once(made: Scene, looks_rule: str | None = None) -> raster.Occupancy:
     """The cells of a scene by one call of the raster for all its cells, with the pieces
-    of the scene."""
+    of the scene; the looks by the rule of its preset, or by the rule that is named."""
     pieces = made.pieces
     weighted = bool((pieces.weight != 1.0).any())
     return raster.occupancy(
@@ -145,6 +165,7 @@ def cells_at_once(made: Scene) -> raster.Occupancy:
         made.grid.k_top,
         made.grid.cells,
         pieces.weight if weighted else None,
+        looks_rule=made.preset.looks_rule if looks_rule is None else looks_rule,
     )
 
 
@@ -299,7 +320,7 @@ def large_network(segments: int = 400_000) -> Tables:
             "radius": rng.uniform(0.002, 0.04, segments),
             "kind": rng.integers(1, 4, segments).astype(np.int8),
             "bed": rng.integers(0, 5, segments).astype(np.int8),
-            "role": rng.integers(0, 13, segments).astype(np.int8),
+            "role": rng.integers(0, ROLES, segments).astype(np.int8),
             "speed": rng.uniform(0.1, 9.0, segments),
             "strand": np.arange(segments),
             "tree_segment": np.full(segments, -1),
@@ -450,7 +471,12 @@ def changed(table: pd.DataFrame, column: str, row: int, value: Any) -> pd.DataFr
         ("segments", "kind", 2.5, r"Segment 17 has the kind 2\.5; "),
         ("segments", "bed", -1, r"Segment 17 has the bed -1; "),
         ("segments", "bed", 5, r"Segment 17 has the bed 5; "),
-        ("segments", "role", 13, r"Segment 17 has the role 13; .* 0 to 12"),
+        (
+            "segments",
+            "role",
+            ROLES,
+            rf"Segment 17 has the role {ROLES}; .* 0 to {ROLES - 1}",
+        ),
         ("segments", "role", -1, r"Segment 17 has the role -1; "),
         ("segments", "speed", math.inf, r"Segment 17 has the speed inf; "),
         ("segments", "speed", -1e-9, r"Segment 17 has the speed -1e-09; "),
@@ -550,16 +576,18 @@ def test_what_the_instrument_does_not_read_is_ignored(
 
 def test_a_kind_a_bed_or_a_role_that_is_not_known_is_refused(eye: Tables) -> None:
     nodes, segments, meta = eye
-    for column, unknown in (("kind", 4), ("bed", 7), ("role", 13)):
+    for column, unknown in (("kind", 4), ("bed", 7), ("role", ROLES)):
         with pytest.raises(ValueError, match=f"Segment 5 has the {column} {unknown}; "):
             check_network(nodes, changed(segments, column, 5, unknown), meta)
-    # a role is a place in the roles of the description; without them, in the thirteen
-    # of the exchange format
-    last = changed(segments, "role", 5, 12)
+    # a role is a place in the roles of the description; without them, in those of the
+    # exchange format
+    last = changed(segments, "role", 5, ROLES - 1)
     check_network(nodes, last, meta)
     check_network(nodes, last, described(eye, roles=...))
-    with pytest.raises(ValueError, match="Segment 5 has the role 12; .* 0 to 10"):
-        check_network(nodes, last, described(eye, roles=interchange.ROLES[:11]))
+    with pytest.raises(
+        ValueError, match=f"Segment 5 has the role {ROLES - 1}; .* 0 to {ROLES - 3}"
+    ):
+        check_network(nodes, last, described(eye, roles=interchange.ROLES[:-2]))
 
 
 @pytest.mark.parametrize(
@@ -596,6 +624,10 @@ def test_a_pattern_that_is_not_square_is_refused(eye: Tables) -> None:
         ({"field_mm": -3.0}, "Field 'field_mm' of the preset 'triton_3mm' is -3.0; "),
         ({"beam_fwhm_um": -8.6}, "Field 'beam_fwhm_um' of the preset 'triton_3mm' is -8.6; "),
         (
+            {"scatter_inset_um": -1.0},
+            "Field 'scatter_inset_um' of the preset 'triton_3mm' is -1.0; ",
+        ),
+        (
             {"scatter_inset_um": -1e6},
             "Field 'scatter_inset_um' of the preset 'triton_3mm' is -1000000.0; ",
         ),
@@ -605,9 +637,20 @@ def test_a_preset_that_cannot_be_laid_out_is_refused_by_the_field_that_is_wrong(
     eye: Tables, changes: dict[str, Any], said: str
 ) -> None:
     """One field is named, with its value, and no other: a message that lists the rule
-    of every field does not say which of them was broken."""
+    of every field does not say which of them was broken. An inset of the lumen below 0
+    is refused by the record of a preset as well, so the scene is given a preset that no
+    record has checked. Without the refusal of the scene an inset of -1 um would widen
+    every lumen by 2 um without a word, and one of -1 m would ask for a depth axis that
+    no machine holds: the small one comes first, so that it is the one that fails."""
+    if "scatter_inset_um" in changes:
+        with pytest.raises(ValueError, match="'scatter_inset_um' of a Preset takes a number"):
+            small(**changes)
+        device = unchecked(small(), **changes)
+    else:
+        device = small(**changes)
+
     with pytest.raises(ValueError) as refusal:
-        build_scene(*eye, FLAT, small(**changes))
+        build_scene(*eye, FLAT, device)
 
     message = str(refusal.value)
     assert message.startswith(said) and "a scene takes" in message
@@ -1304,6 +1347,7 @@ def test_the_synthetic_network_of_the_first_check(gate: Tables) -> None:
         "segments_in_field": 17374,
         "segments_too_thin": 0,
         "segments_outside_depth_axis": 0,
+        "segments_over_15um": 0,
         "segments_without_speed": 17374,
         "segments_with_speed_0": 0,
         "lumen_fraction": made.counts["lumen_fraction"],
@@ -1317,9 +1361,10 @@ def test_the_synthetic_network_of_the_first_check(gate: Tables) -> None:
     fraction = made.counts["lumen_fraction"]
     assert fraction["superficial"] == fraction["all"] == pytest.approx(0.1558, abs=0.0005)
     assert fraction["deep"] == 0.0
-    # without the key of the cell-free layer, and with an empty deep slab
-    assert len(made.notes) == 2 and "cell_free_layer_um" in made.notes[0]
-    assert made.notes[1].startswith("The slab 'deep' is nearly empty: 0.0000 of the field")
+    # with an empty deep slab; the description has no key of the cell-free layer, which
+    # is no matter for a note where no piece has a speed that the layer could weigh
+    assert len(made.notes) == 1
+    assert made.notes[0].startswith("The slab 'deep' is nearly empty: 0.0000 of the field")
     cell = made.cell(5)
     assert cell.moving is cell.cover and cell.cover.any()
 
@@ -1726,12 +1771,15 @@ def test_the_counts_of_a_scene(eye: Tables, scene_of_eye: Scene) -> None:
         "segments_in_field",
         "segments_too_thin",
         "segments_outside_depth_axis",
+        "segments_over_15um",
         "segments_without_speed",
         "segments_with_speed_0",
         "lumen_fraction",
     ]
     assert counts["segments_in_field"] == len(scene_of_eye.pieces) < len(eye[1])
     assert counts["segments_too_thin"] == counts["segments_outside_depth_axis"] == 0
+    # the pieces of the little eye are 10 um long
+    assert counts["segments_over_15um"] == 0
     assert counts["segments_without_speed"] == counts["segments_with_speed_0"] == 0
     assert list(counts["lumen_fraction"]) == ["superficial", "deep", "all"]
     for name in counts["lumen_fraction"]:
@@ -1740,6 +1788,116 @@ def test_the_counts_of_a_scene(eye: Tables, scene_of_eye: Scene) -> None:
     as_text = json.dumps({**counts, "lumen_fraction": dict(counts["lumen_fraction"])})
     assert json.loads(as_text)["segments_in_field"] == counts["segments_in_field"]
     assert scene_of_eye.notes == ()
+
+
+def test_a_piece_of_more_than_15_um_is_counted() -> None:
+    """A straight piece is to be 15 um long at most, so that it lies in one or two depth
+    cells and in one B-scan. A longer one is drawn as it is, and counted: by its length
+    in space, from end to end in the plane and in depth, and among the pieces of the
+    scene alone."""
+    nodes, segments, meta = network([vessel((0.0, 0.0), 0.0, 6.5, 40.0)])
+    device = small()
+    odd = np.arange(len(nodes)) % 2
+
+    def counted(nodes: pd.DataFrame, segments: pd.DataFrame) -> tuple[int, int]:
+        counts = build_scene(nodes, segments, meta, FLAT, device).counts
+        return counts["segments_over_15um"], counts["segments_in_field"]
+
+    in_field = counted(nodes, segments)[1]
+    assert counted(nodes, segments) == (0, in_field) and 100 < in_field < len(segments)
+    # every second node left out: pieces of 20 um, of which the scene holds half as many
+    doubled = segments.iloc[::2].assign(b=segments["a"].iloc[::2] + 2).reset_index(drop=True)
+    long, held = counted(nodes, doubled)
+    assert long == held and abs(held - in_field / 2) <= 1
+    # the depth counts: 10 um along and 12 um down are 15.6 um, 10 and 11 um are 14.9 um
+    for down_um, over in ((12.0, in_field), (11.0, 0)):
+        zigzag = nodes.assign(depth=nodes["depth"] + down_um / 1000.0 * odd)
+        assert counted(zigzag, segments) == (over, in_field)
+    # a piece of 15 um is not over 15 um, whatever the last digit of its ends
+    for stretch, over_15um in ((1.5, False), (1.501, True)):
+        long, held = counted(nodes.assign(x=stretch * nodes["x"]), segments)
+        assert held > 60 and long == (held if over_15um else 0)
+
+
+@pytest.mark.parametrize(
+    "flow, with_speeds, noted",
+    [
+        ({"solved": False}, False, ["solved"]),
+        ({"solved": False, "cell_free_layer_um": 0.9}, False, ["solved"]),
+        ({"solved": np.False_}, False, ["solved"]),
+        ({}, False, []),
+        (None, False, []),
+        ({"solved": True}, False, []),
+        ({"solved": True}, True, ["layer"]),
+        ({"solved": True, "cell_free_layer_um": 0.9}, True, []),
+        ({"solved": False}, True, ["solved", "layer"]),
+    ],
+)
+def test_a_network_without_a_solve_gets_one_note(
+    eye: Tables, flow: dict[str, Any] | None, with_speeds: bool, noted: list[str]
+) -> None:
+    """A network that was made without a solve has no speed on any piece and says so in
+    its description. Its scene says it once: every piece is rendered with its full
+    signal. That the description gives no layer without cells is no matter for a note
+    where no piece has a speed that the layer would be read for."""
+    nodes, segments, _ = eye
+    if not with_speeds:
+        segments = segments.assign(speed=np.nan, flow=np.nan)
+    meta = described(eye, flow=... if flow is None else flow)
+
+    made = build_scene(nodes, segments, meta, FLAT, small())
+
+    pieces = len(made.pieces)
+    without = 0 if with_speeds else pieces
+    notes = {
+        "solved": (
+            "The description of the network says that its flow is not solved "
+            f"(flow['solved'] is False): {without} of the {pieces} pieces of the scene "
+            "have no speed, and a piece without a speed is rendered with its full signal."
+        ),
+        "layer": (
+            "The description of the network gives no flow['cell_free_layer_um']: the "
+            "layer without cells is taken to be 0.9 um thick."
+        ),
+    }
+    assert list(made.notes) == [notes[name] for name in noted]
+    assert made.counts["segments_without_speed"] == without
+    assert made.cell_free_layer_um == 0.9
+    if not with_speeds:
+        cell = made.cell(11)
+        assert (made.pieces.weight == 1.0).all() and cell.moving is cell.cover
+
+
+def test_a_scene_counts_the_looks_by_the_rule_of_its_preset(
+    eye: Tables, scene_of_eye: Scene
+) -> None:
+    """By which rule a lumen has its looks is a form of the preset, and the scene hands
+    it to the raster: the lumens and their covers are the same under both rules, and the
+    looks are those of the rule."""
+    other = build_scene(*eye, FLAT, small(looks_rule="at_least_one"))
+
+    assert scene_of_eye.preset.looks_rule == "plus_one"
+    assert_cells_of_raster(scene_of_eye)
+    assert_cells_of_raster(other)
+    first, second = arrays_of(scene_of_eye), arrays_of(other)
+    assert list(first) == list(second)
+    differing = [name for name in first if not np.array_equal(first[name], second[name])]
+    assert differing and all(name.endswith(".looks") for name in differing)
+    for made, rule in ((scene_of_eye, "at_least_one"), (other, "plus_one")):
+        by_the_other_rule = cells_at_once(made, looks_rule=rule)
+        number = int(np.flatnonzero(made.occupied)[0])
+        cell = made.cell(made.grid.k_top + number)
+        assert not np.array_equal(cell.looks, by_the_other_rule.looks[number])
+        assert np.array_equal(cell.cover, by_the_other_rule.cover[number])
+    # a lumen has fewer looks where it has one for every cell of its height, or one
+    looks = {
+        name: sum(
+            int(made.cell(k).looks.sum()) for k in range(made.grid.k_top, made.grid.k_bottom)
+        )
+        for name, made in (("plus_one", scene_of_eye), ("at_least_one", other))
+    }
+    assert 0 < looks["at_least_one"] < looks["plus_one"]
+    assert dict(other.counts) == dict(scene_of_eye.counts) and other.notes == ()
 
 
 # ----------------------------------------------------------------------------
@@ -1878,6 +2036,108 @@ def test_what_fails_to_be_made_is_not_kept(eye: Tables) -> None:
 
 
 # ----------------------------------------------------------------------------
+# the roles of the exchange format
+# ----------------------------------------------------------------------------
+# The two roles that the instrument writes, that of a drawn vessel and that of a
+# capillary of a bed, under each of the two tables of roles that the helpers hold.
+WRITTEN = {"thirteen": (0, 9), "twelve": (0, 7)}
+
+
+@pytest.mark.parametrize("table", list(ROLE_TABLES))
+def test_the_roles_that_the_instrument_writes_are_found_by_what_they_are(table: str) -> None:
+    """A drawn vessel is the first role of the node table. A capillary of a bed is the
+    first role whose only kind is the capillary and whose beds hold the superficial bed.
+    Neither a number nor a name finds them, so the same lookup is right under the
+    thirteen roles with which the instrument was built and under the twelve with which
+    the capillary beds are written."""
+    names, kinds, beds = tables_of_roles(table)
+    tree_roles = ROLE_TABLES[table]["TREE_ROLES"]
+
+    drawn, of_a_bed = scene._roles_written(tree_roles, kinds, beds)
+
+    assert (drawn, of_a_bed) == WRITTEN[table]
+    assert (
+        names[drawn].endswith("of the node table") and names[of_a_bed] == "capillary of a bed"
+    )
+    assert set(kinds[drawn]) == {ARTERY, VEIN}
+    fitting = [
+        number
+        for number in range(len(names))
+        if kinds[number] == (CAPILLARY,) and interchange.SUPERFICIAL in beds[number]
+    ]
+    assert fitting[0] == of_a_bed and len(fitting) == 2
+    # the lookup is given the tables and reads nothing else: lists do as well as tuples,
+    # and the names of the roles are not among what it is given
+    as_lists = ([*tree_roles], [[*each] for each in kinds], [[*each] for each in beds])
+    assert scene._roles_written(*as_lists) == WRITTEN[table]
+    # a role that fits and comes earlier is the one that is found
+    earlier = scene._roles_written(tree_roles[::-1], kinds[::-1], beds[::-1])
+    assert earlier == (tree_roles[-1], len(names) - 1 - fitting[-1])
+
+
+@pytest.mark.parametrize("table", list(ROLE_TABLES))
+def test_what_makes_a_network_writes_the_roles_of_the_table_in_force(
+    monkeypatch: pytest.MonkeyPatch, table: str
+) -> None:
+    """That no number is used as a role cannot be read off a source. It is held by
+    running what makes a network, the networks of the tests and the adapter for old
+    networks, with each of the two tables in the place of the format's own: the pieces
+    then carry the two roles of that table, and the instrument reads them."""
+    names = list(with_roles(monkeypatch, table))
+    drawn_role, capillary_role = WRITTEN[table]
+    assert roles() == WRITTEN[table] and len(interchange.ROLES) == len(names)
+    device = small()
+
+    made = {"little eye": little_eye(), "synthetic": gate_network()}
+    made["dense"] = dense_network(device, 0.2)
+    made["through the adapter"] = legacy_network(*old_network(made["little eye"]))[:3]
+    for name, (nodes, segments, meta) in made.items():
+        capillary = segments["kind"].to_numpy() == CAPILLARY
+        assert capillary.any() and not capillary.all(), name
+        written = np.where(capillary, capillary_role, drawn_role)
+        assert np.array_equal(segments["role"], written), name
+        assert meta.get("roles", names) == names, name
+        check_network(nodes, segments, meta)
+        if meta["field"]["side"] == device.field_mm:
+            pieces = build_scene(nodes, segments, meta, FLAT, device).pieces
+            assert set(np.unique(pieces.role)) == {drawn_role, capillary_role}, name
+    assert made["through the adapter"][2]["roles"] == names
+    # a role beyond the roles of the table in force is refused by its number
+    nodes, segments, meta = made["synthetic"]
+    with pytest.raises(
+        ValueError, match=f"Segment 5 has the role {len(names)}; .* 0 to {len(names) - 1}"
+    ):
+        check_network(nodes, changed(segments, "role", 5, len(names)), meta)
+
+
+@pytest.mark.parametrize("read_under", list(ROLE_TABLES))
+def test_a_network_is_read_under_either_table_of_roles(
+    eye: Tables, scene_of_eye: Scene, read_under: str
+) -> None:
+    """A network says in its description which roles its numbers are, and the chain
+    reads no role: a network that was written under the twelve roles is accepted under
+    the thirteen, and the other way round, and its scene is that of the same pieces."""
+    for written_under in ROLE_TABLES:
+        with pytest.MonkeyPatch.context() as patch:
+            names = list(with_roles(patch, written_under))
+            nodes, segments, meta = little_eye()
+        assert meta["roles"] == names
+        assert set(segments["role"]) == set(WRITTEN[written_under])
+
+        with pytest.MonkeyPatch.context() as patch:
+            with_roles(patch, read_under)
+            check_network(nodes, segments, meta)
+            made = build_scene(nodes, segments, meta, FLAT, small())
+
+        first, second = arrays_of(made), arrays_of(scene_of_eye)
+        assert list(first) == list(second)
+        differing = [name for name in first if not np.array_equal(first[name], second[name])]
+        same_roles = set(segments["role"]) == set(eye[1]["role"])
+        assert differing == ([] if same_roles else ["pieces.role"])
+        assert dict(made.counts) == dict(scene_of_eye.counts) and made.notes == ()
+
+
+# ----------------------------------------------------------------------------
 # networks from before the exchange format had a version
 # ----------------------------------------------------------------------------
 def old_network(eye: Tables, own_roles: bool = False) -> Tables:
@@ -1948,9 +2208,12 @@ def test_an_old_network_is_refused_as_it_is_and_accepted_through_the_adapter(
     assert made_nodes is not nodes and made_nodes.equals(nodes)
     assert made_meta is not meta and made_meta["anat"] is not meta["anat"]
     check_network(made_nodes, made_segments, made_meta)
-    # the segments: a kept vessel or a capillary of a bed, and no whole vessel
+    # the segments: a drawn vessel or a capillary of a bed, and no whole vessel
     capillary = segments["kind"].to_numpy() == CAPILLARY
-    assert np.array_equal(made_segments["role"], np.where(capillary, 9, 0))
+    drawn_role, capillary_role = roles()
+    assert np.array_equal(
+        made_segments["role"], np.where(capillary, capillary_role, drawn_role)
+    )
     assert (made_segments["strand"] == -1).all() and (
         made_segments["tree_segment"] == -1
     ).all()
@@ -1965,7 +2228,7 @@ def test_an_old_network_is_refused_as_it_is_and_accepted_through_the_adapter(
         assert made_meta["roles_legacy"] == ["trunk", "branch", "twig", "mesh"]
     # the description
     assert made_meta["format_version"] == 1 and made_meta["legacy"] is True
-    assert made_meta["roles"] == list(interchange.ROLES) and len(made_meta["roles"]) == 13
+    assert made_meta["roles"] == list(interchange.ROLES)
     assert "flow" not in made_meta
     for key, value in meta.items():
         if key != "roles":
@@ -1999,7 +2262,7 @@ def test_a_scene_of_an_old_network_says_what_it_is(eye: Tables, scene_of_eye: Sc
     assert "cell_free_layer_um" in made.notes[1] and made.cell_free_layer_um == 0.9
     # no piece belongs to a whole vessel
     assert (made.pieces.strand == -1).all() and (made.pieces.tree_segment == -1).all()
-    assert set(np.unique(made.pieces.role)) == {0, 9}
+    assert set(np.unique(made.pieces.role)) == set(roles())
     # the vessels are those of the eye, and so are the cells
     assert len(made.pieces) == len(scene_of_eye.pieces)
     for k in range(made.grid.k_top, made.grid.k_bottom):
@@ -2169,7 +2432,7 @@ def test_a_cached_network_is_read_through_the_adapter(name: str) -> None:
 
     assert fingerprint(nodes, segments, meta, grid or {}) == before
     check_network(made_nodes, made_segments, made_meta)
-    assert set(np.unique(made_segments["role"])) == {0, 9}
+    assert set(np.unique(made_segments["role"])) == set(roles())
     assert ("role_legacy" in made_segments) == (grid is not None)
     assert len(made_meta["avascular_zone"]["outline_mm"]) >= 58
     assert surfaces.describe()["kind"] == ("flat" if grid is None else "layer grid")
@@ -2253,8 +2516,9 @@ COST_SCRIPT = """
 import sys, time
 import numpy as np, pandas as pd
 from vivarium_eye_vessels.octa.presets import PRESETS
-from vivarium_eye_vessels.octa.scene import FLAT_DEPTHS_UM, build_scene
+from vivarium_eye_vessels.octa.scene import FLAT_DEPTHS_UM, _roles_written, build_scene
 from vivarium_eye_vessels.octa.surfaces import flat
+from vivarium_eye_vessels.retina import interchange
 
 device, spacing = PRESETS[sys.argv[1]], float(sys.argv[2])
 half = device.field_mm / 2 + 0.4
@@ -2279,7 +2543,10 @@ for degrees, offset, radius, depth, kind in lines:
 nodes = pd.DataFrame(np.concatenate(places), columns=["x", "y", "depth"])
 segments = pd.concat(tables, ignore_index=True)
 segments["bed"] = 1
-segments["role"] = np.where(segments["kind"] == 3, 9, 0)
+drawn, of_a_bed = _roles_written(
+    interchange.TREE_ROLES, interchange.ROLE_KINDS, interchange.ROLE_BEDS
+)
+segments["role"] = np.where(segments["kind"] == 3, of_a_bed, drawn)
 segments["speed"] = 1.3
 segments["strand"] = -1
 segments["tree_segment"] = -1

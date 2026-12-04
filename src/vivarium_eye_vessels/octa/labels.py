@@ -160,7 +160,7 @@ shot does not have, one that keeps or drops whole vessels in a network whose pie
 the beds have no strand, and every policy in a scene of a network from before the
 exchange format had a version. It raises ``NotImplementedError`` for a shot with
 motion or a blink: the displacement of a B-scan and the band of a blink are steps that
-the labels do not have yet, and the acquisition takes no such scan either.
+the labels do not have yet, though the acquisition has them.
 
 Lengths are um unless a name ends in ``_mm`` or ``_px``; a level of brightness is in
 units of V, the level at which a picture shows the plateau of its wide vessels.

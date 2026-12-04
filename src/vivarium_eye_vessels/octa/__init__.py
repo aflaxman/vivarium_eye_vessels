@@ -77,27 +77,30 @@ that retina. The package has no Vivarium dependency.
   and an A-scan with the shift (sx, sy) reads a map of the fine grid sx fine columns to
   the right of its own place and sy fine rows above it. A seed is the same scan at
   every ``motion``: the events of less motion are the first events of more. The
-  acquisition does not take a plan yet.
+  acquisition draws the plan of every scan that it makes.
 - :mod:`~vivarium_eye_vessels.octa.acquire` is one scan of a scene. ``acquire(scene,
-  seed, acquisition, slabs)`` lays the beam of the scan over every depth cell
-  (``cell_under_beam``), reads the cells at the A-scans (``cells_at_a_scans``, which a
-  scene keeps for the width of a beam), counts from the top the looks of blood that each
-  A-scan sees (``looks_seen``), gives every cell the speckle of the largest of its looks
-  (``speckle_normals``, ``largest_look``), projects every slab (``project``) and, a
-  second time, the cells above a slab for the tail that the vessels above leave in it,
-  merges the volumes and smooths them (``merged``), composes every slab of its flow,
-  its tail and its static noise, and displays and exports the pictures (``processed``,
-  ``white_of_shot``, ``grey_levels``, ``exported``). It returns a ``Shot``: the
-  exported picture of every slab that was asked for, the same before the display curve
-  in units of V, the noise-free signal, for a slab from which the device removes
-  projections the picture before the removal, and a record of what acted where, with
-  the forms of the preset that the pictures were made with (``forms``), the
-  reflectance of the scan and the masks of where a tail acted. The chain has no motion
-  yet, and ``acquire`` refuses a scan that asks for it, as the nominal scan does:
-  ``Acquisition(motion=0)`` is the nominal scan without it,
-  ``Acquisition(background=0, tails=0, motion=0)`` the scan with speckle and nothing
-  else, and ``settings_without_a_step()`` gives the two settings that are refused,
-  ``motion`` and ``blinks``, each with the value at which its step does nothing.
+  seed, acquisition, slabs)`` draws the motion of the scan, lays the beam of the scan
+  over every depth cell (``cell_under_beam``), reads the cells at the A-scans, each at
+  the place to which it is displaced (``cells_at_a_scans``, which a scene keeps for
+  the width of a beam and the scan without a displacement), counts from the top the
+  looks of blood that each A-scan sees (``looks_seen``), gives every cell the speckle
+  of the largest of its looks (``speckle_normals``, ``largest_look``), projects every
+  slab (``project``) and, a second time, the cells above a slab for the tail that the
+  vessels above leave in it, dims the B-scans of dark lines and takes those of a blink
+  away, merges the volumes and smooths them (``merged``), composes every slab of its
+  flow, its tail and its static noise, raises the bright lines, and displays and
+  exports the pictures (``processed``, ``white_of_shot``, ``grey_levels``,
+  ``exported``). It returns a ``Shot``: the exported picture of every slab that was
+  asked for, the same before the display curve in units of V, the noise-free signal,
+  for a slab from which the device removes projections the picture before the
+  removal, and a record of what acted where, with the forms of the preset that the
+  pictures were made with (``forms``), the reflectance of the scan, the masks of
+  where a tail acted and what moved: the events and the blinks of every volume, the
+  strips, the shift with which every A-scan read its cells (``shift_px``), and maps
+  of the lines that were raised, dimmed or lost. ``acquire`` takes every scan:
+  ``Acquisition()`` is the nominal scan of the device, ``Acquisition(motion=0)`` the
+  nominal scan without motion and ``Acquisition(background=0, tails=0, motion=0)`` the
+  scan with speckle and nothing else.
 - :mod:`~vivarium_eye_vessels.octa.compose` is what a scan lays beside the flow of a
   slab, and the rule by which a slab is composed. ``reflectance`` gives the reflectance
   of a scan at every A-scan from its signal strength, its tilt, its vignette and the
@@ -130,8 +133,9 @@ that retina. The package has no Vivarium dependency.
   noise and, in a slab from which the device removes projections, what is left of the
   tail of the vessels above: the labels ask the composition for both. What a vessel
   is expected to show does not follow the reflectance of a scan yet, as the level of
-  its noise does; and the labels do not follow motion: a shot with motion or a blink
-  is refused, and the acquisition makes none yet.
+  its noise does; and the labels do not follow motion yet: they refuse the shot of a
+  scan with a ``motion`` other than 0 or with a blink, which the nominal scan and the
+  scans of the randomiser are.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

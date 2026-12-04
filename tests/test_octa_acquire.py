@@ -1,7 +1,7 @@
 """The acquisition of the OCTA instrument: what is refused, what a seed fixes, the beam and
 the overlap law, the flow response, the looks that an A-scan sees, speckle and
 projection, merging, the forms of a preset, the tails of the vessels above a slab, the
-display, the record of a shot, and the first check of the core.
+motion of a scan, the display, the record of a shot, and the first check of the core.
 
 The networks of these tests are those of the tests of the scene, which ``octa_helpers``
 makes: straight level vessels in a field of 1 mm that a small pattern of 100 A-scans a
@@ -11,13 +11,20 @@ time with code of the tests' own, or read against a number that follows from the
 the error function for the share of a beam over a vessel, the expected largest of so
 many looks, the variance of the travel of a beam.
 
-The chain has no motion yet, so every scan of these tests has it off. ``CORE`` is the
-scan with speckle and nothing else, the scan of the core of the chain: beam, law, looks,
-speckle, projection and display. ``QUIET`` is the scan that shows the noise-free signal,
-and ``NOISY`` the nominal scan without motion: with static noise, with the tails of the
-vessels above a slab and their removal. What the composition of a slab makes of flow,
-tail and noise is tested by its functions in ``tests/test_octa_compose.py``; here are
-the tests of whole scans.
+Most scans of these tests have no motion. ``CORE`` is the scan with speckle and nothing
+else, the scan of the core of the chain: beam, law, looks, speckle, projection and
+display. ``QUIET`` is the scan that shows the noise-free signal, and ``NOISY`` the
+nominal scan without motion: with static noise, with the tails of the vessels above a
+slab and their removal. What the composition of a slab makes of flow, tail and noise is
+tested by its functions in ``tests/test_octa_compose.py``; here are the tests of whole
+scans.
+
+What the movement of the eye leaves in a scan is drawn as a plan, which
+``tests/test_octa_motion.py`` holds as arrays. Here are the tests of what a plan does to
+a picture. Where a test has to know what moved, it puts plans of its own in the place of
+those that are drawn (``scan_with``, ``plan_of``): B-scans that it displaces, raises,
+dims or loses, and strips of the merged picture. ``MOVING`` is a scan with much motion
+and a blink, whose plan is drawn as that of any scan.
 
 A preset has forms: the law of a look, the rule by which a lumen has its looks, a
 speckle that is correlated along depth. Every preset keeps the forms with which its
@@ -70,6 +77,7 @@ from scipy.optimize import brentq
 from scipy.special import erf, gamma, ndtr
 
 from vivarium_eye_vessels.octa import acquire as chain
+from vivarium_eye_vessels.octa import motion
 from vivarium_eye_vessels.octa.acquire import (
     CELL_KEY,
     Shot,
@@ -85,10 +93,10 @@ from vivarium_eye_vessels.octa.acquire import (
     merged,
     processed,
     project,
-    settings_without_a_step,
     speckle_normals,
     white_of_shot,
 )
+from vivarium_eye_vessels.octa.motion import Plan
 from vivarium_eye_vessels.octa.presets import (
     PRESETS,
     Display,
@@ -99,19 +107,30 @@ from vivarium_eye_vessels.octa.presets import (
     plateau_gain,
     preset,
 )
-from vivarium_eye_vessels.octa.randomise import QUIET, STREAMS, Acquisition, draw
-from vivarium_eye_vessels.octa.scene import Scene, build_scene, legacy_network
+from vivarium_eye_vessels.octa.randomise import (
+    PARAMS,
+    QUIET,
+    STREAMS,
+    Acquisition,
+    draw,
+)
+from vivarium_eye_vessels.octa.scene import (
+    FLAT_DEPTHS_UM,
+    Scene,
+    build_scene,
+    legacy_network,
+)
+from vivarium_eye_vessels.octa.surfaces import flat
 from vivarium_eye_vessels.vnv import octa_measures as om
 
 MB = 2**20
 # Full width at half maximum of a Gaussian over its sigma.
 FWHM_PER_SIGMA = 2.3548
-# The nominal scan without motion, for which the chain has no step: static noise and
-# tails at the strength of the preset, the median signal, no shadow. And the same
-# without static noise: flow and tails alone.
+# The nominal scan without motion: static noise and tails at the strength of the preset,
+# the median signal, no shadow. And the same without static noise: flow and tails alone.
 NOISY = Acquisition(motion=0.0)
 WITH_TAILS = Acquisition(background=0.0, motion=0.0)
-# A scan with every setting on which the chain acts away from its nominal value.
+# A scan without motion in which every other setting is away from its nominal value.
 BUSY = Acquisition(
     signal=-0.12,
     display_gain=0.9,
@@ -127,6 +146,11 @@ BUSY = Acquisition(
     tails=0.8,
     processing=0.5,
 )
+# The same with four times the motion of its device and a blink.
+MOVING = dataclasses.replace(BUSY, motion=4.0, blinks=1)
+# A Gaussian filter ends four sigmas from its centre: what the smoothing of a picture
+# with a sigma of half a pixel spreads a changed line by, in pixels.
+SMOOTHING_REACH = 2
 
 
 @pytest.fixture(autouse=True)
@@ -211,6 +235,75 @@ def variance_across(profile: np.ndarray, places_um: np.ndarray) -> float:
     weight = profile / profile.sum()
     mean = float((weight * places_um).sum())
     return float((weight * (places_um - mean) ** 2).sum())
+
+
+def plan_of(
+    lines: int = 100,
+    offset: dict[tuple[int, int], tuple[float, float]] | None = None,
+    bright: dict[int, float] | None = None,
+    gain: dict[int, float] | None = None,
+    raised: dict[int, float] | None = None,
+    blink: tuple[int, int] | None = None,
+) -> Plan:
+    """A plan of a test's own for one volume of so many B-scans. ``offset`` displaces
+    the B-scans from a first to the one before a last by (dx, dy) um; ``bright``,
+    ``gain`` and ``raised`` give single B-scans a bright line of a strength, a dark
+    line of a gain and a raise; ``blink`` takes the B-scans from a first to the one
+    before a last. Without any of them nothing happens in the volume."""
+    arrays = {
+        "offset_um": np.zeros((lines, 2)),
+        "bright": np.zeros(lines),
+        "gain": np.ones(lines),
+        "rise": np.zeros(lines),
+        "blink": np.zeros(lines, dtype=bool),
+    }
+    for (first, last), step in (offset or {}).items():
+        arrays["offset_um"][first:last] += step
+    for name, of_lines in (("bright", bright), ("gain", gain), ("rise", raised)):
+        for line, value in (of_lines or {}).items():
+            arrays[name][line] = value
+    if blink is not None:
+        arrays["blink"][blink[0] : blink[1]] = True
+    return Plan(**arrays, events=())
+
+
+def strip_of(axis: int, line: int, step_um: tuple[float, float], hold: int) -> dict[str, Any]:
+    """A strip of the merged picture as the plan of the motion lists it: so many rows
+    (axis 0) or columns (axis 1) from a first one, displaced by a step in um."""
+    return {"axis": axis, "line": line, "step_um": step_um, "hold": hold}
+
+
+def scan_with(
+    made: Scene,
+    seed: int,
+    scan: Acquisition,
+    plans: Sequence[Plan],
+    strips: Sequence[dict[str, Any]] = (),
+    slabs: Sequence[str] | None = None,
+) -> Shot:
+    """One scan of a scene with the motion that a test gives it: a plan for each volume
+    in the place of the plan that is drawn, and strips in the place of those that are
+    drawn. Everything else of the scan is that of its seed and its settings."""
+    assert len(plans) == made.preset.volumes
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(
+            motion, "plan", lambda device, seed, volume, amount, blinks: plans[volume]
+        )
+        patch.setattr(motion, "strips_drawn", lambda device, seed, amount: tuple(strips))
+        return acquire(made, seed, scan, slabs)
+
+
+def touched(shot: Shot) -> np.ndarray:
+    """The A-scans of a shot at which the record says that its motion acted: one that
+    read beside its own place in some volume, lies on a bright or on a dark line, or
+    in the band of a blink."""
+    record = shot.record
+    return (
+        (record["displacement_um"] > 0)
+        | (record["rise"] > 0)
+        | (record["line_gain"] != 1)
+        | record["blink"]
+    )
 
 
 @pytest.fixture(scope="module")
@@ -326,13 +419,37 @@ def test_the_settings_of_a_scan_are_those_of_the_randomiser() -> None:
     assert chain.Acquisition is Acquisition and chain.QUIET is QUIET
 
 
-@pytest.mark.parametrize("setting, value", [("blinks", 1), ("motion", 1.0)])
-def test_a_setting_whose_step_the_chain_does_not_have_is_refused(
+@pytest.mark.parametrize("setting, value", [("blinks", 2), ("motion", 5.0)])
+def test_a_setting_of_the_motion_acts(
     scene_of_eye: Scene, setting: str, value: float
 ) -> None:
-    for scan in (CORE, NOISY):
-        with pytest.raises(NotImplementedError, match=rf"takes {setting} = 0(\.0)? only"):
-            acquire(scene_of_eye, 1, dataclasses.replace(scan, **{setting: value}))
+    """The two settings for which the chain was last without a step: each, changed
+    alone in the nominal scan without motion, gives another picture, and the record of
+    the shot says where. A blink takes B-scans of the first volume; the motion of a
+    scan displaces B-scans of either volume and strips of the merged picture, and
+    raises or dims a line. Where the record marks nothing, and the smoothing of the
+    preset does not reach from where it marks something, every picture is that of the
+    scan without."""
+    still = acquire(scene_of_eye, 5, NOISY)
+
+    shot = acquire(scene_of_eye, 5, dataclasses.replace(NOISY, **{setting: value}))
+
+    record = shot.record
+    assert record["acquisition"][setting] == value
+    acted = touched(shot)
+    assert 0.02 < acted.mean() < 0.9 and not touched(still).any()
+    if setting == "blinks":
+        assert np.array_equal(acted, record["blink"])
+        assert [len(volume["blinks"]) for volume in record["volumes"]] == [2, 0]
+        assert not any(volume["events"] for volume in record["volumes"])
+    else:
+        assert not record["blink"].any() and (record["displacement_um"] > 0).any()
+        assert sum(len(volume["events"]) for volume in record["volumes"]) >= 2
+    near = ndimage.maximum_filter(acted, size=2 * SMOOTHING_REACH + 1)
+    for slab in shot.linear:
+        changed = shot.linear[slab] != still.linear[slab]
+        assert changed.any() and not changed[~near].any(), slab
+        assert np.array_equal(shot.images[slab][~near], still.images[slab][~near]), slab
 
 
 @pytest.mark.parametrize(
@@ -394,59 +511,38 @@ def test_a_setting_of_the_reflectance_the_noise_or_the_tails_acts(
         assert (without_noise.linear["all"] <= of_nominal.linear["all"]).all()
 
 
-def test_the_settings_whose_step_the_chain_does_not_have_can_be_read(
+def test_a_scan_without_settings_is_the_nominal_scan_of_the_device(
     scene_of_eye: Scene,
 ) -> None:
-    """Whoever has a scan with more than the chain takes can ask which of its settings
-    those are and at which value each does nothing, and take the scan with them."""
-    off = settings_without_a_step()
+    """A call that gives no settings makes the nominal scan: the scan of
+    ``Acquisition()``, which has the motion of the preset, its static noise and its
+    tails, the median signal and no shadow. Under this seed the first volume has one
+    event, a bright line on B-scan 50 and a displacement that is held for eight
+    B-scans: that is all in which the picture is another than that of the nominal scan
+    without motion. And a scan that the randomiser draws is taken as it is drawn."""
+    nominal = acquire(scene_of_eye, 5)
 
-    assert off == {"blinks": 0, "motion": 0.0}
-    assert type(off["blinks"]) is int and type(off["motion"]) is float
-    assert set(off) < {field.name for field in dataclasses.fields(Acquisition)}
-    # a scan that the randomiser drew is refused as it is and taken with them
-    drawn = draw(scene_of_eye.preset, 3)
-    assert [name for name, value in off.items() if getattr(drawn, name) != value]
-    with pytest.raises(NotImplementedError, match="has no step for"):
-        acquire(scene_of_eye, 1, drawn, ["deep"])
-    taken = dataclasses.replace(drawn, **off)
-    record = acquire(scene_of_eye, 1, taken, ["deep"]).record
-    assert record["acquisition"] == dataclasses.asdict(taken)
-    assert record["acquisition"]["speckle"] == drawn.speckle != 1.0
-    # every other setting of the scan is taken as it was drawn
-    assert all(
-        value == getattr(drawn, name)
-        for name, value in record["acquisition"].items()
-        if name not in off
+    assert nominal.record["acquisition"] == dataclasses.asdict(Acquisition())
+    assert nominal.record["acquisition"]["motion"] == 1.0
+    assert_same_shot(nominal, acquire(scene_of_eye, 5, Acquisition()))
+    events = [volume["events"] for volume in nominal.record["volumes"]]
+    assert [len(of_volume) for of_volume in events] == [1, 0]
+    assert (events[0][0]["line"], events[0][0]["kind"], events[0][0]["hold"]) == (
+        50,
+        "bright",
+        8,
     )
-    assert drawn.background != 1.0 and drawn.tails != 1.0 and drawn.signal != 0.0
-    # each of them alone at another value is refused, and no other setting is
-    for name, value in off.items():
-        with pytest.raises(NotImplementedError, match=rf"takes {name} = 0(\.0)? only"):
-            acquire(
-                scene_of_eye, 1, dataclasses.replace(taken, **{name: value + 1}), ["deep"]
-            )
-    # what is handed out is the caller's own
-    off["motion"] = 1.0
-    assert settings_without_a_step()["motion"] == 0.0
-
-
-def test_the_nominal_scan_is_not_taken_yet(scene_of_eye: Scene) -> None:
-    """The nominal scan has motion, which the chain does not have: it is refused by
-    that setting, and so is a scan that is drawn."""
-    for scan in (None, Acquisition(), draw(scene_of_eye.preset, 3)):
-        with pytest.raises(NotImplementedError, match="has no step for residual motion"):
-            acquire(scene_of_eye, 1, scan)
-    # the settings that the chain acts on are taken with any value: a scan that is
-    # drawn, without its motion and its blink, is a scan that the chain takes
-    assert acquire(scene_of_eye, 1, BUSY, ["deep"]).record["acquisition"] == (
-        dataclasses.asdict(BUSY)
-    )
+    assert nominal.record["strips"] == []
+    still = acquire(scene_of_eye, 5, NOISY)
+    for slab in nominal.linear:
+        differ = np.flatnonzero((nominal.linear[slab] != still.linear[slab]).any(axis=1))
+        assert set(range(50, 58)) <= set(differ) <= set(range(48, 60)), slab
     for seed in range(4):
-        drawn = dataclasses.replace(
-            draw(scene_of_eye.preset, seed, 1.0, "clinic"), **settings_without_a_step()
-        )
-        assert acquire(scene_of_eye, seed, drawn, ["deep"]).images["deep"].any()
+        drawn = draw(scene_of_eye.preset, seed, 1.0, "clinic")
+        assert drawn.motion > 0 and drawn.background != 1.0 and drawn.tails != 1.0
+        shot = acquire(scene_of_eye, seed, drawn, ["deep"])
+        assert shot.record["acquisition"] == dataclasses.asdict(drawn)
+        assert shot.images["deep"].any()
 
 
 REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
@@ -614,10 +710,45 @@ def test_without_a_limit_on_the_looks_a_picture_has_no_unit(few: Tables) -> None
     assert acquire(made, 1, QUIET).record["plateau_gain"] == 1.0
 
 
+def test_a_scan_whose_plan_cannot_be_drawn_is_refused(few: Tables) -> None:
+    """The plan of the motion of a scan is drawn before a cell is read, and what the
+    plan refuses the acquisition refuses with it, by the name of what is wrong: a scan
+    with more events or more blinks than it has B-scans, for which what is drawn would
+    have no bound, and a number of the motion of the preset with which no plan can be
+    drawn, also in a scan without motion."""
+    made = build_scene(*few, FLAT, small())
+
+    with pytest.raises(ValueError, match=r"would have 350 events on its 100 lines"):
+        acquire(made, 1, dataclasses.replace(QUIET, motion=1000.0))
+    with pytest.raises(
+        ValueError,
+        match=r"at the most \(100 for the preset 'angiovue_3mm'\); got blinks = 101",
+    ):
+        acquire(made, 1, dataclasses.replace(QUIET, blinks=101))
+    assert made.cached_beams == ()
+    of_device = dataclasses.replace(made.preset.motion, event_rate=-1.0)
+    without_a_plan = build_scene(*few, FLAT, small(motion=of_device))
+    for scan in (QUIET, NOISY, Acquisition()):
+        with pytest.raises(
+            ValueError,
+            match=r"Field 'motion\.event_rate' of the preset 'angiovue_3mm' is -1\.0",
+        ):
+            acquire(without_a_plan, 1, scan)
+    assert without_a_plan.cached_beams == ()
+    # as many blinks as B-scans, and a motion with which three B-scans of four have an
+    # event, are a scan: nearly all of its first volume is lost, and what is left of
+    # either lies beside its place, as far as the reach of the scan lets it
+    most = dataclasses.replace(QUIET, motion=214.0, blinks=100)
+    record = acquire(made, 1, most, ["superficial"]).record
+    assert record["blink"].mean() > 0.9 and record["limited"] > 10_000
+    assert sum(len(volume["events"]) for volume in record["volumes"]) > 100
+    assert max(np.abs(volume["shift_px"]).max() for volume in record["volumes"]) == 24
+
+
 # ----------------------------------------------------------------------------
 # what a seed fixes
 # ----------------------------------------------------------------------------
-@pytest.mark.parametrize("scan", [CORE, BUSY], ids=["core", "busy"])
+@pytest.mark.parametrize("scan", [CORE, BUSY, MOVING], ids=["core", "busy", "moving"])
 def test_the_same_call_gives_the_same_arrays(scene_of_eye: Scene, scan: Acquisition) -> None:
     first = acquire(scene_of_eye, 11, scan)
     acquire(scene_of_eye, 12, scan, ["deep"])
@@ -630,12 +761,31 @@ def test_the_same_call_gives_the_same_arrays(scene_of_eye: Scene, scan: Acquisit
     np.testing.assert_equal(
         first.record["reflectance_parts"], again.record["reflectance_parts"]
     )
+    # what moved is the same as well: the plan of every volume, the strips, the shift
+    # of every A-scan and the maps of where a line was raised, dimmed or lost
+    for key in (
+        "volumes",
+        "strips",
+        "rise",
+        "line_gain",
+        "blink",
+        "displacement_um",
+        "doubling_um",
+        "limited",
+    ):
+        np.testing.assert_equal(first.record[key], again.record[key])
+    assert touched(first).any() == (scan is MOVING)
     # the arrays of a shot are its own
     assert not np.shares_memory(first.images["deep"], first.raw["deep"])
     first.images["deep"][:] = 0
     first.record["replica"]["deep"][:] = True
+    first.record["volumes"][0]["shift_px"][:] = 7
+    first.record["volumes"][0]["offset_um"][:] = 7.0
     assert again.images["deep"].any() and again.raw["deep"].any()
     assert not again.record["replica"]["deep"].all()
+    third = acquire(scene_of_eye, 11, scan, ["deep"]).record["volumes"][0]
+    assert np.array_equal(third["shift_px"], again.record["volumes"][0]["shift_px"])
+    assert np.array_equal(third["offset_um"], again.record["volumes"][0]["offset_um"])
 
 
 def test_a_fresh_process_gives_the_same_shot() -> None:
@@ -661,14 +811,86 @@ def test_a_fresh_process_gives_the_same_shot() -> None:
     assert len(here) == 4 * 3 + 1 and json.loads(printed) == here
 
 
-@pytest.mark.parametrize("scan", [CORE, BUSY], ids=["core", "busy"])
+def digests_of_motion(shot: Shot) -> dict[str, str]:
+    """A digest of every array of a shot and of what its record holds of its motion."""
+    record = shot.record
+    found = digests(shot, record=True)
+    for name in ("rise", "line_gain", "blink", "displacement_um", "doubling_um"):
+        found[name] = hashlib.sha256(record[name].tobytes()).hexdigest()
+    for number, volume in enumerate(record["volumes"]):
+        for name in ("offset_um", "offset_px", "shift_px"):
+            found[f"{name} {number}"] = hashlib.sha256(volume[name].tobytes()).hexdigest()
+        found[f"events {number}"] = json.dumps([volume["events"], volume["blinks"]])
+    found["strips"] = json.dumps(record["strips"])
+    return found
+
+
+def test_a_fresh_process_gives_the_same_shot_with_its_motion() -> None:
+    """A scan with motion, a blink, static noise, tails and the shadow of a floater, on a
+    device with two volumes and under a seed of more than 64 bits: every picture, and
+    all that the record says of what moved, is the same in a process of its own."""
+    script = "\n".join(
+        [
+            "import hashlib, json, sys",
+            f"sys.path.insert(0, {str(Path(__file__).parent)!r})",
+            "import octa_helpers",
+            "from vivarium_eye_vessels.octa.acquire import acquire",
+            "from vivarium_eye_vessels.octa.presets import preset",
+            "from vivarium_eye_vessels.octa.randomise import Acquisition",
+            "from vivarium_eye_vessels.octa.scene import build_scene",
+            "device = preset('angiovue_3mm', **octa_helpers.PATTERN)",
+            "made = build_scene(*octa_helpers.little_eye(), octa_helpers.FLAT, device)",
+            "scan = Acquisition(motion=4.0, blinks=1, floaters=1, defocus_um=5.0)",
+            "shot = acquire(made, 2**70 + 3, scan)",
+            "record = shot.record",
+            "found = octa_helpers.digests(shot, record=True)",
+            "for name in ('rise', 'line_gain', 'blink', 'displacement_um', 'doubling_um'):",
+            "    found[name] = hashlib.sha256(record[name].tobytes()).hexdigest()",
+            "for number, volume in enumerate(record['volumes']):",
+            "    for name in ('offset_um', 'offset_px', 'shift_px'):",
+            "        digest = hashlib.sha256(volume[name].tobytes()).hexdigest()",
+            "        found[f'{name} {number}'] = digest",
+            "    drawn = [volume['events'], volume['blinks']]",
+            "    found[f'events {number}'] = json.dumps(drawn)",
+            "found['strips'] = json.dumps(record['strips'])",
+            "print(json.dumps(found))",
+        ]
+    )
+
+    printed = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout
+
+    made = build_scene(*little_eye(), FLAT, small())
+    scan = Acquisition(motion=4.0, blinks=1, floaters=1, defocus_um=5.0)
+    shot = acquire(made, 2**70 + 3, scan)
+    here = digests_of_motion(shot)
+    # three slabs with three arrays each and the deep slab before its removal; three
+    # masks of each slab; the reflectance and its four parts; five maps of the motion,
+    # for each volume three arrays and what was drawn; and the strips
+    assert len(here) == (3 * 3 + 1) + 3 * 3 + (1 + 4) + 5 + 2 * (3 + 1) + 1
+    assert json.loads(printed) == here
+    # the scan has what it is to hold: displaced B-scans in both volumes, a strip, a
+    # bright line, a blink, and A-scans that the two volumes read at places of their own
+    record = shot.record
+    assert all(volume["events"] for volume in record["volumes"]) and record["strips"]
+    assert record["blink"].any() and (record["rise"] > 0).any()
+    assert (record["doubling_um"] > 0).any() and (record["displacement_um"] > 0).any()
+
+
+@pytest.mark.parametrize("scan", [CORE, BUSY, MOVING], ids=["core", "busy", "moving"])
 @pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
 def test_one_slab_alone_is_the_slab_that_it_is_with_the_others(
     eye: Tables, name: str, scan: Acquisition
 ) -> None:
     """Also on a device that takes its white from the superficial picture, which is then
-    computed for the white and not returned; and in a scan with static noise, whose
-    fields every slab shares, with tails and with the shadows of floaters."""
+    computed for the white and not returned; in a scan with static noise, whose fields
+    every slab shares, with tails and with the shadows of floaters; and in a scan with
+    motion, whose plan no slab moves."""
     made = build_scene(*eye, FLAT, small(name))
 
     together = acquire(made, 4, scan)
@@ -691,10 +913,12 @@ def test_one_slab_alone_is_the_slab_that_it_is_with_the_others(
             together.record["counts"]["lumen_unseen"][slab]
         )
         # the lumen outside the slabs is that outside the slab asked for, whatever slab
-        # is computed for the white: the deep slab alone leaves the superficial bed out
+        # is computed for the white: the deep slab alone leaves the superficial bed out.
+        # It is counted under the beams of the A-scans, where each of them read: a
+        # displaced B-scan holds other lumen than the one at its place
         outside = {"superficial": 0.144, "deep": 0.856}.get(slab, 0.0)
         assert alone.record["counts"]["lumen_outside_slabs"] == pytest.approx(
-            outside, abs=0.002
+            outside, abs=0.002 if scan.motion == 0 else 0.01
         ), slab
     assert together.record["counts"]["lumen_outside_slabs"] == 0.0
 
@@ -727,10 +951,21 @@ def test_a_vessel_far_below_every_slab_changes_no_picture(eye: Tables) -> None:
 
 
 def test_no_result_depends_on_what_a_scene_keeps(scene_of_eye: Scene) -> None:
+    """Also in a scan with motion, whose displaced A-scans read the cells anew while
+    the others have what the scene keeps, and in scans as the randomiser draws them."""
     keeping, forgetful = scene_of_eye, scene_of_eye.without_cache()
-    for scan in (CORE, dataclasses.replace(CORE, defocus_um=7.5), NOISY, BUSY):
-        assert_same_shot(acquire(keeping, 21, scan), acquire(forgetful, 21, scan))
-    assert forgetful.cached_beams == ()
+    scans = [CORE, dataclasses.replace(CORE, defocus_um=7.5), NOISY, BUSY, MOVING]
+    # three scans of a clinic whose motion gives the plan of this seed a strip or an
+    # event, one of them with a blink
+    scans += [draw(keeping.preset, seed, 1.0, "clinic") for seed in (6, 7, 19)]
+    moved = 0
+    for scan in scans:
+        kept, anew = acquire(keeping, 21, scan), acquire(forgetful, 21, scan)
+        assert_same_shot(kept, anew)
+        for volume, other in zip(kept.record["volumes"], anew.record["volumes"]):
+            assert np.array_equal(volume["shift_px"], other["shift_px"])
+        moved += int((kept.record["displacement_um"] > 0).any())
+    assert moved == 4 and forgetful.cached_beams == ()
 
 
 def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
@@ -740,11 +975,9 @@ def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
 
     This is the rule on a small pattern: 100 A-scans a side, the memory that Python
     counts for its own arrays, a growth below a fifth of what one width of the beam
-    takes, and a defocus that the test plants in scans that are drawn and then given
-    no motion and no blink, for which the chain has no step. The rule as it is meant
-    for a device, on the pattern of ``angiovue_3mm`` with scans as they are drawn and
-    by the resident size of the process (less than 50 MB more after the third of 30
-    scans), is a test for the chain that takes a drawn scan."""
+    takes, and a defocus that the test plants in scans that are drawn. The rule as it
+    is meant for a device, on the pattern of ``angiovue_3mm`` with scans as they are
+    drawn and by the resident size of the process, is the next test."""
     made = build_scene(*eye, FLAT, small())
     device = made.preset
     assert made.cached_beams == ()
@@ -762,8 +995,6 @@ def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
         for seed in range(30):
             scan = dataclasses.replace(
                 draw(device, seed, 1.0, "clinic"),
-                blinks=0,
-                motion=0.0,
                 defocus_um=3.0 + 0.5 * seed if seed % 3 == 2 else 0.0,
             )
             acquire(made, seed, scan, ["superficial"])
@@ -779,6 +1010,90 @@ def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
     assert of_a_width > 2 * MB and grown < 0.2 * of_a_width
 
 
+# Scans the synthetic network of the first check thirty times in a process of its own,
+# with the pattern of an AngioVue at 3 mm and scans as the randomiser draws them for a
+# clinic, from a first seed on. Prints, after every scan, the number of beams for which
+# the scene keeps something, then after every scan whether the beam of the preset is
+# one of them, then after every scan the resident size of the process in MB (nan where
+# the system does not keep it); and at last how many of the scans were out of focus,
+# how many had displaced A-scans and how many a blink.
+DRAWN_SCANS_SCRIPT = """
+import gc, sys
+sys.path.insert(0, sys.argv[1])
+import octa_helpers
+from vivarium_eye_vessels.octa.acquire import acquire
+from vivarium_eye_vessels.octa.presets import PRESETS
+from vivarium_eye_vessels.octa.randomise import draw
+from vivarium_eye_vessels.octa.scene import build_scene
+
+def resident_mb():
+    try:
+        with open("/proc/self/status") as status:
+            marks = [line.split()[1] for line in status if line.startswith("VmRSS:")]
+        return float(marks[0]) / 1024.0
+    except (OSError, IndexError):
+        return float("nan")
+
+device = PRESETS["angiovue_3mm"]
+made = build_scene(*octa_helpers.gate_network(), octa_helpers.FLAT, device)
+kept, of_preset, sizes, blurred, moved, lost = [], [], [], 0, 0, 0
+for seed in range(int(sys.argv[2]), int(sys.argv[2]) + 30):
+    scan = draw(device, seed, 1.0, "clinic")
+    record = acquire(made, seed, scan).record
+    blurred += int(scan.defocus_um > 0)
+    moved += int((record["displacement_um"] > 0).any())
+    lost += int(record["blink"].any())
+    del record
+    gc.collect()
+    kept.append(len(made.cached_beams))
+    of_preset.append(int(device.beam_fwhm_um in made.cached_beams))
+    sizes.append(resident_mb())
+print(*kept, *of_preset, *sizes, blurred, moved, lost)
+"""
+
+
+def test_thirty_drawn_scans_leave_a_process_as_large_as_three(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The rule of the last test as it is meant for a device: thirty scans of one scene
+    with the pattern of ``angiovue_3mm``, each as the randomiser draws it for a clinic,
+    with its motion, its blinks and its defocus. The first of them is out of focus and
+    the second is sharp, so from the second scan on the scene keeps the cells of two
+    beams, of which the beam of the preset is one. It never keeps those of more: seven
+    later scans are out of focus too, each by a width of its own. Counted from after
+    the third scan, the resident size of the process grows by less than 50 MB, where
+    the cells of one beam take about 30 MB. In a process of its own, because the
+    resident size of a process that has run other tests says nothing."""
+    ran = subprocess.run(
+        [sys.executable, "-c", DRAWN_SCANS_SCRIPT, str(Path(__file__).parent), "40"],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    )
+
+    numbers = ran.stdout.split()
+    kept = [int(number) for number in numbers[:30]]
+    of_preset = [int(number) for number in numbers[30:60]]
+    sizes = [float(number) for number in numbers[60:90]]
+    blurred, moved, lost = (int(number) for number in numbers[90:])
+    assert len(numbers) == 93
+    assert kept == [1] + [2] * 29 and of_preset == [0] + [1] * 29
+    assert blurred == 8 and moved >= 15 and lost >= 2
+    if math.isnan(sizes[-1]):
+        pytest.skip("This system does not keep the resident size of a process.")
+    grown = max(sizes[3:]) - sizes[2]
+    with capsys.disabled():
+        print(
+            f"\nthirty drawn scans of angiovue_3mm: {sizes[2]:.0f} MB resident after "
+            f"the third, {sizes[-1]:.0f} MB after the last, {max(sizes):.0f} MB at the "
+            f"most; {blurred} out of focus, {moved} with displaced A-scans, {lost} with "
+            "a blink",
+            end="",
+        )
+    assert grown < 50.0
+
+
 def test_the_tables_and_the_scene_are_the_same_after_a_scan(eye: Tables) -> None:
     nodes, segments, meta = eye
     before = fingerprint(nodes, segments, meta, FLAT)
@@ -789,6 +1104,7 @@ def test_the_tables_and_the_scene_are_the_same_after_a_scan(eye: Tables) -> None
     shot = acquire(made, 5, CORE)
     acquire(made, 6, dataclasses.replace(CORE, defocus_um=4.0))
     acquire(made, 7, BUSY)
+    assert (acquire(made, 8, MOVING).record["displacement_um"] > 0).any()
 
     assert fingerprint(nodes, segments, meta, FLAT) == before
     for name, array in arrays_of(made).items():
@@ -2526,6 +2842,999 @@ def test_a_vessel_above_the_inner_surface_is_in_the_superficial_picture() -> Non
 
 
 # ----------------------------------------------------------------------------
+# the motion of a scan
+# ----------------------------------------------------------------------------
+def cells_of_the_whole_grid(
+    made: Scene, width_um: float, volume: int, shift: np.ndarray
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The cells of a volume as its A-scans read them through their shifts, by the rule:
+    the three maps of every cell that holds lumen, laid under the beam on the whole
+    fine grid, and read by every A-scan as the mean of the four fine pixels that meet
+    at the place to which it is displaced, sx fine columns to the right of its own and
+    sy fine rows above it. The looks are the third map over the second, where the beam
+    finds lumen."""
+    grid, device = made.grid, made.preset
+    across, along = beam_sigmas_px(device, width_um)
+    sigmas = (across, along) if volume == 0 else (along, across)
+    first = 32 + 4 * np.arange(grid.a_scans) + 1
+    rows = first[:, None] - shift[..., 1]
+    columns = first[None, :] + shift[..., 0]
+    cells = grid.k_top + np.flatnonzero(made.occupied)
+    shape = (len(cells), grid.a_scans, grid.a_scans)
+    signal, lumen, looks = (np.zeros(shape, dtype=np.float32) for _ in range(3))
+    for number, k in enumerate(cells):
+        read = [
+            0.25
+            * (
+                fine[rows, columns]
+                + fine[rows + 1, columns]
+                + fine[rows, columns + 1]
+                + fine[rows + 1, columns + 1]
+            )
+            for fine in cell_under_beam(made.cell(int(k)), sigmas, device.overlap_b)
+        ]
+        signal[number], lumen[number] = read[0], read[1]
+        np.divide(read[2], read[1], out=looks[number], where=read[1] > 1e-6)
+    return signal, lumen, looks
+
+
+def test_a_displaced_a_scan_reads_the_cells_at_the_place_to_which_it_is_displaced(
+    scene_of_eye: Scene,
+) -> None:
+    """An A-scan with the shift (sx, sy) reads the maps of every cell sx fine columns to
+    the right of its own place and sy fine rows above it. A B-scan that is displaced by
+    one A-scan towards greater x has, to the last bit, the cells of its right
+    neighbours, and one that is displaced by two A-scans towards greater y those of
+    the B-scan two above it: the B-scans of the first volume are rows, those of the
+    second columns. The A-scans without a shift have what the scene keeps for the scan
+    without a displacement. And whatever the shifts, the arrays are those of the rule:
+    the maps of the whole fine grid, read through the shifts."""
+    made = scene_of_eye
+    grid, device = made.grid, made.preset
+    scans, width_um = grid.a_scans, device.beam_fwhm_um
+    nowhere = np.zeros((scans, scans, 2), dtype=np.int64)
+    no_strips = (np.zeros((scans, 2)), np.zeros((scans, 2)))
+    offset = np.zeros((scans, 2))
+    offset[20:40] = (grid.pitch_um, 0.0)
+    offset[60:70] = (0.0, 2.0 * grid.pitch_um)
+    at_rest = np.r_[0:20, 40:60, 70:100]
+
+    for volume in (0, 1):
+        still = cells_at_a_scans(made, width_um, volume)
+        # without a displacement: what the scene keeps, itself
+        assert cells_at_a_scans(made, width_um, volume, nowhere) is still
+        shift, _ = motion.shifts(grid, volume, offset, no_strips, 24)
+        found = cells_at_a_scans(made, width_um, volume, shift)
+
+        assert np.array_equal(found.cells, still.cells)
+        by_the_rule = cells_of_the_whole_grid(made, width_um, volume, shift)
+        for kept, read, expected in zip(still[1:], found[1:], by_the_rule):
+            assert read.dtype == np.float32 and not read.flags.writeable
+            assert np.array_equal(read, expected)
+            if volume == 0:
+                assert np.array_equal(read[:, 20:40, :-1], kept[:, 20:40, 1:])
+                assert np.array_equal(read[:, 60:70], kept[:, 58:68])
+                assert np.array_equal(read[:, at_rest], kept[:, at_rest])
+            else:
+                assert np.array_equal(read[:, :, 20:40], kept[:, :, 21:41])
+                assert np.array_equal(read[:, 2:, 60:70], kept[:, :-2, 60:70])
+                assert np.array_equal(read[:, :, at_rest], kept[:, :, at_rest])
+            assert not np.array_equal(read, kept)
+    # shifts of another shape or kind are refused, and so is one that reads beyond the
+    # fine grid, which ends 32 fine pixels beside the field: an A-scan in a corner of
+    # the field may read 33 fine pixels outward, the last ones of the grid, and no more
+    for no_shifts in (nowhere[..., 0], nowhere.astype(float), nowhere[:50], [[0, 0]]):
+        with pytest.raises(ValueError, match="whole fine pixels .* of the shape "):
+            cells_at_a_scans(made, width_um, 0, no_shifts)  # type: ignore[arg-type]
+    furthest = nowhere.copy()
+    furthest[0, 0], furthest[-1, -1] = (-33, 33), (33, -33)
+    assert cells_at_a_scans(made, width_um, 1, furthest).signal.shape[1:] == (scans, scans)
+    for at, beyond in (((0, 0), (-34, 0)), ((0, 0), (0, 34)), ((99, 99), (34, 0))):
+        too_far = nowhere.copy()
+        too_far[at] = beyond
+        with pytest.raises(ValueError, match="beyond the fine grid of the scene"):
+            cells_at_a_scans(made, width_um, 0, too_far)
+    with pytest.raises(ValueError, match="volumes 0 and 1"):
+        cells_at_a_scans(made, width_um, 2, nowhere)
+
+
+@pytest.mark.parametrize("defocus_um", [0.0, 12.0])
+def test_the_cells_of_a_plan_that_is_drawn_are_those_of_the_whole_grid(
+    scene_of_eye: Scene, defocus_um: float
+) -> None:
+    """The maps of a cell are laid under the beam again only in the parts of the fine
+    grid that displaced A-scans read. With the plans and the strips that are drawn for
+    scans with much motion, in focus and out of it, whose displaced B-scans and strips
+    cross, lie side by side and stand at the reach, the arrays are those of the maps
+    of the whole grid, to the last bit, with what a scene keeps and without."""
+    device, grid = scene_of_eye.preset, scene_of_eye.grid
+    width_um = math.hypot(device.beam_fwhm_um, defocus_um)
+    reach = motion.reach_px(device, width_um)
+    assert reach == (24 if defocus_um == 0 else 21)
+    forgetful = scene_of_eye.without_cache()
+    displaced, cut_somewhere = 0, False
+    for seed in (0, 3, 8):
+        both = motion.strips(device, seed, 4.0)
+        for volume in (0, 1):
+            one = motion.plan(device, seed, volume, 4.0, 1)
+            shift, cut = motion.shifts(grid, volume, one.offset_um, both, reach)
+            displaced += int((shift != 0).any(axis=-1).sum())
+            cut_somewhere |= bool(cut.any())
+            by_the_rule = cells_of_the_whole_grid(scene_of_eye, width_um, volume, shift)
+            for made in (scene_of_eye, forgetful):
+                found = cells_at_a_scans(made, width_um, volume, shift)
+                for read, expected in zip(found[1:], by_the_rule):
+                    assert np.array_equal(read, expected), (seed, volume)
+    assert displaced > 8000 and cut_somewhere
+
+
+def test_the_lines_that_differ_are_those_of_the_plan(scene_of_eye: Scene) -> None:
+    """A scan with a plan of the test's own, on a device with two volumes: displaced
+    B-scans, a bright line, a dark line and a raise in the first volume, displaced
+    B-scans and a bright line in the second, a strip of rows and a strip of columns.
+    The record marks the rows of the first volume, the columns of the second and the
+    lines of the strips, and no other A-scan; and every picture differs from that of
+    the scan in which nothing happens on every one of those lines, and nowhere but on
+    them and as far beside them as the smoothing of the preset reaches."""
+    made = scene_of_eye
+    of_rows = plan_of(
+        offset={(30, 36): (25.0, -10.0)},
+        bright={50: 0.6},
+        gain={70: 0.7, 71: 0.7},
+        raised={85: 0.05},
+    )
+    of_columns = plan_of(offset={(10, 14): (-20.0, 15.0)}, bright={22: 0.5})
+    strips = [strip_of(0, 60, (12.0, 20.0), 4), strip_of(1, 90, (-15.0, 5.0), 3)]
+
+    still = scan_with(made, 3, Acquisition(), [plan_of(), plan_of()])
+    moved = scan_with(made, 3, Acquisition(), [of_rows, of_columns], strips)
+
+    # a plan in which nothing happens gives the scan without motion
+    assert digests(still) == digests(acquire(made, 3, NOISY))
+    rows = [*range(30, 36), 50, *range(60, 64), 70, 71, 85]
+    columns = [*range(10, 14), 22, *range(90, 93)]
+    marked = np.zeros((100, 100), dtype=bool)
+    marked[rows] = True
+    marked[:, columns] = True
+    assert np.array_equal(touched(moved), marked) and not touched(still).any()
+    near = ndimage.maximum_filter(marked, size=2 * SMOOTHING_REACH + 1)
+    off_the_columns, off_the_rows = ~near[0], ~near[:, 0]
+    assert off_the_columns.sum() > 70 and off_the_rows.sum() > 50
+    for slab in made.preset.slabs:
+        changed = moved.linear[slab] != still.linear[slab]
+        assert not changed[~near].any(), slab
+        assert np.array_equal(moved.images[slab][~near], still.images[slab][~near])
+        differing = np.flatnonzero(changed[:, off_the_columns].any(axis=1))
+        assert set(rows) <= set(differing), slab
+        differing = np.flatnonzero(changed[off_the_rows].any(axis=0))
+        assert set(columns) <= set(differing), slab
+    # the record says how: where an A-scan read, and what its line did to it
+    record = moved.record
+    assert record["displacement_um"][30, 50] == pytest.approx(math.hypot(25.0, 10.0))
+    assert record["doubling_um"][30, 50] == pytest.approx(math.hypot(25.0, 10.0))
+    assert record["displacement_um"][61, 50] == np.float32(2.5 * math.hypot(5, 8))
+    assert record["doubling_um"][61, 50] == 0.0 and record["limited"] == 0
+    assert record["line_gain"][70, 50] == np.float32(0.85) and record["rise"][50, 50] > 0
+
+
+def test_a_bright_line_raises_what_lies_below_free_flow(eye: Tables) -> None:
+    """Movement between the repeats of a B-scan makes tissue that does not move look
+    like flow. A bright line of the strength s raises a value L of a slab by s tau
+    (V - L) on average: by its share of the way to free flow, which is the strength
+    times a texture of mean 1 that differs from A-scan to A-scan, and by tau, the
+    thickness of the slab over 50 um and 1 from 50 um on. A value at or above that of
+    free flow stays, and no other line changes. Eleven lines of the strength 0.4 in a
+    nominal scan of a device with one volume, read in units of V: three slabs of 88 um
+    and more, and one of 30 um."""
+    rules = PRESETS["triton_3mm"].slabs
+    thin = SlabRule(top=("ILM", 0.0), bottom=("NFL_GCL", 0.0), removal=False, gain=1.0)
+    made = build_scene(*eye, FLAT, small("triton_3mm", slabs={**rules, "thin": thin}))
+    assert made.slabs["thin"].thickness_um[0, 0] == 30.0
+    lines = {row: 0.4 for row in range(8, 96, 8)}
+    rows = sorted(lines)
+    others = np.setdiff1d(np.arange(100), rows)
+
+    still = scan_with(made, 6, Acquisition(), [plan_of()])
+    raised = scan_with(made, 6, Acquisition(), [plan_of(bright=lines)])
+
+    # the share of the way: the strength times the texture of the volume, 1 at the most
+    texture = motion.texture((100, 100), 6, 0)
+    by_the_rule = np.zeros((100, 100))
+    by_the_rule[rows] = np.clip(0.4 * texture[rows], 0.0, 1.0)
+    share = raised.record["rise"]
+    assert share.dtype == np.float32 and share == pytest.approx(by_the_rule, abs=1e-7)
+    assert share[rows].mean() == pytest.approx(0.4, rel=0.04) and share[rows].max() == 1.0
+    assert not still.record["rise"].any()
+    gained = {}
+    for slab, tau in (("superficial", 1.0), ("deep", 1.0), ("all", 1.0), ("thin", 0.6)):
+        before = still.linear[slab].astype(np.float64)
+        after = raised.linear[slab].astype(np.float64)
+        expected = np.where(before < 1.0, before + share * tau * (1.0 - before), before)
+        assert after == pytest.approx(expected, abs=2e-6), slab
+        well_below = before[rows] < 0.9
+        assert well_below.mean() > 0.5, slab
+        of_the_way = (after[rows] - before[rows])[well_below] / (1.0 - before[rows])[
+            well_below
+        ]
+        gained[slab] = float(of_the_way.mean())
+        assert gained[slab] == pytest.approx(0.4 * tau, rel=0.04), slab
+        at_or_above = before >= 1.0
+        assert np.array_equal(
+            raised.linear[slab][at_or_above], still.linear[slab][at_or_above]
+        )
+        assert np.array_equal(raised.linear[slab][others], still.linear[slab][others])
+    assert (still.linear["superficial"][rows] >= 1.0).sum() > 10
+    print(f"\na bright line of the strength 0.4 raised, of the way to free flow: {gained}")
+
+
+def test_a_bright_line_of_one_of_two_volumes_shows_at_half_strength(
+    scene_of_eye: Scene,
+) -> None:
+    """On a device that merges two volumes a bright line is a line of one of them: a
+    row of the first or a column of the second, each with a texture of its own, and it
+    raises the merged picture by half its strength. Where a row and a column cross,
+    both raise. In the band of a blink nothing is raised, neither along the row that
+    the blink took nor where a column crosses the band."""
+    made = scene_of_eye
+    of_rows = {row: 0.5 for row in range(10, 96, 10)}
+    of_columns = {column: 0.3 for column in range(15, 96, 20)}
+    plans = [plan_of(bright=of_rows, blink=(48, 53)), plan_of(bright=of_columns)]
+
+    still = scan_with(made, 9, Acquisition(), [plan_of(), plan_of()])
+    lines = scan_with(made, 9, Acquisition(), plans)
+
+    textures = [motion.texture((100, 100), 9, volume) for volume in (0, 1)]
+    by_the_rule = np.zeros((100, 100))
+    for row, strength in of_rows.items():
+        by_the_rule[row] += np.clip(strength * textures[0][row], 0.0, 1.0) / 2
+    for column, strength in of_columns.items():
+        by_the_rule[:, column] += np.clip(strength * textures[1][:, column], 0.0, 1.0) / 2
+    by_the_rule[48:53] = 0.0
+    share = lines.record["rise"]
+    assert share == pytest.approx(by_the_rule, abs=1e-7)
+    assert not np.array_equal(textures[0], textures[1])
+    rows = sorted(set(of_rows) - {50})
+    columns = sorted(of_columns)
+    beside_the_columns = np.setdiff1d(np.arange(100), columns)
+    beside_the_rows = np.setdiff1d(np.arange(100), [*of_rows, *range(48, 53)])
+    assert share[rows][:, beside_the_columns].mean() == pytest.approx(0.25, rel=0.05)
+    assert share[beside_the_rows][:, columns].mean() == pytest.approx(0.15, rel=0.06)
+    assert share[20, 35] == pytest.approx(
+        min(0.5 * textures[0][20, 35], 1.0) / 2 + min(0.3 * textures[1][20, 35], 1.0) / 2,
+        abs=1e-7,
+    )
+    assert lines.record["blink"][48:53].all() and not share[48:53].any()
+    # in the pictures: outside the band of the blink, a value below that of free flow
+    # is raised by that share of the way
+    outside = np.r_[0:46, 55:100]
+    for slab in made.preset.slabs:
+        before = still.linear[slab].astype(np.float64)[outside]
+        after = lines.linear[slab].astype(np.float64)[outside]
+        raised = np.where(before < 1.0, before + share[outside] * (1.0 - before), before)
+        assert after == pytest.approx(raised, abs=2e-6), slab
+    # the picture before the removal of projections has its bright lines as well: on
+    # this device, whose display treats every pixel by itself, it is another picture
+    # along every line and the same picture away from the lines and from the band
+    off_the_lines = np.zeros((100, 100), dtype=bool)
+    off_the_lines[outside] = True
+    off_the_lines[rows] = False
+    off_the_lines[:, columns] = False
+    before_removal, at_rest = lines.raw["deep"], still.raw["deep"]
+    assert np.array_equal(before_removal[off_the_lines], at_rest[off_the_lines])
+    assert all((before_removal[row] != at_rest[row]).mean() > 0.5 for row in rows)
+    assert all(
+        (before_removal[outside, column] != at_rest[outside, column]).mean() > 0.3
+        for column in columns
+    )
+
+
+def test_a_bright_line_raises_a_slab_by_the_tissue_that_it_holds() -> None:
+    """The rise of a bright line fades where a slab is thin, and what counts is the
+    tissue that the slab holds: where its rule puts a bound above the inner surface,
+    as nine um above a layer that lies two um under it, the part above the surface is
+    none. A retina a fiftieth as thick as the flat one, under an inner surface at 12
+    um: the superficial slab holds nothing and is not raised at all, and the slabs
+    that reach from the inner surface down to 24.62 um are raised by 12.62 um over 50
+    um of the strength, not by the 19.4 um between the bounds of the deep slab."""
+    depths = {name: 12.0 + 0.02 * depth for name, depth in FLAT_DEPTHS_UM.items()}
+    depths.update({"HFL_ONL": 80.0, "ELM": 120.0, "EZ": 140.0, "RPE": 160.0, "BM": 180.0})
+    made = build_scene(*om.empty_field(1.0), flat(depths), small("triton_3mm"))
+    deep = made.slabs["deep"]
+    assert deep.top_um[0, 0] == pytest.approx(5.22) and deep.bottom_um[0, 0] == pytest.approx(
+        24.62
+    )
+    assert not made.slabs["superficial"].thickness_um.any()
+    lines = {row: 0.5 for row in range(10, 96, 10)}
+    rows = sorted(lines)
+
+    still = scan_with(made, 4, Acquisition(), [plan_of()])
+    raised = scan_with(made, 4, Acquisition(), [plan_of(bright=lines)])
+
+    share = raised.record["rise"]
+    assert np.array_equal(raised.linear["superficial"], still.linear["superficial"])
+    assert still.linear["superficial"].any()
+    for slab in ("deep", "all"):
+        before = still.linear[slab].astype(np.float64)
+        after = raised.linear[slab].astype(np.float64)
+        of_tissue = before + share * (12.62 / 50.0) * (1.0 - before)
+        assert after == pytest.approx(of_tissue, abs=2e-6), slab
+        between_bounds = before + share * (19.4 / 50.0) * (1.0 - before)
+        assert np.abs(after - between_bounds)[rows].max() > 0.02, slab
+
+
+def test_a_dark_line_dims_the_flow_and_the_tail_of_its_b_scan() -> None:
+    """A B-scan that lost signal has less flow and less of a tail, by the gain of its
+    dark line, and the static noise that it had. A trunk along row 35 with a capillary
+    150 um deep right under it, and a second such capillary along row 80 with nothing
+    above it, as a device with one volume scans them, without smoothing: a dark line
+    of the gain 0.6 on each of the two rows leaves six tenths of the trunk in the
+    superficial slab, of its tail in the slab below it, of what the removal leaves of
+    that tail in the deep slab, and of the lone capillary. With static noise a pixel
+    of the line shows the larger of that and of its noise, which is read here from the
+    same scan with a line that leaves no flow and no tail at all. The superficial slab
+    holds nothing along row 80 but noise, which stays. The noise-free signal says what
+    the A-scans read, and a line changes none of it."""
+    rules = PRESETS["triton_3mm"].slabs
+    below = SlabRule(top=("NFL_GCL", 20.0), bottom=("OPL_ONL", 9.0), removal=False, gain=1.0)
+    device = small("triton_3mm", smooth_px=0.0, slabs={**rules, "below": below})
+    tables = level_vessels(device, [80.0, 6.5, 6.5], [46.0, 150.0, 150.0], [35, 35, 80])
+    made = build_scene(*tables, FLAT, device)
+    dark = plan_of(gain={35: 0.6, 80: 0.6})
+    without_signal = plan_of(gain={35: 0.0, 80: 0.0})
+    others = np.setdiff1d(np.arange(100), [35, 80])
+    in_the_middle = slice(20, 80)
+
+    for scan in (Acquisition(background=0.0), Acquisition()):
+        still = scan_with(made, 2, scan, [plan_of()])
+        dimmed = scan_with(made, 2, scan, [dark])
+        noise_alone = scan_with(made, 2, scan, [without_signal])
+
+        for slab in device.slabs:
+            assert np.array_equal(dimmed.linear[slab][others], still.linear[slab][others])
+            assert np.array_equal(dimmed.clean[slab], still.clean[slab]), slab
+        for slab, row in (("superficial", 35), ("below", 35), ("deep", 35), ("deep", 80)):
+            before, after, noise = (
+                shot.linear[slab][row, in_the_middle].astype(np.float64)
+                for shot in (still, dimmed, noise_alone)
+            )
+            assert before.min() > 0.05 and (noise <= before).all()
+            # flow and tail are dimmed and the noise is not: the pixel shows the larger
+            assert after == pytest.approx(np.maximum(0.6 * before, noise), rel=1e-5), (
+                slab,
+                row,
+            )
+            # and most of the line stands above its noise also when it is dimmed
+            assert (0.6 * before > noise).mean() > 0.5, (slab, row)
+        if scan.background > 0:
+            assert noise_alone.linear["deep"][35, in_the_middle].mean() > 0.02
+            assert still.linear["superficial"][80].mean() > 0.02
+            assert np.array_equal(
+                dimmed.linear["superficial"][80], still.linear["superficial"][80]
+            )
+        else:
+            assert not noise_alone.linear["deep"][[35, 80]].any()
+            assert not still.linear["superficial"][80].any()
+        gain = dimmed.record["line_gain"]
+        assert gain.dtype == np.float32 and (gain[[35, 80]] == np.float32(0.6)).all()
+        assert (gain[others] == 1.0).all() and (still.record["line_gain"] == 1.0).all()
+    # on a device with two volumes the line is one of the first: half of the picture
+    # is dimmed, and the gain of the record is the mean of the two volumes
+    merging = small(smooth_px=0.0)
+    made = build_scene(*level_vessels(merging, [80.0], [46.0], [35]), FLAT, merging)
+    still = scan_with(made, 2, QUIET, [plan_of(), plan_of()], slabs=["superficial"])
+    dimmed = scan_with(
+        made, 2, QUIET, [plan_of(gain={35: 0.6}), plan_of()], slabs=["superficial"]
+    )
+    assert (dimmed.record["line_gain"][35] == np.float32(0.8)).all()
+    ratio = dimmed.linear["superficial"][35, 20:80] / still.linear["superficial"][35, 20:80]
+    assert ratio == pytest.approx(0.8, abs=1e-5)
+
+
+def test_a_blink_band_is_zero_in_the_first_volume(eye: Tables) -> None:
+    """A blink takes B-scans of the first volume: their flow and their tails are
+    nothing, and the band has no static noise and no bright line. On a device with one
+    volume, without smoothing, every slab is 0 in the band, before the removal of
+    projections as after it, while the noise-free signal still says what lies there.
+    With the smoothing of the preset the lines beside the band reach into it as far as
+    the smoothing does. The device writes its pictures without a JPEG step here, which
+    rings into a black band."""
+    plans = [
+        plan_of(blink=(40, 46), bright={42: 0.8, 60: 0.8}, offset={(38, 44): (20.0, 0.0)})
+    ]
+    without_the_blink = [plan_of(bright={42: 0.8, 60: 0.8}, offset={(38, 44): (20.0, 0.0)})]
+    outside = np.r_[0:40, 46:100]
+    for smooth_px, of_band in ((0.0, slice(40, 46)), (0.55, slice(42, 44))):
+        device = shown(small("triton_3mm", smooth_px=smooth_px), jpeg_quality=None)
+        made = build_scene(*eye, FLAT, device)
+
+        blinked = scan_with(made, 5, Acquisition(), plans)
+        seen = scan_with(made, 5, Acquisition(), without_the_blink)
+
+        record = blinked.record
+        assert record["blink"][40:46].all() and not record["blink"][outside].any()
+        assert not record["rise"][40:46].any() and record["rise"][60].any()
+        for slab in device.slabs:
+            assert not blinked.linear[slab][of_band].any(), slab
+            assert not blinked.images[slab][of_band].any(), slab
+            assert seen.linear[slab][of_band].mean() > 0.05, slab
+            assert np.array_equal(blinked.clean[slab], seen.clean[slab]), slab
+            if smooth_px == 0:
+                assert np.array_equal(
+                    blinked.linear[slab][outside], seen.linear[slab][outside]
+                )
+        assert list(blinked.raw) == ["deep"] and seen.raw["deep"][of_band].any()
+        assert not blinked.raw["deep"][of_band].any()
+        assert blinked.clean["all"][40:46].max() > 0.9
+
+
+def test_in_a_blink_band_a_device_with_two_volumes_shows_half_of_the_second(
+    scene_of_eye: Scene,
+) -> None:
+    """A blink is one of the first volume: the second has its B-scans, which run across
+    the band. The merged picture shows there half of the flow of the second volume, no
+    static noise and no bright line. The rule a second time, from the projections of
+    the two volumes, for a scan with speckle and nothing else; and the nominal scan,
+    whose band holds no noise."""
+    made = scene_of_eye
+    device = made.preset
+    blink = [plan_of(blink=(40, 46)), plan_of(bright={30: 0.7})]
+    scan = dataclasses.replace(CORE, motion=1.0)
+
+    shot = scan_with(made, 12, scan, blink)
+
+    unit = shot.record["plateau_gain"]
+    flows = []
+    for volume in (0, 1):
+        sampled = cells_at_a_scans(made, device.beam_fwhm_um, volume)
+        flows.append(
+            project(made, sampled, 12, volume, device.speckle_cv, list(device.slabs))
+        )
+    for slab, rule in device.slabs.items():
+        of_first = flows[0].flow[slab].copy()
+        of_first[40:46] = 0.0
+        by_the_rule = rule.gain * merged([of_first, flows[1].flow[slab]], device.smooth_px)
+        # the bright line of column 30 raises nothing in the band
+        in_band = shot.linear[slab][40 + SMOOTHING_REACH : 46 - SMOOTHING_REACH]
+        assert in_band == pytest.approx(
+            (by_the_rule / unit)[40 + SMOOTHING_REACH : 46 - SMOOTHING_REACH],
+            rel=1e-5,
+            abs=1e-7,
+        ), slab
+        assert shot.linear[slab][42:44].mean() > 0.02
+    assert shot.record["rise"][:, 30].sum() > 10 and not shot.record["rise"][40:46].any()
+    # with static noise: none in the band, where the picture is flow alone
+    nominal = scan_with(made, 12, Acquisition(), blink)
+    without = scan_with(made, 12, Acquisition(background=0.0), blink)
+    assert np.array_equal(
+        nominal.linear["superficial"][42:44], without.linear["superficial"][42:44]
+    )
+    assert not np.array_equal(
+        nominal.linear["superficial"][50], without.linear["superficial"][50]
+    )
+
+
+def test_the_blinks_of_a_scan_are_bands_of_its_first_volume(eye: Tables) -> None:
+    """The blinks that are drawn for a scan: each a band of B-scans of the first volume
+    from its first line, which ends with the pattern. The record lists them and marks
+    their rows, and every slab is 0 there before its display. So is the picture, where
+    the software of the device leaves the rows as they are. The software of a PLEX
+    Elite takes the offsets of the rows away, and a row that is darker than the rows
+    about it is one with an offset: in its pictures the band of a blink is grey."""
+    device = small("plex_3mm", smooth_px=0.0)
+    made = build_scene(*eye, FLAT, device)
+    assert device.display.row_offset_removal > 0
+
+    as_exported = acquire(made, 3, dataclasses.replace(NOISY, blinks=3))
+    as_scanned = acquire(made, 3, dataclasses.replace(NOISY, blinks=3, processing=0.0))
+
+    bands = as_scanned.record["volumes"][0]["blinks"]
+    assert len(bands) == 3 and all(3 <= band["lines"] <= 12 for band in bands)
+    rows = np.zeros(100, dtype=bool)
+    for band in bands:
+        rows[band["line"] : band["line"] + band["lines"]] = True
+    assert 9 <= rows.sum() <= 36
+    for shot in (as_exported, as_scanned):
+        assert shot.record["volumes"][0]["blinks"] == bands
+        assert np.array_equal(
+            shot.record["blink"], np.broadcast_to(rows[:, None], (100, 100))
+        )
+        for slab in device.slabs:
+            assert not shot.linear[slab][rows].any(), slab
+            assert (shot.linear[slab][~rows] > 0).mean() > 0.5, slab
+    for slab in device.slabs:
+        assert not as_scanned.images[slab][rows].any(), slab
+        lifted = as_exported.images[slab]
+        assert (lifted[rows] > 0).mean() > 0.9, slab
+        assert 0.1 * lifted[~rows].mean() < lifted[rows].mean() < 0.5 * lifted[~rows].mean()
+
+
+def test_a_displaced_b_scan_shows_what_lies_at_the_place_that_it_reads(eye: Tables) -> None:
+    """Everything of a scan is read through the displacement of its A-scans: the cells,
+    and with them the weight of the tail of the vessel above, which here follows its
+    calibre. A strip of ten rows that is displaced by one A-scan towards greater x, and
+    a strip of five columns that is displaced by two A-scans towards greater y, on a
+    device with two volumes, in a scan without speckle and without static noise, which
+    belong to the A-scan and not to the place: every picture shows in the rows of the
+    first strip what its right neighbour shows at rest, in the columns of the second
+    what the A-scan two rows above shows, and both where the two cross, to the last
+    bit. The two volumes read at the same places, and the record says so."""
+    device = small(smooth_px=0.0, tail_by_calibre_um=37.5)
+    made = build_scene(*eye, FLAT, device)
+    scan = Acquisition(speckle=0.0, background=0.0, processing=0.0)
+    strips = [strip_of(0, 30, (10.0, 0.0), 10), strip_of(1, 60, (0.0, 20.0), 5)]
+    off_the_columns, off_the_rows = np.r_[0:60, 65:99], np.r_[2:30, 40:100]
+
+    still = scan_with(made, 1, scan, [plan_of(), plan_of()])
+    moved = scan_with(made, 1, scan, [plan_of(), plan_of()], strips)
+
+    def held(at_rest: np.ndarray, read: np.ndarray) -> None:
+        assert np.array_equal(
+            read[30:40][:, off_the_columns], at_rest[30:40][:, off_the_columns + 1]
+        )
+        assert np.array_equal(
+            read[off_the_rows][:, 60:65], at_rest[off_the_rows - 2][:, 60:65]
+        )
+        assert np.array_equal(read[30:40, 60:65], at_rest[28:38, 61:66])
+        elsewhere = np.ones((100, 100), dtype=bool)
+        elsewhere[30:40] = False
+        elsewhere[:, 60:65] = False
+        assert np.array_equal(read[elsewhere], at_rest[elsewhere])
+        assert not np.array_equal(read, at_rest)
+
+    for slab in device.slabs:
+        for part in ("images", "linear", "clean"):
+            held(getattr(still, part)[slab], getattr(moved, part)[slab])
+    held(still.raw["deep"], moved.raw["deep"])
+    for mask in ("replica", "replica_left"):
+        assert still.record[mask]["deep"][30:40].any()
+        held(still.record[mask]["deep"], moved.record[mask]["deep"])
+    # the tail of this scan is weighted by the calibre of the vessel above, which is
+    # read where the A-scan reads: with one weight for every vessel it is another
+    one_weight = build_scene(*eye, FLAT, small(smooth_px=0.0))
+    assert not np.array_equal(
+        scan_with(one_weight, 1, scan, [plan_of(), plan_of()]).linear["deep"],
+        still.linear["deep"],
+    )
+    record = moved.record
+    assert [strip["hold"] for strip in record["strips"]] == [10, 5]
+    for volume in record["volumes"]:
+        assert (volume["shift_px"][30:40][:, off_the_columns] == (4, 0)).all()
+        assert (volume["shift_px"][off_the_rows][:, 60:65] == (0, 8)).all()
+        assert (volume["shift_px"][30:40, 60:65] == (4, 8)).all()
+        assert not volume["offset_px"].any() and not volume["offset_um"].any()
+    assert (record["displacement_um"][30:40][:, off_the_columns] == 10.0).all()
+    assert (record["displacement_um"][off_the_rows][:, 60:65] == 20.0).all()
+    assert record["displacement_um"][35, 62] == np.float32(math.hypot(10.0, 20.0))
+    assert not record["doubling_um"].any() and record["limited"] == 0
+
+
+@pytest.mark.parametrize("towards", [1.0, -1.0])
+def test_a_displaced_b_scan_shows_a_vessel_shifted_by_its_offset(towards: float) -> None:
+    """A vessel along y and a vessel along x, as a device with one volume scans them.
+    B-scans that read 27 um towards greater x show the first vessel 2.7 pixels towards
+    smaller x, and B-scans that read 27 um towards greater y, which is towards the top
+    of a picture, show the second 2.7 pixels further down: each within a quarter of a
+    pixel, the offset being rounded to whole fine pixels of 2.5 um. The other way round
+    for the other sign."""
+    device = small("plex_3mm")
+    tables = network(
+        [
+            vessel((0.005, 0.0), 90.0, 20.0, 40.0, kind=ARTERY),
+            vessel((0.0, -0.165), 0.0, 20.0, 40.0, kind=VEIN),
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+    plan = plan_of(offset={(20, 34): (towards * 27.0, 0.0), (58, 76): (0.0, towards * 27.0)})
+
+    def centre(profile: np.ndarray, first: int) -> float:
+        return first + float((np.arange(len(profile)) * profile).sum() / profile.sum())
+
+    shot = scan_with(made, 1, QUIET, [plan], slabs=["superficial"])
+
+    clean = shot.clean["superficial"].astype(np.float64)
+    # the vessel along y lies on column 50 where the B-scans are at rest
+    assert centre(clean[2:16].mean(axis=0), 0) == pytest.approx(50.0, abs=0.02)
+    across = centre(clean[23:31].mean(axis=0), 0)
+    assert across == pytest.approx(50.0 - towards * 2.7, abs=0.25)
+    assert across == pytest.approx(50.0 - towards * 2.75, abs=0.02)
+    # the vessel along x lies on row 66 of the columns that the other does not cross
+    down = centre(clean[58:76, 5:40].mean(axis=1), 58)
+    assert down == pytest.approx(66.0 + towards * 2.7, abs=0.25)
+    assert down == pytest.approx(66.0 + towards * 2.75, abs=0.02)
+    at_rest = scan_with(made, 1, QUIET, [plan_of()], slabs=["superficial"])
+    assert centre(
+        at_rest.clean["superficial"][58:76, 5:40].mean(axis=1), 58
+    ) == pytest.approx(66.0, abs=0.02)
+    record = shot.record
+    assert (record["volumes"][0]["shift_px"][25] == (towards * 11, 0)).all()
+    assert (record["volumes"][0]["shift_px"][60] == (0, towards * 11)).all()
+    assert (record["volumes"][0]["offset_px"][25] == (towards * 11, 0)).all()
+    assert record["volumes"][0]["offset_um"][25].tolist() == [towards * 27.0, 0.0]
+    assert (record["displacement_um"][20:34] == 27.5).all() and record["limited"] == 0
+
+
+def test_a_strip_shifts_a_vessel_and_an_event_of_one_volume_shows_it_twice() -> None:
+    """On a device that merges two volumes, a strip is displaced in both alike: the
+    merged picture shows a vessel that crosses it once, beside its place by the step
+    of the strip and as bright as at rest, and the two volumes read at one place. The
+    displaced B-scans of an event are those of one volume, and the merged picture
+    shows the vessel twice at half weight: where the other volume has it, and beside
+    that by the offset of the event. For an event of the first volume, whose B-scans
+    are rows, and for one of the second, whose B-scans are columns."""
+    device = small()
+    tables = network(
+        [
+            vessel((0.005, 0.0), 90.0, 30.0, 40.0, kind=ARTERY),
+            vessel((0.0, -0.355), 0.0, 30.0, 40.0, kind=VEIN),
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+    of_rows = plan_of(offset={(60, 70): (50.0, 0.0)})
+    of_columns = plan_of(offset={(20, 30): (0.0, 40.0)})
+    strips = [strip_of(0, 30, (50.0, 0.0), 10)]
+
+    shot = scan_with(made, 2, QUIET, [of_rows, of_columns], strips, ["superficial"])
+
+    clean = shot.clean["superficial"].astype(np.float64)
+    at_rest = clean[5:25].mean(axis=0)
+    assert at_rest[50] > 0.99 and at_rest[45] < 1e-6 and at_rest[55] < 1e-6
+    # the strip of the rows 30 to 39: one vessel, five pixels towards smaller x
+    in_the_strip = clean[32:38].mean(axis=0)
+    assert in_the_strip[40:50] == pytest.approx(at_rest[45:55], abs=1e-6)
+    assert in_the_strip[50:].max() < 1e-6
+    # the event of the rows 60 to 69 of the first volume: the vessel twice, each at
+    # half weight with a dip between the two, as the mean of the vessel at rest and of
+    # the vessel five pixels beside it (the two volumes blur a vessel a little
+    # differently, each along its own fast axis)
+    in_the_event = clean[62:68].mean(axis=0)
+    assert in_the_event[45] == pytest.approx(at_rest[50] / 2, rel=0.01)
+    assert in_the_event[50] == pytest.approx(at_rest[50] / 2, rel=0.01)
+    assert in_the_event[47:49].max() < 0.4 * in_the_event[45]
+    assert in_the_event[:95] == pytest.approx((at_rest[:95] + at_rest[5:]) / 2, abs=0.02)
+    assert in_the_event.sum() == pytest.approx(at_rest.sum(), rel=0.005)
+    # the event of the columns 20 to 29 of the second volume: the vessel along x on
+    # row 85, and at half weight four rows further down
+    beside = clean[:, 60:80].mean(axis=1)
+    in_the_columns = clean[:, 22:28].mean(axis=1)
+    assert beside[85] > 0.99 and beside[89] < 1e-3
+    assert in_the_columns[85] == pytest.approx(beside[85] / 2, rel=0.01)
+    assert in_the_columns[89] == pytest.approx(beside[85] / 2, rel=0.01)
+    assert in_the_columns.sum() == pytest.approx(beside.sum(), rel=0.005)
+    # where the volumes read, and how far apart
+    record = shot.record
+    off_the_columns = np.r_[0:20, 30:100]
+    off_the_rows = np.r_[0:30, 40:60, 70:100]
+    displaced, apart = record["displacement_um"], record["doubling_um"]
+    assert (displaced[30:40][:, off_the_columns] == 50.0).all()
+    assert not apart[30:40][:, off_the_columns].any()
+    assert (displaced[60:70][:, off_the_columns] == 50.0).all()
+    assert (apart[60:70][:, off_the_columns] == 50.0).all()
+    assert (displaced[off_the_rows][:, 20:30] == 40.0).all()
+    assert (apart[off_the_rows][:, 20:30] == 40.0).all()
+    assert apart[65, 25] == np.float32(math.hypot(50.0, 40.0)) and displaced[65, 25] == 50.0
+    assert not displaced[off_the_rows][:, off_the_columns].any()
+    assert record["limited"] == 0 and [strip["line"] for strip in record["strips"]] == [30]
+
+
+def test_an_event_of_one_volume_is_half_a_strip_and_half_the_scan_at_rest() -> None:
+    """A device with two volumes merges them by their mean, and each volume reads
+    everything through its own shifts: its cells, and the weight of the tail of the
+    vessel above, which here follows the calibre. Under a beam that does not travel the
+    two volumes read a place alike. Then, without speckle, the picture of a scan in
+    which an event displaces B-scans of one volume is the mean of two others: of the
+    scan in which a strip displaces the same lines by the same step in both volumes,
+    and of the scan at rest. So in a slab that shows its own flow and in a slab under
+    the vessels that holds nothing but their tails, for an event of the first volume,
+    whose B-scans are rows, and for one of the second, whose B-scans are columns."""
+    rules = PRESETS["angiovue_3mm"].slabs
+    below = SlabRule(top=("NFL_GCL", 20.0), bottom=("OPL_ONL", 9.0), removal=False, gain=1.0)
+    device = small(
+        smooth_px=0.0, scan_duty=0.0, tail_by_calibre_um=37.5, slabs={**rules, "below": below}
+    )
+    tables = network(
+        [
+            vessel((-0.3, 0.0), 97.0, 44.0, 25.0, kind=VEIN),
+            vessel((0.0, 0.21), 8.0, 20.0, 25.0, kind=ARTERY),
+        ]
+    )
+    made = build_scene(*tables, FLAT, device)
+    scan = Acquisition(speckle=0.0, background=0.0, processing=0.0)
+    slabs = ["superficial", "below"]
+    still = [plan_of(), plan_of()]
+
+    at_rest = scan_with(made, 1, scan, still, slabs=slabs)
+
+    # the slab below the vessels holds their tails and no flow of its own
+    assert not at_rest.clean["below"].any() and at_rest.linear["below"].max() > 0.4
+    assert at_rest.record["replica"]["below"].sum() > 300
+    for volume, lines, step in ((0, (30, 40), (10.0, 0.0)), (1, (60, 65), (0.0, 20.0))):
+        of_one = list(still)
+        of_one[volume] = plan_of(offset={lines: step})
+        of_both = [strip_of(volume, lines[0], step, lines[1] - lines[0])]
+
+        event = scan_with(made, 1, scan, of_one, slabs=slabs)
+        strip = scan_with(made, 1, scan, still, of_both, slabs=slabs)
+
+        for slab in slabs:
+            for part in ("linear", "clean"):
+                moved, halved, unmoved = (
+                    getattr(shot, part)[slab].astype(np.float64)
+                    for shot in (strip, event, at_rest)
+                )
+                assert halved == pytest.approx((moved + unmoved) / 2.0, abs=1e-6), (
+                    slab,
+                    part,
+                )
+            assert np.abs(strip.linear[slab] - at_rest.linear[slab]).max() > 0.2, slab
+        in_lines = (
+            (slice(*lines), slice(None)) if volume == 0 else (slice(None), slice(*lines))
+        )
+        far = np.float32(math.hypot(*step))
+        assert (event.record["doubling_um"][in_lines] == far).all()
+        assert (event.record["displacement_um"] == strip.record["displacement_um"]).all()
+        assert not strip.record["doubling_um"].any()
+
+
+def test_the_events_of_the_second_volume_run_along_columns() -> None:
+    """Over the scans of 200 seeds of a device with two volumes, each volume has events
+    at the rate of the preset and the merged picture strips along rows and along
+    columns at theirs, each within three standard errors of a count. The B-scans of the
+    first volume are rows and those of the second columns: where a scan has no strip,
+    the A-scans of a row of the first volume are displaced alike and those of a column
+    of the second, on the B-scans for which an event holds its step."""
+    device = small()
+    made = build_scene(*network([vessel((0.0, 0.0), 30.0, 20.0, 40.0)]), FLAT, device)
+    scan = dataclasses.replace(QUIET, motion=1.0)
+    seeds = 200
+    events = {0: 0, 1: 0}
+    strips = {0: 0, 1: 0}
+    held = {0: 0, 1: 0}
+
+    for seed in range(seeds):
+        record = acquire(made, seed, scan, ["superficial"]).record
+        for strip in record["strips"]:
+            strips[strip["axis"]] += 1
+        for volume, of_volume in enumerate(record["volumes"]):
+            events[volume] += len(of_volume["events"])
+            if record["strips"]:
+                continue
+            shift = of_volume["shift_px"]
+            of_b_scans = shift[:, 0] if volume == 0 else shift[0]
+            along = of_b_scans[:, None] if volume == 0 else of_b_scans[None, :]
+            assert (shift == along).all()
+            assert np.array_equal(of_b_scans, of_volume["offset_px"])
+            lines = set()
+            for event in of_volume["events"]:
+                lines |= set(range(event["line"], min(event["line"] + event["hold"], 100)))
+            assert set(np.flatnonzero(of_b_scans.any(axis=1))) <= lines
+            held[volume] += len(lines)
+
+    of_device = device.motion
+    assert (of_device.event_rate, of_device.strip_rate) == (0.35, (0.18, 0.22))
+    print(f"\nover {seeds} scans: events {events}, strips {strips} per volume and axis")
+    for volume in (0, 1):
+        expected = of_device.event_rate
+        assert events[volume] / seeds == pytest.approx(
+            expected, abs=3 * math.sqrt(expected / seeds)
+        )
+        expected = of_device.strip_rate[volume]
+        assert strips[volume] / seeds == pytest.approx(
+            expected, abs=3 * math.sqrt(expected / seeds)
+        )
+        assert held[volume] > 100
+
+
+def test_a_displaced_b_scan_of_a_scan_out_of_focus_reads_inside_the_fine_grid() -> None:
+    """The beam of a scan that is out of focus is wide, and an A-scan at the edge of the
+    field that is displaced outward must still have all of its beam on the fine grid
+    of the scene, beyond which there is nothing. So a displacement is limited to the
+    reach that the beam leaves: 16 fine pixels on the pattern of a Triton at 3 mm in
+    the scan that the randomiser draws furthest out of focus, where a scan in focus has
+    24. A B-scan along a vessel that runs through field and margin is displaced as far
+    as its preset can draw, along the vessel: the picture is as bright in its first
+    and in its last column as in the middle, and the record says that the reach cut
+    the shift of every A-scan of that B-scan. Read 24 fine pixels outward, the cells of
+    the last A-scan would hold less."""
+    strongest_um = max(PARAMS["defocus_range_um"][1], PARAMS["defocus_strong_range_um"][1])
+    device = PRESETS["triton_3mm"]
+    nodes, segments, meta, _ = om.parallel_vessels([45.0], device.field_mm, 90.0)
+    made = build_scene(nodes, segments, meta, FLAT, device)
+    grid, scans = made.grid, device.a_scans
+    scan = dataclasses.replace(QUIET, defocus_um=strongest_um)
+    width_um = beam_um(device, scan)
+    reach = motion.reach_px(device, width_um)
+    assert (strongest_um, reach) == (20.0, 16)
+    # the largest step that a plan of this preset can hold: with the greatest motion
+    # that a gamma variate of the randomiser gives
+    largest_um = 26.0 * device.motion.offset_um
+
+    still = acquire(made, 1, scan, ["superficial"])
+    row = int(np.argmax(still.clean["superficial"][:, scans // 2]))
+    along = still.clean["superficial"][row].astype(np.float64)
+    assert along.min() > 0.9 and np.ptp(along) < 1e-6
+    for towards in (1.0, -1.0):
+        plan = plan_of(scans, offset={(row, row + 1): (towards * largest_um, 0.0)})
+        shot = scan_with(made, 1, scan, [plan], slabs=["superficial"])
+        record = shot.record
+        of_volume = record["volumes"][0]
+        assert (of_volume["shift_px"][row] == (towards * reach, 0)).all()
+        assert of_volume["offset_px"][row, 0] == towards * round(largest_um / grid.fine_um)
+        assert abs(of_volume["offset_px"][row, 0]) > 100
+        assert record["limited"] == scans
+        assert record["displacement_um"][row] == pytest.approx(reach * grid.fine_um)
+        assert shot.clean["superficial"][row] == pytest.approx(along, abs=1e-6)
+        assert np.array_equal(
+            shot.clean["superficial"][: row - 3], still.clean["superficial"][: row - 3]
+        )
+        # as far as a scan in focus may be displaced, the beam would leave the grid
+        too_far = np.zeros((scans, scans, 2), dtype=np.int64)
+        too_far[row, :, 0] = towards * 24
+        under_beam = cells_at_a_scans(made, width_um, 0, too_far).lumen.max(axis=0)[row]
+        edge = -1 if towards > 0 else 0
+        assert under_beam[edge] < 0.995 * under_beam[scans // 2]
+    # the same B-scan in a scan in focus is displaced by 24 fine pixels
+    plan = plan_of(scans, offset={(row, row + 1): (largest_um, 0.0)})
+    sharp = scan_with(made, 1, QUIET, [plan], slabs=["superficial"]).record
+    assert (sharp["volumes"][0]["shift_px"][row] == (24, 0)).all() and sharp[
+        "limited"
+    ] == scans
+
+
+def test_the_record_counts_the_a_scans_whose_shift_the_reach_cut(scene_of_eye: Scene) -> None:
+    """On a device with two volumes: a strip of five rows and two B-scans of the second
+    volume, each displaced by more than the reach. Every A-scan of the strip is cut in
+    both volumes, and every A-scan of the two columns in the second; where they cross,
+    the two displacements pull apart along x and the sum stays inside the reach along
+    it, and is cut along y."""
+    made = scene_of_eye
+    of_columns = plan_of(offset={(50, 52): (-90.0, -300.0)})
+    strips = [strip_of(0, 10, (200.0, 0.0), 5)]
+
+    record = scan_with(made, 1, QUIET, [plan_of(), of_columns], strips, ["deep"]).record
+
+    first, second = (volume["shift_px"] for volume in record["volumes"])
+    assert (first[10:15] == (24, 0)).all() and not first[15:].any() and not first[:10].any()
+    assert (second[10:15, :50] == (24, 0)).all() and (second[15:, 50:52] == (-24, -24)).all()
+    # 200 um less 90 um are 44 fine pixels: still beyond the reach along x
+    assert (second[10:15, 50:52] == (24, -24)).all()
+    assert record["limited"] == 5 * 100 + (5 * 100 + 2 * 95)
+    assert np.abs(first).max() == np.abs(second).max() == 24
+    assert record["displacement_um"].max() == np.float32(2.5 * 24 * math.sqrt(2.0))
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
+def test_without_motion_every_line_that_nothing_touched_is_unchanged(
+    eye: Tables, name: str
+) -> None:
+    """The scan of a seed is one scan at every motion: its speckle, its static noise and
+    its shadows are drawn from generators of their own, which the plan of the motion
+    does not move. So the nominal scan and the nominal scan without motion differ in
+    the lines that an event, a strip, a raise or a blink touched, which the record
+    marks, and as far beside them as the smoothing of the preset reaches; every other
+    pixel is the same before the display. On an AngioVue, whose display treats every
+    pixel by itself, it is the same grey level too."""
+    made = build_scene(*eye, FLAT, small(name))
+    reach = int(4.0 * made.preset.smooth_px + 0.5)
+    with_motion = 0
+    for seed in range(8):
+        moving, still = acquire(made, seed), acquire(made, seed, NOISY)
+        acted = touched(moving)
+        assert not touched(still).any()
+        if not acted.any():
+            assert digests(moving) == digests(still)
+            continue
+        with_motion += 1
+        near = ndimage.maximum_filter(acted, size=2 * reach + 1)
+        assert (~near).sum() > 500
+        for slab in made.preset.slabs:
+            assert not np.array_equal(moving.linear[slab], still.linear[slab]), slab
+            assert np.array_equal(moving.linear[slab][~near], still.linear[slab][~near])
+            assert np.array_equal(moving.clean[slab][~near], still.clean[slab][~near])
+            if name == "angiovue_3mm":
+                assert np.array_equal(moving.images[slab][~near], still.images[slab][~near])
+    assert reach == 2 and with_motion >= 5
+
+
+def test_the_record_of_a_scan_with_motion(few: Tables) -> None:
+    """The record of a shot says what moved: for every volume the events and the blinks
+    of its plan as they were drawn, the displacement of each of its B-scans by its
+    events and the shift with which every A-scan read; the strips; and maps of the
+    bright lines, the dark lines, the blinks and the displacements. Each is held here
+    against the plan of the scan, drawn a second time, for a device with two volumes
+    whose events have bright lines, dark lines and none, in a scan that is far out of
+    focus, so that its reach is short."""
+    of_device = dataclasses.replace(
+        PRESETS["angiovue_3mm"].motion,
+        bright_share=0.4,
+        dark_share=0.4,
+        raise_share=0.2,
+        raise_mean=0.02,
+    )
+    device = small(motion=of_device)
+    made = build_scene(*few, FLAT, device)
+    grid = made.grid
+    scan = Acquisition(motion=5.0, blinks=2, defocus_um=20.0)
+    seed = 8
+
+    record = acquire(made, seed, scan).record
+
+    plans = [motion.plan(device, seed, volume, 5.0, 2) for volume in (0, 1)]
+    of_lines = motion.strips(device, seed, 5.0)
+    reach = motion.reach_px(device, record["beam_um"])
+    assert reach == 17 and record["beam_um"] == math.hypot(8.6, 20.0)
+    shifts, cut = [], 0
+    for volume, (plan, of_volume) in enumerate(zip(plans, record["volumes"])):
+        assert list(of_volume) == [
+            "fast_axis",
+            "events",
+            "offset_px",
+            "offset_um",
+            "blinks",
+            "shift_px",
+        ]
+        assert of_volume["fast_axis"] == "xy"[volume]
+        assert of_volume["events"] == list(plan.events) and len(plan.events) >= 2
+        assert of_volume["blinks"] == list(plan.blinks)
+        assert np.array_equal(of_volume["offset_um"], plan.offset_um)
+        assert of_volume["offset_px"].dtype == np.int64
+        assert np.array_equal(of_volume["offset_px"], np.rint(plan.offset_um / 2.5))
+        shift, beyond = motion.shifts(grid, volume, plan.offset_um, of_lines, reach)
+        assert of_volume["shift_px"].dtype == np.int64
+        assert of_volume["shift_px"].shape == (100, 100, 2)
+        assert np.array_equal(of_volume["shift_px"], shift)
+        shifts.append(shift)
+        cut += int(beyond.sum())
+    assert [len(plan.blinks) for plan in plans] == [2, 0]
+    kinds = {event["kind"] for plan in plans for event in plan.events}
+    assert kinds == {"bright", "dark", "none"}
+    assert record["strips"] == list(motion.strips_drawn(device, seed, 5.0))
+    assert len(record["strips"]) >= 2
+    assert record["limited"] == cut > 0 and type(record["limited"]) is int
+    assert np.abs(np.array(shifts)).max() == reach
+    # the maps, by their rules
+    blink = np.broadcast_to(plans[0].blink[:, None], (100, 100))
+    textures = [motion.texture((100, 100), seed, volume) for volume in (0, 1)]
+    rise = np.where(blink, 0.0, motion.rise(plans, textures))
+    gain = (plans[0].gain[:, None] + plans[1].gain[None, :]) / 2
+    far = [np.hypot(shift[..., 0], shift[..., 1]) for shift in shifts]
+    apart = shifts[0] - shifts[1]
+    by_the_rule = {
+        "rise": rise,
+        "line_gain": gain,
+        "displacement_um": 2.5 * np.maximum(far[0], far[1]),
+        "doubling_um": 2.5 * np.hypot(apart[..., 0], apart[..., 1]),
+    }
+    for name, expected in by_the_rule.items():
+        assert record[name].dtype == np.float32 and record[name].shape == (100, 100)
+        assert np.array_equal(record[name], expected.astype(np.float32)), name
+    assert record["blink"].dtype == np.bool_ and np.array_equal(record["blink"], blink)
+    assert blink.any() and (rise > 0).any() and (gain < 1).any() and (apart != 0).any()
+    # what was drawn is plain: it can be written as it is, and is the caller's own
+    written = json.loads(
+        json.dumps(
+            {
+                "strips": record["strips"],
+                "volumes": [
+                    {key: volume[key] for key in ("fast_axis", "events", "blinks")}
+                    for volume in record["volumes"]
+                ],
+                "limited": record["limited"],
+            }
+        )
+    )
+    assert written["volumes"][0]["events"][0]["step_um"] == list(
+        plans[0].events[0]["step_um"]
+    )
+    record["strips"][0]["hold"] = -1
+    record["volumes"][0]["events"][0]["kind"] = "gone"
+    again = acquire(made, seed, scan, ["deep"]).record
+    assert (
+        again["strips"][0]["hold"] > 0 and again["volumes"][0]["events"][0]["kind"] != "gone"
+    )
+    assert motion.strips_drawn(device, seed, 5.0)[0]["hold"] > 0
+
+
+# ----------------------------------------------------------------------------
 # the quiet scan and the display
 # ----------------------------------------------------------------------------
 @pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
@@ -2958,13 +4267,16 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "anat": eye[2]["anat"],
         "traits": {"pit_width": 0.3},
     }
-    # one entry for each volume, with its fast axis; nothing moved and nothing was lost
+    # one entry for each volume, with its fast axis; nothing moved and nothing was lost:
+    # every A-scan read at its own place
     assert [volume["fast_axis"] for volume in record["volumes"]] == ["x", "y"]
     for volume in record["volumes"]:
         assert volume["events"] == [] and volume["blinks"] == []
         assert volume["offset_px"].shape == volume["offset_um"].shape == (100, 2)
         assert not volume["offset_px"].any() and not volume["offset_um"].any()
-    assert record["strips"] == []
+        assert volume["shift_px"].shape == (100, 100, 2)
+        assert volume["shift_px"].dtype == np.int64 and not volume["shift_px"].any()
+    assert record["strips"] == [] and record["limited"] == 0
     for name, kind, value in (
         ("reflectance_log10", np.float32, 0.0),
         ("rise", np.float32, 0.0),
@@ -3021,6 +4333,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         "plateau_gain",
         "white",
         "network",
+        "limited",
         "counts",
     ]
     written = json.loads(json.dumps(plain))
@@ -3342,11 +4655,13 @@ def test_the_trunks_of_a_wide_field_are_not_in_the_deep_slab(
 # what a scan costs
 # ----------------------------------------------------------------------------
 # Builds the scene of a dense network in a process of its own, scans it twice with
-# speckle and nothing else and once more with static noise and tails, and measures the
-# first scan. Prints the pieces of the scene; the seconds of the build, of the first
-# scan, of the second, of the third and of the measures, first as the time that the
-# processor worked for the process and then by the clock; and the peak of the process in
-# MB (nan where the system does not keep it).
+# speckle and nothing else, once more with static noise and tails and once with three
+# times the motion of the device as well, and measures the first scan. Prints the pieces
+# of the scene; the seconds of the build, of the first scan, of the second, of the
+# third, of the fourth and of the measures, first as the time that the processor worked
+# for the process and then by the clock; the A-scans that the fourth scan read beside
+# their place, in either volume; and the peak of the process in MB (nan where the
+# system does not keep it).
 COST_SCRIPT = """
 import sys, time
 import numpy as np
@@ -3374,6 +4689,9 @@ acquire(made, 2, octa_helpers.CORE)
 done()
 acquire(made, 2, Acquisition(motion=0.0))
 done()
+moved = acquire(made, 2, Acquisition(motion=3.0)).record
+done()
+displaced = int((moved["displacement_um"] > 0).sum())
 pictures = {"superficial": shot.images["superficial"].astype(np.float32)}
 valid = om.valid_mask(device.name, pictures["superficial"].shape)
 om.measure_scan(pictures, made.grid.pitch_um, valid)
@@ -3385,7 +4703,7 @@ try:
     peak = float(marks[0]) / 1024.0
 except (OSError, IndexError):
     pass
-print(made.counts["segments_in_field"], *np.diff(worked), *np.diff(clock), peak)
+print(made.counts["segments_in_field"], *np.diff(worked), *np.diff(clock), displaced, peak)
 """
 
 
@@ -3404,9 +4722,10 @@ def test_what_a_scan_costs(
     GB, and one of 370,000 at 6 mm under 2 GB: the whole process. The seconds are
     printed, as the time that the processor worked for the process and, in brackets, by
     the clock. At 3 mm a build of more than 40 s or a scan of more than 10 s of work,
-    the first of a scene or one with static noise and tails, is warned of and not
-    failed. The work is what one core does, however busy the machine is: by the clock a
-    scan takes as much longer as other jobs take of the cores."""
+    the first of a scene, one with static noise and tails or one with displaced
+    B-scans, is warned of and not failed. The work is what one core does, however busy
+    the machine is: by the clock a scan takes as much longer as other jobs take of the
+    cores."""
     ran = subprocess.run(
         [sys.executable, "-c", COST_SCRIPT, device, str(spacing), str(Path(__file__).parent)],
         check=True,
@@ -3415,9 +4734,9 @@ def test_what_a_scan_costs(
         env=os.environ,
     )
 
-    in_field, *seconds, peak_mb = (float(number) for number in ran.stdout.split())
-    built, first, second, nominal, measured = seconds[:5]
-    by_clock = seconds[5:]
+    in_field, *seconds, displaced, peak_mb = (float(number) for number in ran.stdout.split())
+    built, first, second, nominal, moving, measured = seconds[:6]
+    by_clock = seconds[6:]
 
     with capsys.disabled():
         print(
@@ -3425,15 +4744,20 @@ def test_what_a_scan_costs(
             f"({by_clock[0]:.1f} s by the clock), first scan {first:.1f} s "
             f"({by_clock[1]:.1f} s; with the cells under the beam), second scan "
             f"{second:.1f} s ({by_clock[2]:.1f} s), a scan with static noise and tails "
-            f"{nominal:.1f} s ({by_clock[3]:.1f} s), measures of one picture "
-            f"{measured:.1f} s ({by_clock[4]:.1f} s), peak of the process {peak_mb:.0f} MB"
+            f"{nominal:.1f} s ({by_clock[3]:.1f} s), the same with three times the "
+            f"motion of the device, in which {displaced:,.0f} A-scans read beside their "
+            f"place, {moving:.1f} s ({by_clock[4]:.1f} s), measures of one picture "
+            f"{measured:.1f} s ({by_clock[5]:.1f} s), peak of the process {peak_mb:.0f} MB"
         )
-    assert segments <= in_field < 1.1 * segments and len(by_clock) == 5
-    if device == "angiovue_3mm" and (built > 40.0 or max(first, nominal) > 10.0):
+    assert segments <= in_field < 1.1 * segments and len(by_clock) == 6
+    # the scan with motion has displaced B-scans, in thousands of A-scans
+    assert displaced > 3000
+    if device == "angiovue_3mm" and (built > 40.0 or max(first, nominal, moving) > 10.0):
         warnings.warn(
             f"A scene of {in_field:,.0f} segments for {device} was built in {built:.1f} s "
-            f"and scanned in {first:.1f} s of work on one core, and with static noise "
-            f"and tails in {nominal:.1f} s: more than 40 s or more than 10 s.",
+            f"and scanned in {first:.1f} s of work on one core, with static noise and "
+            f"tails in {nominal:.1f} s and with displaced B-scans in {moving:.1f} s: "
+            "more than 40 s or more than 10 s.",
             stacklevel=1,
         )
     if math.isnan(peak_mb):

@@ -46,6 +46,7 @@ from vivarium_eye_vessels.octa.presets import (
     EVIDENCE,
     LOOK_LAWS,
     LOOKS_RULES,
+    NONCOMMERCIAL,
     NOT_CLAIMED,
     PRESETS,
     Display,
@@ -1228,11 +1229,14 @@ def test_no_number_of_a_plex_elite_preset_is_given_as_supported_by_a_fit(name: s
 
 
 def test_what_a_preset_must_not_be_taken_to_claim() -> None:
-    """Fourteen lines, each with the presets that it holds for: what the trials of the
+    """Sixteen lines, each with the presets that it holds for: what the trials of the
     forms on real pictures allow to be said of a preset, and four things that follow
-    from how the presets were made. Whatever hands pictures of a preset on prints the
+    from how the presets were made. Two of what the trials allow stand in two wordings,
+    which between them hold for every preset: with the statistics of the real pictures
+    for the presets that carry a notice, as the module of those presets has them, and
+    without a number for the others. Whatever hands pictures of a preset on prints the
     lines of that preset."""
-    assert len(NOT_CLAIMED) == 14
+    assert len(NOT_CLAIMED) == 16
     for line, holds_for in NOT_CLAIMED:
         assert isinstance(line, str) and line.startswith(("that ", "any "))
         assert line.endswith(".") and line == line.strip() and "  " not in line
@@ -1247,7 +1251,7 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         if "raw OCT volume" in line:
             assert RAW_VOLUME_DOI in line
     lines = [line for line, _ in NOT_CLAIMED]
-    assert len(set(lines)) == 14
+    assert len(set(lines)) == 16
 
     def of(words: str) -> tuple[str, ...]:
         (found,) = [holds_for for line, holds_for in NOT_CLAIMED if words in line]
@@ -1259,7 +1263,23 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
         tuple(NAMES[2:4]),
         tuple(NAMES[4:]),
     )
-    assert [holds_for for _, holds_for in NOT_CLAIMED].count(everyone) == 10
+    assert [holds_for for _, holds_for in NOT_CLAIMED].count(everyone) == 8
+    under_the_notice = tuple(NONCOMMERCIAL)
+    the_others = tuple(name for name in NAMES if name not in NONCOMMERCIAL)
+    assert under_the_notice == ("angiovue_3mm", "triton_3mm", "triton_6mm")
+    for words in ("the continuity of a real capillary bed", "'as beaded as real' is one"):
+        (without, first), (with_statistics, second) = [
+            (line, holds_for) for line, holds_for in NOT_CLAIMED if words in line
+        ]
+        assert (first, second) == (the_others, under_the_notice)
+        # the one names the set of the real pictures and gives their statistics, the
+        # other names no set and holds no number
+        assert "OCTAGON" in with_statistics and re.search(r"\d", with_statistics)
+        assert "OCTAGON" not in without and not re.search(r"\d", without)
+        assert "real" in without and "Triton" in without
+    assert [line for line in lines if "OCTAGON" in line] == [
+        line for line, holds_for in NOT_CLAIMED if holds_for == under_the_notice
+    ]
     assert of("pictures chose its count of looks") == everyone
     assert of("its law of a look is what its device does") == everyone
     assert of("that it is fitted") == everyone
@@ -1287,7 +1307,8 @@ def test_what_a_preset_must_not_be_taken_to_claim() -> None:
     # the line on the law says what the presets hold, and the line on the fits what the
     # evidence says
     assert {record.look_law for record in PRESETS.values()} == {"lognormal"}
-    assert "log-normal law" in lines[9] and "Weibull law" in lines[9]
+    (of_the_law,) = [line for line in lines if "its law of a look" in line]
+    assert "log-normal law" in of_the_law and "Weibull law" in of_the_law
 
 
 def test_the_digest_of_a_preset_is_one_text_for_all_its_fields() -> None:

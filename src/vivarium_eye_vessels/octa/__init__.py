@@ -22,7 +22,19 @@ that retina. The package has no Vivarium dependency.
   ``plateau_gain(preset, speckle)`` the unit V of a picture. ``digest(preset)`` is one
   text for all fields of a preset, ``rests_on_all_scans(name)`` the numbers of a
   preset that still rest on test pictures of a label set, and ``NOT_CLAIMED`` what a
-  preset must not be taken to claim.
+  preset must not be taken to claim. A preset may bring a number of the randomiser of
+  its own (``RANDOMISER``, with ``RANDOMISER_EVIDENCE``). Three presets carry a notice:
+  ``NONCOMMERCIAL`` names them, ``NOTICE`` is the notice, and ``terms(name)`` gives it
+  for a preset that carries it and None for the others.
+- :mod:`~vivarium_eye_vessels.octa.presets_noncommercial` holds those three presets,
+  ``angiovue_3mm``, ``triton_3mm`` and ``triton_6mm``, number by number with their
+  evidence, under the notice, which stands at its head (``NOTICE``) and in the text
+  file beside it, ``presets_noncommercial_notice.txt``. With them it holds what else
+  rests on the pictures behind them: two lines of what a preset must not be taken to
+  claim, the shape of the motion with which the scans of the three are drawn, and
+  what two more numbers of the randomiser were set against. The module is numbers and
+  text; :mod:`~vivarium_eye_vessels.octa.presets` makes the presets of it and answers
+  for all six.
 - :mod:`~vivarium_eye_vessels.octa.surfaces` gives the depth of the surfaces between the
   layers at any place, from the layer file of a network (``from_layer_grid``) or as
   constants (``flat``), and the top and the bottom of a slab by the rule of a preset
@@ -59,7 +71,11 @@ that retina. The package has no Vivarium dependency.
   scan at every ``amount`` and for both populations, only weaker or with fewer of its
   artifacts.
   ``PARAMS`` holds the rates and spreads of the settings and ``EVIDENCE`` where each
-  comes from. ``STREAMS`` numbers the streams of random numbers of the whole instrument
+  comes from. The scans of a preset that brings a number of them of its own
+  (``presets.RANDOMISER``) are drawn with that number, and ``parameters(params,
+  preset)`` gives the numbers of a scan of a preset: those of ``params`` in the place
+  of those of the preset, and those in the place of the randomiser's.
+  ``STREAMS`` numbers the streams of random numbers of the whole instrument
   and ``generator(seed, stream, *key)`` gives the generator of one; a seed is a whole
   number from 0 up (``checked_seed``). One stream, ``plateau``, belongs to no scan: the
   unit V of a preset whose speckle is correlated along depth is computed on it.
@@ -160,7 +176,10 @@ that retina. The package has no Vivarium dependency.
   scene, and ``FORMAT_VERSION`` the version of the layout of a data set. The package
   has no generator of capillary beds yet: the command reads the networks that it is
   given and refuses a run without them. Every scan of a data set is rendered as the
-  randomiser draws it, with its motion and its blinks.
+  randomiser draws it, with its motion and its blinks. A data set in which a preset
+  that carries the notice rendered a scan says so: its README holds the notice, those
+  presets and the number of scans of each, and ``dataset.json`` their names
+  (``noncommercial_presets``) and the notice (``notice``).
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

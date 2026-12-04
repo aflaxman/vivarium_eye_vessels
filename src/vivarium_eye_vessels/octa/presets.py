@@ -15,6 +15,14 @@ and names. It holds no array and reads no file.
 6 mm, PLEX Elite at 3 and 6 mm. Their order is fixed: the number of a preset is its place
 in ``PRESETS``.
 
+**A notice.** Three of the six, ``NONCOMMERCIAL``, are held in a module of their own,
+:mod:`~vivarium_eye_vessels.octa.presets_noncommercial`, with their numbers and their
+evidence. That module begins with a notice, and the notice goes with those presets:
+``NOTICE`` has its words, ``terms(name)`` gives it for a preset that carries it and None
+for one that carries none. This module takes the three presets from there and holds
+them with the others, so that ``PRESETS`` and ``EVIDENCE`` have all six. What the notice
+says, it says itself: nothing here adds to it.
+
 **Units.** Lengths are um unless a name ends in ``_mm`` or ``_px`` (pixels of the
 picture: one A-scan). Offsets of a slab are um, positive downward. Times are ms. A level
 of brightness is in units of V: the level at which a picture shows the plateau of its
@@ -65,6 +73,13 @@ numbers beside it then were not set for it. ``digest(preset)`` is one text for t
 state of a preset, forms and numbers, by which what was made for its pictures knows
 them again.
 
+**What a preset brings to the randomiser.** The scans of a preset are drawn by
+:mod:`~vivarium_eye_vessels.octa.randomise` with the numbers of that module. A preset
+may bring a number of its own in the place of one of them: ``RANDOMISER[name]`` holds
+what the preset ``name`` brings, and ``RANDOMISER_EVIDENCE[name]`` the entries of
+evidence that hold for its scans in the place of those of the randomiser. A preset
+that brings nothing has an empty entry in both.
+
 A new device is ``preset(name, **changes)`` of the nearest one, or a new entry of
 ``PRESETS`` with its entries in ``EVIDENCE``.
 """
@@ -87,7 +102,7 @@ import numpy as np
 from scipy.optimize import brentq
 from scipy.special import ndtri
 
-from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa import presets_noncommercial, raster
 from vivarium_eye_vessels.octa.surfaces import SURFACES
 
 # The laws of one look, a reading of the fluctuating signal of moving blood: a
@@ -822,9 +837,24 @@ def rests_on_all_scans(name: str) -> tuple[str, ...]:
     return tuple(place for place, entry in EVIDENCE[name].items() if _ALL_SCANS in entry)
 
 
+def terms(name: str) -> str | None:
+    """The notice that the preset ``name`` carries: ``NOTICE`` for a preset of
+    ``NONCOMMERCIAL``, None for a preset that carries none.
+
+    A preset that was made of one of ``PRESETS`` has the name of that preset, and with
+    the name its notice. ``ValueError`` is raised for a name that ``PRESETS`` does not
+    have.
+    """
+    if not isinstance(name, str) or name not in PRESETS:
+        raise ValueError(f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}.")
+    return NOTICE if name in NONCOMMERCIAL else None
+
+
 # ----------------------------------------------------------------------------
-# the six presets, number by number
+# the presets, number by number
 # ----------------------------------------------------------------------------
+# The six presets in their order. Three of them are held in a module of their own, with
+# their numbers and their evidence; the numbers of the three others follow here.
 _NAMES = (
     "angiovue_3mm",
     "angiovue_6mm_hd",
@@ -833,17 +863,19 @@ _NAMES = (
     "plex_3mm",
     "plex_6mm",
 )
+_OWN = ("angiovue_6mm_hd", "plex_3mm", "plex_6mm")
 _NO_SLAB = object()
-_VALUES: dict[str, dict[str, Any]] = {name: {} for name in _NAMES}
-_SOURCES: dict[str, dict[str, str]] = {name: {} for name in _NAMES}
+_VALUES: dict[str, dict[str, Any]] = {name: {} for name in _OWN}
+_SOURCES: dict[str, dict[str, str]] = {name: {} for name in _OWN}
 
 
 def _row(place: str, values: tuple[Any, ...], evidence: str | tuple[str, ...]) -> None:
-    """Enter one number of the presets: its place in a preset, its value in each of the
-    six in the order of ``_NAMES``, and where the values come from, in one text for
-    all six or in one for each. ``_NO_SLAB`` stands where a preset has no such slab."""
-    sources = (evidence,) * len(_NAMES) if isinstance(evidence, str) else evidence
-    for name, value, source in zip(_NAMES, values, sources, strict=True):
+    """Enter one number of the presets of this module: its place in a preset, its value
+    in each of the three in the order of ``_OWN``, and where the values come from, in
+    one text for all three or in one for each. ``_NO_SLAB`` stands where a preset has no
+    such slab."""
+    sources = (evidence,) * len(_OWN) if isinstance(evidence, str) else evidence
+    for name, value, source in zip(_OWN, values, sources, strict=True):
         if place in _VALUES[name]:
             raise ValueError(f"{place!r} of the preset {name!r} is entered twice.")
         if value is not _NO_SLAB:
@@ -852,13 +884,13 @@ def _row(place: str, values: tuple[Any, ...], evidence: str | tuple[str, ...]) -
 
 
 def _all(value: Any) -> tuple[Any, ...]:
-    """One value for the six presets."""
-    return (value,) * len(_NAMES)
+    """One value for the three presets."""
+    return (value,) * len(_OWN)
 
 
-def _by_device(angiovue: Any, triton: Any, plex: Any) -> tuple[Any, ...]:
-    """One value for both patterns of each device."""
-    return (angiovue, angiovue, triton, triton, plex, plex)
+def _by_device(angiovue: Any, plex: Any) -> tuple[Any, ...]:
+    """One value for the pattern of the AngioVue and one for both of the PLEX Elite."""
+    return (angiovue, plex, plex)
 
 
 def _built(values: dict[str, Any]) -> Preset:
@@ -895,12 +927,7 @@ _ROSE_ALL = (
     "start value until it is measured again on the 30 scans of the training folder"
 )
 _ROSE_TRAINING = f"{_ROSE}, training folder, 30 scans"
-_UT_FSOCTA = "UT-FSOCTA (doi:10.5281/zenodo.6476639, for non-commercial research)"
 _EDMOND = "the Edmond controls (doi:10.17617/3.06MNJD, CC0 1.0)"
-_OCTAGON = (
-    "OCTAGON (Diaz et al. 2019, doi:10.1371/journal.pone.0212364; "
-    "doi:10.5281/zenodo.24341401, CC BY-NC 4.0)"
-)
 _AROMA = "AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
 _AROMA_3MM = f"{_AROMA}, 109 scans of 3 mm graded Good"
 _AROMA_6MM = f"{_AROMA}, 95 scans of 6 mm graded Good"
@@ -914,22 +941,8 @@ _RAW_VOLUME = (
 )
 # The pictures of each preset on which numbers were fitted before this chain existed:
 # the superficial pictures, and the pictures of both slabs.
-_SUPERFICIAL = (
-    _ROSE_ALL,
-    f"{_EDMOND}, 80 pictures",
-    f"{_OCTAGON}, 36 eyes",
-    f"{_OCTAGON}, 36 eyes",
-    _AROMA,
-    _AROMA,
-)
-_BOTH_SLABS = (
-    f"{_ROSE_ALL}; and {_UT_FSOCTA}",
-    f"{_EDMOND}, 80 superficial and 79 deep pictures",
-    f"{_OCTAGON}, 36 eyes",
-    f"{_OCTAGON}, 36 eyes",
-    _AROMA,
-    _AROMA,
-)
+_SUPERFICIAL = (f"{_EDMOND}, 80 pictures", _AROMA, _AROMA)
+_BOTH_SLABS = (f"{_EDMOND}, 80 superficial and 79 deep pictures", _AROMA, _AROMA)
 _EARLIER = "Fitted in an earlier form of the chain and carried over."
 _PATTERNS = "Li 2018, Table 1; Munk 2017; Lim 2018; Kraker 2020; Kamalipour 2021"
 # Renderings of the chain at the start values, which are set against the medians of the
@@ -941,10 +954,6 @@ _TWO_EYES = (
 _ONE_EYE = (
     "the whole chain at these start values on one test eye of 6 mm with its own layer "
     "surfaces, saturated flow, three noise seeds"
-)
-_FOUR_PAIRS = (
-    "the whole chain on one test eye with its own layer surfaces, saturated flow, two "
-    "to three noise seeds, at four pairs of speckle and overlap constant"
 )
 _RIDGES = (
     "capillary ridges over V, their beading (CV along a ridge) and the grain of wide "
@@ -967,68 +976,63 @@ def _fitted(statistic: str) -> tuple[str, ...]:
 
 # --- the scan pattern --------------------------------------------------------
 _DEVICE = "A: the name of the device, {device}, in the description of a data set."
-_row("name", _NAMES, "A: the name of the preset in this package: device and field.")
+_row("name", _OWN, "A: the name of the preset in this package: device and field.")
 _row(
     "device",
-    _by_device("optovue_rtvue_xr", "topcon_triton", "zeiss_plex_elite"),
-    (
-        _DEVICE.format(device="an Optovue RTVue XR Avanti with AngioVue"),
+    _by_device("optovue_rtvue_xr", "zeiss_plex_elite"),
+    _by_device(
         _DEVICE.format(device="an Optovue RTVue XR Avanti with AngioVue")
         + f" The real pictures of this pattern, {_EDMOND}, do not name their device: by "
         "their form they are taken for exports of AngioVue HD 6 mm.",
-        *(_DEVICE.format(device="a Topcon DRI OCT Triton"),) * 2,
-        *(_DEVICE.format(device="a Zeiss PLEX Elite 9000"),) * 2,
+        _DEVICE.format(device="a Zeiss PLEX Elite 9000"),
     ),
 )
 _row(
     "field_mm",
-    (3.0, 6.0, 3.0, 6.0, 3.0, 6.0),
+    (6.0, 3.0, 6.0),
     f"P: the side of the square field of the scan pattern ({_PATTERNS}).",
 )
 _row(
     "a_scans",
-    (304, 400, 320, 320, 300, 500),
+    (400, 300, 500),
     f"P: the A-scans of a B-scan of the scan pattern ({_PATTERNS}); the real pictures "
     "of the pattern have this grid.",
 )
 _row(
     "b_scans",
-    (304, 400, 320, 320, 300, 500),
+    (400, 300, 500),
     "P: the B-scans of a volume: the pattern is square, as a_scans has it.",
 )
 _row(
     "export_pixels",
-    (304, 400, 320, 320, 300, 500),
+    (400, 300, 500),
     "D: the real pictures of the pattern have the grid of the acquisition. A device "
     "that exports another grid is preset(name, export_pixels=...).",
 )
 _row(
     "volumes",
-    (2, 2, 1, 1, 1, 1),
+    _by_device(2, 1),
     _by_device(
         f"P: two volumes with crossed fast axes are merged ({_PATTERNS}).",
-        f"P: one volume ({_PATTERNS}).",
         f"P: one volume ({_PATTERNS}).",
     ),
 )
 _row(
     "repeats",
-    (2, 2, 4, 4, 4, 2),
+    (2, 4, 2),
     (
-        *(f"P: the repeats of a B-scan ({_PATTERNS}). Recorded and not read.",) * 5,
+        *(f"P: the repeats of a B-scan ({_PATTERNS}). Recorded and not read.",) * 2,
         "A: the repeats of PLEX Elite at 6 mm were not found in the publications. "
         "Recorded and not read.",
     ),
 )
 _row(
     "interscan_ms",
-    (5.0, 5.0, 3.7, 3.7, 3.5, 3.5),
+    _by_device(5.0, 3.5),
     (
-        "P: about 5 ms between two repeats of a B-scan on AngioVue (Su 2016).",
         "P: about 5 ms between two repeats of a B-scan on AngioVue (Su 2016): taken "
         "for this pattern as for angiovue_3mm, not derived from its 400 A-scans in a "
         "B-scan.",
-        *("D: from the A-scan rate of 100 kHz and the 320 A-scans of a B-scan.",) * 2,
         "D: from the A-scan rate of the device and the 300 A-scans of a B-scan.",
         "D: the value of plex_3mm, where it follows from the A-scan rate and 300 "
         "A-scans in a B-scan; not derived from the 500 of this pattern.",
@@ -1057,28 +1061,22 @@ _row(
 )
 _row(
     "flow_coupling",
-    _by_device(0.0, 0.0, 1.0),
+    _by_device(0.0, 1.0),
     _by_device(
         "A: 0 for the ratio algorithm of Optovue: the flow signal does not follow the "
-        "reflectance.",
-        "A: 0 for the ratio algorithm of Topcon: the flow signal does not follow the "
         "reflectance.",
         "A: 1 for the difference algorithm of Zeiss: the flow signal follows the local "
         "reflectance.",
     ),
 )
 # --- beam and overlap law ----------------------------------------------------
-_BEAM_CARRIED = (
-    "A: carried from AngioVue (Su 2016: 8.6 um on a bench); the beam of this device is "
-    "not published."
-)
 _row(
     "beam_fwhm_um",
     _all(8.6),
     _by_device(
         "P: Su 2016: the beam of an AngioVue on a bench, full width at half maximum.",
-        _BEAM_CARRIED,
-        _BEAM_CARRIED,
+        "A: carried from AngioVue (Su 2016: 8.6 um on a bench); the beam of this device "
+        "is not published.",
     ),
 )
 _row(
@@ -1088,15 +1086,9 @@ _row(
 )
 _row(
     "overlap_b",
-    (0.32, 0.4145, 0.50, 0.51575, 0.55, 0.3335),
+    (0.4145, 0.55, 0.3335),
     (
-        "P: Su 2016, Table 2, at the sampling step of 11.5 um of an AngioVue.",
         f"D: overlap_b(pitch) at the pitch of 15.0 um: {_SU_LINE}.",
-        f"E: start value. Experiment: {_FOUR_PAIRS}. Statistic: capillary ridges over V "
-        "and the grain of wide vessels (CV): 0.525 and 0.079 with 0.50 and a speckle of "
-        "0.30, 0.589 and 0.087 with the 0.32 of Su 2016 and the same speckle; real "
-        f"0.513 and 0.062, {_OCTAGON}, 36 eyes at 3 mm.",
-        f"D: overlap_b(pitch) at the pitch of 18.75 um: {_SU_LINE}.",
         f"E: start value. Experiment: {_TWO_EYES}, with a speckle of 0.30. Statistic: "
         f"capillary ridges over V: 0.565 and 0.572 against 0.514 in {_AROMA_3MM}. With "
         "the 0.32 of Su 2016 capillaries are brighter still, as on triton_3mm.",
@@ -1106,24 +1098,11 @@ _row(
 # --- speckle and looks -------------------------------------------------------
 _row(
     "speckle_cv",
-    _by_device(0.45, 0.30, 0.30),
+    _by_device(0.45, 0.30),
     (
-        "E: start value. Experiment: the core of the chain on three test networks "
-        f"without static noise, 16 seeds; and {_TWO_EYES}. Statistic: {_RIDGES}: 0.543 "
-        "to 0.548, 0.154 to 0.161 and 0.113 to 0.117 on the networks, 0.549 and 0.611, "
-        "0.156 and 0.152, 0.112 and 0.115 on the eyes, against 0.563, 0.176 and 0.099 "
-        f"in {_ROSE_TRAINING}. The value was first chosen against the same statistics "
-        f"of {_ROSE_ALL}.",
         f"E: start value, carried from angiovue_3mm. Experiment: {_ONE_EYE}. "
         f"Statistic: {_RIDGES}: 0.503, 0.158 and 0.101 against 0.492, 0.164 and 0.086 "
         f"in {_EDMOND}, 80 pictures.",
-        f"E: start value. Experiment: {_FOUR_PAIRS}. Statistic: {_RIDGES}: 0.525, 0.141 "
-        "and 0.079 at 0.30 with an overlap constant of 0.50; 0.578, 0.164 and 0.118 at "
-        f"0.45 with 0.32; real 0.513, 0.159 and 0.062, {_OCTAGON}, 36 eyes at 3 mm. No "
-        "pair that was run has the real beading and the real grain together.",
-        f"E: start value, carried from triton_3mm. Experiment: {_ONE_EYE}. Statistic: "
-        f"{_RIDGES}: 0.556, 0.137 and 0.079 against 0.512, 0.151 and 0.053 in "
-        f"{_OCTAGON}, 36 eyes at 6 mm.",
         f"E: start value. Experiment: {_TWO_EYES}. Statistic: {_RIDGES}: 0.565 and "
         "0.572, 0.152 and 0.147, 0.107 and 0.102 against 0.514, 0.171 and 0.076 in "
         f"{_AROMA_3MM}.",
@@ -1142,21 +1121,20 @@ _EIGHT_LOOKS = (
 )
 _row(
     "looks_max",
-    (8.0, 12.0, 8.0, 8.0, 8.0, 8.0),
-    (
-        _EIGHT_LOOKS,
+    _by_device(12.0, 8.0),
+    _by_device(
         "E: start value. Experiment: the whole chain on one test eye of 6 mm with its "
         "own layer surfaces, saturated flow, three noise seeds, with 8 and with 12 "
         "looks. Statistic: capillary ridges over V and the grain of wide vessels (CV): "
         "0.54 and 0.112 with 8 looks, 0.50 and 0.100 with 12; real 0.492 and 0.086, "
         f"{_EDMOND}, 80 pictures. Why one device should see 8 looks in one pattern and "
         "12 in another is not explained.",
-        *(f"{_EIGHT_LOOKS} Carried from angiovue_3mm.",) * 4,
+        f"{_EIGHT_LOOKS} Carried from angiovue_3mm.",
     ),
 )
 _row(
     "speckle_corr",
-    (0.15, 0.15, 0.15, 0.15, 0.5, 0.1),
+    (0.15, 0.5, 0.1),
     _fitted(
         "the autocorrelation at 1 px of the grain along rows on the wide vessels of the "
         "superficial picture"
@@ -1190,11 +1168,7 @@ _SIX_PAIRS = (
     "ones; which of its pairs the device uses is not known. Not read under the law "
     "lognormal."
 )
-_row(
-    "speckle_pairs",
-    (1, 1, 3, 3, 3, 1),
-    (_ONE_PAIR, _ONE_PAIR, _SIX_PAIRS, _SIX_PAIRS, _SIX_PAIRS, _ONE_PAIR),
-)
+_row("speckle_pairs", (1, 3, 1), (_ONE_PAIR, _SIX_PAIRS, _ONE_PAIR))
 _row(
     "looks_rule",
     _all("plus_one"),
@@ -1212,11 +1186,10 @@ _TAIL = (
 _row(
     "tail_weight",
     _all(0.61),
-    (
-        f"F: start value, carried from angiovue_6mm_hd. {_TAIL}",
+    _by_device(
         f"F: start value. {_TAIL} In this chain the deep picture of a test eye of 6 mm "
         "reads 0.63 V on wide superficial vessels, as the real pictures do.",
-        *(f"F: start value, carried from angiovue_6mm_hd. {_TAIL}",) * 4,
+        f"F: start value, carried from angiovue_6mm_hd. {_TAIL}",
     ),
 )
 _row(
@@ -1228,17 +1201,11 @@ _row(
 _RESIDUE = "the grey level on wide superficial vessels in the deep picture"
 _row(
     "removal_residue",
-    _by_device(0.55, 0.48, 0.26),
+    _by_device(0.55, 0.26),
     (
-        f"F: start value. Data: {_ROSE_ALL}. Statistic: {_RESIDUE}. {_EARLIER}",
         f"F: start value, carried from angiovue_3mm. Data: {_ROSE_ALL}. Statistic: "
         f"{_RESIDUE}. {_EARLIER} Not read while the deep slab of this preset has its "
         "removal off.",
-        *(
-            f"F: start value. Data: {_OCTAGON}, 36 eyes. Statistic: {_RESIDUE}. "
-            f"{_EARLIER}",
-        )
-        * 2,
         f"F: start value. Data: {_AROMA}. Statistic: {_RESIDUE}. {_EARLIER}",
         f"F: start value, carried from plex_3mm and too small here. Data: {_AROMA}. "
         f"Statistic: {_RESIDUE}: grey 30 on a test eye of 6 mm against 55 in the 95 "
@@ -1247,7 +1214,7 @@ _row(
 )
 _row(
     "smooth_px",
-    (0.5, 0.5, 0.55, 0.55, 0.58, 0.42),
+    (0.5, 0.58, 0.42),
     _fitted(
         "the width at half height of capillary ridges and the edge of wide vessels in "
         "the superficial picture"
@@ -1257,59 +1224,35 @@ _row(
 _ILM = ("ILM", 0.0)
 _ANGIOVUE_CUT, _ANGIOVUE_END = ("IPL_INL", -9.0), ("OPL_ONL", 9.0)
 _ZEISS_CUT, _ZEISS_END = ("ZEISS_IPL", 0.0), ("ZEISS_OPL", 0.0)
-_BY_LAVIA = (
+_CUT = _by_device(
     "P: Lavia 2019: the default of the AngioVue software. The superficial slab ends, "
     "and the deep one begins, 9 um above the border of inner plexiform and inner "
     "nuclear layer; the deep slab ends 9 um below the border of outer plexiform and "
-    "outer nuclear layer."
-)
-_NOT_BY_TOPCON = (
-    "A: the cut of AngioVue, not the published one of Topcon (2.6 um below the inner "
-    "limiting membrane; 15.6 and 70.2 um below the border of inner plexiform and inner "
-    "nuclear layer). With the published offsets the deep picture of a test network has "
-    "a density of 0.20 and a skeleton of 12.4 mm/mm2 where the real ones have 0.40 and "
-    f"20.7 ({_OCTAGON}, 36 eyes at 3 mm); with the cut of AngioVue three test networks "
-    "have 0.39 to 0.45 and 20.7 to 22.9. A decision against a published number, and "
-    "open."
-)
-_BY_ZEISS = (
+    "outer nuclear layer.",
     "P: the rule of the Zeiss software, as the record of AROMA gives it: the deep slab "
     "ends 110 um above the surface fitted to the pigment epithelium (ZEISS_OPL), and "
     "the superficial slab ends, and the deep one begins, at 0.7 of that depth "
-    "(ZEISS_IPL)."
+    "(ZEISS_IPL).",
 )
-_CUT = _by_device(_BY_LAVIA, _NOT_BY_TOPCON, _BY_ZEISS)
 _FROM_THE_TOP = "A: not read: no vessel lies above a slab that begins at the inner surface."
 _row("slabs.superficial.top", _all(_ILM), _CUT)
-_row(
-    "slabs.superficial.bottom",
-    _by_device(_ANGIOVUE_CUT, _ANGIOVUE_CUT, _ZEISS_CUT),
-    _CUT,
-)
+_row("slabs.superficial.bottom", _by_device(_ANGIOVUE_CUT, _ZEISS_CUT), _CUT)
 _row("slabs.superficial.removal", _all(False), _FROM_THE_TOP)
 _row(
     "slabs.superficial.gain",
     _all(1.0),
     "A: 1 by definition: V is the plateau of wide vessels of the superficial picture.",
 )
-_row("slabs.deep.top", _by_device(_ANGIOVUE_CUT, _ANGIOVUE_CUT, _ZEISS_CUT), _CUT)
-_row("slabs.deep.bottom", _by_device(_ANGIOVUE_END, _ANGIOVUE_END, _ZEISS_END), _CUT)
-_REMOVED = "A: on: the real deep pictures of this pattern have their projections removed."
-_REMOVED_BY_RECORD = (
-    "P: on: the record of AROMA gives its deep picture with the projections removed."
-)
+_row("slabs.deep.top", _by_device(_ANGIOVUE_CUT, _ZEISS_CUT), _CUT)
+_row("slabs.deep.bottom", _by_device(_ANGIOVUE_END, _ZEISS_END), _CUT)
 _row(
     "slabs.deep.removal",
-    (True, False, True, True, True, True),
-    (
-        _REMOVED,
+    _by_device(False, True),
+    _by_device(
         "A: off: the only real pictures of this pattern and slab, the deep pictures of "
         f"{_EDMOND}, were exported without removal of projections. preset() with the "
         "rule replaced gives the other.",
-        _REMOVED,
-        _REMOVED,
-        _REMOVED_BY_RECORD,
-        _REMOVED_BY_RECORD,
+        "P: on: the record of AROMA gives its deep picture with the projections removed.",
     ),
 )
 _GAIN_DATA = (
@@ -1320,70 +1263,43 @@ _GAIN_FIT = (
     " To be fitted on the brightness of the capillary ridges of the slab over that of "
     "the superficial slab of the same scan."
 )
-_DEEP_GAIN = (
-    f"{_GAIN_DATA}Where the deep slab is the brighter, the deep picture is 1.20 to 1.28 "
-    "times the picture of both complexes; the two gains give 1.25 / 1.05 = 1.19."
-    f"{_GAIN_FIT}"
-)
-_COMBINED_GAIN = (
-    f"{_GAIN_DATA}Where the superficial slab is the brighter, the picture of both "
-    "complexes is 1.02 to 1.08 times the superficial picture, more at higher grey "
-    f"levels, which one gain cannot be.{_GAIN_FIT}"
-)
 _row(
     "slabs.deep.gain",
-    _by_device(1.25, 1.25, 1.0),
-    (
-        f"E: start value. {_DEEP_GAIN}",
-        f"E: start value, carried from angiovue_3mm. {_DEEP_GAIN}",
-        *(
-            "E: start value, as that of AngioVue. Experiment: an earlier form of the "
-            "chain with this gain on three test networks at 3 mm. Statistic: the "
-            "capillary ridges of the deep picture over V: 0.632, 0.667 and 0.651 "
-            f"against 0.624 in {_OCTAGON}, 36 eyes at 3 mm.",
-        )
-        * 2,
-        *(
-            "E: start value. Experiment: an earlier form of the chain with a gain of 1 "
-            "on three test networks at 3 mm. Statistic: the capillary ridges of the "
-            "deep picture over V: 0.395, 0.414 and 0.413 against 0.382 in "
-            f"{_AROMA_3MM}.",
-        )
-        * 2,
+    _by_device(1.25, 1.0),
+    _by_device(
+        f"E: start value, carried from angiovue_3mm. {_GAIN_DATA}Where the deep slab is "
+        "the brighter, the deep picture is 1.20 to 1.28 times the picture of both "
+        f"complexes; the two gains give 1.25 / 1.05 = 1.19.{_GAIN_FIT}",
+        "E: start value. Experiment: an earlier form of the chain with a gain of 1 on "
+        "three test networks at 3 mm. Statistic: the capillary ridges of the deep "
+        f"picture over V: 0.395, 0.414 and 0.413 against 0.382 in {_AROMA_3MM}.",
     ),
 )
 _row("slabs.all.top", _all(_ILM), _CUT)
-_row("slabs.all.bottom", _by_device(_ANGIOVUE_END, _ANGIOVUE_END, _ZEISS_END), _CUT)
+_row("slabs.all.bottom", _by_device(_ANGIOVUE_END, _ZEISS_END), _CUT)
 _row("slabs.all.removal", _all(False), _FROM_THE_TOP)
 _row(
     "slabs.all.gain",
-    _by_device(1.05, 1.05, 1.0),
-    (
-        f"E: start value. {_COMBINED_GAIN}",
-        f"E: start value, carried from angiovue_3mm. {_COMBINED_GAIN}",
-        *(
-            "E: start value, carried from angiovue_3mm: no real picture of this slab "
-            f"of a Triton was measured. {_COMBINED_GAIN}",
-        )
-        * 2,
-        *(
-            "A: start value: 1, as the gains of its two slabs. No real picture of this "
-            "slab was measured; AROMA exports the whole retina instead.",
-        )
-        * 2,
+    _by_device(1.05, 1.0),
+    _by_device(
+        f"E: start value, carried from angiovue_3mm. {_GAIN_DATA}Where the superficial "
+        "slab is the brighter, the picture of both complexes is 1.02 to 1.08 times the "
+        "superficial picture, more at higher grey levels, which one gain cannot "
+        f"be.{_GAIN_FIT}",
+        "A: start value: 1, as the gains of its two slabs. No real picture of this slab "
+        "was measured; AROMA exports the whole retina instead.",
     ),
 )
 _WHOLE_RETINA = (
     "P: the slab of the whole retina as AROMA exports it, from the inner surface to "
     "the surface fitted to the pigment epithelium. Not rendered yet."
 )
-_ZEISS_ONLY = (_NO_SLAB,) * 4
-_row("slabs.retina.top", (*_ZEISS_ONLY, _ILM, _ILM), _WHOLE_RETINA)
-_row("slabs.retina.bottom", (*_ZEISS_ONLY, ("RPE", 0.0), ("RPE", 0.0)), _WHOLE_RETINA)
-_row("slabs.retina.removal", (*_ZEISS_ONLY, False, False), _FROM_THE_TOP)
+_row("slabs.retina.top", (_NO_SLAB, _ILM, _ILM), _WHOLE_RETINA)
+_row("slabs.retina.bottom", (_NO_SLAB, ("RPE", 0.0), ("RPE", 0.0)), _WHOLE_RETINA)
+_row("slabs.retina.removal", (_NO_SLAB, False, False), _FROM_THE_TOP)
 _row(
     "slabs.retina.gain",
-    (*_ZEISS_ONLY, 1.0, 1.0),
+    (_NO_SLAB, 1.0, 1.0),
     "A: 1, as the gains of the other slabs of this device; not fitted and not rendered.",
 )
 # --- static noise of the inner and of the outer zone -------------------------
@@ -1405,18 +1321,18 @@ _WITH_BACKGROUND = " Of the fit with a local background, which this chain has as
 
 
 def _zone(slab: str) -> tuple[str, ...]:
-    """The entries of a number of the noise of one zone, for the six presets."""
+    """The entries of a number of the noise of one zone, for the three presets."""
     statistic = _ZONE_STATISTIC.format(slab=slab)
     return tuple(
         f"F: start value. Data: {data}. Statistic: {statistic}. {_ZONE_NOTE}"
         + (_WITH_BACKGROUND if name == "plex_3mm" else "")
-        for name, data in zip(_NAMES, _BOTH_SLABS)
+        for name, data in zip(_OWN, _BOTH_SLABS)
     )
 
 
 def _zone_growth(nominal_um: int, grows: tuple[bool, ...]) -> tuple[str, ...]:
-    """The entries of the growth of K with the thickness of a zone, for the six presets:
-    it follows from the fit of the other numbers of the zone."""
+    """The entries of the growth of K with the thickness of a zone, for the three
+    presets: it follows from the fit of the other numbers of the zone."""
     growing = (
         "From the fit of the other numbers of this zone on these pictures: its cells "
         "where the slab has its full thickness, less its cells in the pit (cells_min), "
@@ -1435,47 +1351,31 @@ def _zone_growth(nominal_um: int, grows: tuple[bool, ...]) -> tuple[str, ...]:
 _row("noise.0.top", _all(_ILM), _ZONE_BOUND.format(slab="superficial"))
 _row(
     "noise.0.bottom",
-    _by_device(_ANGIOVUE_CUT, _ANGIOVUE_CUT, _ZEISS_CUT),
+    _by_device(_ANGIOVUE_CUT, _ZEISS_CUT),
     _ZONE_BOUND.format(slab="superficial"),
 )
-_row("noise.0.family", _by_device("laplace", "laplace", "normal"), _zone("superficial"))
-_row("noise.0.scale", (0.0381, 0.0422, 0.062, 0.0602, 0.0549, 0.124), _zone("superficial"))
-_row("noise.0.offset", (0.0, 0.0, 0.0, 0.0, 0.1333, 0.2878), _zone("superficial"))
-_row("noise.0.cells_min", (1.91, 1.19, 0.68, 1.14, 1.0, 1.0), _zone("superficial"))
-_row(
-    "noise.0.cells_per_um",
-    (0.046, 0.053, 0.058, 0.054, 0.0, 0.0),
-    _zone_growth(102, (True, True, True, True, False, False)),
-)
-_row("noise.0.corr_fast_px", (0.6, 0.75, 0.55, 0.55, 0.85, 0.4), _zone("superficial"))
-_row("noise.0.corr_slow_px", (0.6, 0.75, 0.55, 0.55, 0.6, 0.3), _zone("superficial"))
+_row("noise.0.family", _by_device("laplace", "normal"), _zone("superficial"))
+_row("noise.0.scale", (0.0422, 0.0549, 0.124), _zone("superficial"))
+_row("noise.0.offset", (0.0, 0.1333, 0.2878), _zone("superficial"))
+_row("noise.0.cells_min", _by_device(1.19, 1.0), _zone("superficial"))
+_row("noise.0.cells_per_um", _by_device(0.053, 0.0), _zone_growth(102, (True, False, False)))
+_row("noise.0.corr_fast_px", (0.75, 0.85, 0.4), _zone("superficial"))
+_row("noise.0.corr_slow_px", (0.75, 0.6, 0.3), _zone("superficial"))
 _ONE_SCALE = (
     "A: 0: off. The scale of the noise of this zone is one number at every thickness of "
     "the zone. A scale that grows with the tissue is an option of the record, and no law "
     "of the instrument."
 )
 _row("noise.0.scale_per_um", _all(0.0), _ONE_SCALE)
-_row(
-    "noise.1.top",
-    _by_device(_ANGIOVUE_CUT, _ANGIOVUE_CUT, _ZEISS_CUT),
-    _ZONE_BOUND.format(slab="deep"),
-)
-_row(
-    "noise.1.bottom",
-    _by_device(_ANGIOVUE_END, _ANGIOVUE_END, _ZEISS_END),
-    _ZONE_BOUND.format(slab="deep"),
-)
-_row("noise.1.family", _by_device("laplace", "laplace", "normal"), _zone("deep"))
-_row("noise.1.scale", (0.0586, 0.0571, 0.0366, 0.0376, 0.0413, 0.0902), _zone("deep"))
-_row("noise.1.offset", (0.0, 0.0, 0.0, 0.0, 0.0776, 0.2016), _zone("deep"))
-_row("noise.1.cells_min", (5.94, 4.32, 14.0, 14.0, 1.0, 1.0), _zone("deep"))
-_row(
-    "noise.1.cells_per_um",
-    (0.036, 0.038, 0.0, 0.0, 0.0, 0.0),
-    _zone_growth(88, (True, True, False, False, False, False)),
-)
-_row("noise.1.corr_fast_px", (0.55, 0.7, 0.55, 0.55, 0.7, 0.4), _zone("deep"))
-_row("noise.1.corr_slow_px", (0.55, 0.7, 0.55, 0.55, 0.5, 0.3), _zone("deep"))
+_row("noise.1.top", _by_device(_ANGIOVUE_CUT, _ZEISS_CUT), _ZONE_BOUND.format(slab="deep"))
+_row("noise.1.bottom", _by_device(_ANGIOVUE_END, _ZEISS_END), _ZONE_BOUND.format(slab="deep"))
+_row("noise.1.family", _by_device("laplace", "normal"), _zone("deep"))
+_row("noise.1.scale", (0.0571, 0.0413, 0.0902), _zone("deep"))
+_row("noise.1.offset", (0.0, 0.0776, 0.2016), _zone("deep"))
+_row("noise.1.cells_min", _by_device(4.32, 1.0), _zone("deep"))
+_row("noise.1.cells_per_um", _by_device(0.038, 0.0), _zone_growth(88, (True, False, False)))
+_row("noise.1.corr_fast_px", (0.7, 0.7, 0.4), _zone("deep"))
+_row("noise.1.corr_slow_px", (0.7, 0.5, 0.3), _zone("deep"))
 _row("noise.1.scale_per_um", _all(0.0), _ONE_SCALE)
 # --- residual motion ---------------------------------------------------------
 _DETECTOR = "counted with the line detector of the measures"
@@ -1483,38 +1383,19 @@ _LINES = "the line events per picture along rows"
 # The line events per picture in the real pictures of each preset, along rows and along
 # columns, and how many of them are bright lines, dark lines and breaks.
 _REAL_LINES = (
-    f"{_ROSE_TRAINING}: 0.30 along rows (bright 0.10, dark 0.00, breaks 0.20) and 0.30 "
-    "along columns (0.07, 0.00, 0.23)",
     f"{_EDMOND}, 80 pictures: 0.34 along rows (bright 0.17, dark 0.05, breaks 0.12) "
     "and 0.51 along columns (0.30, 0.00, 0.21)",
-    f"{_OCTAGON}, 36 eyes at 3 mm: 0.97 along rows (bright 0.78, dark 0.17, breaks "
-    "0.17) and 0.06 along columns",
-    f"{_OCTAGON}, 36 eyes at 6 mm: 1.31 along rows (bright 1.19, dark 0.42, breaks "
-    "0.06) and 0.03 along columns",
     f"{_AROMA_3MM}: 0.58 along rows (bright 0.00, dark 0.00, breaks 0.58) and 0.06 "
     "along columns",
     f"{_AROMA_6MM}: 0.54 along rows (bright 0.00, dark 0.00, breaks 0.54) and none "
     "along columns",
 )
-_TOO_MANY = (
-    "Known to give too many bright lines: an earlier form of the chain with the start "
-    "values of triton_3mm had 1.40 of them per picture where the real pictures have "
-    "0.78, 0.66 from events and 0.74 from the small raises of single rows, which the "
-    "detector counts as lines as well. The raises are to be fitted before the events."
-)
 _row(
     "motion.event_rate",
-    (0.35, 0.45, 1.0, 1.4, 0.95, 0.9),
+    (0.45, 0.95, 0.9),
     (
-        "E: start value. Experiment: nominal acquisitions of one test network at this "
-        f"rate, {_DETECTOR}. Statistic: bright lines per picture along rows and along "
-        f"columns: 0.085 and 0.095 against 0.10 and 0.07 in {_ROSE_TRAINING}.",
         "E: start value of an earlier form of the chain, not run in this one. Data: "
-        f"{_REAL_LINES[1]}. Statistic: {_LINES}.",
-        "E: start value of an earlier form of the chain. Data: "
-        f"{_REAL_LINES[2]}. Statistic: {_LINES}. {_TOO_MANY}",
-        "E: start value of an earlier form of the chain, not run in this one. Data: "
-        f"{_REAL_LINES[3]}. Statistic: {_LINES}. {_TOO_MANY}",
+        f"{_REAL_LINES[0]}. Statistic: {_LINES}.",
         "E: start value. Experiment: nominal acquisitions of one test network in an "
         f"earlier form of the chain at a rate of 0.6, {_DETECTOR}. Statistic: breaks "
         f"per picture along rows: 0.365 found against 0.58 in {_AROMA_3MM}; the rate "
@@ -1525,76 +1406,47 @@ _row(
         "rate is 0.6 times real over found.",
     ),
 )
-_ONE_VOLUME = "A: no strips: with one volume a strip would be an event without a line."
 _row(
     "motion.strip_rate",
-    ((0.18, 0.22), (0.11, 0.20), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)),
-    (
-        "E: start value. Experiment: nominal acquisitions of one test network with "
-        f"strips at rates of 0.4 along rows and 0.3 along columns, {_DETECTOR}. "
-        "Statistic: breaks per picture: 0.44 and 0.315 found against 0.20 and 0.23 in "
-        f"{_ROSE_TRAINING}; the rates are those that were run times real over found.",
+    _by_device((0.11, 0.20), (0.0, 0.0)),
+    _by_device(
         f"E: start value, not run. Data: {_EDMOND}, 80 pictures. Statistic: breaks per "
         "picture, 0.12 along rows and 0.21 along columns, times the rates over the "
         "breaks found on angiovue_3mm.",
-        *(_ONE_VOLUME,) * 4,
+        "A: no strips: with one volume a strip would be an event without a line.",
     ),
 )
 _RUN_BEFORE = " Run at this value in an earlier form of the chain."
 _SHARES = tuple(
     f"E: start value. Data: {real}. Statistic: {_LINES}, by their kind.{note}"
-    for real, note in zip(_REAL_LINES, (_RUN_BEFORE, "", _RUN_BEFORE, "", _RUN_BEFORE, ""))
+    for real, note in zip(_REAL_LINES, ("", _RUN_BEFORE, ""))
 )
-_row("motion.bright_share", (0.3, 0.5, 0.7, 0.8, 0.0, 0.0), _SHARES)
-_row("motion.dark_share", (0.0, 0.05, 0.15, 0.25, 0.0, 0.0), _SHARES)
+_row("motion.bright_share", _by_device(0.5, 0.0), _SHARES)
+_row("motion.dark_share", _by_device(0.05, 0.0), _SHARES)
 _NOT_READ = "A: not read while {share} is 0; holds the values of angiovue_3mm."
-_BRIGHT_ROWS = (
-    f"F: Data: {_OCTAGON}, 36 eyes. Statistic: the bright rows of a picture and the "
-    f"rows that step up by more than a number of grey levels. {_EARLIER}"
-)
 _row(
     "motion.bright_strength",
-    ((0.3, 0.9), (0.3, 0.9), (0.15, 1.0), (0.15, 0.85), (0.3, 0.9), (0.3, 0.9)),
+    _all((0.3, 0.9)),
     _by_device(
         "A: the share of the way to free flow by which a bright line raises a row.",
-        _BRIGHT_ROWS,
         _NOT_READ.format(share="bright_share"),
     ),
 )
 _row(
     "motion.dark_gain",
     _all((0.6, 0.9)),
-    (
-        "A: the gain of a dark line. Not read while dark_share is 0.",
-        *("A: the gain of a dark line.",) * 3,
-        *(_NOT_READ.format(share="dark_share"),) * 2,
-    ),
+    _by_device("A: the gain of a dark line.", _NOT_READ.format(share="dark_share")),
 )
 _row(
     "motion.offset_um",
-    _by_device(30.0, 12.0, 30.0),
+    _all(30.0),
     "A: the largest offset of the eye in an event, along each axis. The line detector "
     "finds a break from 2 pixels on.",
 )
 _row("motion.hold_lines", _all((2, 11)), "A: the B-scans for which an offset is held.")
 _NO_RAISES = "A: start value: 0, no small raises of single rows on this device."
-_RAISES = (
-    f"F: start value, known not to be met. Data: {_OCTAGON}, 36 eyes. Statistic: the "
-    "rows that step up by more than 10, 15 and 20 grey levels, and the share of the "
-    "variance in whole rows: with the fitted mean of 0.03 the rows vary twice too much "
-    f"(0.021 against 0.010 of the variance), hence 0.02. {_EARLIER} The line detector "
-    "counts these rows as bright lines."
-)
-_row(
-    "motion.raise_share",
-    (0.0, 0.0, 0.3, 0.8, 0.0, 0.0),
-    _by_device(_NO_RAISES, _RAISES, _NO_RAISES),
-)
-_row(
-    "motion.raise_mean",
-    (0.0, 0.0, 0.02, 0.02, 0.0, 0.0),
-    _by_device(_NO_RAISES, _RAISES, _NO_RAISES),
-)
+_row("motion.raise_share", _all(0.0), _NO_RAISES)
+_row("motion.raise_mean", _all(0.0), _NO_RAISES)
 _row("motion.blink_lines", _all((3, 12)), "A: the B-scans that a blink covers.")
 # --- display -----------------------------------------------------------------
 _LOCAL_BACKGROUND = (
@@ -1607,102 +1459,64 @@ _LOCAL_BACKGROUND = (
 )
 _row(
     "display.black",
-    (0.0, 0.0, 0.0, 0.0, 0.0, 0.045),
+    (0.0, 0.0, 0.045),
     (
-        *("A: start value: 0, the zero of the signal.",) * 4,
+        "A: start value: 0, the zero of the signal.",
         f"E: start value: 0 with the local background. {_LOCAL_BACKGROUND}",
         f"F: start value. Data: {_AROMA}, scans of 6 mm. Statistic: the share of black "
         f"pixels between the vessels. {_EARLIER}",
     ),
-)
-_WHITE_BY_PERCENTILE = (
-    "E: start value. Experiment: an earlier form of the chain on three test networks "
-    "at 3 mm. Statistic: the white that puts the 99th percentile of the superficial "
-    "picture at its real grey level; real: "
 )
 _WHITE_BY_PLATEAU = (
     "F: start value. Data: {data}. Statistic: the grey level of the plateau of wide "
     "vessels in the superficial picture. {earlier} In this chain the plateau of a test "
     "eye stands at grey {rendered}, in the real pictures at {real}."
 )
-_WHITE_PER_PICTURE = (
-    "A: not read: the white of this preset is set for every picture "
-    "(white_percentile). Holds the value of angiovue_3mm."
-)
 _row(
     "display.white",
-    (1.30, 1.36, 1.30, 1.30, 1.08, 1.55),
+    (1.36, 1.08, 1.55),
     (
-        f"{_WHITE_BY_PERCENTILE}{_ROSE_ALL}.",
         _WHITE_BY_PLATEAU.format(
             data=f"{_EDMOND}, 80 pictures", earlier=_EARLIER, rendered=184, real=189
         ),
-        _WHITE_PER_PICTURE,
-        _WHITE_PER_PICTURE,
-        f"{_WHITE_BY_PERCENTILE}{_AROMA}, scans of 3 mm.",
+        "E: start value. Experiment: an earlier form of the chain on three test networks "
+        "at 3 mm. Statistic: the white that puts the 99th percentile of the superficial "
+        f"picture at its real grey level; real: {_AROMA}, scans of 3 mm.",
         _WHITE_BY_PLATEAU.format(
             data=f"{_AROMA}, scans of 6 mm", earlier=_EARLIER, rendered=158, real=171
         ),
     ),
 )
-_ONE_WHITE = "A: none: the white of this preset is one level for every picture (white)."
 _row(
     "display.white_percentile",
-    (None, None, 99.0, 99.0, None, None),
-    _by_device(
-        _ONE_WHITE,
-        "E: start value. Experiment: the chain with the signal and the noise of "
-        "triton_3mm behind three displays. Statistic: the share of pixels at grey 238 "
-        "to 241 and above 241: 0.18 % and 0.88 % with the 99th percentile of a picture "
-        "at grey 240, 0.91 % and 1.81 % with a ceiling at 240; real 0.26 % and 0.89 %, "
-        f"{_OCTAGON}, the 36 superficial pictures of 3 mm.",
-        _ONE_WHITE,
-    ),
-)
-_NO_PERCENTILE = (
-    "A: not read while white_percentile is None; 255 is the grey level at which white "
-    "is shown."
+    _all(None),
+    "A: none: the white of this preset is one level for every picture (white).",
 )
 _row(
     "display.white_grey",
-    (255, 255, 240, 240, 255, 255),
-    _by_device(
-        _NO_PERCENTILE,
-        f"F: Data: {_OCTAGON}, the 36 pictures of each field. Statistic: the grey level "
-        "of the plateau of wide vessels and of the 99th percentile of a picture: 239, "
-        "and 238 to 241 in every picture.",
-        _NO_PERCENTILE,
-    ),
+    _all(255),
+    "A: not read while white_percentile is None; 255 is the grey level at which white "
+    "is shown.",
 )
 _row(
     "display.gamma",
     _all(1.0),
     "A: a straight display; nothing in the real pictures settles a bend.",
 )
-_GREY_LEVELS = "Statistic: the number of grey levels that the pictures use."
 _row(
     "display.levels",
-    (84, 84, 256, 256, 256, 256),
-    (
-        f"F: Data: {_ROSE_ALL}. {_GREY_LEVELS}",
-        f"F: Data: {_EDMOND}. {_GREY_LEVELS}",
-        *("A: every grey level of an 8-bit picture.",) * 4,
-    ),
-)
-_row(
-    "display.jpeg_quality",
-    (None, None, 75, 75, None, None),
+    _by_device(84, 256),
     _by_device(
-        "A: none: no JPEG step.",
-        f"F: Data: {_OCTAGON}. Statistic: the quantisation tables of its picture files.",
-        "A: none: no JPEG step.",
+        f"F: Data: {_EDMOND}. Statistic: the number of grey levels that the pictures use.",
+        "A: every grey level of an 8-bit picture.",
     ),
 )
+_row("display.jpeg_quality", _all(None), "A: none: no JPEG step.")
 _row(
     "display.local_background",
-    ((0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (0.35, 60.0), (0.0, 0.0)),
+    ((0.0, 0.0), (0.35, 60.0), (0.0, 0.0)),
     (
-        *("A: start value: none on this device.",) * 4,
+        "A: start value: none on this device.",
         f"E: start value. {_LOCAL_BACKGROUND}",
         f"E: start value: none. Data: {_AROMA}, scans graded Good. Statistic: the "
         "share of black pixels of the picture, 3.5 % at 6 mm against 20 % at 3 mm; and "
@@ -1711,17 +1525,13 @@ _row(
         "above 0.",
     ),
 )
-_ROW_REMOVAL = (
-    f"F: start value. Data: {_AROMA}. Statistic: the share of the variance of the "
-    f"picture that lies in whole rows: 0.0003 at 3 mm and 0.0000 at 6 mm. {_EARLIER}"
-)
 _row(
     "display.row_offset_removal",
-    (0.0, 0.0, 0.0, 0.0, 0.65, 0.9),
+    (0.0, 0.65, 0.9),
     _by_device(
         "A: start value: none on this device.",
-        "A: start value: none on this device.",
-        _ROW_REMOVAL,
+        f"F: start value. Data: {_AROMA}. Statistic: the share of the variance of the "
+        f"picture that lies in whole rows: 0.0003 at 3 mm and 0.0000 at 6 mm. {_EARLIER}",
     ),
 )
 _PLATEAU_SPREAD = (
@@ -1730,22 +1540,49 @@ _PLATEAU_SPREAD = (
 )
 _row(
     "display_gain_sd",
-    _by_device(0.034, 0.0, 0.063),
-    (
-        f"F: Data: {_ROSE_ALL}. {_PLATEAU_SPREAD}: 0.034.",
+    _by_device(0.034, 0.063),
+    _by_device(
         f"F: carried from angiovue_3mm. Data: {_ROSE_ALL}. {_PLATEAU_SPREAD}: 0.034.",
-        *(
-            "D: 0: the white of this preset is set for every picture, so a gain before "
-            "the display changes no picture. Between the pictures of OCTAGON the "
-            "plateau varies by 0.013.",
-        )
-        * 2,
-        *(f"F: Data: {_AROMA}. {_PLATEAU_SPREAD}: 0.063.",) * 2,
+        f"F: Data: {_AROMA}. {_PLATEAU_SPREAD}: 0.063.",
     ),
 )
 
-PRESETS: dict[str, Preset] = {name: _built(_VALUES[name]) for name in _NAMES}
-EVIDENCE: dict[str, dict[str, str]] = _SOURCES
+# ----------------------------------------------------------------------------
+# the six presets, and the three among them that carry a notice
+# ----------------------------------------------------------------------------
+if sorted((*_OWN, *presets_noncommercial.NAMES)) != sorted(_NAMES):
+    raise ValueError(
+        f"The presets are {_NAMES}; this module holds the numbers of {_OWN} and the "
+        f"module of the presets under a notice those of {presets_noncommercial.NAMES}."
+    )
+# The words of the notice, and the presets that carry it, in the order of the presets.
+NOTICE: str = presets_noncommercial.NOTICE
+NONCOMMERCIAL: tuple[str, ...] = tuple(
+    name for name in _NAMES if name in presets_noncommercial.NAMES
+)
+PRESETS: dict[str, Preset] = {
+    name: _built(
+        presets_noncommercial.VALUES[name] if name in NONCOMMERCIAL else _VALUES[name]
+    )
+    for name in _NAMES
+}
+EVIDENCE: dict[str, dict[str, str]] = {
+    name: dict(
+        presets_noncommercial.EVIDENCE[name] if name in NONCOMMERCIAL else _SOURCES[name]
+    )
+    for name in _NAMES
+}
+# What a preset brings to the randomiser: numbers with which its scans are drawn in the
+# place of those of randomise.PARAMS, and the entries of evidence that hold for its
+# scans in the place of those of randomise.EVIDENCE, each by the name of the preset.
+RANDOMISER: dict[str, dict[str, float]] = {
+    name: dict(presets_noncommercial.RANDOMISER) if name in NONCOMMERCIAL else {}
+    for name in _NAMES
+}
+RANDOMISER_EVIDENCE: dict[str, dict[str, str]] = {
+    name: dict(presets_noncommercial.RANDOMISER_EVIDENCE) if name in NONCOMMERCIAL else {}
+    for name in _NAMES
+}
 
 # ----------------------------------------------------------------------------
 # what a preset must not be taken to claim
@@ -1753,10 +1590,13 @@ EVIDENCE: dict[str, dict[str, str]] = _SOURCES
 # Each line completes the sentence "A preset does not claim ..." and stands with the
 # presets that it holds for. The lines are what trials of the forms on real pictures
 # allow to be said: fits of the numbers of the look on layouts that were traced from
-# real pictures, each held against pictures that the fit had not used.
+# real pictures, each held against pictures that the fit had not used. Two of the lines
+# stand in two wordings: for the presets that carry a notice with the statistics of the
+# real pictures, as the module of those presets has them, and for the others without.
 _ANGIOVUE = ("angiovue_3mm", "angiovue_6mm_hd")
 _TRITON = ("triton_3mm", "triton_6mm")
 _PLEX = ("plex_3mm", "plex_6mm")
+_OF_CONTINUITY, _OF_BEADING = presets_noncommercial.NOT_CLAIMED
 NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "that pictures chose its count of looks: fits with either rule of the looks on "
@@ -1792,21 +1632,22 @@ NOT_CLAIMED: tuple[tuple[str, tuple[str, ...]], ...] = (
         _NAMES,
     ),
     (
-        "that it gives the continuity of a real capillary bed: on layouts traced from "
-        f"pictures of {_OCTAGON} every form of the chain is too open (3 to 6 free ends "
-        "per mm too many; a closed share of 0.03 to 0.05 for a real 0.064), an excess "
+        "that it gives the continuity of a real capillary bed: on layouts that were "
+        "traced from real pictures of a Triton every form of the chain is too open, by "
+        "its free ends and by the share of the ground that its vessels close, an excess "
         "that goes with the lumen that is given to a traced line, and on networks every "
         "form is too closed.",
-        _NAMES,
+        _OWN,
     ),
+    _OF_CONTINUITY,
     (
-        "that 'as beaded as real' is one thing: on the same eyes of a Triton three "
-        "measures of beading give three answers. The beading along a ridge is met (from "
-        "0.7 standard deviations of the real pictures below them to 0.1 above), the "
-        "beading along whole strands is 3.3 to 3.6 standard deviations too high and a "
-        f"third measure 0.4 to 0.8 ({_OCTAGON}).",
-        _NAMES,
+        "that 'as beaded as real' is one thing: on the same real eyes of a Triton three "
+        "measures of beading give three answers. The beading along a ridge is met, the "
+        "beading along whole strands is too high, and a third measure lies between the "
+        "two.",
+        _OWN,
     ),
+    _OF_BEADING,
     (
         f"that the grain of wide vessels is known to 0.02: in {_ROSE_TRAINING}, it is "
         "0.097 on 20 scans and 0.116 on the other 10, or 0.104 on 25 and 0.098 on the "

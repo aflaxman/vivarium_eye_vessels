@@ -1,0 +1,14 @@
+Presets for non-commercial scientific research only. This file is not under the BSD
+3-Clause licence of the package. The presets angiovue_3mm, triton_3mm and triton_6mm and
+the notes of this file hold numbers that were fitted or measured on pictures of public
+data sets whose terms do not allow commercial use: OCTAGON (Diaz et al. 2019,
+doi:10.1371/journal.pone.0212364; doi:10.5281/zenodo.24341401; Creative Commons
+Attribution-NonCommercial 4.0), on which triton_3mm and triton_6mm rest; and UT-FSOCTA
+(doi:10.5281/zenodo.6476639; its user agreement: free to use for non-commercial
+scientific research only), on which the noise of angiovue_3mm rests. angiovue_3mm also
+rests on ROSE-1 (Ma et al. 2021, doi:10.5281/zenodo.12775880), which its authors release
+on request for academic research use only. These presets, and pictures and labels
+rendered with them, may be used, copied and passed on for non-commercial scientific
+research only, with this notice and the citations of the data sets. For any other use,
+ask the authors of the data sets. No picture and no label of these data sets is part of
+the package.

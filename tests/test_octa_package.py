@@ -140,6 +140,7 @@ from vivarium_eye_vessels.octa.randomise import (
     Acquisition,
     draw,
     generator,
+    parameters,
 )
 from vivarium_eye_vessels.octa.surfaces import (
     SURFACES,
@@ -180,9 +181,11 @@ TILT_UM_PER_MM = 10.0
 LABEL_SIDE = 240
 LABEL_UM = 10.0
 LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
-# The modules that make a picture of a network.
+# The modules that make a picture of a network. Three of the presets are held in a
+# module of their own, of which the presets are made.
 OF_A_PICTURE = (
     "presets",
+    "presets_noncommercial",
     "surfaces",
     "raster",
     "scene",
@@ -213,9 +216,23 @@ PUBLIC = {
         "preset",
         "digest",
         "rests_on_all_scans",
+        "terms",
+        "NOTICE",
+        "NONCOMMERCIAL",
         "PRESETS",
         "EVIDENCE",
+        "RANDOMISER",
+        "RANDOMISER_EVIDENCE",
         "NOT_CLAIMED",
+    ),
+    "presets_noncommercial": (
+        "NOTICE",
+        "NAMES",
+        "VALUES",
+        "EVIDENCE",
+        "NOT_CLAIMED",
+        "RANDOMISER",
+        "RANDOMISER_EVIDENCE",
     ),
     "surfaces": ("SURFACES", "Surfaces", "from_layer_grid", "flat", "slab_bounds"),
     "raster": (
@@ -1409,11 +1426,14 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
     drawn with them. A plan refuses a motion with which a volume would have more events
     than B-scans, because what is drawn for one would have no bound. The greatest motion
     that the randomiser can draw lies far below that on every preset, so no scan that is
-    drawn is refused its plan."""
-    shape = PARAMS["motion_shape"]
-    greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
-    assert 25.0 < greatest < 27.0
+    drawn is refused its plan. That motion is the one of the shape with which the scans
+    of the preset are drawn: the shape that the preset brings, or the randomiser's."""
+    greatest_with = {1.5: (25.0, 27.0), 1.0: (36.0, 37.0)}
     for device in PRESETS.values():
+        shape = parameters(None, device)["motion_shape"]
+        greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
+        least, most = greatest_with[shape]
+        assert least < greatest < most
         rates = (device.motion.event_rate, *device.motion.strip_rate)
         assert max(rates) * greatest < device.b_scans / 8
         for scan in (
@@ -1432,8 +1452,11 @@ def test_a_plan_is_drawn_for_every_scan_that_the_randomiser_draws() -> None:
         # the scan without motion has a plan in which nothing happens
         still = motion.plan(device, 7, 0, QUIET.motion, QUIET.blinks)
         assert still.events == () and not still.rise.any() and not still.blink.any()
+    assert {parameters(None, device)["motion_shape"] for device in PRESETS.values()} == set(
+        greatest_with
+    )
     with pytest.raises(ValueError, match="events on its 320 lines"):
-        motion.plan(PRESETS["triton_6mm"], 7, 0, 10.0 * greatest, 0)
+        motion.plan(PRESETS["triton_6mm"], 7, 0, 10.0 * greatest_with[1.5][0], 0)
 
 
 def test_a_b_scan_displaced_by_its_reach_has_its_beam_on_the_fine_grid_of_a_scene() -> None:
@@ -1933,7 +1956,7 @@ def test_the_acquisition_takes_every_scan_that_the_randomiser_draws(name: str) -
     draw, with a blink, far out of focus, under a deep shadow. The plan of the motion
     of a scan is the plan of its seed at its motion and its blinks, and no A-scan is
     displaced beyond the reach that the beam of the scan leaves it."""
-    shape = PARAMS["motion_shape"]
+    shape = parameters(None, PRESETS[name])["motion_shape"]
     greatest = float(stats.gamma.ppf(1.0 - 2.0**-53, shape, scale=1.0 / shape))
     furthest = Acquisition(
         signal=PARAMS["signal_range"][0],

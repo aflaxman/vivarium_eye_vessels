@@ -63,7 +63,9 @@ scan (``scan``: then the three numbers of the field, the number of the preset an
 number of the scan; its first 64-bit word is the seed), the fixation offset of a scene
 (``fixation``: the field and the preset) and the side of an eye (``side``). So a scan
 does not depend on which other eyes, fields or presets a command names, or in which
-order. The scan of a seed is drawn by :func:`~vivarium_eye_vessels.octa.randomise.draw`.
+order. The scan of a seed is drawn by :func:`~vivarium_eye_vessels.octa.randomise.draw`
+with the numbers of the randomiser, with those that its preset brings in their place
+(``presets.RANDOMISER``) and with those of a params file in the place of both.
 
 **Fixation and side.** A real picture is not centred on the fovea to the pixel, and
 half of all pictures are of left eyes. The centre of a scene is the centre of its
@@ -96,6 +98,14 @@ the folders of a data set that end as its files do, and the files that the scans
 share; anything else under the directory is something else's, and the closing step
 names it in a note. Files of a scan without a row are refused: a run that was stopped
 leaves them, and the command that began the data set writes them again.
+
+**The notice of a preset.** Some presets carry a notice of their own
+(``presets.NONCOMMERCIAL``, ``presets.NOTICE``). A data set says what it was made
+with: where such a preset rendered a scan, the README holds the notice, names those
+presets and counts the scans of each, and ``dataset.json`` holds their names
+(``noncommercial_presets``) and the notice (``notice``). In a data set of the other
+presets the list is empty, the notice is None and the README has no such section. No
+preset is refused: which presets a data set holds is the choice of whoever makes it.
 
 **Every setting of a scan is rendered.** A scan is rendered as the randomiser draws
 it, with its motion and its blinks: the acquisition takes every scan, and the labels
@@ -156,12 +166,16 @@ from vivarium_eye_vessels.octa import acquire, labels, randomise
 from vivarium_eye_vessels.octa.presets import EVIDENCE as PRESET_EVIDENCE
 from vivarium_eye_vessels.octa.presets import (
     NOT_CLAIMED,
+    NOTICE,
     PRESETS,
+    RANDOMISER,
+    RANDOMISER_EVIDENCE,
     Preset,
     SlabRule,
     digest,
     preset,
     rests_on_all_scans,
+    terms,
 )
 from vivarium_eye_vessels.octa.scene import (
     FINE_PER_A_SCAN,
@@ -805,12 +819,14 @@ def other_files(
         "DATA_DICTIONARY.md": "This description of every file, column, picture and label.",
         "run.json": "The settings that every scan of the data set shares, and their "
         "digest: the format, the package, the presets with all their numbers, the "
-        "fields, the slabs, the seed, the numbers of the randomiser, the policies of "
-        "the labels and the overrides of a params file.",
+        "fields, the slabs, the seed, the numbers of the randomiser and those that a "
+        "preset brings in their place, the policies of the labels and the overrides of "
+        "a params file.",
         "dataset.json": "What the scans share, for a program to read: the command, "
-        "every preset with all its numbers and where each comes from, the policies of "
-        "the labels with their evidence, counts, and for every harness folder its "
-        "training eyes, its validation eyes and the scans that were left out.",
+        "every preset with all its numbers and where each comes from, the presets that "
+        "carry a notice of their own with that notice, the policies of the labels with "
+        "their evidence, counts, and for every harness folder its training eyes, its "
+        "validation eyes and the scans that were left out.",
         "labels.json": "The data dictionary of the labels: for every label its type, "
         "the type in which a file holds it, its unit, its definition, the slabs that it "
         "exists for and whether it has a form on the fine grid.",
@@ -1186,8 +1202,9 @@ class _Run:
     its digest. ``devices`` are the presets as they are used, by their names in the
     order of ``PRESETS``; ``slabs`` the slabs that are rendered of each and
     ``policies`` the policies whose labels are made for each. ``fields`` are the
-    fields of view, ``randomiser`` the numbers of the randomiser, and ``of_the_eye``
-    the sections of the params that are for the eye and its networks.
+    fields of view, ``randomiser`` the numbers of the randomiser that the params give,
+    which stand in the place of its own and of those that a preset brings, and
+    ``of_the_eye`` the sections of the params that are for the eye and its networks.
     """
 
     settings: dict[str, Any]
@@ -1661,7 +1678,7 @@ def _run(
         randomiser = randomise.parameters(sections["randomise"])
     except ValueError as error:
         raise ValueError(f"Section 'randomise' of the params: {error}") from None
-    randomise.draw(devices[names[0]], 0, amount, population, params=randomiser)
+    randomise.draw(devices[names[0]], 0, amount, population, params=sections["randomise"])
 
     policies: dict[str, labels.Policy] = {}
     if legacy and sections["labels"]:
@@ -1709,6 +1726,11 @@ def _run(
             "number": numbers_of[name],
             "digest": digest(device),
             "replaced": replaced[name],
+            "randomise": {
+                place: value
+                for place, value in RANDOMISER[name].items()
+                if place not in sections["randomise"]
+            },
             "slabs": list(of_slabs[name]),
             "policies": list(of_policies[name]),
             "forms": _forms(of_device),
@@ -1749,7 +1771,7 @@ def _run(
         slabs=of_slabs,
         policies=of_policies,
         fields=of_fields,
-        randomiser=randomiser,
+        randomiser=dict(sections["randomise"]),
         of_the_eye={name: sections[name] for name in _OF_THE_EYE},
     )
 
@@ -3214,7 +3236,12 @@ def _cited(entries: Mapping[str, str]) -> dict[str, dict[str, Any]]:
 def _evidence_of(closed: _Closed) -> dict[str, str]:
     """Every entry of evidence that holds for a number of a data set, by its place: the
     numbers of its presets and of the randomiser that the params of its run did not
-    replace, and the numbers of the policies whose records are those of the package."""
+    replace, and the numbers of the policies whose records are those of the package.
+
+    Where a preset has an entry of its own for a number of the randomiser
+    (``presets.RANDOMISER_EVIDENCE``), that entry holds for its scans, under the place
+    ``<preset>.randomise.<number>``, and the entry of the randomiser for the scans of
+    the presets that have none."""
     settings = closed.settings
     entries: dict[str, str] = {}
     for name, of_device in settings["presets"].items():
@@ -3223,8 +3250,17 @@ def _evidence_of(closed: _Closed) -> dict[str, str]:
                 entries[f"{name}.{place}"] = entry
     replaced = settings["params"].get("randomise", {})
     for place, entry in randomise.EVIDENCE.items():
-        if place not in replaced:
+        if place in replaced:
+            continue
+        of_their_own = {
+            name: RANDOMISER_EVIDENCE[name][place]
+            for name in settings["presets"]
+            if place in RANDOMISER_EVIDENCE[name]
+        }
+        if len(of_their_own) < len(settings["presets"]):
             entries[f"randomise.{place}"] = entry
+        for name, own in of_their_own.items():
+            entries[f"{name}.randomise.{place}"] = own
     for policy in _policies_used(settings):
         if _of_the_package(settings, policy):
             for place, entry in labels.POLICY_EVIDENCE.get(policy, {}).items():
@@ -3232,10 +3268,21 @@ def _evidence_of(closed: _Closed) -> dict[str, str]:
     return entries
 
 
+def _under_the_notice(closed: _Closed) -> dict[str, int]:
+    """The presets of a data set that carry the notice of the package
+    (``presets.terms``) and rendered a scan of it, each with the number of its scans."""
+    scans = {
+        name: sum(row["preset"] == name for row in closed.rows)
+        for name in closed.settings["presets"]
+    }
+    return {name: count for name, count in scans.items() if count and terms(name)}
+
+
 def _dataset_file(closed: _Closed) -> dict[str, Any]:
     """What ``dataset.json`` holds: what the scans of a data set share, for a program
     to read."""
     settings, rows = closed.settings, closed.rows
+    under_the_notice = list(_under_the_notice(closed))
     eyes = [int(row["eye"]) for row in closed.eyes]
     scenes = {(row["eye"], row["field"], row["preset"]): row for row in rows}
     of_presets = {}
@@ -3255,6 +3302,10 @@ def _dataset_file(closed: _Closed) -> dict[str, Any]:
             "fields": fields,
             "replaced_by_the_params": of_device["replaced"],
             "evidence": dict(PRESET_EVIDENCE[name]),
+            "randomise": {
+                "parameters": of_device["randomise"],
+                "evidence": dict(RANDOMISER_EVIDENCE[name]),
+            },
             "rests_on_all_scans_of_rose_1": [
                 place
                 for place in rests_on_all_scans(name)
@@ -3318,6 +3369,8 @@ def _dataset_file(closed: _Closed) -> dict[str, Any]:
             ],
         },
         "presets": of_presets,
+        "noncommercial_presets": under_the_notice,
+        "notice": NOTICE if under_the_notice else None,
         "randomise": {
             "parameters": settings["randomise"],
             "replaced_by_the_params": sorted(settings["params"].get("randomise", {})),
@@ -3509,6 +3562,43 @@ def _about(closed: _Closed) -> list[str]:
             "file, column, picture and label, and `dataset.json` holds what the scans "
             "share for a program to read."
         ),
+        "",
+    ]
+
+
+def _of_the_notice(closed: _Closed) -> list[str]:
+    """The section of a README on the presets that carry the notice of the package:
+    which of them rendered scans of the data set, how many each, and the notice in its
+    words. A data set without a scan of such a preset has no such section."""
+    under = _under_the_notice(closed)
+    if not under:
+        return []
+    of_them, of_all = sum(under.values()), len(closed.rows)
+    if of_them == of_all:
+        share = f"Every scan of this data set ({of_all:,}) was"
+    else:
+        share = f"{of_them:,} of the {of_all:,} scans of this data set " + (
+            "was" if of_them == 1 else "were"
+        )
+    rendered = [f"`{name}` ({_counted(count, 'scan')})" for name, count in under.items()]
+    listed = (
+        rendered[0]
+        if len(rendered) == 1
+        else f"{', '.join(rendered[:-1])} and {rendered[-1]}"
+    )
+    return [
+        "## Notice",
+        "",
+        *_wrapped(
+            f"{share} rendered with a preset that carries a notice of its own: "
+            f"{listed}. The column `preset` of `scans.parquet` says which preset "
+            "rendered a scan. The notice is that of the package (`presets.NOTICE`), "
+            "where it stands at the head of the file that holds these presets; "
+            "`dataset.json` holds it (`notice`) with the names of the presets "
+            "(`noncommercial_presets`). It reads:"
+        ),
+        "",
+        *_wrapped(NOTICE, "> ", "> "),
         "",
     ]
 
@@ -3791,6 +3881,16 @@ def _of_the_forms(closed: _Closed) -> list[str]:
             text += (
                 f" The params of the run replaced {_joined(of_device['replaced'])}: "
                 "for these values there is no evidence."
+            )
+        if of_device["randomise"]:
+            brought = ", ".join(
+                f"`{place}` = {_shown(value)}"
+                for place, value in of_device["randomise"].items()
+            )
+            text += (
+                " With the preset goes a number of the randomiser, with which its "
+                f"scans were drawn in the place of the randomiser's own: {brought} "
+                f"(`presets.{name}.randomise` in `dataset.json`)."
             )
         lines += _wrapped(text, "- ", "  ")
     lines += ["", "A preset of this data set does not claim", ""]
@@ -4216,6 +4316,7 @@ def _readme(closed: _Closed) -> str:
     instrument."""
     lines = [
         *_about(closed),
+        *_of_the_notice(closed),
         *_what_the_pictures_are(closed),
         *_what_the_pictures_are_not(closed),
         *_of_the_forms(closed),

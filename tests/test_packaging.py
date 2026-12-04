@@ -30,8 +30,13 @@ SETUP = runpy.run_path(str(REPOSITORY / "setup.py"), run_name="setup_constants")
 # Import names that differ from the name of the distribution providing them.
 DISTRIBUTION_OF = {"PIL": "pillow", "skimage": "scikit-image", "yaml": "pyyaml"}
 
-# Directories of the package whose files are read at run time and are not Python modules.
-DATA_DIRECTORIES = ["model_specifications", "vnv/data"]
+# Directories of the package with files that are not Python modules: what the package
+# reads at run time, and beside the modules of the OCTA instrument the text file with the
+# notice that three of its presets carry.
+DATA_DIRECTORIES = ["model_specifications", "octa", "vnv/data"]
+# The module of the presets that carry a notice, and the text file with that notice.
+MODULE_UNDER_THE_NOTICE = "octa/presets_noncommercial.py"
+NOTICE_FILE = "octa/presets_noncommercial_notice.txt"
 
 
 def normalized(distribution: str) -> str:
@@ -133,7 +138,8 @@ def test_every_data_file_is_packaged(directory: str) -> None:
 def test_every_data_file_lies_in_a_directory_that_is_checked() -> None:
     """A file of the package that is no Python module lies in one of the data
     directories, where the test above holds that it is packaged. The subpackages that
-    hold code alone, the OCTA instrument among them, have no such file."""
+    hold code alone have no such file, and the OCTA instrument has one: the notice of
+    three of its presets."""
     checked = {path for directory in DATA_DIRECTORIES for path in data_files(directory)}
     elsewhere = sorted(
         path.relative_to(SOURCE).as_posix()
@@ -148,6 +154,29 @@ def test_every_data_file_lies_in_a_directory_that_is_checked() -> None:
         "with files that the package reads is named in DATA_DIRECTORIES of this test, in "
         "PACKAGE_DATA of setup.py and in MANIFEST.in."
     )
+
+
+def test_the_notice_of_the_presets_is_shipped_beside_their_module() -> None:
+    """The presets that carry a notice are held in a module of their own, and the notice
+    stands a second time in a text file beside it. Both go where the package goes: into
+    the sdist, into the wheel, and into the package under test, which may be an
+    installed copy."""
+    module, notice = SOURCE / MODULE_UNDER_THE_NOTICE, SOURCE / NOTICE_FILE
+    assert module.is_file() and notice.is_file() and module.parent == notice.parent
+    assert notice in data_files("octa")
+
+    assert in_source_distribution(module) and in_source_distribution(notice)
+    assert in_wheel(notice)
+    # a module goes into the wheel with its package, which setup.py finds by its
+    # directory: the file is a module of a package that has its __init__.py
+    assert (module.parent / "__init__.py").is_file()
+    assert SETUP["PACKAGE_DATA"]["vivarium_eye_vessels.octa"] == [notice.name]
+    for shipped in (MODULE_UNDER_THE_NOTICE, NOTICE_FILE):
+        assert (PACKAGE / shipped).is_file(), shipped
+    # the checks do not take the file for packaged by its kind: another text file
+    # beside it is in neither
+    other = notice.with_name("another_notice.txt")
+    assert not in_source_distribution(other) and not in_wheel(other)
 
 
 def test_the_checks_tell_a_packaged_file_from_one_that_is_not() -> None:

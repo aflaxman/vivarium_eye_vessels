@@ -11,7 +11,7 @@ is a line, it is held by what a line is: thinned to one pixel, in one part, on t
 of its pieces and as long as the measures count it. What a scan can show is held
 against the pictures themselves: the picture of a scan without speckle, read at half
 the height of its ridges, the mean of the pictures of sixteen scans with speckle, and,
-on cached networks, the pixels that stand above the noise in half of twenty scans.
+on a cached network, the pixels that stand above the noise in half of twenty scans.
 
 A policy is a record of words and numbers, and the code that draws reads nothing else
 of it. Whoever sets the numbers of a rule will give the policies other start values, so
@@ -49,9 +49,9 @@ lines of a picture that differ from the scan without motion are those that the l
 of the record mark. A reflectance of the tests' own, in the place of the one that is
 drawn, puts a shadow where a test wants it.
 
-Nothing is downloaded. Three tests read a cached network and are skipped without it,
-one runs a process of its own to time the labels, and the one file that is read
-besides is the source of the module.
+Nothing is downloaded. Two tests read a cached network and are skipped without it, one
+runs a process of its own to time the labels, and the one file that is read besides is
+the source of the module.
 """
 
 import ast

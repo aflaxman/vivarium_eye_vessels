@@ -20,14 +20,15 @@ names one, and the function that measures it.
 These are diagnostics, each with its definition. There is no sum of them and none is to
 be made: a model that is tuned to a score has been fitted to it.
 
-**Words.** A *piece* is a row of the segment table. A *drawn vessel* is a piece of the
-node table: a *kept vessel* (role 0) or a *pathway vessel* (role 1), an artery or a vein
-by its ``kind``. Every other piece was *made* for the beds. A *capillary* is a piece of
-the roles 9 to 12, whatever its lumen, and a *vessel of a bed* a piece with that ``bed``
-label, so the arterioles and venules that run inside the deep bed count with it. A
-*vessel between junctions* is all the pieces of one ``strand``. The *field* is the square
-of ``meta["field"]`` without its margin; what a function counts, it counts in the field
-unless it says otherwise, because a node in the margin may have lost a piece to the cut.
+**Words.** A *piece* is a row of the segment table. A *drawn vessel* is a piece that a
+network draws of the node table: of a *kept segment* (role 0) or of a *stem* (role 1), an
+artery or a vein by its ``kind``. Every other piece was *made* for the beds. A
+*capillary* is a piece of the roles 7 to 11, whatever its lumen, and a *vessel of a bed*
+a piece with that ``bed`` label, so the arterioles and venules that run inside a bed
+count with it. A *vessel between junctions* is all the pieces of one ``strand``. The
+*field* is the square of ``meta["field"]`` without its margin; what a function counts, it
+counts in the field unless it says otherwise, because a node in the margin may have lost
+a piece to the cut.
 
 **What a network holds.** A network ends where its field and its margin end, and a
 measurement is of a place: a window, a ring or a circle about the fovea, a band about
@@ -81,15 +82,17 @@ from vivarium_eye_vessels.retina import (
     whatever_numpy_reports,
 )
 
-# The roles of the exchange format by what this module asks of them.
-KEPT, PATHWAY_VESSEL = interchange.TREE_ROLES
-FEEDING_ARTERIOLE = interchange.ROLES.index("feeding arteriole")
-DIVING_ARTERIOLE = interchange.ROLES.index("diving arteriole")
+# The roles of the exchange format by what this module asks of them. The capillaries are
+# the roles from the first capillary role on.
+KEPT, STEM = interchange.TREE_ROLES
+ARTERIOLE = interchange.ROLES.index("arteriole of a bed")
+ARTERIOLE_BETWEEN_BEDS = interchange.ROLES.index("arteriole between beds")
+VENULE_BETWEEN_BEDS = interchange.ROLES.index("venule between beds")
 COLLECTING_VENULE = interchange.ROLES.index("collecting venule of the deep bed")
 FIRST_CAPILLARY_ROLE = interchange.ROLES.index("capillary of a bed")
 RING = interchange.RING_ROLE
-# The ties on arteries, in the order in which their blood reaches the beds.
-ARTERIAL_TIES = (FEEDING_ARTERIOLE, DIVING_ARTERIOLE)
+# The arterioles: those of a bed and those between beds.
+ARTERIOLES = (ARTERIOLE, ARTERIOLE_BETWEEN_BEDS)
 BED_NAMES = {
     interchange.NFL_BED: "nerve fibre layer",
     interchange.SUPERFICIAL: "superficial",
@@ -228,18 +231,18 @@ class Network:
 
     @property
     def drawn(self) -> np.ndarray:
-        """The pieces of the node table: kept and pathway vessels."""
-        return self.role <= PATHWAY_VESSEL
+        """The pieces that are drawn of the node table: kept segments and stems."""
+        return self.role <= STEM
 
     @property
     def kept(self) -> np.ndarray:
-        """The pieces of the kept vessels of the node table."""
+        """The pieces of the kept segments of the node table."""
         return self.role == KEPT
 
     @property
     def made(self) -> np.ndarray:
-        """The pieces that are not of the node table."""
-        return self.role > PATHWAY_VESSEL
+        """The pieces that are not drawn of the node table."""
+        return self.role > STEM
 
     @property
     def capillary(self) -> np.ndarray:
@@ -669,8 +672,8 @@ def bed_lengths(
     One row per bed label, 0 to 3 and 4 for the vessels between beds. ``vessels`` are
     the pieces with the label that are not of the node table, which is what the
     capillary length of a bed in histology is compared with; ``capillaries`` are those
-    of them with the roles of capillaries; ``pathway_vessels`` and ``kept_vessels`` are
-    the pieces of the node table, which carry the label of the superficial bed;
+    of them with the roles of capillaries; ``stems`` and ``kept_segments`` are the
+    drawn pieces of the two roles, which carry the label of the superficial bed;
     ``in_space`` is the length of ``vessels`` with their steps in depth. The default
     window is 1 mm at 2 mm nasal of the fovea, where the beds were counted (Chan 2012).
     A window that does not lie in field and margin is refused.
@@ -685,12 +688,11 @@ def bed_lengths(
     for label in BED_NAMES:
         here = bed == label
         rows[label] = {
-            "vessels": length[here & (role > PATHWAY_VESSEL)].sum() / area,
+            "vessels": length[here & (role > STEM)].sum() / area,
             "capillaries": length[here & (role >= FIRST_CAPILLARY_ROLE)].sum() / area,
-            "pathway_vessels": length[here & (role == PATHWAY_VESSEL)].sum() / area,
-            "kept_vessels": length[here & (role == KEPT)].sum() / area,
-            "in_space": parts.length_in_space[inside][here & (role > PATHWAY_VESSEL)].sum()
-            / area,
+            "stems": length[here & (role == STEM)].sum() / area,
+            "kept_segments": length[here & (role == KEPT)].sum() / area,
+            "in_space": parts.length_in_space[inside][here & (role > STEM)].sum() / area,
         }
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("bed")
 
@@ -732,9 +734,9 @@ def depth_layer_lengths(
         here = layer == number
         rows[number] = {
             "layer": name,
-            "vessels": length[here & (role > PATHWAY_VESSEL)].sum() / area,
+            "vessels": length[here & (role > STEM)].sum() / area,
             "capillaries": length[here & (role >= FIRST_CAPILLARY_ROLE)].sum() / area,
-            "drawn_vessels": length[here & (role <= PATHWAY_VESSEL)].sum() / area,
+            "drawn_vessels": length[here & (role <= STEM)].sum() / area,
         }
     return pd.DataFrame.from_dict(rows, orient="index").rename_axis("depth_layer")
 
@@ -825,8 +827,8 @@ def junctions(net: Network) -> dict[str, float]:
     """The junctions of the made vessels in the field: nodes off the drawn vessels at
     which three or more pieces meet. ``junctions`` is their number, ``per_mm2`` their
     number per area of the field and ``four_or_more`` the share of them at which four
-    or more pieces meet. In a capillary bed three vessels meet at a junction; where a
-    bed is fed or drained there is a fourth."""
+    or more pieces meet. In a capillary bed three vessels meet at a junction; a
+    fourth is found where a pathway meets its bed."""
     on_drawn = net.touched(net.drawn)
     degree = net.degree(net.made)
     here = net.in_field(net.x, net.y) & ~on_drawn & (degree >= 3)
@@ -1116,7 +1118,7 @@ def _bed_weights(net: Network, parts: _Parts) -> dict[str, np.ndarray]:
         f"bed_{label}": np.where(capillary & (bed == label), parts.length, 0.0)
         for label in interchange.BEDS
     }
-    weights["drawn_vessels"] = np.where(role <= PATHWAY_VESSEL, parts.length, 0.0)
+    weights["drawn_vessels"] = np.where(role <= STEM, parts.length, 0.0)
     return weights
 
 
@@ -1239,7 +1241,7 @@ def declared_zone(net: Network) -> dict[str, Any]:
     # how far inside the polygon each part lies: negative outside it
     inward = _to_polygon(parts.x, parts.y, polygon)
     inward = np.where(_inside_polygon(parts.x, parts.y, polygon), inward, -inward)
-    drawn = net.role[parts.piece] <= PATHWAY_VESSEL
+    drawn = net.role[parts.piece] <= STEM
     made_inside = np.max(inward[~drawn], initial=0.0)
     wall_inside = np.max((inward + net.radius[parts.piece])[drawn], initial=0.0)
     measured = avascular_zone(net) if _holds_the_fovea(net) else {"closed": False}
@@ -1833,17 +1835,20 @@ def bare_tips(net: Network, reach: float = 0.030) -> dict[str, float]:
 def first_beds(net: Network) -> dict[str, Any]:
     """The first bed that the blood of each arterial pathway meets.
 
-    Every feeding or diving arteriole that leaves a drawn artery in the field is
-    followed along the arterioles to the nearest junction of a bed, by the length of
-    the way; a pathway is all the arterioles with one ``pathway`` number. A pathway
-    counts as ``superficial`` when one of its arterioles meets the superficial bed or
-    the bed of the nerve fibre layer first, else as ``intermediate`` when one meets
-    the intermediate bed first, else as ``deep``; ``nowhere`` are those whose
-    arterioles reach no bed in the network. Given: ``pathways`` and ``connections``
-    (how many of each), the number of pathways of each class under ``counts``, and the
-    shares of the three classes among the pathways that reach a bed.
+    Every arteriole, of a bed or between beds, that belongs to a pathway and leaves a
+    drawn artery in the field is followed along the arterioles to the nearest junction
+    of a bed, by the length of the way; a junction of a bed is a node on which a
+    vessel with the label of a bed stands that is no arteriole, and a pathway is all
+    the arterioles with one ``pathway`` number. A pathway counts as ``superficial``
+    when one of its arterioles meets the superficial bed or the bed of the nerve fibre
+    layer first, else as ``intermediate`` when one meets the intermediate bed first,
+    else as ``deep``; ``nowhere`` are those whose arterioles reach no bed in the
+    network. An arteriole that belongs to no pathway is not counted. Given:
+    ``pathways`` and ``connections`` (how many of each), the number of pathways of
+    each class under ``counts``, and the shares of the three classes among the
+    pathways that reach a bed.
     """
-    index = np.flatnonzero(np.isin(net.role, ARTERIAL_TIES))
+    index = np.flatnonzero(np.isin(net.role, ARTERIOLES))
     on_drawn = net.touched(net.drawn)
     count = len(index)
     # an end on a drawn vessel is a node of its own, so that no way leads through a root
@@ -1853,7 +1858,7 @@ def first_beds(net: Network) -> dict[str, Any]:
     )
     size = net.node_count + 2 * count
     ways = sparse.coo_matrix((net.length_in_space[index], (a, b)), shape=(size, size)).tocsr()
-    of_a_bed = net.made & (net.bed <= interchange.DEEP) & ~np.isin(net.role, ARTERIAL_TIES)
+    of_a_bed = net.made & (net.bed <= interchange.DEEP) & ~np.isin(net.role, ARTERIOLES)
     bed_at = np.full(net.node_count, 9)
     for end in (net.a, net.b):
         np.minimum.at(bed_at, end[of_a_bed], net.bed[of_a_bed])
@@ -1868,8 +1873,10 @@ def first_beds(net: Network) -> dict[str, Any]:
         found = np.isfinite(distance)
         first[found] = bed_at[nearest[found]]
     rows = []
+    of_a_pathway = net.pathway[index] >= 0
     for end, node in ((net.a, a), (net.b, b)):
         leaves = on_drawn[end[index]] & net.in_field(net.x[end[index]], net.y[end[index]])
+        leaves &= of_a_pathway
         rows.append(np.column_stack([net.pathway[index][leaves], first[node[leaves]]]))
     met = np.vstack(rows)
     counts = {"superficial": 0, "intermediate": 0, "deep": 0, "nowhere": 0}
@@ -1901,11 +1908,12 @@ def deep_bed_inflow(net: Network) -> dict[str, float]:
 
     Blood enters the deep bed where a made piece with another label brings it to a
     node from which pieces of the deep bed carry it on; what arrives at a node is
-    mixed. ``entering`` is that flow (mm^3/s) and ``through_diving_arterioles`` the
-    share of it that the diving arterioles bring. ``appearing`` is blood that enters
-    the deep bed at a node off the drawn vessels to which no piece brings it, which a
-    balanced network does not have. ``not_through_diving_arterioles`` is the share of
-    all of it, entering and appearing, that diving arterioles do not bring.
+    mixed. ``entering`` is that flow (mm^3/s) and ``through_arterioles_between_beds``
+    the share of it that the arterioles between beds bring. ``appearing`` is blood
+    that enters the deep bed at a node off the drawn vessels to which no piece brings
+    it, which a balanced network does not have.
+    ``not_through_arterioles_between_beds`` is the share of all of it, entering and
+    appearing, that arterioles between beds do not bring.
     """
     d = _direct(net, net.made)
     deep = (net.bed == interchange.DEEP)[d.piece]
@@ -1917,7 +1925,7 @@ def deep_bed_inflow(net: Network) -> dict[str, float]:
     share = np.where(arriving > 0, into_deep / np.maximum(arriving, 1e-300), 0.0)
     brought = np.where(~deep & in_field[d.head], d.q * share[d.head], 0.0)
     entering = float(brought.sum())
-    diving = float(brought[net.role[d.piece] == DIVING_ARTERIOLE].sum())
+    between = float(brought[net.role[d.piece] == ARTERIOLE_BETWEEN_BEDS].sum())
     off_drawn = ~net.touched(net.drawn)
     from_nowhere = _entering(net, d) * np.where(
         leaving > 0, into_deep / np.maximum(leaving, 1e-300), 0.0
@@ -1927,8 +1935,12 @@ def deep_bed_inflow(net: Network) -> dict[str, float]:
     return {
         "entering": entering,
         "appearing": appearing,
-        "through_diving_arterioles": diving / entering if entering > 0 else float("nan"),
-        "not_through_diving_arterioles": 1.0 - diving / total if total > 0 else float("nan"),
+        "through_arterioles_between_beds": (
+            between / entering if entering > 0 else float("nan")
+        ),
+        "not_through_arterioles_between_beds": (
+            1.0 - between / total if total > 0 else float("nan")
+        ),
     }
 
 
@@ -1945,9 +1957,9 @@ def collecting_venules(
     fovea (by default 0.5 to 1.4 mm, the parafovea, which the network has to hold);
     ``lumen_um`` and ``lumen_sd_um`` are the lumen of the widest such vein of a foot,
     over the feet of the field. ``labelled`` is the number of nodes of the field at
-    which a vessel with the role of a collecting venule meets a vessel of the deep bed:
-    the same number in a network whose roles say what the blood does. Where the field
-    does not hold the ring, ``per_mm2`` is NaN.
+    which a vessel with the role of a collecting venule of the deep bed meets a venule
+    between beds, the foot of its ascent: the same number in a network whose roles say
+    what the blood does. Where the field does not hold the ring, ``per_mm2`` is NaN.
     """
     d = _direct(net, net.made)
     deep = (net.bed == interchange.DEEP)[d.piece]
@@ -1962,7 +1974,7 @@ def collecting_venules(
     in_ring = foot & (from_centre >= ring[0]) & (from_centre < ring[1])
     lumen = widest[foot & in_field]
     of_the_role = net.touched(net.role == COLLECTING_VENULE)
-    of_the_role &= net.touched(net.made & (net.bed == interchange.DEEP))
+    of_the_role &= net.touched(net.role == VENULE_BETWEEN_BEDS)
     in_the_field = net.holds((-ring[1], -ring[1], ring[1], ring[1]), with_margin=False)
     return {
         "feet": float(len(lumen)),
@@ -2447,7 +2459,7 @@ def artery_vein_crossings(
 ) -> pd.DataFrame:
     """The places in the field at which an artery and a vein cross on the projection.
 
-    Looked at are the chosen pieces (by default the kept vessels) of the kinds artery
+    Looked at are the chosen pieces (by default the kept segments) of the kinds artery
     and vein. Two pieces cross where their centrelines intersect; intersections nearer
     to one another than ``together`` mm are one crossing, and it is described by the
     pair of pieces whose thinner vessel is the widest. One row per crossing, in the
@@ -2458,7 +2470,7 @@ def artery_vein_crossings(
     pairs of pieces that the crossing stands for (``pairs``).
 
     The crossings that a grader marks on an image are those of vessels that the image
-    shows: of the kept vessels, or of all arteries and veins (``np.isin(net.kind, (1,
+    shows: of the kept segments, or of all arteries and veins (``np.isin(net.kind, (1,
     2))``) with a ``thinner_um`` of 15 or more.
     """
     pair = _crossing_pairs(net, net.kept if pieces is None else _chosen(net, pieces))
@@ -2540,7 +2552,7 @@ def circle_crossings(
 ) -> dict[str, float]:
     """The arteries and the veins that cross a circle about the fovea.
 
-    Counted are the chosen pieces (by default the kept vessels) with a lumen of
+    Counted are the chosen pieces (by default the kept segments) with a lumen of
     ``least_lumen_um`` or more that have one end inside ``radius`` mm and the other on
     the circle or outside it, by their kind: ``arteries`` and ``veins``. A vessel that
     winds across the circle is counted every time it crosses. A circle that does not
@@ -2618,7 +2630,7 @@ def inside_drawn_lumens(net: Network) -> dict[str, float]:
 def beyond_the_inner_retina(net: Network, surface: str = "z_inl_opl") -> dict[str, float]:
     """Vessels of the field that reach out of the inner retina, by the layer file.
 
-    ``wall_below_mm`` is the length in space of the kept and pathway vessels whose
+    ``wall_below_mm`` is the length in space of the drawn vessels whose
     lower wall, their depth and their radius, lies below ``surface`` (by default the
     border of the inner nuclear and the outer plexiform layer); ``share_below`` is that
     length over the drawn length of the field, and ``deepest_um`` how far below the
@@ -2645,46 +2657,15 @@ def beyond_the_inner_retina(net: Network, surface: str = "z_inl_opl") -> dict[st
     }
 
 
-def _numbers(listed: Any) -> list[float]:
-    """Every number that a part of a description holds, however it is nested."""
-    if isinstance(listed, dict):
-        return [number for value in listed.values() for number in _numbers(value)]
-    if isinstance(listed, (list, tuple)):
-        return [number for value in listed for number in _numbers(value)]
-    if isinstance(listed, (int, float)) and not isinstance(listed, bool):
-        return [float(listed)]
-    return []
-
-
 @_of_a_network
 def removed_share(net: Network) -> float | None:
-    """What the maker of the network took out of its beds, over what the field has.
-
-    ``meta["removed"]`` lists the lengths of what was taken out as small parts and as
-    parts without a way to an artery (mm; every number in it counts, however it is
-    arranged). Their sum is given over the projected length of the capillaries in the
-    field. None for a network that does not say what was removed.
-    """
+    """What the removal of dead branches took out of what the network holds, as its
+    maker reports it: the length taken out of field and margin over the length that
+    is not drawn there, ``meta["removed"]["saved_share"]``. None for a network whose
+    description does not say."""
     removed = net.meta.get("removed")
-    if not removed:
-        return None
-    parts = _parts(net, net.capillary & _reaching(net, net.centre, net.side))
-    in_field = parts.length[net.in_field(parts.x, parts.y)].sum()
-    return float(sum(_numbers(removed)) / in_field) if in_field > 0 else float("nan")
-
-
-@_of_a_network
-def places_far(net: Network) -> int | None:
-    """The number of places of the plan that found no junction of their bed within
-    their reach, as the maker of the network lists them under
-    ``meta["flow"]["places_far"]``; None for a network that does not say."""
-    listed = net.meta.get("flow", {}).get("places_far")
-    if listed is not None and not isinstance(listed, (list, tuple)):
-        raise ValueError(
-            "'places_far' of the flow of a description is the list of the places that "
-            f"found no junction, one entry for each; got {listed!r}."
-        )
-    return None if listed is None else len(listed)
+    said = removed.get("saved_share") if isinstance(removed, dict) else None
+    return None if said is None else float(said)
 
 
 @_of_a_network
@@ -2760,7 +2741,7 @@ def _free_zone_classes(net: Network) -> dict[str, np.ndarray]:
         f"kept arteries of {lo} to {hi} um": artery & (lumen >= lo) & (lumen < hi)
         for lo, hi in ((20, 30), (30, 45), (45, 70), (20, 70))
     }
-    classes["pathway vessels"] = net.role == PATHWAY_VESSEL
+    classes["stems"] = net.role == STEM
     classes["kept veins under 45 um"] = vein & (lumen < 45)
     return classes
 
@@ -2781,7 +2762,7 @@ def free_zone(
 
     One row per class of ``vessels``, a name with the drawn pieces that belong to it;
     by default the kept arteries of 20 to 30, of 30 to 45, of 45 to 70 and of 20 to 70
-    um, the pathway vessels, and the kept veins under 45 um. Its columns: the length of
+    um, the stems, and the kept veins under 45 um. Its columns: the length of
     the vessels of the class that is looked at (``vessel_mm``), the tissue nearest to
     them (``tissue_mm2``), the ``plateau`` (mm per mm^2), the density within 20 um of
     the wall over the plateau (``within_20um``), the distance from the wall at which
@@ -2973,10 +2954,6 @@ class Target:
     must or should have, such as a count of 0, a share of 1 or a ring that is closed;
     it is a condition on a network and no measurement of an eye, and a report must not
     print it as one.
-
-    ``first_design`` marks a target that is a condition of one design of the capillary
-    beds: of the mesh that its generator makes, or of what its maker reports about its
-    own work. Such a target stands only until a generator of beds is in the package.
     """
 
     quantity: str
@@ -2985,7 +2962,6 @@ class Target:
     source: str
     measured_by: tuple[str, ...]
     kind: str
-    first_design: bool = False
 
 
 _CHAN_WINDOW = "in a window of 1 mm at 2 mm nasal of the fovea"
@@ -2996,11 +2972,11 @@ _CROSSINGS_MARKED = "17.2 with a standard deviation of 8.4, marked on 39 images"
 # unless a quantity names its field; 3 mm at the fovea is the field of 3 mm at (0, 0) and
 # the temporal field that of 3 mm at (-4.24, 4.24). Beds are named by their labels: 0 the
 # bed of the nerve fibre layer, 1 the superficial, 2 the intermediate and 3 the deep bed.
-# Eighteen targets are measured in the source that they name, fourteen give a value of
-# real eyes without naming where it was measured, and twenty-one state what a network
-# must or should have. Five are conditions of one design of the beds (A4, A6, D6, H3 and
-# H4): a mesh of closed loops and of three-way junctions, a ring that is one chain of its
-# role, and two reports of its maker.
+# A drawn vessel is labelled when its lumen is 15 um or more in an eye of average
+# caliber: when 2000 times its radius, over the caliber trait of the eye and for a vein
+# also over the trait of veins against arteries, is 15 or more. Nineteen targets are
+# measured in the source that they name, fourteen give a value of real eyes without
+# naming where it was measured, and eighteen state what a network must or should have.
 TARGETS: dict[str, Target] = {
     "A1": Target(
         f"length of the vessels of each bed label per area {_CHAN_WINDOW}: projected "
@@ -3036,7 +3012,6 @@ TARGETS: dict[str, Target] = {
         "",
         ("bed_loops",),
         REQUIRED,
-        first_design=True,
     ),
     "A5": Target(
         "lumen of the capillaries in the same window: mean and standard deviation over "
@@ -3056,7 +3031,6 @@ TARGETS: dict[str, Target] = {
         "",
         ("junctions", "capillary_shapes"),
         UNSOURCED,
-        first_design=True,
     ),
     "A7": Target(
         "length of a capillary between two junctions over the chord between its ends, "
@@ -3202,16 +3176,18 @@ TARGETS: dict[str, Target] = {
         MEASURED,
     ),
     "D6": Target(
-        "the terminal ring is one closed chain of capillaries",
+        "the laid chain of the terminal ring is one closed chain about the fovea: the "
+        "pieces of the role of the ring hold a closed way of such pieces that winds once "
+        "about the foveal centre; beside it, the pieces of that role that are not on it",
         "yes",
-        "every eye",
+        "every eye; the pieces off the chain are reported",
         "",
         ("terminal_ring",),
         REQUIRED,
-        first_design=True,
     ),
     "E1": Target(
-        "tips of kept and pathway vessels in the field with no root within 30 um",
+        "terminals of drawn vessels in the field with no vessel at them: a terminal is "
+        "bare when no piece that is not drawn stands on its node",
         "0",
         "0",
         "",
@@ -3228,13 +3204,13 @@ TARGETS: dict[str, Target] = {
         MEASURED,
     ),
     "E3": Target(
-        "share of the inflow of the deep bed that does not come through a diving "
-        "arteriole",
+        "inlets of the deep bed that do not come from the intermediate bed, as a share "
+        "of its inlets",
         "0 where there is an intermediate bed",
         "at most 1 %",
-        "",
+        "An 2020, Cabral 2022, Bonnin 2024",
         ("deep_bed_inflow",),
-        REQUIRED,
+        MEASURED,
     ),
     "E4": Target(
         "collecting venules of the deep bed per mm^2 of the ring 0.5 to 1.4 mm about "
@@ -3263,8 +3239,9 @@ TARGETS: dict[str, Target] = {
         UNSOURCED,
     ),
     "F1": Target(
-        "nodes that are not on a venous vessel of the node table and are out of "
-        "balance by more than 1e-9 of their throughput",
+        "nodes of the solve, those of the vessels that are not drawn and of the stems, "
+        "other than its roots, that are out of balance by more than 1e-9 of their "
+        "throughput",
         "0",
         "0",
         "",
@@ -3343,7 +3320,7 @@ TARGETS: dict[str, Target] = {
         UNSOURCED,
     ),
     "G1": Target(
-        "3 mm at the fovea: crossings of an artery and a vein among the kept vessels",
+        "3 mm at the fovea: crossings of an artery and a vein among the labelled vessels",
         _CROSSINGS_MARKED,
         "10 to 28",
         _ROSE_O,
@@ -3360,15 +3337,15 @@ TARGETS: dict[str, Target] = {
         MEASURED,
     ),
     "G3": Target(
-        "kept arterioles and venules across the circle of 1.2 mm about the fovea",
-        "9 pairs; 7 on angiograms",
+        "labelled arterioles and venules across the circle of 1.2 mm about the fovea",
+        "9 pairs; 7 on angiograms; neither is a count on a circle",
         "reported",
         "",
         ("circle_crossings",),
         UNSOURCED,
     ),
     "G4": Target(
-        "pairs of an artery and a vein of the node table whose lumens overlap in space",
+        "pairs of a drawn artery and a drawn vein whose lumens overlap in space",
         "0",
         "0",
         "",
@@ -3376,16 +3353,17 @@ TARGETS: dict[str, Target] = {
         REQUIRED,
     ),
     "H1": Target(
-        "capillary length inside the lumen of a kept or pathway vessel",
-        "0",
-        "0",
+        "vessels that are not drawn through the lumen of a drawn vessel: crossings at "
+        "one depth per mm^2; length inside such a lumen",
+        "0; 0",
+        "0; 0",
         "",
         ("inside_drawn_lumens",),
         REQUIRED,
     ),
     "H2": Target(
-        "length of kept and pathway vessels whose wall lies below the border of the "
-        "inner nuclear and the outer plexiform layer",
+        "length of drawn vessels whose wall lies below the border of the inner nuclear "
+        "and the outer plexiform layer",
         "0",
         "0",
         "",
@@ -3393,23 +3371,13 @@ TARGETS: dict[str, Target] = {
         REQUIRED,
     ),
     "H3": Target(
-        "length taken out as small parts and as parts without a way, over the "
-        "capillary length of the field",
-        "0",
-        "at most 0.5 %",
+        "length taken out of what is saved by the removal of dead branches, over the "
+        "length not drawn there; pieces left standing on no way in what is saved",
+        "0; 0",
+        "at most 0.5 %; 0",
         "",
         ("removed_share",),
         REQUIRED,
-        first_design=True,
-    ),
-    "H4": Target(
-        "places of the plan in field and margin that found no junction within their reach",
-        "0",
-        "0",
-        "",
-        ("places_far",),
-        REQUIRED,
-        first_design=True,
     ),
     "H5": Target(
         "3 mm at the fovea: share of the length of bed 1 in its largest connected part",
@@ -3438,8 +3406,8 @@ TARGETS: dict[str, Target] = {
         MEASURED,
     ),
     "I3": Target(
-        "beside pathway vessels: distance from the wall at which the density reaches "
-        "half of its plateau",
+        "beside arterial twigs under 15 um: distance from the wall at which the density "
+        "reaches half of its plateau",
         "0",
         "at most 5 um",
         "",
@@ -3452,16 +3420,6 @@ TARGETS: dict[str, Target] = {
         "at most 5 um",
         "",
         ("free_zone",),
-        REQUIRED,
-    ),
-    "J1": Target(
-        "two fields of one eye: pieces of the smaller without the same piece in the "
-        "larger; with another lumen; pieces of the smaller field proper with a flow "
-        "more than 2 % off",
-        "0; 0; 0",
-        "0; 0; at most 0.1 %",
-        "",
-        ("compare_fields",),
         REQUIRED,
     ),
     "K1": Target(

@@ -33,8 +33,10 @@ from vivarium_eye_vessels.retina.interchange import (
 )
 from vivarium_eye_vessels.vnv import capillary_anatomy as ca
 
-KEPT, PATHWAY_VESSEL, FEEDING, POSTCAPILLARY, DIVING, TERMINAL_ARTERIOLE = 0, 1, 2, 3, 4, 5
-INTERMEDIATE_VENULE, COLLECTING, CONVERGING, CAPILLARY, RING, RADIAL, BETWEEN = range(6, 13)
+# The roles of the format: the two of the drawn vessels, the arterioles and venules of a
+# bed and between beds with the collecting venule of the deep bed, and the capillaries.
+KEPT, STEM, ARTERIOLE, VENULE, ARTERIOLE_BETWEEN, VENULE_BETWEEN, COLLECTING = range(7)
+CAPILLARY, RING, INNERMOST, RADIAL, BETWEEN = range(7, 12)
 
 # A retina whose layers are flat: the surfaces of the layer file, mm below the membrane.
 FLAT_LAYERS = {
@@ -60,12 +62,12 @@ EVERY_TARGET = (
     + [f"E{k}" for k in range(1, 7)]
     + [f"F{k}" for k in range(1, 10)]
     + [f"G{k}" for k in range(1, 5)]
-    + [f"H{k}" for k in range(1, 6)]
+    + [f"H{k}" for k in (1, 2, 3, 5)]
     + [f"I{k}" for k in range(1, 5)]
-    + ["J1", "K1"]
+    + ["K1"]
 )
 
-# The 53 targets once more: the value, the tolerance for the mean of eight eyes, the
+# The 51 targets once more: the value, the tolerance for the mean of eight eyes, the
 # source that is named, and what the value is. Who changes a target changes it here too.
 ROSE_O = "ROSE-O: Ma 2021, Hao 2022, doi:10.5281/zenodo.12775880"
 CROSSINGS_MARKED = "17.2 with a standard deviation of 8.4, marked on 39 images"
@@ -142,10 +144,15 @@ THE_TARGETS = {
         "Bonnin 2024",
         "measured",
     ),
-    "D6": ("yes", "every eye", "", "required"),
+    "D6": ("yes", "every eye; the pieces off the chain are reported", "", "required"),
     "E1": ("0", "0", "", "required"),
     "E2": ("79 : 21 : 0", "within 7 points", "An 2020", "measured"),
-    "E3": ("0 where there is an intermediate bed", "at most 1 %", "", "required"),
+    "E3": (
+        "0 where there is an intermediate bed",
+        "at most 1 %",
+        "An 2020, Cabral 2022, Bonnin 2024",
+        "measured",
+    ),
     "E4": (
         "3.5 to 4.3 per mm^2; 18.8 um with a standard deviation of 4.0",
         "3 to 5 per mm^2; 15 to 21 um",
@@ -180,19 +187,36 @@ THE_TARGETS = {
     ),
     "G1": (CROSSINGS_MARKED, "10 to 28", ROSE_O, "measured"),
     "G2": (CROSSINGS_MARKED, "10 to 28", ROSE_O, "measured"),
-    "G3": ("9 pairs; 7 on angiograms", "reported", "", "unsourced"),
+    "G3": (
+        "9 pairs; 7 on angiograms; neither is a count on a circle",
+        "reported",
+        "",
+        "unsourced",
+    ),
     "G4": ("0", "0", "", "required"),
-    "H1": ("0", "0", "", "required"),
+    "H1": ("0; 0", "0; 0", "", "required"),
     "H2": ("0", "0", "", "required"),
-    "H3": ("0", "at most 0.5 %", "", "required"),
-    "H4": ("0", "0", "", "required"),
+    "H3": ("0; 0", "at most 0.5 %; 0", "", "required"),
     "H5": ("near 1", "at least 0.95", "", "required"),
     "I1": ("near 0", "at most 0.10", "", "required"),
     "I2": ("36 to 39 um a side; none", "25 to 45 um; at most 8 um", "Tang 2021", "measured"),
     "I3": ("0", "at most 5 um", "", "required"),
     "I4": ("0", "at most 5 um", "", "required"),
-    "J1": ("0; 0; 0", "0; 0; at most 0.1 %", "", "required"),
     "K1": ("1", "at least 0.95 for each rule", "", "required"),
+}
+# The words of the rows that were set anew for the beds as they are grown: what each
+# quantity now says, in a part of its sentence.
+THE_NEW_WORDS = {
+    "D6": "a closed way of such pieces that winds once about the foveal centre",
+    "E1": "a terminal is bare when no piece that is not drawn stands on its node",
+    "E3": "inlets of the deep bed that do not come from the intermediate bed",
+    "F1": "nodes of the solve, those of the vessels that are not drawn and of the stems",
+    "G1": "crossings of an artery and a vein among the labelled vessels",
+    "G3": "labelled arterioles and venules across the circle of 1.2 mm",
+    "G4": "pairs of a drawn artery and a drawn vein whose lumens overlap",
+    "H1": "crossings at one depth per mm^2; length inside such a lumen",
+    "H3": "taken out of what is saved by the removal of dead branches",
+    "I3": "beside arterial twigs under 15 um",
 }
 
 Point = tuple[float, float, float]
@@ -245,7 +269,7 @@ class Sketch:
     def vessel(
         self,
         points: Sequence[Point],
-        role: int = CAPILLARY,
+        role: int | None = None,
         bed: int | None = None,
         radius: float = 0.0035,
         flow: float = math.nan,
@@ -253,11 +277,16 @@ class Sketch:
         pieces: int = 1,
     ) -> list[int]:
         """A made vessel between two junctions along the points, each stretch cut into
-        ``pieces``: one strand. Its flow runs from the first point to the last. A
-        capillary is one of the superficial bed unless it is given another."""
+        ``pieces``: one strand. Its flow runs from the first point to the last. A vessel
+        that is given no role is a capillary of its bed, a radial one in the bed of the
+        nerve fibre layer; one that is given no bed lies in the superficial bed where
+        its role has vessels there, and else in the first bed of its role."""
+        if role is None:
+            role = RADIAL if bed == NFL_BED else CAPILLARY
         kind = interchange.ROLE_KINDS[role][0]
         if bed is None:
-            bed = SUPERFICIAL if role in (CAPILLARY, RING) else interchange.ROLE_BEDS[role][0]
+            beds = interchange.ROLE_BEDS[role]
+            bed = SUPERFICIAL if SUPERFICIAL in beds else beds[0]
         pathway = pathway if role in interchange.PATHWAY_ROLES else -1
         nodes = self._along(points, pieces)
         for a, b in zip(nodes[:-1], nodes[1:]):
@@ -304,7 +333,7 @@ class Sketch:
                         role,
                         of_stretch,
                         -1,
-                        pathway if role == PATHWAY_VESSEL else -1,
+                        pathway if role == STEM else -1,
                         row,
                     ]
                 )
@@ -334,7 +363,7 @@ class Sketch:
                 "outline_mm": None,
                 "ring_outline_deg_mm": [[direction, 0.3] for direction in directions],
                 "smooth_outline_deg_mm": [[direction, 0.3] for direction in directions],
-                "moved_by_vessels": {},
+                "moved_by_vessels": None,
             },
             "pathways": [],
             "collecting_venules": [],
@@ -382,7 +411,7 @@ class Sketch:
         rows = []
         for a, b, radius, kind, bed, role, flow, strand, pathway, row in self.pieces:
             a, b = int(new[a]), int(new[b])
-            if role > PATHWAY_VESSEL and a > b:
+            if role > STEM and a > b:
                 a, b, flow = b, a, -flow
             speed = abs(flow) / (math.pi * radius**2)
             rows.append((a, b, radius, kind, bed, role, flow, speed, strand, pathway, row))
@@ -475,7 +504,7 @@ def circle(
     sketch: Sketch,
     radius: float,
     bed: int = SUPERFICIAL,
-    role: int = CAPILLARY,
+    role: int | None = None,
     centre: tuple[float, float] = (0.0, 0.0),
     count: int = 720,
     axes: tuple[float, float] | None = None,
@@ -592,8 +621,16 @@ def test_every_target_is_listed_with_the_functions_that_measure_it() -> None:
         for function in target.measured_by:
             assert callable(getattr(ca, function)), (name, function)
         measuring.update(target.measured_by)
-    # what the module offers beside: the network, and the parts of other measurements
-    beside = {"network", "load", "loops", "depth_layer", "vessels_between_junctions"}
+    # what the module offers beside: the network, the parts of other measurements, and
+    # the comparison of two fields of one eye, which is a requirement and no target
+    beside = {
+        "network",
+        "load",
+        "loops",
+        "depth_layer",
+        "vessels_between_junctions",
+        "compare_fields",
+    }
     public = {
         name
         for name, value in vars(ca).items()
@@ -618,13 +655,28 @@ def test_every_target_has_the_value_the_tolerance_and_the_source_that_were_set()
     # is named, or what a network must have, which is no measurement of an eye
     assert ca.TARGET_KINDS == (ca.MEASURED, ca.UNSOURCED, ca.REQUIRED)
     kinds = [target.kind for target in ca.TARGETS.values()]
-    assert [kinds.count(kind) for kind in ca.TARGET_KINDS] == [18, 14, 21]
+    assert [kinds.count(kind) for kind in ca.TARGET_KINDS] == [19, 14, 18]
     for name, target in ca.TARGETS.items():
         assert (target.kind == ca.MEASURED) == bool(target.source), name
-    # five are conditions of one design of the beds, and none of them is a measurement
-    of_one_design = [name for name, target in ca.TARGETS.items() if target.first_design]
-    assert of_one_design == ["A4", "A6", "D6", "H3", "H4"]
-    assert all(ca.TARGETS[name].kind != ca.MEASURED for name in of_one_design)
+    # no target is marked as a condition of one design of the beds: a target has its
+    # quantity, its value, its tolerance, its source, its functions and its kind
+    assert [field.name for field in dataclasses.fields(ca.Target)] == [
+        "quantity",
+        "value",
+        "tolerance",
+        "source",
+        "measured_by",
+        "kind",
+    ]
+    # the places of a plan and the two fields of one eye are no targets
+    assert "H4" not in ca.TARGETS and "J1" not in ca.TARGETS
+    assert not hasattr(ca, "places_far")
+    # the rows that were set anew say what is measured on the beds as they are grown
+    for name, words in THE_NEW_WORDS.items():
+        assert words in ca.TARGETS[name].quantity, name
+    for name, target in ca.TARGETS.items():
+        for gone in ("pathway vessel", "kept vessel", "diving", "node table"):
+            assert gone not in target.quantity, (name, gone)
     # a target says what its function measures: F6 the beds above the deep one together,
     # F7 the pressures of the trees
     assert "the labels 0 to 2" in ca.TARGETS["F6"].quantity
@@ -634,10 +686,19 @@ def test_every_target_has_the_value_the_tolerance_and_the_source_that_were_set()
 
 
 def test_the_roles_are_those_of_the_format() -> None:
-    assert (ca.KEPT, ca.PATHWAY_VESSEL) == (KEPT, PATHWAY_VESSEL)
-    assert ca.FEEDING_ARTERIOLE == FEEDING and ca.DIVING_ARTERIOLE == DIVING
-    assert ca.COLLECTING_VENULE == COLLECTING and ca.FIRST_CAPILLARY_ROLE == CAPILLARY
-    assert ca.RING == RING and ca.ARTERIAL_TIES == (FEEDING, DIVING)
+    assert len(interchange.ROLES) == 12
+    assert (ca.KEPT, ca.STEM) == (KEPT, STEM) == interchange.TREE_ROLES == (0, 1)
+    assert (ca.ARTERIOLE, ca.ARTERIOLE_BETWEEN_BEDS) == (ARTERIOLE, ARTERIOLE_BETWEEN)
+    assert ca.ARTERIOLES == (ARTERIOLE, ARTERIOLE_BETWEEN) == (2, 4)
+    assert ca.VENULE_BETWEEN_BEDS == VENULE_BETWEEN == 5
+    assert ca.COLLECTING_VENULE == COLLECTING == 6
+    assert ca.FIRST_CAPILLARY_ROLE == CAPILLARY == 7
+    assert ca.RING == RING == interchange.RING_ROLE == 8
+    # a capillary is a piece of the roles 7 to 11, and of no other
+    of_role = [interchange.ROLE_KINDS[role] for role in range(12)]
+    assert [kinds == (interchange.CAPILLARY,) for kinds in of_role] == [False] * 7 + [
+        True
+    ] * 5
     assert list(ca.BED_NAMES) == [NFL_BED, SUPERFICIAL, INTERMEDIATE, DEEP, CONNECTING]
     assert len(ca.DEPTH_LAYERS) == 5 and set(ca.SLAB_RULES) == {"Optovue", "Topcon", "Zeiss"}
 
@@ -646,12 +707,12 @@ def a_small_network() -> Sketch:
     """An artery with a twig, a capillary that climbs through the retina, and a vein."""
     sketch = Sketch(side=0.2, margin=0.05)
     sketch.drawn([(-0.08, 0.0, 0.03), (0.0, 0.0, 0.03), (0.08, 0.0, 0.03)], ARTERY, 0.02)
-    sketch.drawn([(0.0, 0.0, 0.03), (0.0, 0.05, 0.03)], ARTERY, 0.006, role=PATHWAY_VESSEL)
+    sketch.drawn([(0.0, 0.0, 0.03), (0.0, 0.05, 0.03)], ARTERY, 0.006, role=STEM)
     sketch.vessel(
-        [(0.0, 0.05, 0.03), (0.03, 0.09, 0.03)], role=FEEDING, radius=0.004, flow=2e-6
+        [(0.0, 0.05, 0.03), (0.03, 0.09, 0.03)], role=ARTERIOLE, radius=0.004, flow=2e-6
     )
     sketch.vessel([(0.03, 0.09, 0.03), (0.03, 0.09, 0.08)], bed=SUPERFICIAL, flow=2e-6)
-    sketch.vessel([(0.03, 0.09, 0.08), (-0.05, 0.09, 0.08)], role=POSTCAPILLARY, flow=2e-6)
+    sketch.vessel([(0.03, 0.09, 0.08), (-0.05, 0.09, 0.08)], role=VENULE, flow=2e-6)
     sketch.drawn([(-0.05, 0.12, 0.08), (-0.05, 0.09, 0.08), (-0.05, 0.06, 0.08)], VEIN, 0.01)
     return sketch
 
@@ -719,7 +780,7 @@ def test_what_is_no_network_is_refused_in_words() -> None:
         ca.flow_balance,
         ca.pressures,
         ca.bare_tips,
-        ca.places_far,
+        ca.removed_share,
         lambda table: ca.loops(table, np.ones(len(segments), dtype=bool)),
         lambda table: ca.compare_fields(table, net),
         lambda table: ca.compare_fields(net, table),
@@ -745,18 +806,12 @@ def test_what_is_no_network_is_refused_in_words() -> None:
     ):
         ca.depth_layer(net, at, np.zeros(2), np.full(2, 0.05))
     assert ca.depth_layer(net, at - 0.05, np.zeros(2), np.full(2, 0.05)).tolist() == [1, 1]
-    # what the maker of a network could not place is a list of the places
-    counted = dataclasses.replace(net, meta=dict(net.meta, flow={"places_far": 3}))
-    with pytest.raises(
-        ValueError, match="'places_far' of the flow of a description is the list"
-    ):
-        ca.places_far(counted)
 
 
 def test_a_network_knows_its_pieces_and_its_field() -> None:
     net = a_small_network().network()
     climbing = np.flatnonzero((net.role == CAPILLARY))[0]
-    feeding = np.flatnonzero(net.role == FEEDING)[0]
+    feeding = np.flatnonzero(net.role == ARTERIOLE)[0]
     assert net.length[climbing] == 0.0 and net.length_in_space[climbing] == pytest.approx(
         0.05
     )
@@ -836,7 +891,7 @@ def test_a_honeycomb_has_the_length_per_area_of_its_edges(
         assert table.loc[SUPERFICIAL, column] == pytest.approx(
             table.loc[SUPERFICIAL, "vessels"]
         )
-    assert (table.loc[SUPERFICIAL, ["pathway_vessels", "kept_vessels"]] == 0).all()
+    assert (table.loc[SUPERFICIAL, ["stems", "kept_segments"]] == 0).all()
     assert (table.drop(index=SUPERFICIAL).to_numpy() == 0).all()
 
 
@@ -846,14 +901,14 @@ def test_a_part_of_a_piece_counts_where_its_middle_lies() -> None:
     sketch.vessel([(-0.5, 0.0, 0.06), (0.5, 0.3, 0.06)], bed=INTERMEDIATE)
     sketch.vessel([(0.1, -0.1, 0.02), (0.13, -0.06, 0.02), (0.13, -0.06, 0.07)], bed=DEEP)
     sketch.drawn([(-0.2, -0.2, 0.03), (0.2, -0.2, 0.03)], VEIN, 0.01)
-    sketch.drawn([(0.2, -0.2, 0.03), (0.2, 0.1, 0.03)], VEIN, 0.004, role=PATHWAY_VESSEL)
+    sketch.drawn([(0.2, -0.2, 0.03), (0.2, 0.1, 0.03)], VEIN, 0.004, role=STEM)
     table = ca.bed_lengths(sketch.network(), (0.0, 0.0), 0.6)
     inside = 0.6 * math.hypot(1.0, 0.3)
     assert table.loc[INTERMEDIATE, "vessels"] * 0.36 == pytest.approx(inside, abs=0.002)
     assert table.loc[DEEP, "vessels"] * 0.36 == pytest.approx(0.05)
     assert table.loc[DEEP, "in_space"] * 0.36 == pytest.approx(0.10)
-    assert table.loc[SUPERFICIAL, "kept_vessels"] * 0.36 == pytest.approx(0.4)
-    assert table.loc[SUPERFICIAL, "pathway_vessels"] * 0.36 == pytest.approx(0.3)
+    assert table.loc[SUPERFICIAL, "kept_segments"] * 0.36 == pytest.approx(0.4)
+    assert table.loc[SUPERFICIAL, "stems"] * 0.36 == pytest.approx(0.3)
     assert (
         table.loc[SUPERFICIAL, "vessels"] == 0 and table.loc[SUPERFICIAL, "capillaries"] == 0
     )
@@ -1419,7 +1474,7 @@ def test_a_vessel_out_of_the_inner_retina_is_found_by_its_wall() -> None:
     # is well inside, and a vein whose lumen stands 10 um out of the retina
     sketch.drawn([(-0.2, 0.2, 0.12), (0.2, 0.2, 0.12)], ARTERY, 0.04)
     sketch.drawn([(-0.3, 0.0, 0.05), (0.3, 0.0, 0.05)], VEIN, 0.03)
-    sketch.drawn([(-0.1, -0.2, 0.02), (0.1, -0.2, 0.02)], VEIN, 0.03, role=PATHWAY_VESSEL)
+    sketch.drawn([(-0.1, -0.2, 0.02), (0.1, -0.2, 0.02)], VEIN, 0.03, role=STEM)
     sketch.vessel([(-0.3, -0.3, 0.16), (0.3, -0.3, 0.16)], bed=DEEP)
     # in the margin nothing is counted
     sketch.drawn([(0.52, -0.2, 0.14), (0.58, -0.2, 0.14)], ARTERY, 0.04)
@@ -1591,7 +1646,7 @@ def test_every_bed_has_a_zone_of_its_own() -> None:
     # the bed of the nerve fibre layer counts with the superficial bed: a circle of it
     # inside the ring is the edge of the superficial zone
     sketch = about_the_fovea()
-    circle(sketch, 0.2, bed=NFL_BED, role=RADIAL)
+    circle(sketch, 0.2, bed=NFL_BED)
     with_the_bed_above = ca.bed_zones(sketch.network())
     assert with_the_bed_above.loc[SUPERFICIAL, "largest_circle_um"] == pytest.approx(
         400 - 1.5, abs=3.0
@@ -1991,17 +2046,22 @@ def node_at(net: ca.Network, x: float, y: float, depth: float | None = None) -> 
 def diamond() -> Sketch:
     """An artery; from its end two ways to one node of the deep bed, through the
     intermediate bed with three parts of the blood and through the superficial bed with
-    one; a deep capillary; a collecting venule; a vein."""
+    one; a deep capillary; a venule between beds that takes its blood up; a vein."""
     sketch = Sketch(side=1.0, margin=0.1)
     middle, deep = BED_DEPTH[INTERMEDIATE], BED_DEPTH[DEEP]
     sketch.drawn([(0.0, 0.0, ON_TOP), (0.1, 0.0, ON_TOP)], ARTERY, 0.01, flow=4 * Q)
-    sketch.vessel([(0.1, 0.0, ON_TOP), (0.15, 0.05, middle)], role=DIVING, flow=3 * Q)
+    sketch.vessel(
+        [(0.1, 0.0, ON_TOP), (0.15, 0.05, middle)], role=ARTERIOLE_BETWEEN, flow=3 * Q
+    )
     sketch.vessel([(0.15, 0.05, middle), (0.2, 0.0, deep)], bed=INTERMEDIATE, flow=3 * Q)
     sketch.vessel([(0.1, 0.0, ON_TOP), (0.15, -0.05, 0.06)], bed=SUPERFICIAL, flow=1 * Q)
     sketch.vessel([(0.15, -0.05, 0.06), (0.2, 0.0, deep)], role=BETWEEN, flow=1 * Q)
     sketch.vessel([(0.2, 0.0, deep), (0.3, 0.0, deep)], bed=DEEP, flow=4 * Q)
     sketch.vessel(
-        [(0.3, 0.0, deep), (0.3, 0.02, ON_TOP)], role=COLLECTING, radius=0.009, flow=4 * Q
+        [(0.3, 0.0, deep), (0.3, 0.02, ON_TOP)],
+        role=VENULE_BETWEEN,
+        radius=0.009,
+        flow=4 * Q,
     )
     sketch.drawn([(0.4, 0.02, ON_TOP), (0.3, 0.02, ON_TOP)], VEIN, 0.012, flow=-4 * Q)
     return sketch
@@ -2107,23 +2167,23 @@ def test_a_closed_circuit_of_flow_is_found() -> None:
 # ----------------------------------------------------------------------------
 def test_a_tip_without_a_root_nearby_is_bare() -> None:
     sketch = Sketch(side=1.0, margin=0.1)
-    d, twig = ON_TOP, {"radius": 0.006, "role": PATHWAY_VESSEL}
+    d, twig = ON_TOP, {"radius": 0.006, "role": STEM}
     sketch.drawn([(-0.3, 0.0, d), (-0.1, 0.0, d), (0.1, 0.0, d), (0.3, 0.0, d)], ARTERY, 0.02)
     # a twig with a root at its tip
     sketch.drawn([(-0.1, 0.0, d), (-0.1, 0.1, d)], ARTERY, **twig)
-    sketch.vessel([(-0.1, 0.1, d), (-0.1, 0.13, 0.06)], role=FEEDING)
+    sketch.vessel([(-0.1, 0.1, d), (-0.1, 0.13, 0.06)], role=ARTERIOLE)
     # one with a root 20 um before its tip
     sketch.drawn([(0.1, 0.0, d), (0.1, 0.08, d), (0.1, 0.1, d)], ARTERY, **twig)
-    sketch.vessel([(0.1, 0.08, d), (0.13, 0.08, 0.06)], role=FEEDING)
+    sketch.vessel([(0.1, 0.08, d), (0.13, 0.08, 0.06)], role=ARTERIOLE)
     # one whose nearest root lies 50 um before its tip
     sketch.drawn([(0.3, 0.0, d), (0.3, 0.05, d), (0.3, 0.1, d)], ARTERY, **twig)
-    sketch.vessel([(0.3, 0.05, d), (0.33, 0.05, 0.06)], role=FEEDING)
+    sketch.vessel([(0.3, 0.05, d), (0.33, 0.05, 0.06)], role=ARTERIOLE)
     # and one that ends in the margin, where nothing is counted
     sketch.drawn([(0.3, 0.0, d), (0.56, 0.0, d)], ARTERY, **twig)
     # a vein with a twig that a venule drains at its tip, and with a bare end
     sketch.drawn([(-0.3, -0.2, d), (0.0, -0.2, d), (0.2, -0.2, d)], VEIN, 0.02)
     sketch.drawn([(0.0, -0.2, d), (0.0, -0.3, d)], VEIN, **twig)
-    sketch.vessel([(0.03, -0.33, 0.06), (0.0, -0.3, d)], role=POSTCAPILLARY)
+    sketch.vessel([(0.03, -0.33, 0.06), (0.0, -0.3, d)], role=VENULE)
     # a capillary that passes 14 um from the bare end and does not hang on the vein
     sketch.vessel([(0.21, -0.21, 0.06), (0.25, -0.25, 0.06)])
     net = sketch.network()
@@ -2164,47 +2224,54 @@ def test_a_pathway_is_named_by_the_first_bed_that_its_blood_meets() -> None:
     d = ON_TOP
     along = [-0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.56]
     sketch.drawn([(x, 0.0, d) for x in along], ARTERY, 0.02)
-    # 0: a feeding arteriole to the superficial bed
+    down = ARTERIOLE_BETWEEN
+    # 0: an arteriole of the superficial bed, to a junction of that bed
     sketch.vessel(
-        [(-0.3, 0.0, d), junction_of(sketch, -0.3, -0.05, SUPERFICIAL)], role=FEEDING
+        [(-0.3, 0.0, d), junction_of(sketch, -0.3, -0.05, SUPERFICIAL)], role=ARTERIOLE
     )
-    # 1: a diving arteriole to the intermediate bed
+    # 1: an arteriole between beds to the intermediate bed
     sketch.vessel(
         [(-0.2, 0.0, d), junction_of(sketch, -0.2, -0.05, INTERMEDIATE)],
-        role=DIVING,
+        role=down,
         pathway=1,
     )
-    # 2: a diving arteriole that ends in terminal arterioles of the deep bed
+    # 2: an arteriole between beds that goes on in two arterioles of the deep bed, each as
+    # far as a junction of that bed: an arteriole of a bed is a way, and no bed that is met
     foot = (-0.1, 0.05, BED_DEPTH[DEEP])
-    sketch.vessel([(-0.1, 0.0, d), foot], role=DIVING, pathway=2)
-    sketch.vessel([foot, (-0.13, 0.08, foot[2])], role=TERMINAL_ARTERIOLE, pathway=2)
-    sketch.vessel([foot, (-0.07, 0.08, foot[2])], role=TERMINAL_ARTERIOLE, pathway=2)
+    sketch.vessel([(-0.1, 0.0, d), foot], role=down, pathway=2)
+    for x in (-0.13, -0.07):
+        sketch.vessel(
+            [foot, junction_of(sketch, x, 0.08, DEEP)], role=ARTERIOLE, bed=DEEP, pathway=2
+        )
     # 3: one arteriole to the superficial and one to the intermediate bed
     sketch.vessel(
-        [(0.0, 0.0, d), junction_of(sketch, 0.0, 0.05, SUPERFICIAL)], role=FEEDING, pathway=3
+        [(0.0, 0.0, d), junction_of(sketch, 0.0, 0.05, SUPERFICIAL)],
+        role=ARTERIOLE,
+        pathway=3,
     )
     sketch.vessel(
-        [(0.1, 0.0, d), junction_of(sketch, 0.1, 0.05, INTERMEDIATE)], role=DIVING, pathway=3
+        [(0.1, 0.0, d), junction_of(sketch, 0.1, 0.05, INTERMEDIATE)], role=down, pathway=3
     )
     # 4: an arteriole that reaches no bed
-    sketch.vessel([(0.2, 0.0, d), (0.2, 0.05, 0.06)], role=FEEDING, pathway=4)
-    # 5: a diving arteriole that passes a capillary of the superficial bed on its way down
+    sketch.vessel([(0.2, 0.0, d), (0.2, 0.05, 0.06)], role=ARTERIOLE, pathway=4)
+    # 5: an arteriole between beds that passes a capillary of the superficial bed on its
+    # way down
     passed = (0.3, 0.03, 0.05)
-    sketch.vessel([(0.3, 0.0, d), passed], role=DIVING, pathway=5)
+    sketch.vessel([(0.3, 0.0, d), passed], role=down, pathway=5)
     sketch.vessel([passed, (0.33, 0.03, BED_DEPTH[SUPERFICIAL])], bed=SUPERFICIAL)
     sketch.vessel(
-        [passed, junction_of(sketch, 0.3, 0.07, INTERMEDIATE)], role=DIVING, pathway=5
+        [passed, junction_of(sketch, 0.3, 0.07, INTERMEDIATE)], role=down, pathway=5
     )
     # 6: the same without that capillary, to the other side of the artery
     passed = (0.4, -0.03, 0.05)
-    sketch.vessel([(0.4, 0.0, d), passed], role=DIVING, pathway=6)
+    sketch.vessel([(0.4, 0.0, d), passed], role=down, pathway=6)
     sketch.vessel(
-        [passed, junction_of(sketch, 0.4, -0.07, INTERMEDIATE)], role=DIVING, pathway=6
+        [passed, junction_of(sketch, 0.4, -0.07, INTERMEDIATE)], role=down, pathway=6
     )
     # 7: one that leaves the artery in the margin, which is not counted
     sketch.vessel(
         [(0.56, 0.0, d), junction_of(sketch, 0.56, 0.05, SUPERFICIAL)],
-        role=FEEDING,
+        role=ARTERIOLE,
         pathway=7,
     )
     # 8 to 11: two arterioles of two pathways leave the artery at one place, a short one to
@@ -2213,8 +2280,15 @@ def test_a_pathway_is_named_by_the_first_bed_that_its_blood_meets() -> None:
     for x, side, numbers in ((-0.4, -1, (8, 9)), (0.2, 1, (10, 11))):
         near = junction_of(sketch, x, side * 0.03, SUPERFICIAL)
         far = junction_of(sketch, x, side * 0.09, INTERMEDIATE)
-        sketch.vessel([(x, 0.0, d), near], role=FEEDING, pathway=numbers[0])
-        sketch.vessel([(x, 0.0, d), far], role=DIVING, pathway=numbers[1])
+        sketch.vessel([(x, 0.0, d), near], role=ARTERIOLE, pathway=numbers[0])
+        sketch.vessel([(x, 0.0, d), far], role=down, pathway=numbers[1])
+    # an arteriole that belongs to no pathway, the tie of a bare end to the bed, is not
+    # one of them
+    sketch.vessel(
+        [(-0.3, 0.0, d), junction_of(sketch, -0.3, 0.05, SUPERFICIAL)],
+        role=ARTERIOLE,
+        pathway=-1,
+    )
     found = ca.first_beds(sketch.network())
     assert found == {
         "pathways": 11,
@@ -2235,18 +2309,23 @@ def test_the_first_bed_of_a_pathway_is_the_nearest_by_the_length_of_the_way() ->
     d = ON_TOP
     sketch.drawn([(-0.2, 0.0, d), (0.0, 0.0, d), (0.2, 0.0, d)], ARTERY, 0.02)
     fork = (0.0, 0.01, 0.05)
-    sketch.vessel([(0.0, 0.0, d), fork], role=DIVING)
+    sketch.vessel([(0.0, 0.0, d), fork], role=ARTERIOLE_BETWEEN)
     # 35 um to the superficial bed in three pieces, 120 um to the intermediate bed in one
-    sketch.vessel([fork, junction_of(sketch, 0.03, 0.01, SUPERFICIAL)], role=DIVING, pieces=3)
-    sketch.vessel([fork, junction_of(sketch, 0.0, 0.11, INTERMEDIATE)], role=DIVING)
+    sketch.vessel(
+        [fork, junction_of(sketch, 0.03, 0.01, SUPERFICIAL)], role=ARTERIOLE_BETWEEN, pieces=3
+    )
+    sketch.vessel(
+        [fork, junction_of(sketch, 0.0, 0.11, INTERMEDIATE)], role=ARTERIOLE_BETWEEN
+    )
     found = ca.first_beds(sketch.network())
     assert found["counts"] == {"superficial": 1, "intermediate": 0, "deep": 0, "nowhere": 0}
     assert (found["pathways"], found["connections"]) == (1, 1)
 
 
 def deep_bed(of_the_last_capillary: float = 4 * Q) -> Sketch:
-    """A deep bed of two capillaries in a row: a diving arteriole brings three parts of
-    blood to the first, a capillary from the intermediate bed one part to the second."""
+    """A deep bed of two capillaries in a row: an arteriole between beds brings three
+    parts of blood to the first, a capillary from the intermediate bed one part to the
+    second."""
     sketch = Sketch(side=1.0, margin=0.1)
     d, deep = ON_TOP, BED_DEPTH[DEEP]
     first, second, third = (0.0, 0.05, deep), (0.1, 0.05, deep), (0.2, 0.05, deep)
@@ -2254,35 +2333,39 @@ def deep_bed(of_the_last_capillary: float = 4 * Q) -> Sketch:
     sketch.drawn(
         [(-0.2, 0.0, d), (0.0, 0.0, d), (0.2, 0.0, d)], ARTERY, 0.02, flow=[4 * Q, Q]
     )
-    sketch.vessel([(0.0, 0.0, d), first], role=DIVING, flow=3 * Q)
-    sketch.vessel([(0.2, 0.0, d), above], role=DIVING, flow=1 * Q)
+    sketch.vessel([(0.0, 0.0, d), first], role=ARTERIOLE_BETWEEN, flow=3 * Q)
+    sketch.vessel([(0.2, 0.0, d), above], role=ARTERIOLE_BETWEEN, flow=1 * Q)
     sketch.vessel([above, second], role=BETWEEN, flow=1 * Q)
     sketch.vessel([first, second], bed=DEEP, flow=3 * Q)
     sketch.vessel([second, third], bed=DEEP, flow=of_the_last_capillary)
     sketch.vessel(
-        [third, (0.2, 0.1, d)], role=COLLECTING, radius=0.009, flow=of_the_last_capillary
+        [third, (0.2, 0.1, d)],
+        role=VENULE_BETWEEN,
+        radius=0.009,
+        flow=of_the_last_capillary,
     )
     sketch.drawn([(0.4, 0.1, d), (0.2, 0.1, d)], VEIN, 0.02, flow=-of_the_last_capillary)
     return sketch
 
 
-def test_the_deep_bed_is_fed_through_its_diving_arterioles_or_it_shows() -> None:
+def test_the_deep_bed_is_fed_through_arterioles_between_beds_or_it_shows() -> None:
     fed = ca.deep_bed_inflow(deep_bed().network())
     assert fed == {
         "entering": pytest.approx(4 * Q),
         "appearing": 0.0,
-        "through_diving_arterioles": pytest.approx(0.75),
-        "not_through_diving_arterioles": pytest.approx(0.25),
+        "through_arterioles_between_beds": pytest.approx(0.75),
+        "not_through_arterioles_between_beds": pytest.approx(0.25),
     }
     # with a part of blood that appears at the second junction, where none is brought
     leaking = ca.deep_bed_inflow(deep_bed(5 * Q).network())
     assert leaking["appearing"] == pytest.approx(1 * Q)
     assert leaking["entering"] == pytest.approx(3 * Q + 1 * Q * 5 / 4)
-    assert leaking["through_diving_arterioles"] == pytest.approx(3 / 4.25)
-    assert leaking["not_through_diving_arterioles"] == pytest.approx(1 - 3 / 5.25)
+    assert leaking["through_arterioles_between_beds"] == pytest.approx(3 / 4.25)
+    assert leaking["not_through_arterioles_between_beds"] == pytest.approx(1 - 3 / 5.25)
     without = ca.deep_bed_inflow(a_small_network().network())
-    assert without["entering"] == 0 and math.isnan(without["through_diving_arterioles"])
-    assert math.isnan(without["not_through_diving_arterioles"])
+    assert without["entering"] == 0
+    assert math.isnan(without["through_arterioles_between_beds"])
+    assert math.isnan(without["not_through_arterioles_between_beds"])
 
 
 def test_collecting_venules_are_counted_where_blood_leaves_the_deep_bed() -> None:
@@ -2290,9 +2373,19 @@ def test_collecting_venules_are_counted_where_blood_leaves_the_deep_bed() -> Non
     deep = BED_DEPTH[DEEP]
 
     def drained(
-        x: float, y: float, lumen_um: float, role: int = COLLECTING, flow: float = Q
+        x: float,
+        y: float,
+        lumen_um: float,
+        role: int = VENULE_BETWEEN,
+        flow: float = Q,
+        gathering: int = COLLECTING,
     ) -> None:
-        sketch.vessel([(x - 0.05, y, deep), (x, y, deep)], bed=DEEP, flow=flow)
+        """A vessel of the deep bed that brings its blood to a place, a collecting venule
+        of that bed unless it is given another role, and a vein that takes the blood up
+        from there, a venule between beds unless it is given another."""
+        sketch.vessel(
+            [(x - 0.05, y, deep), (x, y, deep)], role=gathering, bed=DEEP, flow=flow
+        )
         sketch.vessel(
             [(x, y, deep), (x, y + 0.02, 0.07)], role=role, radius=lumen_um / 2000, flow=flow
         )
@@ -2307,23 +2400,27 @@ def test_collecting_venules_are_counted_where_blood_leaves_the_deep_bed() -> Non
     # nor is one through which blood runs into the deep bed
     drained(-1.0, 0.5, 18.0, flow=-Q)
     # a vein of another role that drains the deep bed is one, outside the ring here
-    drained(1.0, 1.0, 12.0, role=POSTCAPILLARY)
+    drained(1.0, 1.0, 12.0, role=VENULE)
+    # and so is one to whose foot a capillary of the deep bed brings the blood, where no
+    # vessel has the role of a collecting venule
+    drained(-1.1, -1.1, 18.0, gathering=CAPILLARY)
     net = sketch.network()
     ring = math.pi * (1.4**2 - 0.5**2)
     found = ca.collecting_venules(net)
-    lumens = [18.0, 18.0, 20.0, 16.0, 12.0]
+    lumens = [18.0, 18.0, 20.0, 16.0, 12.0, 18.0]
     assert found == {
-        "feet": 5.0,
+        "feet": 6.0,
         "per_mm2": pytest.approx(3 / ring),
         "lumen_um": pytest.approx(np.mean(lumens)),
         "lumen_sd_um": pytest.approx(np.std(lumens)),
+        # where a collecting venule of the deep bed meets a venule between beds
         "labelled": 6.0,
     }
     # a vein of the least lumen is one of them
-    assert ca.collecting_venules(net, least_lumen_um=12.0)["feet"] == 5
-    assert ca.collecting_venules(net, least_lumen_um=12.5)["feet"] == 4
+    assert ca.collecting_venules(net, least_lumen_um=12.0)["feet"] == 6
+    assert ca.collecting_venules(net, least_lumen_um=12.5)["feet"] == 5
     thin_ones_too = ca.collecting_venules(net, least_lumen_um=5.0)
-    assert thin_ones_too["feet"] == 6 and thin_ones_too["per_mm2"] == pytest.approx(4 / ring)
+    assert thin_ones_too["feet"] == 7 and thin_ones_too["per_mm2"] == pytest.approx(4 / ring)
     inner = ca.collecting_venules(net, ring=(0.0, 0.5))
     assert inner["per_mm2"] == pytest.approx(1 / (math.pi * 0.25))
     none = ca.collecting_venules(a_small_network().network())
@@ -2344,42 +2441,42 @@ def test_collecting_venules_are_counted_where_blood_leaves_the_deep_bed() -> Non
 def test_pathways_are_the_thin_parts_that_leave_a_wide_vessel() -> None:
     sketch = Sketch(side=3.0, margin=0.1)
     d = ON_TOP
-    thin = {"radius": 0.006, "role": PATHWAY_VESSEL}
+    thin = {"radius": 0.006, "role": STEM}
     places = [-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6]
-    # an artery of 30 um, 1 mm above the fovea, with four pathway vessels and a kept twig
+    # an artery of 30 um, 1 mm above the fovea, with four stems and a kept twig
     sketch.drawn([(x, 1.0, d) for x in places], ARTERY, 0.015)
     for number, x in enumerate((-0.4, -0.2, 0.0, 0.2)):
         sketch.drawn([(x, 1.0, d), (x, 1.05, d), (x, 1.1, d)], ARTERY, pathway=number, **thin)
     sketch.drawn([(0.4, 1.0, d), (0.4, 1.1, d)], ARTERY, 0.0075)
     # three of the five have a vessel of the beds on them; a vessel that hangs on the
     # wide artery where a thin part leaves is not on that part
-    sketch.vessel([(-0.4, 1.05, d), (-0.43, 1.05, 0.06)], role=FEEDING, pathway=0)
-    sketch.vessel([(-0.2, 1.1, d), (-0.2, 1.13, 0.06)], role=FEEDING, pathway=1)
-    sketch.vessel([(0.4, 1.1, d), (0.4, 1.13, 0.06)], role=FEEDING, pathway=9)
-    sketch.vessel([(0.0, 1.0, d), (0.02, 0.97, 0.06)], role=FEEDING, pathway=8)
+    sketch.vessel([(-0.4, 1.05, d), (-0.43, 1.05, 0.06)], role=ARTERIOLE, pathway=0)
+    sketch.vessel([(-0.2, 1.1, d), (-0.2, 1.13, 0.06)], role=ARTERIOLE, pathway=1)
+    sketch.vessel([(0.4, 1.1, d), (0.4, 1.13, 0.06)], role=ARTERIOLE, pathway=9)
+    sketch.vessel([(0.0, 1.0, d), (0.02, 0.97, 0.06)], role=ARTERIOLE, pathway=8)
     # a thin part that leaves its artery inside the ring of 0.5 mm is not counted
     sketch.drawn([(-0.2, 0.3, d), (0.0, 0.3, d), (0.2, 0.3, d)], ARTERY, 0.015)
     sketch.drawn([(0.0, 0.3, d), (0.0, 0.35, d)], ARTERY, pathway=4, **thin)
-    sketch.vessel([(0.0, 0.35, d), (0.0, 0.38, 0.06)], role=FEEDING, pathway=4)
+    sketch.vessel([(0.0, 0.35, d), (0.0, 0.38, 0.06)], role=ARTERIOLE, pathway=4)
 
     # a vein of 30 um below the fovea with five thin venules
     sketch.drawn([(x, -1.0, d) for x in places[::-1]], VEIN, 0.015)
     upper, deep = BED_DEPTH[SUPERFICIAL], BED_DEPTH[DEEP]
 
     def venule(number: int, x: float) -> Point:
-        sketch.drawn(
-            [(x, -1.0, d), (x, -1.1, d)], VEIN, 0.007, role=PATHWAY_VESSEL, pathway=number
-        )
+        sketch.drawn([(x, -1.0, d), (x, -1.1, d)], VEIN, 0.007, role=STEM, pathway=number)
         return (x, -1.1, d)
 
-    # 10: drained by a collecting venule of the deep bed
+    # 10: drained by a venule between beds that takes up the blood of the deep bed
     foot = (-0.4, -1.15, deep)
     sketch.vessel([(-0.45, -1.15, deep), foot], bed=DEEP, flow=Q)
-    sketch.vessel([foot, venule(10, -0.4)], role=COLLECTING, radius=0.009, flow=Q, pathway=10)
+    sketch.vessel(
+        [foot, venule(10, -0.4)], role=VENULE_BETWEEN, radius=0.009, flow=Q, pathway=10
+    )
     # 11: by a venule of the superficial bed
     foot = (-0.2, -1.15, upper)
     sketch.vessel([(-0.25, -1.15, upper), foot], bed=SUPERFICIAL, flow=Q)
-    sketch.vessel([foot, venule(11, -0.2)], role=POSTCAPILLARY, flow=Q, pathway=11)
+    sketch.vessel([foot, venule(11, -0.2)], role=VENULE, flow=Q, pathway=11)
     # 12 and 13: by a venule that gathers one part of deep blood in ten, and one in fifty
     for number, x, of_upper in ((12, 0.0, 9), (13, 0.2, 49)):
         foot = (x, -1.15, 0.1)
@@ -2387,7 +2484,7 @@ def test_pathways_are_the_thin_parts_that_leave_a_wide_vessel() -> None:
         sketch.vessel([(x + 0.05, -1.15, upper), foot], bed=SUPERFICIAL, flow=of_upper * Q)
         sketch.vessel(
             [foot, venule(number, x)],
-            role=INTERMEDIATE_VENULE,
+            role=VENULE_BETWEEN,
             radius=0.006,
             flow=(1 + of_upper) * Q,
             pathway=number,
@@ -2420,7 +2517,7 @@ def test_pathways_are_the_thin_parts_that_leave_a_wide_vessel() -> None:
     # a vessel of exactly the threshold is not thinner than it
     sketch = Sketch(side=3.0, margin=0.1)
     sketch.drawn([(x, 1.0, d) for x in (-0.2, 0.0, 0.2)], ARTERY, 0.015)
-    sketch.drawn([(0.0, 1.0, d), (0.0, 1.1, d)], ARTERY, 0.010, role=PATHWAY_VESSEL)
+    sketch.drawn([(0.0, 1.0, d), (0.0, 1.1, d)], ARTERY, 0.010, role=STEM)
     net = sketch.network()
     assert net.diameter_um.min() == 20.0
     assert ca.pathways(net)["feeding"]["pathways"] == 0
@@ -2448,16 +2545,16 @@ def supplied(
         0.02,
         flow=[Q * flow for flow in of_the_artery],
     )
-    sketch.vessel([(-0.1, 0.2, d), (-0.1, 0.1, bed)], role=FEEDING, flow=first_tie * Q)
-    sketch.vessel([(0.1, 0.2, d), (0.1, 0.1, bed)], role=FEEDING, flow=3 * Q, pathway=1)
+    sketch.vessel([(-0.1, 0.2, d), (-0.1, 0.1, bed)], role=ARTERIOLE, flow=first_tie * Q)
+    sketch.vessel([(0.1, 0.2, d), (0.1, 0.1, bed)], role=ARTERIOLE, flow=3 * Q, pathway=1)
     sketch.vessel(
         [(-0.1, 0.1, bed), (-0.13, 0.05, bed), (-0.1, 0.0, bed)], flow=first_capillary * Q
     )
     sketch.vessel([(-0.1, 0.1, bed), (-0.07, 0.05, bed), (-0.1, 0.0, bed)], flow=0.5 * Q)
     sketch.vessel([(0.1, 0.1, bed), (0.1, 0.0, bed)], flow=3 * Q)
-    sketch.vessel([(-0.1, 0.0, bed), (-0.1, -0.1, d)], role=POSTCAPILLARY, flow=2 * Q)
+    sketch.vessel([(-0.1, 0.0, bed), (-0.1, -0.1, d)], role=VENULE, flow=2 * Q)
     sketch.vessel(
-        [(0.1, 0.0, bed), (0.1, -0.1, d)], role=POSTCAPILLARY, flow=last_venule * Q, pathway=1
+        [(0.1, 0.0, bed), (0.1, -0.1, d)], role=VENULE, flow=last_venule * Q, pathway=1
     )
     sketch.drawn(
         [(-0.3, -0.1, d), (-0.1, -0.1, d), (0.1, -0.1, d)],
@@ -2558,11 +2655,11 @@ def test_blood_enters_at_the_root_of_a_tree_however_many_vessels_leave_it() -> N
         sketch.drawn([fork, down], ARTERY, 0.02, flow=2 * Q)
         first, second = (x + 0.1, y + 0.2, bed), (x + 0.1, y - 0.2, bed)
         joined = (x + 0.2, y, bed)
-        sketch.vessel([up, first], role=FEEDING, flow=3 * Q)
-        sketch.vessel([down, second], role=FEEDING, flow=2 * Q, pathway=1)
+        sketch.vessel([up, first], role=ARTERIOLE, flow=3 * Q)
+        sketch.vessel([down, second], role=ARTERIOLE, flow=2 * Q, pathway=1)
         sketch.vessel([first, joined], flow=3 * Q)
         sketch.vessel([second, joined], flow=2 * Q)
-        sketch.vessel([joined, (x + 0.3, y, d)], role=POSTCAPILLARY, flow=5 * Q)
+        sketch.vessel([joined, (x + 0.3, y, d)], role=VENULE, flow=5 * Q)
         sketch.drawn([(x + 0.45, y, d), (x + 0.3, y, d)], VEIN, 0.02, flow=-5 * Q)
         return sketch.network()
 
@@ -2588,19 +2685,19 @@ def test_the_speeds_of_a_bed_are_held_against_its_own_mean() -> None:
     lumen = math.pi * radius**2
     sketch = Sketch(side=2.4, margin=0.1)
 
-    def rungs(y: float, speeds: Sequence[float], bed: int, role: int = CAPILLARY) -> None:
+    def rungs(y: float, speeds: Sequence[float], bed: int) -> None:
         """Capillaries of 50 um side by side at a height, each with its speed in mm/s."""
         for number, speed in enumerate(speeds):
             x = -0.2 + 0.1 * number
             ends = [(x, y, BED_DEPTH[bed]), (x + 0.05, y, BED_DEPTH[bed])]
-            sketch.vessel(ends, role=role, bed=bed, radius=radius, flow=speed * lumen)
+            sketch.vessel(ends, bed=bed, radius=radius, flow=speed * lumen)
 
     # a slow bed, 0.5 mm from the fovea: none of its capillaries is slow for it
     rungs(0.5, (0.04, 0.05, 0.06), SUPERFICIAL)
     # a fast bed 1 mm from the fovea, with one capillary under a tenth of its mean speed
     rungs(1.0, (10.0, 10.0, 10.0, 0.5), DEEP)
     # two capillaries of the bed of the nerve fibre layer, with a speed of their own
-    rungs(-0.5, (0.2, 0.2), NFL_BED, role=RADIAL)
+    rungs(-0.5, (0.2, 0.2), NFL_BED)
     net = sketch.network()
     found = ca.capillary_flow(net)
     beds = found["beds"]
@@ -2806,17 +2903,14 @@ def crossing_trees() -> Sketch:
     sketch.drawn([(-0.8, -1.0, 0.020), (-0.8, 1.1, 0.104)], VEIN, 0.015)
     sketch.drawn([(0.0, -1.0, 0.020), (0.0, 1.1, 0.020)], VEIN, 0.025)
     sketch.drawn([(0.8, -1.0, 0.065), (0.8, 1.1, 0.065)], VEIN, 0.010)
-    # a pathway venule that crosses twice within 7 um: one crossing
+    # the stem of a vein that crosses twice within 7 um: one crossing
     sketch.drawn(
-        [(0.39, 0.6, 0.1), (0.4, 0.45, 0.1), (0.41, 0.6, 0.1)],
-        VEIN,
-        0.004,
-        role=PATHWAY_VESSEL,
+        [(0.39, 0.6, 0.1), (0.4, 0.45, 0.1), (0.41, 0.6, 0.1)], VEIN, 0.004, role=STEM
     )
     # a vein that crosses in the margin
     sketch.drawn([(1.6, 0.3, 0.080), (1.6, 0.7, 0.080)], VEIN, 0.015)
     # and a made venule of 16 um
-    sketch.vessel([(-0.2, 0.4, 0.070), (-0.2, 0.6, 0.070)], role=POSTCAPILLARY, radius=0.008)
+    sketch.vessel([(-0.2, 0.4, 0.070), (-0.2, 0.6, 0.070)], role=VENULE, radius=0.008)
     return sketch
 
 
@@ -2842,7 +2936,7 @@ def test_an_artery_and_a_vein_cross_where_their_centrelines_do() -> None:
     assert kept["gap_um"].tolist() == pytest.approx([15.0, -35.0, 5.0])
     assert kept["pairs"].tolist() == [1, 1, 1]
 
-    # with the pathway vessels: the venule that crosses twice is one crossing more
+    # with the stems: the venule that crosses twice is one crossing more
     drawn = ca.artery_vein_crossings(net, net.drawn)
     assert len(drawn) == 4 and drawn["pairs"].tolist() == [1, 1, 2, 1]
     twice = drawn.iloc[2]
@@ -2903,7 +2997,7 @@ def test_the_vessels_across_a_circle_about_the_fovea_are_counted_by_kind() -> No
         spoke(degrees, ARTERY, lumen)
     for degrees, lumen in zip((200, 240, 280, 320), (35, 25, 16, 11)):
         spoke(degrees, VEIN, lumen)
-    spoke(350, ARTERY, 12, role=PATHWAY_VESSEL)
+    spoke(350, ARTERY, 12, role=STEM)
     # an artery of 24 um that winds across the circle of 1.2 mm three times
     c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
     sketch.drawn([(r * c, r * s, ON_TOP) for r in (1.0, 1.3, 1.1, 1.4)], ARTERY, 0.012)
@@ -2935,7 +3029,7 @@ def test_a_capillary_inside_the_lumen_of_a_drawn_vessel_is_found() -> None:
     # one that passes 40 um below the axis, under the wall
     sketch.vessel([(0.2, -0.1, 0.090), (0.2, 0.1, 0.090)], bed=INTERMEDIATE)
     # an arteriole that leaves the artery from its axis: its way out is not counted
-    sketch.vessel([(-0.1, 0.0, axis), (-0.1, 0.1, axis)], role=FEEDING, pieces=10)
+    sketch.vessel([(-0.1, 0.0, axis), (-0.1, 0.1, axis)], role=ARTERIOLE, pieces=10)
     # a capillary across the artery in the margin is not counted either
     sketch.drawn([(0.3, 0.0, axis), (0.58, 0.0, axis)], ARTERY, radius, pieces=28)
     sketch.vessel([(0.54, -0.1, 0.060), (0.54, 0.1, 0.060)])
@@ -2952,7 +3046,7 @@ def test_a_capillary_inside_the_lumen_of_a_drawn_vessel_is_found() -> None:
     # the first 41 um of its way, 1.2 radii and 5 um, is inside like any vessel
     sketch.vessel(
         [(-0.25, 0.0, axis), (-0.15, 0.005, axis), (-0.15, 0.1, axis)],
-        role=FEEDING,
+        role=ARTERIOLE,
         pieces=10,
         pathway=1,
     )
@@ -2973,34 +3067,42 @@ def test_a_capillary_inside_the_lumen_of_a_drawn_vessel_is_found() -> None:
     }
 
 
-def test_what_the_maker_took_out_and_could_not_place_is_read_from_its_report(
+def test_what_the_removal_of_dead_branches_took_out_is_read_from_the_report_of_the_maker(
     comb: tuple[ca.Network, list[tuple[Point, Point]]],
 ) -> None:
-    net, edges = comb
-    assert ca.removed_share(net) is None and ca.places_far(net) is None
-    in_field = length_in_square(edges, (0.0, 0.0), 0.8)
+    net, _ = comb
+
+    def reporting(removed: Any) -> ca.Network:
+        return dataclasses.replace(net, meta=dict(net.meta, removed=removed))
+
+    # the description of a sketch says nothing of what was removed
+    assert net.meta["removed"] == {} and ca.removed_share(net) is None
+    # the record of a maker: the length taken out of what is saved over the length that
+    # is not drawn there is its entry saved_share, and no other number of the record
     removed = {
-        "small_parts_mm": {"1": 0.3, "2": 0.1},
-        "without_a_way_mm": [0.2, 0.0],
-        "note": "lengths in the field",
-        "counted": True,
+        "reach_mm": 0.3,
+        "strands": 7,
+        "widest_branch_mm": 0.21,
+        "length_mm": 1.9,
+        "length_by_bed_mm": [0.0, 0.8, 0.6, 0.5, 0.0],
+        "saved_length_mm": 0.61,
+        "saved_share": 0.0046,
+        "left_saved": {"pieces": 0, "length_mm": 0.0, "by_bed_mm": [0.0] * 5, "places": []},
     }
-    reported = dataclasses.replace(
-        net, meta=dict(net.meta, removed=removed, flow={"places_far": []})
+    found = ca.removed_share(reporting(removed))
+    assert found == 0.0046 and isinstance(found, float)
+    # nothing taken out is a share of 0, which is a number
+    nothing = ca.removed_share(reporting(dict(removed, saved_share=0)))
+    assert nothing == 0.0 and isinstance(nothing, float)
+    # a record without the entry, an entry that says nothing and a description without a
+    # record have no share
+    without = {name: value for name, value in removed.items() if name != "saved_share"}
+    for record in (without, dict(removed, saved_share=None), {}, None):
+        assert ca.removed_share(reporting(record)) is None
+    bare = dataclasses.replace(
+        net, meta={name: value for name, value in net.meta.items() if name != "removed"}
     )
-    assert ca.removed_share(reported) == pytest.approx(0.6 / in_field, rel=2e-3)
-    assert ca.places_far(reported) == 0
-    far = [{"bed": 2, "distance_mm": 0.42}, {"bed": 3, "distance_mm": 0.55}]
-    assert (
-        ca.places_far(dataclasses.replace(net, meta=dict(net.meta, flow={"places_far": far})))
-        == 2
-    )
-    # nothing in the field to take anything out of
-    empty = dataclasses.replace(
-        a_small_network().cut_out((0.0, 0.0), 0.1, 0.02).network(valid=False),
-        meta=dict(net.meta, removed={"small_parts_mm": 0.1}),
-    )
-    assert math.isnan(ca.removed_share(empty))
+    assert ca.removed_share(bare) is None
 
 
 # ----------------------------------------------------------------------------
@@ -3027,7 +3129,7 @@ def test_the_bed_beside_a_vessel_begins_where_its_capillaries_begin() -> None:
                 sketch.vessel(line_at(offset + side * (radius + from_wall / 1000), 0.0673))
 
     beside(0.0, ARTERY, 0.020, KEPT, 38.0)
-    beside(0.5, ARTERY, 0.006, PATHWAY_VESSEL, 2.0)
+    beside(0.5, ARTERY, 0.006, STEM, 2.0)
     beside(-0.5, VEIN, 0.015, KEPT, 2.0)
     # capillaries of the bed below pass under the artery: they are not looked at
     for offset in np.arange(-0.2, 0.2, 0.01):
@@ -3039,7 +3141,7 @@ def test_the_bed_beside_a_vessel_begins_where_its_capillaries_begin() -> None:
         "kept arteries of 30 to 45 um",
         "kept arteries of 45 to 70 um",
         "kept arteries of 20 to 70 um",
-        "pathway vessels",
+        "stems",
         "kept veins under 45 um",
     ]
     assert list(zone.columns) == [
@@ -3068,7 +3170,7 @@ def test_the_bed_beside_a_vessel_begins_where_its_capillaries_begin() -> None:
             .isna()
             .all()
         )
-    for name in ("pathway vessels", "kept veins under 45 um"):
+    for name in ("stems", "kept veins under 45 um"):
         up_to_the_wall = zone.loc[name]
         assert up_to_the_wall["plateau"] == pytest.approx(100.0, rel=0.03)
         assert up_to_the_wall["half_plateau_um"] == 0.0
@@ -3552,7 +3654,9 @@ def test_collecting_venules_per_area_are_those_of_a_ring_that_the_field_holds() 
     deep = BED_DEPTH[DEEP]
     for x in (0.3, -0.58):
         eye.vessel([(x - 0.05, 0.0, deep), (x, 0.0, deep)], bed=DEEP, flow=Q)
-        eye.vessel([(x, 0.0, deep), (x, 0.02, 0.07)], role=COLLECTING, radius=0.009, flow=Q)
+        eye.vessel(
+            [(x, 0.0, deep), (x, 0.02, 0.07)], role=VENULE_BETWEEN, radius=0.009, flow=Q
+        )
     ring = (0.2, 0.6)
     area = math.pi * (0.6**2 - 0.2**2)
     whole = ca.collecting_venules(eye.network(), ring=ring)
@@ -3631,6 +3735,245 @@ def test_a_long_piece_is_measured_wherever_its_parts_lie() -> None:
 
 
 # ----------------------------------------------------------------------------
+# one vessel of every role
+# ----------------------------------------------------------------------------
+CAPILLARY_ROLES = (CAPILLARY, RING, INNERMOST, RADIAL, BETWEEN)
+THIN, WIDE = 0.003, 0.006
+
+
+def one_of_every_role() -> tuple[Sketch, dict[int, float]]:
+    """A network with one vessel of every role, and the length of each on the
+    projection. A terminal ring of 0.3 mm about the fovea, with four parts of blood.
+    Above it a kept artery. From its middle an arteriole of the superficial bed feeds a
+    capillary of that bed, which a venule of the bed drains. From its end an arteriole
+    between beds goes down to an innermost capillary of the intermediate bed; a
+    capillary between beds takes its blood on to a collecting venule of the deep bed,
+    and from the foot of that a venule between beds takes it up to the tip of the stem
+    of a vein. Beside them lies a radial capillary of the nerve fibre layer.
+
+    The two arterioles, the venule of the bed and the collecting venule have a lumen
+    of 6 um and the capillary of the superficial bed one of 12 um: by its lumen each
+    would be taken for what it is not."""
+    sketch = about_the_fovea(axes=None, flow=4 * Q)
+    d, radial = ON_TOP, BED_DEPTH[NFL_BED]
+    upper, middle, deep = (BED_DEPTH[bed] for bed in (SUPERFICIAL, INTERMEDIATE, DEEP))
+    sketch.drawn(
+        [(-0.6, 1.0, d), (0.0, 1.0, d), (0.6, 1.0, d)], ARTERY, 0.020, flow=[3 * Q, 2 * Q]
+    )
+    sketch.vessel([(0.0, 1.0, d), (0.0, 0.85, upper)], role=ARTERIOLE, radius=THIN, flow=Q)
+    sketch.vessel([(0.0, 0.85, upper), (0.2, 0.85, upper)], radius=WIDE, flow=Q)
+    sketch.vessel(
+        [(0.2, 0.85, upper), (0.2, 0.75, upper)], role=VENULE, radius=THIN, flow=Q, pathway=2
+    )
+    sketch.vessel(
+        [(0.6, 1.0, d), (0.6, 0.95, middle)],
+        role=ARTERIOLE_BETWEEN,
+        radius=THIN,
+        flow=2 * Q,
+        pathway=1,
+    )
+    sketch.vessel([(0.6, 0.95, middle), (0.75, 0.95, middle)], role=INNERMOST, flow=2 * Q)
+    sketch.vessel([(0.75, 0.95, middle), (0.75, 0.9, deep)], role=BETWEEN, flow=2 * Q)
+    sketch.vessel(
+        [(0.75, 0.9, deep), (0.75, 0.7, deep)],
+        role=COLLECTING,
+        radius=THIN,
+        flow=2 * Q,
+        pathway=3,
+    )
+    sketch.vessel(
+        [(0.75, 0.7, deep), (0.75, 0.6, d)],
+        role=VENULE_BETWEEN,
+        radius=0.009,
+        flow=2 * Q,
+        pathway=3,
+    )
+    # the stem is drawn from the side of its parent, and its blood runs the other way
+    sketch.drawn(
+        [(0.75, 0.45, d), (0.75, 0.6, d)], VEIN, 0.006, role=STEM, flow=-2 * Q, pathway=3
+    )
+    sketch.vessel([(-0.4, 0.85, radial), (-0.1, 0.85, radial)], role=RADIAL, flow=0.5 * Q)
+    lengths = {
+        KEPT: 1.2,
+        STEM: 0.15,
+        ARTERIOLE: 0.15,
+        VENULE: 0.1,
+        ARTERIOLE_BETWEEN: 0.05,
+        VENULE_BETWEEN: 0.1,
+        COLLECTING: 0.2,
+        CAPILLARY: 0.2,
+        RING: 720 * 2 * 0.3 * math.sin(math.pi / 720),
+        INNERMOST: 0.15,
+        RADIAL: 0.3,
+        BETWEEN: 0.05,
+    }
+    return sketch, lengths
+
+
+def test_a_network_with_one_vessel_of_every_role_is_read_by_the_numbers_of_the_roles() -> (
+    None
+):
+    sketch, length = one_of_every_role()
+    net = sketch.network()
+    made = ca.vessels_between_junctions(net)
+    assert sorted(set(net.role.tolist())) == list(range(len(interchange.ROLES)))
+    assert sorted(made["role"]) == list(range(2, 12))
+    assert dict(zip(made["role"], made["bed"])) == {
+        ARTERIOLE: SUPERFICIAL,
+        VENULE: SUPERFICIAL,
+        ARTERIOLE_BETWEEN: CONNECTING,
+        VENULE_BETWEEN: CONNECTING,
+        COLLECTING: DEEP,
+        CAPILLARY: SUPERFICIAL,
+        RING: SUPERFICIAL,
+        INNERMOST: INTERMEDIATE,
+        RADIAL: NFL_BED,
+        BETWEEN: CONNECTING,
+    }
+
+    # the drawn vessels are the roles 0 and 1, and the capillaries the roles 7 to 11
+    assert CAPILLARY_ROLES == (7, 8, 9, 10, 11)
+    assert np.array_equal(net.drawn, np.isin(net.role, (0, 1)))
+    assert np.array_equal(net.kept, net.role == 0) and net.kept.sum() == 2
+    assert np.array_equal(net.made, net.role >= 2)
+    assert np.array_equal(net.capillary, np.isin(net.role, CAPILLARY_ROLES))
+    # whatever their lumen: under 10 um are four vessels that are no capillaries, and
+    # one capillary is wider
+    thin = net.diameter_um < 10.0
+    assert thin[np.isin(net.role, (ARTERIOLE, VENULE, ARTERIOLE_BETWEEN, COLLECTING))].all()
+    assert not thin[net.role == CAPILLARY].any()
+
+    def of(*roles: int) -> float:
+        return sum(length[role] for role in roles)
+
+    # the lengths of the field by label: of all vessels that are not drawn, of the
+    # capillaries among them, and of the drawn vessels by their two roles
+    area = 2.4**2
+    by_label = ca.bed_lengths(net, (0.0, 0.0), 2.4) * area
+    labelled = {
+        NFL_BED: (RADIAL,),
+        SUPERFICIAL: (ARTERIOLE, VENULE, CAPILLARY, RING),
+        INTERMEDIATE: (INNERMOST,),
+        DEEP: (COLLECTING,),
+        CONNECTING: (ARTERIOLE_BETWEEN, VENULE_BETWEEN, BETWEEN),
+    }
+    for label, roles in labelled.items():
+        assert by_label.loc[label, "vessels"] == pytest.approx(of(*roles)), label
+        assert by_label.loc[label, "capillaries"] == pytest.approx(
+            of(*(role for role in roles if role in CAPILLARY_ROLES)), abs=1e-12
+        ), label
+    assert by_label.loc[SUPERFICIAL, "stems"] == pytest.approx(length[STEM])
+    assert by_label.loc[SUPERFICIAL, "kept_segments"] == pytest.approx(length[KEPT])
+    assert (by_label.drop(index=SUPERFICIAL)[["stems", "kept_segments"]] == 0).all().all()
+    by_depth = ca.depth_layer_lengths(net, (0.0, 0.0), 2.4)
+    assert by_depth["drawn_vessels"].sum() * area == pytest.approx(of(KEPT, STEM))
+    assert by_depth["capillaries"].sum() * area == pytest.approx(of(*CAPILLARY_ROLES))
+    assert by_depth["vessels"].sum() * area == pytest.approx(of(*range(2, 12)))
+
+    # the lumen of the capillaries: with the label of the superficial bed the ring of 7 um
+    # and the capillary of 12, and not the arteriole and the venule of 6; the deep label
+    # has a collecting venule and no capillary
+    lumen = ca.capillary_lumen(net, (0.0, 0.0), 2.4)
+    assert lumen.loc[SUPERFICIAL, "mean_um"] == pytest.approx(
+        (7.0 * length[RING] + 12.0 * length[CAPILLARY]) / of(RING, CAPILLARY)
+    )
+    assert lumen.loc[
+        [NFL_BED, INTERMEDIATE, CONNECTING], "mean_um"
+    ].tolist() == pytest.approx([7.0, 7.0, 7.0])
+    assert math.isnan(lumen.loc[DEEP, "mean_um"])
+    # the capillaries of the beds, each a vessel between two junctions: three with two
+    # ends; and with their blood four, the ring among them
+    shapes = ca.capillary_shapes(net)
+    assert shapes["vessels"] == 3
+    assert shapes["length_um"] == pytest.approx(1000 * of(CAPILLARY, INNERMOST, RADIAL) / 3)
+    flow = ca.capillary_flow(net)
+    assert flow["beds"]["vessels"].tolist() == [1, 2, 1, 0]
+    in_the_ring = 4 * Q / (math.pi * 0.0035**2)
+    assert flow["near_the_fovea"]["vessels"] == 1
+    assert flow["near_the_fovea"]["speed_mm_s"] == pytest.approx(in_the_ring)
+    assert ca.nerve_fibre_bed(net)["length_mm"] == pytest.approx(length[RADIAL])
+
+    # the ring is the role 8: its pieces, and its blood against that of the capillary of
+    # the superficial bed 0.55 mm outside it. The arteriole and the venule of that bed
+    # and the radial capillary lie as far out, and are not what the ring is held against
+    ring = ca.terminal_ring(net)
+    assert (ring["pieces"], ring["closed"]) == (720, True)
+    assert ring["length_mm"] == pytest.approx(length[RING])
+    speed = ca.ring_speed(net)
+    assert speed["ring_mm_s"] == pytest.approx(in_the_ring)
+    assert speed["plateau_mm_s"] == pytest.approx(Q / (math.pi * WIDE**2))
+    # between 0.8 and 1 mm from the fovea: the radial capillary, the capillary of the
+    # superficial bed without the arteriole and the venule beside it, and the stem
+    rings = ca.lengths_about_the_fovea(net, rings_um=((800, 1000),))
+    between = math.pi * (1.0**2 - 0.8**2)
+    assert rings.loc["800-1000", "bed_0"] * between == pytest.approx(length[RADIAL])
+    assert rings.loc["800-1000", "bed_1"] * between == pytest.approx(length[CAPILLARY])
+    assert rings.loc["800-1000", "drawn_vessels"] * between == pytest.approx(length[STEM])
+    assert rings.loc["800-1000", ["bed_2", "bed_3"]].tolist() == [0, 0]
+
+    # the arterioles are the roles 2 and 4: one pathway meets the superficial bed first
+    # and one the intermediate bed. The venule between beds has a pathway and stands on a
+    # drawn vessel as they do, and is followed by nobody
+    assert ca.first_beds(net) == {
+        "pathways": 2,
+        "connections": 2,
+        "counts": {"superficial": 1, "intermediate": 1, "deep": 0, "nowhere": 0},
+        "superficial": pytest.approx(0.5),
+        "intermediate": pytest.approx(0.5),
+        "deep": 0.0,
+    }
+    # the blood of the deep bed is brought by a capillary between beds, role 11, and by
+    # no arteriole between beds, role 4; were that capillary such an arteriole, all of it
+    # would be
+    assert ca.deep_bed_inflow(net) == {
+        "entering": pytest.approx(2 * Q),
+        "appearing": 0.0,
+        "through_arterioles_between_beds": 0.0,
+        "not_through_arterioles_between_beds": 1.0,
+    }
+    widened = np.where(net.role == BETWEEN, ARTERIOLE_BETWEEN, net.role)
+    by_arterioles = ca.deep_bed_inflow(dataclasses.replace(net, role=widened))
+    assert by_arterioles["through_arterioles_between_beds"] == 1.0
+    assert by_arterioles["not_through_arterioles_between_beds"] == 0.0
+    # the collecting venule of the deep bed, role 6, meets its venule between beds,
+    # role 5, at its foot
+    assert ca.collecting_venules(net, ring=(0.5, 1.2)) == {
+        "feet": 1.0,
+        "per_mm2": pytest.approx(1 / (math.pi * (1.2**2 - 0.5**2))),
+        "lumen_um": pytest.approx(18.0),
+        "lumen_sd_um": 0.0,
+        "labelled": 1.0,
+    }
+
+    # the kept segments are the role 0 and the stems the role 1: across the circle of
+    # 0.95 mm runs the stem alone, across that of 1.1 mm the kept artery, twice
+    assert ca.circle_crossings(net, radius=0.95) == {"arteries": 0.0, "veins": 0.0}
+    assert ca.circle_crossings(net, radius=0.95, pieces=net.drawn) == {
+        "arteries": 0.0,
+        "veins": 1.0,
+    }
+    assert ca.circle_crossings(net, radius=1.1) == {"arteries": 2.0, "veins": 0.0}
+    beside = ca.free_zone(net, leave_out=())
+    assert beside.loc["stems", "vessel_mm"] == pytest.approx(length[STEM], abs=0.004)
+    assert beside.loc["kept arteries of 30 to 45 um", "vessel_mm"] == pytest.approx(
+        length[KEPT], abs=0.004
+    )
+    # the end of the kept artery and the tip of the stem each have a vessel on them, two
+    # arterioles take blood from the artery, and one venule brings blood to the stem
+    tips = ca.bare_tips(net)
+    assert (tips["arterial_tips"], tips["venous_tips"], tips["bare"]) == (1, 1, 0)
+    assert ca.ties_against_the_flow(net) == {
+        "on_veins": 1.0,
+        "veins_giving": 0.0,
+        "veins_giving_share": 0.0,
+        "on_arteries": 2.0,
+        "arteries_taking": 0.0,
+        "arteries_taking_share": 0.0,
+    }
+    assert ca.junctions(net)["junctions"] == 0
+
+
+# ----------------------------------------------------------------------------
 # networks that a model made
 # ----------------------------------------------------------------------------
 # Three earlier generators of capillary beds, none of them in this package, each made
@@ -3705,7 +4048,9 @@ def an_earlier_network(design: str) -> ca.Network:
     """The network of one earlier generator, or a skip where it is not cached. Its files
     are those of a first draft of the format: a piece of the role 0 is a drawn vessel;
     of the others a capillary is one with a lumen under 10 um, whatever its label, and
-    a vessel between two junctions has to be found."""
+    a vessel between two junctions has to be found. A wider one is given the role of an
+    arteriole or of a venule by its kind, which is all that is asked of it here: that it
+    is made, and no capillary."""
     from scipy import sparse
     from scipy.sparse import csgraph
 
@@ -3728,9 +4073,9 @@ def an_earlier_network(design: str) -> ca.Network:
     radius = segments["radius"].to_numpy(float)
     kind = segments["kind"].to_numpy(np.int8)
     drawn = segments["role"].to_numpy() == KEPT
-    role = np.full(len(segments), INTERMEDIATE_VENULE, dtype=np.int8)
-    role[kind == ARTERY] = FEEDING
-    role[kind == VEIN] = POSTCAPILLARY
+    role = np.full(len(segments), VENULE_BETWEEN, dtype=np.int8)
+    role[kind == ARTERY] = ARTERIOLE
+    role[kind == VEIN] = VENULE
     role[2000.0 * radius < 10.0] = CAPILLARY
     role[drawn] = KEPT
     # two made pieces are one vessel where they meet alone and off the drawn vessels
@@ -3797,7 +4142,7 @@ def test_a_network_that_a_model_made_is_measured_as_it_was_before(design: str) -
         # into it, bed 3 of the first network has 64 loops here, not 63
         reported(ca.loops(net, of_the_bed, wall_to_wall=True), wall_to_wall)
     rest = EARLIER_REST[design]
-    drawn = lengths.loc[SUPERFICIAL, ["kept_vessels", "pathway_vessels"]].sum()
+    drawn = lengths.loc[SUPERFICIAL, ["kept_segments", "stems"]].sum()
     assert drawn == as_reported(rest["drawn"])
     with_the_drawn = ca.bed_loops(net, SUPERFICIAL)
     reported(with_the_drawn["between_centrelines"], rest["with_the_drawn"][0])

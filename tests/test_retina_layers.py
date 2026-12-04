@@ -7,7 +7,11 @@ numbers. One compares the mean eye with the thicknesses measured in young eyes, 
 sector, as the model was fitted. The other,
 ``test_the_layers_of_a_seed_are_the_layers_they_were``, holds the eye of one seed as this
 version of the model computes it, so that a change which was not meant to alter the
-layers is seen to have altered them.
+layers is seen to have altered them. Of its numbers the lengths of the superficial, the
+intermediate and the deep bed and one depth of the intermediate bed were measured again
+when the plateaus, the fill-in and the blend of the intermediate bed took the values of
+the grown beds; every thickness, every boundary and every line about the fovea is the
+number that it was before.
 
 Eyes are made from ``plexus.eye_anatomy``, which takes milliseconds; one eye is grown on a
 coarse plexus where the growth state itself is the subject.
@@ -75,8 +79,21 @@ ELM_TO_BRUCH = {"centre": 89.2, "inner": 81.6, "outer": 77.4}
 TRAIT_NAMES = """
     pit_width t_crit pit_floor outer_centre layer_scale nfl_scale hump_shift_superior
     hump_shift_inferior density density_bed_0 density_bed_1 density_bed_2 density_bed_3
-    lumen free_zone blood_flow ring_phase lattice_angle
+    lumen free_zone blood_flow ring_phase
 """.split()
+# What six entries of the parameters were before the beds were grown: the plateaus of an
+# earlier design, its fill-in with a square root for every bed, and an intermediate bed
+# that began 20 um beyond the critical thickness.
+THE_BEDS_OF_AN_EARLIER_DESIGN = {
+    "length_svp": 28.0,
+    "length_icp": 26.0,
+    "length_dcp": 22.5,
+    "rise_svp": (0.15, 45.0, 0.0),
+    "rise_icp": (0.4, 40.0, 20.0),
+    "rise_dcp": (0.4, 40.0, 32.0),
+    "rise_power": (0.5, 0.5, 0.5),
+    "icp_blend": (20.0, 30.0),
+}
 
 # The eye of SEED with the defaults of the engine and of the layer model, as this version
 # computes it. Places (mm): the fovea, the slope of the pit, 1 mm temporal, 2 mm nasal,
@@ -111,7 +128,6 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
         free_zone=26.280618748876883,
         blood_flow=54.8679214876402,
         ring_phase=0.9897709936808269,
-        lattice_angle=0.34390051448612885,
     ),
     # um
     thickness=dict(
@@ -227,10 +243,12 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
             494.141775747,
         ),
     ),
-    # mm: the lines on which the inner retina is 0, 20 and 32 um thicker than at the edge
-    # of the zone, in DIRECTIONS
+    # mm: the lines on which the inner retina is 0, 2, 20 and 32 um thicker than at the
+    # edge of the zone, in DIRECTIONS: the smooth contour of the zone, the line at which
+    # the intermediate bed begins, one between, and the line at which the deep bed begins
     zone_radius={
         0.0: (0.228520978487, 0.268149453413, 0.238717334729, 0.256422618579, 0.247901337629),
+        2.0: (0.234511030919, 0.275060158514, 0.244997388788, 0.263130565442, 0.254426774697),
         20.0: (0.287591465365, 0.335901618528, 0.30072289902, 0.322516666388, 0.312335223716),
         32.0: (
             0.322870228754,
@@ -252,31 +270,31 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
     bed_length=(
         (0.0, 0.0, 0.0, 16.316865388, 0.0, 25.113321857, 25.115939027),
         (
-            8.814695435,
-            17.65337129,
-            22.759445748,
-            22.759445748,
-            14.457985216,
-            17.106906925,
-            15.562489782,
+            8.863329022,
+            13.717034761,
+            21.865324665,
+            21.865324665,
+            13.88999294,
+            16.434849868,
+            14.951106255,
         ),
         (
-            13.473176306,
-            13.666540061,
-            20.790263918,
-            19.929565493,
-            6.680166551,
-            14.679886707,
-            12.043878794,
+            9.66826747,
+            13.224556911,
+            18.871162633,
+            18.089913294,
+            6.063535792,
+            13.324820242,
+            10.932136136,
         ),
         (
-            12.772257071,
-            12.772257071,
-            20.194711603,
-            20.194711603,
-            16.99434663,
-            18.047607596,
-            17.367694933,
+            9.738338706,
+            9.738338706,
+            19.476677412,
+            19.476677412,
+            16.390103194,
+            17.405914881,
+            16.750176891,
         ),
     ),
     # um: the three sheets of bed 0, then beds 1 to 3
@@ -321,7 +339,7 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
         ),
         (
             9.9132094,
-            58.742345938,
+            59.33906322,
             120.790327379,
             133.242907688,
             50.266489352,
@@ -381,6 +399,51 @@ THE_LAYERS_OF_THE_SEED: dict[str, Any] = dict(
 )
 
 
+# What the eye of SEED had at PLACES with the entries of that earlier design: the length
+# of the superficial, the intermediate and the deep bed (mm per mm^2) and the depth of
+# the intermediate bed (um), as they were written down then.
+AS_AN_EARLIER_DESIGN_HAD_THEM: dict[str, Any] = dict(
+    bed_length=(
+        (
+            8.814695435,
+            17.65337129,
+            22.759445748,
+            22.759445748,
+            14.457985216,
+            17.106906925,
+            15.562489782,
+        ),
+        (
+            13.473176306,
+            13.666540061,
+            20.790263918,
+            19.929565493,
+            6.680166551,
+            14.679886707,
+            12.043878794,
+        ),
+        (
+            12.772257071,
+            12.772257071,
+            20.194711603,
+            20.194711603,
+            16.99434663,
+            18.047607596,
+            17.367694933,
+        ),
+    ),
+    bed_depth_2=(
+        9.9132094,
+        58.742345938,
+        120.790327379,
+        133.242907688,
+        50.266489352,
+        279.322892844,
+        300.77003467,
+    ),
+)
+
+
 def layers_of(
     seed: int, params: dict[str, Any] | None = None, engine: dict[str, Any] | None = None
 ) -> layers.Layers:
@@ -405,6 +468,23 @@ def places_of(
     head = disc + rng.normal(0.0, 1.2 * disc_radius, (count - count // 2 - count // 4, 2))
     xy = np.vstack([anywhere, pit, head])
     return xy[:, 0], xy[:, 1]
+
+
+def smoothstep(t: np.ndarray | float) -> np.ndarray:
+    """0 up to t = 0, 1 from t = 1 and 3 t^2 - 2 t^3 between, as the model is written."""
+    t = np.clip(t, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def beyond_the_slope(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """0 on the foveal slope, 1 from 1.5 mm from the fovea, where its rules have ended."""
+    return smoothstep((np.hypot(x, y) - 0.9) / 0.6)
+
+
+def with_traits(model: layers.Layers, **traits: float) -> layers.Layers:
+    """The model with some traits of the eye set by hand."""
+    model.traits = {**model.traits, **traits}
+    return model
 
 
 def out_of_order(surfaces: dict[str, np.ndarray]) -> list[str]:
@@ -452,9 +532,14 @@ def as_grown(steps: int, asked: bool) -> dict:
             model.thickness(x, y), model.boundaries(x, y), model.inner(x, y)
             model.fibre_axis(x, y), model.zone_radius(np.arange(6.0), 20.0)
             model.zone_outline(90), model.describe()
+            model.inner_edge(), model.inner_edge(32.0, 0.042)
+            model.ring_noise(x, y), model.single_sheet(x, y)
             for bed in range(4):
                 model.bed_present(bed, x, y), model.bed_length(bed, x, y)
                 model.bed_depth(bed, x, y)
+            for bed in (1, 2, 3):
+                model.fall(bed, x, y), model.filled(bed, x, y)
+                model.blend(bed, x, y), model.depth_noise(bed, x, y)
             model.vessel_depth(x, y, 0.01, ARTERY)
         plexus.step(state)
     return state
@@ -723,16 +808,19 @@ def test_the_inner_retina_has_the_critical_thickness_on_the_contour_of_the_zone(
 
 
 def test_the_inner_edges_of_the_deeper_beds_are_closed_lines_outside_the_zone() -> None:
-    """The lines on which the inner retina is 20 and 32 um thicker than at the edge of
-    the zone lie outside the zone, the second outside the first, and are not held back
-    by the cap."""
+    """The smooth lines on which the inner retina is 2 and 32 um thicker than at the
+    edge of the zone, at which the intermediate and the deep bed begin, lie outside the
+    zone, the second outside the first, in 720 directions of twenty eyes, and are not
+    held back by the cap."""
     theta = 2.0 * np.pi * np.arange(720) / 720
     for seed in EYES:
         model = layers_of(seed)
-        zone, intermediate, deep = (model.zone_radius(theta, extra) for extra in (0, 20, 32))
+        assert model.params["rise_icp"][2] == 2.0 and model.params["rise_dcp"][2] == 32.0
+        zone, intermediate, deep = (model.zone_radius(theta, extra) for extra in (0, 2, 32))
+        assert np.isfinite(deep).all(), f"seed {seed}"
         assert (zone < intermediate).all() and (intermediate < deep).all(), f"seed {seed}"
         assert deep.max() < 1.2
-        for radius, extra in ((intermediate, 20.0), (deep, 32.0)):
+        for radius, extra in ((intermediate, 2.0), (deep, 32.0)):
             on_the_line = model.inner(radius * np.cos(theta), radius * np.sin(theta))
             np.testing.assert_allclose(
                 on_the_line, UM * (model.traits["t_crit"] + extra), atol=1e-6
@@ -745,7 +833,7 @@ def test_the_inner_edges_of_the_deeper_beds_are_closed_lines_outside_the_zone() 
     planned = plexus.avascular_zone_radius(capped.anat, theta)
     assert (capped.zone_radius(theta) == 0.93 * planned).all()
     assert (capped.zone_radius(theta, -5.0) <= 0.93 * planned).all()
-    assert (capped.zone_radius(theta, 20.0) > 0.93 * planned).any()
+    assert (capped.zone_radius(theta, 2.0) > 0.93 * planned).any()
 
 
 def test_the_outline_of_the_zone_wobbles_about_its_smooth_contour(
@@ -813,13 +901,245 @@ def test_the_zones_of_many_eyes_are_closed_lines_of_a_sensible_size() -> None:
     assert 0.2 < areas.mean() < 0.35 and areas.std() > 0.05
 
 
+def test_an_edge_that_growth_reads_is_a_line_about_the_fovea_in_a_few_points() -> None:
+    """The three edges of an eye, each a closed polygon: as many points as its spacing
+    has room for on the circle of the mean radius of the smooth line, in equal steps of
+    direction from the share of a step that the trait ring_phase gives; and at every
+    point the inner retina has the thickness that the wobble asks for at the smooth
+    line, wherever the cap of the zone does not hold the point back."""
+    around = np.linspace(0.0, 2.0 * np.pi, 73)[:-1]
+    counts: list[int] = []
+    moved: list[float] = []
+    for seed in EYES[:8]:
+        model = layers_of(seed)
+        phase, critical = model.traits["ring_phase"], model.traits["t_crit"]
+        for extra, spacing in ((0.0, 0.032), (2.0, 0.040), (32.0, 0.042)):
+            edge = model.inner_edge(extra, spacing)
+            smooth = model.zone_radius(around, extra)
+            assert np.isfinite(smooth).all()
+            count = max(12, round(2.0 * math.pi * float(smooth.mean()) / spacing))
+            assert edge.shape == (count, 2) and edge.dtype == np.float64, (seed, extra)
+            counts.append(count)
+            theta = 2.0 * np.pi * (np.arange(count) + phase) / count
+            radius = np.hypot(edge[:, 0], edge[:, 1])
+            np.testing.assert_allclose(edge[:, 0], radius * np.cos(theta), atol=1e-15)
+            np.testing.assert_allclose(edge[:, 1], radius * np.sin(theta), atol=1e-15)
+
+            on_the_line = model.zone_radius(theta, extra)
+            noise = model.ring_noise(on_the_line * np.cos(theta), on_the_line * np.sin(theta))
+            local = (critical + extra) * (1.0 + 0.09 * noise)
+            planned = plexus.avascular_zone_radius(model.anat, theta)
+            free = np.ones(count, dtype=bool)
+            if extra <= 0.0:
+                free = radius < 0.93 * planned - 1e-9
+                assert (radius <= 0.93 * planned + 1e-12).all()
+            np.testing.assert_allclose(
+                model.inner(edge[free, 0], edge[free, 1]), UM * local[free], atol=1e-6
+            )
+            moved.extend(((radius - on_the_line)[free] / UM).tolist())
+        # with no arguments it is the outline on which the terminal ring is laid
+        np.testing.assert_array_equal(model.inner_edge(), model.inner_edge(0.0, 0.032))
+    assert min(counts) >= 12 and 30 < np.mean(counts) < 90
+    # the wobble is some micrometres, to both sides of the smooth line
+    assert len(moved) > 1000 and min(moved) < -3.0 and max(moved) > 3.0
+    assert np.abs(moved).max() < 300.0
+    # the outline of an eye whose zone would be larger than the engine planned is held
+    # back in most of its points; its edge of the intermediate bed, 2 um farther up the
+    # slope, is not held and passes the cap
+    held_back = layers_of(THE_CAPPED_EYE)
+    edge = held_back.inner_edge()
+    theta = np.arctan2(edge[:, 1], edge[:, 0])
+    planned = plexus.avascular_zone_radius(held_back.anat, theta)
+    radius = np.hypot(edge[:, 0], edge[:, 1])
+    assert (radius <= 0.93 * planned + 1e-12).all()
+    assert (radius >= 0.93 * planned - 1e-9).mean() > 0.5
+    beyond = held_back.inner_edge(2.0, 0.040)
+    theta = np.arctan2(beyond[:, 1], beyond[:, 0])
+    planned = plexus.avascular_zone_radius(held_back.anat, theta)
+    assert (np.hypot(beyond[:, 0], beyond[:, 1]) > 0.93 * planned).mean() > 0.5
+
+
+def test_the_points_of_an_edge_are_counted_by_its_spacing() -> None:
+    """Half a point more goes to the even number, as Python rounds, and no edge has
+    fewer than twelve points."""
+    model = layers_of(SEED)
+    around = np.linspace(0.0, 2.0 * np.pi, 73)[:-1]
+    for extra in (0.0, 32.0):
+        circle = 2.0 * math.pi * float(model.zone_radius(around, extra).mean())
+        up, down = 0, 0
+        for half in np.arange(14.5, 60.0, 1.0):
+            spacing = circle / half
+            if circle / spacing != half:
+                continue
+            expected = int(half - 0.5) if int(half - 0.5) % 2 == 0 else int(half + 0.5)
+            assert len(model.inner_edge(extra, spacing)) == expected == round(half)
+            up, down = up + (expected > half), down + (expected < half)
+        assert up >= 5 and down >= 5
+        assert len(model.inner_edge(extra, circle / 20.4)) == 20
+        assert len(model.inner_edge(extra, circle / 20.6)) == 21
+        for spacing in (circle / 11.0, circle / 3.0, 10.0):
+            assert len(model.inner_edge(extra, spacing)) == 12
+    # a line that the retina does not have counts with the end of the search for it
+    nowhere = model.inner_edge(400.0, 0.042)
+    np.testing.assert_allclose(np.hypot(nowhere[:, 0], nowhere[:, 1]), 1.2, atol=1e-9)
+    assert len(nowhere) == round(2.0 * math.pi * 1.2 / 0.042)
+    inside_the_pit = model.inner_edge(-500.0, 0.042)
+    assert len(inside_the_pit) == 12 and np.abs(inside_the_pit).max() < 1e-9
+    for spacing in (0.0, -0.032, float("nan"), float("inf"), "0.032", None):
+        with pytest.raises(ValueError, match="spacing, a length above 0 mm"):
+            model.inner_edge(0.0, spacing)  # type: ignore[arg-type]
+    for extra in (float("nan"), float("inf"), "2", None):
+        with pytest.raises(ValueError, match="so many um thicker.*a finite number"):
+            model.inner_edge(extra)  # type: ignore[arg-type]
+    assert model.inner_edge(np.float64(2.0), np.float32(0.04)).shape[1] == 2
+    assert len(model.inner_edge(2, 1)) == 12
+
+
+def test_the_phase_of_the_ring_turns_the_points_of_an_edge_along_its_line() -> None:
+    """Without a turn the points of the outline are points of zone_outline, to the last
+    bit; with half a step they are the points between; and the trait of an eye turns
+    them by its share of a step, on the same line."""
+    model = layers_of(SEED)
+    count = len(model.inner_edge())
+    assert 0.0 <= model.traits["ring_phase"] < 1.0
+    still = with_traits(layers_of(SEED), ring_phase=0.0)
+    np.testing.assert_array_equal(still.inner_edge(), still.zone_outline(count))
+    half_a_step = with_traits(layers_of(SEED), ring_phase=0.5)
+    np.testing.assert_array_equal(
+        half_a_step.inner_edge(), still.zone_outline(2 * count)[1::2]
+    )
+    # the edge of the eye itself lies on the outline in its own directions
+    edge = model.inner_edge()
+    turned = np.unwrap(np.arctan2(edge[:, 1], edge[:, 0]))
+    np.testing.assert_allclose(np.diff(turned), 2.0 * np.pi / count, atol=1e-12)
+    np.testing.assert_allclose(
+        turned[0], 2.0 * np.pi * model.traits["ring_phase"] / count, atol=1e-12
+    )
+    fine = model.zone_outline(7200)
+    along = np.interp(
+        np.mod(turned, 2.0 * np.pi),
+        2.0 * np.pi * np.arange(7201) / 7200,
+        np.hypot(*np.vstack([fine, fine[:1]]).T),
+    )
+    np.testing.assert_allclose(np.hypot(edge[:, 0], edge[:, 1]), along, atol=2e-5)
+
+
+def test_the_noises_of_the_model_are_read_through_its_methods() -> None:
+    """A model with another noise of the ring has other outlines, and one with another
+    noise of the depth other beds: both noises are methods so that they can be given.
+    Without a noise of the ring the outline is the smooth contour and an edge lies on
+    its smooth line; without a noise of its depth the deep bed lies 1 um above its
+    border."""
+
+    class Still(layers.Layers):
+        def ring_noise(self, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
+            return np.zeros(np.broadcast(x, y).shape)
+
+        def depth_noise(
+            self, bed: int, x: np.ndarray | float, y: np.ndarray | float
+        ) -> np.ndarray:
+            return np.full(np.broadcast(x, y).shape, 0.0 if bed == 3 else 1.0)
+
+    still = Still.of_seed(SEED)
+    model = layers_of(SEED)
+    theta = 2.0 * np.pi * np.arange(720) / 720
+    radius = still.zone_radius(theta)
+    np.testing.assert_array_equal(
+        still.zone_outline(720),
+        np.column_stack([radius * np.cos(theta), radius * np.sin(theta)]),
+    )
+    assert np.abs(np.hypot(*model.zone_outline(720).T) - radius).max() > 3 * UM
+    for extra, spacing in ((0.0, 0.032), (2.0, 0.040), (32.0, 0.042)):
+        edge = still.inner_edge(extra, spacing)
+        assert len(edge) == len(model.inner_edge(extra, spacing))
+        directions = np.arctan2(edge[:, 1], edge[:, 0])
+        np.testing.assert_allclose(
+            np.hypot(edge[:, 0], edge[:, 1]), still.zone_radius(directions, extra), atol=1e-9
+        )
+    # where the superficial bed ends follows the outline, and so the noise
+    x, y = 1.02 * radius * np.cos(theta), 1.02 * radius * np.sin(theta)
+    assert still.bed_present(1, x, y).all() and not model.bed_present(1, x, y).all()
+
+    x, y = places_of(model, 3000)
+    surfaces, thickness = model.boundaries(x, y), model.thickness(x, y)
+    np.testing.assert_allclose(
+        still.bed_depth(3, x, y), surfaces["z_inl_opl"] - 1 * UM, rtol=0, atol=1e-15
+    )
+    assert np.abs(model.bed_depth(3, x, y) - surfaces["z_inl_opl"] + 1 * UM).max() > 3 * UM
+    # one standard deviation of the noise everywhere: the superficial bed 0.18 of the
+    # ganglion cell layer deeper than without, the intermediate bed 5 um
+    away = np.hypot(x, y) > 1.5
+    level = np.clip(
+        0.15 + 0.75 * smoothstep((thickness["gcl"] / UM - 15.0) / 25.0) + 0.18, 0.1, 1.05
+    )
+    np.testing.assert_allclose(
+        still.bed_depth(1, x, y)[away],
+        (surfaces["z_nfl_gcl"] + level * thickness["gcl"])[away],
+        rtol=0,
+        atol=1e-15,
+    )
+    intermediate = np.clip(
+        surfaces["z_ipl_inl"] + 6.5 * UM,
+        surfaces["z_gcl_ipl"] + 0.6 * thickness["ipl"],
+        surfaces["z_ipl_inl"] + 0.45 * thickness["inl"],
+    )
+    np.testing.assert_allclose(
+        still.bed_depth(2, x, y)[away], intermediate[away], rtol=0, atol=1e-15
+    )
+    # the noises themselves: of unit variance, one for each bed and one for the ring
+    wide_x, wide_y = np.random.default_rng(5).uniform(-9.0, 9.0, (2, 60_000))
+    noises = [model.ring_noise(wide_x, wide_y)]
+    noises += [model.depth_noise(bed, wide_x, wide_y) for bed in (1, 2, 3)]
+    for noise in noises:
+        assert noise.shape == (60_000,)
+        assert noise.mean() == pytest.approx(0.0, abs=0.05)
+        assert noise.var() == pytest.approx(1.0, abs=0.1)
+    for first in range(4):
+        for second in range(first):
+            assert abs(np.corrcoef(noises[first], noises[second])[0, 1]) < 0.05
+    key = tissue.seed_key(SEED)
+    ring = tissue.waves(key, tissue.STREAMS["ring_noise"], (0.10, 0.40))
+    places = np.column_stack([wide_x, wide_y])
+    np.testing.assert_array_equal(noises[0], tissue.noise(places, ring))
+    for bed in (1, 2, 3):
+        field = tissue.waves(key, tissue.STREAMS[f"depth_noise_{bed}"], (0.06, 0.25))
+        np.testing.assert_array_equal(noises[bed], tissue.noise(places, field))
+
+
 # ------------------------------------------------------------------------- the traits
 def test_the_traits_are_those_of_the_model_in_their_order() -> None:
-    """The number of a trait is its place in this list: a trait that is read keeps it."""
+    """The number of a trait is its place in this list: a trait that is read keeps it.
+    There are seventeen, and the number 17 is free."""
     assert list(layers.TRAITS) == TRAIT_NAMES
+    assert len(layers.TRAITS) == 17 and "lattice_angle" not in layers.TRAITS
     model = layers_of(SEED)
     assert list(model.traits) == TRAIT_NAMES
     assert all(type(value) is float for value in model.traits.values())
+
+
+def test_an_eye_is_made_of_the_first_seventeen_numbers_of_its_traits(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Making the layers of an eye and asking them everything reads the numbers 0 to 16
+    of the stream of traits, each of them, and no other: nothing is read at 17."""
+    read: list[int] = []
+    hashed = tissue.hash_u64
+
+    def recorded(key: Any, stream: int, *keys: Any, any_stream: bool = False) -> np.ndarray:
+        if stream == tissue.STREAMS["traits"]:
+            read.extend(np.ravel(keys[0]).tolist())
+        return hashed(key, stream, *keys, any_stream=any_stream)
+
+    monkeypatch.setattr(tissue, "hash_u64", recorded)
+    model = layers.Layers.of_seed(SEED)
+    assert sorted(read) == list(range(17))
+    x, y = places_of(model, 200)
+    model.thickness(x, y), model.boundaries(x, y), model.zone_outline(90)
+    model.inner_edge(), model.inner_edge(32.0, 0.042), model.describe()
+    for bed in range(4):
+        model.bed_present(bed, x, y), model.bed_length(bed, x, y), model.bed_depth(bed, x, y)
+    model.vessel_depth(x, y, 0.01, VEIN), model.fibre_axis(x, y)
+    assert sorted(read) == list(range(17))
 
 
 def test_a_trait_is_made_of_the_normal_number_of_its_own_index() -> None:
@@ -854,13 +1174,9 @@ def test_a_trait_is_made_of_the_normal_number_of_its_own_index() -> None:
             free_zone=30.0 * math.exp(0.20 * z[14]),
             blood_flow=46.0 * math.exp(0.18 * z[15]) * anatomy["eye"]["caliber"] ** 2.8,
             ring_phase=float(tissue.hash01(key, tissue.STREAMS["traits"], 16)),
-            lattice_angle=0.5
-            * math.pi
-            * float(tissue.hash01(key, tissue.STREAMS["traits"], 17)),
         )
         assert traits == pytest.approx(expected, rel=1e-12), f"seed {seed}"
         assert 0.0 <= traits["ring_phase"] < 1.0
-        assert 0.0 <= traits["lattice_angle"] < 0.5 * math.pi
 
 
 def test_eyes_differ_in_their_traits_as_much_as_the_model_says() -> None:
@@ -896,7 +1212,7 @@ def test_eyes_differ_in_their_traits_as_much_as_the_model_says() -> None:
         < 0.1
     )
     assert traits["ring_phase"].mean() == pytest.approx(0.5, abs=0.03)
-    assert traits["lattice_angle"].mean() == pytest.approx(math.pi / 4, abs=0.05)
+    assert traits["ring_phase"].min() >= 0.0 and traits["ring_phase"].max() < 1.0
     # an eye with wide vessels has more blood, and an eye with a large zone a deep pit
     calibre = [anatomy["eye"]["caliber"] for anatomy in anatomies]
     zone = [anatomy["eye"]["faz_radius"] for anatomy in anatomies]
@@ -946,7 +1262,6 @@ def test_without_spread_every_eye_has_the_median_traits() -> None:
                 free_zone=30.0,
                 blood_flow=46.0 * eye["caliber"] ** 2.8,
                 ring_phase=traits["ring_phase"],
-                lattice_angle=traits["lattice_angle"],
             ),
             rel=1e-12,
         )
@@ -1303,6 +1618,28 @@ def test_a_bed_or_a_sheet_that_the_retina_does_not_have_is_refused(
         assert ask(0, 1.0, 0.0, np.int64(2)).shape == ()
     with pytest.raises(ValueError, match=r"an artery \(1\) or a vein \(2\).*\[1, 3\]"):
         the_eye.vessel_depth(np.zeros(2), 0.0, 0.01, np.array([1, 3]))
+    # what is said of the three beds that lie in a plane is not said of the bed of the
+    # nerve fibre layer
+    for ask, what in (
+        (the_eye.fall, "fall towards the periphery"),
+        (the_eye.filled, "fill-in from an inner edge"),
+        (the_eye.blend, "single sheet to leave"),
+        (the_eye.depth_noise, "noise of its depth"),
+    ):
+        with pytest.raises(
+            ValueError,
+            match=rf"The bed of the nerve fibre layer \(0\) has no {what}: that is said "
+            rf"of the superficial \(1\), the intermediate \(2\) and the deep bed \(3\)",
+        ):
+            ask(0, 1.0, 0.0)
+        with pytest.raises(ValueError, match=r"nerve fibre layer \(0\) has no"):
+            ask(np.int64(0), np.zeros(3), 0.0)
+        for bed in (4, -1, 1.5, 1.0, "1", None, True, [1]):
+            with pytest.raises(ValueError, match="The beds are numbered 0"):
+                ask(bed, 1.0, 0.0)
+        for bed in (1, 2, np.int64(3)):
+            assert ask(bed, 1.0, 0.0).shape == ()
+            assert ask(bed, np.zeros((2, 3)), 0.0).shape == (2, 3)
 
 
 def test_a_radius_that_is_no_radius_of_a_vessel_is_refused(the_eye: layers.Layers) -> None:
@@ -1382,14 +1719,14 @@ def test_the_layers_do_not_know_where_the_retina_ends(the_eye: layers.Layers) ->
 def test_the_deeper_beds_are_present_where_the_retina_is_thin() -> None:
     """Whether a bed is there is never a matter of how thick the retina is at the
     place: in an eye with a critical thickness of 85 um and thin layers the inner
-    retina far temporal is thinner than the 105 and 117 um at which the intermediate
+    retina far temporal is thinner than the 87 and 117 um at which the intermediate
     and the deep bed begin on the foveal slope, and both are there."""
     model = layers_of(THIN_EYE, {"t_crit": (85.0, 0.0)})
     assert model.traits["t_crit"] == 85.0
     assert model.traits["layer_scale"] == pytest.approx(math.exp(-0.1), rel=1e-12)
-    for x, beds in ((-6.0, (2, 3)), (-8.0, (3,))):
-        assert model.inner(x, 0.0) / UM < 85.0 + 20.0
-        for bed in beds:
+    for x in (-7.0, -8.0):
+        assert model.inner(x, 0.0) / UM < 85.0 + 2.0
+        for bed in (2, 3):
             assert model.bed_present(bed, x, 0.0), (x, bed)
     x, y = places_of(model, 20_000)
     far = np.hypot(x, y) > 1.2
@@ -1412,7 +1749,7 @@ def test_a_bed_ends_at_its_line_about_the_fovea_and_at_the_nerve_head() -> None:
         outline = model.zone_outline(360)
         lines = {
             1: np.hypot(outline[:, 0], outline[:, 1]),
-            2: model.zone_radius(theta, 20.0),
+            2: model.zone_radius(theta, 2.0),
             3: model.zone_radius(theta, 32.0),
         }
         for bed, radius in lines.items():
@@ -1491,10 +1828,10 @@ def test_the_length_of_a_bed_is_its_plateau_times_its_fall_and_the_traits_of_the
         for angle in (0.5 * np.pi, 1.2 * np.pi, 1.5 * np.pi):
             x, y = radius * np.cos(angle), radius * np.sin(angle)
             np.testing.assert_allclose(
-                model.bed_length(1, x, y), 28.0 * of_eye[1] * np.array(superficial), rtol=1e-9
+                model.bed_length(1, x, y), 26.9 * of_eye[1] * np.array(superficial), rtol=1e-9
             )
             np.testing.assert_allclose(
-                model.bed_length(3, x, y), 22.5 * of_eye[3] * np.array(deep), rtol=1e-9
+                model.bed_length(3, x, y), 21.7 * of_eye[3] * np.array(deep), rtol=1e-9
             )
         # the ellipse: 7.9 mm temporal, 10 mm nasal, 8.5 mm superior, 7 mm inferior
         for x, y, e in (
@@ -1505,7 +1842,7 @@ def test_the_length_of_a_bed_is_its_plateau_times_its_fall_and_the_traits_of_the
             (-3.95, 4.25, math.sqrt(0.5)),
             (5.0, -3.5, math.sqrt(0.5)),
         ):
-            expected = 26.0 * of_eye[2] * math.exp(-((e / 0.685) ** 2.2))
+            expected = 23.6 * of_eye[2] * math.exp(-((e / 0.685) ** 2.2))
             assert model.bed_length(2, x, y) == pytest.approx(expected, rel=1e-9)
         # beds 1 and 2 go on across the nerve head: the value is given where no bed is
         disc = model.anat["disc"]
@@ -1514,21 +1851,21 @@ def test_the_length_of_a_bed_is_its_plateau_times_its_fall_and_the_traits_of_the
 
 
 def test_a_bed_fills_in_from_its_inner_edge(the_eye: layers.Layers) -> None:
-    """Near its inner edge a bed has a share of its cells, and its length the square
-    root of that share: 0.15 for the superficial bed and 0.4 for the two others at the
-    edge and inside it, all of it where the inner retina is 45 or 40 um thicker, and
-    all of it from 1.5 mm from the fovea whatever the thickness."""
+    """Near its inner edge a bed has filled in to a share, and it is asked for a power
+    of that share: 0.30 to the power 0.75 for the superficial bed and the root of 0.25
+    for the two others at the edge and inside it, all of it where the inner retina is
+    60 um thicker, and all of it from 1.5 mm from the fovea whatever the thickness."""
     traits = the_eye.traits
     plateau = {
         bed: length * traits["density"] * traits[f"density_bed_{bed}"]
-        for bed, length in ((1, 28.0), (2, 26.0), (3, 22.5))
+        for bed, length in ((1, 26.9), (2, 23.6), (3, 21.7))
     }
     theta = np.deg2rad(np.arange(0.0, 360.0, 10.0))
     ellipse_at = {}
-    for bed, (least, span, start) in (
-        (1, (0.15, 45.0, 0.0)),
-        (2, (0.4, 40.0, 20.0)),
-        (3, (0.4, 40.0, 32.0)),
+    for bed, (least, span, start, power) in (
+        (1, (0.30, 60.0, 0.0, 0.75)),
+        (2, (0.25, 60.0, 2.0, 0.5)),
+        (3, (0.25, 60.0, 32.0, 0.5)),
     ):
         edge = the_eye.zone_radius(theta, start)
         full = the_eye.zone_radius(theta, start + span)
@@ -1548,12 +1885,13 @@ def test_a_bed_fills_in_from_its_inner_edge(the_eye: layers.Layers) -> None:
                 ellipse_at[bed] = fall
             np.testing.assert_allclose(
                 the_eye.bed_length(bed, x, y),
-                plateau[bed] * fall * math.sqrt(share),
+                plateau[bed] * fall * share**power,
                 rtol=1e-6,
             )
+            np.testing.assert_allclose(the_eye.filled(bed, x, y), share, rtol=1e-6)
         between = 0.5 * (edge + full)
         part = the_eye.bed_length(bed, between * np.cos(theta), between * np.sin(theta))
-        assert (part > plateau[bed] * 0.9 * math.sqrt(least)).all() and (
+        assert (part > plateau[bed] * 0.9 * least**power).all() and (
             part < plateau[bed]
         ).all()
     assert ellipse_at[2].min() > 0.98
@@ -1567,8 +1905,8 @@ def test_a_bed_fills_in_from_its_inner_edge(the_eye: layers.Layers) -> None:
     thick_rim = layers_of(SEED, {"t_crit": (220.0, 0.0)})
     assert thick_rim.inner(np.linspace(-1.6, 1.6, 50), 0.0).max() / UM < 220.0
     lengths = [float(thick_rim.bed_length(1, -r, 0.0)) for r in (0.5, 0.9, 1.2, 1.5, 2.0)]
-    shares = (0.15, 0.15, 0.15 + 0.85 * 0.5, 1.0, 1.0)
-    assert lengths == pytest.approx([plateau[1] * math.sqrt(s) for s in shares], rel=1e-9)
+    shares = (0.30, 0.30, 0.30 + 0.70 * 0.5, 1.0, 1.0)
+    assert lengths == pytest.approx([plateau[1] * s**0.75 for s in shares], rel=1e-9)
 
 
 def test_the_bed_of_the_nerve_fibre_layer_is_as_long_as_its_layer_is_thick() -> None:
@@ -1589,7 +1927,7 @@ def test_the_plateaus_and_the_density_traits_scale_the_lengths(
 ) -> None:
     x, y = places_of(the_eye, 500)
     doubled = layers_of(
-        SEED, {"length_nfl": 60.0, "length_svp": 56.0, "length_icp": 52.0, "length_dcp": 45.0}
+        SEED, {"length_nfl": 60.0, "length_svp": 53.8, "length_icp": 47.2, "length_dcp": 43.4}
     )
     for bed in range(4):
         np.testing.assert_allclose(
@@ -1601,6 +1939,183 @@ def test_the_plateaus_and_the_density_traits_scale_the_lengths(
         np.testing.assert_allclose(
             the_eye.bed_length(bed, x, y), factor * even.bed_length(bed, x, y), rtol=1e-12
         )
+
+
+def test_the_length_of_a_bed_goes_as_a_power_of_the_share_to_which_it_has_filled_in() -> None:
+    """On the line of the foveal slope on which a bed has filled in to a half, its
+    length is its plateau times a half to the power of the bed, whatever powers are
+    given; and beyond the slope it is the plateau whatever the power."""
+    theta = np.deg2rad(np.arange(0.0, 360.0, 10.0))
+    for powers in ((0.75, 0.5, 0.5), (1.0, 0.25, 2.0), (0.0, 1.5, 0.75)):
+        model = layers_of(SEED, {"rise_power": powers})
+        assert model.params["rise_power"] == powers
+        traits = model.traits
+        for bed, plateau, (least, span, start) in (
+            (1, 26.9, (0.30, 60.0, 0.0)),
+            (2, 23.6, (0.25, 60.0, 2.0)),
+            (3, 21.7, (0.25, 60.0, 32.0)),
+        ):
+            of_eye = plateau * traits["density"] * traits[f"density_bed_{bed}"]
+            # the share is a half where the ramp of the fill-in has risen by this much:
+            # the root of 3 t^2 - 2 t^3 = ramp between 0 and 1, by halving
+            ramp = (0.5 - least) / (1.0 - least)
+            low, high = 0.0, 1.0
+            for _ in range(60):
+                middle = 0.5 * (low + high)
+                low, high = (
+                    (middle, high) if float(smoothstep(middle)) < ramp else (low, middle)
+                )
+            radius = model.zone_radius(theta, start + span * 0.5 * (low + high))
+            assert (radius < 0.9).all()
+            x, y = radius * np.cos(theta), radius * np.sin(theta)
+            np.testing.assert_allclose(model.filled(bed, x, y), 0.5, rtol=1e-6)
+            np.testing.assert_allclose(
+                model.bed_length(bed, x, y),
+                of_eye * model.fall(bed, x, y) * 0.5 ** powers[bed - 1],
+                rtol=1e-6,
+            )
+            assert (model.fall(bed, x, y) > 0.97).all()
+            # beyond the slope the bed is complete
+            x, y = 1.5 * np.cos(theta), 1.5 * np.sin(theta)
+            assert (model.filled(bed, x, y) == 1.0).all()
+            np.testing.assert_allclose(
+                model.bed_length(bed, x, y), of_eye * model.fall(bed, x, y), rtol=1e-14
+            )
+    # a list of three powers, as every list of the model
+    with pytest.raises(ValueError, match="Parameter 'rise_power' of the layer model takes 3"):
+        layers.parameters({"rise_power": 0.5})
+    with pytest.raises(ValueError, match="Parameter 'rise_power' of the layer model takes 3"):
+        layers.parameters({"rise_power": (0.75, 0.5)})
+    with pytest.raises(ValueError, match="Parameter 'rise_power' of the layer model takes"):
+        layers.parameters({"rise_power": (0.75, "0.5", 0.5)})
+
+
+def test_the_fall_and_the_fill_in_of_a_bed_are_given_apart() -> None:
+    """At a thousand places of three eyes: the fall of a bed towards the periphery and
+    the share to which it has filled in are what the model says of each, and the length
+    of the bed is their product with its plateau, the two density traits of the eye
+    and the power of the bed."""
+    tables = {
+        1: ((0.0, 2.5, 4.0, 8.0, 10.0, 13.0), (1.0, 1.0, 0.77, 0.50, 0.36, 0.30)),
+        3: ((0.0, 2.5, 4.5, 8.0, 10.0, 13.0), (1.0, 1.0, 0.88, 0.79, 0.66, 0.60)),
+    }
+    rises = {1: (0.30, 60.0, 0.0), 2: (0.25, 60.0, 2.0), 3: (0.25, 60.0, 32.0)}
+    plateaus, powers = {1: 26.9, 2: 23.6, 3: 21.7}, {1: 0.75, 2: 0.5, 3: 0.5}
+    for seed in (SEED, 3, 2**63):
+        model = layers_of(seed)
+        traits = model.traits
+        x, y = places_of(model, 1000)
+        r = np.hypot(x, y)
+        inner_um = model.inner(x, y) / UM
+        on_the_slope = 0
+        for bed in (1, 2, 3):
+            if bed == 2:
+                across = x / np.where(x < 0.0, 7.9, 10.0)
+                along = y / np.where(y > 0.0, 8.5, 7.0)
+                fall = np.exp(-((np.hypot(across, along) / 0.685) ** 2.2))
+            else:
+                fall = np.interp(r, *tables[bed])
+            least, span, start = rises[bed]
+            share = least + (1.0 - least) * smoothstep(
+                (inner_um - traits["t_crit"] - start) / span
+            )
+            share = share + (1.0 - share) * beyond_the_slope(x, y)
+            np.testing.assert_allclose(model.fall(bed, x, y), fall, rtol=1e-12)
+            np.testing.assert_allclose(model.filled(bed, x, y), share, rtol=1e-12)
+            assert (model.fall(bed, x, y) <= 1.0).all() and (
+                model.fall(bed, x, y) > 0.0
+            ).all()
+            assert (model.filled(bed, x, y) >= least).all()
+            assert (model.filled(bed, x, y) <= 1.0).all()
+            on_the_slope += int((model.filled(bed, x, y) < 1.0).sum())
+            of_eye = traits["density"] * traits[f"density_bed_{bed}"]
+            np.testing.assert_allclose(
+                model.bed_length(bed, x, y),
+                plateaus[bed]
+                * of_eye
+                * model.fall(bed, x, y)
+                * model.filled(bed, x, y) ** powers[bed],
+                rtol=1e-12,
+            )
+        assert on_the_slope > 100
+
+
+def test_a_bed_leaves_the_single_sheet_as_its_blend_says() -> None:
+    """The single sheet is the middle of the inner nuclear layer. The superficial bed
+    has left it by the share that rises over 45 um of inner retina beyond the critical
+    thickness, the intermediate bed by the share that rises from 2 um over 30, both
+    wholly beyond the foveal slope, and the deep bed is never on it. The depth of the
+    superficial bed is the sheet and its own depth in the shares of its blend."""
+    for seed in (SEED, 3, 2**63):
+        model = layers_of(seed)
+        critical = model.traits["t_crit"]
+        x, y = places_of(model, 4000)
+        surfaces, thickness = model.boundaries(x, y), model.thickness(x, y)
+        one_sheet = model.single_sheet(x, y)
+        np.testing.assert_array_equal(
+            one_sheet, 0.5 * (surfaces["z_ipl_inl"] + surfaces["z_inl_opl"])
+        )
+        beyond_um = surfaces["z_opl_onl"] / UM - critical
+        far = beyond_the_slope(x, y)
+        blends = {bed: model.blend(bed, x, y) for bed in (1, 2, 3)}
+        np.testing.assert_allclose(
+            blends[1], np.maximum(smoothstep(beyond_um / 45.0), far), rtol=0, atol=1e-12
+        )
+        np.testing.assert_allclose(
+            blends[2],
+            np.maximum(smoothstep((beyond_um - 2.0) / 30.0), far),
+            rtol=0,
+            atol=1e-12,
+        )
+        assert (blends[3] == 1.0).all() and blends[3].shape == x.shape
+        for bed in (1, 2):
+            assert blends[bed].min() == 0.0 and blends[bed].max() == 1.0
+            assert ((blends[bed] > 0.0) & (blends[bed] < 1.0)).sum() > 30
+        # the intermediate bed leaves the sheet where it begins, 2 um farther up the
+        # slope than the superficial bed
+        assert model.params["icp_blend"][0] == model.params["rise_icp"][2] == 2.0
+        assert (blends[2][blends[1] == 0.0] == 0.0).all()
+        assert (blends[1][blends[2] > 0.0] > 0.0).all()
+
+        level = np.clip(
+            0.15
+            + 0.75 * smoothstep((thickness["gcl"] / UM - 15.0) / 25.0)
+            + 0.18 * model.depth_noise(1, x, y),
+            0.1,
+            1.05,
+        )
+        own = surfaces["z_nfl_gcl"] + level * thickness["gcl"]
+        np.testing.assert_allclose(
+            model.bed_depth(1, x, y),
+            (1.0 - blends[1]) * one_sheet + blends[1] * own,
+            rtol=0,
+            atol=1e-15,
+        )
+        own = np.clip(
+            surfaces["z_ipl_inl"] + UM * (1.5 + 5.0 * model.depth_noise(2, x, y)),
+            surfaces["z_gcl_ipl"] + 0.6 * thickness["ipl"],
+            surfaces["z_ipl_inl"] + 0.45 * thickness["inl"],
+        )
+        np.testing.assert_allclose(
+            model.bed_depth(2, x, y),
+            (1.0 - blends[2]) * (one_sheet - 2 * UM) + blends[2] * own,
+            rtol=0,
+            atol=1e-15,
+        )
+        np.testing.assert_allclose(
+            model.bed_depth(3, x, y),
+            surfaces["z_inl_opl"] + UM * (-1.0 + 2.0 * model.depth_noise(3, x, y)),
+            rtol=0,
+            atol=1e-15,
+        )
+    # the two blends are parameters
+    later = layers_of(SEED, {"svp_blend": 90.0, "icp_blend": (10.0, 60.0)})
+    model = layers_of(SEED)
+    x, y = places_of(model, 2000)
+    for bed in (1, 2):
+        assert (later.blend(bed, x, y) <= model.blend(bed, x, y)).all()
+        assert (later.blend(bed, x, y) < model.blend(bed, x, y)).sum() > 100
+    np.testing.assert_array_equal(later.single_sheet(x, y), model.single_sheet(x, y))
 
 
 def test_every_bed_lies_between_the_borders_that_are_named_for_it() -> None:
@@ -1635,11 +2150,12 @@ def test_every_bed_lies_between_the_borders_that_are_named_for_it() -> None:
 def test_on_the_foveal_slope_two_beds_meet_on_one_sheet() -> None:
     """At the edge of the zone the superficial bed lies in the middle of the inner
     nuclear layer and the intermediate bed 2 um above it; outwards they part, and the
-    intermediate bed only where the inner retina is 20 um thicker."""
+    intermediate bed only where the inner retina is 2 um thicker, which is where it
+    begins."""
     theta = np.deg2rad(np.arange(0.0, 360.0, 5.0))
     for seed in EYES[:6]:
         model = layers_of(seed)
-        for extra, apart in ((0.0, False), (20.0, True), (45.0, True)):
+        for extra, apart in ((0.0, False), (2.0, True), (45.0, True)):
             radius = (
                 model.zone_radius(theta, extra) if extra else 0.9 * model.zone_radius(theta)
             )
@@ -1650,10 +2166,11 @@ def test_on_the_foveal_slope_two_beds_meet_on_one_sheet() -> None:
             if not apart:
                 np.testing.assert_allclose(superficial, one_sheet, atol=1e-12)
                 np.testing.assert_allclose(intermediate, one_sheet - 2 * UM, atol=1e-12)
-            elif extra == 20.0:
-                # the intermediate bed is still on the sheet, the superficial has left it
+            elif extra == 2.0:
+                # the intermediate bed is still on the sheet, the superficial is leaving it
                 np.testing.assert_allclose(intermediate, one_sheet - 2 * UM, atol=1e-9)
-                assert (superficial < one_sheet - 2 * UM).all()
+                assert (superficial < one_sheet).all()
+                assert (superficial > one_sheet - 2 * UM).all()
             else:
                 assert (superficial < intermediate - 5 * UM).all()
                 assert (intermediate < one_sheet).all()
@@ -1896,6 +2413,89 @@ def test_the_layers_of_a_seed_are_the_layers_they_were(the_eye: layers.Layers) -
     )
 
 
+def test_the_beds_that_are_asked_for_change_no_layer(the_eye: layers.Layers) -> None:
+    """The plateaus of the beds, their fill-in with its powers and the blend of the
+    intermediate bed are what growth is asked for, and no layer reads them: with the
+    values that these entries had for an earlier design of the beds, every thickness
+    and every boundary at a thousand places, the lines about the fovea, the bed of the
+    nerve fibre layer and the depth of a drawn vessel are the same to the last bit. What
+    differs is the length of the three beds, where the intermediate bed begins and how
+    deep it lies on the slope; and with those earlier values the model gives the
+    lengths and the depths that it gave then, to the digits that were written down."""
+    earlier = layers_of(SEED, THE_BEDS_OF_AN_EARLIER_DESIGN)
+    assert set(THE_BEDS_OF_AN_EARLIER_DESIGN) < set(layers.LAYER_PARAMS)
+    for name, value in THE_BEDS_OF_AN_EARLIER_DESIGN.items():
+        assert the_eye.params[name] != value, name
+    assert earlier.traits == the_eye.traits
+    # a thousand places on a grid whose coordinates are whole sixteenths of a mm, the
+    # fovea and the nerve head among them
+    columns, rows = np.meshgrid(np.arange(40), np.arange(25))
+    x, y = -8.75 + 0.4375 * columns.ravel(), -5.25 + 0.4375 * rows.ravel()
+    assert len(x) == 1000 and (np.hypot(x, y) == 0.0).sum() == 1
+    disc = np.asarray(the_eye.anat["disc"])
+    assert (np.hypot(x - disc[0], y - disc[1]) < the_eye.anat["disc_radius"]).sum() >= 10
+    for ask in (the_eye.thickness, the_eye.boundaries):
+        now, before = ask(x, y), getattr(earlier, ask.__name__)(x, y)
+        for name in now:
+            assert now[name].tobytes() == before[name].tobytes(), name
+    theta = 2.0 * np.pi * np.arange(720) / 720
+    unchanged = {
+        "inner": lambda model: model.inner(x, y),
+        "fibre_axis": lambda model: model.fibre_axis(x, y),
+        "zone_radius": lambda model: model.zone_radius(theta),
+        "the line of 2 um": lambda model: model.zone_radius(theta, 2.0),
+        "the line of 32 um": lambda model: model.zone_radius(theta, 32.0),
+        "zone_outline": lambda model: model.zone_outline(720),
+        "the outline as an edge": lambda model: model.inner_edge(),
+        "the edge of the deep bed": lambda model: model.inner_edge(32.0, 0.042),
+        "single_sheet": lambda model: model.single_sheet(x, y),
+        "ring_noise": lambda model: model.ring_noise(x, y),
+        "the nerve fibre bed": lambda model: model.bed_length(0, x, y),
+        "its sheets": lambda model: model.bed_depth(0, x, y, 2),
+        "where it is": lambda model: model.bed_present(0, x, y),
+        "the superficial bed": lambda model: model.bed_present(1, x, y),
+        "the deep bed": lambda model: model.bed_present(3, x, y),
+        "depth of bed 1": lambda model: model.bed_depth(1, x, y),
+        "depth of bed 3": lambda model: model.bed_depth(3, x, y),
+        "blend of bed 1": lambda model: model.blend(1, x, y),
+        "falls": lambda model: np.stack([model.fall(bed, x, y) for bed in (1, 2, 3)]),
+        "vessel_depth": lambda model: model.vessel_depth(x, y, 0.012, ARTERY),
+    }
+    for name, ask in unchanged.items():
+        assert ask(the_eye).tobytes() == ask(earlier).tobytes(), name
+    # on the slope, where the inner retina is 10 um thicker than at the edge of the zone
+    slope = the_eye.zone_radius(theta, 10.0)
+    slope_x, slope_y = slope * np.cos(theta), slope * np.sin(theta)
+    changed = {
+        "length of bed 1": lambda model: model.bed_length(1, x, y),
+        "length of bed 2": lambda model: model.bed_length(2, x, y),
+        "length of bed 3": lambda model: model.bed_length(3, x, y),
+        "fill-in": lambda model: model.filled(1, slope_x, slope_y),
+        "depth of bed 2": lambda model: model.bed_depth(2, slope_x, slope_y),
+        "blend of bed 2": lambda model: model.blend(2, slope_x, slope_y),
+    }
+    for name, ask in changed.items():
+        assert ask(the_eye).tobytes() != ask(earlier).tobytes(), name
+    assert the_eye.bed_present(2, slope_x, slope_y).all()
+    assert not earlier.bed_present(2, slope_x, slope_y).any()
+
+    x, y = (np.array(coordinate) for coordinate in zip(*PLACES))
+    for bed in (1, 2, 3):
+        np.testing.assert_allclose(
+            earlier.bed_length(bed, x, y),
+            AS_AN_EARLIER_DESIGN_HAD_THEM["bed_length"][bed - 1],
+            rtol=0,
+            atol=1e-6,
+        )
+    np.testing.assert_allclose(
+        earlier.bed_depth(2, x, y) / UM,
+        AS_AN_EARLIER_DESIGN_HAD_THEM["bed_depth_2"],
+        rtol=0,
+        atol=1e-6,
+    )
+    assert tuple(earlier.bed_present(2, x, y)) == THE_LAYERS_OF_THE_SEED["bed_present"][2]
+
+
 def test_a_place_has_its_layers_whatever_array_it_is_asked_in(the_eye: layers.Layers) -> None:
     """Places may be single numbers or arrays of any shape that broadcast together; the
     answer has their shape, and a place gets the same numbers alone as among others."""
@@ -1912,6 +2512,12 @@ def test_a_place_has_its_layers_whatever_array_it_is_asked_in(the_eye: layers.La
         "bed_depth": lambda a, b: the_eye.bed_depth(1, a, b),
         "sheet_depth": lambda a, b: the_eye.bed_depth(0, a, b, 2),
         "vessel_depth": lambda a, b: the_eye.vessel_depth(a, b, 0.02, VEIN),
+        "ring_noise": the_eye.ring_noise,
+        "depth_noise": lambda a, b: the_eye.depth_noise(2, a, b),
+        "single_sheet": the_eye.single_sheet,
+        "blend": lambda a, b: the_eye.blend(1, a, b),
+        "fall": lambda a, b: the_eye.fall(2, a, b),
+        "filled": lambda a, b: the_eye.filled(3, a, b),
     }
     for name, ask in questions.items():
         flat = ask(x, y)
@@ -1943,9 +2549,14 @@ def test_the_layers_do_not_depend_on_how_numpy_reports_errors(the_eye: layers.La
         answers = [*model.thickness(x, y).values(), *model.boundaries(x, y).values()]
         answers += [model.inner(x, y), model.fibre_axis(x, y), model.zone_outline(180)]
         answers += [model.zone_radius(np.arange(7.0), extra) for extra in (0.0, 20.0)]
+        answers += [model.inner_edge(), model.inner_edge(2.0, 0.040)]
+        answers += [model.ring_noise(x, y), model.single_sheet(x, y)]
         for bed in range(4):
             answers += [model.bed_present(bed, x, y), model.bed_length(bed, x, y)]
             answers += [model.bed_depth(bed, x, y)]
+        for bed in (1, 2, 3):
+            answers += [model.fall(bed, x, y), model.filled(bed, x, y)]
+            answers += [model.blend(bed, x, y), model.depth_noise(bed, x, y)]
         answers += [model.bed_depth(0, x, y, 2), model.vessel_depth(x, y, 0.03, VEIN)]
         return answers
 

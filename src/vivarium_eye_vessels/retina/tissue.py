@@ -26,6 +26,7 @@ the rows would change.
     points, i, j = lattice(key, stream, 0.05, (-1.0, 1.0, -1.0, 1.0), 0.3)
     field = waves(key, stream, (0.10, 0.40))
     value = noise(points, field)                           # smooth, of unit variance
+    third = waves(key, STREAMS["patch"], (0.25, 0.7), component=2)   # one noise of several
 
     bed = hash_u64(key, STREAMS["bed"], 1)                 # a name that a hash made
     i, j = cell_names(x, y)                                # the 1 um cells of places
@@ -41,7 +42,7 @@ from __future__ import annotations
 
 import math
 import operator
-from numbers import Real
+from numbers import Integral, Real
 
 import numpy as np
 from scipy.special import ndtri
@@ -429,16 +430,52 @@ def square_lattice(
     return np.column_stack([x[keep], y[keep]]), i[keep], j[keep]
 
 
+def _component(component: int) -> np.int64:
+    """The number of a component of a noise, or an error that says what one is."""
+    said = (
+        "The component of a noise is a whole number from 0 up, or None for a noise that "
+        f"is made without components; got {component!r}."
+    )
+    if not isinstance(component, Integral) or isinstance(component, (bool, np.bool_)):
+        raise TypeError(said)
+    if not 0 <= component < 2**63:
+        raise ValueError(said)
+    return np.int64(component)
+
+
 def waves(
-    key: np.uint64, stream: int, lengths: tuple[float, float], count: int = 24
+    key: np.uint64,
+    stream: int,
+    lengths: tuple[float, float],
+    count: int = 24,
+    component: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Plane waves whose sum is a smooth noise of unit variance over the retina: their
     wave vectors (count, 2), in radians per mm, and their phases (count,).
 
     Every wave has a direction and a phase that are uniform in 0 to 2 pi and a
     wavelength between the two ``lengths`` (mm) that is uniform in its logarithm; the
-    three are hashes of the number of the wave. A noise of several components takes one
-    stream for each. ``count`` is the number of waves, one or more.
+    three are hashes of the number of the wave. ``count`` is the number of waves, one
+    or more.
+
+    One stream holds one noise, or several that belong together: its components, each
+    a noise of its own under a whole number from 0 up. The three numbers of wave n of
+    component c are the hashes of (c, n, 0) for the wavelength, (c, n, 1) for the
+    direction and (c, n, 2) for the phase. Without a component they are those of
+    (n, 3), (n, 1) and (n, 2): another noise than component 0 of the same stream. The
+    noises of the layer model are made without a component, each in a stream of its
+    own, and every noise of the pattern of the capillary beds with one, 0 where it has
+    no other.
+
+    The two are also computed in two ways, each as the tissue that reads it was made.
+    With a wavelength between a and b at the share s of the way, in the logarithm, a
+    wave vector without a component is 2 pi / (a (b / a)^s), one wave at a time with
+    the functions of the C library. With a component it is 2 pi / exp(ln a + (ln b -
+    ln a) s) and the direction is taken with numpy's functions over all waves at once,
+    which is the arithmetic that the pattern of the beds was built and measured with.
+    The two differ in their last digits only, which is enough to matter: grown from a
+    noise that differs in its sixteenth digit, a capillary bed comes out as another
+    bed. Neither way of computing may therefore be exchanged for the other.
     """
     try:
         shortest, longest = (float(length) for length in lengths)
@@ -454,14 +491,28 @@ def waves(
         raise ValueError(f"A noise is the sum of one wave or more, got {count} waves.")
     key = _one_key(key)
     number = np.arange(count, dtype=np.int64)
-    direction = (2.0 * np.pi * hash01(key, stream, number, np.int64(1))).tolist()
-    phase = 2.0 * np.pi * hash01(key, stream, number, np.int64(2))
-    share = hash01(key, stream, number, np.int64(3)).tolist()
-    # one wave at a time with the functions of the C library, whose last digit does not
-    # depend on the instructions that numpy finds on a processor
-    per_mm = [2.0 * math.pi / (shortest * (longest / shortest) ** s) for s in share]
-    vectors = [(k * math.cos(a), k * math.sin(a)) for k, a in zip(per_mm, direction)]
-    return np.array(vectors, dtype=float).reshape(count, 2), phase
+    of_noise = () if component is None else (_component(component),)
+
+    def draw(which: int) -> np.ndarray:
+        """One uniform number per wave, by the number of the draw."""
+        return hash01(key, stream, *of_noise, number, np.int64(which))
+
+    if component is None:
+        direction = (2.0 * np.pi * draw(1)).tolist()
+        phase = 2.0 * np.pi * draw(2)
+        share = draw(3).tolist()
+        # one wave at a time with the functions of the C library, whose last digit does
+        # not depend on the instructions that numpy finds on a processor
+        per_mm = [2.0 * math.pi / (shortest * (longest / shortest) ** s) for s in share]
+        vectors = [(k * math.cos(a), k * math.sin(a)) for k, a in zip(per_mm, direction)]
+        return np.array(vectors, dtype=float).reshape(count, 2), phase
+    # the arithmetic of the pattern of the beds, operation for operation: another order,
+    # or another function for one of these, is another last digit and another bed
+    wavelength = np.exp(np.log(shortest) + (np.log(longest) - np.log(shortest)) * draw(0))
+    turned = 2.0 * np.pi * draw(1)
+    phase = 2.0 * np.pi * draw(2)
+    along = 2.0 * np.pi / wavelength
+    return np.column_stack([along * np.cos(turned), along * np.sin(turned)]), phase
 
 
 def noise(xy: np.ndarray, field: tuple[np.ndarray, np.ndarray]) -> np.ndarray:

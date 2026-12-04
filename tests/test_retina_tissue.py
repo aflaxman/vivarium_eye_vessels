@@ -290,6 +290,35 @@ A_NOISE = dict(
     places=((0.3, -0.2), (-4.24, 4.24), (0.0, 0.0)),
     values=(-0.7198429428683333, 0.5246910099404718, -0.4344137727818744),
 )
+# A noise of the pattern of the capillary beds, as the generator of that pattern made it
+# for the eye of seed 6001: the first three waves of component 0 of the orientation that
+# is the tissue's own, and that component and the last of its six at five places within
+# 3 mm of the fovea.
+A_NOISE_OF_THE_PATTERN = dict(
+    stream="axis",
+    lengths=(0.4, 1.0),
+    vectors=(
+        (-8.470717997115967, -5.2721738589023),
+        (1.2968967036641317, 8.250264396991131),
+        (-1.222825089372446, 13.649475355867342),
+    ),
+    phases=(0.7916262811795037, 1.4739874192484572, 2.879329303709158),
+    places=((0.3, -0.2), (-1.4, 1.1), (0.0, 0.0), (2.1, 2.1), (-2.9, -0.4)),
+    values=(
+        1.7604894742197505,
+        0.5685444861752615,
+        -0.10147442175597153,
+        0.9332092175811935,
+        1.370548179948089,
+    ),
+    values_of_component_5=(
+        -0.38893334228839715,
+        -0.4407950933808903,
+        -0.35296565898513943,
+        -0.23584099302622272,
+        1.7017053499058319,
+    ),
+)
 # mm: what a number that passed through a cosine or a quantile may differ by between
 # numerical libraries, with room to spare
 LAST_DIGITS = 1e-9
@@ -364,6 +393,7 @@ def everything(key: np.uint64) -> list[np.ndarray]:
     the cells of places."""
     cells = np.arange(-40, 40)
     field = tissue.waves(key, 41, (0.06, 0.25))
+    part = tissue.waves(key, 41, (0.06, 0.25), component=2)
     places = np.column_stack([cells * 0.11, cells * -0.07])
     names = tissue.hash_u64(key, 5, cells)
     return [
@@ -376,6 +406,8 @@ def everything(key: np.uint64) -> list[np.ndarray]:
         *tissue.square_lattice(key, 33, 0.05, 0.4, (-0.6, 0.3, 0.1, 0.9), 0.2),
         *field,
         tissue.noise(places, field),
+        *part,
+        tissue.noise(places, part),
         tissue.hash_u64(names, 5, cells, np.int64(3)),
         tissue.hash01(names[:, None], 6, cells[None, :7]),
         tissue.hash_normal(names, 7),
@@ -637,7 +669,7 @@ def test_hashes_do_not_depend_on_how_numpy_reports_errors(key: np.uint64) -> Non
         ordinary = everything(key)
         with np.errstate(all="raise"):
             strict = everything(tissue.seed_key(SEED))
-    assert len(strict) == len(ordinary) == 21
+    assert len(strict) == len(ordinary) == 24
     for raised, warned in zip(strict, ordinary):
         assert raised.dtype == warned.dtype
         assert raised.tobytes() == warned.tobytes()
@@ -1344,6 +1376,159 @@ def test_a_noise_is_the_one_it_was(key: np.uint64) -> None:
     np.testing.assert_allclose(phases[:2], A_NOISE["phases"], rtol=0, atol=LAST_DIGITS)
     noise = tissue.noise(np.array(A_NOISE["places"]), (vectors, phases))
     np.testing.assert_allclose(noise, A_NOISE["values"], rtol=0, atol=LAST_DIGITS)
+
+
+def test_a_noise_of_the_pattern_is_the_one_it_was_measured_with() -> None:
+    """Its waves to 1e-12 of their size and its values to 1e-10: the numbers are those
+    of one machine, and the functions of numpy with which a wave vector is made can give
+    another last digit on another."""
+    pinned = A_NOISE_OF_THE_PATTERN
+    key = tissue.seed_key(EYE_OF_THE_PATTERN)
+    stream = THE_STREAMS[pinned["stream"]]
+    vectors, phases = tissue.waves(key, stream, pinned["lengths"], component=0)
+    assert vectors.shape == (24, 2) and phases.shape == (24,)
+    expected = np.array(pinned["vectors"])
+    size = np.hypot(expected[:, 0], expected[:, 1])
+    off = np.hypot(*(vectors[:3] - expected).T) / size
+    assert off.max() < 1e-12
+    np.testing.assert_allclose(phases[:3], pinned["phases"], rtol=0, atol=1e-12)
+    places = np.array(pinned["places"])
+    assert np.hypot(places[:, 0], places[:, 1]).max() < 3.0
+    np.testing.assert_allclose(
+        tissue.noise(places, (vectors, phases)), pinned["values"], rtol=0, atol=1e-10
+    )
+    last = tissue.waves(key, stream, pinned["lengths"], component=5)
+    np.testing.assert_allclose(
+        tissue.noise(places, last), pinned["values_of_component_5"], rtol=0, atol=1e-10
+    )
+
+
+def test_the_waves_of_a_noise_are_computed_in_the_way_of_the_tissue_that_reads_them(
+    key: np.uint64,
+) -> None:
+    """To the last bit, because a bed that is grown from a noise is another bed when a
+    wave vector differs in its last digit. With a component: the wavelength as the
+    exponential of a logarithm and the direction by numpy's functions, over all waves at
+    once, as the pattern of the beds was measured. Without one: one wave at a time with
+    the functions of the C library, as the layer model was pinned."""
+    wave = np.arange(24)
+    places = np.random.default_rng(8).uniform(-3.0, 3.0, (500, 2))
+    for lengths, components in (((0.4, 1.0), 6), ((0.025, 0.07), 1), ((0.06, 0.18), 2)):
+        shortest, longest = lengths
+        for c in range(components):
+            share = tissue.hash01(key, 41, c, wave, 0)
+            wavelength = np.exp(
+                np.log(shortest) + (np.log(longest) - np.log(shortest)) * share
+            )
+            angle = 2 * np.pi * tissue.hash01(key, 41, c, wave, 1)
+            phase = 2 * np.pi * tissue.hash01(key, 41, c, wave, 2)
+            vectors, phases = tissue.waves(key, 41, lengths, component=c)
+            along_x = 2 * np.pi / wavelength * np.cos(angle)
+            along_y = 2 * np.pi / wavelength * np.sin(angle)
+            assert vectors[:, 0].tobytes() == along_x.tobytes(), (lengths, c)
+            assert vectors[:, 1].tobytes() == along_y.tobytes(), (lengths, c)
+            assert phases.tobytes() == phase.tobytes(), (lengths, c)
+            # the noise is the sum of the cosines, wave after wave
+            total = np.zeros(len(places))
+            for per_x, per_y, shift in zip(along_x, along_y, phase):
+                total += np.cos(per_x * places[:, 0] + per_y * places[:, 1] + shift)
+            summed = np.sqrt(2.0 / 24) * total
+            assert tissue.noise(places, (vectors, phases)).tobytes() == summed.tobytes()
+
+        vectors, phases = tissue.waves(key, 41, lengths)
+        shares = tissue.hash01(key, 41, wave, 3).tolist()
+        angles = (2.0 * np.pi * tissue.hash01(key, 41, wave, 1)).tolist()
+        one_by_one = []
+        for share, angle in zip(shares, angles):
+            per_mm = 2.0 * math.pi / (shortest * (longest / shortest) ** share)
+            one_by_one.append((per_mm * math.cos(angle), per_mm * math.sin(angle)))
+        assert vectors.tobytes() == np.array(one_by_one).tobytes(), lengths
+        assert phases.tobytes() == (2.0 * np.pi * tissue.hash01(key, 41, wave, 2)).tobytes()
+
+
+def test_a_component_of_a_noise_is_a_noise_of_its_own(key: np.uint64) -> None:
+    shortest, longest = 0.06, 0.25
+    numbers = np.random.default_rng(6)
+    places = numbers.uniform(-10.0, 10.0, (100_000, 2))
+    without = tissue.waves(key, 41, (shortest, longest))
+    components = [tissue.waves(key, 41, (shortest, longest), component=c) for c in range(4)]
+    for vectors, phases in components:
+        assert vectors.shape == (24, 2) and phases.shape == (24,)
+        assert vectors.dtype == np.float64 and phases.dtype == np.float64
+        wavelength = 2.0 * np.pi / np.hypot(vectors[:, 0], vectors[:, 1])
+        assert shortest <= wavelength.min() and wavelength.max() < longest
+        assert 0.0 <= phases.min() and phases.max() < 2.0 * np.pi
+        noise = tissue.noise(places, (vectors, phases))
+        assert noise.mean() == pytest.approx(0.0, abs=0.03)
+        assert noise.var() == pytest.approx(1.0, abs=0.07)
+    # no two components are one noise, and none is the noise that has no component
+    noises = [tissue.noise(places, field) for field in (without, *components)]
+    for first in range(len(noises)):
+        for second in range(first):
+            assert abs(np.corrcoef(noises[first], noises[second])[0, 1]) < 0.04
+    assert without[0].tobytes() != components[0][0].tobytes()
+    assert without[1].tobytes() != components[0][1].tobytes()
+
+    # the three numbers of wave n of component c are the hashes of (c, n, 0), (c, n, 1)
+    # and (c, n, 2): wavelength, direction, phase
+    for component, (vectors, phases) in enumerate(components):
+        for wave in range(24):
+            share, turn, shift = (
+                hash_of_whole_numbers(int(key), 41, component, wave, draw_) / 2**64
+                for draw_ in (0, 1, 2)
+            )
+            length = math.exp(
+                math.log(shortest) + (math.log(longest) - math.log(shortest)) * share
+            )
+            per_mm = 2.0 * math.pi / length
+            direction = 2.0 * math.pi * turn
+            assert vectors[wave] == pytest.approx(
+                (per_mm * math.cos(direction), per_mm * math.sin(direction)),
+                rel=1e-9,
+                abs=1e-9,
+            )
+            assert phases[wave] == pytest.approx(2.0 * math.pi * shift, abs=1e-9)
+    # and without a component those of (n, 3), (n, 1) and (n, 2), as they were
+    vectors, phases = without
+    for wave in range(24):
+        share, turn, shift = (
+            hash_of_whole_numbers(int(key), 41, wave, draw_) / 2**64 for draw_ in (3, 1, 2)
+        )
+        per_mm = 2.0 * math.pi / (shortest * (longest / shortest) ** share)
+        direction = 2.0 * math.pi * turn
+        assert vectors[wave] == pytest.approx(
+            (per_mm * math.cos(direction), per_mm * math.sin(direction)), rel=1e-9, abs=1e-9
+        )
+        assert phases[wave] == pytest.approx(2.0 * math.pi * shift, abs=1e-9)
+
+    # a wave of a component is fixed by its number, as one without
+    many = tissue.waves(key, 41, (shortest, longest), count=300, component=3)
+    assert many[0][:24].tobytes() == components[3][0].tobytes()
+    assert many[1][:24].tobytes() == components[3][1].tobytes()
+    # the component is a whole number of any type of whole numbers
+    as_numpy = tissue.waves(key, 41, (shortest, longest), component=np.int64(3))
+    assert as_numpy[0].tobytes() == components[3][0].tobytes()
+    assert as_numpy[1].tobytes() == components[3][1].tobytes()
+
+
+def test_a_component_is_a_whole_number_from_zero_up_or_none(key: np.uint64) -> None:
+    """True or false is no component: taken for 1 or 0 it would be another noise than the
+    one without components that was meant."""
+    for component in (0.0, 1.5, "0", True, False, np.bool_(True), (0,), np.float64(2.0)):
+        with pytest.raises(TypeError, match="component of a noise is a whole number from 0"):
+            tissue.waves(key, 41, (0.06, 0.25), component=component)  # type: ignore[arg-type]
+    for component in (-1, np.int64(-3), 2**63):
+        with pytest.raises(ValueError, match="or None for a noise that is made without"):
+            tissue.waves(key, 41, (0.06, 0.25), component=component)
+    # a noise with a component is refused what one without is
+    with pytest.raises(ValueError, match="wavelengths of a noise"):
+        tissue.waves(key, 41, (0.0, 0.25), component=0)
+    with pytest.raises(ValueError, match="one wave or more, got 0 waves"):
+        tissue.waves(key, 41, (0.06, 0.25), count=0, component=0)
+    with pytest.raises(ValueError, match="one for every use; got 40"):
+        tissue.waves(key, 40, (0.06, 0.25), component=0)
+    with pytest.raises(TypeError, match="one unsigned 64-bit number"):
+        tissue.waves(np.array([key, key]), 41, (0.06, 0.25), component=0)  # type: ignore[arg-type]
 
 
 def test_a_noise_needs_two_wavelengths_above_zero(key: np.uint64) -> None:

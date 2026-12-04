@@ -20,7 +20,6 @@ Nothing is downloaded, and no test reads a file from outside the package.
 """
 
 import dataclasses
-import hashlib
 import json
 import math
 import os
@@ -33,7 +32,19 @@ from typing import Any
 
 import numpy as np
 import pytest
-from octa_helpers import ARTERY, CAPILLARY, CORE, FLAT, PATTERN, Tables, network, vessel
+from octa_helpers import (
+    ARTERY,
+    CAPILLARY,
+    CORE,
+    FLAT,
+    PATTERN,
+    Tables,
+    a_busy_shot,
+    digest,
+    digests,
+    network,
+    vessel,
+)
 from scipy import ndimage
 from scipy.special import ndtr, ndtri
 
@@ -178,11 +189,6 @@ def places(shape: tuple[int, int]) -> tuple[np.ndarray, np.ndarray]:
     v = 1.0 - (2.0 * np.arange(rows) + 1.0) / rows
     grid_u, grid_v = np.meshgrid(u, v)
     return grid_u, grid_v
-
-
-def digest(array: np.ndarray) -> str:
-    layout = f"{array.dtype} {array.shape}".encode()
-    return hashlib.sha256(layout + np.ascontiguousarray(array).tobytes()).hexdigest()
 
 
 # ----------------------------------------------------------------------------
@@ -1510,46 +1516,12 @@ def test_a_device_that_reads_a_difference_follows_the_reflectance_of_a_place() -
 # ----------------------------------------------------------------------------
 # what a seed fixes
 # ----------------------------------------------------------------------------
-def busy_shot(name: str) -> dict[str, str]:
-    """The digests of every array of one scan with static noise, tails by calibre,
-    floaters, a tilt and a vignette: its pictures, the reflectance and the masks."""
-    device = dataclasses.replace(small(name), tail_by_calibre_um=37.5)
-    tables = network(
-        [
-            vessel((0.0, 0.2), 0.0, 44.0, 40.0, kind=ARTERY),
-            vessel((0.1, 0.0), 80.0, 20.0, 45.0, kind=ARTERY),
-            vessel((0.0, -0.3), 5.0, 6.5, 55.0),
-            vessel((0.0, 0.1), -4.0, 6.5, 150.0),
-            vessel((-0.2, 0.0), 95.0, 6.5, 152.0),
-        ]
-    )
-    scan = Acquisition(
-        signal=-0.1,
-        tilt=0.2,
-        tilt_angle=0.7,
-        vignette=0.15,
-        floaters=3,
-        motion=0.0,
-        tails=0.9,
-    )
-    shot = acquire(build_scene(*tables, FLAT, device), 2**70 + 9, scan)
-    found = {}
-    for part in ("images", "linear", "clean", "raw"):
-        for slab, array in getattr(shot, part).items():
-            found[f"{part}.{slab}"] = digest(array)
-    for mask in ("replica", "replica_left", "removed_flow"):
-        for slab, array in shot.record[mask].items():
-            found[f"{mask}.{slab}"] = digest(array)
-    found["reflectance"] = digest(shot.record["reflectance_log10"])
-    for part, array in shot.record["reflectance_parts"].items():
-        found[f"reflectance.{part}"] = digest(array)
-    return found
-
-
 @pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
 def test_a_fresh_process_gives_the_same_scan_with_noise_tails_and_shadows(name: str) -> None:
     """The fields of the noise, the speckle of the tails and the floaters of a scan are
-    named by its seed and by nothing of the process that makes them."""
+    named by its seed and by nothing of the process that makes them: every array of a
+    scan with static noise, tails by calibre, floaters, a tilt and a vignette, its
+    pictures, its reflectance and its masks, is the same from a process of its own."""
     script = "\n".join(
         [
             "import json, sys",
@@ -1557,8 +1529,9 @@ def test_a_fresh_process_gives_the_same_scan_with_noise_tails_and_shadows(name: 
             "import numpy as np",
             "np.seterr(all='raise')",
             "np.random.seed(123)",
-            "import test_octa_compose",
-            f"print(json.dumps(test_octa_compose.busy_shot({name!r})))",
+            "import octa_helpers",
+            f"shot = octa_helpers.a_busy_shot({name!r})",
+            "print(json.dumps(octa_helpers.digests(shot, record=True)))",
         ]
     )
 
@@ -1570,9 +1543,9 @@ def test_a_fresh_process_gives_the_same_scan_with_noise_tails_and_shadows(name: 
         env=os.environ,
     ).stdout
 
-    here = busy_shot(name)
+    here = digests(a_busy_shot(name), record=True)
     assert len(here) >= 4 * 3 + 5 and json.loads(printed) == here
-    assert busy_shot(name) == here
+    assert digests(a_busy_shot(name), record=True) == here
     # the masks and the shadows are not empty
     nothing = digest(np.zeros((100, 100), dtype=bool))
     assert here["replica.deep"] != nothing and here["replica_left.deep"] != nothing

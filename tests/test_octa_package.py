@@ -588,6 +588,27 @@ def test_every_function_of_the_instrument_says_what_it_takes_and_what_it_gives()
     assert not without, "\n".join(without)
 
 
+def test_no_test_of_the_instrument_loads_a_test_file() -> None:
+    """What several tests share lies in a module that is no test file, and so does what
+    a test has a script make in a process of its own. A test file that is loaded by its
+    name is loaded a second time, beside the module that pytest collected, and what it
+    builds when it is loaded is built twice. So no source of the tests names a test
+    file as a module, neither in an import of its own nor in the text of a script."""
+    tests = [source for source in instrument_sources() if source.parent.name == "tests"]
+    names = {source.stem for source in tests if source.stem.startswith("test_")}
+    assert len(names) >= 12 and len(tests) == len(names) + 1
+    loaded = re.compile(r"\b(?:import|from)\s+(test_\w+)")
+    found = {
+        source.name: sorted(names & set(loaded.findall(source.read_text(encoding="utf-8"))))
+        for source in tests
+    }
+    assert not any(found.values()), {name: files for name, files in found.items() if files}
+    # the reading finds a test file that is named in an import and in a script
+    one, other = sorted(names)[:2]
+    planted = f"import {one}\nscript = ['from {other} import network']"
+    assert names & set(loaded.findall(planted)) == {one, other}
+
+
 # ----------------------------------------------------------------------------
 # the roles of the exchange format
 # ----------------------------------------------------------------------------

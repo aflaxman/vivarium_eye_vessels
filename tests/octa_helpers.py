@@ -10,9 +10,11 @@ their pieces are read from the tables of the exchange format as they stand when 
 network is made, and two tables of roles are held here for the tests that put one of
 them in the place of the format's own. This is no test file: the test files import it
 by its name, and so do the scripts that a test runs in a process of its own, which is
-why nothing here needs a test to be running but ``cached``, which skips one.
+why nothing here needs a test to be running but ``cached``, which skips one. The scans
+that such a script makes are made here for that reason: a script imports no test file.
 """
 
+import dataclasses
 import hashlib
 import json
 import math
@@ -475,19 +477,61 @@ def arrays_of(made: Scene) -> dict[str, np.ndarray]:
     return arrays
 
 
-def digests(shot: Shot) -> dict[str, str]:
-    """A digest of every array of a shot, by its place in the shot."""
+def digest(array: np.ndarray) -> str:
+    """A digest of one array: of its type, its shape and its values."""
+    layout = f"{array.dtype} {array.shape}".encode()
+    return hashlib.sha256(layout + np.ascontiguousarray(array).tobytes()).hexdigest()
+
+
+def digests(shot: Shot, record: bool = False) -> dict[str, str]:
+    """A digest of every array of a shot, by its place in the shot. With ``record``
+    also of the maps of its record that the composition of a picture makes: the
+    reflectance of the scan with its parts, and for every slab the three masks of where
+    a tail acted."""
     found = {}
     for part in ("images", "linear", "clean", "raw"):
         for slab, array in getattr(shot, part).items():
-            layout = f"{array.dtype} {array.shape}".encode()
-            found[f"{part}.{slab}"] = hashlib.sha256(layout + array.tobytes()).hexdigest()
+            found[f"{part}.{slab}"] = digest(array)
+    if record:
+        for mask in ("replica", "replica_left", "removed_flow"):
+            for slab, array in shot.record[mask].items():
+                found[f"{mask}.{slab}"] = digest(array)
+        found["reflectance"] = digest(shot.record["reflectance_log10"])
+        for part, array in shot.record["reflectance_parts"].items():
+            found[f"reflectance.{part}"] = digest(array)
     return found
 
 
 def a_shot_of_the_little_eye(name: str = "plex_3mm") -> Shot:
     """One scan of the little eye, with speckle, row offsets and a local background."""
     return acquire(build_scene(*little_eye(), FLAT, preset(name, **PATTERN)), 2026, CORE)
+
+
+def a_busy_shot(name: str = "angiovue_3mm") -> Shot:
+    """One scan of five level vessels, three in the superficial and two in the deep
+    slab, with everything that a scan lays beside its flow: static noise, tails whose
+    weight follows the calibre, floaters, a tilt and a vignette, and a signal below
+    that of the median scan. Its seed is longer than 64 bits."""
+    device = dataclasses.replace(preset(name, **PATTERN), tail_by_calibre_um=37.5)
+    tables = network(
+        [
+            vessel((0.0, 0.2), 0.0, 44.0, 40.0, kind=ARTERY),
+            vessel((0.1, 0.0), 80.0, 20.0, 45.0, kind=ARTERY),
+            vessel((0.0, -0.3), 5.0, 6.5, 55.0),
+            vessel((0.0, 0.1), -4.0, 6.5, 150.0),
+            vessel((-0.2, 0.0), 95.0, 6.5, 152.0),
+        ]
+    )
+    scan = Acquisition(
+        signal=-0.1,
+        tilt=0.2,
+        tilt_angle=0.7,
+        vignette=0.15,
+        floaters=3,
+        motion=0.0,
+        tails=0.9,
+    )
+    return acquire(build_scene(*tables, FLAT, device), 2**70 + 9, scan)
 
 
 # ----------------------------------------------------------------------------

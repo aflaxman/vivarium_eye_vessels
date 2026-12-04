@@ -1053,39 +1053,32 @@ def test_the_roles_of_a_bed_are_roles_of_the_files_of_a_network() -> None:
 
 def test_the_module_reads_what_stands_above_it_and_makes_no_generator() -> None:
     """Of the package the module imports the randomness of the tissue, the layer
-    model, the parameters and the plan, and the drawn vessels of a field for the type
-    of its request only; it makes no random generator and leans on no library that
-    the package does not require. Its public names are the request, the bed and the
-    rule."""
+    model, the parameters, the plan and the drawn vessels of a field, the last for the
+    type of its request alone; it makes no random generator and leans on no library
+    that the package does not require. Its public names are the request, the bed and
+    the rule."""
     tree = ast.parse(Path(nerve_fibre.__file__).read_text(encoding="utf-8"))
-    imported: dict[str, bool] = {}
-    for_types = [
-        node
-        for node in tree.body
-        if isinstance(node, ast.If)
-        and isinstance(node.test, ast.Name)
-        and node.test.id == "TYPE_CHECKING"
-    ]
-    only_typed = {id(inner) for node in for_types for inner in ast.walk(node)}
+    imported: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            imported.update({alias.name: id(node) in only_typed for alias in node.names})
+            imported.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom):
             assert node.level == 0, "a relative import is an import of the package"
             assert node.module is not None
-            names = {f"{node.module}.{alias.name}" for alias in node.names}
-            imported.update({name: id(node) in only_typed for name in names})
+            imported.update(f"{node.module}.{alias.name}" for alias in node.names)
     retina = "vivarium_eye_vessels.retina"
-    assert {
-        name: typed for name, typed in imported.items() if name.startswith("vivarium")
-    } == {
-        f"{retina}.bed_params": False,
-        f"{retina}.tissue": False,
-        f"{retina}.layers.Layers": False,
-        f"{retina}.tissue.Box": False,
-        f"{retina}.wiring.EyePlan": False,
-        f"{retina}.fields.Drawn": True,
+    assert {name for name in imported if name.startswith("vivarium")} == {
+        f"{retina}.bed_params",
+        f"{retina}.tissue",
+        f"{retina}.fields.Drawn",
+        f"{retina}.layers.Layers",
+        f"{retina}.tissue.Box",
+        f"{retina}.wiring.EyePlan",
     }
+    # the drawn vessels are named where the request is typed and nowhere else: the rule
+    # reads them by the names of their entries
+    named = [node for node in ast.walk(tree) if isinstance(node, ast.Name)]
+    assert sum(node.id == "Drawn" for node in named) == 1
     for module in imported:
         assert "random" not in module and "networkx" not in module, module
     names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}

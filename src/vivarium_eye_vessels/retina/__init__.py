@@ -29,8 +29,9 @@ Vivarium dependency:
   from it in several fields of view (the command ``vessel_dataset``).
 
 Further modules are the base for the capillary beds of an eye and for the depth of its
-vessels. No capillary bed of an eye is built yet: nothing in the package draws one, and
-nothing writes a network.
+vessels. One bed can be grown from what a box of an eye tells it, and the bed of the
+nerve fibre layer laid on it. The beds of a field are not put together yet: nothing in
+the package builds a field, draws a capillary bed or writes a network.
 
 - :mod:`~vivarium_eye_vessels.retina.tissue` is randomness that is fixed in the tissue of
   an eye: hashes of the eye, of a use and of whole numbers that name something in the
@@ -57,15 +58,32 @@ nothing writes a network.
 - :mod:`~vivarium_eye_vessels.retina.bed_params` holds the parameters of the capillary
   beds, ``PARAMS``, which every module of the beds reads; ``parameters(params)`` merges
   overrides.
-- :mod:`~vivarium_eye_vessels.retina.beds` is the growth of one capillary bed in a plane
-  (``seeds``, ``lattice_places``, ``grow``) and the graph that growth leaves
-  (``resolve_crossings``, ``split_junctions``, ``chains``, ``faces``, ``regress``). It
-  knows nothing of the retina: what a bed is to be like where, it is told by functions
-  of the place, and ``rules(params, bed)`` gives it the rules of a tip in one bed.
+- :mod:`~vivarium_eye_vessels.retina.beds` is the growth of one capillary bed in a
+  plane. ``grow_bed`` makes a bed of what it is told of the tissue and of the places at
+  which the bed meets what was laid before it (``Places``): it chooses the seeds and
+  their tips, lets the bed grow, takes out what a bed loses and gives every piece its
+  lumen, kind, role and name and the direction in which blood is meant to run
+  (``Bed``). Its steps are functions of their own: ``seeds``, ``lattice_places`` and
+  ``grow``, and on the graph that growth leaves ``resolve_crossings``,
+  ``split_junctions``, ``chains``, ``faces`` and ``regress``. The module knows nothing
+  of the retina: what a bed is to be like where, it is told by functions of the place,
+  and ``rules(params, bed)`` gives it the rules of a tip in one bed.
 - :mod:`~vivarium_eye_vessels.retina.wiring` is the plan of an eye, made once of a growth
   state and its node table and before any field: ``eye_plan(state, nodes)`` has the
   drawn table (what a network draws of the node table, by a rule), the terminals with
   their twigs, and for every terminal a pathway with its kind, its flow and its name.
+- :mod:`~vivarium_eye_vessels.retina.fields` is what the beds read of an eye in one box,
+  made of the plan and of the layer model: ``drawn(plan, box, params)`` has the drawn
+  vessels of the box in short pieces, with their depth, their crossings and their
+  sleeves, and ``BedFields(plan, drawn, box, params)`` the length that is asked of the
+  superficial, the intermediate and the deep bed, the axis, the depth, what a bed may
+  not enter and the lines about the fovea, as functions of the place: what ``grow_bed``
+  takes.
+- :mod:`~vivarium_eye_vessels.retina.nerve_fibre` is the capillary bed of the nerve fibre
+  layer behind the interface through which it is exchanged: a generator is given what
+  stands in a field (``NerveFibreRequest``) and returns the nodes, pieces and joins
+  that it adds (``NerveFibreBed``). ``radial_capillaries`` is the one generator of the
+  package.
 
 A seed is a whole number from 0 up, and a parameter name that ``PARAMS``,
 ``GEOMETRY_PARAMS``, ``LAYER_PARAMS`` or ``bed_params.PARAMS`` does not have is an

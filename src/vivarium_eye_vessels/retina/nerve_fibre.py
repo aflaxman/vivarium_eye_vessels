@@ -62,7 +62,7 @@ import json
 import math
 from dataclasses import dataclass, field
 from numbers import Real
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -70,12 +70,10 @@ from scipy.spatial import cKDTree
 from scipy.special import ndtri
 
 from vivarium_eye_vessels.retina import bed_params, tissue
+from vivarium_eye_vessels.retina.fields import Drawn
 from vivarium_eye_vessels.retina.layers import Layers
 from vivarium_eye_vessels.retina.tissue import Box
 from vivarium_eye_vessels.retina.wiring import EyePlan
-
-if TYPE_CHECKING:
-    from vivarium_eye_vessels.retina.fields import Drawn
 
 # The roles that a bed of the nerve fibre layer gives, by their numbers in the files of
 # a network: an arteriole and a venule of a bed, a radial capillary of the nerve fibre

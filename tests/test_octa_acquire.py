@@ -1785,9 +1785,10 @@ def test_the_numbers_of_a_shot_that_are_held_tell_one_shot_from_another(eye: Tab
         acquire(build_scene(*eye, FLAT, small(look_law="weibull")), 1, CORE),
     )
 
-    assert len(
-        {digest for of in SHOTS_BEFORE_THE_FORMS.values() for digest, _, _ in of.values()}
-    )
+    # of the twenty pictures that are held eighteen differ: the picture of the whole retina
+    # of a PLEX Elite is that of both complexes, since this eye has no vessel below them
+    held = [digest for of in SHOTS_BEFORE_THE_FORMS.values() for digest, _, _ in of.values()]
+    assert (len(held), len(set(held))) == (20, 18)
     for other in others:
         array = other.linear["superficial"]
         found = np.array([array.mean(), array.std(), *array[rows, columns]], dtype=float)

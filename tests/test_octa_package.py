@@ -32,9 +32,14 @@ Two more seams are those of the forms of a preset and of the roles of a network.
 preset names the law of a look and the rule of the looks by a word, which the raster
 and the acquisition take, each from a list of its own; and the unit of a picture with a
 speckle that is correlated in depth is computed by the presets with the steps of the
-acquisition, on a stream of the randomiser. The scene and the measures each write a
+acquisition, on a stream of the randomiser, for a lumen whose cells hold the looks that
+the raster gives the cells of such a lumen. The scene and the measures each write a
 role into a network that they make, and find it by one lookup, which stands in both
 because the measures load nothing of the instrument.
+
+What a module gives to others is a list of names (``PUBLIC``). A name that a module
+marks as its own with an underscore is taken by no other module of the instrument, but
+for the few of a second list (``TAKEN_FROM_ANOTHER_MODULE``).
 """
 
 import ast
@@ -222,6 +227,15 @@ PUBLIC = {
         "settings_without_a_step",
     ),
 }
+# A name with an underscore before it is its module's own. These are the few that another
+# module of the instrument takes all the same, by the module that takes them and the
+# module that has them. The speckle of a scan and the unit of its picture are computed
+# with one quantile function for a look that is the mean of Weibull variates, and both
+# refuse a speckle that is correlated over more depth than one number says: the
+# interface has a name for neither.
+TAKEN_FROM_ANOTHER_MODULE = {
+    ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
+}
 
 
 @pytest.fixture(autouse=True)
@@ -314,9 +328,9 @@ def test_the_package_says_what_each_of_its_modules_holds() -> None:
         assert f":mod:`~vivarium_eye_vessels.vnv.{module}`" in (vnv.__doc__ or ""), module
 
 
-def defined_without_an_underscore(source: Path) -> list[str]:
-    """The names that a module defines at its top and does not mark as its own: its
-    functions, classes and constants, without what it imports."""
+def defined_at_the_top(source: Path) -> list[str]:
+    """The names that a module defines at its top, in the order in which it defines
+    them: its functions, classes and constants, without what it imports."""
     names = []
     for node in ast.parse(source.read_text(encoding="utf-8")).body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -327,7 +341,12 @@ def defined_without_an_underscore(source: Path) -> list[str]:
             for target in node.targets:
                 parts = target.elts if isinstance(target, ast.Tuple) else [target]
                 names += [part.id for part in parts if isinstance(part, ast.Name)]
-    return [name for name in names if not name.startswith("_")]
+    return names
+
+
+def defined_without_an_underscore(source: Path) -> list[str]:
+    """The names that a module defines at its top and does not mark as its own."""
+    return [name for name in defined_at_the_top(source) if not name.startswith("_")]
 
 
 def test_the_names_that_a_module_gives_to_others_are_those_of_a_list() -> None:
@@ -352,6 +371,116 @@ def test_the_names_that_a_module_gives_to_others_are_those_of_a_list() -> None:
     assert chain.Acquisition is Acquisition and chain.QUIET is QUIET
     assert not hasattr(chain, "STREAMS") and "draw" not in vars(chain)
     assert "Acquisition" not in PUBLIC["acquire"] and "STREAMS" in PUBLIC["randomise"]
+
+
+def own_names_taken(source: Path) -> dict[str, tuple[str, ...]]:
+    """The names with an underscore before them that a source takes from modules of the
+    package, by the module that defines them: those that it imports by name, and those
+    that it reads off a module that it has imported under a name. An import may give
+    the package in full or begin with dots, at the place of the source."""
+    package = vnv.__name__.split(".")[0]
+    root = Path(vnv.__file__).parents[2]
+    tree = ast.parse(source.read_text(encoding="utf-8"))
+    modules: dict[str, str] = {}
+    taken: dict[str, set[str]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] == package and alias.asname:
+                    modules[alias.asname] = alias.name.split(".")[-1]
+        elif isinstance(node, ast.ImportFrom):
+            parts = node.module.split(".") if node.module else []
+            if node.level:
+                home = source.parents[node.level - 1]
+            elif parts and parts[0] == package:
+                home = root
+            else:
+                continue
+            imported_from = home.joinpath(*parts)
+            for alias in node.names:
+                if imported_from.is_dir():
+                    modules[alias.asname or alias.name] = alias.name
+                elif alias.name.startswith("_"):
+                    taken.setdefault(imported_from.name, set()).add(alias.name)
+    for node in ast.walk(tree):
+        read_off_a_module = (
+            isinstance(node, ast.Attribute)
+            and isinstance(node.value, ast.Name)
+            and node.value.id in modules
+        )
+        if read_off_a_module and re.fullmatch(r"_(?!_)\w*", node.attr):
+            taken.setdefault(modules[node.value.id], set()).add(node.attr)
+    return {module: tuple(sorted(names)) for module, names in taken.items()}
+
+
+def test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_list(
+    tmp_path: Path,
+) -> None:
+    """A name with an underscore before it is its module's own: no other module of the
+    instrument builds on it. A list gives the few that one other module takes all the
+    same, where two modules have to compute with one and the same thing and the
+    interface has no name for it: the speckle of a scan and the unit of its picture
+    have one quantile function for a look, and one depth beyond which a speckle is not
+    correlated. A name more is a decision, as a public name is, and it is made here."""
+    sources = {
+        source.stem: source
+        for source in (
+            *sorted(Path(octa.__file__).parent.glob("*.py")),
+            *sorted(Path(vnv.__file__).parent.glob("octa_*.py")),
+        )
+    }
+    assert set(OF_A_PICTURE) < set(sources) and "octa_measures" in sources
+
+    found = {
+        (taker, owner): names
+        for taker, source in sources.items()
+        for owner, names in own_names_taken(source).items()
+    }
+
+    assert found == TAKEN_FROM_ANOTHER_MODULE, (
+        "A module of the instrument takes names of another module that begin with an "
+        f"underscore: {found}; the list of this test has {TAKEN_FROM_ANOTHER_MODULE}. "
+        "Such a name is its module's own. One that another module has to take is added "
+        "to the list, with the reason, or loses its underscore and joins the public names."
+    )
+    for (taker, owner), names in TAKEN_FROM_ANOTHER_MODULE.items():
+        assert taker != owner and {taker, owner} <= set(sources)
+        # each is a name that its module defines, and marks as its own
+        assert set(names) <= set(defined_at_the_top(sources[owner])), (owner, names)
+        assert all(name.startswith("_") for name in names) and names == tuple(sorted(names))
+    # the reading finds a name however it is taken, and leaves alone what is public, what
+    # is read off a value and the names that Python itself gives a module
+    planted = tmp_path / "planted.py"
+    planted.write_text(
+        "\n".join(
+            [
+                "import vivarium_eye_vessels.octa.presets as devices",
+                "from vivarium_eye_vessels.octa import raster",
+                "from vivarium_eye_vessels.octa import scene as of_scene",
+                "from vivarium_eye_vessels.octa.acquire import _FILTER_SIGMAS, beam_um",
+                "from vivarium_eye_vessels.octa.scene import Cell",
+                "from . import surfaces",
+                "from .randomise import _COUNTS, draw",
+                "from numpy import _core",
+                "def read(cell: Cell) -> None:",
+                "    from vivarium_eye_vessels.vnv import octa_measures",
+                "    raster._looks, raster.DZ_UM, raster.__name__, cell._fields, Cell._fields",
+                "    of_scene._roles_written, devices._weibull_law, devices.PRESETS",
+                "    octa_measures._roles_written, beam_um, _FILTER_SIGMAS, _core._x",
+                "    surfaces._as_places, surfaces.SURFACES, draw, _COUNTS",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    assert own_names_taken(planted) == {
+        "acquire": ("_FILTER_SIGMAS",),
+        "octa_measures": ("_roles_written",),
+        "presets": ("_weibull_law",),
+        "randomise": ("_COUNTS",),
+        "raster": ("_looks",),
+        "scene": ("_roles_written",),
+        "surfaces": ("_as_places",),
+    }
 
 
 def test_every_function_of_the_instrument_says_what_it_takes_and_what_it_gives() -> None:
@@ -1303,6 +1432,56 @@ def test_the_unit_of_a_speckle_that_is_correlated_in_depth_has_a_stream_of_its_o
     # and a scan draws nothing from that stream: the speckle of its cells is another
     of_scan = speckle_normals(0, "speckle", 0, 3, (1, 50), 0.0)
     assert not np.array_equal(of_scan, speckle_normals(0, "plateau", 0, 3, (1, 50), 0.0))
+
+
+@pytest.mark.parametrize(
+    "rule, in_a_cell, in_all",
+    [("plus_one", 1.0 + 5.0 / 60.0, 13.0), ("at_least_one", 1.0, 12.0)],
+)
+def test_a_full_cell_of_the_reference_lumen_has_the_looks_that_the_raster_gives_it(
+    rule: str, in_a_cell: float, in_all: float
+) -> None:
+    """With a speckle that is correlated in depth the unit of a picture is the plateau
+    of a reference lumen of 60 um. The presets fill the cells of that lumen with looks
+    without asking the raster: 1 + 5 / 60 to a full cell by the rule "plus_one" and 1
+    by the rule "at_least_one". The raster is what counts the looks of a scene. Under
+    the axis of a level vessel of 60 um it gives every cell that the lumen fills those
+    looks, to the hundredth of a look in which it counts. Were the two to count apart,
+    a wide vessel would no longer read the unit of its picture, and by less than a
+    test of a picture sees: the units of the two rules lie within a hundredth of each
+    other."""
+    lumen_um, fine_um = 60.0, 2.5
+    assert rule in LOOKS_RULES
+    # one piece along a row of pixels whose centres lie on its axis, 102.5 um deep: its
+    # lumen reaches from 72.5 to 132.5 um, through the cells 14 to 26, and fills 15 to 25
+    vessel = {
+        "start": np.array([[2.0, 20.5]]),
+        "end": np.array([[38.0, 20.5]]),
+        "depth_um": np.array([[102.5, 102.5]]),
+        "radius_um": np.array([lumen_um / 2]),
+        "shape": (41, 40),
+        "fine_um": fine_um,
+    }
+
+    drawn = raster.occupancy(**vessel, k_top=12, cells=17, looks_rule=rule)
+
+    cover, looks = drawn.cover[:, 20, 20], drawn.looks[:, 20, 20] / raster.LOOKS_ONE
+    assert np.flatnonzero(cover).tolist() == list(range(2, 15))
+    assert (cover[2:15] == raster.COVER_FULL).all()
+    full = looks[3:14]
+    assert len(set(full.tolist())) == 1 and abs(full[0] - in_a_cell) <= 0.005
+    # the two cells at its ends hold half as much lumen, and half the looks
+    assert looks[[2, 14]] == pytest.approx(in_a_cell / 2, abs=0.005)
+    assert looks.sum() == pytest.approx(in_all, abs=0.005 * 13)
+    # under either rule the eight looks that an A-scan sees are used up in the eighth
+    # cell of such a column; the unit of a preset is that of its rule, a little apart
+    # from that of the other
+    device = dataclasses.replace(
+        small_pattern("angiovue_3mm"), speckle_depth_um=11.0, looks_rule=rule
+    )
+    assert device.looks_max == 8.0 and math.ceil(device.looks_max / in_a_cell) == 8
+    other = dataclasses.replace(device, looks_rule=LOOKS_RULES[1 - LOOKS_RULES.index(rule)])
+    assert 0.002 < abs(plateau_gain(device) - plateau_gain(other)) < 0.01
 
 
 def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None:

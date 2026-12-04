@@ -84,6 +84,7 @@ IMPORTS = {
     "capillaries": {
         "tissue",
         "layers",
+        "hemo",
         "interchange",
         "bed_params",
         "beds",

@@ -40,7 +40,8 @@ place of an eye holds the same vessels in every field that holds it. In this ord
 9. every vessel that is not drawn is cut into pieces of at most ``piece`` along its
    course, and every node is displaced by the waviness of the tissue;
 10. what still ends blind goes, and the pieces whose middle lies in field and margin
-    are the network.
+    are the network;
+11. where it is asked for, the blood of the network is solved.
 
 A bed reads of the bed that was built before it where its own tips may leave their
 plane, where the tips of the bed above arrived, and whether a vessel of a bed above is
@@ -55,14 +56,47 @@ cells of its two ends. The ``strand`` of a piece is the least name on its vessel
 two junctions of the finished network, shifted right by one bit; the ``pathway`` of a
 piece is the name of the pathway that it was made for.
 
+**Blood.** Without ``flow=True`` the columns ``flow``, ``speed`` and ``pressure`` of a
+network are NaN. With it they are solved, when the network stands, and no vessel, lumen
+or label follows from them. The law is Poiseuille's in every piece, with the viscosity
+of blood in a living vessel (:mod:`~vivarium_eye_vessels.retina.hemo`) and the
+haematocrits of the parameter ``haematocrit``, one for the vessels of the node table
+and one for every other vessel.
+
+- *The trees.* A kept segment carries the flow of its row of the node table, scaled so
+  that the arterial roots of the eye carry its blood flow (the trait ``blood_flow`` of
+  the layer model). The pressure of the arterial tree falls from ``artery_pressure`` at
+  its root, and that of the venous tree rises from ``vein_pressure`` at its root, row
+  by row by flow over conductance, with the length of a segment in the plane; along a
+  segment it goes by the share of the length. The nodes of the kept segments have
+  that pressure.
+- *The beds.* Every piece that is no kept segment, the stems among them, is solved
+  with the others. A node of a kept segment on which such a piece stands is a *root*:
+  venous if it is a node of a kept vein, arterial if it is a node of a kept artery
+  and of no kept vein. A venous root holds the pressure of its tree. An arterial root
+  is given the blood that the tissue nearest to it asks for: the demands of the
+  tissue sites of the eye, spread with a kernel of the reach ``demand_kernel`` and
+  scaled as the flows of the trees are, summed over the cells of a grid of 20 um over
+  what is saved that lie nearer to this root than to any other arterial root. A vessel
+  that leaves what is saved ends there, and a part that reaches no venous root is not
+  solved.
+
+The flow that this gives is conserved at every node and it is uneven. No rule of the
+beds was made for an even flow, an inflow is given at every arterial root whatever
+its vessels can carry, and the pressure that the solve then needs at a root can lie far
+above that of its tree: the description of the network lists both for every root
+(``flow``). Near the border of what is saved a flow depends on where the field was
+cut; flows are to be read in the field proper.
+
 **What is refused**, with ``ValueError``: a field that does not lie on the finely meshed
 part of the retina (:func:`check_field`); a field whose saved square comes so near the
 fovea that it holds innermost vessels of a bed while its built box does not hold the
 fovea, which a halo that is too small does; a plan of another eye, of another node
 table or made with other parameters, and a layer model that is not the plan's;
 parameters that ``bed_params.parameters`` refuses, a margin or a halo below 0 and a
-longest piece that is no length. ``flow=True`` raises ``NotImplementedError``: flow
-is not solved here yet, and ``flow``, ``speed`` and ``pressure`` are NaN.
+longest piece that is no length; and, where the flow is asked for, a ``flow`` that is
+neither True nor False, a growth state without the tissue of an eye, a kernel without
+a reach and a haematocrit that is no share of the blood.
 
 Nothing here makes a random generator or advances one: every choice is a hash of whole
 numbers that name something in the tissue. The growth state and the node table are
@@ -84,6 +118,8 @@ from typing import Any, TypeVar
 
 import numpy as np
 import pandas as pd
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 from vivarium_eye_vessels.retina import (
@@ -92,9 +128,11 @@ from vivarium_eye_vessels.retina import (
     bed_params,
     beds,
     fields,
+    hemo,
     interchange,
     nerve_fibre,
     places,
+    plexus,
     tissue,
     whatever_numpy_reports,
     wiring,
@@ -115,6 +153,7 @@ _BETWEEN_BEDS = interchange.CONNECTING
 _GROWN_BEDS = (_SUPERFICIAL, _INTERMEDIATE, _DEEP)
 _BED_NAMES = {_SUPERFICIAL: "superficial", _INTERMEDIATE: "intermediate", _DEEP: "deep"}
 _CAPILLARY = interchange.CAPILLARY
+_KEPT = interchange.ROLES.index("kept segment of the node table")
 _STEM = interchange.ROLES.index("stem")
 _ARTERIOLE_BETWEEN_BEDS = interchange.ROLES.index("arteriole between beds")
 _VENULE_BETWEEN_BEDS = interchange.ROLES.index("venule between beds")
@@ -152,6 +191,41 @@ _NM = interchange.NM_PER_MM
 _EDGE_DIRECTIONS = 7200
 # The chain of the terminal ring has at least this many nodes.
 _FEWEST_RING_NODES = 24
+# The solve of the blood. The demand of the tissue is handed to the arterial roots on a
+# grid of cells of this side (mm); a segment of a tree counts as at least so long, and a
+# piece of the solve as at least so long (mm).
+_DEMAND_CELL = 0.02
+_SHORTEST_OF_A_TREE = 1e-5
+_SHORTEST_OF_THE_SOLVE = 1e-6
+# A segment of a tree whose length squared (mm^2) is below this has no shares of its
+# length: a node on it has the pressure at its upper end.
+_NO_LENGTH = 1e-18
+# A node carries blood when the flows of its pieces add up to more than this (mm^3/s),
+# and a venous root gives blood when it gives more than this share of the most that any
+# venous root takes or gives.
+_CARRIES_BLOOD = 1e-12
+_GIVES_BLOOD = 1e-9
+# The blood flow of an eye is a trait in uL, which are mm^3, per minute.
+_SECONDS_PER_MINUTE = 60.0
+# What the description of a network says of a flow that was solved, and of one that was
+# not.
+_FLOW_NOTE = (
+    "Poiseuille's law in every piece, with the in vivo viscosity of Pries and Secomb. "
+    "A kept segment carries the flow of its row of the node table, scaled to the blood "
+    "flow of the eye, and its nodes the pressure of their tree, which goes from the "
+    "pressure at the root by flow over conductance. The pieces that are no kept "
+    "segments are solved together: a node of a kept vein on which such a piece stands "
+    "holds the pressure of its tree, and a node of a kept artery is given the demand of "
+    "the tissue that lies nearer to it than to any other such node (roots: "
+    "inflow_mm3_s). A vessel that leaves what is saved ends there, so a flow near the "
+    "border depends on the cut and flows are to be read in the field proper. The flow "
+    "is conserved and uneven: no rule of the beds was made for an even flow, and the "
+    "pressure that the given inflow needs at an arterial root (roots: solved_mmhg) can "
+    "lie far above that of its tree (tree_mmhg). speed is the mean over the lumen; red "
+    "cells run in a column inside a layer without cells, at abs(flow) / (pi (radius - "
+    "cell_free_layer_um / 1000)^2) with the radius in mm."
+)
+_NO_FLOW_NOTE = "The flow of this network was not solved: flow, speed and pressure are NaN."
 
 _Made = TypeVar("_Made")
 # The four parts of a network: nodes, segments, description and layer grid.
@@ -349,6 +423,18 @@ class _Courses:
     vessel: np.ndarray
 
 
+@dataclass(frozen=True)
+class _Flow:
+    """The blood of a network as its solve gives it: the flow of every piece (mm^3 per
+    second, positive from its node a to its node b), the pressure of every node (mmHg),
+    each NaN where it is not solved, and the record for the description of the
+    network."""
+
+    flow: np.ndarray
+    pressure: np.ndarray
+    record: dict[str, Any]
+
+
 @dataclass
 class _Build:
     """One field while it is built. The steps of a build take it and return it, each
@@ -368,6 +454,8 @@ class _Build:
     saved: Box
     key: np.uint64
     lumen: float
+    # whether the blood of the network is solved when the network stands
+    with_flow: bool = False
     graph: _Graph = field(default_factory=_Graph)
     plan: EyePlan | None = None
     drawn: Drawn | None = None
@@ -383,6 +471,8 @@ class _Build:
     ties: _Ties | None = None
     courses: _Courses | None = None
     result: _Network | None = None
+    # what the solve of the blood gave; None also for a field of which none is asked
+    flow: _Flow | None = None
 
 
 def _made(stage: _Made | None) -> _Made:
@@ -500,11 +590,10 @@ def _begin(
 ) -> _Build:
     """A field before its first step: what it is built of, held to what a field can
     be built of."""
-    if flow:
-        raise NotImplementedError(
-            "The flow of a network is not solved here yet: capillaries.network writes "
-            "NaN for flow, speed and pressure, and flow=True is refused until the solve "
-            "is in the package."
+    if not isinstance(flow, (bool, np.bool_)):
+        raise ValueError(
+            "Whether the flow of a network is solved is said with True or False "
+            f"(flow); got {flow!r}."
         )
     if plan is not None:
         if not isinstance(plan, EyePlan):
@@ -571,6 +660,9 @@ def _begin(
             "The bed of the nerve fibre layer is made by a function that is given a "
             f"NerveFibreRequest and returns a NerveFibreBed; got {generator!r}."
         )
+    if flow:
+        _blood(in_force)
+        _tissue(state)
     cx, cy, side = _centre_and_side(centre, side)
     to_fine_edge = check_field(state, (cx, cy), side, in_force)
     saved_half = side / 2 + in_force["margin"]
@@ -589,6 +681,7 @@ def _begin(
         saved=(cx - saved_half, cx + saved_half, cy - saved_half, cy + saved_half),
         key=tissue.seed_key(seed),
         lumen=_UM * layers.traits["lumen"],
+        with_flow=bool(flow),
     )
 
 
@@ -1673,11 +1766,7 @@ def _description(build: _Build, saves_the_ring: bool) -> dict[str, Any]:
             **_made(build.removed).record,
             "bare_terminals": _made(build.ties).record,
         },
-        "flow": {
-            "solved": False,
-            "note": "The flow of this network was not solved: flow, speed and pressure "
-            "are NaN.",
-        },
+        "flow": {"solved": False, "note": _NO_FLOW_NOTE},
         "parameters": {
             "layers": _plain(layers.describe()),
             "fields": _plain(p),
@@ -1804,6 +1893,357 @@ def _network(build: _Build) -> _Build:
     return build
 
 
+#############
+# The blood #
+#############
+
+
+def _blood(p: dict[str, Any]) -> None:
+    """Refuse parameters with which the blood of a network cannot be solved: a kernel
+    of the demand without a reach, and a haematocrit that is no share of the blood."""
+    if not p["demand_kernel"] > 0.0:
+        raise ValueError(
+            "Parameter 'demand_kernel' of the capillary beds is a length above 0 mm, "
+            f"like {PARAMS['demand_kernel']}; got {p['demand_kernel']}."
+        )
+    if not all(0.0 <= share < 1.0 for share in p["haematocrit"]):
+        raise ValueError(
+            "Parameter 'haematocrit' of the capillary beds holds the share of red cells "
+            "in the blood of the vessels of the node table and of every other vessel, "
+            f"each from 0 to below 1, like {PARAMS['haematocrit']}; got {p['haematocrit']}."
+        )
+
+
+def _tissue(state: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
+    """The tissue sites of the eye of a growth state, (n, 2) in mm, and what each asks
+    of its vessels, in mm^2 of tissue supplied; or an error for a state without them."""
+    try:
+        sites = np.asarray(state["pts"], dtype=float)
+        demand = np.asarray(plexus.site_demand(state), dtype=float)
+        fit = demand.ndim == 1 and sites.shape == (len(demand), 2)
+    except (KeyError, IndexError, TypeError, ValueError):
+        fit = False
+    if not fit:
+        raise ValueError(
+            "The flow of a network is solved with what the tissue of its eye asks for: "
+            "the tissue sites of the growth state (state['pts']) and the demand of each "
+            "(plexus.site_demand). This state does not hold them."
+        )
+    return sites, demand
+
+
+def _tree_pressures(
+    table: pd.DataFrame, blood_flow: float, p: dict[str, Any]
+) -> tuple[np.ndarray, float]:
+    """The pressure (mmHg) of the two trees of an eye at every row of its node table,
+    and the blood (mm^3 per second) that one unit of the flow of that table is.
+
+    The flows of the node table are scaled so that its arterial roots together carry
+    ``blood_flow`` (mm^3 per second). The pressure of an arterial tree falls from
+    ``artery_pressure`` at its root, and that of a venous tree rises from
+    ``vein_pressure`` at its root, by the flow of every row over the conductance of
+    its segment: Poiseuille's law with the radius of the row, the length of the
+    segment in the plane and the haematocrit of the vessels of the node table.
+    """
+    parent = table["parent"].to_numpy(dtype=np.int64)
+    x, y = table["x"].to_numpy(dtype=float), table["y"].to_numpy(dtype=float)
+    radius = table["radius"].to_numpy(dtype=float)
+    flow = table["flow"].to_numpy(dtype=float)
+    artery = table["vtype"].to_numpy() == ARTERY
+    hangs = parent >= 0
+    entering = float(flow[~hangs & artery].sum())
+    if not entering > 0.0:
+        raise ValueError(
+            "The node table has no arterial root that carries blood: the flows of the "
+            "trees are scaled so that the arterial roots carry the blood flow of the eye."
+        )
+    per_unit = blood_flow / entering
+    above = parent[hangs]
+    length = np.hypot(x[hangs] - x[above], y[hangs] - y[above])
+    conductance = hemo.conductance(
+        radius[hangs], np.maximum(length, _SHORTEST_OF_A_TREE), p["haematocrit"][0]
+    )
+    over_segment = np.zeros(len(parent))
+    over_segment[hangs] = flow[hangs] * per_unit / conductance / hemo.MMHG
+    from_root = hemo.path_sum(parent, over_segment)
+    pressure = np.where(
+        artery, p["artery_pressure"] - from_root, p["vein_pressure"] + from_root
+    )
+    return pressure, per_unit
+
+
+def _on_the_trees(
+    table: pd.DataFrame,
+    tree_pressure: np.ndarray,
+    nodes: pd.DataFrame,
+    segments: pd.DataFrame,
+) -> dict[int, np.ndarray]:
+    """For each vessel type the pressure (mmHg) of its tree at the nodes of a network:
+    one number per node, NaN where no kept segment of that type ends at the node.
+
+    ``tree_pressure`` is the pressure at every row of the node table. A node that
+    stands at a row of that type has the pressure of the row. Any other lies inside
+    the segment of the row that its kept pieces name (``tree_segment``), and the
+    pressure goes from the parent of that row to the row by the share of the length
+    of the segment at which the node lies.
+    """
+    x, y = nodes["x"].to_numpy(dtype=float), nodes["y"].to_numpy(dtype=float)
+    at_row = nodes["tree_node"].to_numpy(dtype=np.int64)
+    a, b = segments["a"].to_numpy(dtype=np.int64), segments["b"].to_numpy(dtype=np.int64)
+    kept = segments["role"].to_numpy() == _KEPT
+    kind = segments["kind"].to_numpy()
+    on_row = segments["tree_segment"].to_numpy(dtype=np.int64)
+    parent = table["parent"].to_numpy(dtype=np.int64)
+    row_x, row_y = table["x"].to_numpy(dtype=float), table["y"].to_numpy(dtype=float)
+    vtype = table["vtype"].to_numpy()
+    named, standing = on_row[kept], at_row[np.r_[a[kept], b[kept]]]
+    known = bool(len(named) == 0 or (named.min() >= 0 and named.max() < len(parent)))
+    if not (known and (parent[named] >= 0).all() and (standing < len(parent)).all()):
+        raise ValueError(
+            "A kept segment of the network lies on no segment of this node table, or a "
+            "node of it stands at no row of the table: a network is solved with the "
+            "node table of its eye."
+        )
+    of_tree: dict[int, np.ndarray] = {}
+    for vessel in (ARTERY, VEIN):
+        pieces = np.flatnonzero(kept & (kind == vessel))
+        segment = np.full(len(x), -1, dtype=np.int64)
+        segment[a[pieces]] = on_row[pieces]
+        segment[b[pieces]] = on_row[pieces]
+        there = np.flatnonzero(segment >= 0)
+        low = segment[there]
+        up = parent[low]
+        along_x, along_y = row_x[low] - row_x[up], row_y[low] - row_y[up]
+        share = np.clip(
+            ((x[there] - row_x[up]) * along_x + (y[there] - row_y[up]) * along_y)
+            / np.maximum(along_x * along_x + along_y * along_y, _NO_LENGTH),
+            0.0,
+            1.0,
+        )
+        pressure = np.full(len(x), np.nan)
+        pressure[there] = tree_pressure[up] + share * (tree_pressure[low] - tree_pressure[up])
+        at = at_row[there]
+        is_row = (at >= 0) & (vtype[np.maximum(at, 0)] == vessel)
+        pressure[there[is_row]] = tree_pressure[at[is_row]]
+        of_tree[vessel] = pressure
+    return of_tree
+
+
+def _demand(
+    sites: np.ndarray, asked: np.ndarray, saved: Box, reach: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """What the tissue of a square asks for per area, on a grid over the square: the
+    places of the grid, (n, 2) in mm, and at each the demand in the unit of ``asked``
+    per mm^2.
+
+    ``sites`` are the tissue sites of the eye, (n, 2), and ``asked`` what each asks
+    for. The demand of a site is spread about it with a quartic kernel of the reach
+    ``reach``, the weight (1 - (d / reach)^2)^2 at the distance d, normalised so that
+    its sum over the plane is the demand of the site. The grid is the centres of
+    cells of 20 um, counted from the corner of the square with the least x and y.
+    """
+    x0, x1, y0, y1 = saved
+    of_x = np.arange(x0 + _DEMAND_CELL / 2, x1, _DEMAND_CELL)
+    of_y = np.arange(y0 + _DEMAND_CELL / 2, y1, _DEMAND_CELL)
+    grid_x, grid_y = np.meshgrid(of_x, of_y)
+    grid = np.column_stack([grid_x.ravel(), grid_y.ravel()])
+    near = (
+        (sites[:, 0] > x0 - reach)
+        & (sites[:, 0] < x1 + reach)
+        & (sites[:, 1] > y0 - reach)
+        & (sites[:, 1] < y1 + reach)
+    )
+    if len(grid) == 0 or not near.any():
+        return grid, np.zeros(len(grid))
+    pairs = cKDTree(grid).sparse_distance_matrix(
+        cKDTree(sites[near]), reach, output_type="coo_matrix"
+    )
+    weight = 3.0 / (np.pi * reach**2) * (1.0 - (pairs.data / reach) ** 2) ** 2
+    return grid, np.bincount(pairs.row, weight * asked[near][pairs.col], len(grid))
+
+
+def _parts(first: np.ndarray, second: np.ndarray) -> int:
+    """Into how many parts the pieces between the nodes ``first`` and ``second`` fall,
+    a part being pieces that hang together."""
+    if len(first) == 0:
+        return 0
+    ends, number = np.unique(np.r_[first, second], return_inverse=True)
+    joined = coo_matrix(
+        (np.ones(len(first)), (number[: len(first)], number[len(first) :])),
+        shape=(len(ends), len(ends)),
+    )
+    return int(connected_components(joined, directed=False)[0])
+
+
+@whatever_numpy_reports
+def _solved(
+    sites: np.ndarray,
+    asked: np.ndarray,
+    table: pd.DataFrame,
+    blood_flow: float,
+    params: dict[str, Any],
+    nodes: pd.DataFrame,
+    segments: pd.DataFrame,
+    saved: Box,
+) -> _Flow:
+    """The blood of a network: the flow of every piece of its segments and the
+    pressure of every one of its nodes, with the record for its description.
+
+    ``nodes`` and ``segments`` are the two tables of the network and ``saved`` the
+    square that they hold, field and margin, as x0, x1, y0, y1. ``sites`` are the
+    tissue sites of the eye, (n, 2) in mm, and ``asked`` what each asks of its vessels
+    in mm^2 of tissue supplied; ``table`` is the node table of the eye, ``blood_flow``
+    its blood flow in mm^3 per second and ``params`` the parameters of the beds in
+    force.
+
+    A kept segment has the flow of its row of the node table, positive on an artery,
+    whose blood runs from the side of the parent, and negative on a vein; its nodes
+    have the pressure of their tree. The pieces that are no kept segments are solved
+    together, by one solve of a network in which an inflow is given at the arterial
+    roots and a pressure at the venous ones (the module says what these are). The
+    conductance of a piece is Poiseuille's, with its length in space and the
+    haematocrit of the beds. A part that reaches no venous root has no flow and no
+    pressure: NaN.
+    """
+    p = params
+    x, y = nodes["x"].to_numpy(dtype=float), nodes["y"].to_numpy(dtype=float)
+    depth = nodes["depth"].to_numpy(dtype=float)
+    a, b = segments["a"].to_numpy(dtype=np.int64), segments["b"].to_numpy(dtype=np.int64)
+    radius = segments["radius"].to_numpy(dtype=float)
+    kind = segments["kind"].to_numpy()
+    kept = segments["role"].to_numpy() == _KEPT
+    count = len(x)
+
+    def ends_of(pieces: np.ndarray) -> np.ndarray:
+        """Which nodes are an end of one of the pieces."""
+        at = np.zeros(count, dtype=bool)
+        at[a[pieces]] = True
+        at[b[pieces]] = True
+        return at
+
+    # the trees: the pressure at every row, and at the nodes of the kept segments
+    tree_pressure, per_unit = _tree_pressures(table, blood_flow, p)
+    of_tree = _on_the_trees(table, tree_pressure, nodes, segments)
+    on_artery, on_vein = (ends_of(kept & (kind == vessel)) for vessel in (ARTERY, VEIN))
+
+    # the roots: where a piece that is no kept segment stands on a kept one
+    of_solve = np.flatnonzero(~kept)
+    first, second = a[of_solve], b[of_solve]
+    touched = ends_of(of_solve)
+    arterial = np.flatnonzero(touched & on_artery & ~on_vein)
+    venous = np.flatnonzero(touched & on_vein)
+
+    # every arterial root is given what the tissue nearest to it asks for
+    grid, per_area = _demand(sites, asked * per_unit, saved, p["demand_kernel"])
+    inflow = np.zeros(len(arterial))
+    if len(arterial) and len(grid):
+        _, nearest = cKDTree(np.column_stack([x[arterial], y[arterial]])).query(grid)
+        inflow = np.bincount(nearest, per_area * _DEMAND_CELL * _DEMAND_CELL, len(arterial))
+    source = np.zeros(count)
+    source[arterial] = inflow
+    fixed = np.zeros(count, dtype=bool)
+    fixed[venous] = True
+    fixed_value = np.zeros(count)
+    fixed_value[venous] = of_tree[VEIN][venous]
+
+    # the solve
+    flat = np.hypot(x[first] - x[second], y[first] - y[second])
+    long = np.sqrt(flat**2 + (depth[first] - depth[second]) ** 2)
+    in_pascal = hemo.conductance(
+        radius[of_solve], np.maximum(long, _SHORTEST_OF_THE_SOLVE), p["haematocrit"][1]
+    )
+    conductance = in_pascal * hemo.MMHG
+    pressure, solved = hemo.solve(
+        count, first, second, conductance, source, fixed, fixed_value
+    )
+    through = conductance * (pressure[first] - pressure[second])
+
+    # what the solve gave: the balance of its nodes, and its roots
+    known = np.isfinite(through)
+    leaving = np.bincount(first[known], through[known], count) - np.bincount(
+        second[known], through[known], count
+    )
+    passing = np.bincount(first[known], np.abs(through[known]), count) + np.bincount(
+        second[known], np.abs(through[known]), count
+    )
+    busy = solved & ~fixed & (passing > _CARRIES_BLOOD)
+    imbalance = 0.0
+    if busy.any():
+        imbalance = float((np.abs(leaving[busy] - source[busy]) / passing[busy]).max())
+    taken = -leaving[venous]
+    giving = None
+    if len(venous):
+        giving = float((taken < -_GIVES_BLOOD * np.abs(taken).max()).mean())
+    of_roots = of_tree[ARTERY][arterial]
+    needed = pressure[arterial]
+    found = np.isfinite(needed)
+    below = float((of_roots[found] < needed[found]).mean()) if found.any() else None
+
+    flow = np.full(len(a), np.nan)
+    flow[of_solve] = through
+    carried = table["flow"].to_numpy(dtype=float) * per_unit
+    on_row = segments["tree_segment"].to_numpy(dtype=np.int64)
+    flow[kept] = np.where(kind[kept] == ARTERY, 1.0, -1.0) * carried[on_row[kept]]
+    out = pressure.copy()
+    out[on_artery] = of_tree[ARTERY][on_artery]
+    out[on_vein] = of_tree[VEIN][on_vein]
+
+    root = np.r_[arterial, venous]
+    in_order = np.argsort(root, kind="stable")
+    of_root = {
+        "node": root,
+        "vessel": np.r_[np.full(len(arterial), ARTERY), np.full(len(venous), VEIN)],
+        "x": x[root],
+        "y": y[root],
+        "inflow_mm3_s": np.r_[inflow, np.full(len(venous), np.nan)],
+        "tree_mmhg": np.r_[of_roots, of_tree[VEIN][venous]],
+        "solved_mmhg": pressure[root],
+    }
+    lost = ~known
+    record = {
+        "solved": True,
+        "note": _FLOW_NOTE,
+        "blood_flow_mm3_s": blood_flow,
+        "haematocrit": list(p["haematocrit"]),
+        "artery_pressure_mmhg": p["artery_pressure"],
+        "vein_pressure_mmhg": p["vein_pressure"],
+        "cell_free_layer_um": p["cell_free_layer"],
+        "roots": [{name: values[k] for name, values in of_root.items()} for k in in_order],
+        "roots_below": below,
+        "veins_giving": giving,
+        "largest_imbalance": imbalance,
+        "unsolved": {
+            "parts": _parts(first[lost], second[lost]),
+            "pieces": int(lost.sum()),
+            "length_mm": float(long[lost].sum()),
+        },
+    }
+    return _Flow(flow=flow, pressure=out, record=_plain(record))
+
+
+def _flow(build: _Build) -> _Build:
+    """The blood of the network, where the field asks for it: the flow and the speed
+    of every piece, the pressure of every node, and under ``flow`` of the description
+    how they were solved and what the solve gave. The network is otherwise the one
+    that stood: no vessel, no lumen and no label follows from its blood."""
+    if not build.with_flow:
+        return build
+    nodes, segments, meta, layer_grid = _made(build.result)
+    sites, asked = _tissue(build.state)
+    blood_flow = build.layers.traits["blood_flow"] / _SECONDS_PER_MINUTE
+    build.flow = blood = _solved(
+        sites, asked, build.table, blood_flow, build.params, nodes, segments, build.saved
+    )
+    speed = np.abs(blood.flow) / (np.pi * segments["radius"].to_numpy() ** 2)
+    build.result = (
+        nodes.assign(pressure=blood.pressure),
+        segments.assign(flow=blood.flow, speed=speed),
+        {**meta, "flow": blood.record},
+        layer_grid,
+    )
+    return build
+
+
 # The steps of a build in their order: each takes the build and returns it with its
 # stage made.
 _STEPS: tuple[Callable[[_Build], _Build], ...] = (
@@ -1820,6 +2260,7 @@ _STEPS: tuple[Callable[[_Build], _Build], ...] = (
     _ties_of_bare_terminals,
     _courses,
     _network,
+    _flow,
 )
 
 
@@ -1875,18 +2316,26 @@ def network(
     of the bed of the nerve fibre layer, ``nerve_fibre.radial_capillaries`` without
     one.
 
-    ``flow`` asks for the flow of the network to be solved, which is not in the
-    package yet: ``True`` raises ``NotImplementedError``, and without it ``flow``,
-    ``speed`` and ``pressure`` are NaN. No vessel, lumen or label follows from a flow.
+    ``flow`` asks for the blood of the network to be solved when it stands. Without
+    it ``flow``, ``speed`` and ``pressure`` are NaN. With it every piece has its flow
+    (mm^3 per second, positive from its node a to its node b) and its speed, and
+    every node its pressure (mmHg); a part of the beds that reaches no vein in what
+    is saved stays NaN, and the description says under ``flow`` how the blood was
+    solved, what every root was given and what the solve needed there. The network
+    is the same with and without: no vessel, lumen or label follows from a flow. The
+    flow is conserved and uneven, and near the border of what is saved it depends on
+    where the field was cut (the module says more).
 
     Raises ``ValueError`` for a field that cannot be built: one that does not lie on
     the fine mesh of the eye (:func:`check_field`); one that saves tissue so near the
     fovea that it can hold the innermost vessels of a bed while its built box does not
     hold the fovea, for which the halo is too small; a plan or layers of another eye,
     layers that are not those of the plan, a plan that was made with other parameters
-    or of another node table; a margin or a halo below 0 mm; and whatever the
-    parameters, the plan, the fields, the places and the beds refuse of what they are
-    given.
+    or of another node table; a margin or a halo below 0 mm; a ``flow`` that is
+    neither True nor False and, where the flow is asked for, a growth state without
+    the tissue of an eye, a ``demand_kernel`` that is no length and a ``haematocrit``
+    that is no share; and whatever the parameters, the plan, the fields, the places
+    and the beds refuse of what they are given.
     """
     build = _built(state, nodes, centre, side, params, layers, plan, flow, nerve_fibre_bed)
     return _made(build.result)

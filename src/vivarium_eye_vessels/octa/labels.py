@@ -150,16 +150,17 @@ is empty.
 
 **What is refused.** ``labels`` raises ``ValueError``, with a sentence that names the
 entry, for what is no scene and no shot, for a shot that was not made of the scene, for
-a slab that the preset does not have, and for a preset or a beam whose filter is longer
-than the grid that it filters. Of the policies it refuses one that is no record or
-stands under the name of another label, one whose slab was not asked for, one that
-adds a policy that was not given, one whose stroke is wider than the picture, one that
-counts its level in standard deviations of a picture that the shot does not have, one
-that keeps or drops whole vessels in a network whose pieces of the beds have no strand,
-and every policy in a scene of a network from before the exchange format had a
-version. It raises ``NotImplementedError`` for a shot with motion or a blink: the
-displacement of a B-scan and the band of a blink are steps that the labels do not have
-yet, and the acquisition takes no such scan either.
+a slab that the preset does not have, and for a preset or a beam with a filter that an
+acquisition does not take either: a smoothing of more than 256 pixels of the picture,
+or a beam with a sigma of more than 256 fine pixels. Of the policies it refuses one
+that is no record or stands under the name of another label, one whose slab was not
+asked for, one that adds a policy that was not given, one whose stroke is wider than
+the picture, one that counts its level in standard deviations of a picture that the
+shot does not have, one that keeps or drops whole vessels in a network whose pieces of
+the beds have no strand, and every policy in a scene of a network from before the
+exchange format had a version. It raises ``NotImplementedError`` for a shot with
+motion or a blink: the displacement of a B-scan and the band of a blink are steps that
+the labels do not have yet, and the acquisition takes no such scan either.
 
 Lengths are um unless a name ends in ``_mm`` or ``_px``; a level of brightness is in
 units of V, the level at which a picture shows the plateau of its wide vessels.
@@ -192,6 +193,7 @@ from vivarium_eye_vessels.octa.acquire import (
     grey_levels,
     looks_seen,
 )
+from vivarium_eye_vessels.octa.compose import _MOST_SIGMA_PX
 from vivarium_eye_vessels.octa.presets import Preset, looks_gain, plateau_gain
 from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import A_SCANS_BEYOND, FINE_PER_A_SCAN, Scene
@@ -201,8 +203,6 @@ from vivarium_eye_vessels.retina import interchange
 _INNER_SURFACE = "ILM"
 # Where the beam finds less lumen than this in a cell, the lumen there has no looks.
 _LEAST_LUMEN = 1e-6
-# A Gaussian filter ends this many sigmas from its centre.
-_FILTER_SIGMAS = 4.0
 # The gain of the looks is read from a table at steps of this many looks. For a preset
 # that sees no more looks than the second number the table reaches ``looks_max``, and
 # for one that sees more, as far as the A-scans of a shot see looks.
@@ -1572,23 +1572,26 @@ def _settings(scene: Scene, shot: Shot) -> Acquisition:
 
 
 def _check_filters(scene: Scene, beam_fwhm_um: float) -> None:
-    """Refuse a preset or a beam whose filter would be longer than the grid that it
-    filters: the smoothing of a picture, and the beam of the shot."""
-    preset, grid = scene.preset, scene.grid
+    """Refuse a preset or a beam with a filter that an acquisition does not take either:
+    the smoothing of a picture, and the beam of the shot, with a sigma of more pixels
+    than a Gaussian filter of the instrument may have. No shot of the acquisition is
+    refused here; a shot that is given with another scene of its name can be. What the
+    labels expect of a picture is smoothed on the fine grid, with four times as many
+    of its pixels."""
+    preset = scene.preset
     smooth = preset.smooth_px
-    if not 0 <= smooth or 2 * int(_FILTER_SIGMAS * smooth + 0.5) + 1 > grid.a_scans:
+    if not 0 <= smooth <= _MOST_SIGMA_PX:
         raise ValueError(
-            f"Field 'smooth_px' of the preset {preset.name!r} is {smooth!r}: a Gaussian "
-            f"of that sigma is longer than the {grid.a_scans} pixels of a picture that "
-            f"it smooths. It takes 0 to {(grid.a_scans - 1) / (2 * _FILTER_SIGMAS):g}."
+            f"Field 'smooth_px' of the preset {preset.name!r} is {smooth!r}; the labels "
+            f"take what an acquisition takes: 0 to {_MOST_SIGMA_PX:g} pixels."
         )
     widest = max(beam_sigmas_px(preset, beam_fwhm_um))
-    if 2 * int(_FILTER_SIGMAS * widest + 0.5) + 1 > grid.side_px:
+    if widest > _MOST_SIGMA_PX:
         raise ValueError(
             f"The beam of the shot is {beam_fwhm_um:g} um wide (beam_fwhm_um and "
             f"scan_duty of the preset {preset.name!r}, with the defocus_um of the "
-            f"scan): its filter is longer than the {grid.side_px} fine pixels of the "
-            "grid on which the scene has drawn the vessels."
+            f"scan), a sigma of {widest:g} fine pixels along its fast axis; the labels "
+            f"take what an acquisition takes: {_MOST_SIGMA_PX:g} fine pixels at the most."
         )
 
 

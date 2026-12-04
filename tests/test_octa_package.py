@@ -306,10 +306,12 @@ PUBLIC = {
 # refuse a speckle that is correlated over more depth than one number says: the
 # interface has a name for neither. And every Gaussian filter of the instrument, the
 # beam, the smoothing and the local background of the acquisition as the fields of the
-# noise of the composition, is refused beyond one and the same number of pixels.
+# noise of the composition, is refused beyond one and the same number of pixels, which
+# is also where the labels refuse the smoothing and the beam of a shot.
 TAKEN_FROM_ANOTHER_MODULE = {
     ("acquire", "compose"): ("_MOST_SIGMA_PX",),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
+    ("labels", "compose"): ("_MOST_SIGMA_PX",),
 }
 
 
@@ -496,9 +498,9 @@ def test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_li
     same, where two modules have to compute with one and the same thing and the
     interface has no name for it: the speckle of a scan and the unit of its picture
     have one quantile function for a look, and one depth beyond which a speckle is not
-    correlated; and the filters of the acquisition and of the composition have one
-    width beyond which a filter is refused. A name more is a decision, as a public
-    name is, and it is made here."""
+    correlated; and the filters of the acquisition, of the composition and of the
+    labels have one width beyond which a filter is refused. A name more is a decision,
+    as a public name is, and it is made here."""
     sources = {
         source.stem: source
         for source in (
@@ -2233,10 +2235,11 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
     assert set(of_the_labels) <= set(of_the_chain)
     assert all(of_the_chain[name] == off for name, off in of_the_labels.items())
     assert all(isinstance(step, str) and step for _, step in lb._WITHOUT_A_STEP.values())
-    # two numbers that the labels and the acquisition each hold, because the labels
-    # read the cells under the beam as the acquisition reads them
+    # a number that the labels and the acquisition each hold, because the labels read
+    # the cells under the beam as the acquisition reads them; and the widest filter
+    # that either takes is one number, which both have from the composition
     assert lb._LEAST_LUMEN == chain._LEAST_LUMEN
-    assert lb._FILTER_SIGMAS == chain._FILTER_SIGMAS
+    assert lb._MOST_SIGMA_PX is chain._MOST_SIGMA_PX is compose._MOST_SIGMA_PX
     assert (lb.FINE_PER_A_SCAN, lb.A_SCANS_BEYOND) == (FINE_PER_A_SCAN, A_SCANS_BEYOND)
 
     device = small_pattern("triton_3mm")

@@ -631,19 +631,18 @@ def test_a_shot_with_a_setting_whose_step_the_labels_do_not_have_is_refused(
     assert set(lb._WITHOUT_A_STEP) == {"motion", "blinks"}
 
 
-def test_a_filter_that_is_longer_than_its_grid_is_refused(eye: Tables) -> None:
-    """Two numbers set the length of a filter of the labels: the smoothing of a
-    picture and the width of the beam. One that asks for a filter longer than the grid
-    that it filters is refused before an array is made."""
-    for smooth, fits in ((12.0, True), (12.5, False), (1e9, False)):
+def test_a_filter_that_an_acquisition_does_not_take_is_refused(eye: Tables) -> None:
+    """Two numbers set the width of a filter of the labels: the smoothing of a picture
+    and the width of the beam. The labels take what an acquisition takes, a Gaussian
+    with a sigma of up to 256 pixels of the grid that the acquisition filters, and
+    refuse a wider one by its name before an array is made. The acquisition makes no
+    shot with such a filter, so the shot is one of another scene of the same name, or
+    has a record that was written by hand."""
+    like = acquire(build_scene(*eye, FLAT, small()), 1, QUIET, ["deep"])
+    for smooth in (256.5, 1e9):
         made = build_scene(*eye, FLAT, small(smooth_px=smooth))
-        shot = acquire(made, 1, QUIET, ["deep"]) if fits else None
-        if shot is not None:
-            assert labels(made, shot, policies=False)["lumen_deep"].any()
-            continue
-        like = acquire(build_scene(*eye, FLAT, small()), 1, QUIET, ["deep"])
         with pytest.raises(
-            ValueError, match=f"'smooth_px' of the preset.*{smooth!r}.*0 to 12.375"
+            ValueError, match=f"'smooth_px' of the preset.*{smooth!r}.*0 to 256 pixels"
         ):
             labels(made, like)
     made = build_scene(*eye, FLAT, small())
@@ -652,9 +651,44 @@ def test_a_filter_that_is_longer_than_its_grid_is_refused(eye: Tables) -> None:
     forged = with_settings(dataclasses.replace(acquire(made, 1, QUIET), record=record))
     forged.record["acquisition"]["defocus_um"] = wide.defocus_um
     with pytest.raises(
-        ValueError, match="beam of the shot is 1e\\+07 um wide.*464 fine pixels"
+        ValueError, match="beam of the shot is 1e\\+07 um wide.*256 fine pixels at the most"
     ):
         labels(made, forged)
+
+
+def test_the_widest_filters_that_an_acquisition_takes_are_taken() -> None:
+    """A shot of a preset that smooths its pictures with a sigma of 256 pixels, and a
+    shot under a beam with a sigma of 256 fine pixels, both of which the acquisition
+    makes, have their labels. The lumen, the lines and the strokes of the large vessels
+    are where they are under any filter; what a grader would draw of such a picture is
+    another matter, and no vessel is drawn under a beam that leaves next to nothing of
+    it."""
+    line = [vessel((0.0, 0.0), 0.0, 6.5, 60.0), vessel((0.0, 0.2), 0.0, 40.0, 45.0, ARTERY)]
+    blurring = small(smooth_px=256.0)
+    made = build_scene(*network(line), FLAT, blurring)
+    shot = acquire(made, 1, CORE)
+    smoothed = shot.linear["superficial"]
+    assert np.ptp(smoothed) < 0.001 < smoothed.min()
+    found = labels(made, shot)
+    sharp = build_scene(*network(line), FLAT, small())
+    of_sharp = labels(sharp, acquire(sharp, 1, CORE))
+    for name in ("lumen_superficial", "centreline_superficial", "calibre", "policy_large"):
+        assert found[name].any() and np.array_equal(found[name], of_sharp[name]), name
+    assert sorted(found) == sorted(of_sharp)
+    assert all(label.shape == (100, 100) for label in found.values())
+
+    # the pitch of a pattern of 10 A-scans over 0.1 mm is 10 um and its fine pixel 2.5
+    # um, and a Gaussian is 2.3548 sigmas wide at half its maximum; a scene holds its
+    # field with a border of three sigmas of the beam of its preset, which a network
+    # with a margin of 2.2 mm has
+    tiny = {"field_mm": 0.1, "a_scans": 10, "b_scans": 10, "export_pixels": 10}
+    widest = preset("angiovue_3mm", **tiny, beam_fwhm_um=255.9 * 2.3548 * 2.5, scan_duty=0.0)
+    made = build_scene(*network(line[:1], margin=2.2), FLAT, widest)
+    shot = acquire(made, 1, QUIET, ["superficial"])
+    assert 0.0 < shot.clean["superficial"].max() < 0.03
+    found = labels(made, shot, policies=False)
+    assert found["lumen_superficial"].any() and found["centreline_superficial"].any()
+    assert not found["visible_superficial"].any()
 
 
 def test_a_network_without_a_version_has_no_policy_labels(eye: Tables) -> None:

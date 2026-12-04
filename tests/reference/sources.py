@@ -29,6 +29,13 @@ and nothing is run that the record does not name; a run writes nothing into the
 directory. :func:`substituted` is such a run with functions of the package in the place
 of functions of the prototype.
 
+A run of the prototype is the saved network only where numpy computes as it did when the
+networks were made: grown from a noise that differs in its sixteenth digit, a bed comes
+out as another bed, and numpy computes an exponential or a cosine with other
+instructions on another processor. :func:`in_reference_environment` says whether this is
+that environment, by a probe (:func:`environment`), so that a test which holds a run to
+the saved bytes can be skipped elsewhere with that reason.
+
 The files were copied once, with ``python -m reference.sources`` from the directory
 ``tests`` (see :func:`collect`).
 """
@@ -56,6 +63,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from vivarium_eye_vessels.retina import tissue
 from vivarium_eye_vessels.vnv import reference_data
 
 DIRECTORY = "capillary_reference"
@@ -71,6 +79,21 @@ REFERENCE_EYES = (6001, 6002, 6003)
 FIELD, WIDE_FIELD, WIDE_EYE = "3mm_fovea", "6mm_fovea", 6001
 CENTRE, SIDE, MARGIN = (0.0, 0.0), 3.0, 0.4
 NETWORK_ENDINGS = ("_nodes.parquet", "_segments.parquet", ".json", "_layers.npz")
+
+# The probe of the numerical environment: one noise of the pattern, the six orientations
+# of the tissue of eye 6001 (the stream of that use by its number, the two wavelengths
+# in mm, the waves of a component and the components), and the SHA-256 of its wave
+# vectors as numpy computed them where the reference networks were made: numpy 2.4.6
+# with its AVX-512 code paths, without which eight of these 144 vectors differ in their
+# last digit.
+PROBE_EYE, PROBE_STREAM, PROBE_LENGTHS, PROBE_WAVES, PROBE_COMPONENTS = (
+    6001,
+    51020,
+    (0.4, 1.0),
+    24,
+    6,
+)
+ENVIRONMENT = "0bd97386fda32fdb3d68f83b52cef665292455ad9a0e70902412f279fecee606"
 
 # The modules of the prototype by the names under which they import each other, each
 # with its file below the directory.
@@ -191,6 +214,42 @@ def _check_eye(seed: int) -> None:
             f"The reference holds the grown eyes of the seeds {REFERENCE_EYES}; "
             f"{seed!r} is none of them."
         )
+
+
+# ----------------------------------------------------------------------------
+# the numerical environment
+# ----------------------------------------------------------------------------
+def environment() -> str:
+    """How numpy computes here, as far as the pattern of the beds reads it: the SHA-256
+    of the wave vectors of the noise of the probe, x and then y of every component.
+
+    The vectors are computed here as the prototype computes those of a noise, operation
+    for operation and by nothing of the package but its hashes, which are whole-number
+    arithmetic and the same everywhere: with the share s and the turn t of a wave, two
+    hashes, the wavelength is exp(ln a + (ln b - ln a) s) between the lengths a and b,
+    and the vector 2 pi / wavelength times the cosine and the sine of 2 pi t. Their last
+    digits are those of numpy's exponential, cosine and sine, which it computes with
+    other instructions on another processor.
+    """
+    key = tissue.seed_key(PROBE_EYE)
+    shortest, longest = PROBE_LENGTHS
+    number = np.arange(PROBE_WAVES, dtype=np.int64)
+    digest = hashlib.sha256()
+    for component in range(PROBE_COMPONENTS):
+        share = tissue.hash01(key, PROBE_STREAM, component, number, 0, any_stream=True)
+        turn = tissue.hash01(key, PROBE_STREAM, component, number, 1, any_stream=True)
+        length = np.exp(np.log(shortest) + (np.log(longest) - np.log(shortest)) * share)
+        angle = 2 * np.pi * turn
+        for along in (np.cos(angle), np.sin(angle)):
+            digest.update((2 * np.pi / length * along).astype("<f8").tobytes())
+    return digest.hexdigest()
+
+
+def in_reference_environment() -> bool:
+    """Whether numpy computes here as it did where the reference networks were made
+    (``ENVIRONMENT``). Only there is a run of the prototype its saved network, and the
+    eye that the package grows the cached eye in every digit of its node table."""
+    return environment() == ENVIRONMENT
 
 
 # ----------------------------------------------------------------------------

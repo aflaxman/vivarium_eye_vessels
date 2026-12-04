@@ -13,10 +13,17 @@ files in ``capillary_reference`` of the data directory, which are not distribute
 test of that half is skipped where a file that it needs is absent, with the name of the
 file, and fails where a file is there with other bytes than those that were copied.
 Tests that run the prototype also need ``networkx``, which the package does not
-require.
+require. A test that holds a run to the saved bytes is skipped where numpy computes
+with other instructions than where the reference was made: there the prototype itself
+grows another network.
+
+Among the runs of the prototype are those with functions of the package in the place
+of its own: the hashes and the noises of ``tissue``, and the grower of ``beds``. The
+adapters that put them there stand here; they translate arguments and results and hold
+no rule.
 """
 
-import inspect
+import hashlib
 import json
 import math
 import pickle
@@ -36,22 +43,15 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
     bed_params,
+    beds,
     interchange,
     network,
     plexus,
     tissue,
 )
+from vivarium_eye_vessels.vnv import capillary_anatomy
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-
-# The exchange format has the twelve roles of the beds as they are grown: a network of
-# the prototype can be converted to no others.
-HAS_THE_ROLES = tuple(interchange.ROLES) == convert.FORMAT_ROLES
-needs_the_roles = pytest.mark.skipif(
-    not HAS_THE_ROLES,
-    reason="the exchange format of the package has other roles than the twelve of the "
-    "beds as they are grown",
-)
 
 # What the prototype saved for the three eyes of the reference test: nodes, pieces and
 # drawn pieces of each network, and the points of its declared outline.
@@ -609,6 +609,22 @@ def test_files_that_are_no_network_of_the_prototype_are_refused(tmp_path: Path) 
         convert.delivered(prefix)
 
 
+def test_the_format_of_the_package_has_the_roles_that_the_harness_is_written_for() -> None:
+    """The converter and the comparison number the roles themselves, so that a change
+    of the roles of the format is seen here and is not converted without a word."""
+    assert tuple(interchange.ROLES) == convert.FORMAT_ROLES
+    # the drawn pieces, which a comparison takes to be the roles up to 1, and the ring
+    assert interchange.TREE_ROLES == (convert.KEPT, convert.FORMAT_ROLES.index("stem"))
+    assert max(interchange.TREE_ROLES) == 1 and compare.RING == interchange.RING_ROLE
+    # the vessels that carry a unit in a network of the prototype have, in the format,
+    # the roles whose pieces may have a pathway: all of these but the stem
+    with_units = {"precapillary arteriole", "postcapillary venule", "collecting venule"}
+    with_units |= {"descending arteriole", "ascending venule"}
+    assert {
+        int(convert.ROLE_OF[convert.PROTOTYPE_ROLES.index(name)]) for name in with_units
+    } == set(interchange.PATHWAY_ROLES) - {convert.FORMAT_ROLES.index("stem")}
+
+
 def test_a_network_is_converted_only_to_the_roles_that_the_list_is_written_for(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -640,7 +656,6 @@ def test_a_network_is_converted_only_to_the_roles_that_the_list_is_written_for(
         convert.as_format(prefix, STATE, NODE_TABLE)
 
 
-@needs_the_roles
 def test_a_network_made_by_hand_becomes_a_network_of_the_format(tmp_path: Path) -> None:
     prefix = save_by_hand(tmp_path / "saved")
 
@@ -684,7 +699,6 @@ def test_a_network_made_by_hand_becomes_a_network_of_the_format(tmp_path: Path) 
     assert np.isnan(segments["flow"]).all() and np.isnan(nodes["pressure"]).all()
 
 
-@needs_the_roles
 def test_the_description_says_what_the_prototypes_says_and_no_more(tmp_path: Path) -> None:
     prefix = save_by_hand(tmp_path / "saved")
 
@@ -770,7 +784,6 @@ def test_the_description_says_what_the_prototypes_says_and_no_more(tmp_path: Pat
     assert removed["bare_terminals"]["left"] == []
 
 
-@needs_the_roles
 def test_a_drawn_piece_that_is_not_of_the_node_table_is_refused(tmp_path: Path) -> None:
     prefix = save_by_hand(tmp_path / "saved")
     convert.as_format(prefix, STATE, NODE_TABLE.assign(x=NODE_TABLE["x"] + 4e-10))
@@ -790,7 +803,6 @@ def test_a_drawn_piece_that_is_not_of_the_node_table_is_refused(tmp_path: Path) 
         convert.as_format(prefix, STATE, twice)
 
 
-@needs_the_roles
 def test_a_unit_on_a_piece_without_pathways_is_refused(tmp_path: Path) -> None:
     prefix = save_by_hand(tmp_path / "saved")
     segments = pd.read_parquet(f"{prefix}_segments.parquet")
@@ -1058,8 +1070,7 @@ def test_a_comparison_does_not_depend_on_how_numpy_reports_errors(
         own = compare.compare_prototype(saved_nodes, saved_segments, prefix)
         same = compare.stage_difference(record, "nodes", **tables["nodes"])
         other = compare.stage_difference(record, "nodes", **lower)
-        if HAS_THE_ROLES:
-            convert.as_format(prefix, STATE, NODE_TABLE)
+        convert.as_format(prefix, STATE, NODE_TABLE)
 
     assert report.equal and own.equal and same is None
     assert other is not None and "rows differ from their partners" in other
@@ -1481,6 +1492,51 @@ def the_reference(*names: str) -> None:
         pytest.skip(f"not in the data directory: {sources.directory() / absent[0]}{more}")
 
 
+def where_the_reference_was_made() -> None:
+    """Skip a test that holds a run to the saved bytes where numpy computes otherwise
+    than it did when they were saved: there the prototype itself grows another network,
+    a few of its capillaries on another course, and the geometry gives a node table
+    other last digits."""
+    if not sources.in_reference_environment():
+        pytest.skip(
+            "numpy computes here with other instructions than where the reference "
+            "networks were made (the wave vectors of the probe have other last digits): "
+            "the bytes of the reference are asked for in that environment alone"
+        )
+
+
+def test_the_environment_of_the_reference_is_known_by_the_waves_of_one_noise(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    probe = sources.environment()
+    assert len(probe) == 64 and set(probe) <= set("0123456789abcdef")
+    assert sources.environment() == probe
+    assert sources.in_reference_environment() == (probe == sources.ENVIRONMENT)
+    # the probe is a noise of the pattern as the package makes it: the six orientations
+    # of the tissue of eye 6001, whose wave vectors the package computes to the same bits
+    lengths = tuple(sources.pinned_parameters()["axis_lengths"])
+    assert (sources.PROBE_STREAM, sources.PROBE_LENGTHS) == (tissue.STREAMS["axis"], lengths)
+    digest = hashlib.sha256()
+    for component in range(sources.PROBE_COMPONENTS):
+        vectors, _ = tissue.waves(
+            tissue.seed_key(sources.PROBE_EYE),
+            sources.PROBE_STREAM,
+            sources.PROBE_LENGTHS,
+            sources.PROBE_WAVES,
+            component=component,
+        )
+        digest.update(vectors[:, 0].tobytes() + vectors[:, 1].tobytes())
+    assert digest.hexdigest() == probe
+
+    # where numpy computes otherwise, a test that asks for the bytes is skipped and says why
+    monkeypatch.setattr(sources, "ENVIRONMENT", probe)
+    where_the_reference_was_made()
+    monkeypatch.setattr(sources, "ENVIRONMENT", probe[::-1])
+    assert not sources.in_reference_environment()
+    with pytest.raises(pytest.skip.Exception, match="asked for in that environment alone"):
+        where_the_reference_was_made()
+
+
 def test_the_reference_files_are_the_files_that_were_copied() -> None:
     recorded = sources.checksums()
     absent = sources.missing()
@@ -1510,10 +1566,14 @@ def test_the_package_grows_the_eyes_of_the_reference(seed: int) -> None:
         for name in ("par", "flow", "attached"):
             assert np.array_equal(getattr(ours, name), getattr(theirs, name)), (vessel, name)
     assert list(nodes.columns) == list(cached.columns) and len(nodes.columns) == 10
+    # a node table has other last digits, and a path can have a node more or less, where
+    # the numerical library computes with other instructions: its bytes are asked for
+    # where the eyes were cached, and there any difference is another engine
+    where_the_reference_was_made()
     assert len(nodes) == len(cached), (
         "Development is the same and the node table has other rows: the geometry of the "
-        "package is not the one that drew the eye, or this processor gives a path a "
-        "node more or less than the one that cached it."
+        "package is not the one that drew the eye, or the numerical library computes it "
+        "otherwise where it computes the probe alike."
     )
     other = [
         name
@@ -1521,22 +1581,11 @@ def test_the_package_grows_the_eyes_of_the_reference(seed: int) -> None:
         if nodes[name].dtype != cached[name].dtype
         or nodes[name].to_numpy().tobytes() != cached[name].to_numpy().tobytes()
     ]
-    if other:
-        # a node table differs in its last digits where the numerical library computes
-        # with other instructions; anything more is another engine
-        for name in cached.columns:
-            np.testing.assert_allclose(
-                nodes[name].to_numpy(),
-                cached[name].to_numpy(),
-                rtol=0,
-                atol=1e-9,
-                err_msg=name,
-            )
-        pytest.xfail(
-            f"The node table of seed {seed} differs from the cached one in the last digits "
-            f"of {other}: another processor than the one that cached the eye. A change of "
-            "the engine would show on that machine."
-        )
+    assert not other, (
+        f"The node table of seed {seed} is not the cached one in {other}: the geometry of "
+        "the package is not the one that drew the eye, or the numerical library computes "
+        "it otherwise where it computes the probe alike."
+    )
 
 
 @pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
@@ -1605,7 +1654,6 @@ def a_format_layer_grid(prefix: Path) -> dict[str, np.ndarray]:
     return grid
 
 
-@needs_the_roles
 @pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
 def test_a_reference_network_is_a_network_of_the_format(seed: int) -> None:
     the_reference(*sources.network_files(seed), f"cache/eye{seed}.pkl")
@@ -1695,6 +1743,7 @@ def built_again(
     the_reference(
         *sources.MODULE_FILES.values(), "cache/eye6001.pkl", *sources.network_files(6001)
     )
+    where_the_reference_was_made()
     prefix = tmp_path_factory.mktemp("built_again") / "eye6001"
     before = sorted(path for path in sources.directory().rglob("*"))
     tables, made = record_stages.recorded(6001, prefix)
@@ -1750,7 +1799,6 @@ def test_the_stage_records_are_what_the_prototype_makes(
     assert f"x = {float(rounds['x'][1000])!r}" in said and "round = " in said
 
 
-@needs_the_roles
 def test_a_network_built_again_is_the_reference_network(
     built_again: tuple[dict[str, Any], dict[str, Any], Path],
 ) -> None:
@@ -1796,12 +1844,13 @@ class NoiseOfThePackage:
 
 
 def test_the_prototype_grows_its_beds_with_the_hashes_of_the_package() -> None:
-    """The functions of ``tissue`` in the place of the prototype's own hashes, and its
-    noises once ``tissue`` makes a noise of several components."""
+    """The functions of ``tissue`` in the place of the prototype's own hashes and of
+    its noises."""
     pytest.importorskip("networkx")
     the_reference(
         *sources.MODULE_FILES.values(), "cache/eye6001.pkl", *sources.network_files(6001)
     )
+    where_the_reference_was_made()
     replaced: dict[str, Callable[..., Any]] = {
         "hashing.seed_key": tissue.seed_key,
         "hashing.mix": tissue.rehash,
@@ -1810,15 +1859,263 @@ def test_the_prototype_grows_its_beds_with_the_hashes_of_the_package() -> None:
         "hashing.hash_normal": tissue.hash_normal,
         "hashing.normal": tissue.normal_of,
         "hashing.cell_names": tissue.cell_names,
+        "hashing.Noise": NoiseOfThePackage,
     }
-    if "component" in inspect.signature(tissue.waves).parameters:
-        replaced["hashing.Noise"] = NoiseOfThePackage
 
     nodes, segments = sources.substituted(6001, **replaced)
 
     report = compare.compare_prototype(nodes, segments, sources.network_prefix(6001))
     assert report.equal, str(report)
     assert report.notes == ("The tables are the saved tables bit for bit.",)
+
+
+# The rules of a tip that the prototype has and the package does not carry: with the
+# values with which the pattern was built and measured they open nothing.
+RULES_NOT_CARRIED = (
+    "link",
+    "seek_cap_deg",
+    "rim_arrive_sin",
+    "rim_ends",
+    "rim_far",
+    "stop_turn_share",
+    "stop_turn_deg",
+    "branch_room",
+    "start_spread",
+    "second_turn_deg",
+)
+PrototypeBox = tuple[float, float, float, float]
+
+
+def turned(box: PrototypeBox) -> tissue.Box:
+    """A box of the prototype, (x0, y0, x1, y1), as the package has a box: (x0, x1, y0,
+    y1)."""
+    x0, y0, x1, y1 = box
+    return x0, x1, y0, y1
+
+
+def seeds_of_the_package(
+    key: np.uint64,
+    stream: int,
+    box: PrototypeBox,
+    pitch: float,
+    per_area: beds.Field,
+    hard: float,
+    jitter: float = 0.45,
+) -> dict[str, np.ndarray]:
+    """``beds.seeds``, called as the prototype calls its ``matern_seeds``."""
+    return beds.seeds(key, stream, turned(box), pitch, per_area, hard, jitter)
+
+
+def lattice_places_of_the_package(
+    key: np.uint64, stream: int, box: PrototypeBox, pitch: float, jitter: float = 0.45
+) -> dict[str, np.ndarray]:
+    """``beds.lattice_places``, called as the prototype calls its ``lattice_sites``."""
+    return beds.lattice_places(key, stream, turned(box), pitch, jitter)
+
+
+def growth_of_the_package(
+    key: np.uint64,
+    box: PrototypeBox,
+    fixed: dict[str, np.ndarray],
+    seeds: dict[str, np.ndarray],
+    axis: beds.Axis,
+    barrier: beds.Barrier,
+    params: dict[str, Any],
+    second: dict[str, np.ndarray] | None = None,
+    side_room: beds.Field | None = None,
+    can_dive: beds.Mask | None = None,
+    rim: beds.Barrier | None = None,
+    rise: beds.Mask | None = None,
+    stop: beds.Mask | None = None,
+) -> dict[str, Any]:
+    """``beds.grow``, called as the prototype calls its ``grow``, and what it returns
+    under the names of the prototype.
+
+    An adapter holds no rule. What the package does not carry of the prototype's growth
+    has to stand so that it never acts, and a call that asks for it fails here: a rule
+    beside those of ``beds.GROW_NAMES`` that is none of ``RULES_NOT_CARRIED``, a vessel
+    that is found and not fused with at once, a tip that turns back at a seam, that
+    starts later, that stays in its plane or that runs along an inner edge, a fixed node
+    that no tip may fuse with, a place of the second wave on an inner edge, and a side
+    whose room no function of the place gives.
+    """
+    beside = set(params) - set(beds.GROW_NAMES)
+    assert beside <= set(RULES_NOT_CARRIED), sorted(beside)
+    assert params["link"] == params["reach"] and params["start_spread"] == 0
+    assert len(params["stop_turn_deg"]) == 0 and (rim is None or params["rim_ends"])
+    assert side_room is not None and params["branch_room"][1] <= params["room_most"]
+    assert np.all(fixed["capture"]) and not np.any(seeds["start"])
+    assert not np.any(seeds.get("stays", False))
+    assert second is None or "rim" not in second
+    rules = {name: params[name] for name in beds.GROW_NAMES if name in params}
+    rules["dive"] = int(rules["dive"])
+    far = None
+    if second is not None:
+        far = {name: second[name] for name in ("x", "y", "rank", "hx", "hy", "far")}
+        far["name"] = second["key"]
+    grown = beds.grow(
+        key,
+        turned(box),
+        {
+            "x": fixed["x"],
+            "y": fixed["y"],
+            "port": fixed["port"],
+            "a": fixed["ea"],
+            "b": fixed["eb"],
+        },
+        {
+            "node": seeds["node"],
+            "name": seeds["key"],
+            "hx": seeds["hx"],
+            "hy": seeds["hy"],
+            "across": seeds["cross"],
+            "free": seeds["free"],
+            "arm": seeds["arm"],
+        },
+        axis,
+        barrier,
+        rules,
+        side_room,
+        second=far,
+        can_dive=can_dive,
+        rim=rim,
+        rise=rise,
+        stop=stop,
+    )
+    return {
+        "x": grown["x"],
+        "y": grown["y"],
+        "own": grown["node_tip"],
+        "order": grown["node_step"],
+        "made": grown["node_round"],
+        "ea": grown["a"],
+        "eb": grown["b"],
+        "es": grown["piece_tip"],
+        "earm": grown["piece_arm"],
+        "key": grown["tip_name"],
+        "parent": grown["tip_parent"],
+        "born": grown["tip_born"],
+        "rank": grown["tip_rank"],
+        "ended": grown["tip_end"],
+        "dive_node": grown["dive_node"],
+        "dive_hx": grown["dive_hx"],
+        "dive_hy": grown["dive_hy"],
+        "rise_node": grown["rise_node"],
+        "second_made": grown["far_places"],
+        "sprouts": len(grown["tip_name"]),
+        "n_fixed": len(fixed["x"]),
+        "origin": seeds.get("origin"),
+    }
+
+
+@pytest.mark.parametrize("seed", sources.REFERENCE_EYES)
+def test_the_prototype_grows_its_beds_with_the_grower_of_the_package(seed: int) -> None:
+    """The functions of ``beds`` in the place of the prototype's own for the seeds, the
+    places of the second wave, growth, crossings, junctions, strands and regression: the
+    prototype still saves the reference network of the eye. The meshes of the plane are
+    then those of ``beds`` as well, which its regression reads. And the rules of a tip
+    that the prototype hands its growth are the pinned parameters of the package, bed
+    by bed."""
+    pytest.importorskip("networkx")
+    the_reference(
+        *sources.MODULE_FILES.values(), f"cache/eye{seed}.pkl", *sources.network_files(seed)
+    )
+    where_the_reference_was_made()
+    handed: list[tuple[int, dict[str, Any]]] = []
+
+    def growth(key: np.uint64, *given: Any, **named: Any) -> dict[str, Any]:
+        """The growth of the package, keeping the rules that it was handed."""
+        handed.append((int(key), dict(given[5])))
+        return growth_of_the_package(key, *given, **named)
+
+    replaced: dict[str, Callable[..., Any]] = {
+        "sprout.matern_seeds": seeds_of_the_package,
+        "sprout.lattice_sites": lattice_places_of_the_package,
+        "sprout.grow": growth,
+        "sprout.resolve_crossings": beds.resolve_crossings,
+        "sprout.split_junctions": beds.split_junctions,
+        "sprout.chains": beds.chains,
+        "sprout.regress": beds.regress,
+    }
+
+    nodes, segments = sources.substituted(seed, **replaced)
+
+    report = compare.compare_prototype(nodes, segments, sources.network_prefix(seed))
+    assert report.equal, str(report)
+    assert report.notes == ("The tables are the saved tables bit for bit.",)
+
+    pinned = bed_params.parameters(sources.pinned_parameters())
+    eye = tissue.seed_key(seed)
+    bed_of = {int(tissue.hash_u64(eye, tissue.STREAMS["bed"], bed)): bed for bed in (1, 2, 3)}
+    assert [bed_of[key] for key, _ in handed] == [1, 2, 3]
+    for key, theirs in handed:
+        ours = beds.rules(pinned, bed_of[key])
+        # of what a bed becomes after growth the prototype keeps two rules elsewhere
+        assert set(ours) - set(theirs) <= {"lumen_sd", "ring_warp"}
+        for name in set(ours) & set(theirs):
+            if name == "life" and not ours["dive"]:
+                # no tip of this bed leaves its plane, and nothing reads how long it lives
+                assert not theirs["dive"]
+                continue
+            listed = isinstance(ours[name], tuple)
+            there = tuple(theirs[name]) if listed else theirs[name]
+            assert there == ours[name], (bed_of[key], name)
+
+
+def test_the_prototype_regresses_with_the_strands_and_the_meshes_of_the_package() -> None:
+    """``beds.chains`` and ``beds.faces`` under the prototype's own regression, which is
+    the one caller of its meshes: a run with the regression of ``beds`` in its place
+    never calls them through the prototype."""
+    pytest.importorskip("networkx")
+    the_reference(
+        *sources.MODULE_FILES.values(), "cache/eye6001.pkl", *sources.network_files(6001)
+    )
+    where_the_reference_was_made()
+
+    nodes, segments = sources.substituted(
+        6001, **{"sprout.chains": beds.chains, "sprout.faces": beds.faces}
+    )
+
+    report = compare.compare_prototype(nodes, segments, sources.network_prefix(6001))
+    assert report.equal, str(report)
+    assert report.notes == ("The tables are the saved tables bit for bit.",)
+
+
+def test_the_measurements_read_a_reference_network() -> None:
+    """A network of the prototype, as tables of the format, is a network to the
+    measuring functions: they find its drawn vessels and its capillaries by the roles,
+    and what its maker reports of the removal of dead branches where they look for it."""
+    the_reference(*sources.network_files(6001), "cache/eye6001.pkl")
+    prefix = sources.network_prefix(6001)
+    saved = convert.delivered(prefix)[1]
+
+    measured = capillary_anatomy.network(
+        *convert.as_format(prefix, *sources.cached_eye(6001))
+    )
+
+    assert (measured.node_count, measured.piece_count) == THE_NETWORKS[6001][:2]
+    role = saved["role"].to_numpy()
+    named = {name: number for number, name in enumerate(convert.PROTOTYPE_ROLES)}
+    drawn = THE_NETWORKS[6001][2]
+    assert measured.drawn.sum() == (role == named["drawn vessel"]).sum() == drawn
+    capillaries = ("capillary", "terminal ring", "capillary between beds")
+    capillaries += ("radial peripapillary capillary", "border arcade")
+    assert (
+        measured.capillary.sum() == np.isin(role, [named[name] for name in capillaries]).sum()
+    )
+    assert measured.made.sum() == len(saved) - drawn
+    assert not (measured.role == capillary_anatomy.STEM).any()
+    assert (measured.role == capillary_anatomy.RING).sum() == (
+        role == named["terminal ring"]
+    ).sum()
+    reported = json.loads(Path(f"{prefix}.json").read_text(encoding="utf-8"))
+    share = reported["growth"]["wiring"]["share_of_the_length_not_drawn_in_what_is_saved"]
+    assert capillary_anatomy.removed_share(measured) == share and 0.0 < share < 0.01
+    # the lengths of the beds in a window of the field, by the labels and the roles
+    lengths = capillary_anatomy.bed_lengths(measured, (0.0, 0.8), 1.0)
+    assert (lengths["stems"] == 0.0).all() and lengths["kept_segments"][1] > 1.0
+    assert (lengths["capillaries"] <= lengths["vessels"]).all()
+    assert (lengths.loc[[1, 2, 3], "capillaries"] > 15.0).all()
 
 
 def test_a_stage_record_holds_the_whole_built_box() -> None:

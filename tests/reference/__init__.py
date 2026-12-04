@@ -11,7 +11,9 @@ which bytes they are.
 :mod:`~reference.sources`
     Where the reference files are and that they are the files that were copied; the
     prototype's code as modules; its run with functions of the package in the place of
-    its own (``substituted``).
+    its own (``substituted``); and whether numpy computes here as it did where the
+    networks were made (``in_reference_environment``), which is where a run of the
+    prototype is its saved network.
 :mod:`~reference.convert`
     A network that the prototype saved as tables of the exchange format (``as_format``).
 :mod:`~reference.compare`

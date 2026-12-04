@@ -55,6 +55,12 @@ KEY = tissue.seed_key(SEED)
 # mm between tissue sites: about a quarter of the sites of the default plexus
 COARSE_PLEXUS = {"h": 0.4, "h_macula": 0.3, "h_coarse": 1.0}
 P = bed_params.PARAMS
+# The plans of this file are made of the node table as it is, every row of it drawn,
+# whatever the default of ``stems`` is: the trees drawn by hand and what is pinned of
+# the seed were laid out and measured on that rule. What kept segments and stems make
+# of a node table is held in ``test_retina_drawn_table.py``, and fields that are built
+# with them in the tests of a field.
+EVERY_ROW = {"stems": 0}
 UM = 1e-3
 PLACE, RING, COLLECTING, SWIRL = (
     tissue.STREAMS[name] for name in ("place", "ring", "collecting", "swirl")
@@ -1147,7 +1153,7 @@ def eye() -> wiring.EyePlan:
     """The plan of an eye that was grown to the end on the coarse plexus."""
     state = plexus.run(SEED, COARSE_PLEXUS)
     nodes = network.vessel_network(state, SEED)
-    return wiring.eye_plan(state, nodes, layers=Remembering.of_state(state))
+    return wiring.eye_plan(state, nodes, EVERY_ROW, Remembering.of_state(state))
 
 
 @pytest.fixture(scope="module")
@@ -2941,7 +2947,7 @@ def plan_by_hand(
                 direction[np.asarray(at) == row[name]] = turn
             return share, direction
 
-    return Chosen.of_eye(state, nodes, layers=layers), row
+    return Chosen.of_eye(state, nodes, EVERY_ROW, layers), row
 
 
 @pytest.fixture(scope="module")

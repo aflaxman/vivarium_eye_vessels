@@ -11,7 +11,12 @@ grows itself.
 With them stand the cost of a field, the bound of the removal of what lies on no way,
 and the refusal of a field that its halo cannot hold. The fields of one eye that the
 whole session shares are those of ``conftest.py``; every other field is built here, and
-the whole file is about twenty builds of a field and two grown eyes: some minutes.
+the whole file is about twenty-five builds of a field and two grown eyes: some minutes.
+
+What a network draws of the node table has two rules: every row, or kept segments and
+stems. The fields here are built under the rule that is in force; the small field is
+held to the three requirements under the other rule as well, so that both are held
+whichever is the default.
 
 What is held to the last bit here is held within one process or between processes of one
 machine. Between machines a bed can differ in a few nodes of ten thousand, because growth
@@ -27,7 +32,14 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
-from conftest import FOVEA_FIELD, SMALL_FIELD, TEMPORAL_FIELD, Eye, field_in_a_process
+from conftest import (
+    FOVEA_FIELD,
+    SMALL_FIELD,
+    TEMPORAL_FIELD,
+    Eye,
+    FieldsOfAnEye,
+    field_in_a_process,
+)
 
 from vivarium_eye_vessels.retina import bed_params, capillaries, interchange, wiring
 
@@ -479,7 +491,14 @@ def test_a_field_of_3_mm_is_built_in_a_minute_and_in_a_gigabyte_and_a_half(
 
 
 @pytest.mark.parametrize(
-    "fixture", ("fovea_field", "small_field", "disc_edge_field", "temporal_field")
+    "fixture",
+    (
+        "fovea_field",
+        "small_field",
+        "disc_edge_field",
+        "temporal_field",
+        "small_field_under_the_other_rule",
+    ),
 )
 def test_the_removal_of_dead_branches_is_bounded(
     fixture: str, request: pytest.FixtureRequest
@@ -529,6 +548,86 @@ def test_what_the_removal_leaves_standing_is_listed_with_its_place(
     for x, y, across in left["places"]:
         assert x0 <= x <= x1 and y0 <= y <= y1
         assert reach < across < 5.0
+
+
+###########################################################
+# The three requirements under the other rule             #
+###########################################################
+
+
+def test_under_the_other_rule_two_fields_hold_the_same_tissue(
+    small_field_under_the_other_rule: Any,
+    fovea_field_under_the_other_rule: Any,
+    capillary_fields: FieldsOfAnEye,
+    record_property: Callable[[str, Any], None],
+) -> None:
+    """Built under the rule for what a network draws that is not in force, the small
+    field is a part of the field at the fovea as it is under the rule in force: every
+    piece in both, the drawn ones among them, and of the bed of the nerve fibre layer
+    nothing that differs in a field proper."""
+    first, second = (
+        small_field_under_the_other_rule.result,
+        fovea_field_under_the_other_rule.result,
+    )
+    rule = capillary_fields.plan(capillary_fields.other()).drawn_record["rule"]
+    assert first[2]["drawn"]["rule"] == second[2]["drawn"]["rule"] == rule
+    assert rule != capillary_fields.plan().drawn_record["rule"]
+    of_nerve_fibre = held_together(first, second, record_property)
+    in_a_field = of_nerve_fibre[of_nerve_fibre["inside"] >= first[2]["field"]["margin"]]
+    assert not len(in_a_field), first_alone(in_a_field)
+
+
+def test_under_the_other_rule_a_wider_halo_saves_the_same_network(
+    small_field_under_the_other_rule: Any, capillary_eye: Eye, capillary_fields: FieldsOfAnEye
+) -> None:
+    """Under the rule that is not in force, the small field that is built with a halo
+    of 1.5 mm saves the network that it saves with the default halo, to the last bit."""
+    centre, side = SMALL_FIELD
+    default = small_field_under_the_other_rule.result
+    other = {"stems": capillary_fields.other(), "halo": WIDE_HALO}
+    wide = capillaries.network(*capillary_eye, centre, side, other)
+    assert wide[2]["field"]["built_beyond"] == WIDE_HALO
+    assert default[2]["field"]["built_beyond"] == bed_params.PARAMS["halo"]
+    assert wide[2]["drawn"] == default[2]["drawn"] != capillary_fields.plan().drawn_record
+    tables_are_the_same(wide, default)
+    for entry in ("saved_length_mm", "saved_share", "left_saved"):
+        assert wide[2]["removed"][entry] == default[2]["removed"][entry], entry
+    assert len(default[1]) > 25_000
+
+
+def test_under_the_other_rule_a_field_is_the_same_bytes_from_every_process(
+    small_field_under_the_other_rule: Any,
+    capillary_eye: Eye,
+    capillary_fields: FieldsOfAnEye,
+    capillary_eye_file: Path,
+    tmp_path: Path,
+) -> None:
+    """Under the rule that is not in force, the four files of the small field are byte
+    for byte the same from two fresh processes that hash their text otherwise and are
+    given the rule as a parameter, from this process, which was given a plan, and from
+    a second build in this process while numpy raises wherever it would warn."""
+    centre, side = SMALL_FIELD
+    other = capillary_fields.other()
+    interchange.save(tmp_path / "here", *small_field_under_the_other_rule.result)
+    with np.errstate(all="raise"):
+        again = capillaries.network(
+            *capillary_eye, centre, side, plan=capillary_fields.plan(other)
+        )
+    interchange.save(tmp_path / "again", *again)
+    for seed in ("0", "4242"):
+        field_in_a_process(
+            capillary_eye_file,
+            centre,
+            side,
+            tmp_path / f"apart_{seed}",
+            {"stems": other},
+            PYTHONHASHSEED=seed,
+        )
+    here = files_of(tmp_path / "here")
+    assert all(len(held) > 10_000 for held in here.values())
+    for apart in ("again", "apart_0", "apart_4242"):
+        for ending, held in files_of(tmp_path / apart).items():
+            assert held == here[ending], f"{apart}{ending}"
 
 
 ########################################

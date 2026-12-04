@@ -28,6 +28,17 @@ the declared outline of the avascular zone, and a terminal ring of more than 180
 so that the ring alone carries its role. The eye of the default model has a ring of
 fewer nodes, and is the second eye of the tests that need one.
 
+The four fields are built with the parameters of the beds in force. What a network draws
+of the node table has two rules, and the parameter ``stems`` says which is in force:
+every row as it is (0), or kept segments and stems (1). The plans and the fields of
+the eye under either rule come from ``capillary_fields``, each made once however many
+fixtures and tests ask for it: ``small_field_of_every_row`` and
+``small_field_with_stems`` are the small field under the rule that their names say,
+``fovea_field_with_stems`` the field at the fovea with stems, and
+``small_field_under_the_other_rule`` and ``fovea_field_under_the_other_rule`` the two
+under the rule that is not in force, so that a test can hold what must not hang on the
+rule under both of them.
+
 ``field_in_a_process`` builds a field of an eye in a process of its own, for the tests
 that ask what a fresh process makes of it, how long it takes, or what another setting
 of the numerical library does to it.
@@ -46,7 +57,7 @@ import pandas as pd
 import pytest
 
 import vivarium_eye_vessels
-from vivarium_eye_vessels.retina import capillaries, network, plexus, wiring
+from vivarium_eye_vessels.retina import bed_params, capillaries, network, plexus, wiring
 
 DRAW_TO_MEMORY = {"SDL_VIDEODRIVER": "dummy", "MPLBACKEND": "Agg"}
 DEFAULT_EYE_SEED = 11
@@ -57,6 +68,9 @@ FOVEA_FIELD = ((0.0, 0.0), 3.0)
 SMALL_FIELD = ((0.6137, -0.4051), 1.5)
 TEMPORAL_FIELD = ((-4.24, 4.24), 1.5)
 DISC_EDGE_SIDE = 1.5
+# The two rules for what a network draws of the node table, by the value of the
+# parameter ``stems`` that asks for each.
+EVERY_ROW, STEMS = 0, 1
 
 os.environ.update(DRAW_TO_MEMORY)
 
@@ -64,9 +78,9 @@ Eye = tuple[dict[str, Any], pd.DataFrame]
 
 # What a process of its own runs to build one field of a pickled eye and to save it as
 # the four files of a network. It is given where the package and the tests lie, the file
-# of the eye, the centre and the side of the field and the beginning of the names of the
-# files, and prints what it took and where numpy computes as the reference of the
-# capillary beds was made.
+# of the eye, the centre and the side of the field, the beginning of the names of the
+# files and overrides of the parameters of the beds, and prints what it took and where
+# numpy computes as the reference of the capillary beds was made.
 FIELD_IN_A_PROCESS = """
 import json, pickle, resource, sys, time
 sys.path[:0] = sys.argv[1:3]
@@ -76,7 +90,7 @@ with open(sys.argv[3], "rb") as file:
     state, table = pickle.load(file)
 centre, side = (float(sys.argv[4]), float(sys.argv[5])), float(sys.argv[6])
 start = time.perf_counter()
-made = capillaries.network(state, table, centre, side)
+made = capillaries.network(state, table, centre, side, json.loads(sys.argv[8]))
 seconds = time.perf_counter() - start
 interchange.save(sys.argv[7], *made)
 peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -87,17 +101,24 @@ print(json.dumps(told))
 
 
 def field_in_a_process(
-    eye: Path, centre: tuple[float, float], side: float, prefix: Path, **environment: str
+    eye: Path,
+    centre: tuple[float, float],
+    side: float,
+    prefix: Path,
+    params: dict[str, Any] | None = None,
+    **environment: str,
 ) -> dict[str, Any]:
-    """Build a field of a pickled eye in a fresh process, with the defaults of the beds,
-    and save it under ``prefix`` as the four files of a network. ``environment`` is set
-    for that process beside what this one has. Given: what the process reports of
-    itself: ``seconds`` for the build, ``peak_bytes``, the most memory that it held
-    (``resource.getrusage``), and ``environment``, the mark of how its numpy computes
+    """Build a field of a pickled eye in a fresh process and save it under ``prefix``
+    as the four files of a network. ``params`` are overrides of the parameters of the
+    beds, the defaults without them; ``environment`` is set for that process beside
+    what this one has. Given: what the process reports of itself: ``seconds`` for the
+    build, ``peak_bytes``, the most memory that it held (``resource.getrusage``), and
+    ``environment``, the mark of how its numpy computes
     (``reference.sources.environment``)."""
     package = Path(os.path.abspath(vivarium_eye_vessels.__file__)).parents[1]
     tests = Path(os.path.abspath(__file__)).parent
-    arguments = [package, tests, eye, centre[0], centre[1], side, prefix]
+    overrides = json.dumps(params or {})
+    arguments = [package, tests, eye, centre[0], centre[1], side, prefix, overrides]
     run = subprocess.run(
         [
             sys.executable,
@@ -151,47 +172,134 @@ def capillary_eye_file(capillary_eye: Eye, tmp_path_factory: pytest.TempPathFact
     return path
 
 
+class FieldsOfAnEye:
+    """The plans and the fields of one eye for a test session: each is made when it is
+    first asked for and kept, so that every fixture and every test that asks for the
+    same one is given the same object.
+
+    A plan is that of the eye with the defaults of the beds, but for the rule by which
+    its drawn table is made, which the parameter ``stems`` names: ``EVERY_ROW`` or
+    ``STEMS``, and without one the rule in force. A field is the build of a square
+    field on such a plan, with every stage.
+    """
+
+    def __init__(self, eye: Eye) -> None:
+        self.eye = eye
+        self._plans: dict[int, wiring.EyePlan] = {}
+        self._builds: dict[tuple[float, float, float, int], Any] = {}
+
+    @staticmethod
+    def in_force() -> int:
+        """The rule for what a network draws that is in force: the default of the
+        parameter ``stems``."""
+        return int(bed_params.PARAMS["stems"])
+
+    @classmethod
+    def other(cls) -> int:
+        """The rule for what a network draws that is not in force."""
+        return EVERY_ROW if cls.in_force() == STEMS else STEMS
+
+    def plan(self, stems: int | None = None) -> wiring.EyePlan:
+        """The plan of the eye under a rule; under the rule in force without one."""
+        rule = self.in_force() if stems is None else stems
+        if rule not in self._plans:
+            self._plans[rule] = wiring.eye_plan(*self.eye, {"stems": rule})
+        return self._plans[rule]
+
+    def field(
+        self, centre: tuple[float, float], side: float, stems: int | None = None
+    ) -> Any:
+        """The build of the field of ``side`` mm at ``centre`` under a rule; under the
+        rule in force without one."""
+        rule = self.in_force() if stems is None else stems
+        key = (float(centre[0]), float(centre[1]), float(side), rule)
+        if key not in self._builds:
+            self._builds[key] = capillaries._built(
+                *self.eye, centre, side, plan=self.plan(rule)
+            )
+        return self._builds[key]
+
+
 @pytest.fixture(scope="session")
-def capillary_plan(capillary_eye: Eye) -> wiring.EyePlan:
+def capillary_fields(capillary_eye: Eye) -> FieldsOfAnEye:
+    """The plans and the fields of the eye of the capillary beds, under either rule
+    for what a network draws of the node table, each made once."""
+    return FieldsOfAnEye(capillary_eye)
+
+
+@pytest.fixture(scope="session")
+def capillary_plan(capillary_fields: FieldsOfAnEye) -> wiring.EyePlan:
     """The plan of the eye of the fields of the capillary beds, made once for all of
     them, with the parameters and the layer model that a field has by default."""
-    return wiring.eye_plan(*capillary_eye)
+    return capillary_fields.plan()
 
 
 @pytest.fixture(scope="session")
-def fovea_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
+def fovea_field(capillary_fields: FieldsOfAnEye) -> Any:
     """The field of 3 mm at the fovea, as its build with every stage."""
-    centre, side = FOVEA_FIELD
-    return capillaries._built(*capillary_eye, centre, side, plan=capillary_plan)
+    return capillary_fields.field(*FOVEA_FIELD)
 
 
 @pytest.fixture(scope="session")
-def small_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
+def small_field(capillary_fields: FieldsOfAnEye) -> Any:
     """The field of 1.5 mm at a centre on no lattice, inside the field at the fovea,
     as its build with every stage."""
-    centre, side = SMALL_FIELD
-    return capillaries._built(*capillary_eye, centre, side, plan=capillary_plan)
+    return capillary_fields.field(*SMALL_FIELD)
 
 
 @pytest.fixture(scope="session")
-def disc_edge_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
+def disc_edge_field(capillary_fields: FieldsOfAnEye) -> Any:
     """The field of 1.5 mm centred on the temporal edge of the nerve head, one disc
     radius from the centre of the disc towards the fovea, as its build with every
     stage."""
-    anatomy = capillary_eye[0]["anat"]
+    anatomy = capillary_fields.eye[0]["anat"]
     centre = (
         float(anatomy["disc"][0]) - float(anatomy["disc_radius"]),
         float(anatomy["disc"][1]),
     )
-    return capillaries._built(*capillary_eye, centre, DISC_EDGE_SIDE, plan=capillary_plan)
+    return capillary_fields.field(centre, DISC_EDGE_SIDE)
 
 
 @pytest.fixture(scope="session")
-def temporal_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
+def temporal_field(capillary_fields: FieldsOfAnEye) -> Any:
     """The field of 1.5 mm temporal and superior of the fovea, far from it and from
     the nerve head, as its build with every stage."""
-    centre, side = TEMPORAL_FIELD
-    return capillaries._built(*capillary_eye, centre, side, plan=capillary_plan)
+    return capillary_fields.field(*TEMPORAL_FIELD)
+
+
+@pytest.fixture(scope="session")
+def small_field_of_every_row(capillary_fields: FieldsOfAnEye) -> Any:
+    """The small field with every row of the node table drawn, whatever rule is in
+    force, as its build with every stage."""
+    return capillary_fields.field(*SMALL_FIELD, EVERY_ROW)
+
+
+@pytest.fixture(scope="session")
+def small_field_with_stems(capillary_fields: FieldsOfAnEye) -> Any:
+    """The small field with kept segments and stems drawn, whatever rule is in force,
+    as its build with every stage."""
+    return capillary_fields.field(*SMALL_FIELD, STEMS)
+
+
+@pytest.fixture(scope="session")
+def fovea_field_with_stems(capillary_fields: FieldsOfAnEye) -> Any:
+    """The field of 3 mm at the fovea with kept segments and stems drawn, whatever
+    rule is in force, as its build with every stage."""
+    return capillary_fields.field(*FOVEA_FIELD, STEMS)
+
+
+@pytest.fixture(scope="session")
+def small_field_under_the_other_rule(capillary_fields: FieldsOfAnEye) -> Any:
+    """The small field under the rule for what a network draws that is not in force,
+    as its build with every stage."""
+    return capillary_fields.field(*SMALL_FIELD, capillary_fields.other())
+
+
+@pytest.fixture(scope="session")
+def fovea_field_under_the_other_rule(capillary_fields: FieldsOfAnEye) -> Any:
+    """The field of 3 mm at the fovea under the rule for what a network draws that is
+    not in force, as its build with every stage."""
+    return capillary_fields.field(*FOVEA_FIELD, capillary_fields.other())
 
 
 @pytest.fixture(scope="session")

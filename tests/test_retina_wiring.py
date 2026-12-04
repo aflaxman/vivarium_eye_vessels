@@ -107,6 +107,25 @@ def eye_of(seed: int = SEED) -> dict[str, Any]:
     return {"seed": seed, "anat": plexus.eye_anatomy(seed), "params": plexus.parameters()}
 
 
+# The plans of this file are made of the node table as it is, every row of it drawn:
+# the trees drawn by hand and the pinned plan of the seed are laid out on that rule,
+# which is named here whatever the default of ``stems`` is. What kept segments and
+# stems make of a node table, and of its plan, is held in
+# ``test_retina_drawn_table.py``.
+EVERY_ROW = {"stems": 0}
+
+
+def eye_plan(
+    state: dict[str, Any],
+    nodes: pd.DataFrame,
+    params: dict[str, Any] | None = None,
+    layers: Layers | None = None,
+) -> wiring.EyePlan:
+    """``wiring.eye_plan`` with every row of the node table drawn, and ``params``
+    beside."""
+    return wiring.eye_plan(state, nodes, {**EVERY_ROW, **(params or {})}, layers)
+
+
 def by_hand(
     tree: dict[str, tuple[str | None, float, float, float, int, int]],
     order: list[str] | None = None,
@@ -188,7 +207,7 @@ def grown() -> list[tuple[dict[str, Any], pd.DataFrame]]:
 @pytest.fixture(scope="module")
 def plans(grown: list[tuple[dict[str, Any], pd.DataFrame]]) -> list[wiring.EyePlan]:
     """The plans of the three grown eyes."""
-    return [wiring.eye_plan(state, nodes) for state, nodes in grown]
+    return [eye_plan(state, nodes) for state, nodes in grown]
 
 
 @pytest.fixture(scope="module")
@@ -196,7 +215,7 @@ def trunk() -> tuple[wiring.EyePlan, dict[str, int]]:
     """The plan of the hand-made trunk with its rows in the mixed order, and the row
     of every name."""
     state, nodes, row = by_hand(TRUNK, MIXED)
-    return wiring.eye_plan(state, nodes), row
+    return eye_plan(state, nodes), row
 
 
 ###############################
@@ -279,7 +298,7 @@ def test_of_two_terminals_at_one_distance_the_first_child_in_the_order_of_the_ro
     }
     for order, first in (("root fork left right", "left"), ("right root left fork", "right")):
         state, nodes, row = by_hand(fork, order.split())
-        plan = wiring.eye_plan(state, nodes)
+        plan = eye_plan(state, nodes)
         flows = dict(zip(plan.pathways["terminal"], plan.pathways["flow"]))
         other = "right" if first == "left" else "left"
         # the 2 mm^2 that leave at the fork go to one of the two
@@ -297,7 +316,7 @@ def test_what_leaves_a_tree_at_a_row_is_not_below_nothing() -> None:
         "right": ("fork", 1.0, -1.0, 3.0, ARTERY, 4),
     }
     state, nodes, row = by_hand(tree)
-    plan = wiring.eye_plan(state, nodes)
+    plan = eye_plan(state, nodes)
     # 8 - 4 leave at the root, for the first of the two ends; at the fork 4 - 6 do not
     per_unit = plan.layers.traits["blood_flow"] / 60.0 / 10.0
     expected = dict(left=3.0 + 4.0, right=3.0, fork=10.0, root=10.0)
@@ -369,24 +388,31 @@ def test_every_row_is_the_node_table_as_it_is(
     assert nodes.attrs == before.attrs
 
 
-def test_the_plan_draws_every_row_while_the_parameter_stems_is_0(
-    grown: list[tuple[dict[str, Any], pd.DataFrame]], plans: list[wiring.EyePlan]
+def test_the_plan_takes_the_rule_that_the_parameter_stems_names(
+    grown: list[tuple[dict[str, Any], pd.DataFrame]],
 ) -> None:
     """Without a rule the plan takes the rule that the parameter ``stems`` names: every
-    row for 0. The rule of kept segments and stems is not in the package yet."""
-    assert bed_params.PARAMS["stems"] == 0
-    for (state, nodes), plan in zip(grown, plans):
-        drawn = wiring.every_row(nodes, plan.layers, plan.params)
-        for column in DRAWN_COLUMNS[:-1]:
-            np.testing.assert_array_equal(plan.table[column], drawn[column], err_msg=column)
-        assert plan.drawn_record == drawn.attrs["drawn"]
-        assert plan.drawn_record["rule"] == "every row"
+    row for 0, kept segments and stems for 1, each with the layers and the parameters
+    of the plan. A rule that is given is taken, whatever the parameter says."""
+    for state, nodes in grown:
+        for stems, rule, name in (
+            (0, wiring.every_row, "every row"),
+            (1, wiring.drawn_table, "stems"),
+        ):
+            plan = wiring.eye_plan(state, nodes, {"stems": stems})
+            drawn = rule(nodes, plan.layers, plan.params)
+            for column in DRAWN_COLUMNS[:-1]:
+                np.testing.assert_array_equal(
+                    plan.table[column], drawn[column], err_msg=column
+                )
+            assert plan.drawn_record == drawn.attrs["drawn"]
+            assert plan.drawn_record["rule"] == name
+            assert (plan.drawn_record["rows_of_stems"] > 0) == (stems == 1)
     state, nodes = grown[0]
-    with pytest.raises(NotImplementedError, match="stems = 1.*not in the package yet"):
-        wiring.eye_plan(state, nodes, {"stems": 1})
-    # a rule that is given is taken, whatever the parameter says
+    every = wiring.eye_plan(state, nodes, {"stems": 0})
     given = wiring.eye_plan(state, nodes, {"stems": 1}, drawn_rule=wiring.every_row)
-    pd.testing.assert_frame_equal(given.table, plans[0].table, check_exact=True)
+    pd.testing.assert_frame_equal(given.table, every.table, check_exact=True)
+    pd.testing.assert_frame_equal(given.pathways, every.pathways, check_exact=True)
 
 
 #######################
@@ -572,7 +598,7 @@ def test_a_beginning_is_drawn_under_the_name_of_its_terminal_and_then_moves_apar
     beginnings are left with a neighbour well within ``collecting_apart``."""
     state, nodes = grown[0]
     plan = plans[0]
-    pathways = wiring.eye_plan(state, nodes, {"collecting_apart": 0.0}).pathways
+    pathways = eye_plan(state, nodes, {"collecting_apart": 0.0}).pathways
     np.testing.assert_array_equal(pathways["kind"], plan.pathways["kind"])
     deep = pathways["kind"].str.contains("D").to_numpy()
     ends = pathways[["x", "y"]].to_numpy()
@@ -634,7 +660,7 @@ def test_two_beginnings_move_apart_along_their_line_by_a_quarter_of_what_they_la
         # the western beginning west of its terminal, the eastern one east of its own
         begins = {4: (0.25, np.pi), 6: (0.25, 0.0)}
 
-    plan = Outward.of_eye(state, nodes)
+    plan = Outward.of_eye(state, nodes, EVERY_ROW)
     assert type(plan) is Outward
     venous = plan.pathways[plan.pathways["vessel"] == VEIN]
     assert venous["kind"].tolist() == ["D", "D"] and not venous["widened"].any()
@@ -651,7 +677,7 @@ def test_two_beginnings_move_apart_along_their_line_by_a_quarter_of_what_they_la
         # both pushed out of reach of their terminals, and held within it
         begins = {4: (1.0, np.pi), 6: (1.0, 0.0)}
 
-    held = Far.of_eye(state, nodes, {"collecting_apart": 5.0})
+    held = Far.of_eye(state, nodes, {**EVERY_ROW, "collecting_apart": 5.0})
     venous = held.pathways[held.pathways["vessel"] == VEIN]
     away = np.hypot(venous["begin_x"] - venous["x"], venous["begin_y"] - venous["y"])
     np.testing.assert_allclose(away, within, rtol=1e-12)
@@ -675,7 +701,7 @@ def test_a_beginning_goes_back_to_its_terminal_where_the_deep_bed_is_not() -> No
     state, nodes, row = by_hand(
         two_veins(2.4 * radius), corner=(disc[0] - 1.2 * radius, disc[1])
     )
-    venous = TowardsTheDisc.of_eye(state, nodes).pathways.iloc[1:]
+    venous = TowardsTheDisc.of_eye(state, nodes, EVERY_ROW).pathways.iloc[1:]
     from_disc = np.hypot(venous["begin_x"] - disc[0], venous["begin_y"] - disc[1]) / radius
     np.testing.assert_allclose(from_disc, [1.2, 1.08], rtol=1e-12)
     assert venous["kind"].tolist() == ["D", "D"]
@@ -694,7 +720,7 @@ def test_a_beginning_goes_back_to_its_terminal_where_the_deep_bed_is_not() -> No
     # drawn 0.09 mm farther nasal: 1.36 mm and 1.64 mm from the fovea
     state, nodes, row = by_hand(two_veins(3.0), corner=(-1.45, 0.0))
     for layers, back in ((Thin.of_state(state), [True, False]), (None, [False, False])):
-        venous = Nasalward.of_eye(state, nodes, layers=layers).pathways.iloc[1:]
+        venous = Nasalward.of_eye(state, nodes, EVERY_ROW, layers).pathways.iloc[1:]
         at_the_terminal = (venous["begin_x"] == venous["x"]) & (
             venous["begin_y"] == venous["y"]
         )
@@ -706,7 +732,7 @@ def test_a_beginning_goes_back_to_its_terminal_where_the_deep_bed_is_not() -> No
 def test_two_beginnings_at_one_place_do_not_move_each_other() -> None:
     """Two points at exactly one place have no line along which to part."""
     state, nodes, row = by_hand(two_veins(0.0))
-    plan = Chosen.of_eye(state, nodes)
+    plan = Chosen.of_eye(state, nodes, EVERY_ROW)
     venous = plan.pathways[plan.pathways["vessel"] == VEIN]
     begins = venous[["begin_x", "begin_y"]].to_numpy()
     np.testing.assert_array_equal(begins[0], begins[1])
@@ -744,7 +770,7 @@ def test_a_terminal_is_named_by_its_site_or_by_the_cell_of_the_node_of_its_segme
     assert kinds[row["on_end"]] == ("I" if drawn < FED_STRAIGHT else "SI")
 
     state, nodes, in_order = by_hand(TRUNK)
-    other = wiring.eye_plan(state, nodes)
+    other = eye_plan(state, nodes)
     assert in_order != row
     by_place = {
         (x, y): (name, kind, begin_x, begin_y)
@@ -761,7 +787,7 @@ def test_a_terminal_is_named_by_its_site_or_by_the_cell_of_the_node_of_its_segme
         assert (pathway["begin_x"], pathway["begin_y"]) == (begin_x, begin_y)
     # and another eye names the same tree otherwise
     state, nodes, _ = by_hand(TRUNK, MIXED, seed=SEED + 1)
-    assert not set(wiring.eye_plan(state, nodes).pathways["name"]) & set(names.values())
+    assert not set(eye_plan(state, nodes).pathways["name"]) & set(names.values())
 
 
 def test_two_pathways_that_come_to_one_name_are_refused() -> None:
@@ -774,12 +800,12 @@ def test_two_pathways_that_come_to_one_name_are_refused() -> None:
     with pytest.raises(
         ValueError, match=f"one name: the terminals at the rows {rows[0]} and {rows[1]}"
     ):
-        wiring.eye_plan(state, nodes)
+        eye_plan(state, nodes)
     # an artery and a vein at one site are two names
     tree["down_end"] = TRUNK["down_end"]
     tree["vein_end"] = (*TRUNK["vein_end"][:5], TRUNK["up_end"][5])
     state, nodes, row = by_hand(tree, MIXED)
-    assert wiring.eye_plan(state, nodes).pathways["name"].is_unique
+    assert eye_plan(state, nodes).pathways["name"].is_unique
 
 
 #######################
@@ -935,7 +961,7 @@ def test_a_rule_may_lay_rows_of_its_own_on_the_segments_of_the_node_table() -> N
         "stems": 1,
         "rows_of_stems": 2,
     }
-    whole = wiring.eye_plan(state, nodes)
+    whole = eye_plan(state, nodes)
     np.testing.assert_array_equal(plan.pathways["name"], whole.pathways["name"])
     np.testing.assert_array_equal(plan.pathways["flow"], whole.pathways["flow"])
 
@@ -1191,7 +1217,7 @@ def test_no_field_enters_the_plan(
     """A plan is made of the eye alone, so two plans of one eye are equal: table,
     pathways, record and draws."""
     state, nodes = grown[0]
-    first, second = plans[0], wiring.eye_plan(state, nodes)
+    first, second = plans[0], eye_plan(state, nodes)
     assert second is not first
     pd.testing.assert_frame_equal(first.table, second.table, check_exact=True)
     pd.testing.assert_frame_equal(first.pathways, second.pathways, check_exact=True)
@@ -1261,7 +1287,7 @@ def test_the_plan_of_a_node_table_that_was_saved_is_the_plan_of_the_eye(
         "anat": anatomy,
         "params": plexus.parameters(COARSE_PLEXUS),
     }
-    plan = wiring.eye_plan(of_the_eye, read)
+    plan = eye_plan(of_the_eye, read)
     pd.testing.assert_frame_equal(plan.table, plans[1].table, check_exact=True)
     pd.testing.assert_frame_equal(plan.pathways, plans[1].pathways, check_exact=True)
     assert plan.anat == plans[1].anat and plan.drawn_record == plans[1].drawn_record
@@ -1280,13 +1306,14 @@ def test_a_plan_is_made_of_the_layers_and_the_landmarks_of_its_eye(
     assert plan.layers.describe() == Layers.of_state(state).describe()
     assert plan.anat == nodes.attrs["anat"] and plan.anat is not nodes.attrs["anat"]
     assert plan.anat["eye"] is not nodes.attrs["anat"]["eye"]
-    assert plan.params == bed_params.parameters() and plan.params is not bed_params.PARAMS
+    assert plan.params == bed_params.parameters(EVERY_ROW)
+    assert plan.params is not bed_params.PARAMS
 
     class Changed(Layers):
         """A layer model of the same eye that is another object."""
 
     given = Changed.of_state(state, {"t_crit": (110.0, 0.0)})
-    with_layers = wiring.eye_plan(state, nodes, {"deep_cover": 0.3}, given)
+    with_layers = eye_plan(state, nodes, {"deep_cover": 0.3}, given)
     assert with_layers.layers is given and with_layers.params["deep_cover"] == 0.3
     assert with_layers.pathways["widened"].sum() > plan.pathways["widened"].sum()
     # the blood flow of the eye is a trait of its layers
@@ -1307,7 +1334,7 @@ def test_the_parameters_of_the_plan_are_read(
     state, nodes = grown[0]
 
     def pathways(**params: Any) -> pd.DataFrame:
-        return wiring.eye_plan(state, nodes, params).pathways
+        return eye_plan(state, nodes, params).pathways
 
     arterial = pathways()["vessel"] == ARTERY
     assert set(pathways(artery_fed_straight=1.0)["kind"][arterial]) == {"I"}
@@ -1382,9 +1409,9 @@ def test_which_vessel_is_on_top_follows_its_parameters(
     x = np.linspace(-6.0, 8.0, 3001)
     y = np.linspace(-3.0, 3.0, 3001)
     disc_x = plans[0].anat["disc"][0]
-    always = wiring.eye_plan(state, nodes, {"artery_on_top": (1.0, 0.0)})
+    always = eye_plan(state, nodes, {"artery_on_top": (1.0, 0.0)})
     np.testing.assert_array_equal(always.artery_on_top(x, y), x <= disc_x)
-    wide = wiring.eye_plan(state, nodes, {"crossing_cell": 0.5})
+    wide = eye_plan(state, nodes, {"crossing_cell": 0.5})
     on_top = wide.artery_on_top(x, y)
     same_cell = (
         np.floor(np.round(x[1:], 6) / 0.5) == np.floor(np.round(x[:-1], 6) / 0.5)
@@ -1492,10 +1519,10 @@ def test_parameters_that_the_beds_do_not_have_or_cannot_mean_are_refused(
     }
     for message, params in refused.items():
         with pytest.raises(ValueError, match=message):
-            wiring.eye_plan(state, nodes, params)
+            eye_plan(state, nodes, params)
     # every parameter in force is taken as it is
     plan, _ = trunk
-    again = wiring.eye_plan(state, nodes, plan.params)
+    again = eye_plan(state, nodes, plan.params)
     pd.testing.assert_frame_equal(again.pathways, plan.pathways, check_exact=True)
 
 
@@ -1509,26 +1536,26 @@ def test_a_plan_is_made_of_one_eye(
     with pytest.raises(
         ValueError, match="not that of the eye of the growth state.*differ in"
     ):
-        wiring.eye_plan(state, other_nodes)
+        eye_plan(state, other_nodes)
     with pytest.raises(
         ValueError, match="layers are those of seed 12 and the growth state is"
     ):
-        wiring.eye_plan(state, nodes, layers=Layers.of_state(other_state))
+        eye_plan(state, nodes, layers=Layers.of_state(other_state))
     with pytest.raises(
         ValueError, match="the layer model of the eye, a layers.Layers; got dict"
     ):
-        wiring.eye_plan(state, nodes, layers={"seed": GROWN_SEEDS[0]})  # type: ignore[arg-type]
+        eye_plan(state, nodes, layers={"seed": GROWN_SEEDS[0]})  # type: ignore[arg-type]
     for no_state in (None, 11, {"seed": GROWN_SEEDS[0]}, {"anat": {"disc": [4.0, 0.5]}}):
         with pytest.raises(ValueError, match="made of its growth state.*without the anatomy"):
-            wiring.eye_plan(no_state, nodes)  # type: ignore[arg-type]
+            eye_plan(no_state, nodes)  # type: ignore[arg-type]
     without_seed = {name: state[name] for name in ("anat", "params")}
     with pytest.raises(ValueError, match="made of its growth state.*without the seed"):
-        wiring.eye_plan(without_seed, nodes)
+        eye_plan(without_seed, nodes)
     for no_seed in (None, 11.0, "11"):
         with pytest.raises(ValueError, match="without the seed"):
-            wiring.eye_plan({**without_seed, "seed": no_seed}, nodes)
+            eye_plan({**without_seed, "seed": no_seed}, nodes)
     with pytest.raises(ValueError, match="Layers.of_state takes a growth state"):
-        wiring.eye_plan({"seed": state["seed"], "anat": state["anat"]}, nodes)
+        eye_plan({"seed": state["seed"], "anat": state["anat"]}, nodes)
 
 
 def test_what_is_no_node_table_is_refused() -> None:
@@ -1539,7 +1566,7 @@ def test_what_is_no_node_table_is_refused() -> None:
 
     def refused(table: Any, message: str) -> None:
         with pytest.raises(ValueError, match=message):
-            wiring.eye_plan(state, table)
+            eye_plan(state, table)
         with pytest.raises(ValueError, match=message):
             wiring.every_row(table, layers, bed_params.parameters())
 
@@ -1563,10 +1590,10 @@ def test_what_is_no_node_table_is_refused() -> None:
     bare = nodes.copy()
     bare.attrs = {}
     with pytest.raises(ValueError, match=r"landmarks of its eye in attrs\['anat'\]"):
-        wiring.eye_plan(state, bare)
+        eye_plan(state, bare)
     bare.attrs["anat"] = {"disc": [4.6, 0.5]}
     with pytest.raises(ValueError, match=r"landmarks of its eye in attrs\['anat'\]"):
-        wiring.eye_plan(state, bare)
+        eye_plan(state, bare)
 
 
 def test_a_table_without_an_artery_that_ends_has_no_plan() -> None:
@@ -1578,14 +1605,14 @@ def test_a_table_without_an_artery_that_ends_has_no_plan() -> None:
         with pytest.raises(
             ValueError, match="no arterial tree that hands blood to a terminal"
         ):
-            wiring.eye_plan(state, nodes)
+            eye_plan(state, nodes)
     state, nodes, _ = by_hand(TRUNK)
     with pytest.raises(ValueError, match="no arterial tree that hands blood to a terminal"):
-        wiring.eye_plan(state, nodes.iloc[:0])
+        eye_plan(state, nodes.iloc[:0])
     # an eye without a vein has a plan
     arteries = {name: entry for name, entry in TRUNK.items() if not name.startswith("vein")}
     state, nodes, row = by_hand(arteries)
-    plan = wiring.eye_plan(state, nodes)
+    plan = eye_plan(state, nodes)
     assert set(plan.pathways["kind"]) <= {"I", "SI"} and len(plan.pathways) == 3
     np.testing.assert_array_equal(
         plan.pathways[["begin_x", "begin_y"]], plan.pathways[["x", "y"]]
@@ -1614,8 +1641,8 @@ def test_a_subclass_gives_other_draws(
             seen["begins"] = (vtype, site, row)
             return super()._begin_draws(vtype, site, row)
 
-    plan = Other.of_eye(state, nodes)
-    assert type(plan) is Other and type(wiring.eye_plan(state, nodes)) is wiring.EyePlan
+    plan = Other.of_eye(state, nodes, EVERY_ROW)
+    assert type(plan) is Other and type(eye_plan(state, nodes)) is wiring.EyePlan
     usual = plans[0].pathways
     even = (plan.pathways["terminal"] % 2 == 0).to_numpy()
     arterial = (plan.pathways["vessel"] == ARTERY).to_numpy()
@@ -1639,7 +1666,7 @@ def test_a_subclass_gives_other_draws(
     with pytest.raises(
         ValueError, match="Short draws the kinds as one finite number per terminal"
     ):
-        Short.of_eye(state, nodes)
+        Short.of_eye(state, nodes, EVERY_ROW)
 
     class Nowhere(wiring.EyePlan):
         def _begin_draws(
@@ -1648,7 +1675,7 @@ def test_a_subclass_gives_other_draws(
             return np.full(len(row), 0.5), np.full(len(row), np.nan)
 
     with pytest.raises(ValueError, match="Nowhere draws the directions of the beginnings"):
-        Nowhere.of_eye(state, nodes)
+        Nowhere.of_eye(state, nodes, EVERY_ROW)
 
 
 #######################
@@ -1665,7 +1692,7 @@ def test_a_plan_changes_nothing_of_its_eye(
     state_before, nodes_before = copy.deepcopy(state), nodes.copy(deep=True)
     attrs_before = copy.deepcopy(nodes.attrs)
     numpy_before, python_before = np.random.get_state(), random.getstate()
-    plan = wiring.eye_plan(state, nodes)
+    plan = eye_plan(state, nodes)
     x, y = plan.table["x"].to_numpy()[:2000], plan.table["y"].to_numpy()[:2000]
     plan.artery_on_top(x, y), plan.warp(x, y), plan.course_draws(x, y)
     plan.twig(int(plan.pathways["terminal"][0]))
@@ -1698,7 +1725,7 @@ def test_an_eye_whose_plan_is_asked_at_every_step_develops_as_one_left_alone() -
         for _ in range(steps):
             if asked:
                 nodes = geometry.vessel_nodes(state)
-                plan = wiring.eye_plan(state, nodes)
+                plan = eye_plan(state, nodes)
                 assert len(plan.pathways) > 10 and len(plan.table) == len(nodes)
                 x, y = nodes["x"].to_numpy(), nodes["y"].to_numpy()
                 plan.artery_on_top(x, y), plan.warp(x, y), plan.course_draws(x, y)
@@ -1727,7 +1754,7 @@ def test_the_plan_is_the_same_where_numpy_raises(
     state, nodes = grown[1]
     x, y = np.linspace(-2.0, 6.0, 400), np.linspace(-1.0, 1.0, 400)
     with np.errstate(all="raise"):
-        plan = wiring.eye_plan(state, nodes)
+        plan = eye_plan(state, nodes)
         draws = (plan.artery_on_top(x, y), *plan.warp(x, y), plan.course_draws(x, y))
         with pytest.raises(
             ValueError, match="no row is wider than the row of the node table"
@@ -1761,8 +1788,9 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
 ):
     """Of the modules of the capillary beds the plan imports the randomness of the
     tissue, the layer model and the parameters, and none that is built on it; like
-    them it makes no random generator. Its public names are the plan, the rule for
-    what is drawn and the rule that draws every row."""
+    them it makes no random generator. Its public names are the plan, the kind of
+    rule that says what is drawn, and the two rules: every row, and kept segments and
+    stems."""
     tree = ast.parse(Path(wiring.__file__).read_text(encoding="utf-8"))
     imported: set[str] = set()
     for node in ast.walk(tree):
@@ -1792,7 +1820,7 @@ def test_the_module_reads_the_tissue_the_layers_and_the_parameters_and_makes_no_
         for node in tree.body
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)) and not node.name.startswith("_")
     }
-    assert public == {"EyePlan", "every_row", "eye_plan"}
+    assert public == {"EyePlan", "every_row", "drawn_table", "eye_plan"}
     assigned = {
         target.id
         for node in tree.body

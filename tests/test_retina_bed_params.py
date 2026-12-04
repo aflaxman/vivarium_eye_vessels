@@ -163,7 +163,7 @@ THE_TABLE = """
     prune_reach 0.5
     prune_check_shrink 0.3
 
-    stems 0
+    stems 1
     keep_um 15.0 23.5
     keep_radii 0.8 1.2
     stem_give 1.2
@@ -329,8 +329,8 @@ def test_every_default_is_a_number_or_a_flat_tuple_of_numbers() -> None:
     }
     for name in SWITCHES:
         assert set(entries(bed_params.PARAMS[name])) <= {0, 1}, name
-    # and no network draws the stems of a drawn table until the rule for them is there
-    assert bed_params.PARAMS["stems"] == 0
+    # a network draws kept segments and stems unless it is told to draw every row
+    assert bed_params.PARAMS["stems"] == 1
 
 
 def test_a_rule_that_differs_between_the_beds_holds_one_value_for_each() -> None:
@@ -559,8 +559,8 @@ def test_a_switch_is_zero_or_one() -> None:
             ValueError, match=f"Parameter '{name}' .* is a switch and takes 0 or 1"
         ):
             bed_params.parameters({name: value})
-    assert bed_params.parameters({"stems": 1})["stems"] == 1
-    assert bed_params.parameters({"stems": 1.0, "dive": [0, 1.0, np.int64(1)]})["dive"] == (
+    assert bed_params.parameters({"stems": 0})["stems"] == 0
+    assert bed_params.parameters({"stems": 0.0, "dive": [0, 1.0, np.int64(1)]})["dive"] == (
         0,
         1,
         1,
@@ -583,7 +583,7 @@ def test_parameters_come_back_as_numbers_and_tuples_of_the_kind_of_their_default
         "wobble_steps": (6.0, 4, np.int16(5)),
         "arms_icp_feed": [np.int64(4), 0.1],
         "venous_kinds": np.array([0.4, 0.2, 0.1, 0.1, 0.1, 0.05, 0.05]),
-        "stems": np.int8(1),
+        "stems": np.int8(0),
     }
     kept = {name: repr(value) for name, value in given.items()}
     merged = bed_params.parameters(given)
@@ -595,7 +595,7 @@ def test_parameters_come_back_as_numbers_and_tuples_of_the_kind_of_their_default
     assert merged["life"] == (10, 26) and merged["wobble_steps"] == (6, 4, 5)
     assert merged["arms_icp_feed"] == (4, 0.1)
     assert merged["venous_kinds"] == (0.4, 0.2, 0.1, 0.1, 0.1, 0.05, 0.05)
-    assert merged["stems"] == 1 and type(merged["stems"]) is int
+    assert merged["stems"] == 0 and type(merged["stems"]) is int
     for name, value in merged.items():
         assert type(value) is type(bed_params.PARAMS[name]), name
         kinds = [type(entry) for entry in entries(value)]
@@ -613,7 +613,7 @@ def test_the_parameters_come_back_from_a_file_as_they_are() -> None:
     read again and merged, they are the parameters that were written."""
     for settings in (
         {},
-        {"halo": 1.2, "stems": 1, "drive": (1.04, 0.53, 0.40), "life": (10, 26)},
+        {"halo": 1.2, "stems": 0, "drive": (1.04, 0.53, 0.40), "life": (10, 26)},
     ):
         merged = bed_params.parameters(settings)
         written = json.loads(json.dumps(merged))

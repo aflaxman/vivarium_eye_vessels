@@ -376,9 +376,10 @@ PARAMS: dict[str, Any] = dict(
     # --- what a network draws of the node table -------------------------------------------
     # keep_radii, stem_give and stem_tip_share are start values: they have not been run
     # with the pattern of the beds that the other numbers were set on.
-    # a switch: 0 draws every row of the node table as it is, 1 the segments that are
-    # kept and, below them, stems
-    stems=0,
+    # a switch: 1 draws the segments of the node table that are kept and, below them,
+    # stems; 0 draws every row of the node table as it is, which is what the pattern of
+    # the beds and its other numbers were set on
+    stems=1,
     # um of lumen in an eye of average calibre: a segment of the node table is kept from
     # the first lumen on near the fovea and from the second far from it
     keep_um=(15.0, 23.5),

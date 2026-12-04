@@ -142,7 +142,8 @@ THE_BED_OF_THE_SEED: dict[str, Any] = dict(
 
 def plan_of(seed: int = SEED) -> wiring.EyePlan:
     """The plan of an eye whose node table is two short vessels drawn by hand, far from
-    everything: a request holds a plan, and the rule that is tested reads none."""
+    everything, each row of it drawn as it is, whatever the default of ``stems`` is: a
+    request holds a plan, and the rule that is tested reads none."""
     state = {"seed": seed, "anat": plexus.eye_anatomy(seed), "params": plexus.parameters()}
     nodes = pd.DataFrame(
         {
@@ -160,7 +161,7 @@ def plan_of(seed: int = SEED) -> wiring.EyePlan:
     )
     nodes.attrs["anat"] = geometry.landmarks(state["anat"])
     nodes.attrs["stats"] = {}
-    return wiring.eye_plan(state, nodes)
+    return wiring.eye_plan(state, nodes, {"stems": 0})
 
 
 PLAN = plan_of()

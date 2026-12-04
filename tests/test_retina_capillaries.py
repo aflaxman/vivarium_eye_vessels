@@ -16,6 +16,13 @@ fovea fixture, the removal of dead branches against a graph library. Tests of th
 three requirements of a field (the same tissue in every field, the reach of its rules,
 the same bytes) stand in ``test_retina_capillaries_rules.py``.
 
+What a network draws of the node table has two rules: every row as it is, or kept
+segments and stems. The four fields of the session are built under the rule that is in
+force; what is asked of every field is asked of the small field under the other rule
+as well, and what is asked at the fovea of the field of 3 mm under the other rule, so
+that both are held whichever is the default. The rule itself has its tests in
+``test_retina_drawn_table.py``.
+
 A bed is the same on one machine and one numerical library, in every field and every
 process; between machines it can differ in a few nodes of ten thousand, because growth
 turns the last digit of an exponential into another course of a capillary. No test
@@ -39,7 +46,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
-from conftest import CAPILLARY_EYE_SEED, SMALL_FIELD, field_in_a_process
+from conftest import (
+    CAPILLARY_EYE_SEED,
+    EVERY_ROW,
+    SMALL_FIELD,
+    FieldsOfAnEye,
+    field_in_a_process,
+)
 from reference import compare, convert, record_stages, sources
 from scipy import sparse
 from scipy.sparse import csgraph
@@ -66,6 +79,12 @@ Tables = tuple[pd.DataFrame, pd.DataFrame]
 
 UM = 1e-3
 FIXTURES = ("fovea_field", "small_field", "disc_edge_field", "temporal_field")
+# The four fixtures are built under the rule for what a network draws of the node table
+# that is in force. With them stands the small field under the other rule, so that what
+# is asked of every field is asked under both: every row drawn, and kept segments with
+# stems.
+UNDER_BOTH_RULES = (*FIXTURES, "small_field_under_the_other_rule")
+FOVEA_UNDER_BOTH_RULES = ("fovea_field", "fovea_field_under_the_other_rule")
 # The roles of the pieces of a network by their numbers in its files.
 KEPT, STEM, ARTERIOLE, VENULE, ARTERIOLE_BETWEEN, VENULE_BETWEEN = 0, 1, 2, 3, 4, 5
 COLLECTING, CAPILLARY_OF_A_BED, RING, INNERMOST, RADIAL, BETWEEN = 6, 7, 8, 9, 10, 11
@@ -76,6 +95,17 @@ PASSING, DRAINING, FEEDING = 0, 1, 2
 def columns(table: pd.DataFrame, *names: str) -> tuple[np.ndarray, ...]:
     """Columns of a table as arrays."""
     return tuple(table[name].to_numpy() for name in names)
+
+
+def field_of(fixture: str) -> str:
+    """The field that a fixture builds, by the name of the fixture."""
+    return fixture.split("_field")[0]
+
+
+def with_stems(build: Any) -> bool:
+    """Whether a field was built with kept segments and stems, and not with every row
+    of the node table."""
+    return bool(build.params["stems"] == 1)
 
 
 def in_square(x: np.ndarray, y: np.ndarray, square: tissue.Box, inset: float = 0.0) -> Any:
@@ -454,14 +484,15 @@ ROLES_OF_THE_FORMAT = {
     RADIAL: ((CAPILLARY,), (NERVE_FIBRE,)),
     BETWEEN: ((CAPILLARY,), (BETWEEN_BEDS,)),
 }
-# The roles that a fixture has no piece of. No field has a stem while every row of the
-# node table is drawn; the ring and the innermost capillaries of the deeper beds lie at
-# the fovea; and the nerve fibre layer of the temporal field is too thin for a bed.
-ROLES_WITHOUT_A_PIECE = {
-    "fovea_field": {STEM},
-    "small_field": {STEM},
-    "disc_edge_field": {STEM, RING, INNERMOST},
-    "temporal_field": {STEM, RING, INNERMOST, RADIAL},
+# The roles that a field has no piece of, whatever is drawn of the node table: the
+# ring and the innermost capillaries of the deeper beds lie at the fovea, and the nerve
+# fibre layer of the temporal field is too thin for a bed. With every row of the node
+# table drawn no field has a stem besides.
+ROLES_WITHOUT_A_PIECE: dict[str, set[int]] = {
+    "fovea": set(),
+    "small": set(),
+    "disc_edge": {RING, INNERMOST},
+    "temporal": {RING, INNERMOST, RADIAL},
 }
 
 
@@ -470,21 +501,25 @@ def network_of(build: Any) -> capillary_anatomy.Network:
     return capillary_anatomy.network(*build.result)
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_a_field_is_a_valid_network_with_the_roles_of_the_format(
     fixture: str, request: pytest.FixtureRequest, tmp_path: Path
 ) -> None:
     """Every fixture passes ``validate``, has the kinds and the beds that its roles
     have in the format, names no pathway that its description does not list, solves no
-    flow, and comes back from its four files as it is."""
-    nodes, segments, meta, layer_grid = request.getfixturevalue(fixture).result
+    flow, and comes back from its four files as it is. It has a piece of every role
+    that its place in the eye lets it have, and a piece of a stem exactly where stems
+    are drawn."""
+    build = request.getfixturevalue(fixture)
+    nodes, segments, meta, layer_grid = build.result
     interchange.validate(nodes, segments, meta, layer_grid)
     role, kind, bed, pathway = columns(segments, "role", "kind", "bed", "pathway")
     assert tuple(sorted(ROLES_OF_THE_FORMAT)) == tuple(range(len(interchange.ROLES)))
     assert meta["roles"] == list(interchange.ROLES)
-    assert set(range(len(interchange.ROLES))) - set(np.unique(role).tolist()) == (
-        ROLES_WITHOUT_A_PIECE[fixture]
+    without = ROLES_WITHOUT_A_PIECE[field_of(fixture)] | (
+        set() if with_stems(build) else {STEM}
     )
+    assert set(range(len(interchange.ROLES))) - set(np.unique(role).tolist()) == without
     for of, (kinds, labels) in ROLES_OF_THE_FORMAT.items():
         assert np.isin(kind[role == of], kinds).all(), of
         assert np.isin(bed[role == of], labels).all(), of
@@ -523,33 +558,47 @@ def test_a_field_is_a_valid_network_with_the_roles_of_the_format(
 
 
 def assert_drawn_as_the_node_table(
-    network: Any, table: pd.DataFrame, saved: tissue.Box, longest: float, kept: np.ndarray
+    network: Any, table: pd.DataFrame, saved: tissue.Box, longest: float, drawn: pd.DataFrame
 ) -> None:
-    """Hold the drawn pieces of a network to the node table of its eye, of which the
-    drawn table keeps the rows ``kept`` (bool per row) as they are.
+    """Hold the drawn pieces of a network to the node table of its eye and to the drawn
+    table that a rule made of it (``drawn``, with the columns that a rule returns).
 
-    The pieces of the kept segments lie on the segments of the node table (1e-9 mm),
-    each from the side of the parent and at most ``longest`` long, with the lumen and
-    the type of its row to the last bit; a node that is a row of the table stands at
-    its place; and a kept segment that lies in what is saved, the square ``saved``, is
-    there in all of its length.
+    A piece of a kept segment lies on a row of the node table that the drawn table
+    keeps and has the lumen of that row to the last bit; a piece of a stem lies on a
+    row that is not kept and has the lumen of a row of the stem on that segment. Every
+    drawn piece lies on the segment of its row (1e-9 mm), from the side of the parent,
+    is at most ``longest`` long and has the type of its row. A node that is a row of
+    the node table stands at its place. And what the drawn table has of a segment that
+    lies in what is saved, the square ``saved``, is there in all of its length: all of
+    a kept segment, and of a segment with a stem as far as the stem runs on it.
     """
     nodes, segments = network[0], network[1]
     x, y, parent, radius, vtype = columns(table, "x", "y", "parent", "radius", "vtype")
     a, b, role, on = columns(segments, "a", "b", "role", "tree_segment")
     at_x, at_y, row_of = columns(nodes, "x", "y", "tree_node")
+    of_stem = drawn["role"].to_numpy() == STEM
+    kept = np.zeros(len(table), dtype=bool)
+    kept[drawn["node"].to_numpy()[~of_stem]] = True
+    stem_x, stem_y, stem_on, stem_lumen = (
+        drawn[name].to_numpy()[of_stem] for name in ("x", "y", "segment", "radius")
+    )
+    with_a_stem = np.zeros(len(table), dtype=bool)
+    with_a_stem[stem_on] = True
+    assert not (kept & with_a_stem).any()
 
-    drawn = np.isin(role, (KEPT, STEM))
-    assert drawn.sum() > 300 and (on[drawn] >= 0).all() and (on[~drawn] == -1).all()
-    row = on[drawn]
+    pieces = np.isin(role, (KEPT, STEM))
+    assert pieces.sum() > 300 and (on[pieces] >= 0).all() and (on[~pieces] == -1).all()
+    row = on[pieces]
     above = parent[row]
-    assert kept[row].all() and (above >= 0).all()
+    assert (above >= 0).all()
+    of_kept = role[pieces] == KEPT
+    assert np.array_equal(of_kept, kept[row]) and np.array_equal(~of_kept, with_a_stem[row])
 
     # both ends on the segment from the parent to the row, the first nearer the parent
     along_x, along_y = x[row] - x[above], y[row] - y[above]
     length = np.hypot(along_x, along_y)
     way = {}
-    for end, node in (("a", a[drawn]), ("b", b[drawn])):
+    for end, node in (("a", a[pieces]), ("b", b[pieces])):
         from_x, from_y = at_x[node] - x[above], at_y[node] - y[above]
         way[end] = (from_x * along_x + from_y * along_y) / length
         beside = (from_x * along_y - from_y * along_x) / length
@@ -557,50 +606,65 @@ def assert_drawn_as_the_node_table(
         assert way[end].min() >= -1e-9 and (way[end] - length).max() <= 1e-9
     assert (way["a"] < way["b"]).all()
 
-    assert np.array_equal(segments["radius"].to_numpy()[drawn], radius[row])
-    assert np.array_equal(segments["kind"].to_numpy()[drawn], vtype[row])
-    assert (segments["bed"].to_numpy()[drawn] == SUPERFICIAL).all()
+    lumen = segments["radius"].to_numpy()[pieces]
+    assert np.array_equal(lumen[of_kept], radius[row[of_kept]])
+    lumens_of_stems = set(zip(stem_on.tolist(), stem_lumen.tolist()))
+    assert set(zip(row[~of_kept].tolist(), lumen[~of_kept].tolist())) <= lumens_of_stems
+    assert np.array_equal(segments["kind"].to_numpy()[pieces], vtype[row])
+    assert (segments["bed"].to_numpy()[pieces] == SUPERFICIAL).all()
 
-    # a node of the network that is a row of the node table stands at its place, no
-    # row is two nodes, and off the border of what is saved a drawn piece ends at it
+    # a node of the network that is a row of the node table stands at its place: a kept
+    # row to the last bit, the row with which a stem reaches a node to the last digits
+    # of the arithmetic that lays it there. No row is two nodes, and off the border of
+    # what is saved a drawn piece ends at it
     is_row = np.flatnonzero(row_of >= 0)
     assert len(is_row) > 100 and len(np.unique(row_of[is_row])) == len(is_row)
-    assert kept[row_of[is_row]].all()
-    assert np.array_equal(at_x[is_row], x[row_of[is_row]])
-    assert np.array_equal(at_y[is_row], y[row_of[is_row]])
+    as_it_is = kept[row_of[is_row]]
+    assert (as_it_is | with_a_stem[row_of[is_row]]).all()
+    assert np.array_equal(at_x[is_row][as_it_is], x[row_of[is_row]][as_it_is])
+    assert np.array_equal(at_y[is_row][as_it_is], y[row_of[is_row]][as_it_is])
+    away = np.hypot(at_x[is_row] - x[row_of[is_row]], at_y[is_row] - y[row_of[is_row]])
+    assert away.max() <= 1e-12
     off_the_border = in_square(at_x[is_row], at_y[is_row], saved, inset=0.02)
-    assert ends_of(len(nodes), a, b, drawn)[is_row[off_the_border]].all()
+    assert ends_of(len(nodes), a, b, pieces)[is_row[off_the_border]].all()
 
-    # the whole length of every kept segment that lies in what is saved
+    # all of the length that the drawn table has of every segment in what is saved: a
+    # stem runs on a segment as far as its farthest row there
+    upper = np.maximum(parent, 0)
+    asked = np.hypot(x - x[upper], y - y[upper])
+    farthest = np.zeros(len(table))
+    np.maximum.at(
+        farthest, stem_on, np.hypot(stem_x - x[parent[stem_on]], stem_y - y[parent[stem_on]])
+    )
+    asked = np.where(with_a_stem, farthest, asked)
     inside = in_square(x, y, saved, inset=1e-6)
-    whole = np.flatnonzero((parent >= 0) & kept & inside & inside[np.maximum(parent, 0)])
-    piece = np.hypot(at_x[a] - at_x[b], at_y[a] - at_y[b])[drawn]
+    whole = np.flatnonzero((parent >= 0) & (kept | with_a_stem) & inside & inside[upper])
+    piece = np.hypot(at_x[a] - at_x[b], at_y[a] - at_y[b])[pieces]
     covered = np.bincount(row, weights=piece, minlength=len(table))[whole]
-    asked = np.hypot(x[whole] - x[parent[whole]], y[whole] - y[parent[whole]])
-    assert len(whole) > 100 and np.abs(covered - asked).max() <= 1e-9
+    assert len(whole) > 100 and np.abs(covered - asked[whole]).max() <= 1e-9
     assert piece.max() <= longest + 1e-12
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
-def test_the_drawn_vessels_of_a_field_are_those_of_the_node_table(
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
+def test_the_drawn_vessels_of_a_field_are_those_of_the_drawn_table(
     fixture: str, request: pytest.FixtureRequest, capillary_eye: Eye
 ) -> None:
-    """The pieces of the kept segments lie on the segments of the node table with the
-    lumens and the types of its rows, carry the rows that they are and lie on, and
-    cover every segment that lies in what is saved. With every row drawn no piece is
-    a stem."""
+    """The pieces of the kept segments and of the stems lie on the segments of the node
+    table with the lumens of the drawn table and the types of its rows, carry the rows
+    that they are and lie on, and cover all that the drawn table has of every segment
+    in what is saved. A piece is one of a stem exactly on the rows of stems: with
+    every row of the node table drawn, none is."""
     build = request.getfixturevalue(fixture)
     segments, meta = build.result[1], build.result[2]
-    table = capillary_eye[1]
-    assert meta["drawn"]["rule"] == "every row" and not (segments["role"] == STEM).any()
-    assert meta["drawn"]["rows_kept"] == meta["drawn"]["rows_of_the_node_table"] == len(table)
-    assert (segments["role"] == KEPT).sum() > 2000
+    table, record = capillary_eye[1], meta["drawn"]
+    assert record["rule"] == ("stems" if with_stems(build) else "every row")
+    assert record["rows_of_the_node_table"] == len(table)
+    assert (record["rows_kept"] == len(table)) == (not with_stems(build))
+    assert (record["rows_of_stems"] > 0) == with_stems(build)
+    assert bool((segments["role"] == STEM).any()) == with_stems(build)
+    assert (segments["role"] == KEPT).sum() > (300 if with_stems(build) else 2000)
     assert_drawn_as_the_node_table(
-        build.result,
-        table,
-        build.saved,
-        build.params["tree_piece"],
-        np.ones(len(table), dtype=bool),
+        build.result, table, build.saved, build.params["tree_piece"], build.plan.table
     )
 
 
@@ -633,7 +697,9 @@ def whole_parts(net: capillary_anatomy.Network) -> dict[str, int]:
     }
 
 
-@pytest.mark.parametrize("fixture", ("fovea_field", "small_field"))
+@pytest.mark.parametrize(
+    "fixture", ("fovea_field", "small_field", "small_field_under_the_other_rule")
+)
 def test_every_vessel_of_a_field_lies_on_a_way_from_an_artery_to_a_vein(
     fixture: str, request: pytest.FixtureRequest
 ) -> None:
@@ -644,23 +710,27 @@ def test_every_vessel_of_a_field_lies_on_a_way_from_an_artery_to_a_vein(
 
     The margin that is saved about the field is where the border cuts vessels: a part
     that goes on outside what is saved is judged by its vessels in the field, not as a
-    part."""
-    net = network_of(request.getfixturevalue(fixture))
+    part. With every row of the node table drawn its thin vessels cut the beds into
+    parts, some of which a field holds whole; with stems the beds of a field hang
+    together and go on beyond its border."""
+    build = request.getfixturevalue(fixture)
+    net = network_of(build)
     found = capillary_anatomy.without_a_way(net)
     assert found["vessels"] > 1500
     assert found["blind_ends"] == 0
     assert found["on_no_way"] == 0 and found["on_no_way_mm"] == 0
     parts = whole_parts(net)
-    assert parts["parts"] >= 1 and parts["on_both_sides"] == parts["parts"]
+    assert parts["on_both_sides"] == parts["parts"]
+    assert parts["parts"] >= (0 if with_stems(build) else 1)
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_a_terminal_is_bare_exactly_where_the_description_lists_it(
-    fixture: str, request: pytest.FixtureRequest, capillary_eye: Eye
+    fixture: str, request: pytest.FixtureRequest
 ) -> None:
     """The terminals of the field at which no vessel stands that is not drawn are those
     that the description lists as left bare, by place and type; off the border of what
-    is saved a node with one piece is a terminal or a root of the node table; and a
+    is saved a node with one piece is a terminal or a root of the drawn table; and a
     terminal that was bare after the removal and is not listed was tied: by one vessel
     to a node of a bed in reach, from the terminal of an artery and to that of a vein,
     an arteriole or a venule of the superficial bed or one between beds."""
@@ -688,12 +758,17 @@ def test_a_terminal_is_bare_exactly_where_the_description_lists_it(
         # on the nerve head a twig finds no bed in reach
         assert len(in_field) > 5
 
-    parent = capillary_eye[1]["parent"].to_numpy()
-    children = np.bincount(parent[parent >= 0], minlength=len(parent))
+    # the terminals and the roots of the drawn table, by their places: with every row
+    # drawn they are rows of the node table, and the network says which
+    of_plan = build.plan.table
+    ends_or_roots = ((of_plan["children"] == 0) | (of_plan["parent"] < 0)).to_numpy()
+    there = cKDTree(of_plan[["x", "y"]].to_numpy()[ends_or_roots])
     single = (net.degree() == 1) & in_square(net.x, net.y, build.saved, inset=0.02)
-    row = nodes["tree_node"].to_numpy()[single]
-    assert (row >= 0).all()
-    assert ((children[row] == 0) | (parent[row] < 0)).all()
+    if single.any():
+        assert there.query(np.column_stack([net.x[single], net.y[single]]))[0].max() <= 1e-12
+    if not with_stems(build):
+        row = nodes["tree_node"].to_numpy()[single]
+        assert (row >= 0).all() and ends_or_roots[row].all()
 
     graph, ties, of_trees = build.graph, build.ties.vessels, len(build.drawn.x)
     role = ties["role"].to_numpy()
@@ -711,7 +786,7 @@ def test_a_terminal_is_bare_exactly_where_the_description_lists_it(
         graph.x[terminal] - graph.x[of_a_bed], graph.y[terminal] - graph.y[of_a_bed]
     )
     assert away.max() <= build.params["tip_tie_reach"]
-    if fixture in ("fovea_field", "small_field"):
+    if field_of(fixture) in ("fovea", "small"):
         assert listed["tied"] >= 0.9 * listed["terminals"] and not bare.any()
 
 
@@ -819,7 +894,7 @@ def ring_of(build: Any) -> dict[str, Any]:
     }
 
 
-@pytest.mark.parametrize("fixture", ("fovea_field", "second_eye_field"))
+@pytest.mark.parametrize("fixture", (*FOVEA_UNDER_BOTH_RULES, "second_eye_field"))
 def test_the_terminal_ring_is_one_closed_chain_on_the_declared_outline(
     fixture: str, request: pytest.FixtureRequest
 ) -> None:
@@ -838,7 +913,8 @@ def test_the_terminal_ring_is_one_closed_chain_on_the_declared_outline(
     graph, course, of_box, p = build.graph, build.courses, build.fields, build.params
     ring = ring_of(build)
     links, count = ring["links"], len(ring["places"])
-    assert (count > 180) == (fixture == "fovea_field") and count >= 24
+    of_the_fixtures = field_of(fixture) == "fovea"
+    assert (count > 180) == of_the_fixtures and count >= 24
 
     # as laid: one capillary from every place of the chain to the next, a little
     # outside the declared outline
@@ -874,12 +950,12 @@ def test_the_terminal_ring_is_one_closed_chain_on_the_declared_outline(
     assert found["chain_closed"]
     assert found["pieces"] - found["off_chain"] == len(ring["pieces"])
     assert found["pieces"] == int((segments["role"] == RING).sum())
-    assert found["closed"] == (fixture == "fovea_field")
+    assert found["closed"] == of_the_fixtures
 
     # every other capillary of the role comes within ring_depth of the outline, as
     # the rule of the innermost vessels reads it: at its ends, quarters and middle
     beside = ring["beside"]
-    assert (len(beside) == 0) == (fixture == "fovea_field")
+    assert (len(beside) == 0) == of_the_fixtures
     assert (graph.bed[beside] == SUPERFICIAL).all()
     share = np.linspace(0.0, 1.0, 5)
     along_x = (
@@ -897,12 +973,15 @@ def test_the_terminal_ring_is_one_closed_chain_on_the_declared_outline(
     assert of_box.outside(SUPERFICIAL, net.x[of_made], net.y[of_made]).min() >= -3 * UM
 
 
-def test_the_sleeve_of_an_artery_holds_and_a_vein_has_none(fovea_field: Any) -> None:
+@pytest.mark.parametrize("fixture", FOVEA_UNDER_BOTH_RULES)
+def test_the_sleeve_of_an_artery_holds_and_a_vein_has_none(
+    fixture: str, request: pytest.FixtureRequest
+) -> None:
     """Beside the drawn arteries of 20 um and more the superficial bed has less than a
     fifth of its plateau within 20 um of the wall (a tenth is what the pattern is to
     have; this is here to catch a sleeve that leaks), and beside the drawn veins it
     reaches half of its plateau within 10 um of the wall."""
-    zone = capillary_anatomy.free_zone(network_of(fovea_field))
+    zone = capillary_anatomy.free_zone(network_of(request.getfixturevalue(fixture)))
     arteries, veins = (
         zone.loc["kept arteries of 20 to 70 um"],
         zone.loc["kept veins under 45 um"],
@@ -913,7 +992,7 @@ def test_the_sleeve_of_an_artery_holds_and_a_vein_has_none(fovea_field: Any) -> 
     assert veins["half_plateau_um"] <= 10.0
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_every_vessel_of_a_field_lies_at_a_depth_of_its_own(
     fixture: str, request: pytest.FixtureRequest
 ) -> None:
@@ -1015,7 +1094,7 @@ def test_the_layer_grid_of_a_field_holds_the_surfaces_of_its_eye(
         assert np.array_equal(layer_grid[name], boundaries[name].astype(np.float32)), name
 
 
-@pytest.mark.parametrize("fixture", FIXTURES)
+@pytest.mark.parametrize("fixture", UNDER_BOTH_RULES)
 def test_the_description_of_a_field_says_what_it_was_built_of(
     fixture: str, request: pytest.FixtureRequest, capillary_eye: Eye
 ) -> None:
@@ -1075,7 +1154,7 @@ def test_the_description_of_a_field_says_what_it_was_built_of(
     assert 0.1 < declared.min() and declared.max() < 0.7
     saves_the_ring = bool((segments["role"] == RING).any())
     assert (zone["outline_mm"] is not None) == saves_the_ring
-    assert saves_the_ring == (RING not in ROLES_WITHOUT_A_PIECE[fixture])
+    assert saves_the_ring == (RING not in ROLES_WITHOUT_A_PIECE[field_of(fixture)])
 
     # the pathways of the built box, their collecting venules, the crossings
     units = meta["pathways"]
@@ -1101,7 +1180,9 @@ def test_the_description_of_a_field_says_what_it_was_built_of(
     for crossing in meta["crossings"]:
         assert set(crossing) == set(interchange.DESCRIPTION_KEYS["crossings"])
         assert isinstance(crossing["artery_on_top"], bool)
-    assert len(meta["crossings"]) == len(build.drawn.crossings) > 10
+    # with stems the thin vessels are not drawn, and fewer cross
+    assert len(meta["crossings"]) == len(build.drawn.crossings)
+    assert len(meta["crossings"]) > (5 if with_stems(build) else 10)
 
     # the removal and the ties
     removed = meta["removed"]
@@ -1124,19 +1205,24 @@ def test_the_description_of_a_field_says_what_it_was_built_of(
 
     assert set(meta["flow"]) == {"solved", "note"} and isinstance(meta["flow"]["note"], str)
     assert set(meta["parameters"]) == {"layers", "fields"}
-    assert meta["parameters"]["fields"] == from_a_file(capillaries.parameters())
+    in_force = capillaries.parameters({"stems": build.params["stems"]})
+    assert meta["parameters"]["fields"] == from_a_file(in_force)
     assert meta["parameters"]["layers"] == from_a_file(layers.describe())
     assert meta["provenance"] == from_a_file(table.attrs["metadata"])
     assert (
         set(meta["provenance"]) == PROVENANCE and meta["provenance"]["seed"] == state["seed"]
     )
+    of_rule = build.plan.table["role"].to_numpy()
+    assert meta["drawn"] == build.plan.drawn_record
     assert meta["drawn"] == {
-        "rule": "every row",
+        "rule": "stems" if with_stems(build) else "every row",
         "rows_of_the_node_table": len(table),
-        "rows_kept": len(table),
-        "stems": 0,
-        "rows_of_stems": 0,
+        "rows_kept": int((of_rule == KEPT).sum()),
+        "stems": meta["drawn"]["stems"],
+        "rows_of_stems": int((of_rule == STEM).sum()),
     }
+    assert (meta["drawn"]["stems"] > 3000) == with_stems(build)
+    assert with_stems(build) or meta["drawn"]["rows_kept"] == len(table)
 
 
 def assert_the_same_network(made: Any, first: Any) -> None:
@@ -1853,12 +1939,12 @@ def no_row_under_15_um(
 
 
 def test_a_field_is_built_of_the_drawn_table_of_another_rule(
-    capillary_eye: Eye, little_field: Any
+    capillary_eye: Eye, capillary_fields: FieldsOfAnEye
 ) -> None:
     """A plan whose drawn table leaves out the rows under 15 um of lumen gives a valid
     field: its drawn pieces lie on the kept rows of the node table, which they name by
-    the numbers of the node table and not of the drawn table, its beds stand, and its
-    description names the rule."""
+    the numbers of the node table and not of the drawn table, and are fewer than with
+    every row drawn; its beds stand, and its description names the rule."""
     state, table = capillary_eye
     centre, side = LITTLE_FIELD
     plan = wiring.eye_plan(state, table, drawn_rule=no_row_under_15_um)
@@ -1879,11 +1965,11 @@ def test_a_field_is_built_of_the_drawn_table_of_another_rule(
         centre[1] - side / 2 - 0.4,
         centre[1] + side / 2 + 0.4,
     )
-    assert_drawn_as_the_node_table(made, table, (x0, x1, y0, y1), 0.012, kept)
+    assert_drawn_as_the_node_table(made, table, (x0, x1, y0, y1), 0.012, plan.table)
     drawn = segments["role"] == KEPT
     assert 2000.0 * segments["radius"][drawn].min() >= 15.0
-    usual = little_field.result[1]
-    assert 300 < drawn.sum() < (usual["role"] == KEPT).sum()
+    of_every_row = capillary_fields.field(centre, side, EVERY_ROW).result[1]
+    assert 300 < drawn.sum() < (of_every_row["role"] == KEPT).sum()
     # a row of the node table has another number in the drawn table
     assert (nodes["tree_node"].max() >= len(plan.table)) and not (
         segments["role"] == STEM
@@ -2008,8 +2094,9 @@ def test_the_removal_takes_what_the_blocks_of_the_graph_say(fovea_field: Any) ->
     assert on_a_way.sum() > 0.95 * not_drawn.sum() and (stays & ~on_a_way).any()
 
 
+@pytest.mark.parametrize("fixture", FOVEA_UNDER_BOTH_RULES)
 def test_the_places_of_a_field_keep_the_rules_of_their_pathways(
-    fovea_field: Any, disc_edge_field: Any
+    fixture: str, request: pytest.FixtureRequest, disc_edge_field: Any
 ) -> None:
     """The places at which the beds of the fovea fixture meet its trees: none of the
     superficial bed in a sleeve, and all of them ports, none of a deeper bed; a place
@@ -2019,7 +2106,7 @@ def test_the_places_of_a_field_keep_the_rules_of_their_pathways(
     from every draining place of the deep bed; a collecting venule is a chain of
     places a step apart, a little more where it swirls, whose lumen rises to its foot;
     and on the nerve head every pathway has the superficial kind alone."""
-    build = fovea_field
+    build = request.getfixturevalue(fixture)
     p, plan, drawn, of_box = build.params, build.plan, build.drawn, build.fields
     standing = {
         label: build.beds[label].places for label in (SUPERFICIAL, INTERMEDIATE, DEEP)
@@ -2038,7 +2125,7 @@ def test_the_places_of_a_field_keep_the_rules_of_their_pathways(
     free = tips["free"].to_numpy()
     assert np.array_equal(free, np.where(sleeve > 8 * UM, 5, 4))
     assert np.array_equal(free, np.ceil((sleeve + p["vessel_band"]) / p["step"]) + 2)
-    assert (free == 4).sum() > 1000 and (free == 5).sum() >= 3
+    assert (free == 4).sum() > 900 and (free == 5).any()
 
     # feeding and draining rows of twigs
     x, y = columns(plan.table, "x", "y")
@@ -2047,7 +2134,7 @@ def test_the_places_of_a_field_keep_the_rules_of_their_pathways(
         only = len(pathway.on_twig) == 1
         rows[pathway.vessel] += [(row, only) for row in pathway.on_twig]
     feeding, draining = (np.array([row for row, _ in rows[of]]) for of in (ARTERY, VEIN))
-    assert len(feeding) > 300 and len(draining) > 300
+    assert len(feeding) > 200 and len(draining) > 200
     near = cKDTree(np.column_stack([x[draining], y[draining]])).query_ball_point(
         np.column_stack([x[feeding], y[feeding]]), p["apart"]
     )
@@ -2098,14 +2185,17 @@ def test_the_places_of_a_field_keep_the_rules_of_their_pathways(
     assert {unit.kind for unit in build.pathways.values()} > {"S"}
 
 
-def test_the_sleeves_of_the_fovea_fixture_are_those_of_its_arteries(fovea_field: Any) -> None:
+@pytest.mark.parametrize("fixture", FOVEA_UNDER_BOTH_RULES)
+def test_the_sleeves_of_the_fovea_fixture_are_those_of_its_arteries(
+    fixture: str, request: pytest.FixtureRequest
+) -> None:
     """A node of a drawn artery of 20 um and more whose lower wall comes within 30 um
     of the sheet of the superficial bed, more than 150 um outside the declared outline,
     has a sleeve of its radius and 0.4 to 1.6 times the clearance of the eye. There is
     none on an artery of 12 um and less, on a twig of 15 um and less, on a vein and
     within 50 um of the outline. And a sleeve counts exactly where its number exceeds
     the radius by more than 2 um."""
-    build = fovea_field
+    build = request.getfixturevalue(fixture)
     drawn, layers, of_box = build.drawn, build.layers, build.fields
     artery = drawn.vtype == ARTERY
     lumen = 2000.0 * drawn.radius
@@ -2124,7 +2214,7 @@ def test_the_sleeves_of_the_fovea_fixture_are_those_of_its_arteries(fovea_field:
     assert of_box.in_sleeve(drawn.x[whole], drawn.y[whole]).all()
 
     none = ~artery | (lumen <= 12.0) | (drawn.on_twig & (lumen <= 15.0)) | (outside < 50 * UM)
-    assert (~artery).sum() > 5000 and (artery & none).sum() > 2000
+    assert (~artery).sum() > 5000 and (artery & none).sum() > 1000
     assert (drawn.sleeve[none] == 0).all() and not drawn.has_sleeve[none].any()
     assert np.array_equal(drawn.has_sleeve, drawn.sleeve > drawn.radius + 2 * UM)
     # a number that is too small to count is a number all the same
@@ -2191,9 +2281,11 @@ def test_a_layer_model_of_ones_own_thins_the_bed_of_which_it_asks_nothing(
 ###########################################
 
 # What two builds of the small field may differ in where numpy computes otherwise, as
-# shares of its nodes and of its pieces: three times what it differs in on the machine
-# of the reference with numpy's AVX-512 code switched off (5 nodes of 39,475 and 6
-# pieces of 41,223 without a partner within 1e-9 mm).
+# shares of its nodes and of its pieces: three times what the field of every row differs
+# in on the machine of the reference with numpy's AVX-512 code switched off (5 nodes of
+# 39,475 and 6 pieces of 41,223 without a partner within 1e-9 mm). The field with
+# stems, which the fixture is by default, differs in less there: 1 node of 37,315 and 3
+# pieces of 38,912.
 OTHERWISE = {"nodes_alone": 3 * 5 / 39_475, "pieces_alone": 3 * 6 / 41_223}
 
 
@@ -2317,32 +2409,58 @@ def sampled(network: Any) -> np.ndarray:
 
 
 # The small field of the eye of the fixtures as the package builds it, with every draw
-# its own: measured where numpy computes as it did when the reference networks were
-# made. ``whole`` is ``whole_of`` the field, the rest ``counted`` of it. To be measured
-# again, and said to be, when the pattern is meant to change.
-THE_SMALL_FIELD = {
-    "whole": "6bd1bc56c77167e5b6b0ed179b2c6abf92c98b37e4ca9824c01d4762a6674746",
-    "nodes": 39475,
-    "pieces_by_role": [3318, 0, 1948, 1247, 818, 259, 263, 30513, 264, 356, 1063, 1174],
-    "length_by_bed_mm": [13.3338176, 158.79882, 126.768466, 105.065653, 26.107554],
-    "radius_by_role_um": [
-        9.75298912,
-        0.0,
-        3.94954715,
-        4.56698123,
-        5.99681812,
-        6.61405548,
-        8.41289935,
-        3.11146622,
-        3.05180795,
-        3.07469167,
-        3.24156209,
-        3.24053565,
-    ],
+# its own, under each of the two rules for what a network draws of the node table:
+# measured where numpy computes as it did when the reference networks were made.
+# ``whole`` is ``whole_of`` the field, the rest ``counted`` of it. To be measured again,
+# and said to be, when the pattern is meant to change. The field of every row is the
+# one that was pinned while every row was drawn by default, as it was; the field with
+# stems was measured when kept segments and stems became the default.
+THE_SMALL_FIELD: dict[str, dict[str, Any]] = {
+    "small_field_of_every_row": {
+        "whole": "6bd1bc56c77167e5b6b0ed179b2c6abf92c98b37e4ca9824c01d4762a6674746",
+        "nodes": 39475,
+        "pieces_by_role": [3318, 0, 1948, 1247, 818, 259, 263, 30513, 264, 356, 1063, 1174],
+        "length_by_bed_mm": [13.3338176, 158.79882, 126.768466, 105.065653, 26.107554],
+        "radius_by_role_um": [
+            9.75298912,
+            0.0,
+            3.94954715,
+            4.56698123,
+            5.99681812,
+            6.61405548,
+            8.41289935,
+            3.11146622,
+            3.05180795,
+            3.07469167,
+            3.24156209,
+            3.24053565,
+        ],
+    },
+    "small_field_with_stems": {
+        "whole": "5c1c236649bc1db2f239abde267eb448a6de6b097e5df44a71d6e0ee5b544d35",
+        "nodes": 37315,
+        "pieces_by_role": [1223, 602, 1352, 966, 607, 227, 165, 30854, 264, 332, 1027, 1293],
+        "length_by_bed_mm": [12.5307008, 140.757965, 124.128035, 101.863852, 24.5821341],
+        "radius_by_role_um": [
+            14.2522224,
+            7.42732682,
+            3.95394655,
+            4.57213487,
+            5.92912739,
+            6.73492019,
+            8.3919815,
+            3.11067191,
+            3.05180795,
+            3.16008987,
+            3.24225803,
+            3.26630972,
+        ],
+    },
 }
-# ``sampled`` of that field: two pieces of every role, the places of their nodes to a
+# ``sampled`` of these fields: two pieces of every role, the places of their nodes to a
 # tenth of a nanometre and their lumens to a tenth of a femtometre.
-PIECES_OF_THE_SMALL_FIELD = """
+PIECES_OF_THE_SMALL_FIELD = {
+    "small_field_of_every_row": """
 +0.5270471294 -0.7781384055 +0.0234579589 +0.5190551826 -0.7710536910 +0.0232781750 0.0116334444035 0 1 2
 +1.1329482915 -0.5881664833 +0.0238598339 +1.1219613092 -0.5848117838 +0.0238598339 0.0178598338942 0 1 1
 +0.2332254090 -0.7099004735 +0.0910042590 +0.2406414487 -0.7193892737 +0.0980737900 0.0039324663650 2 2 1
@@ -2365,25 +2483,60 @@ PIECES_OF_THE_SMALL_FIELD = """
 +1.5463476614 -0.8007064657 +0.0170797083 +1.5608700156 -0.7961298639 +0.0171588780 0.0032199920943 10 0 3
 +0.1552251529 +0.6748360235 +0.0713321726 +0.1554139783 +0.6739789573 +0.0824370499 0.0036645524001 11 4 3
 +0.9911259162 -0.8052661298 +0.1439212941 +0.9976124093 -0.8054137295 +0.1364467271 0.0036519923080 11 4 3
-"""
+""",
+    "small_field_with_stems": """
++0.7689123503 -1.3908750561 +0.0309727297 +0.7610000661 -1.3819996234 +0.0311469397 0.0132816505098 0 1 2
++1.3047365683 +0.4488848947 +0.0336093709 +1.3035580220 +0.4385768540 +0.0335144918 0.0123495490817 0 1 2
++0.5167119943 -0.7596657800 +0.0431306511 +0.5091470997 -0.7615480621 +0.0431306511 0.0062190317072 1 1 1
++1.1085687292 -0.8425625621 +0.0305047070 +1.1036111577 -0.8368173828 +0.0304182082 0.0118519520045 1 1 2
++0.3081741634 -0.5333793548 +0.1132510138 +0.3224222386 -0.5327032377 +0.1120521102 0.0039324663650 2 3 1
++1.0272962992 +0.1314426938 +0.1122769624 +1.0298139752 +0.1256329597 +0.1054918667 0.0039324663650 2 2 1
++0.5547373444 -0.2345533125 +0.1016173313 +0.5604539317 -0.2428355742 +0.1027457486 0.0045771329823 3 3 2
++1.0745925609 -0.9268244138 +0.1470968044 +1.0760610482 -0.9204380967 +0.1473842509 0.0045771329823 3 3 2
++0.3085380193 +0.4620544549 +0.0582906023 +0.3103676812 +0.4599046683 +0.0703906007 0.0070913327894 4 4 1
++1.0188817056 +0.1409129542 +0.0757115515 +1.0196844854 +0.1399106967 +0.0636516146 0.0070913327894 4 4 1
++0.2146503509 +0.6047081080 +0.0609802062 +0.2176233147 +0.6041080543 +0.0716988048 0.0056408329007 5 4 2
++1.0032264565 -0.7977274850 +0.0596745485 +1.0038845654 -0.7961143130 +0.0481773480 0.0056408329007 5 4 2
++0.6946678087 +0.6250647975 +0.1506527753 +0.7024667773 +0.6273540759 +0.1502022021 0.0085464374397 6 3 2
++1.1433375878 +0.2938710927 +0.1561879695 +1.1511742263 +0.2869946032 +0.1567418398 0.0089737593117 6 3 2
++0.4042983182 +0.3483966988 +0.0583619188 +0.4171093694 +0.3460272773 +0.0596148469 0.0031108918153 7 2 3
++1.0944294317 +0.2211949680 +0.1579192788 +1.1046300968 +0.2170002395 +0.1576328519 0.0027938159894 7 3 3
+-0.1804122922 +0.2853151769 +0.0395182395 -0.1752080059 +0.2927387575 +0.0402509663 0.0031563870469 8 1 3
++0.1592477310 -0.2583344059 +0.0382650466 +0.1646450545 -0.2529925413 +0.0380224020 0.0026636164715 8 1 3
+-0.1964867087 +0.4892058774 +0.0888402426 -0.1902541975 +0.4958549828 +0.0888092612 0.0031930211914 9 3 3
++0.1916100552 +0.3654476127 +0.0475321727 +0.1990502326 +0.3591257058 +0.0465934098 0.0031178218967 9 2 3
++1.2746485497 +0.1418725482 +0.0100000000 +1.2852664289 +0.1449015410 +0.0100000000 0.0031654690446 10 0 3
++1.5430747004 +0.2464223174 +0.0244196725 +1.5542624915 +0.2487340469 +0.0245958645 0.0034668032005 10 0 3
++0.3617994773 +0.6407591678 +0.1230182617 +0.3701488917 +0.6360772626 +0.1160912778 0.0041465677725 11 4 3
++0.9770674577 -1.1443649658 +0.1340230722 +0.9825339091 -1.1413689776 +0.1424688492 0.0032187819849 11 4 3
+""",
+}
 
 
-def test_the_small_field_is_the_field_that_is_pinned(small_field: Any) -> None:
-    """The small fixture is held as it is, so that a change of the pattern is seen
-    where the reference test cannot see it: in the draws that the package makes by
-    itself, the traits of the eye, the kinds of its pathways, its crossings, the
-    courses and the waviness, and the bed of the nerve fibre layer.
+@pytest.mark.parametrize("fixture", tuple(THE_SMALL_FIELD))
+def test_the_small_field_is_the_field_that_is_pinned(
+    fixture: str, request: pytest.FixtureRequest, capillary_fields: FieldsOfAnEye
+) -> None:
+    """The small field is held as it is under either rule for what a network draws, so
+    that a change of the pattern is seen where the reference test cannot see it: in the
+    draws that the package makes by itself, the traits of the eye, the kinds of its
+    pathways, its crossings, the courses and the waviness, the bed of the nerve fibre
+    layer, and its stems. The small fixture, which is built with the defaults, is the
+    one of the two that is pinned for the rule in force.
 
     Everywhere: its nodes, its pieces by role, its length by bed and the mean lumen of
     every role are the pinned ones within what another numerical library moves, and
-    of the 22 stored pieces all but one at most are in it, the places of their nodes
-    within 1e-9 mm and their lumen within 1e-12 mm, with their labels. Where numpy
-    computes as it did when the numbers were taken, every count is the pinned one,
-    lengths and lumens are the pinned ones to their last stored digit, and so is the
-    hash of what is whole in the field."""
-    made = small_field.result
+    of the stored pieces, two of every role, all but one at most are in it, the places
+    of their nodes within 1e-9 mm and their lumen within 1e-12 mm, with their labels.
+    Where numpy computes as it did when the numbers were taken, every count is the
+    pinned one, lengths and lumens are the pinned ones to their last stored digit, and
+    so is the hash of what is whole in the field."""
+    build = request.getfixturevalue(fixture)
+    in_force = capillary_fields.in_force() == build.params["stems"]
+    assert (request.getfixturevalue("small_field") is build) == in_force
+    made = build.result
     nodes, segments = made[0], made[1]
-    pinned, found = THE_SMALL_FIELD, counted(made)
+    pinned, found = THE_SMALL_FIELD[fixture], counted(made)
     by_role = np.array(pinned["pieces_by_role"])
     assert found["nodes"] == pytest.approx(pinned["nodes"], rel=2e-3)
     moved = np.abs(np.array(found["pieces_by_role"]) - by_role)
@@ -2391,9 +2544,9 @@ def test_the_small_field_is_the_field_that_is_pinned(small_field: Any) -> None:
     assert found["length_by_bed_mm"] == pytest.approx(pinned["length_by_bed_mm"], rel=5e-3)
     assert found["radius_by_role_um"] == pytest.approx(pinned["radius_by_role_um"], rel=2e-3)
 
-    stored = np.array(
-        [line.split() for line in PIECES_OF_THE_SMALL_FIELD.strip().splitlines()], dtype=float
-    )
+    lines = PIECES_OF_THE_SMALL_FIELD[fixture].strip().splitlines()
+    stored = np.array([line.split() for line in lines], dtype=float)
+    assert len(stored) == 2 * np.count_nonzero(by_role)
     assert np.array_equal(np.unique(stored[:, 7]), np.flatnonzero(by_role))
     tree = cKDTree(nodes[["x", "y", "depth"]].to_numpy())
     (far_a, node_a), (far_b, node_b) = tree.query(stored[:, :3]), tree.query(stored[:, 3:6])

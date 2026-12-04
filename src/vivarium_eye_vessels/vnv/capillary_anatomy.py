@@ -39,7 +39,9 @@ a bed of length 0. A length is taken where the network holds every vessel, in fi
 margin; nodes are counted in the field. Where one entry of a larger answer is of such a
 place and the rest is not, that entry is NaN. A bed label that the format does not
 have, a choice of pieces that is not one truth value for each piece, and what is no
-:class:`Network` (a table, say) are refused as well.
+:class:`Network` (a table, say) are refused as well. A box is that of
+:mod:`~vivarium_eye_vessels.retina.tissue`, x0, x1, y0, y1 in mm: what a network holds
+(``Network.held``) is given so and asked so (``Network.holds``).
 
 **Lengths.** A length per area is the projected length of the centrelines inside a
 region over the area of the region. It is taken exactly: every piece is cut into parts
@@ -97,6 +99,7 @@ from vivarium_eye_vessels.retina import (
     interchange,
     whatever_numpy_reports,
 )
+from vivarium_eye_vessels.retina.tissue import Box
 
 # The roles of the exchange format by what this module asks of them. The capillaries are
 # the roles from the first capillary role on.
@@ -182,8 +185,9 @@ _NM = 1e-6
 # um: a vessel that is not drawn is a capillary by its lumen when it is thinner than this,
 # and a vein between beds a collecting venule when it is not
 _CAPILLARY_UNDER_UM = 10.0
-# mm: a node with one piece that lies no farther than this from the edge of what a
-# network holds is the end of a vessel that the edge cut, not a blind end
+# mm: a node that lies no farther than this from the edge of what a network holds may
+# have lost a piece to the edge: the end of a vessel there is no blind end, and a
+# vessel that reaches it may go on beyond the edge
 _CUT = 0.025
 # mm: feet of collecting venules, or draining places, nearer to one another are one
 _ONE_PLACE = 0.040
@@ -202,6 +206,21 @@ _KEEP_UM = float(bed_params.PARAMS["keep_um"][1])
 
 _Arguments = ParamSpec("_Arguments")
 _Result = TypeVar("_Result")
+
+
+def _box(box: Box) -> Box:
+    """The four numbers of a box, or an error that says what a box is."""
+    try:
+        x0, x1, y0, y1 = (float(value) for value in box)
+        ordered = bool(np.isfinite([x0, x1, y0, y1]).all() and x0 <= x1 and y0 <= y1)
+    except (TypeError, ValueError):
+        ordered = False
+    if not ordered:
+        raise ValueError(
+            "A box is x0, x1, y0, y1 in mm: four finite numbers with x0 <= x1 and "
+            f"y0 <= y1; got {box!r}."
+        )
+    return x0, x1, y0, y1
 
 
 @dataclass(frozen=True)
@@ -307,23 +326,25 @@ class Network:
         """The margin about the field that the network holds as well, mm."""
         return float(self.meta["field"].get("margin", 0.0))
 
-    def held(self, with_margin: bool = True) -> tuple[float, float, float, float]:
-        """The square that the network holds as x0, y0, x1, y1 (mm): its field with its
-        margin, where it has every piece, or the field alone, where it has every node
-        with all its pieces."""
+    def held(self, with_margin: bool = True) -> Box:
+        """The square that the network holds as a box, x0, x1, y0, y1 (mm): its field
+        with its margin, where it has every piece, or the field alone, where it has
+        every node with all its pieces."""
         half = self.side / 2 + (self.margin if with_margin else 0.0)
         cx, cy = self.centre
-        return cx - half, cy - half, cx + half, cy + half
+        return cx - half, cx + half, cy - half, cy + half
 
-    def holds(self, box: tuple[float, float, float, float], with_margin: bool = True) -> bool:
-        """Whether a box x0, y0, x1, y1 lies in what the network holds, to the
-        nanometre."""
-        x0, y0, x1, y1 = self.held(with_margin)
+    def holds(self, box: Box, with_margin: bool = True) -> bool:
+        """Whether a box x0, x1, y0, y1 lies in what the network holds, to the
+        nanometre. What is no box is refused with ``ValueError``: four numbers that
+        were meant as x0, y0, x1, y1 are another box in this order, or none."""
+        low_x, high_x, low_y, high_y = _box(box)
+        x0, x1, y0, y1 = self.held(with_margin)
         return bool(
-            box[0] >= x0 - _NM
-            and box[1] >= y0 - _NM
-            and box[2] <= x1 + _NM
-            and box[3] <= y1 + _NM
+            low_x >= x0 - _NM
+            and high_x <= x1 + _NM
+            and low_y >= y0 - _NM
+            and high_y <= y1 + _NM
         )
 
     def in_field(self, x: np.ndarray, y: np.ndarray, inset: float = 0.0) -> np.ndarray:
@@ -434,14 +455,12 @@ def _of_a_network(
     return whatever_numpy_reports(measured)
 
 
-def _require_held(
-    net: Network, box: tuple[float, float, float, float], place: str, with_margin: bool
-) -> None:
-    """Raise ``ValueError`` unless a box x0, y0, x1, y1 lies in what the network holds:
+def _require_held(net: Network, box: Box, place: str, with_margin: bool) -> None:
+    """Raise ``ValueError`` unless a box x0, x1, y0, y1 lies in what the network holds:
     its field with its margin for a length, the field alone for a count of nodes."""
     if _measured(net).holds(box, with_margin):
         return
-    x0, y0, x1, y1 = net.held(with_margin)
+    x0, x1, y0, y1 = net.held(with_margin)
     cx, cy = net.centre
     margin = f" with its margin of {net.margin:g} mm" if with_margin else ""
     raise ValueError(
@@ -451,17 +470,21 @@ def _require_held(
     )
 
 
+def _window(centre: tuple[float, float], side: float) -> Box:
+    """A square window as a box: x0, x1, y0, y1."""
+    half = side / 2
+    return centre[0] - half, centre[0] + half, centre[1] - half, centre[1] + half
+
+
 def _require_window(net: Network, centre: tuple[float, float], side: float) -> None:
     """Refuse a square window that does not lie in field and margin."""
-    half = side / 2
-    box = (centre[0] - half, centre[1] - half, centre[0] + half, centre[1] + half)
     place = f"window of {side:g} mm at ({centre[0]:g}, {centre[1]:g})"
-    _require_held(net, box, place, with_margin=True)
+    _require_held(net, _window(centre, side), place, with_margin=True)
 
 
 def _require_circle(net: Network, radius: float, place: str, with_margin: bool) -> None:
     """Refuse a circle about the fovea that does not lie in what the network holds."""
-    _require_held(net, (-radius, -radius, radius, radius), place, with_margin)
+    _require_held(net, (-radius, radius, -radius, radius), place, with_margin)
 
 
 def _bed_label(bed: int) -> int:
@@ -621,13 +644,13 @@ def _capsules(
     xb: np.ndarray,
     yb: np.ndarray,
     half_width: np.ndarray,
-    box: tuple[float, float, float, float],
+    box: Box,
     pixel: float,
 ) -> np.ndarray:
     """A picture of straight pieces: true where the centre of a pixel lies within
-    ``half_width`` of a piece. ``box`` is x0, y0, x1, y1; pixel (row j, column i) has
+    ``half_width`` of a piece. ``box`` is x0, x1, y0, y1; pixel (row j, column i) has
     its centre at (x0 + (i + 0.5) pixel, y0 + (j + 0.5) pixel)."""
-    x0, y0, x1, y1 = box
+    x0, x1, y0, y1 = box
     columns, rows = int(round((x1 - x0) / pixel)), int(round((y1 - y0) / pixel))
     picture = np.zeros((rows, columns), dtype=bool)
     ua, va = (xa - x0) / pixel - 0.5, (ya - y0) / pixel - 0.5
@@ -659,18 +682,18 @@ def _capsules(
 def _picture(
     net: Network,
     pieces: np.ndarray,
-    box: tuple[float, float, float, float],
+    box: Box,
     pixel: float,
     lumens: bool = False,
 ) -> np.ndarray:
-    """The chosen pieces on a pixel grid: their centrelines, or their lumens (never
-    narrower than a centreline)."""
+    """The chosen pieces on the pixel grid of a box, x0, x1, y0, y1: their centrelines,
+    or their lumens (never narrower than a centreline)."""
     index = np.flatnonzero(pieces)
     xa, ya = net.x[net.a[index]], net.y[net.a[index]]
     xb, yb = net.x[net.b[index]], net.y[net.b[index]]
     line = np.full(len(index), _LINE * pixel)
     half_width = np.maximum(net.radius[index], line) if lumens else line
-    x0, y0, x1, y1 = box
+    x0, x1, y0, y1 = box
     reach = float(half_width.max(initial=0.0))
     seen = (
         (np.maximum(xa, xb) > x0 - reach)
@@ -743,7 +766,8 @@ class _Strands:
     Two chosen pieces are one vessel where they meet at a node at which nothing else
     ends. A vessel therefore ends at a node on which a piece stands that was not
     chosen, at a node with three pieces or more, and where it stops: at a blind end or
-    at the edge of what the network holds. ``of_piece`` gives every piece of the network
+    at the edge of what the network holds. It also ends at every node that it is told
+    to end at. ``of_piece`` gives every piece of the network
     its vessel (-1 for a piece that was not chosen). The other arrays have one entry per
     vessel: its two ends (``end_a``, ``end_b``: nodes; -1 for an end that it does not
     have, as a closed ring has none), whether both ends are junctions (``whole``: nodes
@@ -768,13 +792,18 @@ class _Strands:
     junction: np.ndarray
 
 
-def _strands(net: Network, pieces: np.ndarray) -> _Strands:
+def _strands(
+    net: Network, pieces: np.ndarray, ending_at: np.ndarray | None = None
+) -> _Strands:
     """The vessels between junctions of the chosen pieces, in the order of their first
-    pieces."""
+    pieces. ``ending_at`` says of every node whether a vessel ends there whatever
+    stands on it: no junction, but an end."""
     index = np.flatnonzero(pieces)
     degree = _measured(net).degree()
     held = net.touched(~pieces)
     stops = held | (degree != 2)
+    if ending_at is not None:
+        stops = stops | ending_at
     ends = np.concatenate([net.a[index], net.b[index]])
     which = np.concatenate([np.arange(len(index))] * 2)
     # a node at which a vessel runs on has two chosen pieces: they stand side by side
@@ -1223,10 +1252,10 @@ def loops(
     """
     pieces = _chosen(net, pieces)
     _require_window(net, centre, side)
-    half = side / 2
-    box = (centre[0] - half, centre[1] - half, centre[0] + half, centre[1] + half)
     in_the_window = _with_a_part_in(net, pieces, centre, side)
-    picture = _picture(net, in_the_window, box, _LOOP_PIXEL, lumens=wall_to_wall)
+    picture = _picture(
+        net, in_the_window, _window(centre, side), _LOOP_PIXEL, lumens=wall_to_wall
+    )
     areas = _enclosed(picture, _LOOP_PIXEL, to_the_lines=not wall_to_wall)
     um2 = areas * 1e6
     counted = um2[um2 >= _LEAST_LOOP]
@@ -1286,9 +1315,8 @@ def whole_loops(
     and margin, and the choice has to be one truth value for every piece.
     """
     pieces = _chosen(net, pieces)
-    half = side / 2
-    x0, y0, x1, y1 = centre[0] - half, centre[1] - half, centre[0] + half, centre[1] + half
-    box = (x0 - beyond, y0 - beyond, x1 + beyond, y1 + beyond)
+    x0, x1, y0, y1 = _window(centre, side)
+    box = (x0 - beyond, x1 + beyond, y0 - beyond, y1 + beyond)
     place = (
         f"window of {side:g} mm at ({centre[0]:g}, {centre[1]:g}) with {beyond:g} mm about it"
     )
@@ -1325,7 +1353,7 @@ def whole_loops(
     )
     known = np.maximum(pixels, 1.0)
     at_x = box[0] + (column / known + 0.5) * _LOOP_PIXEL
-    at_y = box[1] + (row / known + 0.5) * _LOOP_PIXEL
+    at_y = box[2] + (row / known + 0.5) * _LOOP_PIXEL
     of_the_window = closed & (at_x >= x0) & (at_x < x1) & (at_y >= y0) & (at_y < y1)
     um2 = pixels * (1000.0 * _LOOP_PIXEL) ** 2
     counted = um2[of_the_window & (um2 >= _LEAST_LOOP)]
@@ -1333,7 +1361,7 @@ def whole_loops(
     first_column, last_column = (
         int(round((edge - box[0]) / _LOOP_PIXEL)) for edge in (x0, x1)
     )
-    first_row, last_row = (int(round((edge - box[1]) / _LOOP_PIXEL)) for edge in (y0, y1))
+    first_row, last_row = (int(round((edge - box[2]) / _LOOP_PIXEL)) for edge in (y0, y1))
     in_the_window = labels[first_row:last_row, first_column:last_column]
     measured["loops"] = float(len(counted))
     measured["slivers"] = float(slivers)
@@ -1606,7 +1634,7 @@ def through_vessels(
 def _holds_the_fovea(net: Network) -> bool:
     """Whether the field of a network holds the foveal centre with the 0.1 mm about it
     in which the centre of a zone is looked for."""
-    return _measured(net).holds((-0.1, -0.1, 0.1, 0.1), with_margin=False)
+    return _measured(net).holds((-0.1, 0.1, -0.1, 0.1), with_margin=False)
 
 
 def _zone_region(
@@ -1617,8 +1645,8 @@ def _zone_region(
     covered, or the region runs out of the picture because the vessels round it leave
     an opening. With ``gap`` openings narrower than that many mm are closed first. A
     network whose field does not hold the fovea is refused."""
-    _require_held(net, (-0.1, -0.1, 0.1, 0.1), "fovea, with 0.1 mm about it,", False)
-    box = (-_ZONE_HALF, -_ZONE_HALF, _ZONE_HALF, _ZONE_HALF)
+    _require_held(net, (-0.1, 0.1, -0.1, 0.1), "fovea, with 0.1 mm about it,", False)
+    box = (-_ZONE_HALF, _ZONE_HALF, -_ZONE_HALF, _ZONE_HALF)
     lines = _picture(net, pieces, box, _ZONE_PIXEL)
     free = ~lines
     from_the_lines = ndimage.distance_transform_edt(free) * _ZONE_PIXEL
@@ -1640,7 +1668,7 @@ def _zone_region(
     if open_ and net.holds(box):
         return None, "the vessels about the fovea leave an opening"
     if open_:
-        x0, y0, x1, y1 = net.held()
+        x0, x1, y0, y1 = net.held()
         return None, (
             "the vessels about the fovea leave an opening in what the network holds, x "
             f"from {x0:g} to {x1:g} and y from {y0:g} to {y1:g} mm, which is less than "
@@ -1774,7 +1802,7 @@ def _require_band(net: Network, band: np.ndarray, lo: float, hi: float) -> None:
     x0, x1 = (-_ZONE_HALF + (columns[[0, -1]] + 0.5) * _ZONE_PIXEL).tolist()
     y0, y1 = (-_ZONE_HALF + (rows[[0, -1]] + 0.5) * _ZONE_PIXEL).tolist()
     place = f"band from {lo:g} to {hi:g} um outside the outline of the avascular zone"
-    _require_held(net, (x0, y0, x1, y1), place, with_margin=True)
+    _require_held(net, (x0, x1, y0, y1), place, with_margin=True)
 
 
 def _bed_weights(net: Network, parts: _Parts) -> dict[str, np.ndarray]:
@@ -2218,7 +2246,7 @@ def plateau_lengths(
     with which a bed farther out on that diagonal is compared. ``quadrant`` gives the
     signs of x and y. A quarter that does not lie in field and margin is refused."""
     far_x, far_y = quadrant[0] * ring[1], quadrant[1] * ring[1]
-    box = (min(0.0, far_x), min(0.0, far_y), max(0.0, far_x), max(0.0, far_y))
+    box = (min(0.0, far_x), max(0.0, far_x), min(0.0, far_y), max(0.0, far_y))
     place = (
         f"quarter of the ring from {ring[0]:g} to {ring[1]:g} mm about the fovea towards "
         f"({quadrant[0]:+d}, {quadrant[1]:+d})"
@@ -2854,7 +2882,7 @@ def collecting_venules(
     lumen = venules.lumen_um[in_field]
     of_the_role = net.touched(net.role == COLLECTING_VENULE)
     of_the_role &= net.touched(net.role == VENULE_BETWEEN_BEDS)
-    holds_the_ring = net.holds((-ring[1], -ring[1], ring[1], ring[1]), with_margin=False)
+    holds_the_ring = net.holds((-ring[1], ring[1], -ring[1], ring[1]), with_margin=False)
     return {
         "feet": float(in_field.sum()),
         "per_mm2": (
@@ -3913,7 +3941,7 @@ def segments_kept(
     radius, vtype = nodes["radius"].to_numpy(dtype=float), nodes["vtype"].to_numpy()
     factor = np.where(vtype == VEIN, caliber * vein_to_artery, caliber)
     above = np.maximum(parent, 0)
-    x0, y0, x1, y1 = net.held()
+    x0, x1, y0, y1 = net.held()
     inside = np.ones(len(nodes), dtype=bool)
     for at_x, at_y in ((x, y), (x[above], y[above])):
         inside &= (at_x >= x0 - _NM) & (at_x <= x1 + _NM)
@@ -4254,33 +4282,41 @@ def without_a_way(net: Network) -> dict[str, float]:
     blind ends, parts that hang on no drawn vessel, and vessels on no way from a
     drawn artery to a drawn vein. Nothing here reads a flow.
 
+    **The edge.** A network holds the pieces whose middle lies in its field and
+    margin, so a node within 25 um of the edge of what it holds may have lost a piece
+    to the edge, however many it still has: where the cut falls on a junction, the
+    node keeps two pieces and looks like any node of a vessel. Every such node is
+    therefore a *cut node*: what lies beyond it may be an artery or a vein. What is
+    counted here is what blood cannot run through whatever lies beyond the edge, which
+    is certain; a dead branch that reaches a cut node is not found. In the field the
+    counts are those of the eye as long as the margin is wider than 25 um.
+
     ``blind_ends`` are the nodes of the field, off the drawn vessels, at which one
-    piece ends. A node with one piece that lies within 25 um of the edge of what the
-    network holds, its field with its margin, is the end of a vessel that the edge
-    cut: it is no blind end, and what lies beyond it may be an artery or a vein.
+    piece ends and that are no cut nodes.
 
     ``islands`` are the connected parts of the whole graph that hold no drawn vessel
-    and no cut end.
+    and no cut node.
 
-    A vessel between junctions of the made vessels, found on the graph, lies on a
-    way when a way leads through it from a node of a drawn artery to a node of a
-    drawn vein, or to a cut end on either side, that passes no node twice. A dead
-    branch does not, nor a loop that hangs on one node, nor a vessel that can only be
-    reached and left through one node. ``vessels`` is the number of vessels between
-    junctions whose middle lies in the field, ``on_no_way`` the number of them on no
-    such way and ``on_no_way_mm`` their length in space. A closed ring of vessels
-    without a junction has no ends, and is counted with the islands and not here.
+    A vessel between junctions of the made vessels, found on the graph, ends at a cut
+    node as well. It lies on a way when a way leads through it from a node of a drawn
+    artery to a node of a drawn vein, or to a cut node on either side, that passes no
+    node twice. A dead branch does not, nor a loop that hangs on one node, nor a
+    vessel that can only be reached and left through one node. ``vessels`` is the
+    number of vessels between junctions whose middle lies in the field, ``on_no_way``
+    the number of them on no such way and ``on_no_way_mm`` their length in space. A
+    closed ring of vessels without a junction has no ends, and is counted with the
+    islands and not here.
 
     ``arteries_only``, ``veins_only`` and ``neither`` count the connected parts of
     the made vessels that touch drawn arteries and no drawn vein, drawn veins and no
-    drawn artery, or no drawn vessel, and hold no cut end.
+    drawn artery, or no drawn vessel, and hold no cut node.
     """
     count = net.node_count
     degree = net.degree()
     cx, cy = net.centre
     half = net.side / 2 + net.margin
     to_the_edge = np.minimum(half - np.abs(net.x - cx), half - np.abs(net.y - cy))
-    cut = (degree == 1) & (to_the_edge <= _CUT)
+    cut = (degree >= 1) & (to_the_edge <= _CUT)
     on_drawn = net.touched(net.drawn)
     in_field = net.in_field(net.x, net.y)
     blind = (degree == 1) & ~cut & ~on_drawn & in_field
@@ -4304,7 +4340,7 @@ def without_a_way(net: Network) -> dict[str, float]:
     island = holding(part, net.touched(everything)) & ~holding(part, on_drawn)
     island &= ~holding(part, cut)
 
-    strands = _strands(net, net.made)
+    strands = _strands(net, net.made, ending_at=cut)
     both = (strands.end_a >= 0) & (strands.end_b >= 0)
     plain = np.flatnonzero(both & (strands.end_a != strands.end_b))
     dead = both & (strands.end_a == strands.end_b)
@@ -4471,7 +4507,9 @@ def left_standing(net: Network) -> int | None:
 
 
 @_of_a_network
-def largest_part(net: Network, bed: int = interchange.SUPERFICIAL) -> dict[str, float]:
+def largest_part(
+    net: Network, bed: int = interchange.SUPERFICIAL, in_the_field_alone: bool = False
+) -> dict[str, float]:
     """How much of a bed hangs together.
 
     The capillaries with one bed label fall into parts, each connected through
@@ -4479,8 +4517,19 @@ def largest_part(net: Network, bed: int = interchange.SUPERFICIAL) -> dict[str, 
     parts with length in the field and ``largest`` the share of the projected length of
     the bed in the field that belongs to the largest of them. A bed that an artery
     crosses from edge to edge of the field is in two parts there.
+
+    With ``in_the_field_alone`` the bed is every made vessel with the label, whatever
+    its role, joined through the pieces of the field alone, and the share is of the
+    length in space. Two parts that join in the margin are then two parts, so the
+    share says less of the bed than of where the field was cut.
     """
-    index = np.flatnonzero(net.capillary & (net.bed == _bed_label(bed)))
+    if in_the_field_alone:
+        chosen = net.made & (net.bed == _bed_label(bed)) & net.pieces_in_field
+        length = net.length_in_space
+    else:
+        chosen = net.capillary & (net.bed == _bed_label(bed))
+        length = net.length
+    index = np.flatnonzero(chosen)
     if len(index) == 0:
         return {"parts": 0.0, "largest": float("nan")}
     joined = sparse.coo_matrix(
@@ -4488,7 +4537,7 @@ def largest_part(net: Network, bed: int = interchange.SUPERFICIAL) -> dict[str, 
         shape=(net.node_count, net.node_count),
     )
     part = csgraph.connected_components(joined, directed=False)[1][net.a[index]]
-    in_field = np.where(net.pieces_in_field[index], net.length[index], 0.0)
+    in_field = np.where(net.pieces_in_field[index], length[index], 0.0)
     of_part = np.bincount(part, weights=in_field)
     total = of_part.sum()
     return {

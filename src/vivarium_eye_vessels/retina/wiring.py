@@ -16,9 +16,13 @@ the plan, so every field of an eye reads the same one.
 know of the trees. A rule makes it of the node table (``DrawnRule``): a rule may leave
 rows of the node table out and may lay rows of its own on segments of the node table,
 never wider than the segment; it moves nothing and adds no course that the node table
-does not have. :func:`every_row` draws every row as it is. The rule that keeps the
-wider segments and lets the thinner ones end in short stems is not in the package yet,
-so the parameter ``stems`` is 0.
+does not have. The package has two, and the parameter ``stems`` says which a plan
+takes. :func:`every_row` (``stems`` 0) draws every row as it is. :func:`drawn_table`
+(``stems`` 1) keeps the wider segments as they are and lets every thinner vessel that
+leaves a kept one end in a short stem: the stem follows the course of the node table,
+hands its blood to the capillary beds on its way, thins with the blood that it has
+left and ends where half of it is gone; what the node table has beyond is not drawn,
+its tissue being supplied through the beds.
 
 **Terminals, twigs and pathways.** A terminal is a row of the drawn table that has a
 parent and no child. Its twig is the last unbranched stretch of its tree: the terminal
@@ -100,6 +104,16 @@ _FOVEAL_REACH = 1.5
 _DISC_RADII = 1.05
 # Decimals of a mm to which the place of a crossing is rounded before its cell is taken.
 _CROSSING_DECIMALS = 6
+# In the rule of kept segments and stems: below the least flow of the node table the
+# lumen of a vessel goes with this power of the blood that it carries,
+_LUMEN_BELOW_THE_TABLE = 1.0 / 3.0
+# and the law of lumen against flow is read at no less blood than this (mm^2 of tissue).
+_LEAST_BLOOD = 1e-12
+# The two distances of keep_radii are taken to lie at least this far apart (mm), and a
+# segment to hand over at least this much along its length (mm^2 of tissue): what
+# keeps a division from nothing.
+_LEAST_BETWEEN_RADII = 1e-9
+_LEAST_HANDED = 1e-12
 
 # What a drawn table is held to: a row lies within this (mm) of the segment of the node
 # table that it names, and of the row of the node table at which it stands; a radius and
@@ -228,6 +242,362 @@ def _levels(parent: np.ndarray) -> np.ndarray:
             return level
         level[alive] += 1
         current[alive] = parent[current[alive]]
+
+
+def _stem_rules(params: dict[str, Any] | None) -> dict[str, Any]:
+    """The parameters of the beds in force, or an error for those with which the rule
+    of kept segments and stems says nothing."""
+    p = bed_params.parameters(params)
+    like = bed_params.PARAMS
+    if min(p["keep_um"]) < 0.0:
+        raise ValueError(
+            "Parameter 'keep_um' of the capillary beds takes two lumens in um, none "
+            f"below 0, like {like['keep_um']}; got {p['keep_um']}."
+        )
+    near, far = p["keep_radii"]
+    if not 0.0 <= near <= far:
+        raise ValueError(
+            "Parameter 'keep_radii' of the capillary beds takes two distances from the "
+            f"fovea in mm, from 0 up and the nearer first, like {like['keep_radii']}; got "
+            f"{p['keep_radii']}."
+        )
+    if p["stem_give"] < 0.0:
+        raise ValueError(
+            "Parameter 'stem_give' of the capillary beds is what a stem hands over per "
+            f"mm, from 0 mm^2 of tissue up, like {like['stem_give']}; got {p['stem_give']}."
+        )
+    if not 0.0 <= p["stem_tip_share"] <= 1.0:
+        raise ValueError(
+            "Parameter 'stem_tip_share' of the capillary beds is a share from 0 to 1, "
+            f"like {like['stem_tip_share']}; got {p['stem_tip_share']}."
+        )
+    if not p["stem_piece"] > 0.0:
+        raise ValueError(
+            "Parameter 'stem_piece' of the capillary beds is a length above 0 mm, like "
+            f"{like['stem_piece']}; got {p['stem_piece']}."
+        )
+    if p["stem_least"] < 0.0:
+        raise ValueError(
+            "Parameter 'stem_least' of the capillary beds is a length from 0 mm up, like "
+            f"{like['stem_least']}; got {p['stem_least']}."
+        )
+    return p
+
+
+def _calibre_factors(nodes: pd.DataFrame) -> dict[int, float]:
+    """By which the lumens of the arteries and of the veins of an eye differ from
+    those of an eye of average calibre, from the two calibre traits that its node
+    table carries; or an error where it carries none."""
+    try:
+        eye = nodes.attrs["anat"]["eye"]
+        caliber, vein_to_artery = float(eye["caliber"]), float(eye["vein_to_artery"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        caliber = vein_to_artery = np.nan
+    if not (0.0 < caliber < np.inf and 0.0 < vein_to_artery < np.inf):
+        raise ValueError(
+            "A node table carries the traits of its eye in attrs['anat']['eye'], as "
+            "geometry.vessel_nodes and network.load_network give them; the rule of kept "
+            "segments and stems reads 'caliber' and 'vein_to_artery' there, two numbers "
+            "above 0, and this table has none."
+        )
+    return {ARTERY: caliber, VEIN: caliber * vein_to_artery}
+
+
+def _lumen_law(
+    flow: np.ndarray, lumen: np.ndarray, least_lumen: float
+) -> Callable[[float], float]:
+    """The law of lumen against flow of the vessels of one type of an eye, read from
+    rows of its node table: a function that gives the lumen of a vessel that carries
+    so much blood.
+
+    ``flow`` is the flow of every row and ``lumen`` its lumen, in whatever unit the
+    law is to give. For every flow that occurs the law has the largest lumen of its
+    rows, and where that would fall with the flow the largest so far; between two such
+    flows it is linear in the flow; below the least of them the lumen there falls
+    with the cube root of the blood; and it is nowhere below ``least_lumen``.
+    """
+    in_order = np.argsort(flow, kind="stable")
+    flows, first = np.unique(flow[in_order], return_index=True)
+    widest = np.maximum.accumulate(np.maximum.reduceat(lumen[in_order], first))
+
+    def law(blood: float) -> float:
+        carried = np.maximum(np.asarray(blood, dtype=float), _LEAST_BLOOD)
+        if carried < flows[0]:
+            of_table = widest[0] * (carried / flows[0]) ** _LUMEN_BELOW_THE_TABLE
+        else:
+            of_table = np.interp(carried, flows, widest)
+        return float(np.maximum(of_table, least_lumen))
+
+    return law
+
+
+def _kept(parent: np.ndarray, wide_enough: np.ndarray) -> np.ndarray:
+    """Which rows of a node table are kept (bool per row): a root, and a row that is
+    ``wide_enough`` and whose parent is kept. The rows are gone through from the roots
+    outward, whatever order they stand in."""
+    kept = (parent < 0) | wide_enough
+    level = _levels(parent)
+    outward = np.argsort(level, kind="stable")
+    deepest = int(level.max()) if len(level) else 0
+    ends = np.searchsorted(level[outward], np.arange(1, deepest + 2))
+    for begin, end in zip(ends[:-1], ends[1:]):
+        rows = outward[begin:end]
+        kept[rows] &= kept[parent[rows]]
+    return kept
+
+
+def _stems(
+    tree: dict[str, np.ndarray],
+    kept: np.ndarray,
+    factors: dict[int, float],
+    laws: dict[int, Callable[[float], float]],
+    p: dict[str, Any],
+) -> tuple[dict[str, list[Any]], int]:
+    """The rows of the stems of a node table, in the order in which they are laid,
+    and the number of stems.
+
+    ``kept`` says which rows of the node table are kept, ``factors`` gives the calibre
+    factor of each vessel type and ``laws`` its law of lumen against flow in an eye of
+    average calibre (um for mm^2 of tissue). A stem begins with every row that is not
+    kept and whose parent is, in the order of the rows, and is walked branch by
+    branch: the first child of a row of the node table first, and its whole branch
+    before the next child. A row of a stem names its parent by the number that it has
+    in the drawn table, in which the kept rows stand first.
+    """
+    x, y, parent, flow = tree["x"], tree["y"], tree["parent"], tree["flow"]
+    vtype, site, radius = tree["vtype"], tree["site"], tree["radius"]
+    count = len(parent)
+    has_parent = parent >= 0
+    # the children of every row, in the order of the node table
+    by_parent = np.argsort(parent, kind="stable")
+    by_parent = by_parent[parent[by_parent] >= 0]
+    first = np.searchsorted(parent[by_parent], np.arange(count), side="left")
+    last = np.searchsorted(parent[by_parent], np.arange(count), side="right")
+
+    kept_rows = np.flatnonzero(kept)
+    drawn_row = np.full(count, -1, np.int64)
+    drawn_row[kept_rows] = np.arange(len(kept_rows))
+    # of every row of the drawn table so far: its radius, and whether it has a parent
+    radius_of: list[float] = radius[kept_rows].tolist()
+    hangs: list[bool] = has_parent[kept_rows].tolist()
+    give, tip_share = float(p["stem_give"]), float(p["stem_tip_share"])
+    longest, least = float(p["stem_piece"]), float(p["stem_least"])
+    names = (
+        "x",
+        "y",
+        "parent",
+        "radius",
+        "vtype",
+        "site",
+        "node",
+        "segment",
+        "along",
+        "flow",
+    )
+    laid: dict[str, list[Any]] = {name: [] for name in names}
+
+    begins = np.flatnonzero(~kept & has_parent & kept[np.maximum(parent, 0)])
+    for begin in begins:
+        blood = float(flow[begin])
+        # a branch that is still to be walked: the row of the node table whose segment
+        # it runs next, the row of the drawn table on which it hangs, the blood that it
+        # carries there, the blood at which it ends, and its length so far
+        waiting = [(int(begin), int(drawn_row[parent[begin]]), blood, tip_share * blood, 0.0)]
+        while waiting:
+            row, up, carried, at_the_tip, run = waiting.pop()
+            carried = min(carried, float(flow[row]))
+            from_x, from_y, to_x, to_y = x[parent[row]], y[parent[row]], x[row], y[row]
+            length = float(np.hypot(to_x - from_x, to_y - from_y))
+            if carried <= at_the_tip or length <= 0.0:
+                continue
+            # the part of the segment that the stem runs before its blood is spent
+            share = min(1.0, (carried - at_the_tip) / max(give * length, _LEAST_HANDED))
+            if share * length < least and share < 1.0:
+                continue
+            pieces = max(1, int(np.ceil(share * length / longest)))
+            kind = int(vtype[row])
+            for piece in range(1, pieces + 1):
+                along = share * piece / pieces
+                left = carried - give * length * along
+                lumen = 0.5e-3 * laws[kind](left) * factors[kind]
+                if hangs[up]:
+                    lumen = min(lumen, radius_of[up])
+                at_the_node = share == 1.0 and piece == pieces
+                laid["x"].append(from_x + along * (to_x - from_x))
+                laid["y"].append(from_y + along * (to_y - from_y))
+                laid["parent"].append(up)
+                laid["radius"].append(lumen)
+                laid["vtype"].append(kind)
+                laid["site"].append(int(site[row]) if at_the_node else -1)
+                laid["node"].append(row if at_the_node else -1)
+                laid["segment"].append(row)
+                laid["along"].append(run + along * length)
+                laid["flow"].append(left)
+                up = len(radius_of)
+                radius_of.append(lumen)
+                hangs.append(True)
+            if share < 1.0:
+                continue
+            left = carried - give * length
+            children = by_parent[first[row] : last[row]]
+            of_children = float(flow[children].sum())
+            if len(children) == 0 or of_children <= 0.0:
+                continue
+            # the first child is walked first: it is taken from the end of the list
+            for child in children[::-1]:
+                part = float(flow[child]) / of_children
+                waiting.append((int(child), up, left * part, at_the_tip * part, run + length))
+    return laid, len(begins)
+
+
+def drawn_table(nodes: pd.DataFrame, layers: Layers, params: dict[str, Any]) -> pd.DataFrame:
+    """Kept segments and stems: the wider vessels of the node table as they are, and
+    of every thinner vessel that leaves one of them a short stem that hands its blood
+    to the capillary beds and ends.
+
+    ``nodes`` is the node table of an eye, ``layers`` its layer model and ``params``
+    the parameters of the beds in force, or overrides of ``bed_params.PARAMS``. The
+    rule is a function of these three and of nothing else: no field enters it and
+    nothing in it is random.
+
+    **Kept segments** (``role`` 0). The *average lumen* of a row is the lumen that its
+    segment would have in an eye of average calibre: 2000 times its radius over the
+    trait ``caliber`` of the eye, and for a vein also over ``vein_to_artery``; the
+    product of these traits for the type of a row is its *calibre factor*. A root is
+    kept. Any other row is kept when its parent is kept and its average lumen is at
+    least the cut at its place: the first lumen of ``keep_um`` within the first
+    distance of ``keep_radii`` from the fovea, the second beyond the second distance,
+    and linear between. A kept row is the row of the node table, with its place,
+    radius, type, tissue site and flow to the last bit.
+
+    **Stems** (``role`` 1). A row that is not kept and whose parent is kept begins a
+    stem at the node of its parent, with the flow that its segment has in the node
+    table. The stem follows the course of the node table. Along it the blood that is
+    left falls by ``stem_give`` (mm^2 of tissue per mm) and is never more than the
+    flow of the row of the node table there. At a fork of the node table the blood
+    that is left, and the blood at which the stem is to end, are shared among the
+    children as the node table shares its flow, and each child goes on as a branch of
+    the stem. A branch ends where its blood is ``stem_tip_share`` of what the stem
+    began with, by the share of the branch: inside a segment if need be, or at a row
+    that has no child. A branch of which less than ``stem_least`` would be drawn is
+    not drawn, and the part of a segment that a stem runs is cut into rows at most
+    ``stem_piece`` apart. The lumen of a row of a stem is that of the law of lumen
+    against flow of the eye for the blood that is left there, and is not wider than the
+    row of the stem or the kept row on which it hangs, where that row has a parent.
+
+    **The law of lumen against flow** is read from the node table itself, one for
+    arteries and one for veins, of the rows that have a parent: for every flow that
+    occurs the largest average lumen of its rows, never falling with the flow, linear
+    between two such flows, with the cube root of the blood below the least of them,
+    and never below the capillary lumen of the eye (the trait ``lumen`` of the layer
+    model) over the calibre factor. In a node table of the growth engine the lumen is
+    a function of flow and type alone, so the law gives a row of a stem at most the
+    lumen of the row of the node table on whose segment it lies.
+
+    **What is not drawn.** The rows of the node table beyond the end of a stem are no
+    part of the drawn table. No row is moved, and no vessel is laid where the node
+    table has none.
+
+    The rows of the result are the kept rows in the order of the node table, then the
+    stems in the order of the rows with which they begin, each as it is walked: the
+    first child of a row of the node table first, with its whole branch, before the
+    next. The columns are those that :class:`EyePlan` asks of a rule. A kept row
+    stands at its row of the node table (``node``) and on its own segment
+    (``segment``), with ``along`` 0. A row of a stem names the row of the node table
+    on whose segment it lies and has the mm from the foot of its stem under
+    ``along``; the row with which a stem reaches the end of a segment stands at the
+    node of that segment, to the last digit or two of its place, and has its number
+    and its tissue site, and every other has -1 for both. ``flow`` is the flow of the
+    node table for a kept row and the blood that is left for a row of a stem (mm^2 of
+    tissue). ``attrs["drawn"]`` is the record of the rule: ``rule`` ("stems"),
+    ``rows_of_the_node_table``, ``rows_kept``, ``stems`` (the stems that were begun,
+    of which some are too short to be drawn) and ``rows_of_stems``.
+
+    Raises ``ValueError`` for what is no node table, for a node table that does not
+    carry the two calibre traits of its eye under ``attrs["anat"]["eye"]``, for a row
+    with a parent whose radius is no length above 0 or whose flow is no number from 0
+    up, for what is no layer model, and for parameters that
+    ``bed_params.parameters`` refuses or with which the rule says nothing.
+    """
+    p = _stem_rules(params)
+    tree = _node_table(nodes)
+    factors = _calibre_factors(nodes)
+    if not isinstance(layers, Layers):
+        raise ValueError(
+            "The rule of kept segments and stems reads the capillary lumen of the eye "
+            f"from its layer model, a layers.Layers; got {type(layers).__name__}."
+        )
+    x, y, parent, radius = tree["x"], tree["y"], tree["parent"], tree["radius"]
+    vtype, flow, site = tree["vtype"], tree["flow"], tree["site"]
+    has_parent = parent >= 0
+    with np.errstate(all="ignore"):
+        no_tree = ~_hangs_on_a_root(parent)
+        no_vessel = ~np.isin(vtype, (ARTERY, VEIN))
+        no_lumen = has_parent & ~(np.isfinite(radius) & (radius > 0.0))
+        no_flow = ~(np.isfinite(flow) & (flow >= 0.0))
+    for broken, rule in (
+        (no_tree, "every row hangs on a root, and none on itself"),
+        (no_vessel, f"a vessel is an artery ({ARTERY}) or a vein ({VEIN})"),
+        (no_lumen, "the radius of a row that has a parent is a length above 0 mm"),
+        (no_flow, "the flow of a row is a number from 0 up, in mm^2 of tissue supplied"),
+    ):
+        if broken.any():
+            raise ValueError(
+                f"Kept segments and stems cannot be made of this node table: {rule}. "
+                f"Row {int(np.flatnonzero(broken)[0])} is the first of "
+                f"{int(broken.sum())} that are otherwise."
+            )
+
+    with np.errstate(all="ignore"):
+        factor = np.where(vtype == VEIN, factors[VEIN], factors[ARTERY])
+        average = np.where(has_parent, 2000.0 * radius / factor, np.inf)
+        (inner, outer), (near, far) = p["keep_um"], p["keep_radii"]
+        beyond = (np.hypot(x, y) - near) / max(far - near, _LEAST_BETWEEN_RADII)
+        cut = inner + (outer - inner) * np.clip(beyond, 0.0, 1.0)
+        kept = _kept(parent, average >= cut)
+        capillary = float(layers.traits["lumen"])
+        laws = {}
+        for kind in (ARTERY, VEIN):
+            of_kind = has_parent & (vtype == kind)
+            if of_kind.any():
+                laws[kind] = _lumen_law(
+                    flow[of_kind], average[of_kind], capillary / factors[kind]
+                )
+        laid, stems = _stems(tree, kept, factors, laws, p)
+
+    rows = np.flatnonzero(kept)
+    row_of = np.full(len(parent), -1, np.int64)
+    row_of[rows] = np.arange(len(rows))
+    of_stems = len(laid["x"])
+    drawn = pd.DataFrame(
+        {
+            "x": np.r_[x[rows], np.array(laid["x"], dtype=float)],
+            "y": np.r_[y[rows], np.array(laid["y"], dtype=float)],
+            "parent": np.r_[
+                np.where(has_parent[rows], row_of[np.maximum(parent[rows], 0)], -1),
+                np.array(laid["parent"], dtype=np.int64),
+            ],
+            "radius": np.r_[radius[rows], np.array(laid["radius"], dtype=float)],
+            "vtype": np.r_[vtype[rows], np.array(laid["vtype"], dtype=np.int64)],
+            "site": np.r_[site[rows], np.array(laid["site"], dtype=np.int64)],
+            "node": np.r_[rows, np.array(laid["node"], dtype=np.int64)],
+            "segment": np.r_[rows, np.array(laid["segment"], dtype=np.int64)],
+            "role": np.r_[
+                np.full(len(rows), _KEPT_SEGMENT, dtype=np.int64),
+                np.full(of_stems, _STEM, dtype=np.int64),
+            ],
+            "along": np.r_[np.zeros(len(rows)), np.array(laid["along"], dtype=float)],
+            "flow": np.r_[flow[rows], np.array(laid["flow"], dtype=float)],
+        }
+    )
+    drawn.attrs["drawn"] = {
+        "rule": "stems",
+        "rows_of_the_node_table": len(parent),
+        "rows_kept": len(rows),
+        "stems": stems,
+        "rows_of_stems": of_stems,
+    }
+    return drawn
 
 
 def _hangs_on_a_root(parent: np.ndarray) -> np.ndarray:
@@ -596,8 +966,10 @@ class EyePlan:
     ``collecting_apart``, ``collecting_from_terminal``, ``artery_on_top``,
     ``crossing_cell`` and ``warp_lengths``. ``layers`` is the layer model of the eye;
     without one it is ``Layers.of_state(state)``. ``drawn_rule`` makes the drawn table
-    of the node table; without one :func:`every_row` does while the parameter
-    ``stems`` is 0.
+    of the node table; without one the parameter ``stems`` names the rule:
+    :func:`every_row` for 0 and :func:`drawn_table` for 1, which reads the parameters
+    of its own (``keep_um``, ``keep_radii``, ``stem_give``, ``stem_tip_share``,
+    ``stem_piece``, ``stem_least``).
 
     A drawn table that breaks what a rule has to keep is refused with ``ValueError``,
     by the name of what it breaks and the first row. A rule returns the columns ``x``,
@@ -982,14 +1354,9 @@ def _eye(state: dict[str, Any], layers: Layers | None) -> tuple[int, Layers]:
 
 
 def _rule_of(params: dict[str, Any]) -> DrawnRule:
-    """The rule for what is drawn that the parameters ask for."""
-    if params["stems"] == 0:
-        return every_row
-    raise NotImplementedError(
-        "The rule that draws kept segments and stems (the parameter stems = 1) is not in "
-        "the package yet. With stems = 0 every row of the node table is drawn, and "
-        "another rule can be given as drawn_rule."
-    )
+    """The rule for what is drawn that the parameters ask for: every row of the node
+    table for ``stems`` 0, kept segments and stems for 1."""
+    return every_row if params["stems"] == 0 else drawn_table
 
 
 def eye_plan(
@@ -1006,8 +1373,9 @@ def eye_plan(
     where no layer model is given, what ``Layers.of_state`` reads, so an eye whose
     node table was saved need not be grown again. ``params`` are overrides of
     ``bed_params.PARAMS``, ``layers`` the layer model of the eye, and ``drawn_rule``
-    the rule that makes the drawn table of the node table: :func:`every_row` without
-    one, while the parameter ``stems`` is 0. It is ``EyePlan.of_eye`` with the same
-    arguments; :class:`EyePlan` says what the plan holds and what is refused.
+    the rule that makes the drawn table of the node table: without one
+    :func:`every_row` where the parameter ``stems`` is 0 and :func:`drawn_table`
+    where it is 1. It is ``EyePlan.of_eye`` with the same arguments; :class:`EyePlan`
+    says what the plan holds and what is refused.
     """
     return EyePlan.of_eye(state, nodes, params, layers, drawn_rule)

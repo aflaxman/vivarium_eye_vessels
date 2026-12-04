@@ -51,6 +51,10 @@ bound that a plan sets to its events lies far beyond any of them; and a B-scan t
 displaced as far as the beam of its scan lets it be still has all of its beam on the
 grid, where one that is displaced as far as a scan in focus may be has not.
 
+The labels of a shot are a seam of their own. They are made of the scene and of the
+record of the shot, and have to lie where the picture lies, take every shot that the
+acquisition makes, and be read by the measures as the labels of a public data set are.
+
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
 for the few of a second list (``TAKEN_FROM_ANOTHER_MODULE``).
@@ -75,8 +79,10 @@ from octa_helpers import (
     REPOSITORY,
     ROLE_TABLES,
     instrument_sources,
+    network,
     roles,
     tables_of_roles,
+    vessel,
 )
 from scipy import ndimage, stats
 from scipy.special import ndtri
@@ -84,7 +90,9 @@ from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import acquire as chain
-from vivarium_eye_vessels.octa import compose, motion, raster, scene
+from vivarium_eye_vessels.octa import compose
+from vivarium_eye_vessels.octa import labels as lb
+from vivarium_eye_vessels.octa import motion, raster, scene
 from vivarium_eye_vessels.octa.acquire import (
     CELL_KEY,
     acquire,
@@ -161,6 +169,8 @@ OF_A_PICTURE = (
     "motion",
     "acquire",
 )
+# The module that makes the labels of a picture.
+OF_THE_LABELS = ("labels",)
 # What each of them gives to others: the names that it defines without an underscore
 # before them, in the order in which it defines them. A name more or a name less is a
 # decision about what labels, data sets and reports may build on, and is made here too.
@@ -270,6 +280,14 @@ PUBLIC = {
         "exported",
         "acquire",
         "settings_without_a_step",
+    ),
+    "labels": (
+        "LABELS",
+        "Policy",
+        "POLICIES",
+        "POLICY_EVIDENCE",
+        "CALIBRATIONS",
+        "labels",
     ),
 }
 # A name with an underscore before it is its module's own. These are the few that another
@@ -406,8 +424,8 @@ def test_the_names_that_a_module_gives_to_others_are_those_of_a_list() -> None:
     randomiser's, which must not load the scene, and the acquisition takes them from
     there."""
     directory = Path(octa.__file__).parent
-    assert sorted(PUBLIC) == sorted(OF_A_PICTURE)
-    for module in OF_A_PICTURE:
+    assert sorted(PUBLIC) == sorted((*OF_A_PICTURE, *OF_THE_LABELS))
+    for module in PUBLIC:
         found = defined_without_an_underscore(directory / f"{module}.py")
         assert found == list(PUBLIC[module]), (
             f"octa/{module}.py defines {sorted(set(found) - set(PUBLIC[module]))} more "
@@ -2019,6 +2037,179 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
         package,
         f"{package}.octa",
         *(f"{package}.octa.{module}" for module in OF_A_PICTURE),
+        f"{package}.retina",
+        f"{package}.retina.interchange",
+    }
+
+
+# ----------------------------------------------------------------------------
+# the labels of a shot
+# ----------------------------------------------------------------------------
+def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
+    """The labels refuse a shot with a setting for which they have no step, and the
+    acquisition refuses a scan with one for which it has none. The labels must not lag
+    behind: a setting that they refuse is one that the acquisition refuses as well, at
+    the same value. Where the acquisition gains a step, the labels gain theirs with it
+    (for static noise and tails the calls of the composition that are written in
+    ``labels._static_noise_level`` and ``labels._tail_weight``), or this fails."""
+    of_the_chain = chain.settings_without_a_step()
+    of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
+    assert set(of_the_labels) <= set(of_the_chain)
+    assert all(of_the_chain[name] == off for name, off in of_the_labels.items())
+    assert all(isinstance(step, str) and step for _, step in lb._WITHOUT_A_STEP.values())
+    # two numbers that the labels and the acquisition each hold, because the labels
+    # read the cells under the beam as the acquisition reads them
+    assert lb._LEAST_LUMEN == chain._LEAST_LUMEN
+    assert lb._FILTER_SIGMAS == chain._FILTER_SIGMAS
+    assert (lb.FINE_PER_A_SCAN, lb.A_SCANS_BEYOND) == (FINE_PER_A_SCAN, A_SCANS_BEYOND)
+
+
+def test_the_labels_of_a_shot_lie_where_its_picture_lies() -> None:
+    """Three vessels that no turn and no mirror of the field takes into each other. What
+    a grader would draw of a scan without speckle is where its picture is bright, the
+    lumen and the lines are where the picture has its ridges, and a label that is
+    turned or mirrored is somewhere else."""
+    device = preset("angiovue_3mm", field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100)
+    tables = network(
+        [
+            vessel((0.2, 0.3), 20.0, 30.0, 45.0, kind=interchange.ARTERY),
+            vessel((-0.3, -0.1), 75.0, 7.0, 50.0),
+            vessel((0.1, -0.35), 110.0, 38.0, 50.0, kind=interchange.ARTERY),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    shot = acquire(made, 0, QUIET)
+
+    found = lb.labels(made, shot)
+
+    picture = shot.linear["superficial"]
+    bright = picture >= 0.3
+
+    def dice(one: np.ndarray, other: np.ndarray) -> float:
+        return 2.0 * float((one & other).sum()) / float(one.sum() + other.sum())
+
+    drawn = found["visible_superficial"]
+    assert drawn.sum() > 800 and dice(drawn, bright) > 0.9
+    for moved in (drawn.T, drawn[::-1], drawn[:, ::-1], drawn[::-1, ::-1], drawn.T[::-1]):
+        assert dice(moved, bright) < 0.5
+    # the lumen lies under the bright pixels and the lines on the ridges
+    assert (found["lumen_superficial"][picture >= 0.6] > 0).mean() > 0.97
+    on_line = found["centreline_superficial"] > 0
+    assert on_line.sum() > 250 and (picture[on_line] >= 0.3).mean() > 0.97
+    assert not (found["policy_thin"] & ~on_line).any() and found["policy_thin"].sum() > 250
+    # and a pixel of a wide vessel has its kind
+    kinds = found["visible_kind_superficial"]
+    assert set(np.unique(kinds).tolist()) == {0, interchange.ARTERY, interchange.CAPILLARY}
+    wide = found["calibre"] >= 30.0
+    assert (kinds[wide & drawn] == interchange.ARTERY).all() and (wide & drawn).sum() > 400
+
+
+def test_the_measures_read_the_labels_of_a_policy() -> None:
+    """A label of the instrument is measured as the labels of a public data set are,
+    by one function of the measures. A label of strokes of 3.57 pixels reads a little
+    narrower, as every stroke does by the count of its skeleton; a label of lines has
+    the length of its vessels, as the count of a digital line gives it; and the labels
+    of the policies stand in the order of the amounts that the public sets have."""
+    device = preset("angiovue_3mm", field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100)
+    um = pitch_um(device)
+    lumens = [40.0, 6.5, 40.0, 6.5, 40.0]
+    nodes, segments, meta, _ = om.parallel_vessels(lumens, device.field_mm, 10.0, 45.0)
+    made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+    found = lb.labels(
+        made, acquire(made, 0, Acquisition(background=0.0, tails=0.0, motion=0.0))
+    )
+
+    w0_um, a, margin_px = lb.POLICIES["policy_large"].stroke
+    stroke_px = math.hypot(w0_um, a * 40.0) / um - margin_px
+    large = om.label_measures(found["policy_large"], um)
+    assert stroke_px == pytest.approx(3.57, abs=0.005)
+    assert 0.9 * stroke_px < large["width_px"] < 1.0 * stroke_px
+    # five vessels cross a field of 1 mm at 10 degrees: 5.08 mm of line in 1 mm2
+    true_mm = len(lumens) * device.field_mm / math.cos(math.radians(10.0))
+    thin = om.label_measures(found["policy_thin"], um, lines=True)
+    assert 0.97 * true_mm < thin["length_mm_per_mm2"] < 1.09 * true_mm
+    assert large["length_mm_per_mm2"] == pytest.approx(0.6 * true_mm, rel=0.06)
+    # every policy of the table gives the measures a mask of the picture
+    fractions = {}
+    for name, record in lb.POLICIES.items():
+        mask = found[name]
+        assert mask.dtype == bool and mask.shape == shot_shape(device), name
+        fractions[name] = om.label_measures(mask, um, lines=record.draw == "line")["fraction"]
+    assert fractions["policy_all"] > fractions["policy_thick"] > fractions["policy_thin"] > 0
+    assert fractions["policy_deep"] == 0.0
+
+
+def shot_shape(device: Preset) -> tuple[int, int]:
+    """The shape of an exported picture of a preset."""
+    return (device.export_pixels, device.export_pixels)
+
+
+def test_every_preset_has_the_slabs_of_the_policies() -> None:
+    """The start values of the policies are for the pictures of three slabs, which every
+    preset has under these names: a call for all pictures of a preset gives the label
+    of every policy of the table."""
+    of_the_policies = {record.slab for record in lb.POLICIES.values()}
+    assert of_the_policies == {om.SUPERFICIAL, "deep", "all"}
+    for name, device in PRESETS.items():
+        assert of_the_policies <= set(device.slabs), name
+        for record in lb.POLICIES.values():
+            assert set(record.add) <= set(lb.POLICIES), name
+    # and the dictionary of the labels names a label by its slab: every name that a
+    # slab of a preset gives is a word of its own
+    patterns = [pattern for pattern in lb.LABELS if "<slab>" in pattern]
+    assert len(patterns) == 6
+    for device in PRESETS.values():
+        names = [
+            pattern.replace("<slab>", slab) for pattern in patterns for slab in device.slabs
+        ]
+        assert len(set(names)) == len(names) and not set(names) & set(lb.POLICIES)
+
+
+def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() -> None:
+    """As a picture is: a process that has made the labels of a shot has loaded the
+    modules of a picture, the labels and the exchange format, and nothing else of the
+    package."""
+    script = "\n".join(
+        [
+            "import sys",
+            "import pandas as pd",
+            "from vivarium_eye_vessels.octa import acquire, labels, presets, randomise",
+            "from vivarium_eye_vessels.octa import scene, surfaces",
+            "device = presets.preset(",
+            "    'plex_3mm', field_mm=1.0, a_scans=100, b_scans=100, export_pixels=100",
+            ")",
+            "nodes = pd.DataFrame({'x': [-0.2, 0.2], 'y': [0.0, 0.1], 'depth': [0.04, 0.05]})",
+            "piece = {'a': 0, 'b': 1, 'radius': 0.01, 'kind': 1, 'bed': 1}",
+            f"piece['role'] = {interchange.TREE_ROLES[0]}",
+            "piece.update({'speed': 2.0, 'strand': -1, 'tree_segment': 0})",
+            "segments = pd.DataFrame([piece])",
+            "field = {'centre': [0.0, 0.0], 'side': 1.0, 'margin': 0.4}",
+            "meta = {'format_version': 1, 'seed': 3, 'field': field, 'anat': {}}",
+            "meta['avascular_zone'] = {'outline_mm': None}",
+            "flat = surfaces.flat(dict(scene.FLAT_DEPTHS_UM))",
+            "made = scene.build_scene(nodes, segments, meta, flat, device)",
+            "only_speckle = randomise.Acquisition(background=0.0, tails=0.0, motion=0.0)",
+            "found = labels.labels(made, acquire.acquire(made, 7, only_speckle))",
+            "assert found['policy_large'].sum() > 50 and found['visible_all'].sum() > 50",
+            "assert not found['zone_superficial'].any()",
+            "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",
+            "print('\\n'.join(loaded))",
+        ]
+    )
+
+    loaded = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=os.environ,
+    ).stdout.split()
+
+    package = "vivarium_eye_vessels"
+    assert set(loaded) == {
+        package,
+        f"{package}.octa",
+        *(f"{package}.octa.{module}" for module in (*OF_A_PICTURE, *OF_THE_LABELS)),
         f"{package}.retina",
         f"{package}.retina.interchange",
     }

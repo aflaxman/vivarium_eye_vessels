@@ -112,14 +112,31 @@ that retina. The package has no Vivarium dependency.
   gain of the slab, tail and noise, and where the device removes projections the flow
   that stands out from what is left of the tail (``Composition``, with the slab before
   the removal and three masks).
+- :mod:`~vivarium_eye_vessels.octa.labels` gives a shot its truth. ``labels(scene,
+  shot, slabs, fine, policies)`` returns arrays on the grid of the exported picture,
+  each drawn from the network and never detected in the picture: the lumen of every
+  slab, kind and bed, the calibre, centre lines thinned to one pixel, the avascular zone,
+  what a grader of the picture would draw (``visible_<slab>``: the vessels whose
+  expected picture value stands above the level that hides a vessel in this scan), and
+  the label of every policy. A ``Policy`` is the rule of a public label set as a
+  record of words and numbers, which says which vessels its graders mark and how they
+  draw them; the code that draws reads the record and knows no policy by its name.
+  ``POLICIES`` holds the start values of five, none of them fitted, ``POLICY_EVIDENCE``
+  where each of their numbers comes from, ``CALIBRATIONS`` the calibrations of the
+  large-vessel label that were run for pictures of this chain (none), and ``LABELS``
+  the type, the unit and the definition of every label. A whole drawn vessel, which a
+  policy keeps or drops as one, is the chain of drawn pieces between two forks: a
+  network has no name for it. The labels are those of a scan without static noise,
+  tails and motion, as the chain takes it; a shot with one of them is refused.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->
 Surfaces``, ``scene.build_scene(nodes, segments, meta, surfaces, preset, centre) ->
 Scene``, ``randomise.draw(preset, seed, amount, population, only, params) ->
-Acquisition`` and ``acquire.acquire(scene, seed, acquisition, slabs) -> Shot``. A seed
-of a scan is a whole number from 0 up, of any size; a negative seed, a fraction, text
-and a truth value raise ``ValueError``.
+Acquisition``, ``acquire.acquire(scene, seed, acquisition, slabs) -> Shot`` and
+``labels.labels(scene, shot, slabs, fine, policies) -> dict``. A seed of a scan is a
+whole number from 0 up, of any size; a negative seed, a fraction, text and a truth value
+raise ``ValueError``.
 
 Lengths are um unless a name says mm or pixels (``_mm``, ``_px``). A place is given in
 mm in the frame of the growth engine: the fovea is the origin, the optic disc lies at

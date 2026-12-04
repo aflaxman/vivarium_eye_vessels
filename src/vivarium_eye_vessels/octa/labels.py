@@ -6,7 +6,7 @@ the grid of the exported picture: where the lumens of the network lie, where the
 run, where the avascular zone is, what of all that the picture is expected to show, and
 what the graders of a public label set would have marked.
 
-    shot = acquire(scene, seed, Acquisition(background=0.0, tails=0.0, motion=0.0))
+    shot = acquire(scene, seed, Acquisition(motion=0.0))
     made = labels(scene, shot)
     made["lumen_superficial"]           # share of every pixel over lumen in the slab
     made["centreline_deep"]             # lumen diameter on lines one pixel wide, um
@@ -83,21 +83,31 @@ mean over the volumes of c times the expected largest of n looks
 preset and with the speckle of the scan, read from a table at steps of 0.05 looks: up
 to ``looks_max``, or, for a preset that sees more than 16 looks, as far as the scan
 sees looks), over the unit V of the shot, smoothed as the picture is. The level theta
-is what hides a vessel at a place: one grey level above the black of the shot, before
-its display gain. The ridge of a pixel is e at the nearest pixel of a centre line of
-the slab. With g the flow gain of the slab,
+is what hides a vessel at a place: the level that the static noise of the slab stays
+below there in 97.5 of 100 scans, and not below one grey level above the black of the
+shot, before its display gain. The level of the noise is that of the composition
+(:func:`~vivarium_eye_vessels.octa.compose.static_noise`, with a number in the place of
+each of its random fields), for the background setting and the reflectance of the scan
+as the record of the shot has them; a fine pixel has the level of its A-scan. The ridge
+of a pixel is e at the nearest pixel of a centre line of the slab. With g the flow gain
+of the slab,
 
     seen     g x ridge >= theta, and in a slab from which the device removes
              projections also ridge > what the removal compares it with: the residue
-             times the weight of the tail times the expected value of the cells above
-             the slab at the same place
+             times the weight of the tail times the tails setting of the scan times
+             the expected value of the cells above the slab at the same place
     visible  seen and g x e >= max(theta, 0.5 x g x ridge)
 
 so a vessel is drawn if its ridge is expected to stand above the level, and as wide as
-its expected cross-section is at half height. The label does not follow what the
-software of a device takes away after the composition (row offsets, a local
-background). The level is not taken below a thousandth of V, where the black of a shot
-lies a grey level or more below 0.
+its expected cross-section is at half height. The weight of the tail is that of the
+composition (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`): one number, or
+by the calibre of the vessel above. The label does not follow what the software of a
+device takes away after the composition (row offsets, a local background). Nor does
+the expected value follow the reflectance of a scan yet, as the level of its noise
+does: where the reflectance takes flow away, under the deep shadow of a floater on
+every device and wherever the reflectance of a place falls on a device whose flow
+signal follows it, a vessel is drawn as if its flow were whole. The level is not taken
+below a thousandth of V, where the black of a shot lies a grey level or more below 0.
 
 **Policies are data.** A :class:`Policy` is a record of words and numbers that says
 which vessels the graders of one label set mark and how they draw them, and the code
@@ -147,12 +157,9 @@ adds a policy that was not given, one whose stroke is wider than the picture, on
 counts its level in standard deviations of a picture that the shot does not have, one
 that keeps or drops whole vessels in a network whose pieces of the beds have no strand,
 and every policy in a scene of a network from before the exchange format had a
-version. It raises ``NotImplementedError`` for a shot with static noise, tails, motion
-or a blink: the level of the static noise at a place, the weight of a tail and the
-displacement of a B-scan are steps that the labels do not have yet. The first two are
-steps of the composition of a picture, which the chain does not have either: how the
-labels will ask for them is written here and is not reached before such a shot is
-taken.
+version. It raises ``NotImplementedError`` for a shot with motion or a blink: the
+displacement of a B-scan and the band of a blink are steps that the labels do not have
+yet, and the acquisition takes no such scan either.
 
 Lengths are um unless a name ends in ``_mm`` or ``_px``; a level of brightness is in
 units of V, the level at which a picture shows the plateau of its wide vessels.
@@ -175,7 +182,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from skimage.morphology import skeletonize
 
-from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa import compose, raster
 from vivarium_eye_vessels.octa.acquire import (
     FAST_AXES,
     Shot,
@@ -221,8 +228,6 @@ _DRAWINGS = ("line", "stroke", "expected")
 # The settings of a scan for which the labels have no step, with the value at which
 # that step does nothing and what the step is.
 _WITHOUT_A_STEP: dict[str, tuple[float, str]] = {
-    "background": (0.0, "the level of the static noise at a place"),
-    "tails": (0.0, "the weight of the tail that a vessel leaves in a deeper slab"),
     "motion": (0.0, "the displacement of a B-scan"),
     "blinks": (0, "the band of a blink"),
 }
@@ -1085,10 +1090,8 @@ class _Scan:
 def _static_noise_level(scan: _Scan, slab: str) -> np.ndarray:
     """The level that the static noise of a slab stays below in 97.5 of 100 scans, at
     every A-scan and in units of V: the static noise of the composition with constants
-    in the place of its random fields, for the reflectance of the scan."""
-    # The composition is taken where it is called: the chain does not have it yet.
-    from vivarium_eye_vessels.octa import compose
-
+    in the place of its random fields, for the reflectance and the background setting
+    of the scan as the record of the shot has them."""
     scene, record = scan.scene, scan.shot.record
     shape = (scene.grid.a_scans, scene.grid.a_scans)
     fields = [np.full(shape, _NOISE_SHARE) for _ in scene.zones]
@@ -1099,9 +1102,6 @@ def _static_noise_level(scan: _Scan, slab: str) -> np.ndarray:
 def _tail_weight(scan: _Scan, slab: str) -> np.ndarray | float:
     """The weight of the tail of the vessels above a slab, at every A-scan or as one
     number: that of the composition, without a displacement."""
-    # The composition is taken where it is called: the chain does not have it yet.
-    from vivarium_eye_vessels.octa import compose
-
     return compose.tail_weights(scan.scene, slab, None)
 
 
@@ -1711,15 +1711,18 @@ def labels(
     made.
 
     The arrays are the caller's own. Neither the scene nor the shot is changed, but
-    for what the scene keeps for the beam of the shot. The labels of a shot do not
-    depend on its seed, except those of a policy that counts its level in standard
-    deviations of the grey of the picture.
+    for what the scene keeps for the beam of the shot. Of a shot the labels read its
+    record and not its noise: two scans of a scene with the same settings have the
+    same labels, but for what the seed of a scan puts into its record (where the
+    shadows of its floaters lie, which lower the level of its noise, and the white of
+    a device that sets it for every picture) and for a policy that counts its level in
+    standard deviations of the grey of the picture.
 
     ``ValueError`` is raised for what is no scene and no shot, for a shot that was not
     made of the scene, for a slab that the preset does not have (the message names the
     slabs that it has), and for policies that cannot be drawn, as the head of the
-    module lists them. ``NotImplementedError`` is raised for a shot with static noise,
-    tails, motion or a blink.
+    module lists them. ``NotImplementedError`` is raised for a shot with motion or a
+    blink.
     """
     if not isinstance(scene, Scene):
         raise ValueError(

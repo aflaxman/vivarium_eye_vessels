@@ -126,8 +126,12 @@ that retina. The package has no Vivarium dependency.
   large-vessel label that were run for pictures of this chain (none), and ``LABELS``
   the type, the unit and the definition of every label. A whole drawn vessel, which a
   policy keeps or drops as one, is the chain of drawn pieces between two forks: a
-  network has no name for it. The labels are those of a scan without static noise,
-  tails and motion, as the chain takes it; a shot with one of them is refused.
+  network has no name for it. What hides a vessel in a scan is the level of its static
+  noise and, in a slab from which the device removes projections, what is left of the
+  tail of the vessels above: the labels ask the composition for both. What a vessel
+  is expected to show does not follow the reflectance of a scan yet, as the level of
+  its noise does; and the labels do not follow motion: a shot with motion or a blink
+  is refused, and the acquisition makes none yet.
 
 The interface, in the order of its use: ``scene.check_network(nodes, segments, meta)``,
 ``surfaces.from_layer_grid(grid) -> Surfaces`` or ``surfaces.flat(depths_um) ->

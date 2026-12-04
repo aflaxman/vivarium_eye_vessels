@@ -25,21 +25,24 @@ capillary, and a tree that forks, on which a whole drawn vessel has to be found 
 chain between forks. They test that the code draws what a record says. They cannot test
 a number of a policy: none of them is an eye.
 
-The chain has no static noise, no tails and no motion yet, and neither have the labels:
-every shot of these tests is of the scan with speckle and nothing else (``CORE``) or of
-the scan that shows the noise-free signal (``QUIET``), and a shot whose record says
-otherwise is made by hand, to show that it is refused. The two steps that the labels
-will ask of the composition of a picture, the level of the static noise at a place and
-the weight of a tail, are held against a stand-in with the signatures that the
-composition is to have.
+The shots of these tests are of the scan with speckle and nothing else (``CORE``) or of
+the scan that shows the noise-free signal (``QUIET``), in which the level that hides a
+vessel is the black of the display. A scan with static noise or tails asks two things
+of the composition of a picture, the level of the static noise at a place and the
+weight of a tail: what the labels ask, and what they make of the answers, is held here
+against a stand-in in the place of the composition, whose answers are planted. That
+the answers of the composition itself are those of the pictures is held where the
+parts of the instrument are held against each other (``tests/test_octa_package.py``).
+The chain has no motion yet, and neither have the labels: a shot whose record says
+otherwise is made by hand, to show that it is refused.
 
 Nothing is downloaded, and the one file that is read is the source of the module.
 """
 
 import ast
 import dataclasses
+import inspect
 import math
-import sys
 import types
 from collections.abc import Iterator, Sequence
 from pathlib import Path
@@ -609,8 +612,6 @@ def test_a_slab_that_the_preset_does_not_have_is_refused(
 @pytest.mark.parametrize(
     "setting, value, step",
     [
-        ("background", 1.0, "the level of the static noise at a place"),
-        ("tails", 0.5, "the weight of the tail"),
         ("motion", 1.0, "the displacement of a B-scan"),
         ("blinks", 1, "the band of a blink"),
     ],
@@ -618,16 +619,16 @@ def test_a_slab_that_the_preset_does_not_have_is_refused(
 def test_a_shot_with_a_setting_whose_step_the_labels_do_not_have_is_refused(
     scene_of_eye: Scene, shot_of_eye: Shot, setting: str, value: float, step: str
 ) -> None:
-    """The chain takes no scan with static noise, tails or motion yet, so no shot has
-    them. The labels have their own list of what they cannot follow: a label that left
-    the noise out of what hides a vessel, or lay beside a displaced B-scan, would be
-    wrong without a word once the chain takes such a scan."""
+    """The chain takes no scan with motion yet, so no shot has it. The labels have their
+    own list of what they cannot follow: a label that lay beside a displaced B-scan, or
+    in the band of a blink, would be wrong without a word once the chain takes such a
+    scan."""
     assert getattr(CORE, setting) == 0
     with pytest.raises(
         NotImplementedError, match=f"no step for {step}.*{setting} = {value!r}"
     ):
         labels(scene_of_eye, with_settings(shot_of_eye, **{setting: value}))
-    assert set(lb._WITHOUT_A_STEP) == {"background", "tails", "motion", "blinks"}
+    assert set(lb._WITHOUT_A_STEP) == {"motion", "blinks"}
 
 
 def test_a_filter_that_is_longer_than_its_grid_is_refused(eye: Tables) -> None:
@@ -1560,12 +1561,13 @@ def test_a_drawn_pixel_has_the_kind_of_the_vessel_that_holds_it(
 def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The chain composes no picture yet, and the labels refuse a shot with static
-    noise or tails. What they will ask of the composition is written and is held here
-    against a stand-in with the signatures that the composition is to have: the level
-    of the static noise at every A-scan, below which no vessel is drawn, and the weight
-    of a tail, with which the removal of projections takes a vessel that lies under
-    another out of the label of the deep slab."""
+    """What the labels ask of the composition of a picture, and what they make of its
+    answers, held against a stand-in that has the signatures of the composition and
+    answers of the test's own: the level of the static noise at every A-scan, below
+    which no vessel is drawn, and the weight of a tail, with which the removal of
+    projections takes a vessel that lies under another out of the label of the deep
+    slab. The record of the shot is that of a quiet scan with the two settings written
+    into it, so that nothing but the planted answers differs."""
     device = small()
     tables = network(
         [
@@ -1613,14 +1615,13 @@ def test_the_labels_ask_the_composition_for_the_noise_level_and_for_the_tails(
     stand_in = types.ModuleType("vivarium_eye_vessels.octa.compose")
     for function in (noise_gain, static_noise, tail_weights):
         setattr(stand_in, function.__name__, function)
-    monkeypatch.setitem(sys.modules, "vivarium_eye_vessels.octa.compose", stand_in)
-    monkeypatch.setattr(sys.modules["vivarium_eye_vessels.octa"], "compose", stand_in, False)
-    with_steps = {
-        name: off
-        for name, off in lb._WITHOUT_A_STEP.items()
-        if name not in ("background", "tails")
-    }
-    monkeypatch.setattr(lb, "_WITHOUT_A_STEP", with_steps)
+        # each stands for the function of that name, argument by argument
+        of_the_composition = inspect.signature(getattr(lb.compose, function.__name__))
+        assert list(inspect.signature(function).parameters) == list(
+            of_the_composition.parameters
+        )
+    assert lb.compose.__name__ == stand_in.__name__
+    monkeypatch.setattr(lb, "compose", stand_in)
 
     found = labels(made, with_settings(shot, background=0.8, tails=1.0), policies=False)
 

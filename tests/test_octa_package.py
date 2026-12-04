@@ -55,6 +55,10 @@ grid, where one that is displaced as far as a scan in focus may be has not.
 The labels of a shot are a seam of their own. They are made of the scene and of the
 record of the shot, and have to lie where the picture lies, take every shot that the
 acquisition makes, and be read by the measures as the labels of a public data set are.
+What hides a vessel in them has to be what the composition lays into the picture: a
+vessel leaves a label at the background at which the noise of the pictures reaches its
+ridge, and at the tails setting from which the record of a shot marks its flow as
+removed.
 
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
@@ -2093,13 +2097,21 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
 # ----------------------------------------------------------------------------
 # the labels of a shot
 # ----------------------------------------------------------------------------
+def a_row_of_a_scans(device: Preset, row: int) -> float:
+    """The y, in mm, of the centres of the A-scans of a row of a picture of a preset
+    about the origin."""
+    return device.field_mm / 2 - (row + 0.5) * pitch_um(device) / 1000.0
+
+
 def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
     """The labels refuse a shot with a setting for which they have no step, and the
     acquisition refuses a scan with one for which it has none. The labels must not lag
     behind: a setting that they refuse is one that the acquisition refuses as well, at
-    the same value. Where the acquisition gains a step, the labels gain theirs with it
-    (for static noise and tails the calls of the composition that are written in
-    ``labels._static_noise_level`` and ``labels._tail_weight``), or this fails."""
+    the same value. Where the acquisition gains a step, the labels gain theirs with it,
+    or this fails: so they did for static noise and tails, for which they ask the
+    composition. And every scan that the acquisition takes gives a shot that has its
+    labels: the nominal scan without its motion, that scan changed in each of its
+    settings alone, and the scans that the randomiser draws."""
     of_the_chain = chain.settings_without_a_step()
     of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
     assert set(of_the_labels) <= set(of_the_chain)
@@ -2110,6 +2122,205 @@ def test_the_labels_take_every_shot_that_the_acquisition_makes() -> None:
     assert lb._LEAST_LUMEN == chain._LEAST_LUMEN
     assert lb._FILTER_SIGMAS == chain._FILTER_SIGMAS
     assert (lb.FINE_PER_A_SCAN, lb.A_SCANS_BEYOND) == (FINE_PER_A_SCAN, A_SCANS_BEYOND)
+
+    device = small_pattern("triton_3mm")
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, 30)), 0.0, 6.5, 55.0),
+            vessel((0.1, 0.0), 80.0, 40.0, 45.0, kind=interchange.ARTERY),
+            vessel((0.0, a_row_of_a_scans(device, 70)), 0.0, 6.5, 150.0, bed=3),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    as_scanned = dataclasses.replace(Acquisition(), **of_the_chain)
+    changed = {
+        "signal": -0.1,
+        "display_gain": 1.1,
+        "black_shift": 0.05,
+        "speckle": 1.2,
+        "background": 0.5,
+        "defocus_um": 6.0,
+        "tilt": 0.2,
+        "tilt_angle": 1.0,
+        "vignette": 0.1,
+        "floaters": 1,
+        "blinks": 1,
+        "motion": 1.0,
+        "tails": 0.5,
+        "processing": 0.5,
+    }
+    assert list(changed) == [field.name for field in dataclasses.fields(Acquisition)]
+    scans = [as_scanned]
+    for setting, value in changed.items():
+        assert getattr(as_scanned, setting) != value, setting
+        scans.append(dataclasses.replace(as_scanned, **{setting: value}))
+    for seed in range(3):
+        scans.append(dataclasses.replace(draw(device, seed, 1.0, "clinic"), **of_the_chain))
+    names: list[str] = []
+    taken = 0
+    for scan in scans:
+        try:
+            shot = acquire(made, 5, scan)
+        except NotImplementedError:
+            assert any(getattr(scan, name) != off for name, off in of_the_chain.items())
+            continue
+        found = lb.labels(made, shot)
+        taken += 1
+        names = names or list(found)
+        assert list(found) == names and set(lb.POLICIES) <= set(found)
+        assert all(label.shape == shot_shape(device) for label in found.values())
+        # the wide vessel is drawn in every one of them
+        assert found["visible_superficial"].sum() > 300 and found["policy_large"].any()
+    # all but the scans that ask for the motion that the acquisition does not have
+    assert taken == len(scans) - len(of_the_chain) and taken > 12
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
+def test_the_labels_draw_a_vessel_where_it_stands_above_the_noise_of_the_pictures(
+    name: str,
+) -> None:
+    """The level that hides a vessel in a scan is that of its static noise: the labels
+    ask the composition for the level that the noise of a place stays below in 97.5 of
+    100 scans, in units of V, for the background and the reflectance of the scan. Here
+    it is held against the pictures themselves. A wide vessel and a capillary lie along
+    rows of A-scans, in a preset that does not smooth, so that the ridge of the quiet
+    picture is the ridge that the labels expect. The level of the pictures is read
+    where no vessel lies, over some scans. The background at which that level reaches
+    the ridge of a vessel is the background at which the vessel leaves the label, to a
+    twentieth: in the superficial slab, whose noise is that of the inner zone, and in
+    the slab of both zones, which has the higher of their two levels and a flow gain of
+    its own. A scan with a weaker signal has less noise, by the line of the
+    composition, and shows the vessel again. The wide vessel is asked in scans with
+    speckle, whose pictures have another unit, and the capillary in scans without."""
+    device = dataclasses.replace(small_pattern(name), smooth_px=0.0)
+    rows = {"wide": 70, "thin": 25}
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, rows["thin"])), 0.0, 6.5, 55.0),
+            vessel(
+                (0.0, a_row_of_a_scans(device, rows["wide"])),
+                0.0,
+                40.0,
+                45.0,
+                kind=interchange.ARTERY,
+            ),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    quiet = acquire(made, 0, QUIET)
+    away = np.ones(shot_shape(device), dtype=bool)
+    away[rows["thin"] - 6 : rows["thin"] + 7] = away[
+        rows["wide"] - 10 : rows["wide"] + 11
+    ] = False
+    noise: dict[str, list[np.ndarray]] = {slab: [] for slab in (om.SUPERFICIAL, "deep")}
+    for seed in range(1, 7):
+        shot = acquire(made, seed, Acquisition(tails=0.0, motion=0.0))
+        assert shot.record["plateau_gain"] > 1.2
+        for slab, values in noise.items():
+            values.append(shot.linear[slab][away].astype(np.float64))
+    of_zone = {
+        slab: float(np.percentile(np.concatenate(noise[slab]), 97.5)) for slab in noise
+    }
+    assert 0.15 < min(of_zone.values()) < max(of_zone.values()) < 0.35
+    # a slab of one zone has the level of that zone, and the slab of both the higher one
+    level = {om.SUPERFICIAL: of_zone[om.SUPERFICIAL], "all": max(of_zone.values())}
+
+    for slab, of_pictures in level.items():
+        for vessel_name, speckle in (("wide", 1.0), ("thin", 0.0)):
+            along = (rows[vessel_name], slice(20, 80))
+            ridge = quiet.linear[slab][along].astype(np.float64)
+            assert np.ptp(ridge) < 1e-6 and ridge[0] > (0.9 if vessel_name == "wide" else 0.6)
+            reaches_the_ridge = float(ridge[0]) / of_pictures
+
+            def drawn(background: float, signal: float = 0.0) -> np.ndarray:
+                scan = Acquisition(
+                    signal=signal,
+                    speckle=speckle,
+                    background=background,
+                    tails=0.0,
+                    motion=0.0,
+                )
+                found = lb.labels(made, acquire(made, 3, scan), [slab], policies=False)
+                return found[f"visible_{slab}"]
+
+            case = (name, slab, vessel_name)
+            assert drawn(0.95 * reaches_the_ridge)[along].all(), case
+            hidden = drawn(1.05 * reaches_the_ridge)
+            near = slice(rows[vessel_name] - 3, rows[vessel_name] + 4)
+            assert not hidden[near].any(), case
+            # a tenth of a decade less signal: 0.7836 of the noise
+            assert drawn(1.05 * reaches_the_ridge, signal=-0.1)[along].all(), case
+            assert not drawn(1.05 * reaches_the_ridge / 0.7836, signal=-0.1)[near].any(), case
+
+
+@pytest.mark.parametrize("rise_um", [0.0, 37.5])
+def test_the_labels_drop_a_vessel_where_the_removal_takes_its_flow(rise_um: float) -> None:
+    """In a slab from which the device removes projections the composition keeps the
+    flow that stands out from what is left of the tail above it, and marks in the record
+    of the shot where it took flow away. The labels ask the same of the values that they
+    expect, with the weight of the tail that the composition gives them: one number, or
+    by the calibre of the vessel above. A deep capillary lies right under a vessel of
+    20 um and another alone, along rows of A-scans, in a preset that does not smooth and
+    in scans without speckle, so that a picture is what the labels expect. The tails
+    setting up to which the flow of the capillary stands out is read from two pictures:
+    of the flow alone, and of the tail alone. Just below it the record marks no flow as
+    removed and the capillary is in the label of the deep slab; just above it the
+    record marks its whole course and the label has dropped it. The capillary that lies
+    alone is drawn in both."""
+    device = dataclasses.replace(
+        small_pattern("angiovue_3mm"), smooth_px=0.0, tail_by_calibre_um=rise_um
+    )
+    rule = device.slabs["deep"]
+    assert rule.removal and rule.gain > 0
+    tail_alone = dataclasses.replace(
+        device,
+        slabs={**device.slabs, "deep": dataclasses.replace(rule, gain=0.0, removal=False)},
+    )
+    under, lone = (35, slice(20, 80)), (80, slice(20, 80))
+    tables = network(
+        [
+            vessel((0.0, a_row_of_a_scans(device, under[0])), 0.0, 20.0, 40.0),
+            vessel((0.0, a_row_of_a_scans(device, under[0])), 0.0, 6.5, 150.0, bed=3),
+            vessel((0.0, a_row_of_a_scans(device, lone[0])), 0.0, 6.5, 150.0, bed=3),
+        ]
+    )
+    made = scene.build_scene(*tables, flat(FLAT_UM), device)
+    of_tail = scene.build_scene(*tables, flat(FLAT_UM), tail_alone)
+    scan = Acquisition(speckle=0.0, background=0.0, motion=0.0)
+    without_tails = dataclasses.replace(scan, tails=0.0)
+
+    flow = acquire(made, 1, without_tails, ["deep"]).linear["deep"] / rule.gain
+    tail = acquire(of_tail, 1, scan, ["deep"]).linear["deep"].astype(np.float64)
+    assert np.ptp(flow[under]) < 1e-6 and flow[under][0] == pytest.approx(flow[lone][0])
+    assert np.ptp(tail[under]) < 1e-6 and tail[under][0] > 0.3 and not tail[lone].any()
+    weight = compose.tail_weights(made, "deep")
+    if rise_um:
+        assert isinstance(weight, np.ndarray) and 0.3 < weight[under].max() < 0.5
+    else:
+        assert weight == device.tail_weight
+    stands_out_up_to = float(flow[under][0] / (device.removal_residue * tail[under][0]))
+    assert 2.0 < stands_out_up_to < 4.0
+
+    labels_of = {}
+    for tails in (0.0, 0.98 * stands_out_up_to, 1.02 * stands_out_up_to):
+        shot = acquire(made, 1, dataclasses.replace(scan, tails=tails))
+        found = lb.labels(made, shot, policies=False)
+        drawn, removed = found["visible_deep"], shot.record["removed_flow"]["deep"]
+        labels_of[tails] = found
+        assert drawn[lone].all() and not removed[lone].any(), tails
+        if tails < stands_out_up_to:
+            assert drawn[under].all() and not removed.any(), tails
+            assert not shot.record["replica_left"]["deep"][under].any()
+        else:
+            assert not drawn[under[0] - 3 : under[0] + 4].any() and removed[under].all()
+            assert shot.record["replica_left"]["deep"][under].all()
+        # the vessel above is in the label of its own slab whatever its tail does
+        assert found["visible_superficial"][under].all()
+    # the tails of a scan change what a picture shows of a vessel, not where its lumen is
+    for name in ("lumen_deep", "centreline_deep", "calibre", "zone_deep"):
+        assert np.array_equal(
+            labels_of[0.0][name], labels_of[1.02 * stands_out_up_to][name]
+        ), name
 
 
 def test_the_labels_of_a_shot_lie_where_its_picture_lies() -> None:
@@ -2214,13 +2425,17 @@ def test_every_preset_has_the_slabs_of_the_policies() -> None:
 
 
 def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() -> None:
-    """As a picture is: a process that has made the labels of a shot has loaded the
-    modules of a picture, the labels and the exchange format, and nothing else of the
-    package."""
+    """As a picture is: a process that has loaded the modules of a picture and of the
+    labels, every one of the two lists, and has made the labels of a shot with static
+    noise and tails, has loaded the exchange format beside them and nothing else of
+    the package."""
+    of_both = (*OF_A_PICTURE, *OF_THE_LABELS)
     script = "\n".join(
         [
-            "import sys",
+            "import importlib, sys",
             "import pandas as pd",
+            f"for module in {of_both!r}:",
+            "    importlib.import_module('vivarium_eye_vessels.octa.' + module)",
             "from vivarium_eye_vessels.octa import acquire, labels, presets, randomise",
             "from vivarium_eye_vessels.octa import scene, surfaces",
             "device = presets.preset(",
@@ -2236,8 +2451,11 @@ def test_the_labels_are_made_without_vivarium_and_without_the_growth_engine() ->
             "meta['avascular_zone'] = {'outline_mm': None}",
             "flat = surfaces.flat(dict(scene.FLAT_DEPTHS_UM))",
             "made = scene.build_scene(nodes, segments, meta, flat, device)",
-            "only_speckle = randomise.Acquisition(background=0.0, tails=0.0, motion=0.0)",
-            "found = labels.labels(made, acquire.acquire(made, 7, only_speckle))",
+            "without_motion = randomise.Acquisition(motion=0.0)",
+            "shot = acquire.acquire(made, 7, without_motion)",
+            "noisy = (shot.images['deep'] > 0).mean() > 0.5",
+            "assert noisy and shot.record['replica']['deep'].any()",
+            "found = labels.labels(made, shot)",
             "assert found['policy_large'].sum() > 50 and found['visible_all'].sum() > 50",
             "assert not found['zone_superficial'].any()",
             "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",

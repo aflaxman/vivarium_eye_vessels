@@ -264,7 +264,7 @@ def little_eye() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     return network(vessels)
 
 
-def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+def gate_network(named: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     """The synthetic network on which the core of the instrument is first checked, in a
     field of 3 mm (lengths in mm, angles from +x towards +y).
 
@@ -278,6 +278,11 @@ def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     1.9. Every piece has the label of the superficial bed, as a capillary of a bed and
     a drawn vessel of the exchange format have it. No vessel has a speed. The avascular
     zone is a circle of radius 0.30.
+
+    No piece has a strand, the name of a whole vessel of a bed. With ``named`` the
+    capillaries have one: the pieces of a line share the number of their line, 0 to 95
+    in the order in which the lines are laid, and a wide vessel has -1, as a drawn
+    vessel has it.
     """
     drawn_role, capillary_role = roles()
     along = np.arange(-2.8, 2.8 + 1e-9, 0.010)
@@ -292,6 +297,7 @@ def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
         capillary = kind == CAPILLARY
         if capillary:
             keep &= np.hypot(0.5 * (x[:-1] + x[1:]), 0.5 * (y[:-1] + y[1:])) >= 0.30
+        strand = len(pieces) if named and capillary else -1
         first = count + np.flatnonzero(keep)
         places.append(np.column_stack([x, y, np.full(len(x), 0.030 if capillary else 0.040)]))
         pieces.append(
@@ -304,7 +310,7 @@ def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
                     "bed": np.int8(interchange.SUPERFICIAL),
                     "role": np.int8(capillary_role if capillary else drawn_role),
                     "speed": np.nan,
-                    "strand": np.int64(-1),
+                    "strand": np.int64(strand),
                     "tree_segment": np.int64(-1),
                 }
             )
@@ -482,3 +488,117 @@ def digests(shot: Shot) -> dict[str, str]:
 def a_shot_of_the_little_eye(name: str = "plex_3mm") -> Shot:
     """One scan of the little eye, with speckle, row offsets and a local background."""
     return acquire(build_scene(*little_eye(), FLAT, preset(name, **PATTERN)), 2026, CORE)
+
+
+# ----------------------------------------------------------------------------
+# a network with whole vessels: a tree that forks
+# ----------------------------------------------------------------------------
+# The five vessels of the tree between its forks and its ends, each from a place to a
+# place (mm) with the lumen at its two ends (um): a trunk that comes in from beyond the
+# left edge of the field, a branch that leaves the field at the top, the trunk between
+# its two forks, and two branches that end in the field, of which the second tapers.
+TREE_VESSELS: dict[str, tuple[tuple[float, float], tuple[float, float], float, float]] = {
+    "trunk": ((-0.72, -0.05), (-0.20, 0.0), 36.0, 36.0),
+    "leaving": ((-0.20, 0.0), (0.21, 0.76), 22.0, 22.0),
+    "between": ((-0.20, 0.0), (0.15, -0.05), 28.0, 28.0),
+    "ending": ((0.15, -0.05), (0.42, 0.18), 12.0, 12.0),
+    "tapering": ((0.15, -0.05), (0.40, -0.32), 14.0, 6.0),
+}
+# Pieces of the tree to a row of the node table: the row changes every 40 um.
+PIECES_PER_TREE_SEGMENT = 4
+
+
+def forked_tree() -> Tables:
+    """A tree that forks twice in a field of 1 mm, as a network of drawn vessels has
+    it: the five vessels of ``TREE_VESSELS`` in pieces of 10 um, arteries 40 um deep,
+    whose ``tree_segment`` changes every 40 um along a vessel, so that it names a
+    stretch of four pieces and no vessel. Two vessels share the node of their fork.
+    On three nodes in the course of a vessel hangs a capillary of a bed, twelve pieces
+    of one strand each. No piece has a speed.
+
+    The segments have one column more than a network has, ``between_forks``: the place
+    of the vessel in ``TREE_VESSELS`` for a piece of the tree, and -1 for a capillary.
+    """
+    drawn_role, capillary_role = roles()
+    places: list[tuple[float, float]] = []
+    node_at: dict[tuple[float, float], int] = {}
+    rows: list[dict[str, Any]] = []
+
+    def node(place: tuple[float, float], shared: bool = False) -> int:
+        if shared and place in node_at:
+            return node_at[place]
+        places.append(place)
+        if shared:
+            node_at[place] = len(places) - 1
+        return len(places) - 1
+
+    hangs_on = {}
+    next_row = 1
+    for number, (start, end, lumen_start, lumen_end) in enumerate(TREE_VESSELS.values()):
+        length = math.hypot(end[0] - start[0], end[1] - start[1])
+        count = round(length / PIECE)
+        along = [
+            (
+                start[0] + (end[0] - start[0]) * step / count,
+                start[1] + (end[1] - start[1]) * step / count,
+            )
+            for step in range(count + 1)
+        ]
+        nodes_of = [node(start, shared=True)]
+        nodes_of += [node(place) for place in along[1:-1]]
+        nodes_of.append(node(end, shared=True))
+        hangs_on[number] = nodes_of[count // 2]
+        first_row = next_row
+        next_row += math.ceil(count / PIECES_PER_TREE_SEGMENT)
+        for piece in range(count):
+            lumen = lumen_start + (lumen_end - lumen_start) * (piece + 0.5) / count
+            rows.append(
+                {
+                    "a": nodes_of[piece],
+                    "b": nodes_of[piece + 1],
+                    "radius": lumen / 2000.0,
+                    "kind": ARTERY,
+                    "role": drawn_role,
+                    "strand": -1,
+                    "tree_segment": first_row + piece // PIECES_PER_TREE_SEGMENT,
+                    "between_forks": number,
+                }
+            )
+    for strand, (vessel_number, degrees) in enumerate(((0, 100.0), (2, -80.0), (4, 40.0))):
+        angle = math.radians(degrees)
+        last = hangs_on[vessel_number]
+        for step in range(1, 13):
+            x, y = places[hangs_on[vessel_number]]
+            here = node(
+                (x + step * PIECE * math.cos(angle), y + step * PIECE * math.sin(angle))
+            )
+            rows.append(
+                {
+                    "a": last,
+                    "b": here,
+                    "radius": 0.00325,
+                    "kind": CAPILLARY,
+                    "role": capillary_role,
+                    "strand": strand,
+                    "tree_segment": -1,
+                    "between_forks": -1,
+                }
+            )
+            last = here
+    nodes = pd.DataFrame(places, columns=["x", "y"])
+    nodes["depth"] = 0.040
+    segments = pd.DataFrame(rows)
+    segments["bed"] = np.int8(interchange.SUPERFICIAL)
+    segments["speed"] = np.nan
+    for column in ("kind", "role"):
+        segments[column] = segments[column].astype(np.int8)
+    meta = {
+        "format_version": 1,
+        "seed": 3,
+        "field": {"centre": [0.0, 0.0], "side": 1.0, "margin": 0.4},
+        "anat": {"disc": [4.6, 0.4], "disc_radius": 0.9, "fovea": [0.1, -0.2]},
+        "traits": {},
+        "roles": list(interchange.ROLES),
+        "avascular_zone": {"outline_mm": None},
+    }
+    return nodes, segments, meta

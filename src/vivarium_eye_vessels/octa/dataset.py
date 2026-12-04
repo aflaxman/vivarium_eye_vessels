@@ -113,8 +113,12 @@ whose picture more than 4,096 pixels: a scene and a picture take memory with the
 square of them, and a params file can give any number. A directory that cannot take
 the data set is an
 :class:`~vivarium_eye_vessels.retina.dataset.UnusableDirectory`. A network that cannot
-be read or does not hold the field of its scene, and a data set that is not what its
-documents say, is a :class:`~vivarium_eye_vessels.retina.dataset.DatasetError`.
+be read or does not hold the field of its scene, a scan that the acquisition or the
+labels refuse, and a data set that is not what its documents say, are a
+:class:`~vivarium_eye_vessels.retina.dataset.DatasetError`. Whether the chain can
+compute with a number of a preset, the acquisition says when a scan is made: a number
+of the params that it refuses, as a rate of the motion below 0 or a smoothing that no
+filter takes, ends the run at its first scan, by the name of the scan and of the field.
 
 The command reads no real picture and writes none. Lengths are mm in the tables and
 um where a name says so; places are in the frame of the growth engine (the fovea at
@@ -2423,7 +2427,8 @@ def _write_scan(
     left: bool,
 ) -> None:
     """Draw one scan of a scene, render it, make its labels and write its files: the
-    pictures, the labels, the seconds that it took and, last, its row."""
+    pictures, the labels, the seconds that it took and, last, its row. A scan that the
+    acquisition or the labels refuse is a :class:`DatasetError` that names it."""
     settings = run.settings
     number = _number_of(device)
     scan_id = _scan_id(eye, field.name, number, scan, run.digits)
@@ -2433,14 +2438,19 @@ def _write_scan(
         device, scan_seed, settings["amount"], settings["population"], params=run.randomiser
     )
     rendered = dataclasses.replace(drawn, **run.not_rendered)
-    shot = acquire.acquire(made.scene, scan_seed, rendered, list(run.slabs[device.name]))
-    scanned = time.perf_counter()
-    arrays = labels.labels(
-        made.scene,
-        shot,
-        fine=settings["labels"]["fine"],
-        policies=dict(run.policies[device.name]),
-    )
+    try:
+        shot = acquire.acquire(made.scene, scan_seed, rendered, list(run.slabs[device.name]))
+        scanned = time.perf_counter()
+        arrays = labels.labels(
+            made.scene,
+            shot,
+            fine=settings["labels"]["fine"],
+            policies=dict(run.policies[device.name]),
+        )
+    except ValueError as error:
+        raise DatasetError(
+            f"Eye {eye}, field {field.name!r}, preset {device.name!r}, scan {scan}: {error}"
+        ) from error
     labelled = time.perf_counter()
 
     for slab, picture in shot.images.items():
@@ -2581,10 +2591,13 @@ def write_dataset(
     What is wrong with the arguments is a ``ValueError`` that names the entry, raised
     before anything is read, grown or written; a directory that cannot take the data
     set is among it (``UnusableDirectory``). A network that cannot be read, that does
-    not hold its field or that disagrees with ``flow``, an eye that is not finished
-    and a data set that does not fit its data dictionary are a ``DatasetError``; what
-    was written before stays, and the same call goes on from there. The same
-    arguments give the same files, but for the seconds under ``times/``.
+    not hold its field or that disagrees with ``flow``, an eye that is not finished, a
+    scan that the acquisition or the labels refuse and a data set that does not fit
+    its data dictionary are a ``DatasetError``; what was written before stays, and
+    the same call goes on from there. Among the scans that are refused is every scan
+    of a preset with a number of ``params`` that the chain cannot compute with: the
+    acquisition says so when the first scan is made, by the name of the field. The
+    same arguments give the same files, but for the seconds under ``times/``.
     """
     closing = _switch(finish, "finish")
     job = _prepared(

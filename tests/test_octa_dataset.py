@@ -2063,6 +2063,48 @@ def test_a_network_that_a_scene_cannot_be_made_of_stops_the_run(tmp_path: Path) 
     assert len(list((tmp_path / "disc" / "scans").iterdir())) == 1
 
 
+@pytest.mark.parametrize(
+    "fields, said",
+    [
+        (
+            {"motion": {"event_rate": -1.0}},
+            "Field 'motion.event_rate' of the preset 'angiovue_3mm' is -1.0; a scan plan",
+        ),
+        (
+            {"smooth_px": 1000.0},
+            "Field 'smooth_px' of the preset 'angiovue_3mm' is 1000.0; an acquisition",
+        ),
+    ],
+)
+def test_a_scan_that_the_acquisition_refuses_stops_the_run_by_name(
+    networks: Path, tmp_path: Path, fields: dict[str, Any], said: str
+) -> None:
+    """A record of a preset takes any number that it can hold. Whether the chain can
+    compute with it, the acquisition says when it is asked for a scan: a smoothing
+    that no filter takes, and, because it draws the plan of the motion of every scan,
+    also of one that is rendered without its motion, a number of the motion with
+    which no plan can be drawn. A run whose params give a preset such a number ends at
+    its first scan with a sentence that names the scan and the field: by the function,
+    and by the command with a message and no traceback. What the run began stays."""
+    params = {"presets": {"angiovue_3mm": {**PATTERN, **fields}}}
+    where = "Eye 3, field 'fovea', preset 'angiovue_3mm', scan 0: "
+    out = tmp_path / "out"
+
+    with pytest.raises(DatasetError, match=re.escape(where + said)) as refused:
+        written(out, [3], networks, params=params)
+
+    assert isinstance(refused.value.__cause__, ValueError)
+    assert sorted(path.name for path in out.iterdir()) == ["run.json"]
+    file = tmp_path / "params.yaml"
+    file.write_text(yaml.safe_dump(params), encoding="utf-8")
+    asked = ["--eyes", "3", "--presets", "angiovue_3mm", "--fields", "fovea"]
+    asked += ["--networks", str(networks), "--params", str(file)]
+    result = CliRunner().invoke(dataset.main, [str(tmp_path / "other"), *asked])
+    assert result.exit_code == 1 and isinstance(result.exception, SystemExit)
+    assert where + said in sentences(result.output)
+    assert "Traceback" not in result.output
+
+
 def test_networks_of_before_the_format_give_a_data_set_without_policy_labels(
     tmp_path: Path,
 ) -> None:

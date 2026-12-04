@@ -11,9 +11,12 @@ place of the generator every setting is held against the value that the rule giv
 hand.
 
 The rates, spreads and ranges of the settings stand here a second time as well
-(``NUMBERS``): a change of one is a change of two places. The scans of two seeds are
-held as they are (``THE_SCAN_OF_THE_SEED``): a change that is not meant to alter the
-scans of the seeds must leave them.
+(``NUMBERS``): a change of one is a change of two places. A preset may bring a number
+of them of its own, and three bring the shape of the motion (``MOTION_SHAPE``): the
+scans of a preset are drawn with its number, and the numbers of a call stand in the
+place of both. The scans of two seeds are held as they are
+(``THE_SCAN_OF_THE_SEED``): a change that is not meant to alter the scans of the seeds
+must leave them.
 """
 
 import ast
@@ -110,7 +113,7 @@ NUMBERS = {
     "floaters_rate_healthy": 0.039,
     "floaters_rate_clinic": (0.153, 0.326),
     "blinks_rate": 0.099,
-    "motion_shape": 1.5,
+    "motion_shape": 1.0,
     "tails_sd": 0.11,
     "wide_field_mm": 4.0,
 }
@@ -122,6 +125,16 @@ DISPLAY_GAIN_SD = {
     "triton_6mm": 0.0,
     "plex_3mm": 0.063,
     "plex_6mm": 0.063,
+}
+# The shape of the motion with which the scans of a preset are drawn: the number that
+# the preset brings, and that of the randomiser for a preset that brings none.
+MOTION_SHAPE = {
+    "angiovue_3mm": 1.5,
+    "angiovue_6mm_hd": 1.0,
+    "triton_3mm": 1.5,
+    "triton_6mm": 1.5,
+    "plex_3mm": 1.0,
+    "plex_6mm": 1.0,
 }
 # What is drawn for a scan, in this order: the setting, the law, how many numbers.
 DRAWN = (
@@ -148,7 +161,8 @@ ROSE_DOI = "doi:10.5281/zenodo.12775880"
 # They change when a draw is added before the last, when the order of the draws, the
 # number of a stream or a rule changes, and when numpy draws its normal numbers
 # otherwise: then every scan of every seed is another scan, and whoever means that
-# writes the new numbers here.
+# writes the new numbers here. The motion of the scan is that of the shape of the
+# randomiser; with a preset that brings its shape the seed has another motion.
 THE_SCAN_OF_THE_SEED = {
     "signal": -0.02708605690081002,
     "display_gain": 0.9929812833321502,
@@ -161,10 +175,11 @@ THE_SCAN_OF_THE_SEED = {
     "vignette": 0.04841406791569572,
     "floaters": 1,
     "blinks": 1,
-    "motion": 0.5190788979337718,
+    "motion": 0.4017851350391609,
     "tails": 1.0636636325534623,
     "processing": 1.0,
 }
+THE_MOTION_OF_THE_SEED_WITH_ITS_SHAPE = 0.5190788979337718
 A_STRONG_DEFOCUS_AND_TWO_FLOATERS = (319, 16.26478299802535, 2)
 
 
@@ -246,7 +261,7 @@ def scan_by_the_table(
     vignetted, vignette_place = drawn["vignette"]
     has_vignette = vignetted < rate["vignette"] * amount
     share_with_floaters = rate["floaters"] * amount
-    shape = NUMBERS["motion_shape"]
+    shape = MOTION_SHAPE[device.name]
     with np.errstate(all="ignore"):
         mean = -math.log(1 - share_with_floaters)
         floaters = int(stats.poisson.isf(drawn["floaters"], mean)) if mean else 0
@@ -629,6 +644,14 @@ def test_the_scan_of_a_seed_is_the_scan_it_was() -> None:
     # as a healthy eye the seed has neither its defocus nor its tilt nor its floater
     healthy = {**THE_SCAN_OF_THE_SEED, "defocus_um": 0.0, "tilt": 0.0, "tilt_angle": 0.0}
     assert_same_scan(draw(A6, 779, 1.0, "healthy"), {**healthy, "floaters": 0})
+    # with a preset of 3 mm that brings its shape the seed keeps its blink and loses
+    # what a wide field alone has, and its motion is that of the shape of the preset
+    with_its_shape = draw(A3, 779, 1.0, "clinic")
+    assert with_its_shape.motion == pytest.approx(
+        THE_MOTION_OF_THE_SEED_WITH_ITS_SHAPE, rel=1e-12
+    )
+    assert draw(T3, 779, 1.0, "clinic").motion == with_its_shape.motion
+    assert (with_its_shape.blinks, with_its_shape.vignette) == (1, 0.0)
 
     seed, defocus_um, floaters = A_STRONG_DEFOCUS_AND_TWO_FLOATERS
     scan = draw(A6, seed, 1.0, "clinic")
@@ -703,12 +726,22 @@ def test_every_number_is_drawn_whether_it_is_used_or_not(plant: Planting) -> Non
 
 
 def test_what_is_drawn_does_not_depend_on_the_preset() -> None:
-    of_no_device = ("signal", "black_shift", "speckle", "background", "blinks", "motion")
+    of_no_device = ("signal", "black_shift", "speckle", "background", "blinks")
     for seed in range(100):
         scans = {name: draw(PRESETS[name], seed) for name in NAMES}
         for name, scan in scans.items():
             for setting in (*of_no_device, "tails", "processing"):
                 assert getattr(scan, setting) == getattr(scans["angiovue_3mm"], setting)
+            # one uniform number is behind the motion of every device: presets of one
+            # shape have one motion, and through its shape every motion gives that number
+            for other in NAMES:
+                if MOTION_SHAPE[other] == MOTION_SHAPE[name]:
+                    assert scans[other].motion == scan.motion
+            with np.errstate(all="ignore"):
+                shape = MOTION_SHAPE[name]
+                uniform = stats.gamma.cdf(scan.motion, shape, scale=1 / shape)
+                of_another = stats.gamma.cdf(scans["plex_6mm"].motion, 1.0)
+            assert uniform == pytest.approx(of_another, rel=1e-9, abs=1e-12)
             # healthy volunteers have one rate for every field
             for setting in ("defocus_um", "tilt", "tilt_angle", "floaters"):
                 assert getattr(scan, setting) == getattr(scans["angiovue_3mm"], setting)
@@ -1099,9 +1132,18 @@ def test_the_rates_are_those_of_healthy_eyes_and_of_the_clinic_at_two_fields() -
     as_3_mm = [draw(A3, seed, 1.0, "clinic") for seed in seeds]
     assert [draw(square, seed, 1.0, "clinic") for seed in seeds] == as_3_mm
     a_little_wider = preset("angiovue_3mm", field_mm=4.01)
-    as_6_mm = [draw(A6, seed, 1.0, "clinic") for seed in seeds]
+    as_6_mm = [
+        draw(preset("angiovue_3mm", field_mm=6.0), seed, 1.0, "clinic") for seed in seeds
+    ]
     assert [draw(a_little_wider, seed, 1.0, "clinic") for seed in seeds] == as_6_mm
     assert as_3_mm != as_6_mm
+    # which are the scans of the preset of 6 mm of the device but for the motion, whose
+    # shape that preset does not bring
+    of_the_preset = [draw(A6, seed, 1.0, "clinic") for seed in seeds]
+    assert of_the_preset != as_6_mm
+    assert [dataclasses.replace(scan, motion=1.0) for scan in of_the_preset] == [
+        dataclasses.replace(scan, motion=1.0) for scan in as_6_mm
+    ]
 
 
 def test_the_signal_is_a_normal_number_that_is_cut() -> None:
@@ -1153,18 +1195,26 @@ def test_the_black_shift_and_the_tails_are_normal_numbers() -> None:
     assert values_of(scans, "tails").min() > 0
 
 
-def test_the_motion_is_a_gamma_number_of_mean_1() -> None:
-    motion = values_of(scans_of("angiovue_3mm", "healthy", 1.0), "motion")
-    shape = NUMBERS["motion_shape"]
+@pytest.mark.parametrize("name", ["angiovue_3mm", "plex_3mm"])
+def test_the_motion_is_a_gamma_number_of_mean_1(name: str) -> None:
+    """With the shape that its preset brings, and with that of the randomiser for a
+    preset that brings none."""
+    motion = values_of(scans_of(name, "healthy", 1.0), "motion")
+    shape = MOTION_SHAPE[name]
     count, variance = len(motion), 1 / shape
 
+    assert MOTION_SHAPE["angiovue_3mm"] != MOTION_SHAPE["plex_3mm"] == NUMBERS["motion_shape"]
     assert motion.min() > 0
     assert abs(motion.mean() - 1) <= 3 * math.sqrt(variance / count)
     # the fourth moment of a gamma number of shape k about its mean is 3 + 6 / k times
     # the square of its variance
     spread_of_the_variance = variance * math.sqrt((2 + 6 / shape) / count)
     assert abs(motion.var() - variance) <= 3 * spread_of_the_variance
-    half = values_of(scans_of("angiovue_3mm", "healthy", 0.5), "motion")
+    # and the variance is not that of the other shape
+    (other,) = set(MOTION_SHAPE.values()) - {shape}
+    spread_with_the_other = (1 / other) * math.sqrt((2 + 6 / other) / count)
+    assert abs(motion.var() - 1 / other) > 3 * spread_with_the_other
+    half = values_of(scans_of(name, "healthy", 0.5), "motion")
     assert half == pytest.approx(0.5 * motion, rel=1e-12)
 
 
@@ -1216,14 +1266,18 @@ def test_a_scan_of_planted_numbers_of_no_account_is_the_nominal_scan(
     plant: Planting,
 ) -> None:
     plant(motion=0.5)
-    median_motion = stats.gamma.ppf(0.5, 1.5, scale=1 / 1.5)
+    # the median of a gamma number of mean 1: of the shape 1.5, and of the shape 1,
+    # which is an exponential number
+    by_hand = {1.5: 0.78866, 1.0: math.log(2)}
 
     for device in PRESETS.values():
+        shape = MOTION_SHAPE[device.name]
+        median_motion = stats.gamma.ppf(0.5, shape, scale=1 / shape)
         for population in POPULATIONS:
             scan = draw(device, 0, 1.0, population)
             assert scan == Acquisition(motion=scan.motion)
             assert scan.motion == pytest.approx(median_motion, rel=1e-12)
-            assert scan.motion == pytest.approx(0.78866, abs=1e-5)
+            assert scan.motion == pytest.approx(by_hand[shape], abs=1e-5)
 
 
 # A standard normal number, and the signal that is made of it.
@@ -1391,7 +1445,11 @@ def test_the_greatest_uniform_number_gives_no_artifact_and_much_motion(
 
     scan = draw(P6, 0, 1.0, "clinic")
     assert not any(amounts_of(scan).values())
-    assert 20 < scan.motion < 30
+    # an exponential number at the greatest uniform number, which is 2^-53 below 1
+    assert scan.motion == pytest.approx(53 * math.log(2), rel=1e-12)
+    assert 36 < scan.motion < 37
+    # and with the shape that a preset brings
+    assert 25 < draw(T3, 0, 1.0, "clinic").motion < 26
     # unless every scan has the artifact
     every = {"blinks_rate": 1.0, "vignette_rate": 1.0, "tilt_rate_clinic": (1.0, 1.0)}
     scan = draw(P6, 0, 1.0, "clinic", params=every)
@@ -1408,6 +1466,38 @@ def test_the_numbers_of_the_randomiser_are_those_of_the_table() -> None:
         assert PARAMS[name] == value, name
         assert type(PARAMS[name]) is type(value), name
     assert {name: PRESETS[name].display_gain_sd for name in NAMES} == DISPLAY_GAIN_SD
+    # what a preset brings is a number of the table, and the shape of the motion alone
+    assert list(presets.RANDOMISER) == NAMES
+    for name, brought in presets.RANDOMISER.items():
+        assert set(brought) <= {"motion_shape"}, name
+        assert {**PARAMS, **brought}["motion_shape"] == MOTION_SHAPE[name], name
+        assert all(type(value) is float for value in brought.values()), name
+
+
+def test_the_numbers_of_a_scan_of_a_preset_are_those_that_it_brings() -> None:
+    """The numbers of the randomiser, those of a preset in their place, and those of a
+    call in the place of both."""
+    for name in NAMES:
+        device = PRESETS[name]
+        of_the_preset = parameters(None, device)
+        assert of_the_preset == {**PARAMS, "motion_shape": MOTION_SHAPE[name]}
+        assert of_the_preset == parameters({}, device) == parameters(preset=device)
+        assert type(of_the_preset["motion_shape"]) is float
+        # a preset that was made of one brings what that one brings
+        assert parameters(None, preset(name, display_gain_sd=0.2)) == of_the_preset
+        given = parameters({"motion_shape": 4, "speckle_sd": 0.3}, device)
+        assert given == {**PARAMS, "motion_shape": 4.0, "speckle_sd": 0.3}
+        # a number of a call that leaves the shape alone leaves it to the preset
+        assert parameters({"speckle_sd": 0.3}, device) == {**of_the_preset, "speckle_sd": 0.3}
+    assert parameters(None, None) == PARAMS
+    # the numbers of the presets and of the randomiser are left as they were
+    assert presets.RANDOMISER["triton_3mm"] == {"motion_shape": 1.5} and PARAMS == NUMBERS
+    for no_preset in ("triton_3mm", 7, {"name": "triton_3mm"}, Preset):
+        with pytest.raises(ValueError, match="those of a scan of a Preset, or of no preset"):
+            parameters(None, no_preset)  # type: ignore[arg-type]
+    # what a call gives is checked whatever the preset brings
+    with pytest.raises(ValueError, match="'motion_shape' .* shape of a gamma number"):
+        parameters({"motion_shape": 0}, T3)
 
 
 def test_parameters_gives_the_numbers_with_others_in_their_place() -> None:
@@ -1565,6 +1655,12 @@ def test_draw_takes_other_numbers() -> None:
         assert doubled == dataclasses.replace(
             usual, speckle=doubled.speckle, black_shift=doubled.black_shift
         )
+        # a shape that is given stands in the place of the one that a preset brings and
+        # in the place of the randomiser's: the two presets then have one motion
+        shaped = [draw(device, seed, params={"motion_shape": 4.0}) for device in (A3, P3)]
+        assert shaped[0].motion == shaped[1].motion
+        assert shaped[0].motion not in (usual.motion, draw(P3, seed).motion)
+        assert shaped[0] == dataclasses.replace(usual, motion=shaped[0].motion)
     assert PARAMS == NUMBERS
 
 
@@ -1583,8 +1679,12 @@ def test_every_number_has_its_evidence_and_no_other_has() -> None:
         assert entry == entry.strip() and "  " not in entry and "{" not in entry, name
         assert entry.endswith("."), (name, entry)
     kinds = {name: entry[0] for name, entry in EVIDENCE.items()}
-    assert kinds["speckle_sd"] == kinds["motion_shape"] == kinds["tails_sd"] == "F"
+    assert kinds["speckle_sd"] == kinds["tails_sd"] == "F"
     assert kinds["background_sd"] == kinds["black_shift_sd"] == kinds["vignette_rate"] == "A"
+    # the shape of the motion is assumed, and its entry says so and what was tried
+    assert kinds["motion_shape"] == "A"
+    assert EVIDENCE["motion_shape"].startswith("A: assumed: 1, ")
+    assert "It is not fitted" in EVIDENCE["motion_shape"]
     for artifact in ("defocus", "tilt", "floaters"):
         assert kinds[f"{artifact}_rate_healthy"] == "P", artifact
         assert kinds[f"{artifact}_rate_clinic"] == "F", artifact
@@ -1593,14 +1693,24 @@ def test_every_number_has_its_evidence_and_no_other_has() -> None:
 
 def test_a_fitted_number_names_its_data_and_its_statistic() -> None:
     fitted = [name for name, entry in EVIDENCE.items() if entry[0] in "FE"]
-    assert len(fitted) == 6
+    assert len(fitted) == 5
 
     for name in fitted:
         entry = EVIDENCE[name]
         assert "Data: " in entry and "Statistic: " in entry, (name, entry)
         data = entry.split("Data: ")[1].split("Statistic: ")[0]
-        assert re.search("ROSE-1|Edmond|OCTAGON|AROMA", data), (name, data)
+        assert re.search("ROSE-1|Edmond|AROMA", data), (name, data)
         assert len(entry.split("Statistic: ")[1]) > 20, (name, entry)
+    # the entry that a preset brings for its shape is of the same form
+    for name in NAMES:
+        of_the_preset = presets.RANDOMISER_EVIDENCE[name]
+        assert set(presets.RANDOMISER[name]) <= set(of_the_preset) <= set(PARAMS), name
+        for entry in of_the_preset.values():
+            assert re.match(r"[FA]: \S", entry) and entry.endswith("."), (name, entry)
+            assert entry == entry.strip() and "  " not in entry and "{" not in entry, name
+        if "motion_shape" in of_the_preset:
+            entry = of_the_preset["motion_shape"]
+            assert entry.startswith("F: Data: ") and "Statistic: " in entry, (name, entry)
 
 
 def test_a_number_that_rests_on_rose_says_on_which_part_and_is_a_start_value() -> None:
@@ -1626,7 +1736,7 @@ def test_a_data_set_is_cited_as_the_presets_cite_it() -> None:
     citation = r"(?:ROSE-1|AROMA|OCTAGON|the Edmond controls) \([^)]*\)"
     cited = {found for entry in EVIDENCE.values() for found in re.findall(citation, entry)}
 
-    assert len(cited) == 4
+    assert len(cited) == 3
     for found in cited:
         assert found in of_the_presets, found
     # every mention of a data set in an entry of evidence comes with its citation, but
@@ -1635,6 +1745,17 @@ def test_a_data_set_is_cited_as_the_presets_cite_it() -> None:
         mentions = len(re.findall(r"ROSE-1|AROMA|OCTAGON|Edmond", entry))
         behind_a_number = len(re.findall(r"\((?:ROSE-1|AROMA)\)", entry))
         assert mentions - behind_a_number == len(re.findall(citation, entry)), name
+    # the randomiser names no set whose numbers stand under the notice of a preset:
+    # what it held of one, the presets under the notice bring, with the same citation
+    assert not re.search("OCTAGON|UT-FSOCTA", " ".join(EVIDENCE.values()))
+    brought = {
+        found
+        for name in NAMES
+        for entry in presets.RANDOMISER_EVIDENCE[name].values()
+        for found in re.findall(citation, entry)
+    }
+    assert len(brought) == 1 and all(found.startswith("OCTAGON (") for found in brought)
+    assert all(found in of_the_presets for found in brought)
 
 
 def test_the_module_of_the_randomiser_holds_no_array() -> None:

@@ -44,6 +44,12 @@ the spread of real ones. The spread of the speckle rests in part on pictures of 
 set, nine of which are its test folder: it stands as a start value until it is measured
 again on the 30 scans of the training folder.
 
+**What a preset brings.** A preset may bring a number of ``PARAMS`` of its own
+(``presets.RANDOMISER``, by the name of the preset): its scans are then drawn with that
+number in the place of the randomiser's, and ``parameters(params, preset)`` gives the
+numbers of a scan of a preset. Three presets bring the shape of the motion,
+``motion_shape``; ``presets.RANDOMISER_EVIDENCE`` says where their number comes from.
+
 **Streams.** ``STREAMS`` numbers the streams of random numbers of the whole instrument,
 and ``generator(seed, stream, *key)`` gives the generator of one. The randomiser has a
 stream of its own. The stream ``plateau`` is that of no scan: the unit of a preset
@@ -71,7 +77,7 @@ from typing import Any
 import numpy as np
 from scipy.special import gammaincinv, pdtrc
 
-from vivarium_eye_vessels.octa.presets import Preset
+from vivarium_eye_vessels.octa.presets import RANDOMISER, Preset
 
 # ----------------------------------------------------------------------------
 # the streams of random numbers of the instrument
@@ -268,7 +274,7 @@ PARAMS: dict[str, Any] = {
     "floaters_rate_healthy": 0.039,
     "floaters_rate_clinic": (0.153, 0.326),
     "blinks_rate": 0.099,
-    "motion_shape": 1.5,
+    "motion_shape": 1.0,
     "tails_sd": 0.11,
     "wide_field_mm": 4.0,
 }
@@ -279,10 +285,6 @@ _ROSE_ALL = (
     "the 30 scans of the training folder"
 )
 _AROMA = "AROMA (doi:10.5281/zenodo.18258095, CC BY 4.0)"
-_OCTAGON = (
-    "OCTAGON (Diaz et al. 2019, doi:10.1371/journal.pone.0212364; "
-    "doi:10.5281/zenodo.24341401, CC BY-NC 4.0)"
-)
 _EDMOND = "the Edmond controls (doi:10.17617/3.06MNJD, CC0 1.0)"
 _EARLIER = "Fitted in an earlier form of the chain and carried over."
 _HEALTHY = (
@@ -298,8 +300,7 @@ _NOT_MEASURED = "A: assumed: the size of {artifact} in a scan has not been measu
 _VARIES_TOO_LITTLE = (
     "Renderings of Triton by an earlier form of the instrument varied too little "
     "between scans in the grey level of the core of the avascular zone and in the share "
-    "of black pixels there: 0.55 and 0.60 of the standard deviation between the 36 "
-    f"pictures of 3 mm of {_OCTAGON}."
+    "of black pixels there."
 )
 
 EVIDENCE: dict[str, str] = {
@@ -338,9 +339,16 @@ EVIDENCE: dict[str, str] = {
     "floaters_rate_clinic": _CLINIC.format(artifact="shadows of opacities"),
     "blinks_rate": "P: Abu-Yaghi 2022: a blink artifact in 9.9 % of the scans.",
     "motion_shape": (
-        f"F: Data: {_OCTAGON}, 36 eyes of 6 mm. Statistic: the count of bright lines "
-        "per picture, which varies more between pictures than a Poisson number does: "
-        f"mean 0.56, variance 0.91. {_EARLIER}"
+        "A: assumed: 1, with which the motion of a scan is an exponential number of mean "
+        "1. It is not fitted: on pictures with open terms the statistic by which a shape "
+        "is read, the count of bright lines per picture with its mean and its variance, "
+        "does not fix one. The line detector of the measures finds no bright line in the "
+        f"144 scans of 6 mm of {_AROMA}, in any of their three slabs; their breaks along "
+        "rows, 0.54 a picture with a variance of 0.80 in the 95 superficial pictures "
+        "graded Good, are those of a shape of 1.1. In the 80 superficial pictures of "
+        f"{_EDMOND} it finds 0.475 bright lines a picture, along rows and along columns "
+        "together, with a variance of 1.01: a shape of 0.42, and of 0.2 to 1.6 when the "
+        "pictures are drawn again from among themselves."
     ),
     "tails_sd": (
         f"F: Data: {_EDMOND}, 80 pairs of a superficial and a deep picture without "
@@ -369,20 +377,34 @@ _SHARES = (
 )
 
 
-def parameters(params: Mapping[str, Any] | None = None) -> dict[str, Any]:
-    """``PARAMS`` with the entries of ``params`` in place of the defaults.
+def parameters(
+    params: Mapping[str, Any] | None = None, preset: Preset | None = None
+) -> dict[str, Any]:
+    """``PARAMS`` with the entries of ``params`` in place of the defaults: the numbers
+    with which a scan is drawn.
+
+    With a ``preset`` they are the numbers of a scan of that preset: what the preset
+    brings (``presets.RANDOMISER``, by its name) stands in the place of the defaults,
+    and the entries of ``params`` in the place of both. A preset that was made of one
+    of ``presets.PRESETS`` has its name and brings what that one brings.
 
     The numbers come back as plain ``float`` and pairs as tuples of two. ``ValueError``
     is raised, with a message that names the entry, for a name that ``PARAMS`` does not
     have (it would otherwise draw the scans of the defaults without a word), for a pair
     that is given as one number or with another length, for a value that is no finite
-    number, and for a number that cannot be what its name says: a spread below 0, a
-    rate or a share outside 0 to 1, a range whose greatest value is below its least.
+    number, for a number that cannot be what its name says (a spread below 0, a rate or
+    a share outside 0 to 1, a range whose greatest value is below its least), and for
+    what is neither a preset nor None.
     """
     if params is not None and not isinstance(params, Mapping):
         raise ValueError(
             "The parameters of the randomiser are given as a dict of names and values; "
             f"got {params!r}."
+        )
+    if preset is not None and not isinstance(preset, Preset):
+        raise ValueError(
+            "The numbers of the randomiser are those of a scan of a Preset, or of no "
+            f"preset (None); got {preset!r}."
         )
     given = dict(params or {})
     unknown = sorted(set(given) - set(PARAMS), key=repr)
@@ -391,7 +413,8 @@ def parameters(params: Mapping[str, Any] | None = None) -> dict[str, Any]:
             f"Unknown parameters of the randomiser: {unknown}. randomise.PARAMS has: "
             f"{sorted(PARAMS)}."
         )
-    return {name: _as_parameter(name, given.get(name, PARAMS[name])) for name in PARAMS}
+    own = {**PARAMS, **(RANDOMISER.get(preset.name, {}) if preset is not None else {})}
+    return {name: _as_parameter(name, given.get(name, own[name])) for name in PARAMS}
 
 
 def _as_parameter(name: str, value: Any) -> float | tuple[float, float]:
@@ -474,14 +497,16 @@ def draw(
     ``motion`` 0. ``population`` is "healthy" or "clinic" and chooses the rates of
     defocus, tilt and floaters. ``only`` names the settings to keep; the others stay at
     their nominal value, ``motion`` at 1. Keeping ``tilt`` keeps its direction with it.
-    ``params`` replaces numbers of ``PARAMS``.
+    ``params`` replaces numbers of ``PARAMS``, and a preset that brings a number of
+    its own (``presets.RANDOMISER``) is drawn with that one unless ``params`` gives
+    another: the numbers of the scan are ``parameters(params, preset)``.
 
     A seed is the same scan whatever ``amount``, ``population`` and ``only`` are, only
     weaker or with fewer of its artifacts: every random number is drawn before one is
     used. What is drawn does not depend on the preset either. Of the preset the
     function reads the side of the field (a vignette and the higher rates of the clinic
-    are for fields wider than ``wide_field_mm``) and ``display_gain_sd``; it changes
-    nothing of it.
+    are for fields wider than ``wide_field_mm``), ``display_gain_sd`` and, by its name,
+    the numbers that it brings; it changes nothing of it.
 
     How each setting is made, with z a standard normal and u a uniform number:
 
@@ -531,7 +556,7 @@ def draw(
             f"more; got {preset.display_gain_sd!r}."
         )
     kept = _kept(only)
-    numbers = parameters(params)
+    numbers = parameters(params, preset)
     # adding 0.0 leaves a number as it is and makes of -0.0, which is an amount too, 0.0
     made = _settings(preset, _variates(seed), float(amount) + 0.0, population, numbers)
     return Acquisition(**{name: value for name, value in made.items() if name in kept})

@@ -1676,6 +1676,10 @@ FILES_OF_THE_REPOSITORY = {
     "src/vivarium_eye_vessels/model_specifications/model_spec.yaml": (
         "the shipped model: the configuration of a simulation; no data"
     ),
+    "src/vivarium_eye_vessels/octa/presets_noncommercial_notice.txt": (
+        "the notice that three presets of the OCTA instrument carry, in the words of "
+        "presets.NOTICE; text, no data"
+    ),
     "src/vivarium_eye_vessels/vnv/data/hrf_anatomy_reference.json": (
         "49 anatomical measurements of each of the 15 healthy eyes of the HRF database "
         "(Budai et al. 2013; public), made by vnv/anatomy.py on its expert labels; numbers "
@@ -1949,12 +1953,16 @@ def test_no_source_of_the_instrument_holds_a_large_array_of_numbers() -> None:
         "array, histogram, profile or patch of a real picture is in the code or in a test."
     )
 
-    # the instrument and its measures hold no data file, so the sources above are all of them
+    # the instrument and its measures hold one file that is no Python source: the text of
+    # the notice that three presets carry, which is held as a text of a source is. With
+    # the sources above that is all of them
+    texts = [SOURCE / "octa" / "presets_noncommercial_notice.txt"]
     not_read = [
         path.relative_to(REPOSITORY).as_posix()
         for path in files_of(REPOSITORY)
         if "__pycache__" not in path.parts
         and path not in sources
+        and path not in texts
         and (
             SOURCE / "octa" in path.parents
             or (SOURCE / "vnv" in path.parents and path.name.startswith("octa_"))
@@ -1964,6 +1972,13 @@ def test_no_source_of_the_instrument_holds_a_large_array_of_numbers() -> None:
         f"files of the instrument that are no Python source: {not_read}. A data file there "
         "needs a check of its own that it holds no array of a real picture."
     )
+    for path in texts:
+        prose = path.read_text(encoding="utf-8")
+        assert large_literals(f"TEXT = {prose!r}\n") == [], path.name
+        # prose with a few numbers in it, those of years and of records, and no table
+        tokens = re.split(r"[\s,;()\[\]]+", prose)
+        numbers = [token for token in tokens if re.fullmatch(A_NUMBER, token)]
+        assert len(tokens) > 30 and len(numbers) <= 16, path.name
 
 
 def test_the_checks_tell_a_large_array_and_a_copied_file(tmp_path: Path) -> None:

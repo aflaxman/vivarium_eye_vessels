@@ -537,7 +537,6 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     assert list(scans["mirrored"]) == [True, True, False, False]
 
     device, _ = dataset._device("angiovue_3mm", params["presets"]["angiovue_3mm"])
-    randomiser = randomise.parameters(params["randomise"])
     described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
     # where the dictionary puts a column of A-scans in an eye that is written flipped
     flipped = re.search(
@@ -553,7 +552,9 @@ def test_a_data_set_holds_what_moved_in_its_scans(networks: Path, tmp_path: Path
     furthest_um = 0.0
     for _, row in scans.iterrows():
         seed = int(row["seed"])
-        drawn = randomise.draw(device, seed, params=randomiser)
+        # with the numbers of the params in the place of the randomiser's, and with
+        # the number that the preset brings where the params give none
+        drawn = randomise.draw(device, seed, params=params["randomise"])
         assert drawn.motion > 0 and drawn.blinks == 1
         for field in dataclasses.fields(drawn):
             assert row[field.name] == getattr(drawn, field.name), field.name
@@ -1446,16 +1447,27 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         replaced = settings["presets"][name]["replaced"]
         assert replaced == sorted(PATTERN)
         assert f"`{name}`: of {len(kinds) - 4} numbers," in sentences(forms)
+        # and the number of the randomiser that goes with the preset, where one does
+        brought = settings["presets"][name]["randomise"]
+        assert brought == presets.RANDOMISER[name]
+        said = f"(`presets.{name}.randomise` in `dataset.json`)"
+        assert (said in sentences(forms)) == bool(brought), name
     assert "No number of a preset is fitted for this instrument" in sentences(forms)
     assert "`angiovue_3mm`: of 76 numbers, 12 published (P), 7 derived (D)," in sentences(
         forms
     )
+    assert (
+        "With the preset goes a number of the randomiser, with which its scans were drawn "
+        "in the place of the randomiser's own: `motion_shape` = 1.5 "
+        "(`presets.triton_3mm.randomise` in `dataset.json`)." in sentences(forms)
+    )
+    assert sentences(forms).count("With the preset goes a number of the randomiser") == 3
     # what a preset does not claim: every line that holds for a preset of the run
     for line, names in presets.NOT_CLAIMED:
         assert sentences(line) in sentences(forms)
         if len(names) < 6:
             assert f"{sentences(line)} (Of {joined(names)}.)" in sentences(forms)
-    assert sentences(forms).count("- that ") + sentences(forms).count("- any number") == 14
+    assert sentences(forms).count("- that ") + sentences(forms).count("- any number") == 16
 
     # the labels
     of_labels = sentences(section(readme, "The labels"))
@@ -1587,6 +1599,15 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     assert "released by its authors on request, for academic research use only" in real
     assert "No picture and no label of a real data set is in this data set" in real
     assert "The command reads no real picture and writes none." in sentences(readme)
+    # the number of the randomiser that a preset brings stands with the set that its
+    # entry names, among the numbers of that preset, and that of the randomiser with
+    # the sets of its own entry
+    of_the_set = real[real.index("- OCTAGON (") : real.index("- AROMA (")]
+    for name in presets.NONCOMMERCIAL:
+        assert re.search(rf"`{name}`: [^;]*`randomise\.motion_shape`[;.]", of_the_set), name
+    assert "`randomise`: " not in of_the_set
+    of_another = real[real.index("- AROMA (") : real.index("- the traced regions of")]
+    assert re.search(r"`randomise`: [^;]*`motion_shape`", of_another)
 
 
 def test_every_citation_of_the_evidence_is_that_of_a_set_that_the_readme_knows() -> None:
@@ -1602,6 +1623,13 @@ def test_every_citation_of_the_evidence_is_that_of_a_set_that_the_readme_knows()
     }
     entries.update(
         {f"randomise.{place}": entry for place, entry in randomise.EVIDENCE.items()}
+    )
+    entries.update(
+        {
+            f"{name}.randomise.{place}": entry
+            for name, places in presets.RANDOMISER_EVIDENCE.items()
+            for place, entry in places.items()
+        }
     )
     entries.update(
         {
@@ -1805,9 +1833,16 @@ def test_run_json_holds_what_every_scan_shares(two_eyes: Path) -> None:
         "tail_by_calibre_um": 0.0,
         "scale_per_um": [0.0, 0.0],
     }
-    # the numbers of the randomiser, and every policy record with its tag
+    # the numbers of the randomiser, the number that the preset brings in the place of
+    # one of them, with which its scans are drawn, and every policy record with its tag
     assert settings["randomise"] == json.loads(json.dumps(randomise.parameters({})))
     assert list(settings["randomise"]) == list(randomise.PARAMS)
+    assert (
+        of_device["randomise"] == {"motion_shape": 1.5} == presets.RANDOMISER["angiovue_3mm"]
+    )
+    assert {**settings["randomise"], **of_device["randomise"]} == json.loads(
+        json.dumps(randomise.parameters({}, SMALL_DEVICE))
+    )
     assert list(settings["labels"]["policies"]) == list(labels.POLICIES)
     for name, record in labels.POLICIES.items():
         assert settings["labels"]["policies"][name] == json.loads(

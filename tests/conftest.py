@@ -33,14 +33,12 @@ that ask what a fresh process makes of it, how long it takes, or what another se
 of the numerical library does to it.
 """
 
-import importlib
 import json
 import os
 import pickle
 import subprocess
 import sys
 from pathlib import Path
-from types import ModuleType
 from typing import Any
 
 import numpy as np
@@ -48,7 +46,7 @@ import pandas as pd
 import pytest
 
 import vivarium_eye_vessels
-from vivarium_eye_vessels.retina import network, plexus, wiring
+from vivarium_eye_vessels.retina import capillaries, network, plexus, wiring
 
 DRAW_TO_MEMORY = {"SDL_VIDEODRIVER": "dummy", "MPLBACKEND": "Agg"}
 DEFAULT_EYE_SEED = 11
@@ -86,17 +84,6 @@ peak *= 1 if sys.platform == "darwin" else 1024
 told = {"seconds": seconds, "peak_bytes": peak, "environment": sources.environment()}
 print(json.dumps(told))
 """
-
-
-def capillaries_module() -> ModuleType:
-    """The module that builds a field of an eye. The places at which the beds of a
-    field meet its trees are a module of their own; a test that needs a field is
-    skipped where the package does not have it."""
-    pytest.importorskip(
-        "vivarium_eye_vessels.retina.places",
-        reason="the places of a field (retina/places.py) are not in the package",
-    )
-    return importlib.import_module("vivarium_eye_vessels.retina.capillaries")
 
 
 def field_in_a_process(
@@ -175,7 +162,7 @@ def capillary_plan(capillary_eye: Eye) -> wiring.EyePlan:
 def fovea_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
     """The field of 3 mm at the fovea, as its build with every stage."""
     centre, side = FOVEA_FIELD
-    return capillaries_module()._built(*capillary_eye, centre, side, plan=capillary_plan)
+    return capillaries._built(*capillary_eye, centre, side, plan=capillary_plan)
 
 
 @pytest.fixture(scope="session")
@@ -183,7 +170,7 @@ def small_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
     """The field of 1.5 mm at a centre on no lattice, inside the field at the fovea,
     as its build with every stage."""
     centre, side = SMALL_FIELD
-    return capillaries_module()._built(*capillary_eye, centre, side, plan=capillary_plan)
+    return capillaries._built(*capillary_eye, centre, side, plan=capillary_plan)
 
 
 @pytest.fixture(scope="session")
@@ -196,9 +183,7 @@ def disc_edge_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
         float(anatomy["disc"][0]) - float(anatomy["disc_radius"]),
         float(anatomy["disc"][1]),
     )
-    return capillaries_module()._built(
-        *capillary_eye, centre, DISC_EDGE_SIDE, plan=capillary_plan
-    )
+    return capillaries._built(*capillary_eye, centre, DISC_EDGE_SIDE, plan=capillary_plan)
 
 
 @pytest.fixture(scope="session")
@@ -206,7 +191,7 @@ def temporal_field(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any:
     """The field of 1.5 mm temporal and superior of the fovea, far from it and from
     the nerve head, as its build with every stage."""
     centre, side = TEMPORAL_FIELD
-    return capillaries_module()._built(*capillary_eye, centre, side, plan=capillary_plan)
+    return capillaries._built(*capillary_eye, centre, side, plan=capillary_plan)
 
 
 @pytest.fixture(scope="session")
@@ -216,4 +201,4 @@ def small_field_again(capillary_eye: Eye, capillary_plan: wiring.EyePlan) -> Any
     process."""
     centre, side = SMALL_FIELD
     with np.errstate(all="raise"):
-        return capillaries_module().network(*capillary_eye, centre, side, plan=capillary_plan)
+        return capillaries.network(*capillary_eye, centre, side, plan=capillary_plan)

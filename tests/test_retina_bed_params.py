@@ -10,6 +10,7 @@ import json
 import math
 import re
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 import numpy as np
@@ -384,6 +385,42 @@ def test_parameters_that_the_beds_do_not_have_are_refused() -> None:
     assert merged is not bed_params.PARAMS
     merged["halo"] = 5.0
     assert bed_params.PARAMS["halo"] == 1.0 and bed_params.parameters()["halo"] == 1.0
+
+
+def test_what_is_no_dictionary_of_overrides_is_refused_by_name() -> None:
+    """The parameters are a dictionary of overrides, or None. A name alone, a number,
+    a list of pairs or nothing of another kind is refused in a sentence that says so,
+    wherever the parameters of the beds are taken: text would otherwise be read letter
+    by letter, and an empty list for the defaults."""
+    no_dictionaries: list[Any] = [
+        "halo",
+        "",
+        1.2,
+        0,
+        True,
+        False,
+        ("halo", 1.2),
+        [("halo", 1.2)],
+        [],
+        {"halo"},
+        np.array([1.2]),
+    ]
+    for given in no_dictionaries:
+        with pytest.raises(
+            ValueError,
+            match="parameters of the capillary beds are given as a dictionary of overrides "
+            f"of bed_params.PARAMS, .* or as None for the defaults; got {type(given).__name__}",
+        ):
+            bed_params.parameters(given)
+    # a mapping that is no dict is read as one, and what was given is left as it was
+    given = MappingProxyType({"halo": 1.2})
+    assert bed_params.parameters(given)["halo"] == 1.2 and dict(given) == {"halo": 1.2}
+    # names that are no text are unknown parameters, listed whatever their kinds
+    with pytest.raises(
+        ValueError,
+        match=r"Unknown parameters of the capillary beds: \[\(1, 2\), 5, 'hallo'\]",
+    ):
+        bed_params.parameters({5: 1.0, "hallo": 1.0, (1, 2): 3})
 
 
 @pytest.mark.parametrize("name", NOT_CARRIED + OF_THE_LAYER_MODEL)

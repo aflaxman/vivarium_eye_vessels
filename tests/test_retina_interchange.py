@@ -130,7 +130,7 @@ DESCRIPTION_KEYS = [
 # three of them, and those that are lists of dicts, with the keys of every entry.
 KEYS_OF_DICTS: Dict[str, List[str]] = {
     "field": ["centre", "side", "margin", "built_beyond", "to_fine_edge"],
-    "anat": ["disc", "disc_radius", "fovea"],
+    "anat": ["disc", "disc_radius", "fovea", "eye"],
     "traits": [],
     "avascular_zone": [
         "outline_mm",
@@ -147,6 +147,9 @@ KEYS_OF_ENTRIES: Dict[str, List[str]] = {
     "collecting_venules": ["x", "y", "pathway"],
     "crossings": ["x", "y", "artery_on_top"],
 }
+# The traits that the eye of an anatomy has, as numbers above 0: the factor on every
+# lumen of the eye, and the further factor on those of its veins.
+CALIBER_TRAITS = ["caliber", "vein_to_artery"]
 
 Point = Tuple[float, float, float, int]
 Piece = Tuple[str, str, int, int, int, float, float, int, int, int]
@@ -308,7 +311,7 @@ def description() -> Dict[str, Any]:
             "disc_radius": 0.9,
             "fovea": [0.0, 0.0],
             "cup_radius": 0.4,
-            "eye": {"caliber": 1.03},
+            "eye": {"caliber": 1.03, "vein_to_artery": 0.97, "faz_radius": 0.28},
         },
         "traits": {"pit_width": 1.02, "t_crit": 67.5},
         "roles": list(ROLES),
@@ -434,6 +437,7 @@ def test_the_format_is_the_one_written_down_here() -> None:
     for key in DESCRIPTION_KEYS:
         inner = KEYS_OF_DICTS.get(key, KEYS_OF_ENTRIES.get(key, []))
         assert list(interchange.DESCRIPTION_KEYS[key]) == inner, key
+    assert list(interchange.CALIBER_TRAITS) == CALIBER_TRAITS
     assert (interchange.ARTERY, interchange.VEIN, interchange.CAPILLARY) == (1, 2, 3)
     beds = (interchange.NFL_BED, interchange.SUPERFICIAL, interchange.INTERMEDIATE)
     assert beds + (interchange.DEEP, interchange.CONNECTING) == (0, 1, 2, 3, 4)
@@ -726,6 +730,37 @@ for number, (length, no_length) in enumerate(
         f"'{length}' of the field is {re.escape(repr(no_length))}; it is a length in mm",
         described(no_length, "field", length),
     )
+
+# A network says whose eye it is: its anatomy holds the traits of the eye, with the two
+# caliber traits as numbers above 0.
+for number, no_eye in enumerate(([], None, "the eye of seed 11", 1.03)):
+    breaking(
+        f"an_anatomy_whose_eye_holds_no_traits_{number}",
+        "'eye' of the anatomy of the description is .*, not a dict: it holds the traits "
+        "of the individual eye, \\['caliber', 'vein_to_artery'\\] among them",
+        described(no_eye, "anat", "eye"),
+    )
+
+for trait in CALIBER_TRAITS:
+    breaking(
+        f"an_eye_without_its_{trait}",
+        f"'eye' of the anatomy of the description lacks \\['{trait}'\\]; format version 1 "
+        "gives it \\['caliber', 'vein_to_artery'\\], the caliber traits of the eye",
+        not_described("anat", "eye", trait),
+    )
+    for number, no_factor in enumerate((0, 0.0, -1.03, "1.03", True, None, [1.03])):
+        breaking(
+            f"an_eye_whose_{trait}_is_no_factor_{number}",
+            f"'{trait}' of the eye of the description is {re.escape(repr(no_factor))}; it "
+            "is a factor on the lumens of the eye, a number above 0",
+            described(no_factor, "anat", "eye", trait),
+        )
+
+breaking(
+    "an_eye_without_a_caliber_trait",
+    "'eye' of the anatomy of the description lacks \\['caliber', 'vein_to_artery'\\]",
+    described({"faz_radius": 0.28}, "anat", "eye"),
+)
 
 breaking(
     "a_role_by_another_name",
@@ -1629,6 +1664,11 @@ def entries_of_the_maker_s_own(net: Network) -> None:
     net.meta["anat"]["cup_center"] = [4.6, 0.5]
     net.meta["pathways"][0]["note"] = None
     net.meta["flow"]["cell_free_layer_um"] = 0.9
+
+
+@keeps
+def an_eye_of_whole_caliber_traits_and_of_no_other_trait(net: Network) -> None:
+    net.meta["anat"]["eye"] = {"caliber": 1, "vein_to_artery": 2}
 
 
 @keeps

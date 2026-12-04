@@ -122,6 +122,15 @@ CROSSINGS = (
     {"x": 0.2, "y": 0.3, "artery_on_top": True},
     {"x": -0.2, "y": 0.4, "artery_on_top": False},
 )
+# the anatomy of the eye as the prototype wrote it into a description: the landmarks of
+# the node table, the traits of the eye among them
+ANATOMY = {
+    "disc": [4.5, 0.5],
+    "disc_radius": 0.9,
+    "fovea": [0.0, 0.0],
+    "cup_radius": 0.35,
+    "eye": {"caliber": 1.02, "vein_to_artery": 0.98, "faz_radius": 0.3},
+}
 WIRING = {
     "reach_mm": 0.5,
     "vessels_on_no_way_taken_out": 7,
@@ -199,7 +208,7 @@ def save_by_hand(prefix: Path, at_the_border: int = 0, **changes: Any) -> Path:
         "field": FIELD,
         "built": {"halo": 0.2, "flow_solved": False},
         "growth": {"wiring": WIRING},
-        "anat": {"disc": [4.5, 0.5], "disc_radius": 0.9, "fovea": [0.0, 0.0]},
+        "anat": ANATOMY,
         "traits": {"t_crit": 70.0},
         "avascular_zone_outline_mm": [list(point) for point in OUTLINE],
         "roles": list(convert.PROTOTYPE_ROLES),
@@ -720,6 +729,9 @@ def test_the_description_says_what_the_prototypes_says_and_no_more(tmp_path: Pat
 
     assert meta["format_version"] == 1 and meta["seed"] == 5
     assert meta["roles"] == list(interchange.ROLES)
+    # whose eye it is: the anatomy as the prototype wrote it, with the caliber traits
+    assert meta["anat"] == ANATOMY and meta["traits"] == {"t_crit": 70.0}
+    assert set(interchange.CALIBER_TRAITS) <= set(meta["anat"]["eye"])
     # what is saved, how far beyond it the network was built, and the room between it
     # and the edge of the finely meshed part of the retina
     to_fine_edge = (1.0 - math.hypot(HALF / 11.2, HALF / 8.8)) * 8.8
@@ -796,6 +808,26 @@ def test_the_description_says_what_the_prototypes_says_and_no_more(tmp_path: Pat
         "places": None,
     }
     assert removed["bare_terminals"]["left"] == []
+
+
+def test_a_network_that_does_not_say_whose_eye_it_is_is_no_network_of_the_format(
+    tmp_path: Path,
+) -> None:
+    """A network is converted with the anatomy that its description holds, and nothing
+    is made up for it: without the traits of the eye, or without one of its two caliber
+    traits, the format refuses the converted network by the name of what it lacks."""
+    landmarks = {name: value for name, value in ANATOMY.items() if name != "eye"}
+    no_factor = dict(ANATOMY, eye={"caliber": 1.02})
+    refused = (
+        (landmarks, r"'anat' of the description lacks \['eye'\]"),
+        (no_factor, r"'eye' of the anatomy of the description lacks \['vein_to_artery'\]"),
+    )
+    for number, (anatomy, refusal) in enumerate(refused):
+        prefix = save_by_hand(tmp_path / f"saved_{number}", anat=anatomy)
+        nodes, segments, meta = convert.as_format(prefix, STATE, NODE_TABLE)
+        assert meta["anat"] == anatomy
+        with pytest.raises(ValueError, match=refusal):
+            interchange.validate(nodes, segments, meta)
 
 
 def test_a_drawn_piece_that_is_not_of_the_node_table_is_refused(tmp_path: Path) -> None:

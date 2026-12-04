@@ -20,7 +20,6 @@ another numerical environment stands with the tests of a field
 (``test_retina_capillaries.py``).
 """
 
-import importlib
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -30,15 +29,7 @@ import pandas as pd
 import pytest
 from conftest import FOVEA_FIELD, SMALL_FIELD, TEMPORAL_FIELD, Eye, field_in_a_process
 
-from vivarium_eye_vessels.retina import bed_params, interchange, wiring
-
-# The places at which the beds of a field meet its trees are a module of their own, and
-# no field is built without it.
-pytest.importorskip(
-    "vivarium_eye_vessels.retina.places",
-    reason="the places of a field (retina/places.py) are not in the package",
-)
-capillaries = importlib.import_module("vivarium_eye_vessels.retina.capillaries")
+from vivarium_eye_vessels.retina import bed_params, capillaries, interchange, wiring
 
 Network = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray]]
 

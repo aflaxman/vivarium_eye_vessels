@@ -1,18 +1,22 @@
 """The modules of the capillary beds, held to each other.
 
 Every module of the beds has tests of its own, on tissue that is made up for them or on
-what the module itself reads of an eye. No field of an eye is built in the package yet.
-Here the modules are put together once as a field will put them, in one box of an eye
-that is grown on a coarse plexus, so that what one hands the other is held where the two
-meet: the plan of the eye (``wiring``), its drawn vessels and the fields of the box
-(``fields``), the three beds grown from those fields (``beds``), and the bed of the nerve
-fibre layer laid on the superficial bed and the drawn vessels (``nerve_fibre``).
+what the module itself reads of an eye, and the tests of a field hold what
+``capillaries.network`` makes of all of them. Here the modules below a field are put
+together once by hand as a field puts them, in one box of an eye that is grown on a
+coarse plexus, so that what one hands the other is held where the two meet, and a
+failure names the two that do not fit: the plan of the eye (``wiring``), its drawn
+vessels and the fields of the box (``fields``), the three beds grown from those fields
+(``beds``), and the bed of the nerve fibre layer laid on the superficial bed and the
+drawn vessels (``nerve_fibre``). The order in which the modules stand on each other is
+read from their syntax trees, the module of the places (``places``) and that of a field
+(``capillaries``) among them.
 
 No rule of the pattern is stated a second time here and no number of a bed is held: the
 tests of the modules do that. The places that the superficial bed is given are made up,
-every row of the twigs of the box, where a field will have the places of its pathways.
-The box is not square about the origin, so that a box read in another order than x0, x1,
-y0, y1 is another box.
+every row of the twigs of the box, where a field has the places of its pathways. The box
+is not square about the origin, so that a box read in another order than x0, x1, y0, y1
+is another box.
 """
 
 import ast
@@ -29,6 +33,7 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     bed_params,
     beds,
+    capillaries,
     fields,
     interchange,
     nerve_fibre,
@@ -51,7 +56,7 @@ PLATEAUS = {1: "length_svp", 2: "length_icp", 3: "length_dcp"}
 FEEDING, DRAINING = 2, 1
 
 # The modules of the beds in the order in which they stand on each other, and what each
-# of those that are there imports of the others: no module imports one below it.
+# imports of the others: no module imports one below it.
 ORDER = (
     "tissue",
     "layers",
@@ -75,6 +80,18 @@ IMPORTS = {
     "wiring": {"tissue", "layers", "bed_params"},
     "fields": {"tissue", "layers", "bed_params", "wiring"},
     "nerve_fibre": {"tissue", "layers", "bed_params", "wiring", "fields"},
+    "places": {"tissue", "bed_params", "beds", "wiring", "fields"},
+    "capillaries": {
+        "tissue",
+        "layers",
+        "interchange",
+        "bed_params",
+        "beds",
+        "wiring",
+        "fields",
+        "nerve_fibre",
+        "places",
+    },
 }
 
 
@@ -99,20 +116,21 @@ def imported(module: str) -> set[str]:
 
 
 def test_no_module_of_the_beds_imports_one_that_stands_on_it() -> None:
-    """The modules of the beds stand on each other in one order. Each of those that
-    the package has imports of the others what the order allows, and those that hold a
-    rule import exactly what is written here; the growth of a bed knows of the tissue
-    alone, and the parameters of nothing."""
-    there = [
-        name for name in ORDER if Path(retina.__file__).with_name(f"{name}.py").is_file()
-    ]
-    assert set(IMPORTS) <= set(there)
-    for name in there:
+    """The modules of the beds stand on each other in one order, and the package has
+    all of them. Each imports of the others exactly what is written here, which is
+    nothing that stands on it: the growth of a bed knows of the tissue alone, the
+    parameters of nothing, and the places of a field nothing of the module that
+    builds one. The parameters of the beds are one dictionary, which the fields and
+    the module of a field give again where a user looks for them."""
+    assert set(IMPORTS) == set(ORDER)
+    for name in ORDER:
+        assert Path(retina.__file__).with_name(f"{name}.py").is_file(), name
         above = set(ORDER[: ORDER.index(name)])
-        assert imported(name) <= above, name
-        if name in IMPORTS:
-            assert imported(name) == IMPORTS[name], name
-    assert fields.PARAMS is bed_params.PARAMS and fields.parameters is bed_params.parameters
+        assert IMPORTS[name] <= above, name
+        assert imported(name) == IMPORTS[name], name
+    for module in (fields, capillaries):
+        assert module.PARAMS is bed_params.PARAMS, module.__name__
+        assert module.parameters is bed_params.parameters, module.__name__
 
 
 @pytest.fixture(scope="module")

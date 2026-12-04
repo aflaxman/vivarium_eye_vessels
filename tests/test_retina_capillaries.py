@@ -51,22 +51,15 @@ from vivarium_eye_vessels.retina import (
     VEIN,
     bed_params,
     beds,
+    capillaries,
     interchange,
     nerve_fibre,
+    places,
     tissue,
     wiring,
 )
 from vivarium_eye_vessels.retina.layers import Layers
 from vivarium_eye_vessels.vnv import capillary_anatomy
-
-# The places at which the beds of a field meet its trees are a module of their own, and
-# no field is built without it.
-pytest.importorskip(
-    "vivarium_eye_vessels.retina.places",
-    reason="the places of a field (retina/places.py) are not in the package",
-)
-capillaries = importlib.import_module("vivarium_eye_vessels.retina.capillaries")
-places = importlib.import_module("vivarium_eye_vessels.retina.places")
 
 Eye = tuple[dict[str, Any], pd.DataFrame]
 Tables = tuple[pd.DataFrame, pd.DataFrame]
@@ -1056,6 +1049,13 @@ def test_the_description_of_a_field_says_what_it_was_built_of(
     assert anatomy["disc"] == [float(value) for value in state["anat"]["disc"]]
     assert anatomy["eye"]["caliber"] > 0 and anatomy["eye"]["vein_to_artery"] > 0
     assert anatomy["eye"] == from_a_file(table.attrs["anat"]["eye"])
+    # a network says whose eye it is: the format asks for the caliber traits, and what
+    # reads a lumen as whoever labels the vessels of an image does, reads them there
+    assert set(interchange.CALIBER_TRAITS) <= set(anatomy["eye"])
+    of_nobody = dict(meta, anat={name: anatomy[name] for name in anatomy if name != "eye"})
+    with pytest.raises(ValueError, match=r"'anat' of the description lacks \['eye'\]"):
+        interchange.validate(nodes, segments, of_nobody)
+    assert capillary_anatomy.labelled(network_of(build)).sum() > 500
     assert meta["traits"] == {name: float(value) for name, value in layers.traits.items()}
 
     # the avascular zone: the declared outline and the smooth one every two degrees,
@@ -1214,17 +1214,19 @@ def gone_on(build: Any, generator: Callable[[Any], Any]) -> Any:
 def test_a_field_refuses_what_it_cannot_be_built_of(
     capillary_eye: Eye, capillary_plan: wiring.EyePlan, grown_default_eye: Eye
 ) -> None:
-    """A parameter that the beds do not have or that makes no field, a plan or layers
-    of another model or of another eye, a node table that is not the plan's, a field
-    that is no square on the retina and a generator that is no function are refused
-    with ``ValueError`` before anything is built, each by its name; and the flow of a
-    network is not solved yet."""
+    """A parameter that the beds do not have or that makes no field, parameters that
+    are no dictionary, a plan or layers of another model or of another eye, a node
+    table that is not the plan's, a field that is no square on the retina and a
+    generator that is no function are refused with ``ValueError`` before anything is
+    built, each by its name; and the flow of a network is not solved yet."""
     state, table = capillary_eye
     other_state, other_table = grown_default_eye
     centre, side = LITTLE_FIELD
     plan = capillary_plan
     refused: list[tuple[dict[str, Any], str]] = [
         ({"params": {"hallo": 1.0}}, "Unknown parameters"),
+        ({"params": "halo"}, "given as a dictionary of overrides .* got str"),
+        ({"params": [("halo", 1.2)], "plan": plan}, "given as a dictionary .* got list"),
         ({"params": {"margin": -0.1}}, "'margin'"),
         ({"params": {"halo": -0.5}}, "'halo'"),
         ({"params": {"piece": 0.0}}, "'piece'"),
@@ -1269,6 +1271,9 @@ def test_a_field_refuses_what_it_cannot_be_built_of(
         capillaries.check_field(state, centre, side, {"margin": -0.1})
     with pytest.raises(ValueError, match="Unknown parameters"):
         capillaries.check_field(state, centre, side, {"hallo": 1.0})
+    no_dictionary: Any = 0.4
+    with pytest.raises(ValueError, match="given as a dictionary of overrides .* got float"):
+        capillaries.check_field(state, centre, side, no_dictionary)
     with pytest.raises(ValueError, match="fine_axes"):
         capillaries.check_field({}, centre, side, {})
     with pytest.raises(ValueError, match="The side of a field"):

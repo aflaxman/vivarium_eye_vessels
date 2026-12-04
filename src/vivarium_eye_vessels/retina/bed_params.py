@@ -29,6 +29,7 @@ The module imports nothing of the package, so that every module of the beds can 
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from numbers import Integral, Real
 from typing import Any
 
@@ -482,16 +483,25 @@ def _like(value: Any, default: int | float, name: str, shown: Any) -> int | floa
 def parameters(params: dict[str, Any] | None = None) -> dict[str, Any]:
     """``PARAMS`` with the entries of ``params`` in place of the defaults.
 
-    A name that the dictionary does not have is an error: it would otherwise build the
-    beds of the defaults without a word. So is a value of another kind than its default:
-    text, true or false, a list for a number, a number that is not finite, a fraction
-    where the default counts. So is a list of another length than its default has, and
-    a switch that is neither 0 nor 1. Every value comes back as a number or as a tuple
-    of numbers of the kind of its default, whatever list, array or kind of number it was
-    given as.
+    ``params`` is a dictionary of overrides, each under its name, or None for the
+    defaults; anything else is an error: a name alone, a number or a list would
+    otherwise be taken for parameters without a word, or refused in words that do not
+    say what was asked. A name that the dictionary does not have is an error: it would
+    otherwise build the beds of the defaults without a word. So is a value of another
+    kind than its default: text, true or false, a list for a number, a number that is
+    not finite, a fraction where the default counts. So is a list of another length than
+    its default has, and a switch that is neither 0 nor 1. Every value comes back as a
+    number or as a tuple of numbers of the kind of its default, whatever list, array or
+    kind of number it was given as.
     """
+    if params is not None and not isinstance(params, Mapping):
+        raise ValueError(
+            f"The parameters of {_OWNER} are given as a dictionary of overrides of "
+            "bed_params.PARAMS, each under its name, or as None for the defaults; got "
+            f"{type(params).__name__}."
+        )
     given = dict(params or {})
-    unknown = sorted(set(given) - set(PARAMS))
+    unknown = sorted(set(given) - set(PARAMS), key=str)
     if unknown:
         raise ValueError(
             f"Unknown parameters of {_OWNER}: {unknown}. "

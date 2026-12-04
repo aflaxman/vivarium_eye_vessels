@@ -132,7 +132,12 @@ network says by which rule its drawn vessels were taken from the node table:
     the format knows no eye, and whoever makes a network has to see to it.
 ``anat``, ``traits``
     The landmarks of the eye as the node table carries them (``disc``, ``disc_radius``,
-    ``fovea`` and more), and the traits of its layers and capillaries.
+    ``fovea`` and more, with the traits of the individual eye under ``eye``), and the
+    traits of its layers and capillaries. A network says whose eye it is: ``eye`` holds
+    the two traits of ``CALIBER_TRAITS`` as numbers above 0, ``caliber``, the factor on
+    every lumen of the eye, and ``vein_to_artery``, the further factor on those of its
+    veins. What a drawn vessel is to whoever labels the vessels of an image follows
+    from its lumen in an eye of average caliber, which is its lumen over these.
 ``roles``
     The names of ``ROLES``.
 ``avascular_zone``
@@ -158,12 +163,13 @@ the two tables, so files that pandas wrote, with its own record of an index, are
 networks as well if their tables are. Nothing that a file holds is run: a layer file
 with anything but arrays of numbers in it is refused.
 
-**What may still change.** No network has been written in this format: nothing in the
-package makes one. The roles, the labels that follow from them and the keys of the
-description are those of the capillary beds as they are grown and of the vessels that
-tie them to the drawn ones. Until the package grows these beds and has written its first
-network, they may change without a new version number; from then on a change is a new
-version.
+**What may still change.** The package builds networks of this format
+(:mod:`~vivarium_eye_vessels.retina.capillaries`) and has written none yet: no command,
+no component and no model specification saves one. The roles, the labels that follow
+from them and the keys of the description are those of the capillary beds as they are
+grown and of the vessels that tie them to the drawn ones. Until the package has written
+its first network, they may change without a new version number; from then on a change
+is a new version.
 """
 
 from __future__ import annotations
@@ -263,7 +269,7 @@ DESCRIPTION_KEYS: dict[str, tuple[str, ...]] = {
     "format_version": (),
     "seed": (),
     "field": ("centre", "side", "margin", "built_beyond", "to_fine_edge"),
-    "anat": ("disc", "disc_radius", "fovea"),
+    "anat": ("disc", "disc_radius", "fovea", "eye"),
     "traits": (),
     "roles": (),
     "avascular_zone": (
@@ -282,6 +288,10 @@ DESCRIPTION_KEYS: dict[str, tuple[str, ...]] = {
 }
 _DICTS = ("field", "anat", "traits", "avascular_zone", "flow", "parameters", "provenance")
 _LISTS_OF_DICTS = ("pathways", "collecting_venules", "crossings")
+# The traits that the eye of every description has, under ``eye`` of its anatomy, as
+# numbers above 0: the factor on every lumen of the eye, and the further factor on those
+# of its veins.
+CALIBER_TRAITS: tuple[str, ...] = ("caliber", "vein_to_artery")
 # Degrees between the directions in which the two outlines of the zone are given.
 OUTLINE_STEP_DEGREES = 2
 
@@ -376,14 +386,15 @@ def validate(
 
     The message names the first thing that is wrong, and the first row that has it.
     Checked, in this order: that the description holds only what a JSON file gives
-    back as it is, has its keys, the format version, the field and the roles; the
-    columns, types, index and values of the nodes and of the segments, with kind, bed,
-    strand, pathway and tree_segment as the role of a piece demands and the speed that
-    its flow gives; and the network as a whole: no piece without length or written
-    twice, no node without a piece, nodes and segments in their order, every piece in
-    its direction and with its middle in field and margin, the pieces of one row of the
-    node table alike. With a ``layer_grid`` its arrays are checked as well: their names,
-    types and shapes, the grid over field and margin, and the order of the surfaces.
+    back as it is, has its keys, the format version, the field, the caliber traits of
+    the eye and the roles; the columns, types, index and values of the nodes and of the
+    segments, with kind, bed, strand, pathway and tree_segment as the role of a piece
+    demands and the speed that its flow gives; and the network as a whole: no piece
+    without length or written twice, no node without a piece, nodes and segments in
+    their order, every piece in its direction and with its middle in field and margin,
+    the pieces of one row of the node table alike. With a ``layer_grid`` its arrays are
+    checked as well: their names, types and shapes, the grid over field and margin, and
+    the order of the surfaces.
     """
     # The numbers may be anything, and what numpy would warn of or raise is refused here
     # in words: Vivarium makes numpy raise for the whole process.
@@ -525,6 +536,7 @@ def _check_description(meta: dict[str, Any]) -> None:
                 )
             _check_keys(entry, key, f"Entry {number} of {key!r} of the description")
     _check_field(meta["field"])
+    _check_eye(meta["anat"]["eye"])
     if meta["roles"] != list(ROLES):
         raise ValueError(
             f"The roles of the description are {meta['roles']!r}; format version "
@@ -559,6 +571,31 @@ def _check_field(field: dict[str, Any]) -> None:
         value = field[name]
         if not _is_number(value) or value < least or (name == "side" and value == 0):
             raise ValueError(f"{name!r} of the field is {value!r}; it is {demand}.")
+
+
+def _check_eye(eye: Any) -> None:
+    """Refuse an anatomy that does not say whose eye the network is of: one whose
+    ``eye`` holds no traits, lacks a caliber trait or has one that is no number above
+    0."""
+    if not isinstance(eye, dict):
+        raise ValueError(
+            f"'eye' of the anatomy of the description is {_kind(eye)}, not a dict: it "
+            f"holds the traits of the individual eye, {list(CALIBER_TRAITS)} among them."
+        )
+    missing = [trait for trait in CALIBER_TRAITS if trait not in eye]
+    if missing:
+        raise ValueError(
+            f"'eye' of the anatomy of the description lacks {missing}; format version "
+            f"{FORMAT_VERSION} gives it {list(CALIBER_TRAITS)}, the caliber traits of "
+            "the eye."
+        )
+    for trait in CALIBER_TRAITS:
+        value = eye[trait]
+        if not _is_number(value) or not value > 0:
+            raise ValueError(
+                f"{trait!r} of the eye of the description is {value!r}; it is a factor "
+                "on the lumens of the eye, a number above 0."
+            )
 
 
 def _check_zone(zone: dict[str, Any]) -> None:

@@ -28,10 +28,12 @@ Vivarium dependency:
   testing image-analysis algorithms: the graph of every eye as tables, and masks drawn
   from it in several fields of view (the command ``vessel_dataset``).
 
-Further modules are the base for the capillary beds of an eye and for the depth of its
-vessels. One bed can be grown from what a box of an eye tells it, and the bed of the
-nerve fibre layer laid on it. The beds of a field are not put together yet: nothing in
-the package builds a field, draws a capillary bed or writes a network.
+Further modules build the capillary beds of an eye and give its vessels their depth, one
+square field at a time: ``capillaries.network(state, nodes, centre, side)`` is the
+network of a field, its drawn vessels in depth and its four capillary beds between them,
+as the four parts of the exchange format. No command, no component and no model
+specification builds a field yet, so nothing in the package writes a network to a file
+or draws a capillary bed into an image; and the flow of a network is not solved.
 
 - :mod:`~vivarium_eye_vessels.retina.tissue` is randomness that is fixed in the tissue of
   an eye: hashes of the eye, of a use and of whole numbers that name something in the
@@ -84,6 +86,19 @@ the package builds a field, draws a capillary bed or writes a network.
   stands in a field (``NerveFibreRequest``) and returns the nodes, pieces and joins
   that it adds (``NerveFibreBed``). ``radial_capillaries`` is the one generator of the
   package.
+- :mod:`~vivarium_eye_vessels.retina.places` is where the pathways of an eye meet its
+  capillary beds in one field. ``superficial_places``, ``intermediate_places`` and
+  ``deep_places`` make, bed after bed, the places from which a bed is grown and say what
+  every pathway of the field has in the beds so far (``PathwayPlaces``). Two rules on
+  the graph of a whole field stand with them: ``dead_branches`` says which vessels lie
+  on no way from a drawn artery to a drawn vein and go, and ``bare_terminal_ties`` ties
+  a terminal at which nothing is left to the nearest node of a bed.
+- :mod:`~vivarium_eye_vessels.retina.capillaries` builds one field of an eye:
+  ``network(state, nodes, centre, side)`` gives the nodes, the segments, the description
+  and the layer grid of its network, which ``interchange.save`` writes as four files.
+  ``check_field`` says whether a field lies on the finely meshed part of the retina,
+  ``eye_layers`` is the layer model that a field has without one of its own, and
+  ``PARAMS`` and ``parameters`` are those of ``bed_params``, given again.
 
 A seed is a whole number from 0 up, and a parameter name that ``PARAMS``,
 ``GEOMETRY_PARAMS``, ``LAYER_PARAMS`` or ``bed_params.PARAMS`` does not have is an

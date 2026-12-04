@@ -14,7 +14,8 @@ The networks are level vessels and fields without a vessel, as the tests of the
 acquisition have them. The retina is flat, or it has a pit: a layer grid of the tests'
 own in which the inner layers thin out to nothing towards the centre of the field, as
 they do in a fovea, because a noise zone without thickness is where the least number of
-its cells shows. Whole scans are taken without motion, for which the chain has no step.
+its cells shows. Whole scans are taken without motion: what the movement of the eye
+does to a picture is held with the acquisition (``tests/test_octa_acquire.py``).
 
 Nothing is downloaded, and no test reads a file from outside the package.
 """
@@ -67,8 +68,8 @@ from vivarium_eye_vessels.octa.surfaces import flat, from_layer_grid
 from vivarium_eye_vessels.vnv import octa_measures as om
 
 A3 = PRESETS["angiovue_3mm"]
-# The nominal scan without motion, for which the chain has no step, and the same without
-# static noise: flow and tails alone.
+# The nominal scan without motion, and the same without static noise: flow and tails
+# alone.
 NOISY = Acquisition(motion=0.0)
 WITH_TAILS = Acquisition(background=0.0, motion=0.0)
 # The layer grid of a network has a point every 20 um.

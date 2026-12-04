@@ -3403,21 +3403,19 @@ def _dictionary(closed: _Closed) -> str:
         ),
         "",
     ]
+    by_a_name = [
+        column.name
+        for column in closed.eye_columns
+        if column.name.startswith(("anat_", "trait_"))
+    ]
     in_place = {
         _SCANS: f"`<slab>` stands for the name of a slab: {_joined(closed.slabs)}.",
-        _EYES: "`<name>` stands for a name of the description of the networks. The "
-        "columns of this data set: "
+        _EYES: "`<name>` stands for a name of the description of the networks: this "
         + (
-            _joined(
-                [
-                    column.name
-                    for column in closed.eye_columns
-                    if column.name.startswith(("anat_", "trait_"))
-                ]
-            )
-            or "none"
-        )
-        + ".",
+            f"data set has {_joined(by_a_name)}."
+            if by_a_name
+            else "data set has no such column."
+        ),
     }
     for place, (row, columns) in TABLES.items():
         lines += [f"## `{place}`", "", *_wrapped(f"{row} {in_place[place]}"), ""]
@@ -3599,7 +3597,7 @@ def _what_the_pictures_are(closed: _Closed) -> list[str]:
             "package: nodes, straight pieces of vessel with their depths, and the "
             f"surfaces between the layers of the retina. {source} {size}"
             + (
-                " The four files of every network are in `networks/`."
+                " The four files of the network of every scene are in `networks/`."
                 if networks["kept"]
                 else ""
             )
@@ -4311,6 +4309,18 @@ def _check(out: Path, closed: _Closed, awaited: Sequence[str] = ()) -> list[str]
     of_no_scan = [
         place for place in ours if place not in described and place not in not_described
     ]
+    with_a_row = {row["id"] for row in closed.rows}
+    of_another_split = [
+        place
+        for place in of_no_scan
+        if place.startswith("harness/") and Path(place).stem in with_a_row
+    ]
+    if of_another_split:
+        of_no_scan = [place for place in of_no_scan if place not in of_another_split]
+        problems.append(
+            f"the files {_listed(of_another_split)} are of scans that their folder of "
+            "the harness does not hold (the closing step takes such files out)"
+        )
     if of_no_scan:
         problems.append(
             f"the files {_listed(of_no_scan)} are of no scan that has its row (a run "
@@ -4418,8 +4428,10 @@ def finish_dataset(out: Path) -> None:
     ``eyes.parquet``, ``labels.json``, the harness folders with whole eyes on either
     side of the cut of the harness, ``dataset.json`` and ``DATA_DICTIONARY.md``, holds
     the data set against its data dictionary (:func:`check_dictionary`) and writes
-    ``README.md`` last. It may be run again at any time: a file that holds what the
-    step would write is not written a second time.
+    ``README.md`` last. It may be run again at any time, also after a data set got
+    more eyes: a file that holds what the step would write is not written a second
+    time, and a harness folder gives up the pictures and labels of the scans that its
+    split then leaves out.
 
     A :class:`~vivarium_eye_vessels.retina.dataset.DatasetError` is raised for a
     directory that holds no data set, for a data set of another format version or of

@@ -614,6 +614,37 @@ def test_a_data_set_with_too_few_scans_has_no_folder_of_the_harness() -> None:
     assert dataset._harness_split({eye: scan_ids([eye], 9) for eye in range(2)}) is not None
 
 
+def test_a_scan_that_a_folder_of_the_harness_no_longer_holds_is_taken_out_of_it(
+    harness_set: Path, tmp_path: Path
+) -> None:
+    """A data set that got more eyes is closed again, and the split of a harness
+    folder can then leave out a scan that the folder held before (the scans of the
+    thirteenth of fourteen eyes with three scans each). The closing step takes the
+    picture and the labels of such a scan out of the folder, and leaves the data set
+    as one closing step writes it."""
+    out = a_copy(harness_set, tmp_path)
+    split = read_json(out / "dataset.json")["harness"]["angiovue_3mm__svc"]
+    assert split["left_out"] == ["e00003_ffovea_p0_s001", "e00003_ffovea_p0_s002"]
+    folder = out / "harness" / "angiovue_3mm__svc"
+    of_the_folder = sorted(path.stem for path in (folder / "images").iterdir())
+    held = folder / "images" / f"{of_the_folder[0]}.png"
+    # what an earlier closing step with another split would have left
+    left_behind = [
+        folder / where / f"{split['left_out'][0]}.png"
+        for where in ("images", *(f"labels/{label}" for label in LABEL_FOLDERS["svc"]))
+    ]
+    for path in left_behind:
+        shutil.copyfile(held, path)
+    with pytest.raises(DatasetError, match="scans that their folder of the harness does not"):
+        dataset.check_dictionary(out)
+
+    dataset.finish_dataset(out)
+
+    assert not any(path.exists() for path in left_behind)
+    assert files_of(out) == files_of(harness_set)
+    dataset.check_dictionary(out)
+
+
 def test_the_names_of_the_scans_sort_by_eye(networks: Path, tmp_path: Path) -> None:
     """A data set that is begun with the eyes 5, 50 and 100000 gives an eye six digits
     in its names, so that they sort by eye. A later command whose eyes need more digits
@@ -1247,6 +1278,9 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
     # what the pictures have seen of test data
     seen = sentences(section(readme, "What the pictures have seen of test data"))
     assert "all 39 scans of ROSE-1, nine of which are its test folder" in seen
+    # the two counts are those of the line of the presets on that folder
+    counted = "all 39 scans of that set, nine of which are its test folder"
+    assert any(counted in line for line, _ in presets.NOT_CLAIMED)
     assert "a result on the ROSE-1 test folder is not one on unseen data" in seen
     for name in PRESETS:
         places = presets.rests_on_all_scans(name)
@@ -1258,6 +1292,7 @@ def test_the_readme_of_a_run_with_every_preset_says_what_follows_from_it(
         "`policy_all.expected_level` on the traced regions of Giarratano et al. 2020, its "
         "regions 31 to 55 among them" in seen
     )
+    assert "the regions 31 to 55" in labels.POLICY_EVIDENCE["policy_all"]["expected_level"]
     assert (
         "`policy_thin.level`, `policy_deep.level` and `policy_deep.ring_um` on ROSE-1, its "
         "test folder among them" in seen
@@ -1632,6 +1667,13 @@ def test_the_table_of_the_eyes_holds_what_the_networks_say_of_them(
     assert list(of_the_eye["network_nodes"]) == [6 * nodes]
     readme = sentences((off_the_fovea / "README.md").read_text(encoding="utf-8"))
     assert "The network of the one scene of this data set has " in readme
+    readme = sentences((harness_set / "README.md").read_text(encoding="utf-8"))
+    assert "The four files of the network of every scene are in `networks/`." in readme
+    # the columns that follow a name of the description, as the data dictionary lists them
+    described = sentences((harness_set / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
+    assert "of the networks: this data set has `trait_pit_width`." in described
+    described = sentences((six_presets / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
+    assert "of the networks: this data set has no such column." in described
 
 
 def test_the_scene_of_an_eye_is_the_scene_of_a_run(two_eyes: Path, networks: Path) -> None:

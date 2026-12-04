@@ -3414,6 +3414,25 @@ def test_a_vessel_gathers_from_the_nodes_whose_way_passes_through_it(
     np.testing.assert_array_equal(outward, on_way & (what == FEEDING))
 
 
+def test_of_the_vessels_laid_between_the_same_two_places_the_first_stays() -> None:
+    """One piece between two places, as the first vessel was laid and with what its
+    place gave the first: on a row of 64 places with three vessels laid from each to
+    the next, the third of them the other way round."""
+    row = np.c_[FROM[0] + SPACING * np.arange(64), np.full(64, FROM[1])]
+    near, far = np.arange(63), np.arange(1, 64)
+    laid = table(a=np.r_[near, near, far], b=np.r_[far, far, near])
+    laid["radius"] = np.repeat([0.004, 0.005, 0.006], 63) + 1e-6 * np.tile(near, 3)
+    laid["kind"] = np.repeat([VEIN, ARTERY, CAPILLARY], 63)
+    laid["role"] = np.repeat([6, ARTERIOLE, OF_A_BED], 63)
+    laid["pathway"] = np.arange(189)
+    bed = a_bed(1, SMALL, places_at(row, [PASSING] * 64, links=laid), length=no_bed)
+    assert bed.counts["pieces_grown"] == 189 and len(bed.a) == 63
+    np.testing.assert_array_equal(np.c_[bed.a, bed.b], np.c_[near, far])
+    np.testing.assert_array_equal(bed.radius, laid["radius"][:63])
+    assert (bed.kind == VEIN).all() and (bed.role == 6).all()
+    np.testing.assert_array_equal(bed.pathway, near)
+
+
 def test_a_vessel_between_places_stays_where_everything_about_it_regresses() -> None:
     """A blind end regresses to its junction and a mesh that is too small loses its
     longest side, but a vessel that was laid between places stays. A chain of laid

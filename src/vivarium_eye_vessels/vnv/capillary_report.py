@@ -617,6 +617,10 @@ READ_OTHERWISE: dict[str, str] = {
     "chain; the measurement asked whether the vessels that touch the zone are one chain.",
     "E1": "The package counts terminals, a node at which one drawn piece arrives and "
     "none goes on; the measurement counted every end of a drawn vessel.",
+    "B2": "Capillaries by role in the package; in the measurement the vessels under 10 "
+    "um that are not drawn, which takes the thin arterioles and venules of a bed with "
+    "its capillaries.",
+    "B3": "As B2: by role in the package, by lumen in the measurement.",
     "D3": "The package measures against the outline that a network declares for the "
     "label of its zone, the polygon through the nodes of the ring; the measurement "
     "against the outline of the layer model on which the ring was laid. In networks "

@@ -476,20 +476,30 @@ def plateau_gain(preset: Preset, speckle: float = 1.0) -> float:
     return looks_gain(preset.speckle_cv * speckle, preset.looks_max)
 
 
-def preset(name: str, **changes: Any) -> Preset:
+def preset(name: str | None = None, /, **changes: Any) -> Preset:
     """The preset ``name`` of ``PRESETS`` with the given fields replaced.
 
     ``changes`` are fields of ``Preset`` with their new values; the preset of
     ``PRESETS`` stays as it is. A record inside a preset is replaced whole:
     ``display=dataclasses.replace(PRESETS[name].display, white=1.2)``, or
-    ``slabs={**PRESETS[name].slabs, "deep": rule}``. The preset that comes back has
-    the name of the one it was made from: ``dataclasses.replace(made, name=...)``
-    gives it another.
+    ``slabs={**PRESETS[name].slabs, "deep": rule}``. The name may also be given as
+    ``name=...``. The preset that comes back has the name of the one it was made
+    from, by which the measures know its device: ``dataclasses.replace(made,
+    name=...)`` gives it another.
 
     ``ValueError`` is raised, with a message that names the entry, for a name that
-    ``PRESETS`` does not have, for a field that ``Preset`` does not have, for a value
-    of another kind than the field holds and for a pair of another length.
+    ``PRESETS`` does not have, for a second name among the changes, for a field that
+    ``Preset`` does not have, for a value of another kind than the field holds and for
+    a pair of another length.
     """
+    if "name" in changes:
+        if name is not None:
+            raise ValueError(
+                f"A preset that is made of {name!r} keeps that name; got name = "
+                f"{changes['name']!r} among the fields to replace. "
+                "dataclasses.replace(made, name=...) gives a preset another name."
+            )
+        name = changes.pop("name")
     if not isinstance(name, str) or name not in PRESETS:
         raise ValueError(f"Unknown preset {name!r}. presets.PRESETS has: {list(PRESETS)}.")
     unknown = sorted(set(changes) - set(_kinds(Preset)))

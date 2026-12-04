@@ -40,6 +40,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
+from octa_helpers import instrument_sources
 from scipy import ndimage
 from scipy.special import erf
 from skimage.morphology import skeletonize
@@ -955,7 +956,16 @@ REFERENCE_NUMBERS: dict[str, dict[str, float]] = {
     },
 }
 # The reference scan itself, as SHA-256 of its grey levels: the numbers are held for this
-# picture and for no other.
+# picture and for no other. Of all digests of pictures in the tests of the instrument it
+# is the one that is carried from machine to machine: the others compare two runs on one
+# machine. The picture is made with filters in floating point and rounded to whole grey
+# levels, so a numerical library that rounds a last digit otherwise can move a pixel by
+# one level; with numpy held to three sets of processor instructions on one machine it
+# stayed. Where it moves and neither the generator nor the way the picture is built has
+# changed, the pictures of the two machines are compared first. A few pixels that differ
+# by one grey level are that rounding: the digest is then no test for more than one
+# machine, and the numbers below are held for the picture of each with the tolerance
+# that those pixels need, not by a second digest.
 REFERENCE_SCAN_SHA256 = {
     "superficial": "0316632ed71220f9b2c660cd11afcf816de5a020a878b5ce7546ff0713971bde",
     "deep": "1f86d31fadcbb169cc9bd0d13f22ac8038eb97b5ec072be99fd47153cd0237df",
@@ -967,7 +977,8 @@ def test_the_measures_are_the_ones_that_real_exports_were_read_with(slab: str) -
     picture = reference_scan()[slab].astype(np.uint8)
     assert hashlib.sha256(picture.tobytes()).hexdigest() == REFERENCE_SCAN_SHA256[slab], (
         "The reference scan is not the picture that the held numbers were measured on: "
-        "the generator draws other numbers, or the picture is built otherwise."
+        "the generator draws other numbers, the picture is built otherwise, or a numerical "
+        "library rounds a pixel to another grey level (see REFERENCE_SCAN_SHA256)."
     )
     measured = measured_reference_scan()[slab]
     held = REFERENCE_NUMBERS[slab]
@@ -1165,6 +1176,58 @@ def test_the_line_detector_finds_planted_bright_lines_and_breaks(seed: int) -> N
     assert found_breaks >= 8, f"{found_breaks} of 10 breaks of 2 px"
 
 
+def excess_of_rows(img: np.ndarray) -> np.ndarray:
+    """For every row of a picture the mean over its pixels of (grey - median of the same
+    pixel in the two rows before and the two after): the rule of the detector, a second
+    time. NaN for the two rows at either edge."""
+    excess = np.full(img.shape[0], np.nan)
+    for row in range(2, img.shape[0] - 2):
+        beside = np.median(img[[row - 2, row - 1, row + 1, row + 2]], axis=0)
+        excess[row] = float((img[row] - beside).mean())
+    return excess
+
+
+def test_a_line_is_an_event_from_five_robust_sds_where_those_are_more_than_0p03_v() -> None:
+    """A row is a bright line when it is brighter than its neighbours by more than 5
+    robust SDs of that excess over the picture and by more than 0.03 V. In a picture
+    whose rows differ little the 0.03 V decide; here the rows differ much, as in a
+    picture with offsets of its rows, and the 5 SDs decide: of two rows that are raised
+    above their neighbours by the same amount at every pixel, the one at 4.5 SDs is no
+    event and the one at 5.5 SDs is one."""
+    rng = np.random.default_rng(77)
+    size, v = 300, 100.0
+    columns = 20.0 * np.sin(np.arange(size) / 7.0)
+    offsets = rng.normal(0.0, 2.0, size)
+    img = 100.0 + columns[None, :] + offsets[:, None] + rng.normal(0.0, 0.5, (size, size))
+    valid = np.ones(img.shape, dtype=bool)
+    assert om.line_events(img, valid, v, 0)["events"] == 0
+    spread = om.robust_sd(excess_of_rows(img)[2:-2])
+
+    def raised(row: int, amount: float) -> None:
+        img[row] = np.median(img[[row - 2, row - 1, row + 1, row + 2]], axis=0) + amount
+
+    raised(90, 4.5 * spread)
+    raised(200, 5.5 * spread)
+    excess = excess_of_rows(img)
+    spread = om.robust_sd(excess[2:-2])
+    found = om.line_events(img, valid, v, 0)
+
+    # five robust SDs are three times the 0.03 V here, and four of them more as well
+    assert 5.0 * spread > 4.0 * spread > 2.0 * 0.03 * v
+    assert 4.3 < excess[90] / spread < 4.7 and 5.3 < excess[200] / spread < 5.7
+    assert found["bright_lines"] == [200] and found["bright"] == 1 and found["dark"] == 0
+    # and the mirror image: a row as far below its neighbours is a dark line
+    raised(90, -5.5 * spread)
+    raised(200, -4.5 * spread)
+    spread = om.robust_sd(excess_of_rows(img)[2:-2])
+    found = om.line_events(img, valid, v, 0)
+    assert 5.3 < -excess_of_rows(img)[90] / spread < 5.7
+    assert found["dark_lines"] == [90] and found["bright"] == 0
+    # with a plateau so bright that 0.03 V are more than the five SDs, the 0.03 V decide
+    assert 0.03 * 600.0 > 5.7 * spread
+    assert om.line_events(img, valid, 600.0, 0)["events"] == 0
+
+
 # ----------------------------------------------------------------------------
 # nothing tells a measure what kind of picture it reads
 # ----------------------------------------------------------------------------
@@ -1315,12 +1378,201 @@ def test_the_mask_of_a_device_is_chosen_by_whoever_calls() -> None:
     assert not valid[358:400, 4:36].any() and valid[357].all() and valid[:, 36].all()
     # a picture of another size, and a device without an icon, are valid everywhere
     assert om.valid_mask("angiovue_3mm", (400, 400)).all()
-    assert om.valid_mask("plex_3mm", (300, 300)).all()
-    assert om.valid_mask("a device that nobody knows", (64, 80)).shape == (64, 80)
+    for name in om.WITHOUT_ICON:
+        assert om.valid_mask(name, (300, 300)).all()
+    assert om.WITHOUT_ICON == ("triton_3mm", "triton_6mm", "plex_3mm", "plex_6mm")
+    # a device that is none of the presets is said to be none, and is valid everywhere
+    nobody_knows = om.valid_mask(None, (64, 80))
+    assert nobody_knows.shape == (64, 80) and nobody_knows.all()
+    # A name that the module does not know is refused: the device of a preset, a name
+    # that is misspelt and a name of one's own would otherwise pass for a device
+    # without an icon, and the icon would stay in what is measured.
+    for unknown in ("optovue_rtvue_xr", "Angiovue_3mm", "angiovue_3mm ", "angiovue", ""):
+        with pytest.raises(ValueError, match="valid_mask does not know a preset") as refusal:
+            om.valid_mask(unknown, (304, 304))
+        assert repr(unknown) in str(refusal.value) and "'angiovue_3mm'" in str(refusal.value)
     # the device is named in text: anything else would pass for a device without an icon
-    for no_name in (None, 3, ("angiovue_3mm",), b"angiovue_3mm"):
+    for no_name in (3, ("angiovue_3mm",), b"angiovue_3mm", True):
         with pytest.raises(ValueError, match="takes the name of a preset as text"):
             om.valid_mask(no_name, (304, 304))
+
+
+REFUSED_AT_THE_DOORS: dict[str, tuple[Callable[[], Any], str]] = {
+    "no picture": (
+        lambda: om.measure_picture(None, 10.0),
+        "A picture is a 2-D array of numbers.*got a value of the type NoneType",
+    ),
+    "text for a picture": (
+        lambda: om.measure_picture("scan.png", 10.0),
+        "A picture is a 2-D array of numbers.*type str",
+    ),
+    "a picture in colours": (
+        lambda: om.measure_picture(np.zeros((32, 32, 3)), 10.0),
+        r"A picture is a 2-D array of numbers.*shape \(32, 32, 3\)",
+    ),
+    "a picture without pixels": (
+        lambda: om.measure_picture(np.zeros((0, 32)), 10.0),
+        r"A picture is a 2-D array of numbers.*shape \(0, 32\)",
+    ),
+    "pixels of no size": (
+        lambda: om.measure_picture(np.zeros((32, 32)), 0.0),
+        r"size of a pixel \(um\) is a number of micrometres above 0; got 0.0",
+    ),
+    "pixels of a size below 0": (
+        lambda: om.measure_scan({"superficial": np.zeros((32, 32))}, -10.0),
+        r"size of a pixel \(um\).*got -10.0",
+    ),
+    "a size of a pixel as text": (
+        lambda: om.measure_picture(np.zeros((32, 32)), "9.87"),
+        r"size of a pixel \(um\).*got '9.87'",
+    ),
+    "a size of a pixel that is no number": (
+        lambda: om.measure_picture(np.zeros((32, 32)), float("nan")),
+        r"size of a pixel \(um\).*got nan",
+    ),
+    "a mask of another shape": (
+        lambda: om.measure_picture(np.zeros((32, 32)), 10.0, np.ones((32, 31), dtype=bool)),
+        r"mask of a picture \(valid\) has the shape of the picture, \(32, 32\); got \(32, 31\)",
+    ),
+    "a scan without its superficial picture": (
+        lambda: om.measure_scan({"deep": np.zeros((32, 32))}, 10.0),
+        r"with the slab 'superficial'.*got \['deep'\]",
+    ),
+    "a scan that is no dict": (
+        lambda: om.measure_scan(np.zeros((32, 32)), 10.0),
+        "pictures of a scan are a dict of pictures.*got ndarray",
+    ),
+    "slabs of two shapes": (
+        lambda: om.measure_scan(
+            {"superficial": np.zeros((32, 32)), "deep": np.zeros((32, 30))}, 10.0
+        ),
+        r"have one shape; the superficial picture has \(32, 32\) and .* 'deep' \(32, 30\)",
+    ),
+    "a superficial picture in colours": (
+        lambda: om.measure_scan({"superficial": np.zeros((32, 32, 3))}, 10.0),
+        "The superficial picture is a 2-D array of numbers",
+    ),
+    "a label in three dimensions": (
+        lambda: om.label_measures(np.zeros((8, 8, 2), dtype=bool), 10.0),
+        "A label is a 2-D array of numbers",
+    ),
+    "a label on pixels of no size": (
+        lambda: om.label_measures(np.zeros((8, 8), dtype=bool), 0.0),
+        r"size of a pixel \(um\)",
+    ),
+    "a label under a mask of another shape": (
+        lambda: om.label_measures(np.zeros((8, 8), dtype=bool), 10.0, valid=np.ones((4, 4))),
+        r"mask of a picture \(valid\)",
+    ),
+    "a phantom without a vessel": (
+        lambda: om.parallel_vessels([], 3.0, 10.0),
+        r"lumens of the vessels of a phantom \(lumens_um\) are one length or more.*got \[\]",
+    ),
+    "a lumen below 0": (
+        lambda: om.parallel_vessels([20.0, -5.0], 3.0, 10.0),
+        r"lumens of the vessels of a phantom \(lumens_um\).*got \[20.0, -5.0\]",
+    ),
+    "a lumen of nothing": (
+        lambda: om.parallel_vessels([0.0], 3.0, 10.0),
+        r"lumens of the vessels of a phantom \(lumens_um\)",
+    ),
+    "one lumen where a list is asked": (
+        lambda: om.parallel_vessels(20.0, 3.0, 10.0),
+        r"lumens of the vessels of a phantom \(lumens_um\).*got 20.0",
+    ),
+    "a field without a side": (
+        lambda: om.parallel_vessels([20.0], 0.0, 10.0),
+        r"side of a field \(field_mm\) is a length in mm above 0; got 0.0",
+    ),
+    "a side as text": (
+        lambda: om.empty_field("3"),
+        r"side of a field \(field_mm\).*got '3'",
+    ),
+    "an empty field of a side below 0": (
+        lambda: om.empty_field(-3.0),
+        r"side of a field \(field_mm\).*got -3.0",
+    ),
+    "speeds for another number of vessels": (
+        lambda: om.parallel_vessels([20.0, 30.0], 3.0, 10.0, speeds=[1.0]),
+        r"speeds of the vessels \(speeds\) are as many as the lumens \(2\).*got \[1.0\]",
+    ),
+    "a speed below 0": (
+        lambda: om.parallel_vessels([20.0], 3.0, 10.0, speeds=[-0.1]),
+        r"speeds of the vessels \(speeds\).*got \[-0.1\]",
+    ),
+    "vessels no distance apart": (
+        lambda: om.parallel_vessels([20.0, 30.0], 3.0, 10.0, spacing_um=0.0),
+        r"spacing of the vessels \(spacing_um\) is a length above 0; got 0.0",
+    ),
+    "a reading that is none": (
+        lambda: om.vessel_tables(lambda *given: {}, [6.5], 3.0, readings=("x",)),
+        r"readings of a picture are one or more of \['picture', 'linear', 'enlarged'\]",
+    ),
+    "no reading": (
+        lambda: om.vessel_tables(lambda *given: {}, [6.5], 3.0, readings=()),
+        "readings of a picture are one or more of",
+    ),
+    "tables of no vessel": (
+        lambda: om.vessel_tables(lambda *given: {}, [], 3.0),
+        r"lumens of the vessels of a phantom \(lumens_um\)",
+    ),
+    "channels at no sampling step": (
+        lambda: om.su_channels(lambda *given: {}, steps_um=()),
+        r"one sampling step or more \(steps_um\)",
+    ),
+    "channels of no width": (
+        lambda: om.su_channels(lambda *given: {}, widths_um=[]),
+        r"one width or more \(widths_um\)",
+    ),
+    "a target that is no spread": (
+        lambda: om.near(0.5, {"n": 30, "median": 0.5}),
+        "target of a comparison is the spread of the real pictures of a set",
+    ),
+    "a number for a target": (
+        lambda: om.near(0.5, 0.5),
+        "target of a comparison is the spread",
+    ),
+}
+
+
+@pytest.mark.parametrize("case", list(REFUSED_AT_THE_DOORS))
+def test_what_the_measures_cannot_read_is_refused_by_the_name_of_the_argument(
+    case: str,
+) -> None:
+    """A picture, a scan, a label and a phantom are checked where they come in, and what
+    cannot be read is a ``ValueError`` that says which argument it is: not an error from
+    inside numpy or scipy, and not a number of something that cannot be."""
+    call, said = REFUSED_AT_THE_DOORS[case]
+
+    with pytest.raises(ValueError, match=said):
+        call()
+
+
+def test_what_the_doors_let_in_is_read_as_before() -> None:
+    """The checks change nothing for what can be read: a mask of 0 and 1 is a mask, a
+    picture may be held as a list of rows, and the size of a pixel may be a whole number
+    or a number of numpy."""
+    pictures = reference_scan()
+    valid = om.valid_mask("angiovue_3mm", pictures["superficial"].shape)
+    as_floats = measured_reference_scan()
+
+    with_numbers = om.measure_scan(
+        pictures, np.float64(ANGIOVUE_3MM_UM), valid.astype(np.uint8)
+    )
+    for slab in pictures:
+        assert_same_numbers(with_numbers[slab], as_floats[slab])
+    small = np.add.outer(np.arange(48.0), np.arange(48.0))
+    as_rows = om.measure_picture(small.tolist(), 10, region_only=True)
+    as_array = om.measure_picture(small, 10.0, region_only=True)
+    assert_same_numbers(om.flat(as_rows), om.flat(as_array))
+    # a label and its mask, as lists
+    label = om.label_measures([[0, 1, 0], [0, 1, 0], [0, 1, 0]], 10.0, valid=np.ones((3, 3)))
+    assert label["fraction"] == pytest.approx(1 / 3)
+    # a phantom of one vessel, with its lumen as a number of numpy and its speeds as a tuple
+    nodes, segments, _, places = om.parallel_vessels(
+        (np.float64(20.0),), np.float32(1.0), 10.0, speeds=(0.3,), spacing_um=np.int64(200)
+    )
+    assert len(places) == 1 and set(segments["speed"]) == {0.3}
 
 
 def test_a_picture_gives_the_same_numbers_whatever_kind_of_array_holds_it() -> None:
@@ -1379,9 +1631,27 @@ def test_the_measures_do_not_depend_on_how_numpy_reports_errors() -> None:
 # no picture of a real data set is in the repository
 # ----------------------------------------------------------------------------
 PICTURE_SUFFIXES = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".gif", ".npy", ".npz")
-# Every picture file of the repository, with what it is. A picture file that is not named
-# here fails the test: nobody adds one without saying what it shows and where it is from.
-PICTURES_OF_THE_REPOSITORY = {
+# What a file of the repository may be without being named below: a Python source, or a
+# document that is read as text.
+SOURCES_AND_DOCUMENTS = (".py", ".md", ".rst")
+# Every other file of the repository, with what it holds and where it is from. A file
+# that is not named here fails the test, whatever its kind: a picture, a table, an
+# archive, numbers as text. Nobody adds one without saying what is in it, and numbers
+# of a real picture are not added at all.
+FILES_OF_THE_REPOSITORY = {
+    ".github/CODEOWNERS": "who reviews a change; names of maintainers, no data",
+    ".github/workflows/build.yml": "the workflow that runs lint, tests and a simulation",
+    ".github/workflows/update_readme.yml": "the workflow that renews the Python versions",
+    ".gitignore": "what git leaves out, the archives of restricted data sets among it",
+    ".zenodo.json": "the description of the package for an archive; a form, no data",
+    "CODEOWNERS": "who reviews a change; names of maintainers, no data",
+    "LICENSE": "the licence of the package, as text",
+    "MANIFEST.in": "which files a source distribution takes; patterns, no data",
+    "artifact_requirements.txt": "names of packages for an environment; no data",
+    "docs/vnv/contact_sheet.json": (
+        "what vnv_contact_sheet drew: seeds, frames and the parameters of the observation "
+        "model; written by the package, no measurement of a real picture"
+    ),
     "docs/vnv/contact_sheet.png": (
         "figure of vnv_contact_sheet: four simulated eyes drawn as an expert labels a fundus "
         "photograph, above the expert vessel masks of four photographs of the HRF database "
@@ -1394,15 +1664,39 @@ PICTURES_OF_THE_REPOSITORY = {
     "docs/vnv/growth.gif": (
         "animation of vnv_growth_gif: the development of one simulated eye; no real picture"
     ),
+    "environment.sh": "a script that makes a development environment; no data",
+    "pyproject.toml": "how the package is built and formatted; settings, no data",
+    "python_versions.json": "the three versions of Python that the package supports",
+    "requirements.txt": "one line that installs the package for development; no data",
+    "sim_outputs_to_numpy_array.ipynb": (
+        "a notebook that turns a simulated eye into a voxel array; code and text, saved "
+        "without the output of any cell"
+    ),
+    "src/vivarium_eye_vessels/model_specifications/model_spec.yaml": (
+        "the shipped model: the configuration of a simulation; no data"
+    ),
+    "src/vivarium_eye_vessels/vnv/data/hrf_anatomy_reference.json": (
+        "49 anatomical measurements of each of the 15 healthy eyes of the HRF database "
+        "(Budai et al. 2013; public), made by vnv/anatomy.py on its expert labels; numbers "
+        "of fundus photographs, none of an OCTA picture"
+    ),
+    "src/vivarium_eye_vessels/vnv/data/hrf_frames.json": (
+        "the field of view and the fitted labeller of each HRF photograph (Budai et al. "
+        "2013; public): a few numbers a frame, no pixel of a picture"
+    ),
+    "src/vivarium_eye_vessels/vnv/data/hrf_structure_reference.json": (
+        "31 image statistics of the expert vessel masks of the 15 healthy HRF eyes (Budai "
+        "et al. 2013; public), made by vnv/structure.py; no pixel of a picture"
+    ),
 }
 MOST_NUMBERS_OF_AN_ARRAY = 64
 LONGEST_TEXT_WITHOUT_A_BLANK = 512
 A_NUMBER = r"[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?"
 
 
-def files_of(tree: Path) -> list[Path]:
-    """The files of a checkout: what git tracks or would take up, where git answers for the
-    tree; every file below it but git's own where it does not."""
+def files_by_git(tree: Path) -> list[Path] | None:
+    """What git tracks or would take up below a directory; None where git does not
+    answer for it, as in a tree that was unpacked from an archive."""
     try:
         listed = subprocess.run(
             [
@@ -1420,12 +1714,35 @@ def files_of(tree: Path) -> list[Path]:
             timeout=120,
         ).stdout
     except (OSError, subprocess.SubprocessError):
-        paths = [
-            path for path in tree.rglob("*") if ".git" not in path.relative_to(tree).parts
-        ]
-    else:
-        paths = [tree / name for name in listed.decode().split("\0") if name]
+        return None
+    paths = [tree / name for name in listed.decode().split("\0") if name]
     return sorted(path for path in paths if path.is_file())
+
+
+def files_of(tree: Path) -> list[Path]:
+    """The files of a checkout: what git tracks or would take up, where git answers for the
+    tree; every file below it but git's own where it does not."""
+    by_git = files_by_git(tree)
+    if by_git is not None:
+        return by_git
+    paths = [path for path in tree.rglob("*") if ".git" not in path.relative_to(tree).parts]
+    return sorted(path for path in paths if path.is_file())
+
+
+def unnamed_files(files: Sequence[Path], tree: Path, every_kind: bool) -> list[str]:
+    """The files of a tree that the list of this test does not name and has to: every
+    file that is no Python source and no document (``every_kind``), or the picture files
+    alone, by their suffixes."""
+    found = []
+    for path in files:
+        suffix = path.suffix.lower()
+        asked = (
+            suffix not in SOURCES_AND_DOCUMENTS if every_kind else suffix in PICTURE_SUFFIXES
+        )
+        name = path.relative_to(tree).as_posix()
+        if asked and name not in FILES_OF_THE_REPOSITORY:
+            found.append(name)
+    return sorted(found)
 
 
 def digest(path: Path) -> str:
@@ -1524,19 +1841,6 @@ def large_literals(source: str) -> list[tuple[int, str]]:
     return found
 
 
-def instrument_sources() -> list[Path]:
-    """The Python files of the instrument, of its measures and of their tests."""
-    tests = REPOSITORY / "tests"
-    return sorted(
-        [
-            *(SOURCE / "octa").rglob("*.py"),
-            *(SOURCE / "vnv").glob("octa_*.py"),
-            *tests.glob("test_octa_*.py"),
-            *tests.glob("test_vnv_octa_*.py"),
-        ]
-    )
-
-
 def test_no_file_of_a_cached_data_set_is_in_the_repository() -> None:
     cache = reference_data.get_cache_dir()
     cached = (
@@ -1555,28 +1859,83 @@ def test_no_file_of_a_cached_data_set_is_in_the_repository() -> None:
     )
 
 
-def test_every_picture_file_of_the_repository_is_named_with_what_it_is() -> None:
-    pictures = {
-        path.relative_to(REPOSITORY).as_posix()
-        for path in files_of(REPOSITORY)
-        if path.suffix.lower() in PICTURE_SUFFIXES
-    }
-    unnamed = sorted(pictures - set(PICTURES_OF_THE_REPOSITORY))
+def test_every_file_that_is_no_source_and_no_document_is_named_with_what_it_holds() -> None:
+    """A picture is not the only form in which numbers of a real picture could enter the
+    repository: a histogram as JSON, profiles as a table, a patch as text would do as
+    well, and a JSON file among the reference data would be shipped with the package. So
+    every file that git tracks or would take up is a Python source, a document, or a
+    file of the list, with a line that says what it holds. Where git does not answer for
+    the tree, which is then no checkout, the picture files are asked for alone: what
+    else lies in such a tree is what a build or a run of the tests left there."""
+    by_git = files_by_git(REPOSITORY)
+    files = files_of(REPOSITORY)
+
+    unnamed = unnamed_files(files, REPOSITORY, every_kind=by_git is not None)
+
     assert not unnamed, (
-        f"picture files that the list of this test does not name: {unnamed}. A picture of "
-        "a real data set does not enter the repository; any other is named with what it is."
+        "files of the repository that are no Python source and no document, and that the "
+        f"list of this test does not name: {unnamed}. Numbers of a real picture do not "
+        "enter the repository in any form; any other file is named with what it holds "
+        "and where it is from. What a run has left in the checkout belongs outside it, "
+        "or among what git ignores."
     )
-    assert all(len(line.split()) >= 5 for line in PICTURES_OF_THE_REPOSITORY.values())
+    assert all(len(line.split()) >= 5 for line in FILES_OF_THE_REPOSITORY.values())
+    if by_git is not None:
+        held = {path.relative_to(REPOSITORY).as_posix() for path in files}
+        gone = sorted(set(FILES_OF_THE_REPOSITORY) - held)
+        assert not gone, f"files that the list names and the repository does not hold: {gone}"
+    # the data that the package ships are of the list, each with its source
+    shipped = sorted(
+        path.relative_to(REPOSITORY).as_posix()
+        for path in SOURCE.rglob("*")
+        if path.is_file() and path.suffix in (".json", ".yaml")
+    )
+    assert shipped and set(shipped) <= set(FILES_OF_THE_REPOSITORY)
+    assert all("HRF" in FILES_OF_THE_REPOSITORY[name] for name in shipped if "/data/" in name)
+
+
+def test_the_list_of_files_sees_data_in_any_form(tmp_path: Path) -> None:
+    """What the list asks of a tree, on a tree that the test makes: numbers of a picture
+    as JSON beside the reference data, as a table beside the tests and as text beside
+    the documents are each found, and so are an archive, an array and a picture; a
+    source and a document are not asked for."""
+    tree = tmp_path / "tree"
+    planted = [
+        "src/vivarium_eye_vessels/vnv/data/angiovue_reference.json",
+        "tests/angiovue_profiles.csv",
+        "docs/angiovue_patch.txt",
+        "docs/patches.npz",
+        "docs/vnv/a_scan.png",
+        "data/scans.tar.gz",
+        "notes",
+    ]
+    known = ["python_versions.json", "docs/vnv/growth.gif", "LICENSE"]
+    harmless = ["src/vivarium_eye_vessels/octa/more.py", "docs/model.md", "README.rst"]
+    for name in (*planted, *known, *harmless):
+        (tree / name).parent.mkdir(parents=True, exist_ok=True)
+        (tree / name).write_text("0.1 0.2 0.3\n", encoding="utf-8")
+    files = sorted(path for path in tree.rglob("*") if path.is_file())
+
+    assert unnamed_files(files, tree, every_kind=True) == sorted(planted)
+    # by the suffixes of pictures alone only two of them are seen
+    assert unnamed_files(files, tree, every_kind=False) == [
+        "docs/patches.npz",
+        "docs/vnv/a_scan.png",
+    ]
+    # a tree that is no checkout has no answer from git
+    assert files_by_git(tmp_path / "nowhere") is None
 
 
 def test_no_source_of_the_instrument_holds_a_large_array_of_numbers() -> None:
     sources = instrument_sources()
     assert SOURCE / "vnv" / "octa_measures.py" in sources
     assert Path(__file__).resolve() in sources
-    # the modules of the instrument itself and their tests are among them
+    # the modules of the instrument itself, their tests and what the tests share are
+    # among them
     assert SOURCE / "octa" / "__init__.py" in sources
     assert [path for path in sources if path.parent == SOURCE / "octa"][1:]
     assert [path for path in sources if path.name.startswith("test_octa_")]
+    assert REPOSITORY / "tests" / "octa_helpers.py" in sources
 
     found = {
         path.relative_to(REPOSITORY).as_posix(): large
@@ -1744,6 +2103,19 @@ def test_a_rate_of_events_is_near_within_two_standard_errors_of_the_difference()
         "near": True,
     }
     assert -2.0 < got["distance"] < -1.0
+    # two standard errors are the bound, on either side of the real rate: of 40 pictures,
+    # 37 and 12 events are within them and 42 and 8 are not
+    for events, distance, near in ((37, 1.94, True), (42, 2.49, False), (12, -1.78, True)):
+        counts = [1] * events + [0] * (40 - events) if events <= 40 else [2, 2] + [1] * 38
+        assert sum(counts) == events and len(counts) == 40
+        found = om.rate_near(counts, real)
+        by_hand = (events / 40 - 20 / 36) / np.sqrt(events / 40**2 + np.var(real_counts) / 36)
+        assert (
+            found["distance"] == pytest.approx(by_hand) == pytest.approx(distance, abs=0.01)
+        )
+        assert found["near"] is near, events
+    fewer = om.rate_near([1] * 8 + [0] * 32, real)
+    assert fewer["distance"] == pytest.approx(-2.65, abs=0.01) and fewer["near"] is False
     # five times the real rate is not near; no event in any picture still has an error
     assert not om.rate_near([3] * 40 + [2] * 2, real)["near"]
     none = om.rate_near([0] * 12, real)
@@ -2566,17 +2938,50 @@ def test_the_background_of_an_empty_field_is_read_in_the_pit_and_outside() -> No
     )
 
 
+# The bench a second time: what was published, by condition, and the tolerance of each
+# target. A change of a number of the bench is a change of two places.
+PUBLISHED = {
+    "B1": ({"": 5.7}, 0.8),
+    "B2": ({"": 0.0}, 0.1),
+    "B3": ({"8": 0.768, "12": 0.837, "24": 0.934, "32": 0.945}, 0.05),
+    "B4": ({"17.4": 0.892, "23.0": 0.838}, 0.05),
+    "B5": ({"": 4.7}, 1.0),
+    "B6": ({"767": 0.55, "917": 0.59, "992": 0.80, "1142": 1.20, "1217": 1.41}, 0.05),
+    "B7": ({"917": 0.59, "1067": 0.39, "1217": 0.31}, 0.1),
+    "B8": ({"0": 0.0, "0.1": 0.54, "0.3": 0.90, "1": 1.00}, 0.03),
+}
+PUBLISHED_IN = {
+    "B1": "Mo et al. 2016",
+    "B2": "Mo et al. 2016",
+    "B3": "Su et al. 2016",
+    "B4": "Su et al. 2016",
+    "B5": "Yao et al. 2021",
+    "B6": "Gao et al. 2016",
+    "B7": "Gao et al. 2016",
+}
+
+
 def test_the_bench_holds_the_published_numbers_with_their_tolerances() -> None:
-    assert list(om.BENCH) == ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"]
+    assert (
+        list(om.BENCH) == list(PUBLISHED) == ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"]
+    )
     for name, target in om.BENCH.items():
-        assert (
-            target.quantity and target.published_in and target.unit and target.tolerance > 0
-        )
-        assert all(
-            target.near(value, condition) for condition, value in target.published.items()
-        )
-        outside = next(iter(target.published.items()))
-        assert not target.near(outside[1] + 1.01 * target.tolerance, outside[0]), name
+        published, tolerance = PUBLISHED[name]
+        assert dict(target.published) == published, name
+        assert list(target.published) == list(published), name
+        assert target.tolerance == tolerance, name
+        assert target.quantity and target.unit
+        assert target.published_in == PUBLISHED_IN.get(name, target.published_in), name
+        # a target is met within its tolerance of the published number, on either side,
+        # and not beyond it
+        for condition, value in published.items():
+            for side in (-1.0, 1.0):
+                assert target.near(value + side * 0.99 * tolerance, condition), name
+                assert not target.near(value + side * 1.01 * tolerance, condition), name
+        # a condition that the target does not have is no condition
+        with pytest.raises(ValueError, match="has no number for the condition 'at night'"):
+            target.near(1.0, "at night")
+    assert "1 - exp(-2 per ms x 5 ms x speed / 1.3 mm/s)" in om.BENCH["B8"].published_in
 
     # the channels of the chip: 0.278, 0.303, 0.338 and 0.342 over the 0.362 of the widest
     read_on_the_chip = {"8": 0.278, "12": 0.303, "24": 0.338, "32": 0.342}

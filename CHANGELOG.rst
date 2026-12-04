@@ -30,7 +30,13 @@
      superficial picture and 111 of a deeper slab. No function is
      told what kind of picture it reads, none opens a file, and the
      mask of the icon that an AngioVue stamps into its exports is
-     chosen by whoever calls (``valid_mask``). ``spread``, ``near`` and
+     chosen by whoever calls (``valid_mask``, which takes the name of
+     a preset, refuses a name that it does not know and takes None for
+     a picture of another device). What cannot be read is refused where
+     it comes in, with a ``ValueError`` that names the argument: a
+     picture that is no 2-D array, a size of a pixel that is not above
+     0, a mask of another shape, a scan without its superficial
+     picture, a phantom without a vessel. ``spread``, ``near`` and
      ``rate_near`` are the one rule by which a rendered number is to be
      held against the real pictures of a set. With them: the measures
      of a vessel label, the plateau of wide vessels against their
@@ -48,7 +54,8 @@
      from: published, derived, fitted on real pictures, a start value
      from an experiment, or assumed. **No preset is fitted.**
      ``preset(name, **changes)`` gives a preset with fields replaced
-     and refuses, by the name of the entry, what a preset cannot hold.
+     and refuses, by the name of the entry, what a preset cannot hold,
+     a second name among the changes too.
      ``looks_gain`` and ``plateau_gain`` give the unit V of a picture
      (1.741 for ``angiovue_3mm``, 1.893 for ``angiovue_6mm_hd``, 1.479
      for the other four) and ``overlap_b`` the overlap constant at a
@@ -77,8 +84,13 @@
      of the entry a network that the instrument cannot read, and a
      field that does not lie in its network with a border of 86 to 161
      um raises, where it would have given a picture of nothing without
-     a word. A scene keeps only the pixels on which something lies and
-     what was computed for the widths of two beams. ``legacy_network``
+     a word. A preset that cannot be laid out is refused by the name of
+     the one field that is wrong, and a speed below 0 has no flow
+     weight. A scene keeps a copy of the description of its network
+     that cannot be written to at any depth, so that the record of
+     every shot says of the eye what the network said. A scene keeps
+     only the pixels on which something lies and what was computed for
+     the widths of two beams. ``legacy_network``
      reads test networks of before the exchange format had a version
      and goes when the capillary model writes networks
    - **The settings of a scan** (``octa/randomise.py``).
@@ -106,18 +118,23 @@
      cell, from a generator of that cell; the projection of every
      slab; the mean of two volumes and a smoothing; the flow gain of a
      slab; row offsets, local background, black and white, grey levels,
-     resizing and JPEG. A seed fixes every array, and one slab asked
+     resizing and JPEG. ``acquire`` checks what it is given, and the
+     steps behind it trust their caller. On another export grid the
+     maps before the display and of the noise-free signal are resized
+     as the picture is and cut back to their range, at 0 and at free
+     flow. A seed fixes every array, and one slab asked
      for alone is the slab that it is with the others. With speckle
-     alone the scan of a scene of 94,305 pieces at 3 mm takes 6.5 to
-     12.6 s the first time and 0.4 to 0.9 s after, in 0.4 GB, on four
-     cores that other jobs kept busy
+     alone the scan of a scene of 94,305 pieces at 3 mm takes 4.7 to
+     4.8 s of one processor the first time and 0.3 to 0.4 s after, in
+     0.4 GB
    - **A first check, and a bench.** On a synthetic network of a
      capillary mesh and three wide vessels, as ``angiovue_3mm`` scans
      it, the mean of four seeds has capillary ridges at 0.454 V, a
      beading of 0.168, a grain of wide vessels of 0.113 and widths of
      18.3 and 63.6 um, each inside a window that a test holds; three
-     test networks of capillary designs pass the same check where they
-     are cached. On phantoms the widening of a vessel by the reading
+     test networks of capillary beds that are not part of the package
+     pass the same check where they are cached (``octa_gate/`` in the
+     cache directory). On phantoms the widening of a vessel by the reading
      of Mo et al. 2016 is +6.9 um without speckle and +5.9 um with it
      (published +5.7), the channels of Su et al. 2016 read 0.71, 0.81,
      0.92 and 0.95 of the widest without the smoothing of a preset
@@ -136,9 +153,12 @@
      folder, are marked as start values until they are measured again
      on its training folder. No picture of a real data set is in the
      repository, and three tests are safety nets for that: no file is
-     a copy of a file of the cache directory, every picture file is
-     named in a list with what it shows, and no source of the
-     instrument holds a large array of numbers
+     a copy of a file of the cache directory, every file that is no
+     Python source and no document is named in a list with what it
+     holds, whatever its kind, and no source of the instrument holds a
+     large array of numbers. Until the numbers of ``angiovue_3mm`` are
+     measured again, a method that was trained on its renderings has
+     not left the test folder of ROSE-1 unseen
    - **Documents.** ``docs/model.md``, section 12, describes the
      instrument as far as it is built, what it assumes and what a scan
      costs; ``docs/validation.md``, section 7, the measures, the bench
@@ -149,15 +169,21 @@
      ``tests/test_packaging.py`` now also fails for a file of the
      package that is no Python module and lies outside the data
      directories that it checks
-   - **Tests.** 2162 tests (1269 before), about 30 minutes; 892 of
+   - **Tests.** 2210 tests (1269 before), about 30 minutes; 940 of
      them are of the instrument and its measures and take 5 minutes,
      both on four cores that other jobs kept busy. They run with numpy
      set to raise, as Vivarium sets it for a whole process. Fourteen
      read test networks from the cache directory and are skipped
-     without them. In a run of all tests two tests of the modules for
-     depth and blood fail, which pass alone and were not touched here:
-     with numpy set to raise an ``exp`` underflows in
-     ``retina/hemo.py`` and in a test of ``retina/layers.py``
+     without them. What several test files share is in
+     ``tests/octa_helpers.py``, which is no test file, so that no test
+     file imports another. The numbers of the bench stand a second
+     time in the tests, as those of the presets do, and tests hold the
+     names that each module gives to others, type hints on every
+     function of the instrument, and that no source and no document
+     says how the work was organised. ``hemo.relative_viscosity`` gives
+     its number for a lumen of many millimetres also where numpy is set
+     to raise: an ``exp`` of the law is too small for a number there,
+     which it now takes for 0 as the law does, and no value changes
 
  - A command writes eyes as a dataset for testing image-analysis
    algorithms: ``vessel_dataset``

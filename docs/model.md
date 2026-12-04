@@ -1225,8 +1225,8 @@ the default one.
 
 The validation commands: `vnv_contact_sheet` 42 to 53 s, `vnv_growth_gif` about a minute,
 `vnv_report` with eight seeds a minute and a half and with `--seeds thirty` five and a half
-minutes, the test suite (2162 tests) about 30 minutes at a load of 6 to 8 on those
-four cores, and the 892 tests of the OCTA instrument alone 5 minutes at a load of 4 to
+minutes, the test suite (2210 tests) about 30 minutes at a load of 6 to 8 on those
+four cores, and the 940 tests of the OCTA instrument alone 5 minutes at a load of 4 to
 5. What a scene and a scan of the OCTA instrument cost is in
 [section 12.9](#129-what-a-scene-and-a-scan-cost).
 
@@ -1338,6 +1338,11 @@ beam: 86 um (`triton_3mm`), 90 (`angiovue_3mm`), 91 (`plex_3mm`), 107 (`plex_6mm
 lie in the field and margin of its network with this border, so that a field outside a network
 cannot give a picture of nothing without a word.
 
+A scene keeps a copy of the description of its network (`Scene.meta`), from which the record of
+every shot takes the seed, the landmarks and the traits of the eye. The copy cannot be written
+to at any depth: its dicts and lists refuse a change with `TypeError`, and `copy.deepcopy` of
+it, or of a part of it, gives plain dicts and lists that are the caller's own.
+
 **The surfaces** are an object with `boundary(name, x_mm, y_mm)`, the depth of a surface at
 places in um below the inner limiting membrane of the layer model. `SURFACES` names thirteen:
 
@@ -1406,6 +1411,10 @@ records themselves (`SlabRule` for every slab, `Noise` for two depth zones, `Mot
 | white of the display, V | 1.30 | 1.36 | per picture | per picture | 1.08 | 1.55 |
 | grey levels | 84 | 84 | 256, JPEG 75 | 256, JPEG 75 | 256 | 256 |
 
+`overlap_b` is given to two decimals. The three 6 mm presets hold the value of
+`overlap_b(pitch)` at their pitch, as it is, and that is what a preset has to be given to be one
+of them: 0.4145 (`angiovue_6mm_hd`), 0.51575 (`triton_6mm`) and 0.3335 (`plex_6mm`).
+
 On every preset `scan_duty` is 0.85, `scatter_inset_um` 0, `speckle_depth_um` 0,
 `flow_alpha_per_ms` 2.0, `flow_v_ref` 1.3 mm/s and the gamma of the display 1. The Triton
 presets set their white for every picture: the 99th percentile of the superficial picture is
@@ -1462,10 +1471,12 @@ its training folder ([validation.md](validation.md), section 1).
 `preset(name, **changes)` gives the named preset with fields replaced, and raises `ValueError`
 with a message that names the entry for a name that `PRESETS` does not have, a field that
 `Preset` does not have, a value of another kind than the field holds and a pair of another
-length. A record inside a preset is replaced whole
-(`display=dataclasses.replace(PRESETS[name].display, white=1.2)`). A device on another export
-grid is `preset("plex_3mm", export_pixels=1024)`; a new device is the nearest preset with fields
-replaced, or a new entry of `PRESETS` with its entries in `EVIDENCE`.
+length. A preset that is made this way keeps the name of the one it was made from, by which the
+measures know its device, and a second name among the changes is refused;
+`dataclasses.replace(made, name=...)` gives a preset another name. A record inside a preset is
+replaced whole (`display=dataclasses.replace(PRESETS[name].display, white=1.2)`). A device on
+another export grid is `preset("plex_3mm", export_pixels=1024)`; a new device is the nearest
+preset with fields replaced, or a new entry of `PRESETS` with its entries in `EVIDENCE`.
 
 ### 12.4 The scene (`scene.py`, `raster.py`)
 
@@ -1474,7 +1485,9 @@ vessel in every depth cell, and the flow weight of every piece.
 
 **The grids** (`scene.Grid`). The pattern of a preset is square: `a_scans` A-scans in each of
 as many B-scans over a field of `field_mm`, the pitch p = 1000 `field_mm` / `a_scans` um apart;
-another shape is refused. Column j of a picture has x = cx - field / 2 + (j + 0.5) p and row i
+another shape is refused, and so is a preset that cannot be laid out, by the name of the one
+field that is wrong: `a_scans` below 1, a `field_mm` that is not above 0, a `beam_fwhm_um` or a
+`scatter_inset_um` below 0. Column j of a picture has x = cx - field / 2 + (j + 0.5) p and row i
 has y = cy + field / 2 - (i + 0.5) p, with (cx, cy) the centre of the field. Vessels are drawn
 on a fine grid of four fine pixels to an A-scan in each axis, which reaches eight A-scans beyond
 the field on every side (six for the largest displacement of a B-scan, which no step makes yet,
@@ -1495,7 +1508,18 @@ above the highest point of the inner surface and end 20 um below the deepest poi
 or at the deepest bottom of a slab of the preset, taken at the A-scans of field and margin; and
 they hold every lumen of the field, however high or deep it lies, so no vessel is lost because
 it lies outside a fixed range of depths (`counts["segments_outside_depth_axis"]` is always 0).
-More than 200 cells are refused, as a table that is not in mm would give them. The numbering is
+With the depths z of the two ends of a piece and its radius r in um:
+
+    k_top    = the smaller of floor((least ILM - 10) / 5) and floor((least z - r - 0.000001) / 5)
+    k_bottom = the larger of ceil(max(greatest OPL_ONL + 20, deepest slab bottom) / 5)
+               and floor((greatest z + r + 0.000001) / 5) + 1
+
+The last cell of a lumen is the one in which it ends, floor((z + r) / 5), which the raster
+writes to also where the lumen ends exactly on the border of two cells (with a cover and no
+looks); the millionth of a um gives such a lumen both cells whatever rounding makes of its
+depth. More than 200 cells are refused, as a table that is not in mm would give them or a slab
+rule whose offset is not in um, and the message says what puts each end of the axis where it
+is: a surface, the bottom of a slab by its name, or a lumen. The numbering is
 absolute: cell k is the same slice of depth in every scene, which matters for the speckle
 (12.5). Five um is a constant of the model and not a setting, because the speckle of an
 acquisition is calibrated for cells of this height.
@@ -1574,7 +1598,9 @@ on every side, and faster by the ratio of the two areas (the column is not taken
 than 0.5 um of radius). In a capillary of 6 um with a layer of 0.9 um they are twice as fast as
 the mean. The thickness of the layer is `flow["cell_free_layer_um"]` of the description of the
 network; where it is absent, 0.9 um is taken and a note of the scene says so. A piece without a
-speed (NaN) gives its full signal and is counted; blood at rest (0) gives none.
+speed (NaN) gives its full signal and is counted; blood at rest (0) gives none. A speed below 0
+and a radius that is not above 0 are refused: a speed is an absolute value, and with a negative
+one the share would lie far outside 0 to 1.
 `flow_alpha_per_ms` = 0 switches the response off. A vessel whose red cells move at 0.1 mm/s
 gives 0.54 of its full signal on the AngioVue presets (5 ms between two repeats of a B-scan),
 0.43 on Triton and 0.42 on PLEX Elite; at 0.3 mm/s 0.90, 0.82 and 0.80; at 1 mm/s it is
@@ -1583,7 +1609,9 @@ per ms: Hwang et al. 2023), and the speed at which a capillary is taken to have 
 assumed (12.8).
 
 **Counts and notes.** `scene.counts` holds `segments_in_field` (the pieces that can reach the
-fine grid), `segments_too_thin`, `segments_outside_depth_axis`, `segments_without_speed`,
+fine grid, which lies over the field and eight A-scans beyond it on every side: more than the
+pieces of the field alone, and fewer than those of a network with its margin),
+`segments_too_thin`, `segments_outside_depth_axis`, `segments_without_speed`,
 `segments_with_speed_0` and the `lumen_fraction` of every slab. `scene.notes` is text for
 whoever reads a record: a slab that is nearly empty, a layer without cells that was assumed, a
 network of the kind that `legacy_network` makes.
@@ -1599,7 +1627,13 @@ nothing, for the test of that.
 ### 12.5 The acquisition (`acquire.py`)
 
 `acquire(scene, seed, acquisition, slabs)` takes the cells of a scene through the chain and
-returns a `Shot`. Each step is a public function that another can take the place of.
+returns a `Shot`. Each step is a public function that another can take the place of. `acquire`
+is the door: it checks the scene, the seed, the settings, the slabs and the preset, and the
+steps behind it trust their caller. A step that is called by itself with what `acquire` would
+have refused raises whatever numpy, scipy or Pillow make of it, but for three values that would
+give a wrong array without a word: a beam of a width below 0 (`beam_sigmas_px`), an overlap
+constant below 0 (`cell_under_beam`) and a slab that the preset of the scene does not have
+(`project`), each a `ValueError`.
 
 **The beam and the overlap law** (`beam_um`, `beam_sigmas_px`, `cell_under_beam`). In every
 depth cell that holds lumen a Gaussian beam is laid over the fine grid, with nothing beyond the
@@ -1695,6 +1729,14 @@ composed picture over V, in this order:
     grey = round(255 v), resized to export_pixels (bicubic) where that is not a_scans, and through a JPEG
            file of jpeg_quality and back where the device writes one
 
+Where `export_pixels` is not `a_scans`, `linear` and `clean` of a shot are resized as the
+picture is, so that all three lie on one grid. A bicubic resize overshoots beside every edge:
+the grey levels are cut to 0 and 255 by their type, and the two maps of numbers are cut back to
+the range that they have, `linear` at 0 and `clean` at 0 and 1 (uncut, the maps of a field of 100
+A-scans with two capillary beds, exported at 250 pixels, have a tenth to a third of their
+pixels below 0, by the slab, and 3 % of the noise-free signal above free flow). No preset
+resizes: all six export on the grid of their A-scans.
+
 On a device with a white for every picture the superficial slab is computed for the white also
 where it was not asked for; and while the black of such a display is 0, as it is on the Triton
 presets without a `black_shift`, a display gain changes no picture.
@@ -1708,13 +1750,16 @@ which it differs from the preset of that name, the seed, the settings, the width
 the plateau gain and the white, what the description of the network gives of the eye, and
 counts: the lumen fraction of each slab, the share of the lumen under the beam that lies in none
 of the slabs asked for, and the share of the lumen of each slab that no A-scan sees, because it
-lies under `looks_max` looks of blood. The record also has the entries of the parts that are not
-built (the events, offsets and blinks of each volume, the strips, and maps of reflectance,
-lines, displacement and copies), with what they hold when nothing of the kind happened, so that
-what reads a record can be written against its final form.
+lies under `looks_max` looks of blood (on a device that merges two volumes the mean of the
+shares of the two, which differ: the beam of each is the wider along its own fast axis). The
+record also has the entries of the parts that are not built (the events, offsets and blinks of
+each volume, the strips, and maps of reflectance, lines, displacement and copies), with what
+they hold when nothing of the kind happened, so that what reads a record can be written against
+its final form.
 
 **What a seed fixes.** `acquire` is a function of its arguments: the same call gives the same
-arrays, in the same process and in a fresh one. A seed is a whole number from 0 up, of any size.
+arrays, byte for byte, in the same process and in a fresh one, in one numerical environment
+(12.6 says what holds between processors). A seed is a whole number from 0 up, of any size.
 One slab asked for alone is the slab that it is together with the others.
 
 **What is refused.** `ValueError` for what is no scene, no seed and no acquisition, for a slab
@@ -1815,6 +1860,27 @@ generator of an eye are never read or advanced: a process that has built a scene
 and made a picture has loaded no Vivarium and, of the package of the growth engine, the exchange
 format alone, which a test holds.
 
+**The same arrays, and where.** Within one numerical environment (one machine, one set of
+libraries) the same call gives the same arrays byte for byte, in the process that made them
+before and in a fresh one, and the same settings of a scan; tests hold both by the digests of a
+fresh process. Between processors that is not promised. The random numbers are numpy's and are
+the same everywhere, and the raster computes with sums, products, quotients and square roots,
+which every processor rounds alike; but exponentials, quantiles and the Gaussian filters are
+computed by the numerical library with the instructions that a processor has. On one machine,
+with the sets of instructions of numpy switched (AVX-512, AVX2, neither), every picture (JPEG
+included), every map before the display, every noise-free signal, every cell at the A-scans
+and every random number came out the same to the last bit in two trials, and these differed in
+their last digits: the unit V (`looks_gain`: about two values in three, by up to 2.4e-15 of
+their value), a few flow weights in two thousand (4e-16), in one of the trials the white of a
+Triton shot (2e-16), and one to seven of the more than a hundred measures of a picture (up to
+3.4e-14). The maps of 32-bit numbers were equal only because no such difference crossed a
+rounding, so a digest of a picture that was stored on one machine is not promised on another,
+and a number that is stored is compared with a tolerance: the tests hold
+`THE_SCAN_OF_THE_SEED` to 1e-12 and the reference numbers of the measures to 1e-6. One stored
+digest spans machines, that of the synthetic scan on which the measures are held
+(`REFERENCE_SCAN_SHA256`, [validation.md](validation.md), section 7.2); it held with all three
+sets of instructions.
+
 ### 12.7 What a picture of the core shows
 
 With the scan that has speckle and nothing else, on a phantom of three straight level vessels,
@@ -1898,21 +1964,37 @@ the randomiser draws reaches beyond the fine grid, finds nothing there and reads
 edge of a picture: from a defocus of 44 to 47 um at 3 mm and of 56 to 89 um at 6 mm, where the
 randomiser draws 20 um at most. It is not refused.
 
+**The room beyond the field is counted for the beam of the preset.** Of the eight A-scans that
+the fine grid reaches beyond the field, six are for the largest displacement of a B-scan and
+two for the beam, and the border to which a network has to be complete is counted the same way
+(eight A-scans and three sigmas of the beam of the preset). While no B-scan is displaced that
+is enough for every beam that the randomiser draws, which a test holds. It will not be enough
+for a displaced B-scan of a scan that is out of focus: the filter of the beam ends 1.25 to 1.75
+A-scans from its centre without defocus, 1.5 to 2.5 at a defocus of 10 um and 2.25 to 4 at 20
+um, by the preset, and the randomiser gives a defocus to 2 % of the scans of healthy eyes and
+to 19 to 27 % of those of a clinic. A line that is displaced by the full six A-scans would then
+read beyond the grid, and beyond the network, where everything is 0. The step that displaces
+B-scans has to limit a displacement by the reach of the beam of its scan, or widen the grid and
+the border, or state the loss, and has to test a displaced, defocused line at the edge of a
+field.
+
 ### 12.9 What a scene and a scan cost
 
 Measured with the test that builds a dense network of four capillary beds under two wide
-vessels (`tests/test_octa_acquire.py`): the time by the clock in four runs on a machine with
-four cores that other jobs kept busy, at a load of 4 to 8, so that the lower end of a range is
-the nearer to what one free core gives. The peak is that of the whole process, with the
-measures of one picture.
+vessels (`tests/test_octa_acquire.py`), in four runs on a machine with four cores that other
+jobs kept busy, at a load of 4 to 9. The first time of an entry is the time for which a
+processor worked for the process, which other jobs hardly move and which the test warns by (a
+scene that takes more than 40 s to build, a first scan of more than 10 s); the second is the
+time by the clock in the same runs. The peak is that of the whole process, with the measures of
+one picture, in these runs and four earlier ones.
 
 | | `angiovue_3mm`, 94,305 pieces in the field | `plex_6mm`, 379,877 pieces in the field |
 |---|---|---|
-| `build_scene` | 1.7 to 4.0 s | 4.2 to 8.6 s |
-| the first scan of a scene, all slabs (the beam step, which the scene then keeps) | 6.5 to 12.6 s | 11.1 to 20.5 s |
-| every further scan with the same beam | 0.4 to 0.9 s | 0.7 to 1.6 s |
-| the measures of one picture (`octa_measures.measure_scan`) | 1.2 to 2.6 s | 2.8 to 6.4 s |
-| peak of the process | 391 to 393 MB | 680 to 703 MB |
+| `build_scene` | 1.1 to 1.4 s (1.2 to 2.5 s by the clock) | 3.1 to 3.4 s (3.1 to 8.0 s) |
+| the first scan of a scene, all slabs (the beam step, which the scene then keeps) | 4.7 to 4.8 s (4.9 to 11.0 s) | 7.9 to 8.7 s (8.3 to 20.6 s) |
+| every further scan with the same beam | 0.3 to 0.4 s (0.3 to 0.7 s) | 0.5 to 0.7 s (0.5 to 1.5 s) |
+| the measures of one picture (`octa_measures.measure_scan`) | 0.9 to 1.0 s (1.0 to 2.1 s) | 2.5 to 2.7 s (2.5 to 7.0 s) |
+| peak of the process | 391 to 393 MB | 679 to 703 MB |
 
 The tests hold the two processes under 0.9 and 2 GB. Labels, static noise, tails and motion are
 not in these numbers, because they are not built.

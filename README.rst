@@ -337,7 +337,9 @@ Real data from several sources are used with this package, and their terms diffe
   numbers of them and no picture, cites each where its number stands
   (``octa.presets.EVIDENCE``, ``octa.randomise.EVIDENCE``) and downloads none of them. The
   numbers that were measured on all 39 scans of ROSE-1, nine of which are its test folder, are
-  marked as start values that are to be measured again on its training folder.
+  marked as start values that are to be measured again on its training folder. Until they are,
+  a method that was trained on renderings of ``angiovue_3mm`` has not left that test folder
+  unseen, and a result on it is not to be reported as if it had.
   `docs/validation.md <docs/validation.md>`__, section 1, has the records and their terms.
 
 Documentation

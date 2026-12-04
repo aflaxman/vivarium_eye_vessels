@@ -9,9 +9,16 @@ desktop the viewers would open windows, where a test can only fail or wait.
 
 The session also has one eye of the default model, which takes several seconds to grow,
 for the tests that look at an eye at its full resolution.
+
+What several test files share lies beside them in a module that is no test file
+(``octa_helpers``) and is imported by its name. The directory of the tests is put on
+the path here for that, so that the import does not depend on the import mode of pytest:
+in the mode "importlib" pytest leaves the path as it is.
 """
 
 import os
+import sys
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -20,8 +27,13 @@ from vivarium_eye_vessels.retina import network
 
 DRAW_TO_MEMORY = {"SDL_VIDEODRIVER": "dummy", "MPLBACKEND": "Agg"}
 DEFAULT_EYE_SEED = 11
+TESTS = str(Path(__file__).resolve().parent)
 
 os.environ.update(DRAW_TO_MEMORY)
+if TESTS not in sys.path:
+    sys.path.insert(0, TESTS)
+# an assertion that fails in a helper is explained as one of a test file is
+pytest.register_assert_rewrite("octa_helpers")
 
 
 @pytest.fixture(scope="session")

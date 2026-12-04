@@ -70,11 +70,29 @@ for a setting that asks for one of them, and names it: a scan that it takes has
 static noise is black where no vessel is seen. The record of a shot has the entries of
 those parts all the same, with what they hold when nothing of the kind happened.
 
+**What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
+and no acquisition, a slab that the preset does not have, and a preset with a number
+that the chain cannot compute with, each with a sentence that names it. The steps
+behind it trust their caller, who gives them what ``acquire`` would: a step that is
+called by itself with a preset, a picture or a number that ``acquire`` would have
+refused raises whatever numpy, scipy or Pillow make of it. Three things a step refuses
+by itself, because the wrong value would give a wrong array without a word: a beam of a
+width below 0 (:func:`beam_sigmas_px`), an overlap constant below 0
+(:func:`cell_under_beam`), and a slab that the preset of the scene does not have
+(:func:`project`).
+
 **What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives
 the same arrays. A seed is a whole number from 0 up, of any size
 (:func:`~vivarium_eye_vessels.octa.randomise.checked_seed`). One slab asked for alone is
 the slab that it is together with the others. On a device with a white for every
 picture the superficial slab is then computed for the white and not returned.
+
+**Another grid for the export.** Where ``export_pixels`` of a preset is not the number
+of its A-scans, the picture of grey levels is resized to it (bicubic), and so are
+``linear`` and ``clean``, so that all three lie on one grid. A bicubic resize overshoots
+beside an edge. The grey levels are cut to 0 and 255 by their type; ``linear`` is cut at
+0, below which no picture has a value, and ``clean`` at 0 and 1, the signal of free
+flow.
 
 ``Acquisition`` and ``QUIET`` are those of
 :mod:`~vivarium_eye_vessels.octa.randomise`. Lengths are um unless a name ends in
@@ -182,8 +200,11 @@ class Shot:
     scan. ``clean`` is the noise-free signal of the slab, 1 for free flow: the largest
     signal over the cells of the slab that an A-scan sees, in the geometry that was
     acquired, merged and smoothed as the picture is. Both are 32-bit numbers on the
-    grid of the exported picture. ``raw`` holds, for every slab from which the device
-    removes projections, the picture of that slab before the removal.
+    grid of the exported picture; where that is not the grid of the A-scans they are
+    resized as the picture is, and what the resize makes beyond their range is cut off:
+    ``linear`` is nowhere below 0 and ``clean`` lies between 0 and 1. ``raw`` holds, for
+    every slab from which the device removes projections, the picture of that slab
+    before the removal.
 
     ``record`` says what acted where: the name of the ``preset`` and the fields in
     which it differs from the preset of that name (``preset_changes``); the ``seed``;
@@ -262,8 +283,13 @@ def beam_sigmas_px(preset: Preset, beam_fwhm_um: float) -> tuple[float, float]:
     in fine pixels: across the fast axis of a volume, and along it.
 
     Along the fast axis the beam travels ``scan_duty`` pitches during an A-scan: a box
-    of that length, in whose place a Gaussian of the same variance is taken.
+    of that length, in whose place a Gaussian of the same variance is taken. A width
+    below 0 raises ``ValueError``.
     """
+    if not beam_fwhm_um >= 0:
+        raise ValueError(
+            f"The width of a beam is a number of um, 0 or more; got {beam_fwhm_um!r}."
+        )
     fine_um = 1000.0 * preset.field_mm / preset.a_scans / FINE_PER_A_SCAN
     across = float(beam_fwhm_um) / _FWHM_PER_SIGMA / fine_um
     travel = preset.scan_duty * FINE_PER_A_SCAN / _BOX_TO_SIGMA
@@ -297,8 +323,15 @@ def cell_under_beam(
     flow, the signal is m / (B (1 - o) + o), B the overlap constant ``overlap_b``: the
     law of Su 2016 where every vessel has its full flow. The third map over the second
     is the mean number of looks of the lumen that the beam covers. The maps are 32-bit
-    numbers, and 0 wherever the beam reaches no lumen of the cell.
+    numbers, and 0 wherever the beam reaches no lumen of the cell. An overlap constant
+    below 0 raises ``ValueError``: with it the signal of a cell would not be a share of
+    free flow.
     """
+    if not overlap_b >= 0:
+        raise ValueError(
+            "The overlap constant is the light that static tissue scatters, relative to "
+            f"blood: 0 or more; got {overlap_b!r}."
+        )
     shape = cell.cover.shape
     signal, lumen, looks = (np.zeros(shape, dtype=np.float32) for _ in range(3))
     rows, columns = (np.flatnonzero(cell.cover.any(axis=axis)) for axis in (1, 0))
@@ -539,10 +572,14 @@ def project(
     the ``stream``), and each slab keeps the largest value over its cells that are
     seen. A cell belongs to a slab at an A-scan as the scene says (``Slab.holds``).
     Where a slab has no cell that is seen, everything is 0. A slab that is named twice
-    is one slab.
+    is one slab, and one that the preset of the scene does not have raises
+    ``ValueError``.
     """
     grid, preset = scene.grid, scene.preset
     shape = (grid.a_scans, grid.a_scans)
+    for name in slabs:
+        if not isinstance(name, str) or name not in scene.slabs:
+            raise ValueError(_no_such_slab(preset, name))
     if looks_max is None:
         looks_max = preset.looks_max
     normals = None
@@ -666,13 +703,24 @@ def grey_levels(
     return np.round(255.0 * shown).astype(np.uint8)
 
 
-def _on_export_grid(a_scan_map: np.ndarray, export_pixels: int) -> np.ndarray:
+def _on_export_grid(
+    a_scan_map: np.ndarray,
+    export_pixels: int,
+    least: float | None = None,
+    most: float | None = None,
+) -> np.ndarray:
     """A map of the A-scans on the grid of the exported picture: itself, or resized
-    (bicubic) where the picture has another number of pixels."""
+    (bicubic) where the picture has another number of pixels.
+
+    A bicubic resize overshoots beside an edge. With ``least`` or ``most``, what the
+    resize makes is cut back to the range that the map can have."""
     if a_scan_map.shape == (export_pixels, export_pixels):
         return a_scan_map
     size = (export_pixels, export_pixels)
-    return np.array(Image.fromarray(a_scan_map).resize(size, Image.Resampling.BICUBIC))
+    resized = np.array(Image.fromarray(a_scan_map).resize(size, Image.Resampling.BICUBIC))
+    if least is not None or most is not None:
+        np.clip(resized, least, most, out=resized)
+    return resized
 
 
 def exported(grey: np.ndarray, export_pixels: int, jpeg_quality: int | None) -> np.ndarray:
@@ -793,11 +841,15 @@ def _asked(preset: Preset, slabs: Sequence[str] | None) -> list[str]:
         )
     for name in slabs:
         if not isinstance(name, str) or name not in preset.slabs:
-            raise ValueError(
-                f"The preset {preset.name!r} has no slab {name!r}. Its slabs: "
-                f"{list(preset.slabs)}."
-            )
+            raise ValueError(_no_such_slab(preset, name))
     return list(dict.fromkeys(slabs))
+
+
+def _no_such_slab(preset: Preset, name: Any) -> str:
+    """What is said of a slab that a preset does not have."""
+    return (
+        f"The preset {preset.name!r} has no slab {name!r}. Its slabs: {list(preset.slabs)}."
+    )
 
 
 # ----------------------------------------------------------------------------
@@ -951,8 +1003,12 @@ def acquire(
     for name in names:
         grey = grey_levels(ready[name], black, white, display.gamma, display.levels)
         images[name] = exported(grey, pixels, display.jpeg_quality)
-        linear[name] = _on_export_grid(before_display[name].astype(np.float32), pixels)
-        clean[name] = _on_export_grid(noise_free[name].astype(np.float32), pixels)
+        linear[name] = _on_export_grid(
+            before_display[name].astype(np.float32), pixels, least=0.0
+        )
+        clean[name] = _on_export_grid(
+            noise_free[name].astype(np.float32), pixels, least=0.0, most=1.0
+        )
         if preset.slabs[name].removal:
             # No vessel left a copy: before the removal the slab is the same picture.
             raw[name] = images[name].copy()

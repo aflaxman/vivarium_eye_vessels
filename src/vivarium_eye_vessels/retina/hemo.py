@@ -62,10 +62,14 @@ def relative_viscosity(
     # The terms of the law: the viscosity at a haematocrit of 0.45, the exponent by which
     # it follows the haematocrit (1 in narrow vessels; it changes sign at 8 um and settles
     # at -0.8 in wide ones) and the layer on the wall, which acts as a lumen 1.1 um
-    # narrower.
-    at_045 = 6.0 * np.exp(-0.085 * diameter) + 3.2 - 2.44 * np.exp(-0.06 * diameter**0.645)
-    narrow = 1.0 / (1.0 + 1e-11 * diameter**12)
-    exponent = (0.8 + np.exp(-0.075 * diameter)) * (-1.0 + narrow) + narrow
+    # narrower. In a lumen of many millimetres an exponential is too small for a number
+    # and means zero, also where numpy has been told to raise, as Vivarium tells it.
+    with np.errstate(under="ignore"):
+        at_045 = (
+            6.0 * np.exp(-0.085 * diameter) + 3.2 - 2.44 * np.exp(-0.06 * diameter**0.645)
+        )
+        narrow = 1.0 / (1.0 + 1e-11 * diameter**12)
+        exponent = (0.8 + np.exp(-0.075 * diameter)) * (-1.0 + narrow) + narrow
     wall_layer = (diameter / (diameter - 1.1)) ** 2
     by_haematocrit = _haematocrit_term(exponent, haematocrit)
     return (1.0 + (at_045 - 1.0) * by_haematocrit * wall_layer) * wall_layer

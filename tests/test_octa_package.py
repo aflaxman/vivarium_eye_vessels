@@ -29,6 +29,7 @@ reads it, and the measures take the pictures of a shot as they are. None of this
 Vivarium or the growth engine.
 """
 
+import ast
 import dataclasses
 import math
 import os
@@ -42,10 +43,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import pytest
+from octa_helpers import REPOSITORY, instrument_sources
 from scipy import ndimage
 from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
+from vivarium_eye_vessels.octa import acquire as chain
 from vivarium_eye_vessels.octa import raster, scene
 from vivarium_eye_vessels.octa.acquire import (
     CELL_KEY,
@@ -111,6 +114,91 @@ LABEL_UM = 10.0
 LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
 # The modules that make a picture of a network.
 OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "acquire")
+# What each of them gives to others: the names that it defines without an underscore
+# before them, in the order in which it defines them. A name more or a name less is a
+# decision about what labels, data sets and reports may build on, and is made here too.
+PUBLIC = {
+    "presets": (
+        "SlabRule",
+        "Noise",
+        "Motion",
+        "Display",
+        "Preset",
+        "overlap_b",
+        "looks_gain",
+        "plateau_gain",
+        "preset",
+        "PRESETS",
+        "EVIDENCE",
+    ),
+    "surfaces": ("SURFACES", "Surfaces", "from_layer_grid", "flat", "slab_bounds"),
+    "raster": (
+        "DZ_UM",
+        "COVER_FULL",
+        "LOOKS_ONE",
+        "THINNEST_UM",
+        "LINE_STEP_PX",
+        "Occupancy",
+        "occupancy",
+        "coverage",
+        "lines",
+        "strokes",
+        "values_of",
+    ),
+    "scene": (
+        "FINE_PER_A_SCAN",
+        "A_SCANS_BEYOND",
+        "MOST_CELLS",
+        "CELL_FREE_LAYER_UM",
+        "LEAST_LUMEN_FRACTION",
+        "BEAMS_KEPT",
+        "FLAT_DEPTHS_UM",
+        "Grid",
+        "border_um",
+        "flow_weight",
+        "Pieces",
+        "Slab",
+        "Zone",
+        "Cell",
+        "Scene",
+        "check_network",
+        "legacy_network",
+        "build_scene",
+    ),
+    "randomise": (
+        "STREAMS",
+        "checked_seed",
+        "generator",
+        "Acquisition",
+        "QUIET",
+        "POPULATIONS",
+        "PARAMS",
+        "EVIDENCE",
+        "parameters",
+        "draw",
+    ),
+    "acquire": (
+        "CELL_KEY",
+        "FAST_AXES",
+        "Shot",
+        "Sampled",
+        "Projection",
+        "beam_um",
+        "beam_sigmas_px",
+        "cell_under_beam",
+        "cells_at_a_scans",
+        "looks_seen",
+        "speckle_normals",
+        "largest_look",
+        "project",
+        "merged",
+        "processed",
+        "white_of_shot",
+        "grey_levels",
+        "exported",
+        "acquire",
+    ),
+}
 
 
 @pytest.fixture(autouse=True)
@@ -203,11 +291,140 @@ def test_the_package_says_what_each_of_its_modules_holds() -> None:
         assert f":mod:`~vivarium_eye_vessels.vnv.{module}`" in (vnv.__doc__ or ""), module
 
 
+def defined_without_an_underscore(source: Path) -> list[str]:
+    """The names that a module defines at its top and does not mark as its own: its
+    functions, classes and constants, without what it imports."""
+    names = []
+    for node in ast.parse(source.read_text(encoding="utf-8")).body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.append(node.name)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            names.append(node.target.id)
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                parts = target.elts if isinstance(target, ast.Tuple) else [target]
+                names += [part.id for part in parts if isinstance(part, ast.Name)]
+    return [name for name in names if not name.startswith("_")]
+
+
+def test_the_names_that_a_module_gives_to_others_are_those_of_a_list() -> None:
+    """Whatever a module defines without an underscore, another module, a test or a user
+    may build on. The list says which names those are: the records and functions of the
+    interface, the steps of the chain, each of which another can take the place of,
+    and the constants that are definitions. Where a name stands is part of it: the
+    settings of a scan, the streams of random numbers and the check of a seed are the
+    randomiser's, which must not load the scene, and the acquisition takes them from
+    there."""
+    directory = Path(octa.__file__).parent
+    assert sorted(PUBLIC) == sorted(OF_A_PICTURE)
+    for module in OF_A_PICTURE:
+        found = defined_without_an_underscore(directory / f"{module}.py")
+        assert found == list(PUBLIC[module]), (
+            f"octa/{module}.py defines {sorted(set(found) - set(PUBLIC[module]))} more "
+            f"and {sorted(set(PUBLIC[module]) - set(found))} fewer public names than "
+            "the list of this test (or in another order). A name that is the module's "
+            "own begins with an underscore; a name for others is added to the list."
+        )
+    # the acquisition hands on the settings of a scan, and nothing else of the randomiser
+    assert chain.Acquisition is Acquisition and chain.QUIET is QUIET
+    assert not hasattr(chain, "STREAMS") and "draw" not in vars(chain)
+    assert "Acquisition" not in PUBLIC["acquire"] and "STREAMS" in PUBLIC["randomise"]
+
+
+def test_every_function_of_the_instrument_says_what_it_takes_and_what_it_gives() -> None:
+    """Type hints on every function and method of the instrument, of its measures, of
+    their tests and of what the tests share: one for every argument but ``self`` and
+    ``cls``, and one for what comes back. The formatters do not look at hints, so
+    without this a function without them would pass every check."""
+    sources = instrument_sources()
+    assert len(sources) >= 17 and Path(__file__).resolve() in sources
+    functions, without = 0, []
+    for source in sources:
+        for node in ast.walk(ast.parse(source.read_text(encoding="utf-8"))):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            functions += 1
+            taken = node.args
+            named = [*taken.posonlyargs, *taken.args, *taken.kwonlyargs]
+            named += [more for more in (taken.vararg, taken.kwarg) if more is not None]
+            bare = [
+                argument.arg
+                for argument in named
+                if argument.annotation is None and argument.arg not in ("self", "cls")
+            ]
+            if bare or node.returns is None:
+                gives = "" if node.returns is not None else ", and what it gives"
+                without.append(
+                    f"{source.name}:{node.lineno} {node.name}: no hint for {bare}{gives}"
+                )
+    assert functions > 700
+    assert not without, "\n".join(without)
+
+
+# What no source of the instrument and no document of the package says: how the work on
+# them was organised, and with what tools. Patterns, read without regard to upper and
+# lower case; each has a letter in brackets so that this list does not hold what it
+# looks for.
+NOT_SAID = (
+    r"w[o]rk[ -]packages?",
+    r"sub-?[a]gents?",
+    r"\bL[L]Ms?\b",
+    r"\bcl[a]ude\b(?!\.md)",
+    r"[a]nthropic",
+    r"chat[g]pt",
+    r"\b[g]pt\b",
+    r"open[a]i\b",
+    r"cop[i]lot",
+    r"capillary d[e]signs?",
+    r"d[e]signs? of the capillary",
+    r"th[i]n volume",
+    r"exp[o]rt prototype",
+    r"m[e]asuring judge",
+    r"eng[i]neering judge",
+)
+# And what a source does not say besides. A document may: the judges of the blind panels
+# of the fundus model were such models, and the documents say so.
+NOT_SAID_IN_A_SOURCE = (r"(?-i:\bA[I]\b)", r"l[a]nguage models?", r"v[i]sion models?")
+# The documents of the package. CLAUDE.md is not among them: it is addressed to a tool
+# and names it.
+DOCUMENTS = ("README.rst", "CHANGELOG.rst", "docs/model.md", "docs/validation.md")
+
+
+def said(patterns: tuple[str, ...], text: str) -> list[str]:
+    """What a text says of the things that the patterns look for, each with its line."""
+    found = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        for pattern in patterns:
+            for match in re.finditer(pattern, line, flags=re.IGNORECASE):
+                found.append(f"line {number}: {match.group(0)!r}")
+    return found
+
+
+def test_no_source_and_no_document_says_how_the_work_was_organised() -> None:
+    """Code and documents describe the model and the instrument. They do not say in
+    what steps the work was done, by whom or with what tools: a reader cannot act on
+    that, and it is not true of the code for long."""
+    for source in instrument_sources():
+        found = said((*NOT_SAID, *NOT_SAID_IN_A_SOURCE), source.read_text(encoding="utf-8"))
+        assert not found, f"{source.relative_to(REPOSITORY)}: {found}"
+    for document in DOCUMENTS:
+        found = said(NOT_SAID, (REPOSITORY / document).read_text(encoding="utf-8"))
+        assert not found, f"{document}: {found}"
+    # the patterns find what they look for, and leave the name of a file alone
+    organised = "Written by an A" + "I in work " + "package 1, after the thin " + "volume."
+    assert len(said((*NOT_SAID, *NOT_SAID_IN_A_SOURCE), organised)) == 3
+    assert said(NOT_SAID, "as CLAU" + "DE.md says") == []
+    assert len(said(NOT_SAID, "asked Cl" + "aude. Then three capillary des" + "igns")) == 2
+
+
 # ----------------------------------------------------------------------------
 # the names by which the measures know a device and a slab
 # ----------------------------------------------------------------------------
 def test_the_measures_know_a_device_by_the_name_of_its_preset() -> None:
+    # every preset is a name that the measures know, with an icon or without one
     assert set(om.SLAB_ICONS) < set(PRESETS)
+    assert not set(om.SLAB_ICONS) & set(om.WITHOUT_ICON)
+    assert [*om.SLAB_ICONS, *om.WITHOUT_ICON] == list(PRESETS)
     for name, (side, (top, bottom), (left, right)) in om.SLAB_ICONS.items():
         device = PRESETS[name]
         # the icon of the slab is that of the exports of an AngioVue, on their own grid
@@ -221,14 +438,26 @@ def test_the_measures_know_a_device_by_the_name_of_its_preset() -> None:
         with pytest.raises(ValueError, match="name of a preset as text.*the type Preset"):
             om.valid_mask(device, shape)
     for name, device in PRESETS.items():
+        shape = (device.export_pixels, device.export_pixels)
         if name not in om.SLAB_ICONS:
-            assert om.valid_mask(name, (device.export_pixels, device.export_pixels)).all()
+            assert om.valid_mask(name, shape).all()
         # the device of a preset is not its name: two scan patterns share it, whose icons
-        # lie at two places, so no icon is known under it
+        # lie at two places, so no icon is known under it. Given in place of the name it
+        # is refused, where it would have passed for a device without an icon and left
+        # the icon in what is measured; and so is a name that is misspelt
         assert device.device != name and device.device not in om.SLAB_ICONS
+        for no_name in (device.device, name.upper(), name.replace("_", "-"), f" {name}"):
+            with pytest.raises(ValueError, match="valid_mask does not know a preset"):
+                om.valid_mask(no_name, shape)
     # a preset with fields replaced keeps its name; on another grid there is no icon
     larger = preset("angiovue_3mm", export_pixels=608)
     assert larger.name == "angiovue_3mm" and om.valid_mask(larger.name, (608, 608)).all()
+    # a preset that is given a name of its own is a device that the measures do not
+    # know: whoever measures its pictures says so, with None, and takes them whole
+    mine = dataclasses.replace(larger, name="my_device")
+    with pytest.raises(ValueError, match="does not know a preset 'my_device'.*give None"):
+        om.valid_mask(mine.name, (608, 608))
+    assert om.valid_mask(None, (304, 304)).all()
 
 
 def test_every_preset_has_the_slab_whose_plateau_the_measures_take_for_all() -> None:
@@ -248,7 +477,7 @@ def test_every_preset_has_the_slab_whose_plateau_the_measures_take_for_all() -> 
     assert list(scan) == list(plex.slabs) == ["superficial", "deep", "all", "retina"]
     assert {scan[slab]["V"] for slab in scan} == {scan[om.SUPERFICIAL]["V"]}
     assert [scan[slab]["grey_p01"] for slab in scan] == [40.0, 41.0, 42.0, 43.0]
-    with pytest.raises(KeyError, match=om.SUPERFICIAL):
+    with pytest.raises(ValueError, match=r"with the slab 'superficial'.*got \['deep'\]"):
         om.measure_scan({"deep": picture}, um)
 
 
@@ -294,6 +523,35 @@ def test_the_flow_response_of_the_bench_is_that_of_the_angiovue_preset() -> None
     # in a capillary of an eye the same mean speed moves the red cells faster
     in_an_eye = scene.flow_weight(0.1, 0.003, angiovue)
     assert float(in_an_eye) > float(scene.flow_weight(0.1, 0.003, angiovue, 0.0)) + 0.2
+
+
+def test_the_sigma_of_a_beam_is_one_number_in_the_scene_and_in_the_acquisition() -> None:
+    """The border of a scene is eight A-scans and three sigmas of the beam of its preset,
+    and the acquisition lays a beam of that sigma over the fine grid. Each of the two
+    modules holds the width of a Gaussian at half maximum over its sigma, 2.3548, and
+    the two are one number: a beam whose sigma the scene took for another would reach
+    further into the network, or less far, than the border says."""
+    for device in PRESETS.values():
+        fine_um = pitch_um(device) / FINE_PER_A_SCAN
+        of_scene = (scene.border_um(device) - A_SCANS_BEYOND * pitch_um(device)) / 3.0
+        across, along = beam_sigmas_px(device, device.beam_fwhm_um)
+        assert across * fine_um == pytest.approx(of_scene, rel=1e-12)
+        assert of_scene == pytest.approx(device.beam_fwhm_um / FWHM_PER_SIGMA, rel=1e-12)
+        assert along > across
+    # and so is the sigma of a speckle that is correlated in depth, by its reach in
+    # cells: four sigmas of 18 um at half maximum are six cells of 5 um
+    seed, shape = 3, (2, 3)
+    correlated = speckle_normals(seed, "speckle", 0, 40, shape, 0.0, 18.0)
+    sigma_cells = 18.0 / FWHM_PER_SIGMA / raster.DZ_UM
+    away = np.arange(-6, 7)
+    weights = np.exp(-0.5 * (away / sigma_cells) ** 2)
+    weights /= math.sqrt(float((weights**2).sum()))
+    by_hand = sum(
+        weight * speckle_normals(seed, "speckle", 0, 40 + int(k), shape, 0.0)
+        for k, weight in zip(away, weights)
+    )
+    assert int(4.0 * sigma_cells + 0.5) == 6
+    assert correlated == pytest.approx(by_hand, rel=1e-12, abs=1e-14)
 
 
 def test_the_overlap_constant_at_the_sampling_steps_of_the_bench() -> None:
@@ -810,6 +1068,22 @@ def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:
                 assert first[stream, volume, int(k)] == tuple(by_hand.random(3))
     # every cell of every volume has numbers of its own in each stream
     assert len(set(first.values())) == len(first) == 2 * 2 * len(with_lumen)
+    # and those are the numbers that the chain takes for the speckle of the cell: of a
+    # cell above the membrane too, whose numbers are not those of the cell as far below
+    for stream in ("speckle", "tail"):
+        for volume in range(device.volumes):
+            for k in with_lumen:
+                of_the_chain = speckle_normals(seed, stream, volume, int(k), (3, 4), 0.0)
+                by_hand = np.random.default_rng(
+                    np.random.SeedSequence([seed, STREAMS[stream], volume, 1000 + int(k)])
+                ).standard_normal((3, 4))
+                assert np.array_equal(of_the_chain, by_hand), (stream, volume, k)
+    assert {-2, -1, 1, 2} <= set(with_lumen.tolist())
+    for k in (1, 2, 11):
+        above, below = (
+            speckle_normals(seed, "speckle", 0, cell, (3, 4), 0.0) for cell in (-k, k)
+        )
+        assert not np.array_equal(above, below), k
     # the number of a cell is also taken as a slab gives its first cell, and it is no
     # key without the 1000
     of_slab = made.slabs["deep"].first[0, 0]
@@ -945,7 +1219,9 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     line that the bench reads along, to a two-hundredth of a pixel, and is about as wide
     as its lumen. (Read one fine pixel off the centre, a picture lies an eighth of a
     pixel beside its labels; mirrored or turned, a vessel that is tilted against the
-    grid is smeared over the line.)"""
+    grid is smeared over the line.) The bench puts its vessels in the order of their
+    list from the side of the smallest x, and column 0 of a picture has the smallest x:
+    the first vessel is the left one, with the place that the bench gives for it."""
     device = PRESETS[name]
     lumens = [6.5, 45.0]
     nodes, segments, meta, places = om.parallel_vessels(lumens, device.field_mm, 10.0)
@@ -956,6 +1232,12 @@ def test_the_picture_of_a_bench_network_lies_where_the_bench_reads_it(name: str)
     um = pitch_um(device)
     picture = shot.clean[om.SUPERFICIAL]
     assert picture.shape == shot.images[om.SUPERFICIAL].shape == (device.export_pixels,) * 2
+    # the capillary, the first of the list, is in the left half of the picture and the
+    # wide vessel in the right half, where their places say they are
+    left, right = np.hsplit(picture, 2)
+    assert places[0][0][0] < 0.0 < places[1][0][0]
+    assert 0.0 < left.sum() < 0.3 * right.sum()
+    assert left.max() < 0.9 * right.max()
     for place, lumen in zip(places, lumens, strict=True):
         profiles, across, spacing = om.profiles_across(
             picture, device.field_mm, *place, 0.5 * lumen + 70.0, 0.5 * device.field_mm

@@ -74,8 +74,10 @@ inside a layer without cells, whose thickness the description of the network giv
 its full signal, one whose blood is at rest (0) gives none.
 
 **Counts and notes.** ``scene.counts`` holds ``segments_in_field`` (the pieces of the
-scene), ``segments_too_thin`` (those that are not drawn because the radius that is drawn
-is 0.2 um or less), ``segments_outside_depth_axis`` (always 0), ``segments_without_speed``,
+scene: those that can reach its fine grid, which lies over the field and eight A-scans
+beyond it on every side, so the count is of more than the field alone),
+``segments_too_thin`` (those that are not drawn because the radius that is drawn is 0.2
+um or less), ``segments_outside_depth_axis`` (always 0), ``segments_without_speed``,
 ``segments_with_speed_0`` and, by slab, the ``lumen_fraction``: the share of the field
 that lies over lumen in the slab. ``scene.notes`` is text for whoever reads a record: a
 slab that holds less than ``LEAST_LUMEN_FRACTION`` = 0.02 of lumen is nearly empty, the
@@ -98,7 +100,14 @@ is missing, a place that is not finite, a radius or a depth that cannot be in mm
 speed below 0, a kind, bed or role that it does not know. Columns and keys that it does
 not read are ignored. :func:`build_scene` checks the network first, and raises for a
 field that does not lie in the network with its border (:func:`border_um`), so that a
-field outside the network cannot give a picture of noise without a word.
+field outside the network cannot give a picture of noise without a word. It refuses a
+preset whose pattern cannot be laid out by the name of the field that is wrong.
+
+**The description of the network** (``Scene.meta``). A scene keeps a copy of the
+description that it was built with, and the copy cannot be written to at any depth: its
+dicts and lists refuse a change with ``TypeError``. ``copy.deepcopy`` of it, or of a
+part of it, gives plain dicts and lists that are the caller's own, which is how the
+record of a shot takes what it holds of the eye.
 
 :func:`legacy_network` makes a network of the form that test networks had before the
 exchange format had a version into one that is accepted, with flat surfaces or with the
@@ -214,6 +223,61 @@ _OUTER_SEGMENTS_UM = (80.0, 9.0)
 _HUMP_WIDTH_MM = 0.5
 
 _Made = TypeVar("_Made")
+
+
+# ----------------------------------------------------------------------------
+# a description that cannot be written to
+# ----------------------------------------------------------------------------
+def _refuse_a_change(*args: Any, **kwargs: Any) -> None:
+    raise TypeError(
+        "The description that a scene keeps of its network cannot be changed. "
+        "copy.deepcopy of it, or of a part of it, gives a copy that can."
+    )
+
+
+class _ClosedDict(dict[str, Any]):
+    """A dict of the description of a scene: a dict that cannot be changed. A deep copy
+    of it is a plain dict."""
+
+    __setitem__ = __delitem__ = __ior__ = _refuse_a_change
+    clear = pop = popitem = setdefault = update = _refuse_a_change
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> dict[str, Any]:
+        return {key: copy.deepcopy(value, memo) for key, value in self.items()}
+
+    def __reduce__(self) -> tuple[type, tuple[dict[str, Any]]]:
+        return type(self), (dict(self),)
+
+
+class _ClosedList(list[Any]):
+    """A list of the description of a scene: a list that cannot be changed. A deep copy
+    of it is a plain list."""
+
+    __setitem__ = __delitem__ = __iadd__ = __imul__ = _refuse_a_change
+    append = extend = insert = pop = remove = _refuse_a_change
+    clear = sort = reverse = _refuse_a_change
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> list[Any]:
+        return [copy.deepcopy(value, memo) for value in self]
+
+    def __reduce__(self) -> tuple[type, tuple[list[Any]]]:
+        return type(self), (list(self),)
+
+
+def _closed(value: Any) -> Any:
+    """A copy of a description, or of a part of one, that cannot be written to at any
+    depth: a dict and a list as ones that refuse a change, a tuple with its parts
+    closed, an array as a copy that cannot be written to, anything else as a deep copy
+    of itself."""
+    if isinstance(value, Mapping):
+        return _ClosedDict({key: _closed(part) for key, part in value.items()})
+    if isinstance(value, list):
+        return _ClosedList(_closed(part) for part in value)
+    if isinstance(value, tuple):
+        return tuple(_closed(part) for part in value)
+    if isinstance(value, np.ndarray):
+        return _locked(value.copy())
+    return copy.deepcopy(value)
 
 
 # ----------------------------------------------------------------------------
@@ -379,6 +443,11 @@ def flow_weight(
     column is not taken to be narrower than 0.5 um of radius). A speed of NaN, not
     solved, gives 1, and a speed of 0 gives 0. With ``flow_alpha_per_ms`` = 0 the
     response is switched off: every vessel gives 1.
+
+    ``ValueError`` is raised for a speed below 0 (a speed is an absolute value), for a
+    radius that is not above 0, for a layer without cells below 0, and, by the name of
+    its field, for a preset whose ``flow_alpha_per_ms`` or ``interscan_ms`` is below 0
+    or whose ``flow_v_ref`` is not above 0.
     """
     speed = np.asarray(speed_mm_s, dtype=np.float64)
     radius_um = np.asarray(radius_mm, dtype=np.float64) * 1000.0
@@ -387,16 +456,32 @@ def flow_weight(
         preset.interscan_ms,
         preset.flow_v_ref,
     )
-    if alpha < 0 or between < 0 or not reference > 0:
-        raise ValueError(
-            f"The flow response of the preset {preset.name!r} cannot be computed: "
-            f"flow_alpha_per_ms = {alpha} and interscan_ms = {between} are 0 or more "
-            f"and flow_v_ref = {reference} is above 0."
-        )
+    for name, value, fits, takes in (
+        ("flow_alpha_per_ms", alpha, alpha >= 0, "0 or more"),
+        ("interscan_ms", between, between >= 0, "0 or more"),
+        ("flow_v_ref", reference, reference > 0, "a speed above 0"),
+    ):
+        if not fits:
+            raise ValueError(
+                f"Field {name!r} of the preset {preset.name!r} is {value!r}; the flow "
+                f"response takes {takes}."
+            )
     if not _is_number(cell_free_layer_um) or not cell_free_layer_um >= 0:
         raise ValueError(
             "The thickness of the cell-free layer is a number of um, 0 or more; got "
             f"{cell_free_layer_um!r}."
+        )
+    with np.errstate(invalid="ignore"):
+        backwards, no_lumen = speed < 0, ~(radius_um > 0)
+    if backwards.any():
+        raise ValueError(
+            f"A speed of {float(speed[backwards].flat[0])} mm/s was given; a speed is an "
+            "absolute value, 0 or more, or NaN where it is not solved."
+        )
+    if no_lumen.any():
+        raise ValueError(
+            f"A radius of {float(radius_um[no_lumen].flat[0]) / 1000.0} mm was given; "
+            "the radius of a lumen is a number of mm above 0."
         )
     shape = np.broadcast_shapes(speed.shape, radius_um.shape)
     if alpha == 0:
@@ -617,10 +702,12 @@ class Scene:
     not depend on a single scan. Made by :func:`build_scene`.
 
     ``preset`` and ``surfaces`` are those that the scene was built with, and ``meta`` a
-    copy of the description of the network. ``grid`` lays out the A-scans, the fine
-    pixels and the depth cells. ``pieces`` are the pieces of the network that can reach
-    the fine grid, with their flow weights. ``slabs`` has every slab of the preset by
-    its name, in the order of the preset, and ``zones`` its two noise zones.
+    copy of the description of the network whose dicts and lists refuse a change, at
+    any depth (a deep copy of it, or of a part of it, is plain and the caller's own).
+    ``grid`` lays out the A-scans, the fine pixels and the depth cells. ``pieces`` are
+    the pieces of the network that can reach the fine grid, with their flow weights.
+    ``slabs`` has every slab of the preset by its name, in the order of the preset, and
+    ``zones`` its two noise zones.
     ``occupied`` says for every cell of the scene, from ``grid.k_top`` down, whether
     it holds lumen, and :meth:`cell` gives the three arrays of a cell.
     ``cell_free_layer_um`` is the layer without cells with which the speeds of the red
@@ -629,7 +716,8 @@ class Scene:
     :func:`legacy_network` makes, which has no whole vessels to keep or drop.
 
     Nothing of this can be changed. What :meth:`kept` and :meth:`cached` keep does not
-    change what a function returns.
+    change what a function returns. A scene is built where it is used: it is not made
+    to be copied or to be sent to another process, and cannot be pickled.
     """
 
     preset: Preset
@@ -1158,12 +1246,13 @@ def build_scene(
     ``centre`` (x, y in mm; by default the centre of the field of the network).
 
     The network is checked first (:func:`check_network`). ``ValueError`` is raised as
-    well for a preset whose pattern is not square, for a field that does not lie in the
-    field and margin of the network with its border (:func:`border_um`), for surfaces
-    that lack a surface that a slab of the preset or the depth axis is cut at, or have
-    no depth somewhere in the field, and for a depth axis of more than ``MOST_CELLS``
-    cells. The tables, the description and the surfaces are the same afterwards, and
-    the same arguments give the same scene.
+    well for a preset whose pattern cannot be laid out (not square, without A-scans or
+    without a field, a beam or an inset of the lumen below 0), by the name of the field
+    that is wrong, for a field that does not lie in the field and margin of the network
+    with its border (:func:`border_um`), for surfaces that lack a surface that a slab of
+    the preset or the depth axis is cut at, or have no depth somewhere in the field, and
+    for a depth axis of more than ``MOST_CELLS`` cells. The tables, the description and
+    the surfaces are the same afterwards, and the same arguments give the same scene.
     """
     check_network(nodes, segments, meta)
     _check_preset(preset)
@@ -1199,7 +1288,7 @@ def build_scene(
         pieces = _pieces_on(nodes, segments, preset, plane, float(cell_free_um))
         bounds, zones, inner_um, outer_um = _cuts(surfaces, preset, plane)
         k_top, cells = _depth_axis(
-            pieces, inner_um, outer_um, [bottom for _, bottom in bounds.values()]
+            pieces, inner_um, outer_um, {name: bottom for name, (_, bottom) in bounds.items()}
         )
         grid = dataclasses.replace(plane, k_top=k_top, cells=cells)
         in_slab = {
@@ -1242,7 +1331,7 @@ def build_scene(
     return Scene(
         preset=preset,
         surfaces=surfaces,
-        meta=MappingProxyType(copy.deepcopy(dict(meta))),
+        meta=_closed(meta),
         grid=grid,
         pieces=pieces,
         slabs=MappingProxyType(slabs),
@@ -1258,7 +1347,8 @@ def build_scene(
 
 
 def _check_preset(preset: Any) -> None:
-    """Refuse what is no preset, and a pattern that cannot be laid out."""
+    """Refuse what is no preset, and a preset whose pattern cannot be laid out or whose
+    lumens cannot be drawn, by the name of the field that is wrong."""
     if not isinstance(preset, Preset):
         raise ValueError(
             "A scene is built for a Preset (presets.PRESETS, presets.preset); got "
@@ -1270,12 +1360,17 @@ def _check_preset(preset: Any) -> None:
             f"{preset.b_scans} B-scans; the instrument takes square patterns only "
             "(b_scans = a_scans)."
         )
-    if preset.a_scans < 1 or not preset.field_mm > 0 or preset.beam_fwhm_um < 0:
-        raise ValueError(
-            f"The preset {preset.name!r} has no pattern that can be laid out: a_scans = "
-            f"{preset.a_scans} is 1 or more, field_mm = {preset.field_mm} is above 0 "
-            f"and beam_fwhm_um = {preset.beam_fwhm_um} is 0 or more."
-        )
+    for name, fits, takes in (
+        ("a_scans", preset.a_scans >= 1, "1 or more"),
+        ("field_mm", preset.field_mm > 0, "a side above 0"),
+        ("beam_fwhm_um", preset.beam_fwhm_um >= 0, "0 or more"),
+        ("scatter_inset_um", preset.scatter_inset_um >= 0, "0 or more"),
+    ):
+        if not fits:
+            raise ValueError(
+                f"Field {name!r} of the preset {preset.name!r} is "
+                f"{getattr(preset, name)!r}; a scene takes {takes}."
+            )
 
 
 def _check_field_in_network(
@@ -1402,34 +1497,38 @@ def _depth_axis(
     pieces: Pieces,
     inner_um: np.ndarray,
     outer_um: np.ndarray,
-    bottoms_um: list[np.ndarray],
+    bottoms_um: Mapping[str, np.ndarray],
 ) -> tuple[int, int]:
     """The first depth cell of a scene and the number of its cells.
 
     The cells begin ``_ABOVE_ILM_UM`` above the highest point of the inner surface and
     end ``_BELOW_OPL_ONL_UM`` below the deepest point of the surface ``OPL_ONL``, or at
-    the deepest bottom of a slab; and they hold the lumen of every piece, with the
-    radius of the network or with the radius that is drawn, whichever is larger.
+    the deepest bottom of a slab (``bottoms_um``, by the names of the slabs); and they
+    hold the lumen of every piece, with the radius of the network. More than
+    ``MOST_CELLS`` cells are refused, with what puts each end of the axis where it is.
     """
-    top_um = float(inner_um.min()) - _ABOVE_ILM_UM
-    bottom_um = max(
-        float(outer_um.max()) + _BELOW_OPL_ONL_UM,
-        *(float(bottom.max()) for bottom in bottoms_um),
-    )
+    top_um, top_by = float(inner_um.min()) - _ABOVE_ILM_UM, "the inner surface (ILM)"
+    bottom_um, bottom_by = float(outer_um.max()) + _BELOW_OPL_ONL_UM, "the surface OPL_ONL"
+    for name, bottom in bottoms_um.items():
+        if float(bottom.max()) > bottom_um:
+            bottom_um, bottom_by = float(bottom.max()), f"the bottom of the slab {name!r}"
     k_top, k_bottom = math.floor(top_um / raster.DZ_UM), math.ceil(bottom_um / raster.DZ_UM)
     if len(pieces):
-        reach = np.maximum(pieces.radius_um, pieces.drawn_um) + _ON_A_CELL_BORDER_UM
+        reach = pieces.radius_um + _ON_A_CELL_BORDER_UM
         highest = float((pieces.depth_um.min(axis=1) - reach).min())
         lowest = float((pieces.depth_um.max(axis=1) + reach).max())
-        k_top = min(k_top, math.floor(highest / raster.DZ_UM))
-        k_bottom = max(k_bottom, math.floor(lowest / raster.DZ_UM) + 1)
+        if math.floor(highest / raster.DZ_UM) < k_top:
+            k_top, top_by = math.floor(highest / raster.DZ_UM), "the highest lumen"
+        if math.floor(lowest / raster.DZ_UM) + 1 > k_bottom:
+            k_bottom, bottom_by = math.floor(lowest / raster.DZ_UM) + 1, "the deepest lumen"
     cells = k_bottom - k_top
     if cells > MOST_CELLS:
         raise ValueError(
             f"The depth axis of the scene would have {cells} cells of {raster.DZ_UM:g} "
-            f"um, from {raster.DZ_UM * k_top:g} to {raster.DZ_UM * k_bottom:g} um below "
-            f"the ILM; a scene has {MOST_CELLS} at most. Depths of the network or of "
-            "the surfaces that are not in mm?"
+            f"um, from {raster.DZ_UM * k_top:g} um below the ILM, where {top_by} puts "
+            f"its top, to {raster.DZ_UM * k_bottom:g} um, where {bottom_by} puts its "
+            f"bottom; a scene has {MOST_CELLS} at most. Depths of the network or of the "
+            "surfaces that are not in mm, or an offset of a slab rule that is not in um?"
         )
     return k_top, cells
 

@@ -2,13 +2,14 @@
 cells, the slabs, the flow weights, counts and notes, what a scene keeps, and networks
 from before the exchange format had a version.
 
-The networks of these tests are made here: straight level vessels, as the tables and
-the description that the instrument reads, in a field of 1 mm that a small pattern of
-100 A-scans a side takes; and a mesh of capillaries with three wide vessels in a field
-of 3 mm. What a scene has to hold is worked out a second time with code of the tests'
-own: places by the formulas of the grids, the cells by one call of the raster for all
-cells at once, the cells of a slab by comparing the centre of every cell with its
-bounds, the lumen of a slab from the cells.
+The networks of these tests are made by ``octa_helpers``, which the tests of the
+acquisition share: straight level vessels, as the tables and the description that the
+instrument reads, in a field of 1 mm that a small pattern of 100 A-scans a side takes;
+and a mesh of capillaries with three wide vessels in a field of 3 mm. What a scene has
+to hold is worked out a second time with code of the tests' own: places by the formulas
+of the grids, the cells by one call of the raster for all cells at once, the cells of a
+slab by comparing the centre of every cell with its bounds, the lumen of a slab from
+the cells.
 
 A scene is the first of three steps: it is acquired, and labels are made of it. What
 the later steps decide about an input (a seed, a slab, a setting of an acquisition),
@@ -19,20 +20,35 @@ Nothing is downloaded. The tests that read a network from outside the package lo
 it in the cache directory and are skipped where it is absent.
 """
 
+import copy
 import dataclasses
-import hashlib
 import json
 import math
 import subprocess
 import sys
 import tracemalloc
-from collections.abc import Callable, Iterator, Sequence
-from pathlib import Path
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import numpy as np
 import pandas as pd
 import pytest
+from octa_helpers import (
+    ARTERY,
+    CACHED,
+    CAPILLARY,
+    FLAT,
+    VEIN,
+    WITHOUT_SUMS,
+    Tables,
+    arrays_of,
+    cached,
+    fingerprint,
+    gate_network,
+    little_eye,
+    network,
+    vessel,
+)
 
 from vivarium_eye_vessels.octa import raster, scene
 from vivarium_eye_vessels.octa.presets import PRESETS, Preset, SlabRule, preset
@@ -45,22 +61,10 @@ from vivarium_eye_vessels.octa.scene import (
     flow_weight,
     legacy_network,
 )
-from vivarium_eye_vessels.octa.surfaces import (
-    Surfaces,
-    flat,
-    from_layer_grid,
-    slab_bounds,
-)
+from vivarium_eye_vessels.octa.surfaces import flat, from_layer_grid, slab_bounds
 from vivarium_eye_vessels.retina import interchange
-from vivarium_eye_vessels.vnv import reference_data
 
-ARTERY, VEIN, CAPILLARY = 1, 2, 3
-KEPT_VESSEL = interchange.ROLES.index("kept vessel of the node table")
-CAPILLARY_OF_A_BED = interchange.ROLES.index("capillary of a bed")
-DZ = raster.DZ_UM
-FLAT = flat(FLAT_DEPTHS_UM)
-# Length of the pieces of the networks of these tests, mm, and the step of a layer grid.
-PIECE = 0.010
+# The step of the layer grids of these tests, mm.
 GRID_STEP = 0.02
 MB = 2**20
 
@@ -82,182 +86,6 @@ def small(name: str = "triton_3mm", **changes: Any) -> Preset:
     that A-scans are 10 um apart and a fine pixel is 2.5 um."""
     pattern = {"field_mm": 1.0, "a_scans": 100, "b_scans": 100, "export_pixels": 100}
     return preset(name, **{**pattern, **changes})
-
-
-def vessel(
-    point: tuple[float, float],
-    degrees: float,
-    lumen_um: float,
-    depth_um: float,
-    kind: int = CAPILLARY,
-    speed: float = math.nan,
-    bed: int = 1,
-    sinks_um_per_mm: float = 0.0,
-) -> dict[str, Any]:
-    """A straight vessel through a point (mm), at an angle from +x towards +y: level at
-    ``depth_um``, or sinking along its course from that depth at the point."""
-    return {
-        "point": point,
-        "degrees": degrees,
-        "radius": lumen_um / 2000.0,
-        "depth": depth_um / 1000.0,
-        "sinks": sinks_um_per_mm / 1000.0,
-        "kind": kind,
-        "speed": speed,
-        "bed": bed,
-    }
-
-
-def network(
-    vessels: Sequence[dict[str, Any]],
-    side: float = 1.0,
-    margin: float = 0.4,
-    centre: tuple[float, float] = (0.0, 0.0),
-) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
-    """Straight vessels as the nodes, the segments and the description that the
-    instrument reads: each vessel in pieces of 10 um, of which those are kept whose
-    middle lies in the square of field and margin. A capillary is a capillary of a bed
-    and a strand of its own; an artery or a vein is a kept vessel on a row of its own.
-    The tables have two columns more than the instrument reads."""
-    half = side / 2 + margin
-    reach = PIECE * math.ceil(1.5 * half / PIECE)
-    along = np.arange(-reach, reach + PIECE / 2, PIECE)
-    places, pieces, count = [], [], 0
-    for number, each in enumerate(vessels):
-        angle = math.radians(each["degrees"])
-        x = centre[0] + each["point"][0] + along * math.cos(angle)
-        y = centre[1] + each["point"][1] + along * math.sin(angle)
-        middle_x, middle_y = (x[:-1] + x[1:]) / 2, (y[:-1] + y[1:]) / 2
-        kept = np.flatnonzero(
-            (np.abs(middle_x - centre[0]) <= half) & (np.abs(middle_y - centre[1]) <= half)
-        )
-        capillary = each["kind"] == CAPILLARY
-        places.append(np.column_stack([x, y, each["depth"] + each["sinks"] * along]))
-        pieces.append(
-            pd.DataFrame(
-                {
-                    "a": count + kept,
-                    "b": count + kept + 1,
-                    "radius": each["radius"],
-                    "kind": np.int8(each["kind"]),
-                    "bed": np.int8(each["bed"]),
-                    "role": np.int8(CAPILLARY_OF_A_BED if capillary else KEPT_VESSEL),
-                    "flow": each["speed"] * math.pi * each["radius"] ** 2,
-                    "speed": each["speed"],
-                    "strand": np.int64(number if capillary else -1),
-                    "pathway": np.int64(-1),
-                    "tree_segment": np.int64(-1 if capillary else number),
-                }
-            )
-        )
-        count += len(x)
-    nodes = pd.DataFrame(np.concatenate(places), columns=["x", "y", "depth"])
-    nodes["pressure"] = np.nan
-    nodes.index.name = "node"
-    meta = {
-        "format_version": 1,
-        "seed": 7,
-        "field": {"centre": list(centre), "side": side, "margin": margin},
-        "anat": {"disc": [4.6, 0.4], "disc_radius": 0.9, "fovea": [0.0, 0.0]},
-        "traits": {"pit_width": 0.3},
-        "roles": list(interchange.ROLES),
-        "avascular_zone": {"outline_mm": None},
-        "flow": {"cell_free_layer_um": 0.9},
-    }
-    return nodes, pd.concat(pieces, ignore_index=True), meta
-
-
-def mesh(
-    spacing: float, lumen_um: float, depth_um: float, speed: float = math.nan, bed: int = 1
-) -> list[dict[str, Any]]:
-    """Capillaries of a mesh: two families of parallel lines at 30 and 120 degrees,
-    ``spacing`` mm apart, as far as a field of 1 mm with its margin reaches."""
-    lines = []
-    for degrees in (30.0, 120.0):
-        angle = math.radians(degrees)
-        for m in range(-math.ceil(1.3 / spacing), math.ceil(1.3 / spacing)):
-            offset = (m + 0.5) * spacing
-            foot = (-offset * math.sin(angle), offset * math.cos(angle))
-            lines.append(vessel(foot, degrees, lumen_um, depth_um, speed=speed, bed=bed))
-    return lines
-
-
-def little_eye() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
-    """A field of 1 mm with a superficial and a deep mesh of capillaries, an artery and
-    a vein, every one with a speed: about 6,000 pieces."""
-    vessels = [
-        *mesh(0.11, 6.5, 55.0, speed=1.2),
-        *mesh(0.13, 6.0, 150.0, speed=0.9, bed=3),
-        vessel((0.0, 0.21), 8.0, 44.0, 40.0, kind=ARTERY, speed=14.0),
-        vessel((-0.3, 0.0), 97.0, 52.0, 45.0, kind=VEIN, speed=9.0),
-    ]
-    return network(vessels)
-
-
-def gate_network() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
-    """The synthetic network on which the core of the instrument is first checked, in a
-    field of 3 mm (lengths in mm, angles from +x towards +y).
-
-    Capillaries of radius 0.00325 at a depth of 0.030: two families of parallel straight
-    lines at 20 and 110 degrees, 0.120 apart, the lines of a family at the distances
-    (m + 0.5) x 0.120 from the origin, m = -24 ... 23; a piece whose middle lies within
-    0.30 of the origin is left out. Wide vessels of radius 0.030 at a depth of 0.040, an
-    artery, a vein and an artery: through (0, 0.95) at 8 degrees, through (0, -0.85) at
-    -6 degrees and through (-1.0, 0) at 96 degrees. Nodes every 0.010 from -2.8 to +2.8
-    along each line; a piece is kept when both its nodes lie in the square of half side
-    1.9. No vessel has a speed. The avascular zone is a circle of radius 0.30.
-    """
-    along = np.arange(-2.8, 2.8 + 1e-9, 0.010)
-    places, pieces, count = [], [], 0
-
-    def line(point: tuple[float, float], degrees: float, radius: float, kind: int) -> None:
-        nonlocal count
-        angle = np.deg2rad(degrees)
-        x, y = point[0] + along * np.cos(angle), point[1] + along * np.sin(angle)
-        inside = (np.abs(x) <= 1.9) & (np.abs(y) <= 1.9)
-        keep = inside[:-1] & inside[1:]
-        capillary = kind == CAPILLARY
-        if capillary:
-            keep &= np.hypot(0.5 * (x[:-1] + x[1:]), 0.5 * (y[:-1] + y[1:])) >= 0.30
-        first = count + np.flatnonzero(keep)
-        places.append(np.column_stack([x, y, np.full(len(x), 0.030 if capillary else 0.040)]))
-        pieces.append(
-            pd.DataFrame(
-                {
-                    "a": first,
-                    "b": first + 1,
-                    "radius": radius,
-                    "kind": np.int8(kind),
-                    "bed": np.int8(0 if capillary else 1),
-                    "role": np.int8(CAPILLARY_OF_A_BED if capillary else KEPT_VESSEL),
-                    "speed": np.nan,
-                    "strand": np.int64(-1),
-                    "tree_segment": np.int64(-1),
-                }
-            )
-        )
-        count += len(x)
-
-    for degrees in (20.0, 110.0):
-        angle = np.deg2rad(degrees)
-        normal = np.array([-np.sin(angle), np.cos(angle)])
-        for m in range(-24, 24):
-            foot = (m + 0.5) * 0.120 * normal
-            line((foot[0], foot[1]), degrees, 0.00325, CAPILLARY)
-    line((0.0, 0.95), 8.0, 0.030, ARTERY)
-    line((0.0, -0.85), -6.0, 0.030, VEIN)
-    line((-1.0, 0.0), 96.0, 0.030, ARTERY)
-    around = np.deg2rad(np.arange(0.0, 360.0, 2.0))
-    circle = np.column_stack([0.30 * np.cos(around), 0.30 * np.sin(around)])
-    meta = {
-        "format_version": 1,
-        "seed": 0,
-        "field": {"centre": [0.0, 0.0], "side": 3.0, "margin": 0.4},
-        "anat": {"fovea": [0.0, 0.0]},
-        "avascular_zone": {"outline_mm": circle.tolist()},
-    }
-    nodes = pd.DataFrame(np.concatenate(places), columns=["x", "y", "depth"])
-    return nodes, pd.concat(pieces, ignore_index=True), meta
 
 
 def layer_grid(
@@ -287,44 +115,6 @@ def layer_grid(
         with np.errstate(under="ignore"):
             grid[array] = (depth_um / 1000.0).astype(np.float32)
     return grid
-
-
-def fingerprint(*parts: Any) -> str:
-    """A digest of tables, descriptions and layer grids: the same as long as nothing in
-    them has changed."""
-    digest = hashlib.sha256()
-    for part in parts:
-        if isinstance(part, pd.DataFrame):
-            digest.update(pd.util.hash_pandas_object(part, index=True).to_numpy().tobytes())
-            layout = (
-                list(part.columns),
-                [str(kind) for kind in part.dtypes],
-                part.index.name,
-            )
-            digest.update(repr(layout).encode())
-        elif isinstance(part, dict) and all(isinstance(v, np.ndarray) for v in part.values()):
-            for name, array in part.items():
-                digest.update(f"{name} {array.dtype} {array.shape}".encode())
-                digest.update(np.ascontiguousarray(array).tobytes())
-        elif isinstance(part, Surfaces):
-            digest.update(part.describe()["digest"].encode())
-        else:
-            digest.update(json.dumps(part, sort_keys=True).encode())
-    return digest.hexdigest()
-
-
-def arrays_of(made: Scene) -> dict[str, np.ndarray]:
-    """Every array of a scene by a name: its pieces, slabs, zones and cells."""
-    arrays = {f"pieces.{name}": value for name, value in vars(made.pieces).items()}
-    for slab, record in made.slabs.items():
-        arrays.update({f"slabs.{slab}.{name}": value for name, value in vars(record).items()})
-    for number, zone in enumerate(made.zones):
-        arrays.update({f"zones.{number}.{name}": value for name, value in vars(zone).items()})
-    arrays["occupied"] = made.occupied
-    for k in range(made.grid.k_top, made.grid.k_bottom):
-        cell = made.cell(k)
-        arrays.update({f"cell {k}.{name}": getattr(cell, name) for name in cell._fields})
-    return arrays
 
 
 def assert_same_scene(one: Scene, other: Scene) -> None:
@@ -388,9 +178,6 @@ def gate() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
 # ----------------------------------------------------------------------------
 # what is refused, and where
 # ----------------------------------------------------------------------------
-Tables = tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]
-
-
 def a_tenth(count: int) -> np.ndarray:
     """Every tenth row or so of a table, the same rows every time."""
     return np.random.default_rng(5).random(count) < 0.1
@@ -799,10 +586,36 @@ def test_arguments_that_cannot_be_used_are_refused(
 def test_a_pattern_that_is_not_square_is_refused(eye: Tables) -> None:
     with pytest.raises(ValueError, match="100 A-scans in each of 80 B-scans.*square"):
         build_scene(*eye, FLAT, small(b_scans=80))
-    with pytest.raises(ValueError, match="no pattern that can be laid out"):
-        build_scene(*eye, FLAT, small(field_mm=0.0))
-    with pytest.raises(ValueError, match="no pattern that can be laid out"):
-        build_scene(*eye, FLAT, small(a_scans=0, b_scans=0))
+
+
+@pytest.mark.parametrize(
+    "changes, said",
+    [
+        ({"a_scans": 0, "b_scans": 0}, "Field 'a_scans' of the preset 'triton_3mm' is 0; "),
+        ({"field_mm": 0.0}, "Field 'field_mm' of the preset 'triton_3mm' is 0.0; "),
+        ({"field_mm": -3.0}, "Field 'field_mm' of the preset 'triton_3mm' is -3.0; "),
+        ({"beam_fwhm_um": -8.6}, "Field 'beam_fwhm_um' of the preset 'triton_3mm' is -8.6; "),
+        (
+            {"scatter_inset_um": -1e6},
+            "Field 'scatter_inset_um' of the preset 'triton_3mm' is -1000000.0; ",
+        ),
+    ],
+)
+def test_a_preset_that_cannot_be_laid_out_is_refused_by_the_field_that_is_wrong(
+    eye: Tables, changes: dict[str, Any], said: str
+) -> None:
+    """One field is named, with its value, and no other: a message that lists the rule
+    of every field does not say which of them was broken."""
+    with pytest.raises(ValueError) as refusal:
+        build_scene(*eye, FLAT, small(**changes))
+
+    message = str(refusal.value)
+    assert message.startswith(said) and "a scene takes" in message
+    others = {"a_scans", "field_mm", "beam_fwhm_um", "scatter_inset_um"} - set(changes)
+    assert not [name for name in others if name in message]
+    # an inset of the lumen below 0 is refused as what it is, and not as a table that is
+    # not in mm, which is what the depth axis would have made of it
+    assert "not in mm" not in message
 
 
 def test_surfaces_that_lack_a_surface_of_the_preset_are_refused_by_the_slab(
@@ -947,6 +760,77 @@ def test_nothing_of_a_scene_can_be_changed(scene_of_eye: Scene) -> None:
             array[...] = 0
     # a scene is itself and no other: scenes are not compared by what they hold
     assert made == made and made != made.without_cache() and hash(made) == hash(made)
+
+
+def test_the_description_that_a_scene_keeps_cannot_be_changed_at_any_depth(
+    eye: Tables,
+) -> None:
+    """What a scene keeps of the description of its network is read later, for the
+    record of a shot: a write one level down would change what every later shot says of
+    the eye."""
+    nodes, segments, meta = eye
+    described = {
+        **copy.deepcopy(meta),
+        "avascular_zone": {"outline_mm": [[0.1, 0.0], [0.0, 0.1], [-0.1, -0.1]]},
+        "crossings": [{"at": [0.2, 0.3], "over": (1, 2)}],
+        "grid": np.arange(3.0),
+    }
+    made = build_scene(nodes, segments, described, FLAT, small())
+    kept = made.meta
+    before = json.dumps({key: kept[key] for key in kept if key != "grid"}, sort_keys=True)
+
+    changes: list[Callable[[], Any]] = [
+        lambda: kept.__setitem__("seed", 1),
+        lambda: kept.pop("seed"),
+        lambda: kept.update(seed=1),
+        lambda: kept["anat"].__setitem__("fovea", [9.0, 9.0]),
+        lambda: kept["anat"].__delitem__("fovea"),
+        lambda: kept["anat"].setdefault("pit", 1.0),
+        lambda: kept["anat"].clear(),
+        lambda: kept["field"].update(side=99.0),
+        lambda: kept["anat"]["fovea"].__setitem__(0, 9.0),
+        lambda: kept["anat"]["fovea"].append(9.0),
+        lambda: kept["anat"]["fovea"].sort(),
+        lambda: kept["anat"]["fovea"].clear(),
+        lambda: kept["avascular_zone"]["outline_mm"].pop(),
+        lambda: kept["avascular_zone"]["outline_mm"][0].reverse(),
+        lambda: kept["avascular_zone"]["outline_mm"].__iadd__([[0.0, 0.0]]),
+        lambda: kept["crossings"][0].__setitem__("at", None),
+        lambda: kept["crossings"][0]["at"].insert(0, 1.0),
+        lambda: kept["roles"].extend(["one more"]),
+    ]
+    for change in changes:
+        with pytest.raises(TypeError, match="cannot be changed"):
+            change()
+    with pytest.raises(ValueError, match="read-only"):
+        kept["grid"][0] = 5.0
+
+    after = json.dumps({key: kept[key] for key in kept if key != "grid"}, sort_keys=True)
+    assert after == before and np.array_equal(kept["grid"], np.arange(3.0))
+    # it reads as the description that was given: dicts, lists and tuples as they were
+    assert kept == {**described, "grid": kept["grid"]}
+    assert isinstance(kept["anat"], dict) and isinstance(kept["anat"]["fovea"], list)
+    assert kept["crossings"][0]["over"] == (1, 2)
+    assert kept["grid"] is not described["grid"]
+    # a deep copy of it, or of a part of it, is plain and the copier's own
+    copied = copy.deepcopy(kept["anat"])
+    assert type(copied) is dict and type(copied["fovea"]) is list
+    copied["fovea"][0] = 9.0
+    assert kept["anat"]["fovea"] == [0.0, 0.0]
+    whole = copy.deepcopy(kept)
+    assert type(whole) is dict and type(whole["crossings"]) is list
+    assert type(whole["crossings"][0]) is dict and whole["grid"].flags.writeable
+    # a copy that is not deep is closed as the description is
+    with pytest.raises(TypeError, match="cannot be changed"):
+        copy.copy(kept["field"])["side"] = 99.0
+    # what the scene was given is as it was, and the scene of a scene's description is
+    # the same scene
+    assert described["anat"]["fovea"] == [0.0, 0.0] and type(described["anat"]) is dict
+    assert_same_scene(made, build_scene(nodes, segments, kept, FLAT, small()))
+    # and what happens to the description that was given does not reach the scene
+    described["anat"]["fovea"][0] = 9.0
+    described["grid"][0] = 5.0
+    assert kept["anat"]["fovea"] == [0.0, 0.0] and kept["grid"][0] == 0.0
 
 
 # ----------------------------------------------------------------------------
@@ -1204,12 +1088,37 @@ def test_more_than_two_hundred_cells_are_refused() -> None:
     assert build_scene(*deep, FLAT, small()).grid.cells == 200
 
     too_deep = network([vessel((0.0, 0.0), 0.0, 20.0, 985.0)])
-    with pytest.raises(ValueError, match="would have 202 cells of 5 um, from -10 to 1000 um"):
+    with pytest.raises(
+        ValueError,
+        match=r"would have 202 cells of 5 um, from -10 um below the ILM, where the inner "
+        r"surface \(ILM\) puts its top, to 1000 um, where the deepest lumen puts its bottom",
+    ):
         build_scene(*too_deep, FLAT, small())
+    high_and_deep = network(
+        [vessel((0.0, 0.0), 0.0, 20.0, -290.0), vessel((0.0, 0.1), 0.0, 20.0, 800.0)]
+    )
+    with pytest.raises(
+        ValueError,
+        match="224 cells of 5 um, from -305 um below the ILM, where the highest lumen "
+        "puts its top, to 815 um, where the deepest lumen puts its bottom",
+    ):
+        build_scene(*high_and_deep, FLAT, small())
     # surfaces in another unit than the network
     in_nm = flat({name: 1000.0 * depth for name, depth in FLAT_DEPTHS_UM.items()})
-    with pytest.raises(ValueError, match="a scene has 200 at most"):
-        build_scene(*network([vessel((0.0, 0.0), 0.0, 6.5, 30.0)]), in_nm, small())
+    capillary = network([vessel((0.0, 0.0), 0.0, 6.5, 30.0)])
+    with pytest.raises(ValueError, match="a scene has 200 at most") as refusal:
+        build_scene(*capillary, in_nm, small())
+    assert "to 181020 um, where the surface OPL_ONL puts its bottom" in str(refusal.value)
+    assert "surfaces that are not in mm" in str(refusal.value)
+    # a slab rule whose offset is not in um: the message names the slab, and does not
+    # put it down to the network alone
+    rules = PRESETS["triton_3mm"].slabs
+    far = dataclasses.replace(rules["all"], bottom=("OPL_ONL", 9000.0))
+    with pytest.raises(
+        ValueError, match="where the bottom of the slab 'all' puts"
+    ) as refusal:
+        build_scene(*capillary, FLAT, small(slabs={**rules, "all": far}))
+    assert "or an offset of a slab rule that is not in um" in str(refusal.value)
 
 
 # ----------------------------------------------------------------------------
@@ -1669,17 +1578,41 @@ def test_blood_without_a_speed_is_saturated_and_blood_at_rest_gives_nothing() ->
     # with a decay rate of 0 the response is switched off: every vessel gives 1
     off = preset("triton_3mm", flow_alpha_per_ms=0.0)
     assert np.array_equal(flow_weight(speeds, 0.004, off), np.ones(5))
-    for field, value in (
-        ("flow_v_ref", 0.0),
-        ("flow_alpha_per_ms", -1.0),
-        ("interscan_ms", -3.7),
-    ):
-        with pytest.raises(ValueError, match=f"{field} = {value}"):
+    # a field of the preset with which the response cannot be computed is named, alone
+    fields = {"flow_v_ref": 0.0, "flow_alpha_per_ms": -1.0, "interscan_ms": -3.7}
+    for field, value in fields.items():
+        with pytest.raises(ValueError) as refusal:
             flow_weight(speeds, 0.004, preset("triton_3mm", **{field: value}))
+        message = str(refusal.value)
+        assert message.startswith(f"Field {field!r} of the preset 'triton_3mm' is {value}; ")
+        assert not [other for other in fields if other != field and other in message]
     with pytest.raises(
         ValueError, match="cell-free layer is a number of um, 0 or more; got -1"
     ):
         flow_weight(speeds, 0.004, device, -1)
+
+
+def test_a_speed_below_0_and_a_radius_that_is_none_are_refused() -> None:
+    """A speed is an absolute value, and a lumen has a radius above 0. Without the
+    refusal a speed of -1 mm/s gave a share of the signal of minus six million, where
+    a share lies between 0 and 1."""
+    device = PRESETS["angiovue_3mm"]
+
+    with pytest.raises(ValueError, match=r"A speed of -1\.0 mm/s was given; .* absolute"):
+        flow_weight(-1.0, 0.003, device)
+    with pytest.raises(ValueError, match=r"A speed of -0\.2 mm/s was given"):
+        flow_weight(np.array([0.5, np.nan, -0.2, -7.0]), 0.003, device)
+    for radius in (-0.003, 0.0, math.nan, np.array([0.003, -0.001])):
+        with pytest.raises(ValueError, match="radius of a lumen is a number of mm above 0"):
+            flow_weight(0.5, radius, device)
+    # also where the response is switched off
+    off = preset("angiovue_3mm", flow_alpha_per_ms=0.0)
+    with pytest.raises(ValueError, match="A speed of"):
+        flow_weight(-1.0, 0.003, off)
+    # what is taken: no speed, blood at rest, and any speed above 0, in a share of 0 to 1
+    taken = flow_weight(np.array([np.nan, 0.0, 1e-9, 0.1, 50.0]), 0.003, device)
+    assert taken[0] == 1.0 and taken[1] == 0.0
+    assert (0.0 <= taken).all() and (taken <= 1.0).all() and (np.diff(taken[1:]) >= 0).all()
 
 
 def flowing(layer: dict[str, float] | None) -> Tables:
@@ -2223,55 +2156,6 @@ def test_the_adapter_names_what_keeps_an_old_network_from_being_read(eye: Tables
 # ----------------------------------------------------------------------------
 # the networks of the cache directory
 # ----------------------------------------------------------------------------
-# MD5 of the files of four cached networks: nodes, segments, description, layers.
-CACHED = {
-    "mesh_2001_3": (
-        "520ab22e607ce6aeeb6bb0f3a88aa129",
-        "4ea9fc2ade4453fa9e54472edd079ad0",
-        "072e2d223043118e5d4994668c0c3f91",
-    ),
-    "units_2001_3": (
-        "cb2e96ab07df798ad74ffce1809522ed",
-        "7cfc93f9ee5e2a0dc23e86ed2979f22a",
-        "e44cc774b792dd32ffdc3093065b6f89",
-    ),
-    "growth_2001_3": (
-        "e43b912e21d9102c686d26c1ab23ec73",
-        "ce3d335d656be60798d868e9da9ee2d0",
-        "e6954524dd3c86adcfaf9d4af1cda4a9",
-    ),
-    "2001_fovea6mm": (
-        "2250d727a7929e38448651f93db6c0c4",
-        "b88fdca02e168d0b4c730ae20864955e",
-        "65fc53738c9b018348a2dcd0aa5c048e",
-        "df4e7523caaee8520751a3aa658259c5",
-    ),
-}
-WITHOUT_SUMS = ("2001_fovea3mm", "57_fovea3mm")
-
-
-def cached(
-    name: str,
-) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any], dict[str, np.ndarray] | None]:
-    """A network of the cache directory as its files hold it, with the arrays of its
-    layer file where it has one; the test is skipped where the network is not cached."""
-    directory = reference_data.get_cache_dir() / "octa_gate"
-    files = [
-        directory / f"{name}{end}" for end in ("_nodes.parquet", "_segments.parquet", ".json")
-    ]
-    layers = directory / f"{name}_layers.npz"
-    if not all(path.is_file() for path in files):
-        pytest.skip(f"not cached: the network {name} in {directory}")
-    for path, md5 in zip([*files, layers], CACHED.get(name, ())):
-        assert hashlib.md5(path.read_bytes()).hexdigest() == md5, path
-    grid = None
-    if layers.is_file():
-        with np.load(layers, allow_pickle=False) as arrays:
-            grid = {array: arrays[array] for array in arrays.files}
-    meta = json.loads(files[2].read_text(encoding="utf-8"))
-    return pd.read_parquet(files[0]), pd.read_parquet(files[1]), meta, grid
-
-
 @pytest.mark.parametrize("name", [*CACHED, *WITHOUT_SUMS])
 def test_a_cached_network_is_read_through_the_adapter(name: str) -> None:
     nodes, segments, meta, grid = cached(name)

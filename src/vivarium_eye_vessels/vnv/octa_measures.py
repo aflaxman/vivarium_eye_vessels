@@ -68,6 +68,15 @@ lie up to half a pixel beside it, and reads 3 to 5 % under the true peak; a skel
 a grid of pixels is up to 8 % longer than the line it follows; grain over pieces of 24
 pixels is low for slow grain. They cancel in a comparison and not in an absolute number.
 
+**What is refused.** The module has two doors, and each refuses what it cannot read
+with a ``ValueError`` that names the argument: :func:`measure_picture` and
+:func:`measure_scan` (a picture that is no 2-D array of numbers, a size of a pixel that
+is not above 0, a mask of another shape than the picture, a scan without its superficial
+picture or with slabs of several shapes), and the phantoms of the bench
+(:func:`parallel_vessels`, :func:`empty_field`: a lumen or a field that is not above 0,
+no vessel, speeds for another number of vessels). :func:`valid_mask` refuses a name that
+it does not know. The measuring functions behind the doors trust their caller.
+
 **Tolerance.** :func:`spread`, :func:`near` and :func:`rate_near` hold the one rule by
 which a rendered number is compared with the real pictures of a set. These numbers are
 diagnostics, each with its own definition; no score is made of them.
@@ -139,6 +148,9 @@ SLAB_ICONS: dict[str, tuple[int, tuple[int, int], tuple[int, int]]] = {
     "angiovue_3mm": (304, (269, 301), (3, 26)),
     "angiovue_6mm_hd": (400, (358, 400), (4, 36)),
 }
+# The presets whose exports carry no icon. With those of ``SLAB_ICONS`` they are the
+# names that :func:`valid_mask` knows: every name of ``octa.presets.PRESETS``.
+WITHOUT_ICON: tuple[str, ...] = ("triton_3mm", "triton_6mm", "plex_3mm", "plex_6mm")
 
 
 _Arguments = ParamSpec("_Arguments")
@@ -351,21 +363,32 @@ def crossing(
 
 
 @_whatever_numpy_reports
-def valid_mask(preset: str, shape: tuple[int, int]) -> np.ndarray:
+def valid_mask(preset: str | None, shape: tuple[int, int]) -> np.ndarray:
     """The pixels of a picture of a device that belong to the picture.
 
     ``preset`` is the name of the device and its scan pattern as the instrument model
     has it: a name of ``octa.presets.PRESETS``, which is the ``name`` of a preset and
     not its ``device``, which two scan patterns share. The exports of an AngioVue carry
     the icon of the slab at the lower left (``SLAB_ICONS``). Whoever compares renderings
-    with such exports takes the icon out of both, with this mask; every other picture is
-    valid everywhere. What is no text raises ``ValueError``: a preset itself, handed
-    over in place of its name, would otherwise pass for a device without an icon.
+    with such exports takes the icon out of both, with this mask; a picture of a preset
+    without an icon (``WITHOUT_ICON``), and one of another size than the exports of its
+    preset, is valid everywhere. For a picture of a device that is none of the presets
+    ``preset`` is None: such a picture is valid everywhere.
+
+    ``ValueError`` is raised for what is neither text nor None, and for a name that is
+    not known: a preset itself, the device of a preset or a misspelt name would
+    otherwise pass for a device without an icon, and the pictures would keep theirs.
     """
-    if not isinstance(preset, str):
+    if preset is not None and not isinstance(preset, str):
         raise ValueError(
             "valid_mask takes the name of a preset as text, such as 'angiovue_3mm' (the "
-            f"name of a Preset); got a value of the type {type(preset).__name__}."
+            f"name of a Preset), or None; got a value of the type {type(preset).__name__}."
+        )
+    if preset is not None and preset not in SLAB_ICONS and preset not in WITHOUT_ICON:
+        raise ValueError(
+            f"valid_mask does not know a preset {preset!r}. It knows "
+            f"{[*SLAB_ICONS, *WITHOUT_ICON]}: the name of a preset, not its device. For "
+            "a picture of another device give None: it is valid everywhere."
         )
     valid = np.ones(shape, dtype=bool)
     if preset in SLAB_ICONS:
@@ -373,6 +396,43 @@ def valid_mask(preset: str, shape: tuple[int, int]) -> np.ndarray:
         if shape[0] == side:
             valid[top:bottom, left:right] = False
     return valid
+
+
+def _checked_picture(
+    img: Any, um: Any, valid: Any, what: str = "A picture"
+) -> tuple[np.ndarray, np.ndarray]:
+    """A picture as the measures read it, and its mask: the picture as an array of
+    64-bit numbers, and the mask that was given, or one that holds every pixel.
+
+    ``ValueError`` is raised, with the name of the argument, for a picture that is no
+    2-D array of numbers, for a size of a pixel that is no finite number above 0, and
+    for a mask that is not of the shape of the picture."""
+    try:
+        picture = np.asarray(img, dtype=float)
+    except (TypeError, ValueError):
+        picture = np.zeros(0)
+    if picture.ndim != 2 or not picture.size:
+        shape = getattr(img, "shape", None)
+        given = (
+            f"a value of the type {type(img).__name__}"
+            if shape is None
+            else f"an array of the shape {tuple(shape)}"
+        )
+        raise ValueError(f"{what} is a 2-D array of numbers, rows by columns; got {given}.")
+    size = isinstance(um, (int, float, np.integer, np.floating)) and not isinstance(um, bool)
+    if not size or not 0 < um < np.inf:
+        raise ValueError(
+            f"The size of a pixel (um) is a number of micrometres above 0; got {um!r}."
+        )
+    if valid is None:
+        return picture, np.ones(picture.shape, dtype=bool)
+    mask = np.asarray(valid)
+    if mask.shape != picture.shape:
+        raise ValueError(
+            f"The mask of a picture (valid) has the shape of the picture, {picture.shape}; "
+            f"got {mask.shape}."
+        )
+    return picture, mask.astype(bool, copy=False)
 
 
 # ----------------------------------------------------------------------------
@@ -1292,9 +1352,11 @@ def measure_picture(
     background is read in that zone, and whose wide vessels are not measured.
     ``region_only`` is for a small cut-out without a zone and without wide vessels: V is
     then the 99.5th percentile of the lightly smoothed cut-out.
+
+    ``ValueError`` is raised for a picture that is no 2-D array of numbers, for a size
+    of a pixel that is not above 0 and for a mask of another shape than the picture.
     """
-    img = np.asarray(img, dtype=float)
-    valid = np.ones(img.shape, dtype=bool) if valid is None else valid
+    img, valid = _checked_picture(img, um, valid)
     out: dict[str, Any] = {"um": um, "pixels": int(img.shape[0])}
     aux: dict[str, Any] = {}
     wide = None if region_only else wide_vessels(img, um, valid)
@@ -1394,9 +1456,26 @@ def measure_scan(
     The superficial picture is measured first; every other slab takes its plateau V and
     its zone and gets, under names that begin with ``pair_``, its relation to the
     superficial picture (:func:`slab_relation`). All slabs share the mask ``valid``.
+
+    ``ValueError`` is raised for what is no dict of pictures by the names of their
+    slabs, for a scan without the picture of the slab ``"superficial"``, for slabs of
+    several shapes, and for what :func:`measure_picture` refuses.
     """
+    if not isinstance(pictures, Mapping) or SUPERFICIAL not in pictures:
+        slabs = list(pictures) if isinstance(pictures, Mapping) else type(pictures).__name__
+        raise ValueError(
+            "The pictures of a scan are a dict of pictures by the names of their slabs, "
+            f"with the slab {SUPERFICIAL!r}, whose plateau and zone the others take; got "
+            f"{slabs}."
+        )
     sup = pictures[SUPERFICIAL]
-    valid = np.ones(sup.shape, dtype=bool) if valid is None else valid
+    checked, valid = _checked_picture(sup, um, valid, "The superficial picture")
+    for slab, img in pictures.items():
+        if np.shape(img) != checked.shape:
+            raise ValueError(
+                "The pictures of a scan have one shape; the superficial picture has "
+                f"{checked.shape} and the picture of the slab {slab!r} {np.shape(img)}."
+            )
     first = measure_picture(sup, um, valid)
     aux = first["_aux"]
     out = {SUPERFICIAL: flat(first)}
@@ -1688,7 +1767,15 @@ def near(value: float, target: Mapping[str, float]) -> bool:
     a set, whose :func:`spread` is the ``target``: within two of their robust SDs or
     within 10 % of their median, which is two robust SDs where an SD is taken to be at
     least 5 % of the median. The rule is meant for the median over the rendered pictures
-    of at least ``LEAST_EYES`` eyes."""
+    of at least ``LEAST_EYES`` eyes. A target that is no spread of a set raises
+    ``ValueError``."""
+    if not isinstance(target, Mapping) or (
+        target.get("n", 0) and not {"centre", "sd"} <= set(target)
+    ):
+        raise ValueError(
+            "The target of a comparison is the spread of the real pictures of a set "
+            f"(octa_measures.spread), with its 'centre' and its 'sd'; got {target!r}."
+        )
     if not np.isfinite(value) or target.get("n", 0) == 0:
         return False
     difference = abs(value - target["centre"])
@@ -1755,11 +1842,15 @@ def label_measures(
     stroke. A label that is not lines also has ``width_edt_px``: the median over the
     pixels of the skeleton of 2 x (distance to the background) - 1, the local width of
     the stroke, which junctions and blobs do not pull up.
+
+    ``ValueError`` is raised for a label that is no 2-D array, for a size of a pixel
+    that is not above 0 and for a ``valid`` of another shape than the label.
     """
+    _, within = _checked_picture(mask, um, valid, "A label")
     mask = np.asarray(mask, bool)
     if valid is not None:
-        mask = mask & valid
-    area_px = float(mask.size if valid is None else valid.sum())
+        mask = mask & within
+    area_px = float(mask.size if valid is None else within.sum())
     skeleton = mask if lines else skeletonize(mask)
     length = line_length_px(skeleton)
     out = {
@@ -2055,7 +2146,13 @@ class BenchTarget:
 
     def near(self, value: float, condition: str = "") -> bool:
         """Whether a value read on the bench lies within the tolerance of the published
-        number of a condition."""
+        number of a condition. A condition that the target does not have raises
+        ``ValueError``."""
+        if condition not in self.published:
+            raise ValueError(
+                f"The target of {self.published_in} ({self.unit}) has no number for the "
+                f"condition {condition!r}. Its conditions: {list(self.published)}."
+            )
         return bool(abs(value - self.published[condition]) <= self.tolerance)
 
 
@@ -2138,6 +2235,8 @@ PHANTOM_MARGIN_MM = 0.4
 # The landmarks of a phantom lie far outside its field: no part of it is the macula of an eye.
 PHANTOM_FOVEA_MM = (100.0, 100.0)
 
+# How the pictures of a renderer are read: as exported, before the display, and enlarged.
+_READINGS = ("picture", "linear", "enlarged")
 # What gives the pictures of a network: a function of nodes, segments, description and seed.
 Renderer = Callable[
     [pd.DataFrame, pd.DataFrame, dict[str, Any], int], Mapping[str, np.ndarray]
@@ -2262,6 +2361,34 @@ def _phantom(
     return nodes, segments, meta
 
 
+def _is_length(value: Any) -> bool:
+    """Whether a value is a finite number above 0."""
+    number = isinstance(value, (int, float, np.integer, np.floating))
+    return number and not isinstance(value, bool) and bool(0 < value < np.inf)
+
+
+def _checked_field(field_mm: Any) -> None:
+    """Refuse a side of a field that is no length."""
+    if not _is_length(field_mm):
+        raise ValueError(
+            f"The side of a field (field_mm) is a length in mm above 0; got {field_mm!r}."
+        )
+
+
+def _checked_lumens(lumens_um: Any) -> list[float]:
+    """The lumens of the vessels of a phantom as a list, or a ``ValueError``."""
+    try:
+        lumens = list(lumens_um)
+    except TypeError:
+        lumens = []
+    if not lumens or not all(_is_length(lumen) for lumen in lumens):
+        raise ValueError(
+            "The lumens of the vessels of a phantom (lumens_um) are one length or more "
+            f"in um, each above 0; got {lumens_um!r}."
+        )
+    return lumens
+
+
 @_whatever_numpy_reports
 def parallel_vessels(
     lumens_um: Sequence[float],
@@ -2277,11 +2404,33 @@ def parallel_vessels(
 
     Gives nodes, segments and description of a network of the exchange format, in pieces
     of 10 um, and for every vessel its place: a point on it, the unit tangent and the
-    unit normal (x, y; mm). Without ``spacing_um`` the vessels share 0.86 of the side of
-    the field. A lumen below ``capillary_below_um`` is a capillary, any other an artery.
+    unit normal (x, y; mm). The vessels stand in the order of ``lumens_um`` along the
+    normal, which points to +x where the angle is 0: the first has the smallest x and
+    lies at the left of a picture. Without ``spacing_um`` the vessels share 0.86 of the
+    side of the field. A lumen below ``capillary_below_um`` is a capillary, any other an
+    artery.
     ``speeds`` are mm/s, NaN for a vessel without a speed; the description gives a
     cell-free layer of 0, so that the speed of a vessel is the speed of its red cells.
+
+    ``ValueError`` is raised, with the name of the argument, where there is no vessel,
+    for a lumen, a field or a spacing that is no number above 0, for a speed below 0
+    and for speeds that are not one for every vessel.
     """
+    lumens_um = _checked_lumens(lumens_um)
+    _checked_field(field_mm)
+    if spacing_um is not None and not _is_length(spacing_um):
+        raise ValueError(
+            "The spacing of the vessels (spacing_um) is a length above 0; got "
+            f"{spacing_um!r}."
+        )
+    if speeds is not None:
+        given = np.asarray(list(speeds), dtype=float)
+        if given.shape != (len(lumens_um),) or bool((given < 0).any()):
+            raise ValueError(
+                f"The speeds of the vessels (speeds) are as many as the lumens "
+                f"({len(lumens_um)}), in mm/s, each 0 or more, or NaN for a vessel "
+                f"without a speed; got {list(speeds)!r}."
+            )
     count = len(lumens_um)
     spacing = (
         field_mm * 1000.0 * 0.86 / count if spacing_um is None else spacing_um
@@ -2316,7 +2465,9 @@ def parallel_vessels(
 def empty_field(field_mm: float) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
     """A phantom without a vessel in its field: nodes, segments and description of a
     network that holds one capillary piece of 10 um in a corner of the margin, 0.38 mm
-    outside the field, because a network holds a piece."""
+    outside the field, because a network holds a piece. A side that is no number above
+    0 raises ``ValueError``."""
+    _checked_field(field_mm)
     corner = field_mm / 2 + PHANTOM_MARGIN_MM - 2 * PHANTOM_PIECE_MM
     piece = _Line(
         point=np.array([corner, corner]),
@@ -2431,7 +2582,16 @@ def vessel_tables(
     A row holds the ``lumen_um``, the ``plateau``, the ``pieces`` read, the means of
     :func:`read_profile`, the peak and the ridge reading over the plateau, and the
     widening: ``widening_derivative_um`` and ``widening_fwhm_um``, a width less the lumen.
+    A reading that is none of the three raises ``ValueError``, as does what
+    :func:`parallel_vessels` refuses.
     """
+    lumens = _checked_lumens(lumens)
+    unknown = [reading for reading in readings if reading not in _READINGS]
+    if unknown or not len(readings):
+        raise ValueError(
+            f"The readings of a picture are one or more of {list(_READINGS)}; got "
+            f"{list(readings)!r}."
+        )
     groups = [
         list(range(i, min(i + VESSELS_PER_FIELD, len(lumens))))
         for i in range(0, len(lumens), VESSELS_PER_FIELD)
@@ -2635,8 +2795,14 @@ def su_channels(
     step and width (the names are the numbers as text): ``values``,
     ``relative_to_widest`` (each width over the widest of its step: ``BENCH["B3"]`` at
     the first step) and ``plateau_by_step`` (the widest channel of a step over that of
-    the first step: ``BENCH["B4"]``).
+    the first step: ``BENCH["B4"]``). Without a step or without a width there is
+    nothing to read: ``ValueError``.
     """
+    if not len(steps_um) or not len(widths_um):
+        raise ValueError(
+            "The channels are read at one sampling step or more (steps_um) and for one "
+            f"width or more (widths_um); got {list(steps_um)!r} and {list(widths_um)!r}."
+        )
     widest = max(widths_um)
     by_step: dict[str, dict[float, float]] = {}
     for step in steps_um:
@@ -2675,7 +2841,9 @@ def otsu_widths(
     bilinearly to 0.8 um, one Otsu threshold for the whole of it, and for each vessel
     the area of the binary vessel in a band round it over the length of the band. Gives
     the widths in um and the threshold in grey levels. The enlarged picture and the places
-    of its pixels take about 0.1 GB of memory per mm2 of the field: 0.8 GB for 3 mm."""
+    of its pixels take about 0.09 GB of memory per mm2 of the field, above what the
+    process holds already: 0.8 GB for a field of 3 mm, with which a process that has
+    rendered the picture stands at about 1 GB, and 3.2 GB for a field of 6 mm."""
     um = 1000.0 * field_mm / img.shape[0]
     big = ndimage.zoom(img.astype(float), um / 0.8, order=1, grid_mode=True, mode="nearest")
     level = float(threshold_otsu(big))
@@ -2706,7 +2874,9 @@ def yao_widening(
     Otsu's threshold less the lumen (``otsu_widening_um``) and the width at half height
     less the lumen, the mean over the angles; the mean of the first over all lumens
     (``BENCH["B5"]`` at a sampling of 10 um), below 45 um and from 45 um; and the mean
-    threshold. ``render`` gives ``"picture"``."""
+    threshold. ``render`` gives ``"picture"``. The reading takes much memory
+    (:func:`otsu_widths`): 0.8 GB at the 3 mm of the study, and more than 2 GB for a
+    field wider than 4.7 mm."""
     per: dict[float, list[float]] = {lumen: [] for lumen in lumens}
     half: dict[float, list[float]] = {lumen: [] for lumen in lumens}
     levels = []

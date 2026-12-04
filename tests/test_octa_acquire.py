@@ -1,7 +1,7 @@
 """The acquisition of the OCTA instrument: what is refused, what a seed fixes, the beam and
 the overlap law, the flow response, the looks that an A-scan sees, speckle and
-projection, merging, the forms of a preset, the display, the record of a shot, and the
-first check of the core.
+projection, merging, the forms of a preset, the tails of the vessels above a slab, the
+display, the record of a shot, and the first check of the core.
 
 The networks of these tests are those of the tests of the scene, which ``octa_helpers``
 makes: straight level vessels in a field of 1 mm that a small pattern of 100 A-scans a
@@ -11,9 +11,13 @@ time with code of the tests' own, or read against a number that follows from the
 the error function for the share of a beam over a vessel, the expected largest of so
 many looks, the variance of the travel of a beam.
 
-The chain has no static noise, no tails and no motion yet. So every scan of these tests
-has those off: ``CORE`` is the scan with speckle and nothing else, ``QUIET`` the scan
-that shows the noise-free signal.
+The chain has no motion yet, so every scan of these tests has it off. ``CORE`` is the
+scan with speckle and nothing else, the scan of the core of the chain: beam, law, looks,
+speckle, projection and display. ``QUIET`` is the scan that shows the noise-free signal,
+and ``NOISY`` the nominal scan without motion: with static noise, with the tails of the
+vessels above a slab and their removal. What the composition of a slab makes of flow,
+tail and noise is tested by its functions in ``tests/test_octa_compose.py``; here are
+the tests of whole scans.
 
 A preset has forms: the law of a look, the rule by which a lumen has its looks, a
 speckle that is correlated along depth. Every preset keeps the forms with which its
@@ -102,6 +106,27 @@ from vivarium_eye_vessels.vnv import octa_measures as om
 MB = 2**20
 # Full width at half maximum of a Gaussian over its sigma.
 FWHM_PER_SIGMA = 2.3548
+# The nominal scan without motion, for which the chain has no step: static noise and
+# tails at the strength of the preset, the median signal, no shadow. And the same
+# without static noise: flow and tails alone.
+NOISY = Acquisition(motion=0.0)
+WITH_TAILS = Acquisition(background=0.0, motion=0.0)
+# A scan with every setting on which the chain acts away from its nominal value.
+BUSY = Acquisition(
+    signal=-0.12,
+    display_gain=0.9,
+    black_shift=0.01,
+    speckle=1.2,
+    background=1.3,
+    defocus_um=6.0,
+    tilt=0.2,
+    tilt_angle=1.0,
+    vignette=0.1,
+    floaters=2,
+    motion=0.0,
+    tails=0.8,
+    processing=0.5,
+)
 
 
 @pytest.fixture(autouse=True)
@@ -301,26 +326,72 @@ def test_the_settings_of_a_scan_are_those_of_the_randomiser() -> None:
     assert chain.Acquisition is Acquisition and chain.QUIET is QUIET
 
 
+@pytest.mark.parametrize("setting, value", [("blinks", 1), ("motion", 1.0)])
+def test_a_setting_whose_step_the_chain_does_not_have_is_refused(
+    scene_of_eye: Scene, setting: str, value: float
+) -> None:
+    for scan in (CORE, NOISY):
+        with pytest.raises(NotImplementedError, match=rf"takes {setting} = 0(\.0)? only"):
+            acquire(scene_of_eye, 1, dataclasses.replace(scan, **{setting: value}))
+
+
 @pytest.mark.parametrize(
     "setting, value",
     [
         ("signal", -0.1),
-        ("background", 1.0),
+        ("background", 1.4),
         ("tilt", 0.2),
-        ("vignette", 0.1),
-        ("floaters", 1),
-        ("blinks", 1),
-        ("motion", 1.0),
-        ("tails", 1.0),
+        ("vignette", 0.15),
+        ("floaters", 2),
+        ("tails", 0.6),
     ],
 )
-def test_a_setting_whose_step_the_chain_does_not_have_is_refused(
+def test_a_setting_of_the_reflectance_the_noise_or_the_tails_acts(
     scene_of_eye: Scene, setting: str, value: float
 ) -> None:
-    scan = dataclasses.replace(CORE, **{setting: value})
+    """The six settings for which the chain was once without a step: each, changed
+    alone in the nominal scan without motion, gives another picture, and changes what
+    it is a setting of. The tails setting moves the slab that has tails and no other.
+    The other five move the static noise of every slab. On an AngioVue, whose flow
+    signal is a ratio, they leave the flow as it is while the reflectance stays above
+    the level from which a device loses its signal; of the five only the shadows of
+    these floaters reach below it, and dim the flow as well."""
+    nominal = acquire(scene_of_eye, 5, NOISY)
+    scan = dataclasses.replace(NOISY, **{setting: value})
 
-    with pytest.raises(NotImplementedError, match=rf"takes {setting} = 0(\.0)? only"):
-        acquire(scene_of_eye, 1, scan)
+    shot = acquire(scene_of_eye, 5, scan)
+
+    assert shot.record["acquisition"][setting] == value
+    differs = {
+        slab: not np.array_equal(shot.linear[slab], nominal.linear[slab])
+        for slab in shot.linear
+    }
+    assert differs == {"superficial": setting != "tails", "deep": True, "all": differs["all"]}
+    assert differs["all"] == differs["superficial"]
+    # the noise-free signal is that of the scene whatever the scan
+    for slab in shot.clean:
+        assert np.array_equal(shot.clean[slab], nominal.clean[slab])
+    # without static noise a picture is flow and tails, which the reflectance moves
+    # where it has fallen by more than half a decade and nowhere else
+    without_noise = acquire(scene_of_eye, 5, dataclasses.replace(scan, background=0.0))
+    of_nominal = acquire(scene_of_eye, 5, WITH_TAILS)
+    flow_moved = {
+        slab: not np.array_equal(without_noise.linear[slab], of_nominal.linear[slab])
+        for slab in of_nominal.linear
+    }
+    below_the_ramp = shot.record["reflectance_log10"] < -0.5
+    assert below_the_ramp.any() == (setting == "floaters")
+    if setting == "tails":
+        assert flow_moved == {"superficial": False, "deep": True, "all": False}
+    else:
+        assert set(flow_moved.values()) == {bool(below_the_ramp.any())}
+        # a picture is dimmer in such a shadow and as far beside it as the smoothing of
+        # the preset reaches, which is two pixels, and is brighter nowhere
+        changed = without_noise.linear["all"] != of_nominal.linear["all"]
+        near_a_shadow = ndimage.maximum_filter(below_the_ramp, size=5)
+        assert not changed[~near_a_shadow].any()
+        assert not below_the_ramp.any() or changed[below_the_ramp].mean() > 0.9
+        assert (without_noise.linear["all"] <= of_nominal.linear["all"]).all()
 
 
 def test_the_settings_whose_step_the_chain_does_not_have_can_be_read(
@@ -330,17 +401,8 @@ def test_the_settings_whose_step_the_chain_does_not_have_can_be_read(
     those are and at which value each does nothing, and take the scan with them."""
     off = settings_without_a_step()
 
-    assert off == {
-        "signal": 0.0,
-        "background": 0.0,
-        "tilt": 0.0,
-        "vignette": 0.0,
-        "floaters": 0,
-        "blinks": 0,
-        "motion": 0.0,
-        "tails": 0.0,
-    }
-    assert type(off["floaters"]) is int and type(off["blinks"]) is int
+    assert off == {"blinks": 0, "motion": 0.0}
+    assert type(off["blinks"]) is int and type(off["motion"]) is float
     assert set(off) < {field.name for field in dataclasses.fields(Acquisition)}
     # a scan that the randomiser drew is refused as it is and taken with them
     drawn = draw(scene_of_eye.preset, 3)
@@ -351,6 +413,13 @@ def test_the_settings_whose_step_the_chain_does_not_have_can_be_read(
     record = acquire(scene_of_eye, 1, taken, ["deep"]).record
     assert record["acquisition"] == dataclasses.asdict(taken)
     assert record["acquisition"]["speckle"] == drawn.speckle != 1.0
+    # every other setting of the scan is taken as it was drawn
+    assert all(
+        value == getattr(drawn, name)
+        for name, value in record["acquisition"].items()
+        if name not in off
+    )
+    assert drawn.background != 1.0 and drawn.tails != 1.0 and drawn.signal != 0.0
     # each of them alone at another value is refused, and no other setting is
     for name, value in off.items():
         with pytest.raises(NotImplementedError, match=rf"takes {name} = 0(\.0)? only"):
@@ -363,34 +432,34 @@ def test_the_settings_whose_step_the_chain_does_not_have_can_be_read(
 
 
 def test_the_nominal_scan_is_not_taken_yet(scene_of_eye: Scene) -> None:
-    """The nominal scan has static noise, tails and motion, which the chain does not
-    have: it is refused with its first such setting, and so is a scan that is drawn."""
+    """The nominal scan has motion, which the chain does not have: it is refused by
+    that setting, and so is a scan that is drawn."""
     for scan in (None, Acquisition(), draw(scene_of_eye.preset, 3)):
-        with pytest.raises(NotImplementedError, match="has no step for"):
+        with pytest.raises(NotImplementedError, match="has no step for residual motion"):
             acquire(scene_of_eye, 1, scan)
-    # the settings that the chain acts on are taken with any value
-    busy = Acquisition(
-        background=0.0,
-        tails=0.0,
-        motion=0.0,
-        speckle=1.2,
-        display_gain=0.9,
-        black_shift=0.01,
-        defocus_um=6.0,
-        processing=0.5,
-        tilt_angle=1.0,
+    # the settings that the chain acts on are taken with any value: a scan that is
+    # drawn, without its motion and its blink, is a scan that the chain takes
+    assert acquire(scene_of_eye, 1, BUSY, ["deep"]).record["acquisition"] == (
+        dataclasses.asdict(BUSY)
     )
-    assert acquire(scene_of_eye, 1, busy, ["deep"]).record["acquisition"]["speckle"] == 1.2
+    for seed in range(4):
+        drawn = dataclasses.replace(
+            draw(scene_of_eye.preset, seed, 1.0, "clinic"), **settings_without_a_step()
+        )
+        assert acquire(scene_of_eye, seed, drawn, ["deep"]).images["deep"].any()
 
 
 REFUSED_PRESETS: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {
     "volumes": ({"volumes": 3}, {}),
     "overlap_b": ({"overlap_b": -0.1}, {}),
     "scan_duty": ({"scan_duty": -1.0}, {}),
+    "flow_coupling": ({"flow_coupling": -1.0}, {}),
     "speckle_cv": ({"speckle_cv": -0.45}, {}),
     "speckle_corr": ({"speckle_corr": 1.0}, {}),
     "speckle_depth_um": ({"speckle_depth_um": 2000.0}, {}),
     "looks_max": ({"looks_max": 0.0}, {}),
+    "tail_weight": ({"tail_weight": -0.61}, {}),
+    "removal_residue": ({"removal_residue": -0.5}, {}),
     "smooth_px": ({"smooth_px": -0.5}, {}),
     "display.gamma": ({}, {"gamma": 0.0}),
     "display.levels": ({}, {"levels": 1}),
@@ -411,6 +480,117 @@ def test_a_preset_that_the_chain_cannot_compute_with_is_refused(
 
     with pytest.raises(ValueError, match=f"Field '{field}' of the preset 'angiovue_3mm' is"):
         acquire(made, 1, QUIET)
+
+
+def noisy(device: Preset, zone: int, **changes: Any) -> Preset:
+    """A preset with other numbers in one of its two noise zones."""
+    zones = list(device.noise)
+    zones[zone] = dataclasses.replace(zones[zone], **changes)
+    return dataclasses.replace(device, noise=(zones[0], zones[1]))
+
+
+@pytest.mark.parametrize("zone", [0, 1])
+@pytest.mark.parametrize(
+    "number", ["scale", "cells_min", "cells_per_um", "corr_fast_px", "corr_slow_px"]
+)
+def test_a_noise_zone_that_the_chain_cannot_compute_with_is_refused(
+    few: Tables, zone: int, number: str
+) -> None:
+    """A scale, a number of cells or a correlation below 0 is refused by the place of
+    the number in the preset, also in a scan that asks for no static noise."""
+    made = build_scene(*few, FLAT, noisy(small(), zone, **{number: -0.5}))
+
+    for scan in (QUIET, NOISY):
+        with pytest.raises(
+            ValueError,
+            match=rf"Field 'noise\.{zone}\.{number}' of the preset 'angiovue_3mm' is -0\.5",
+        ):
+            acquire(made, 1, scan)
+
+
+def test_a_filter_whose_kernel_would_take_memory_without_bound_is_refused() -> None:
+    """The chain filters with Gaussians: the beam over the fine grid, the smoothing and
+    the local background over a picture, and the fields of the static noise. The
+    kernel of a Gaussian is as long as its sigma, so a number without bound would take
+    memory without bound. A sigma of more than 256 pixels of the grid that is filtered
+    is refused, by the name of the number that makes it so long and before an array is
+    made: by the acquisition, and by each step that filters when it is called alone.
+
+    A scene holds its field with a border of three sigmas of the beam of its preset, so
+    a preset with a beam that is too wide gets as far as a scan only on a network with
+    a margin to match: 2.2 mm here."""
+    line = [vessel((0.0, 0.0), 0.0, 6.5, 60.0)]
+    tables, wide_margin = network(line), network(line, margin=2.2)
+    # the pitch of the small pattern is 10 um and its fine pixel 2.5 um
+    fine_um = 2.5
+    refused: list[tuple[Tables, Preset, Acquisition, str]] = [
+        (
+            tables,
+            small(smooth_px=1e9),
+            QUIET,
+            "Field 'smooth_px' of the preset 'angiovue_3mm'",
+        ),
+        (
+            tables,
+            shown(small(), local_background=(0.3, 1e12)),
+            QUIET,
+            r"Field 'display\.local_background' of the preset",
+        ),
+        (tables, noisy(small(), 0, corr_fast_px=1e9), QUIET, r"'noise\.0\.corr_fast_px' of"),
+        (
+            tables,
+            noisy(small(), 1, corr_slow_px=257.0),
+            NOISY,
+            r"'noise\.1\.corr_slow_px' of",
+        ),
+        (
+            wide_margin,
+            small(beam_fwhm_um=257.5 * FWHM_PER_SIGMA * fine_um, scan_duty=0.0),
+            QUIET,
+            r"sigma of 257\.5 fine pixels .* field 'beam_fwhm_um' of the preset "
+            r"'angiovue_3mm' is 1515\.",
+        ),
+        (tables, small(scan_duty=1e9), QUIET, r"its field 'scan_duty' 1000000000\.0"),
+        (
+            tables,
+            small(),
+            dataclasses.replace(QUIET, defocus_um=1e9),
+            r"setting 'defocus_um' of the acquisition is 1000000000\.0",
+        ),
+    ]
+    tracemalloc.start()
+    try:
+        for of_network, device, scan, sentence in refused:
+            made = build_scene(*of_network, FLAT, device)
+            with pytest.raises(ValueError, match=sentence):
+                acquire(made, 1, scan)
+        with pytest.raises(ValueError, match="beam of a scan .* no more than 256 pixels"):
+            cell_under_beam(made.cell(12), (1.0, 257.0), 0.32)
+        with pytest.raises(ValueError, match=r"smoothing of a picture \(smooth_px\) .* got"):
+            merged([np.zeros((8, 8))], 1e9)
+        wide = Display(0.0, 1.0, None, 255, 1.0, 256, None, (0.3, 1e9), 0.0)
+        with pytest.raises(ValueError, match="local background of a display .* got"):
+            processed(np.zeros((8, 8)), wide, 1.0, 10.0)
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    assert peak < 50 * MB
+    # where a scan asks for no processing the local background is not computed
+    assert not processed(np.zeros((8, 8)), wide, 0.0, 10.0).any()
+    # and the longest filters that are taken are taken: a smoothing over 256 pixels, a
+    # noise that is correlated over 256 pixels along the rows of a picture, which are
+    # then each of one level, and a beam with a sigma of 256 fine pixels, under which a
+    # capillary is next to nothing
+    most = noisy(small(smooth_px=256.0), 0, corr_fast_px=256.0)
+    blurred = acquire(build_scene(*tables, FLAT, most), 1, NOISY, ["superficial"])
+    along_rows = blurred.linear["superficial"].std(axis=1).max()
+    assert along_rows < 0.001 < 0.02 < blurred.linear["superficial"].mean(axis=1).std()
+    tiny = {"field_mm": 0.1, "a_scans": 10, "b_scans": 10, "export_pixels": 10}
+    widest = preset(
+        "angiovue_3mm", **tiny, beam_fwhm_um=255.9 * FWHM_PER_SIGMA * fine_um, scan_duty=0.0
+    )
+    far_out = acquire(build_scene(*wide_margin, FLAT, widest), 1, QUIET, ["superficial"])
+    assert 0.0 < far_out.clean["superficial"].max() < 0.03
 
 
 def test_a_gain_below_0_and_a_white_without_its_slab_are_refused(few: Tables) -> None:
@@ -437,17 +617,25 @@ def test_without_a_limit_on_the_looks_a_picture_has_no_unit(few: Tables) -> None
 # ----------------------------------------------------------------------------
 # what a seed fixes
 # ----------------------------------------------------------------------------
-def test_the_same_call_gives_the_same_arrays(scene_of_eye: Scene) -> None:
-    first = acquire(scene_of_eye, 11, CORE)
-    acquire(scene_of_eye, 12, CORE, ["deep"])
-    acquire(scene_of_eye, 11, dataclasses.replace(CORE, defocus_um=5.0), ["all"])
-    again = acquire(scene_of_eye, 11, CORE)
+@pytest.mark.parametrize("scan", [CORE, BUSY], ids=["core", "busy"])
+def test_the_same_call_gives_the_same_arrays(scene_of_eye: Scene, scan: Acquisition) -> None:
+    first = acquire(scene_of_eye, 11, scan)
+    acquire(scene_of_eye, 12, scan, ["deep"])
+    acquire(scene_of_eye, 11, dataclasses.replace(scan, defocus_um=5.0), ["all"])
+    again = acquire(scene_of_eye, 11, scan)
 
     assert_same_shot(first, again)
+    for key in ("reflectance_log10", "replica", "replica_left", "removed_flow"):
+        np.testing.assert_equal(first.record[key], again.record[key])
+    np.testing.assert_equal(
+        first.record["reflectance_parts"], again.record["reflectance_parts"]
+    )
     # the arrays of a shot are its own
     assert not np.shares_memory(first.images["deep"], first.raw["deep"])
     first.images["deep"][:] = 0
+    first.record["replica"]["deep"][:] = True
     assert again.images["deep"].any() and again.raw["deep"].any()
+    assert not again.record["replica"]["deep"].all()
 
 
 def test_a_fresh_process_gives_the_same_shot() -> None:
@@ -473,23 +661,31 @@ def test_a_fresh_process_gives_the_same_shot() -> None:
     assert len(here) == 4 * 3 + 1 and json.loads(printed) == here
 
 
+@pytest.mark.parametrize("scan", [CORE, BUSY], ids=["core", "busy"])
 @pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
 def test_one_slab_alone_is_the_slab_that_it_is_with_the_others(
-    eye: Tables, name: str
+    eye: Tables, name: str, scan: Acquisition
 ) -> None:
     """Also on a device that takes its white from the superficial picture, which is then
-    computed for the white and not returned."""
+    computed for the white and not returned; and in a scan with static noise, whose
+    fields every slab shares, with tails and with the shadows of floaters."""
     made = build_scene(*eye, FLAT, small(name))
 
-    together = acquire(made, 4, CORE)
+    together = acquire(made, 4, scan)
     for slab in made.preset.slabs:
-        alone = acquire(made, 4, CORE, [slab])
+        alone = acquire(made, 4, scan, [slab])
         assert list(alone.images) == [slab]
         for part in ("images", "linear", "clean", "raw"):
             of_all, of_one = getattr(together, part), getattr(alone, part)
             assert list(of_one) == ([slab] if slab in of_all else [])
             if slab in of_all:
                 assert np.array_equal(of_one[slab], of_all[slab]), (slab, part)
+        for mask in ("replica", "replica_left", "removed_flow"):
+            assert list(alone.record[mask]) == [slab]
+            assert np.array_equal(alone.record[mask][slab], together.record[mask][slab])
+        assert np.array_equal(
+            alone.record["reflectance_log10"], together.record["reflectance_log10"]
+        )
         assert alone.record["white"] == together.record["white"]
         assert alone.record["counts"]["lumen_unseen"][slab] == (
             together.record["counts"]["lumen_unseen"][slab]
@@ -532,7 +728,7 @@ def test_a_vessel_far_below_every_slab_changes_no_picture(eye: Tables) -> None:
 
 def test_no_result_depends_on_what_a_scene_keeps(scene_of_eye: Scene) -> None:
     keeping, forgetful = scene_of_eye, scene_of_eye.without_cache()
-    for scan in (CORE, dataclasses.replace(CORE, defocus_um=7.5)):
+    for scan in (CORE, dataclasses.replace(CORE, defocus_um=7.5), NOISY, BUSY):
         assert_same_shot(acquire(keeping, 21, scan), acquire(forgetful, 21, scan))
     assert forgetful.cached_beams == ()
 
@@ -544,11 +740,11 @@ def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
 
     This is the rule on a small pattern: 100 A-scans a side, the memory that Python
     counts for its own arrays, a growth below a fifth of what one width of the beam
-    takes, and a defocus that the test plants, because the chain refuses the scans that
-    ``draw`` gives while most of their settings have no step. The rule as it is meant
-    for a device, on the pattern of ``angiovue_3mm`` with drawn scans and by the
-    resident size of the process (less than 50 MB more after the third of 30 scans),
-    is a test for the chain that takes a drawn scan."""
+    takes, and a defocus that the test plants in scans that are drawn and then given
+    no motion and no blink, for which the chain has no step. The rule as it is meant
+    for a device, on the pattern of ``angiovue_3mm`` with scans as they are drawn and
+    by the resident size of the process (less than 50 MB more after the third of 30
+    scans), is a test for the chain that takes a drawn scan."""
     made = build_scene(*eye, FLAT, small())
     device = made.preset
     assert made.cached_beams == ()
@@ -566,14 +762,8 @@ def test_a_scene_keeps_the_cells_of_two_beams(eye: Tables) -> None:
         for seed in range(30):
             scan = dataclasses.replace(
                 draw(device, seed, 1.0, "clinic"),
-                signal=0.0,
-                background=0.0,
-                tilt=0.0,
-                vignette=0.0,
-                floaters=0,
                 blinks=0,
                 motion=0.0,
-                tails=0.0,
                 defocus_um=3.0 + 0.5 * seed if seed % 3 == 2 else 0.0,
             )
             acquire(made, seed, scan, ["superficial"])
@@ -598,6 +788,7 @@ def test_the_tables_and_the_scene_are_the_same_after_a_scan(eye: Tables) -> None
 
     shot = acquire(made, 5, CORE)
     acquire(made, 6, dataclasses.replace(CORE, defocus_um=4.0))
+    acquire(made, 7, BUSY)
 
     assert fingerprint(nodes, segments, meta, FLAT) == before
     for name, array in arrays_of(made).items():
@@ -1347,7 +1538,9 @@ def test_the_speckle_setting_changes_the_grain_and_not_the_plateau(
     wide_vessels: tuple[Scene, list[int], list[float]],
 ) -> None:
     """A picture is in units of V of its own scan: more speckle makes its wide vessels
-    grainier and leaves them as bright."""
+    grainier and leaves them as bright. Over eight seeds the plateau of the wide
+    vessels is the same within 1 % at the two settings, and so it is in a scan with
+    static noise and tails, which lie far below a wide vessel."""
     made, rows, _ = wide_vessels
     level, grain = {}, {}
 
@@ -1356,14 +1549,20 @@ def test_the_speckle_setting_changes_the_grain_and_not_the_plateau(
         lines = np.stack(
             [
                 acquire(made, seed, scan, ["superficial"]).linear["superficial"][rows, 20:-20]
-                for seed in (1, 2, 3, 4)
+                for seed in range(1, 9)
             ]
         )
         level[setting] = lines.mean(axis=(0, 2))
         grain[setting] = float((lines.std(axis=2) / lines.mean(axis=2)).mean())
+        nominal = dataclasses.replace(NOISY, speckle=setting)
+        with_noise = acquire(made, 8, nominal, ["superficial"]).linear["superficial"]
+        assert (with_noise[rows, 20:-20] != lines[-1]).mean() < 0.001
 
     assert level[0.8] == pytest.approx(np.ones(len(rows)), abs=0.02)
     assert level[1.25] == pytest.approx(np.ones(len(rows)), abs=0.02)
+    assert level[0.8].mean() == pytest.approx(level[1.25].mean(), rel=0.01)
+    assert level[0.8].mean() == pytest.approx(1.0, abs=0.01)
+    assert level[1.25].mean() == pytest.approx(1.0, abs=0.01)
     assert grain[1.25] > 1.4 * grain[0.8] > 0.1
 
 
@@ -1380,6 +1579,32 @@ def test_two_seeds_give_speckle_that_has_nothing_in_common(
     assert pictures[0].size >= 2000 and min(picture.min() for picture in pictures) > 0.4
     for first, second in ((0, 1), (0, 2), (1, 2)):
         assert abs(np.corrcoef(pictures[first], pictures[second])[0, 1]) < 0.08
+
+
+def test_two_seeds_give_static_noise_that_has_nothing_in_common() -> None:
+    """On a field without vessels a picture is its static noise. The backgrounds of
+    two scans are correlated by less than 0.02, in every slab; in one scan the slabs
+    share the fields of the two zones, so the slab of both complexes goes with each of
+    the other two."""
+    device = PRESETS["angiovue_3mm"]
+    made = build_scene(*om.empty_field(device.field_mm), FLAT, device)
+
+    one, other = (acquire(made, seed, NOISY).linear for seed in (5, 6))
+
+    found = {
+        slab: float(np.corrcoef(one[slab].ravel(), other[slab].ravel())[0, 1])
+        for slab in device.slabs
+    }
+    print(f"\ncorrelation of the background of two seeds: {found}")
+    for slab in device.slabs:
+        assert one[slab].size > 90_000 and (one[slab] > 0).mean() > 0.95
+        assert abs(found[slab]) < 0.02, slab
+    within = {
+        pair: float(np.corrcoef(one[pair[0]].ravel(), one[pair[1]].ravel())[0, 1])
+        for pair in (("superficial", "deep"), ("superficial", "all"), ("deep", "all"))
+    }
+    assert abs(within[("superficial", "deep")]) < 0.02
+    assert within[("superficial", "all")] > 0.2 and within[("deep", "all")] > 0.5
 
 
 def test_the_brightness_of_a_capillary_does_not_step_with_its_depth() -> None:
@@ -1746,7 +1971,9 @@ PIXELS_HELD = [((37 * number + 11) % 100, (53 * number + 29) % 100) for number i
 @pytest.mark.parametrize("name", list(PRESETS))
 def test_the_forms_change_no_picture_of_a_preset(eye: Tables, name: str) -> None:
     """Every preset keeps the forms with which its numbers were set, so its pictures
-    are the pictures that it gave before it had a form to choose."""
+    are the pictures that it gave before it had a form to choose. They are also the
+    pictures that the chain gave before it had reflectance, static noise and tails:
+    the scan with speckle and nothing else passes through those steps as it is."""
     held = SHOTS_BEFORE_THE_FORMS[name]
     rows, columns = (list(axis) for axis in zip(*PIXELS_HELD))
 
@@ -1770,6 +1997,46 @@ def test_the_forms_change_no_picture_of_a_preset(eye: Tables, name: str) -> None
             "chain builds it otherwise, or a numerical library rounds a pixel to another "
             "grey level (see SHOTS_BEFORE_THE_FORMS)."
         )
+
+
+@pytest.mark.parametrize("name", ["angiovue_3mm", "triton_3mm", "plex_3mm"])
+def test_a_step_with_nothing_to_add_leaves_every_array_as_it_is(
+    eye: Tables, name: str
+) -> None:
+    """Reflectance, static noise and tails leave the core of the chain as it is: a scan
+    in which one of them runs and has nothing to add gives, bit for bit, the arrays of
+    the scan with speckle and nothing else. Tails of the weight 0; the static noise of
+    zones without a level; a scan as a whole that is weaker or stronger, which moves
+    the noise alone while the reflectance stays above the level at which a device loses
+    its signal; and the direction of a tilt that the scan does not have."""
+    device = small(name)
+    core = acquire(build_scene(*eye, FLAT, device), 1, CORE)
+    silent = tuple(dataclasses.replace(zone, scale=0.0, offset=0.0) for zone in device.noise)
+    cases = {
+        "tails without a weight": (
+            dataclasses.replace(device, tail_weight=0.0),
+            dataclasses.replace(CORE, tails=1.0),
+        ),
+        "noise without a level": (
+            dataclasses.replace(device, noise=(silent[0], silent[1])),
+            dataclasses.replace(CORE, background=1.0),
+        ),
+        "a weaker scan": (device, dataclasses.replace(CORE, signal=-0.2)),
+        "a stronger scan": (device, dataclasses.replace(CORE, signal=0.15)),
+        "a direction without a tilt": (device, dataclasses.replace(CORE, tilt_angle=2.0)),
+    }
+
+    for case, (of_case, scan) in cases.items():
+        shot = acquire(build_scene(*eye, FLAT, of_case), 1, scan)
+        assert digests(shot) == digests(core), case
+        assert shot.record["white"] == core.record["white"], case
+        for mask in ("replica", "replica_left", "removed_flow"):
+            assert not any(found.any() for found in shot.record[mask].values()), case
+    # where the device removes projections, the picture before the removal is the
+    # picture: nothing was there to remove
+    assert list(core.raw) == [slab for slab, rule in device.slabs.items() if rule.removal]
+    for slab, picture in core.raw.items():
+        assert np.array_equal(picture, core.images[slab])
 
 
 def test_the_numbers_of_a_shot_that_are_held_tell_one_shot_from_another(eye: Tables) -> None:
@@ -2110,6 +2377,56 @@ def test_a_slab_under_the_looks_that_are_seen_shows_nothing_of_a_trunk(
         assert np.array_equal(trunk_alone.clean[slab], quiet.clean[slab]), slab
 
 
+def test_a_trunk_leaves_its_tail_in_the_slabs_under_it(under_a_trunk: Scene) -> None:
+    """With tails the slab that begins under the looks of the trunk reads the tail
+    weight of the preset over its axis, in units of V: the tail is the largest of the
+    looks that an A-scan sees above the slab, with a speckle of its own, times that
+    weight. The deep slab, from which the device removes projections, reads what the
+    removal leaves of it. A slab from the inner surface has no tail, and the capillary
+    under the trunk is in no picture."""
+    made = under_a_trunk
+    device = made.preset
+    over_axis = (35, slice(20, -20))
+    assert (device.tail_weight, device.removal_residue) == (0.61, 0.55)
+    assert device.slabs["deep"].removal and not device.slabs["below"].removal
+
+    shots = [acquire(made, seed, WITH_TAILS) for seed in range(1, 9)]
+    without_tails = [acquire(made, seed, CORE) for seed in range(1, 9)]
+
+    over = {
+        slab: float(np.mean([shot.linear[slab][over_axis].mean() for shot in shots]))
+        for slab in device.slabs
+    }
+    print(f"\nover the axis of the trunk, of V: {over}")
+    assert over["below"] == pytest.approx(device.tail_weight, rel=0.05)
+    assert over["deep"] == pytest.approx(
+        device.removal_residue * device.tail_weight, rel=0.05
+    )
+    for shot, core in zip(shots, without_tails):
+        # the tail of a scan is the residue of it at every place where the slab has no
+        # flow of its own, and the two are one speckle
+        assert shot.linear["deep"][over_axis] == pytest.approx(
+            device.removal_residue * shot.linear["below"][over_axis], rel=1e-5
+        )
+        assert shot.record["replica"]["deep"][over_axis].all()
+        assert shot.record["replica_left"]["deep"][over_axis].all()
+        assert not shot.record["removed_flow"]["deep"].any()
+        # the slabs from the inner surface are the slabs of the scan without tails
+        for slab in ("superficial", "all"):
+            assert np.array_equal(shot.linear[slab], core.linear[slab]), slab
+            assert not shot.record["replica"][slab].any()
+        # and the capillary beside the trunk, over which nothing lies, is as it was
+        assert np.array_equal(shot.linear["deep"][70:90], core.linear["deep"][70:90])
+        assert not shot.record["replica"]["deep"][70:90].any()
+    # the capillary under the trunk is in no picture: the scene without it gives the
+    # pictures of the scene with it
+    without = level_vessels(device, [80.0, 6.5], [46.0, 150.0], [35, 80])
+    trunk_alone = acquire(build_scene(*without, FLAT, device), 1, WITH_TAILS)
+    for slab in device.slabs:
+        assert np.array_equal(trunk_alone.linear[slab], shots[0].linear[slab]), slab
+        assert np.array_equal(trunk_alone.images[slab], shots[0].images[slab]), slab
+
+
 def test_the_record_counts_the_lumen_that_no_slab_holds_and_that_no_a_scan_sees(
     under_a_trunk: Scene,
 ) -> None:
@@ -2368,13 +2685,34 @@ def test_the_gain_of_a_slab_scales_its_flow(few: Tables) -> None:
     assert shots[1.0].linear["all"][upper] == pytest.approx(
         1.05 * shots[1.0].linear["superficial"][upper], rel=1e-6
     )
-    # on a field without vessels the picture of a slab is the same for every gain
+    # on a field without vessels the picture of a slab is the same for every gain: black
+    # without static noise, and with it the noise, on which the gain does not act
     nodes, segments, meta = om.empty_field(1.0)
-    for slabs in (rules, doubled):
-        empty = acquire(build_scene(nodes, segments, meta, FLAT, small(slabs=slabs)), 8, CORE)
+    of_noise = []
+    for slabs in (rules, doubled, without):
+        made = build_scene(nodes, segments, meta, FLAT, small(slabs=slabs))
+        empty = acquire(made, 8, CORE)
         assert all(not picture.any() for picture in empty.images.values())
         assert empty.record["counts"]["lumen_outside_slabs"] == 0.0
         assert set(empty.record["counts"]["lumen_unseen"].values()) == {0.0}
+        of_noise.append(acquire(made, 8, NOISY))
+    for slab in rules:
+        assert of_noise[0].linear[slab].mean() > 0.05 and of_noise[0].images[slab].any()
+        for other in of_noise[1:]:
+            assert np.array_equal(other.linear[slab], of_noise[0].linear[slab]), slab
+            assert np.array_equal(other.images[slab], of_noise[0].images[slab]), slab
+    # and in a scan with tails the gain of a slab acts on its own flow, not on the tail
+    # that the vessels above it leave in it: where the tail is all that the deep slab
+    # shows, the slab shows the same with any gain
+    for gain, slabs in ((1.0, rules), (2.0, doubled)):
+        shots[gain] = acquire(build_scene(*few, FLAT, small(slabs=slabs)), 8, WITH_TAILS)
+    left = [shots[gain].record["replica_left"]["deep"] for gain in (1.0, 2.0)]
+    tail_alone, flow_alone = left[0] & left[1], ~left[0] & ~left[1]
+    once, twice = shots[1.0].linear["deep"], shots[2.0].linear["deep"]
+    assert tail_alone.sum() > 200 and once[tail_alone].min() > 0.0
+    assert np.array_equal(twice[tail_alone], once[tail_alone])
+    assert (once[flow_alone] > 0.5).sum() > 200
+    assert twice[flow_alone] == pytest.approx(2.0 * once[flow_alone], rel=1e-6)
 
 
 def test_the_display_gain_and_the_black_of_a_scan(few: Tables) -> None:
@@ -2637,10 +2975,16 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     ):
         assert record[name].shape == (100, 100) and record[name].dtype == kind, name
         assert (record[name] == value).all(), name
+    # the reflectance by its four parts, each a map of its own, and three masks of
+    # where a tail acted, by slab: nothing in this scan
+    assert list(record["reflectance_parts"]) == ["signal", "vignette", "tilt", "floaters"]
+    for part in record["reflectance_parts"].values():
+        assert part.shape == (100, 100) and part.dtype == np.float32 and not part.any()
     for name in ("replica", "replica_left", "removed_flow"):
         assert list(record[name]) == ["superficial", "deep"]
         assert all(
-            mask.dtype == np.bool_ and not mask.any() for mask in record[name].values()
+            mask.dtype == np.bool_ and mask.shape == (100, 100) and not mask.any()
+            for mask in record[name].values()
         )
     counts = record["counts"]
     assert list(counts) == [
@@ -2665,7 +3009,7 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
     plain = {
         key: value
         for key, value in plain.items()
-        if key not in ("replica", "replica_left", "removed_flow")
+        if key not in ("reflectance_parts", "replica", "replica_left", "removed_flow")
     }
     assert list(plain) == [
         "preset",
@@ -2726,6 +3070,47 @@ def test_the_record_of_a_shot(eye: Tables) -> None:
         len(acquire(build_scene(*eye, FLAT, small("triton_3mm")), 1, QUIET).record["volumes"])
         == 1
     )
+
+
+def test_the_record_of_a_scan_with_reflectance_noise_and_tails(scene_of_eye: Scene) -> None:
+    """The record says what the reflectance of the scan was, part by part, and where a
+    tail acted: every key of a scan with nothing of the kind, with what happened."""
+    shot = acquire(scene_of_eye, 5, BUSY)
+    of_core = acquire(scene_of_eye, 5, CORE).record
+
+    record = shot.record
+    assert list(record) == list(of_core)
+    assert record["acquisition"] == dataclasses.asdict(BUSY)
+    # the reflectance is the sum of its parts: the level of the scan, and three that
+    # only take away
+    parts = record["reflectance_parts"]
+    assert list(parts) == ["signal", "vignette", "tilt", "floaters"]
+    assert (parts["signal"] == np.float32(BUSY.signal)).all()
+    for name in ("vignette", "tilt", "floaters"):
+        assert parts[name].dtype == np.float32 and parts[name].shape == (100, 100)
+        assert parts[name].max() <= 0.0 > parts[name].min(), name
+    total = sum(part.astype(np.float64) for part in parts.values())
+    assert record["reflectance_log10"].dtype == np.float32
+    assert record["reflectance_log10"] == pytest.approx(total, abs=1e-6)
+    # the vignette is strongest in the corners and nothing at the centre
+    assert parts["vignette"][0, 0] == pytest.approx(-BUSY.vignette * 0.99**4, rel=1e-6)
+    assert abs(parts["vignette"][49:51, 49:51]).max() < 1e-8
+    # the masks: on the grid of the A-scans, by the slabs asked for; a slab from the
+    # inner surface has no tail, and the deep slab of this eye has
+    for name in ("replica", "replica_left", "removed_flow"):
+        assert list(record[name]) == ["superficial", "deep", "all"]
+        for slab, mask in record[name].items():
+            assert mask.dtype == np.bool_ and mask.shape == (100, 100)
+            assert mask.any() == (slab == "deep"), (name, slab)
+    replica, left = record["replica"]["deep"], record["replica_left"]["deep"]
+    assert 0.02 < left.mean() < replica.mean() < 0.5
+    # what the removal leaves of a tail is less than the tail: it stands out at fewer
+    # places, and at none where the tail did not
+    assert not (left & ~replica).any()
+    # the part of a scan that the chain does not have is as it is in every record
+    for name in ("rise", "line_gain", "blink", "displacement_um", "doubling_um"):
+        assert np.array_equal(record[name], of_core[name]), name
+    assert record["volumes"][0]["events"] == [] and record["strips"] == []
 
 
 # ----------------------------------------------------------------------------
@@ -2895,12 +3280,71 @@ def test_the_first_check_of_the_core_on_a_cached_network(
         assert least <= found[key] <= most, (key, found[key])
 
 
+@pytest.mark.parametrize("flow", ["saturated", "by the speeds of the network"])
+def test_the_trunks_of_a_wide_field_are_not_in_the_deep_slab(
+    flow: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A field of 6 mm holds the trunks of an eye, and a deep slab shows of a trunk
+    what its tail is, not the trunk: on an AngioVue, which removes nothing at 6 mm, the
+    deep picture reads 0.55 to 0.70 V where the superficial picture has a wide vessel
+    (real pictures of that device: 0.63; a chain in which every look of a trunk reaches
+    the deep slab: 0.96); on a Triton, which removes projections, the deep picture is
+    over those vessels neither brighter nor darker than beside them, a copy between
+    -0.2 and +0.2 (real pictures: -0.05; such a chain: +0.75). Each is the mean of two
+    scans of a test eye that is not part of the package (``octa_gate/`` in the cache
+    directory, with its layer file), in the nominal scan without motion: once with the
+    response to flow off, with which the two windows were set, and once with the speeds
+    that the network has."""
+    nodes, segments, meta, layer_grid = cached("2001_fovea6mm")
+    if layer_grid is None:
+        pytest.skip("not cached: the layer file of the network 2001_fovea6mm")
+    changes = {"flow_alpha_per_ms": 0.0} if flow == "saturated" else {}
+    found = {}
+    for name in ("angiovue_6mm_hd", "triton_6mm"):
+        device = preset(name, **changes)
+        tables = legacy_network(nodes, segments, meta, layer_grid=layer_grid)
+        made = build_scene(*tables, device)
+        of_seeds = []
+        for seed in (1, 2):
+            shot = acquire(made, seed, NOISY, ["superficial", "deep"])
+            pictures = {slab: grey.astype(np.float32) for slab, grey in shot.images.items()}
+            valid = om.valid_mask(device.name, shot.images["deep"].shape)
+            scan = om.measure_scan(pictures, made.grid.pitch_um, valid)
+            deep = scan["deep"]
+            of_seeds.append(
+                (
+                    deep["pair_deep_on_wide"] / scan["superficial"]["V"],
+                    deep["pair_copy_of_wide_vessels"],
+                    deep["pair_correlation"],
+                )
+            )
+        found[name] = np.mean(of_seeds, axis=0)
+
+    with capsys.disabled():
+        print(
+            f"\ntrunks in the deep slab, flow {flow}: "
+            + "; ".join(
+                f"{name} on wide vessels {on_wide:.3f} V, copy {copy:+.3f}, "
+                f"correlation {correlation:.3f}"
+                for name, (on_wide, copy, correlation) in found.items()
+            )
+        )
+    assert not PRESETS["angiovue_6mm_hd"].slabs["deep"].removal
+    assert PRESETS["triton_6mm"].slabs["deep"].removal
+    assert 0.55 <= found["angiovue_6mm_hd"][0] <= 0.70
+    assert -0.2 <= found["triton_6mm"][1] <= 0.2
+    # without a removal the copy of the trunks is plain to see, and with it it is not
+    assert found["angiovue_6mm_hd"][1] > 0.3 and found["angiovue_6mm_hd"][2] > 0.3
+    assert abs(found["triton_6mm"][2]) < 0.15
+
+
 # ----------------------------------------------------------------------------
 # what a scan costs
 # ----------------------------------------------------------------------------
-# Builds the scene of a dense network in a process of its own, scans it twice and
-# measures the first scan. Prints the pieces of the scene; the seconds of the build, of
-# the first scan, of the second and of the measures, first as the time that the
+# Builds the scene of a dense network in a process of its own, scans it twice with
+# speckle and nothing else and once more with static noise and tails, and measures the
+# first scan. Prints the pieces of the scene; the seconds of the build, of the first
+# scan, of the second, of the third and of the measures, first as the time that the
 # processor worked for the process and then by the clock; and the peak of the process in
 # MB (nan where the system does not keep it).
 COST_SCRIPT = """
@@ -2910,6 +3354,7 @@ sys.path.insert(0, sys.argv[3])
 import octa_helpers
 from vivarium_eye_vessels.octa.acquire import acquire
 from vivarium_eye_vessels.octa.presets import PRESETS
+from vivarium_eye_vessels.octa.randomise import Acquisition
 from vivarium_eye_vessels.octa.scene import build_scene
 from vivarium_eye_vessels.vnv import octa_measures as om
 
@@ -2926,6 +3371,8 @@ done()
 shot = acquire(made, 1, octa_helpers.CORE)
 done()
 acquire(made, 2, octa_helpers.CORE)
+done()
+acquire(made, 2, Acquisition(motion=0.0))
 done()
 pictures = {"superficial": shot.images["superficial"].astype(np.float32)}
 valid = om.valid_mask(device.name, pictures["superficial"].shape)
@@ -2956,10 +3403,10 @@ def test_what_a_scan_costs(
     """A scene of 90,000 segments at 3 mm, built, scanned and measured, stays under 0.9
     GB, and one of 370,000 at 6 mm under 2 GB: the whole process. The seconds are
     printed, as the time that the processor worked for the process and, in brackets, by
-    the clock. At 3 mm a build of more than 40 s or a first scan of more than 10 s of
-    work is warned of and not failed. The work is what one core does, however busy the
-    machine is: by the clock a scan takes as much longer as other jobs take of the
-    cores."""
+    the clock. At 3 mm a build of more than 40 s or a scan of more than 10 s of work,
+    the first of a scene or one with static noise and tails, is warned of and not
+    failed. The work is what one core does, however busy the machine is: by the clock a
+    scan takes as much longer as other jobs take of the cores."""
     ran = subprocess.run(
         [sys.executable, "-c", COST_SCRIPT, device, str(spacing), str(Path(__file__).parent)],
         check=True,
@@ -2969,23 +3416,24 @@ def test_what_a_scan_costs(
     )
 
     in_field, *seconds, peak_mb = (float(number) for number in ran.stdout.split())
-    built, first, second, measured = seconds[:4]
-    by_clock = seconds[4:]
+    built, first, second, nominal, measured = seconds[:5]
+    by_clock = seconds[5:]
 
     with capsys.disabled():
         print(
             f"\n{device}, {in_field:,.0f} segments: scene built in {built:.1f} s "
             f"({by_clock[0]:.1f} s by the clock), first scan {first:.1f} s "
             f"({by_clock[1]:.1f} s; with the cells under the beam), second scan "
-            f"{second:.1f} s ({by_clock[2]:.1f} s), measures of one picture "
-            f"{measured:.1f} s ({by_clock[3]:.1f} s), peak of the process {peak_mb:.0f} MB"
+            f"{second:.1f} s ({by_clock[2]:.1f} s), a scan with static noise and tails "
+            f"{nominal:.1f} s ({by_clock[3]:.1f} s), measures of one picture "
+            f"{measured:.1f} s ({by_clock[4]:.1f} s), peak of the process {peak_mb:.0f} MB"
         )
-    assert segments <= in_field < 1.1 * segments and len(by_clock) == 4
-    if device == "angiovue_3mm" and (built > 40.0 or first > 10.0):
+    assert segments <= in_field < 1.1 * segments and len(by_clock) == 5
+    if device == "angiovue_3mm" and (built > 40.0 or max(first, nominal) > 10.0):
         warnings.warn(
             f"A scene of {in_field:,.0f} segments for {device} was built in {built:.1f} s "
-            f"and scanned in {first:.1f} s of work on one core: more than 40 s or more "
-            "than 10 s.",
+            f"and scanned in {first:.1f} s of work on one core, and with static noise "
+            f"and tails in {nominal:.1f} s: more than 40 s or more than 10 s.",
             stacklevel=1,
         )
     if math.isnan(peak_mb):

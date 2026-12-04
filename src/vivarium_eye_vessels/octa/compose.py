@@ -1,0 +1,553 @@
+"""What a scan of the OCTA instrument lays beside the flow of a slab, and how the picture
+of a slab is composed of it: the reflectance of the scan, the static noise of the tissue,
+the tails that vessels leave in the slabs below them, and the removal of those tails.
+
+The flow of a slab is what the acquisition projects of the blood that moves in it
+(:mod:`~vivarium_eye_vessels.octa.acquire`). A picture holds more than that. Tissue that
+does not move gives a signal as well, the static noise. A vessel leaves a copy of itself
+in every slab below it, its tail. Where the eye reflects less light, the noise falls and,
+further down, the flow is lost. And the software of a device takes the tails out of a
+deep slab again, more or less.
+
+    log_r, parts = reflectance((304, 304), acquisition, seed)
+    of_flow = flow_factor(log_r, acquisition.signal, preset.flow_coupling)
+    fields = zone_fields(scene, seed)
+    noise = static_noise(scene, fields, "deep", unit, noise_gain(log_r), acquisition.background)
+    weight = tail_weights(scene, "deep")
+    made = composed(flow, tail, noise, preset.slabs["deep"], preset.removal_residue, unit)
+    made.linear, made.raw, made.replica
+
+Every array is on the grid of the A-scans of a picture, rows from the superior edge down
+and columns from the smallest x, unless a function says otherwise.
+
+**Reflectance** (:func:`reflectance`). The logarithm (base 10) of the reflectance at
+every A-scan, relative to the median scan, is the ``signal`` of the scan, less a
+``vignette`` that grows towards the corners of the field, less a ``tilt`` that grows from
+one edge to the other in the direction ``tilt_angle``, less the shadows of its
+``floaters``. With u and v the place of an A-scan in the field, each from -1 to 1, u
+growing with x and v with y, the vignette is ``vignette`` x ((u^2 + v^2) / 2)^2 and the
+tilt ``tilt`` x (u cos a + v sin a + 1) / 2, not below 0 and not above the tilt itself.
+A floater is an ellipse with a Gaussian profile, which ends where it has fallen to a
+part in 1e30 of its depth; at a place that several cover, the deepest shadow stands.
+Their places, sizes, directions and depths come from a generator of their own, six
+uniform numbers for each floater in turn: the centre along u, the centre along v, the
+length, the width, the angle and the depth. A scan with one floater more has the
+floaters that it had. The sizes and the shapes of floaters are assumed.
+
+The reflectance acts twice. The static noise is multiplied by :func:`noise_gain`: 1 +
+2.164 for every decade, the line of Gao et al. 2016 for the mean background of an
+avascular zone against the signal strength of a scan, and not below 0.55, where that
+paper finds the fall to end. The flow and the tails are multiplied by
+:func:`flow_factor`: the flow is lost where the reflectance falls to the level at which
+a device masks its signal, one decade below the median scan, and is whole from half a
+decade below it; and on a device whose flow signal follows the reflectance
+(``flow_coupling`` of the preset) it follows the reflectance of the place, but not the
+level of the scan as a whole, which the display of such a device evens out.
+
+**Static noise** (:func:`zone_fields`, :func:`static_noise`). A preset has two depth
+zones, an inner and an outer one. Each has one random field for a scan, which every slab
+shares: standard normal numbers, correlated along the rows and along the columns of the
+picture with the two lengths of the zone, wrapped at the edges, as the share of a normal
+distribution that lies below each (u, between 0 and 1). At an A-scan a zone is the
+largest of K values of its family, K growing as a straight line with the thickness of
+the zone there. A slab takes of a zone the share psi of its thickness that lies in the
+slab, and all of a zone that has no thickness at a place inside the slab:
+
+    x      the quantile of the family at u^(1 / (psi K)); nothing where psi K is 0
+    noise  (offset + scale x) x unit x gain x background, not below 0
+
+and shows the largest noise of its zones. So the slab of both complexes shows the noise
+of the two single slabs where each is the larger, and a slab that holds a part of a zone
+a weaker form of the same field. With ``scale_per_um`` of a zone above 0 its scale grows
+with the tissue of the zone that the slab holds, t um of it: ``scale`` x (1 +
+``scale_per_um`` x t). Thicknesses are counted from the inner surface down: where the
+rule of a zone or of a slab puts a bound above that surface, as the rule of the deep
+slab of an AngioVue does in the foveal pit, the part above it is no tissue. Given
+constants in the place of the fields, :func:`static_noise` is the level below which the
+noise of each zone stays in that share of all scans, which is what a label of the
+visible vessels asks for.
+
+**Tails** (:func:`tail_weights`). The tail of the vessels above a slab is a second
+projection of the cells above its top, with a speckle of its own, times a weight. The
+acquisition makes the projection; here is the weight: ``tail_weight`` of the preset for
+every vessel, or, with ``tail_by_calibre_um`` above 0, a weight that rises with the
+calibre d of the widest vessel that has lumen above the slab under the A-scan,
+
+    tail_weight x (1 - exp(-d / tail_by_calibre_um)) / (1 - exp(-35 / tail_by_calibre_um))
+
+which is ``tail_weight`` at 35 um, less under a thinner vessel and more under a wider
+one, and nothing beside a vessel. No picture has set the length of that rise: every
+preset holds 0.
+
+**Composition and removal** (:func:`composed`). With F the flow of a slab, T its tail
+and N its noise, all merged and smoothed, a slab from the inner surface shows the larger
+of gain x F and N; a slab below shows the largest of gain x F, T and N; and where the
+device removes projections, the flow is kept where it stands out from what is left of
+the tail, F > residue x T, and the slab shows the largest of gain x kept, residue x T
+and N. The gain of a slab is a factor on its own flow and on nothing else. Three masks
+say where a tail acted.
+
+**What a step checks.** These functions are steps of an acquisition, which checks the
+scene, the preset and the settings of a scan before it calls them, and they trust their
+caller as the other steps do. What they refuse by themselves, with a ``ValueError``, is
+what would give a wrong array without a word: a slab that the preset of the scene does
+not have, fields that are not one for each noise zone, and shifts of a volume that are
+not whole fine pixels for every A-scan or that read a map beyond the fine grid. And one
+thing that would take memory without bound: a static noise that is correlated over more
+pixels than a filter of the instrument may reach.
+
+Lengths are um unless a name ends in ``_mm`` or ``_px``; a level of brightness is in
+units of V unless it is given with a ``unit``, by which the levels of a preset are
+multiplied.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Sequence
+from typing import NamedTuple
+
+import numpy as np
+from scipy import ndimage
+from scipy.special import ndtr, ndtri
+
+from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa.presets import SlabRule
+from vivarium_eye_vessels.octa.randomise import Acquisition, generator
+from vivarium_eye_vessels.octa.scene import (
+    A_SCANS_BEYOND,
+    FINE_PER_A_SCAN,
+    Grid,
+    Scene,
+    Slab,
+)
+from vivarium_eye_vessels.octa.surfaces import slab_bounds
+
+# The flow of a scan is lost where its reflectance has fallen by this many decades, and
+# is whole where it has fallen by no more than that less the ramp.
+_MASK_DECADES = 1.0
+_MASK_RAMP = 0.5
+# The static noise falls by this share of itself for every decade of reflectance (Gao
+# et al. 2016), and not below this share.
+_NOISE_PER_DECADE = 2.164
+_LEAST_NOISE_GAIN = 0.55
+# The ranges of the uniform numbers of a floater, in the order in which they are drawn:
+# its centre along u and along v, its length and its width as shares of half the field,
+# its angle and the depth of its shadow as a logarithm (base 10).
+_FLOATER_RANGES = (
+    (-0.9, 0.9),
+    (-0.9, 0.9),
+    (0.1, 0.6),
+    (0.04, 0.2),
+    (0.0, math.pi),
+    (0.15, 0.7),
+)
+# The shadow of a floater ends where its profile has fallen by this many powers of e, to
+# a part in 1e30 of its depth, some twelve widths from its axis.
+_SHADOW_ENDS = 69.0
+# The field of a noise zone is kept this far from 0 and from 1.
+_LEAST_SHARE = 1e-9
+# The largest of K values is the quantile of u^(1 / K): that number is kept inside these.
+_LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
+# No Gaussian filter of the instrument has a sigma of more pixels of its grid than this:
+# the kernel of a filter is as long as its sigma, and a sigma without bound would take
+# memory without bound.
+_MOST_SIGMA_PX = 256.0
+# The calibre at which a weight of the tail that rises with the calibre is the tail
+# weight of the preset, um.
+_CALIBRE_OF_TAIL_WEIGHT_UM = 35.0
+# Flow that the removal of projections took away is marked where it was above this level,
+# in units of V.
+_LEAST_REMOVED_FLOW = 0.2
+
+
+# ----------------------------------------------------------------------------
+# the reflectance of a scan
+# ----------------------------------------------------------------------------
+def reflectance(
+    shape: tuple[int, int], acquisition: Acquisition, seed: int
+) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    """The logarithm (base 10) of the reflectance of a scan at every A-scan, relative to
+    the median scan, and the parts that it is the sum of.
+
+    ``shape`` is the rows and columns of the picture. The parts are ``signal`` (the
+    level of the whole scan), ``vignette``, ``tilt`` and ``floaters``, each an array of
+    that shape and none of the last three above 0. A part whose setting is 0 is 0
+    everywhere, and the scan without any of them has the reflectance 0 at every place.
+    The floaters come from the generator of the seed and the stream ``floaters``, six
+    uniform numbers for each in turn.
+    """
+    rows, columns = shape
+    u, v = np.meshgrid(
+        (np.arange(columns) + 0.5 - columns / 2.0) / (columns / 2.0),
+        (rows / 2.0 - np.arange(rows) - 0.5) / (rows / 2.0),
+    )
+    parts = {name: np.zeros(shape) for name in ("signal", "vignette", "tilt", "floaters")}
+    parts["signal"] += acquisition.signal
+    if acquisition.vignette:
+        towards_corners = np.clip((u * u + v * v) / 2.0, 0.0, 1.0)
+        parts["vignette"] = 0.0 - acquisition.vignette * towards_corners * towards_corners
+    if acquisition.tilt:
+        across = u * math.cos(acquisition.tilt_angle) + v * math.sin(acquisition.tilt_angle)
+        parts["tilt"] = 0.0 - acquisition.tilt * np.clip((across + 1.0) / 2.0, 0.0, 1.0)
+    if acquisition.floaters:
+        rng = generator(seed, "floaters", 0, 0)
+        shadow = parts["floaters"]
+        for _ in range(acquisition.floaters):
+            at_u, at_v, length, width, angle, depth = (
+                least + (most - least) * drawn
+                for (least, most), drawn in zip(_FLOATER_RANGES, rng.random(6))
+            )
+            along = (u - at_u) * math.cos(angle) + (v - at_v) * math.sin(angle)
+            beside = (v - at_v) * math.cos(angle) - (u - at_u) * math.sin(angle)
+            fallen = 0.5 * ((along / length) ** 2 + (beside / width) ** 2)
+            profile = np.exp(-np.minimum(fallen, _SHADOW_ENDS))
+            profile[fallen >= _SHADOW_ENDS] = 0.0
+            np.minimum(shadow, 0.0 - depth * profile, out=shadow)
+    total = parts["signal"] + parts["vignette"] + parts["tilt"] + parts["floaters"]
+    return total, parts
+
+
+def flow_factor(
+    log10_reflectance: np.ndarray, signal: float, flow_coupling: float
+) -> np.ndarray:
+    """What the reflectance of a scan makes of the flow and of the tails, as a factor at
+    every A-scan.
+
+    The flow is whole down to half a decade below the median scan and falls from there
+    to nothing at one decade below it, where a device masks its signal. On a device
+    whose flow signal follows the reflectance (``flow_coupling`` 1) it is multiplied by
+    the reflectance of the place over that of the scan as a whole (``signal``), to the
+    power ``flow_coupling``; on a device that reads a ratio (0), by nothing. A scan
+    without tilt, vignette and floaters has the factor 1 while its level lies no more
+    than half a decade below the median scan.
+    """
+    log_r = np.asarray(log10_reflectance, dtype=np.float64)
+    above_mask = np.clip((log_r + _MASK_DECADES) / _MASK_RAMP, 0.0, 1.0)
+    with np.errstate(under="ignore"):
+        of_place = np.power(10.0, flow_coupling * (log_r - signal))
+    return above_mask * of_place
+
+
+def noise_gain(log10_reflectance: np.ndarray) -> np.ndarray:
+    """What the reflectance of a scan makes of its static noise, as a factor at every
+    A-scan: 1 + 2.164 times the logarithm (base 10) of the reflectance, and not below
+    0.55."""
+    log_r = np.asarray(log10_reflectance, dtype=np.float64)
+    with np.errstate(under="ignore"):
+        return np.maximum(_LEAST_NOISE_GAIN, 1.0 + _NOISE_PER_DECADE * log_r)
+
+
+# ----------------------------------------------------------------------------
+# static noise
+# ----------------------------------------------------------------------------
+def _no_such_slab(scene: Scene, name: object) -> str:
+    """What is said of a slab that the preset of a scene does not have."""
+    preset = scene.preset
+    return (
+        f"The preset {preset.name!r} has no slab {name!r}. Its slabs: {list(preset.slabs)}."
+    )
+
+
+def _slab(scene: Scene, name: str) -> Slab:
+    """The slab ``name`` of a scene, or a ``ValueError`` that names it."""
+    if not isinstance(name, str) or name not in scene.slabs:
+        raise ValueError(_no_such_slab(scene, name))
+    return scene.slabs[name]
+
+
+def zone_fields(scene: Scene, seed: int) -> tuple[np.ndarray, np.ndarray]:
+    """The random fields of the two noise zones of a scan of a scene: for the inner and
+    for the outer zone, at every A-scan, a number between 0 and 1 that is uniform over
+    the scans.
+
+    The field of zone Z is made of the standard normal numbers of the generator of the
+    seed, the stream ``noise`` and the key (0, Z): filtered with a Gaussian of
+    ``corr_fast_px`` of the zone along the rows of the picture and of ``corr_slow_px``
+    along its columns, wrapped at the edges, divided by its standard deviation, and
+    taken through the distribution function of the normal law. Every slab of the scan
+    shares the two fields. A correlation over more than 256 pixels raises
+    ``ValueError`` before an array is made.
+    """
+    grid = scene.grid
+    shape = (grid.a_scans, grid.a_scans)
+    for number, zone in enumerate(scene.preset.noise):
+        for name in ("corr_fast_px", "corr_slow_px"):
+            if getattr(zone, name) > _MOST_SIGMA_PX:
+                raise ValueError(
+                    "The static noise of a zone is correlated over no more than "
+                    f"{_MOST_SIGMA_PX:g} pixels ({name}); zone {number} of the preset "
+                    f"{scene.preset.name!r} has {getattr(zone, name)!r}."
+                )
+    fields = []
+    for number, zone in enumerate(scene.preset.noise):
+        normals = generator(seed, "noise", 0, number).standard_normal(shape)
+        with np.errstate(under="ignore"):
+            field = ndimage.gaussian_filter(
+                normals, (zone.corr_slow_px, zone.corr_fast_px), mode="wrap"
+            )
+        spread = float(field.std())
+        if spread > 0:
+            field /= spread
+        fields.append(np.clip(ndtr(field), _LEAST_SHARE, 1.0 - _LEAST_SHARE))
+    return fields[0], fields[1]
+
+
+def _inner_surface(scene: Scene) -> np.ndarray:
+    """The depth of the inner surface at every A-scan of the field of a scene, um."""
+
+    def at_a_scans() -> np.ndarray:
+        x, y = np.meshgrid(scene.grid.x_mm(), scene.grid.y_mm())
+        return scene.surfaces.boundary("ILM", x, y)
+
+    return scene.kept("inner surface at the A-scans", at_a_scans)
+
+
+def _tissue_between(
+    top_um: np.ndarray, bottom_um: np.ndarray, inner_um: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """The bounds of a zone or of a slab as far as they hold tissue: neither lies above
+    the inner surface."""
+    return np.maximum(top_um, inner_um), np.maximum(bottom_um, inner_um)
+
+
+def _quantile(family: str, share: np.ndarray) -> np.ndarray:
+    """The quantile of one value of a noise family at shares of 0 to 1: of a number with
+    the median 0 whose tails fall as those of the Laplace law, or of the normal law."""
+    if family == "laplace":
+        return np.where(share >= 0.5, -np.log(2.0 * (1.0 - share)), np.log(2.0 * share))
+    if family == "normal":
+        return ndtri(share)
+    raise ValueError(
+        f"The family of a static noise is 'laplace' or 'normal'; got {family!r}."
+    )
+
+
+def static_noise(
+    scene: Scene,
+    fields: Sequence[np.ndarray | float],
+    slab: str,
+    unit: float,
+    gain: np.ndarray | float,
+    background: float,
+) -> np.ndarray:
+    """The static noise of a slab of a scene at every A-scan.
+
+    ``fields`` are the fields of the inner and of the outer zone (:func:`zone_fields`),
+    ``unit`` the unit V of the scan, in which the levels of a preset are given, ``gain``
+    what the reflectance of the scan makes of the noise (:func:`noise_gain`) and
+    ``background`` the background setting of the scan. From each zone the slab takes
+    the largest of psi K values of the family of the zone, at the place u of its field:
+    K is ``cells_min`` of the zone and ``cells_per_um`` more for every um of its
+    thickness, and psi the share of that thickness which lies in the slab, or 1 where
+    the zone has no thickness and lies inside the slab. A value is ``offset`` + ``scale``
+    x the quantile, with the scale grown by ``scale_per_um`` for every um of the zone
+    that the slab holds, times unit, gain and background, and not below 0. The slab has
+    the largest value of its zones, and 0 where it holds nothing of either.
+
+    A field may be one number in the place of an array: with 0.975 for both zones and
+    the unit 1 the result is the level, in units of V, below which the noise of each
+    zone of the slab stays in 97.5 % of all scans, and so that of a slab with both
+    zones in 95 % or more. A slab that the preset does not have raises ``ValueError``,
+    and so do fields that are not one for each zone.
+    """
+    of_slab = _slab(scene, slab)
+    zones, rules = scene.zones, scene.preset.noise
+    if len(fields) != len(zones):
+        raise ValueError(
+            f"The static noise of a scene has a field for each of its {len(zones)} "
+            "zones, the inner one first: arrays over the A-scans, or numbers."
+        )
+    inner_um = _inner_surface(scene)
+    slab_top, slab_bottom = _tissue_between(of_slab.top_um, of_slab.bottom_um, inner_um)
+    level = np.zeros(slab_top.shape)
+    for field, zone, rule in zip(fields, zones, rules):
+        top, bottom = _tissue_between(zone.top_um, zone.bottom_um, inner_um)
+        thickness = bottom - top
+        held = np.clip(np.minimum(slab_bottom, bottom) - np.maximum(slab_top, top), 0.0, None)
+        share = np.where((slab_top <= top) & (bottom <= slab_bottom), 1.0, 0.0)
+        np.divide(held, thickness, out=share, where=(thickness > 0) & (share == 0))
+        cells = share * (rule.cells_min + rule.cells_per_um * thickness)
+        drawn = cells > 0
+        if not drawn.any():
+            continue
+        of_one = np.broadcast_to(np.asarray(field, dtype=np.float64), level.shape)[drawn]
+        # the largest of next to no value lies deep in the lower tail of its family, at
+        # a share that is too small for a number
+        with np.errstate(under="ignore", over="ignore"):
+            of_largest = of_one ** (1.0 / cells[drawn])
+        quantile = _quantile(
+            rule.family, np.clip(of_largest, _LEAST_QUANTILE, _MOST_QUANTILE)
+        )
+        scale = rule.scale * (1.0 + rule.scale_per_um * held[drawn])
+        of_zone = np.zeros(level.shape)
+        of_zone[drawn] = rule.offset + scale * quantile
+        np.maximum(level, of_zone * unit * gain * background, out=level)
+    # the larger of 0 and a noise of -0 is one or the other, and here it is 0
+    return level + 0.0
+
+
+# ----------------------------------------------------------------------------
+# tails
+# ----------------------------------------------------------------------------
+def _calibre_above(scene: Scene, slab: str) -> np.ndarray:
+    """On the fine grid of a scene, the lumen diameter (um) of the widest piece with
+    lumen above the top of a slab whose lumen holds the centre of the fine pixel; 0
+    where there is none.
+
+    A piece has lumen above the slab when the upper end of its lumen, the lesser depth
+    of its two ends less the radius that is drawn, lies above the top of the slab at
+    the A-scan that holds its middle. Its diameter is twice the radius that is drawn.
+    """
+    grid, pieces = scene.grid, scene.pieces
+    x, y = np.meshgrid(grid.x_mm(A_SCANS_BEYOND), grid.y_mm(A_SCANS_BEYOND))
+    top_um, _ = slab_bounds(scene.surfaces, scene.preset.slabs[slab], x, y)
+    middle = (pieces.start + pieces.end) / 2.0
+    last = top_um.shape[0] - 1
+    column = np.clip(np.floor(middle[:, 0] / FINE_PER_A_SCAN), 0, last).astype(np.intp)
+    row = np.clip(np.floor(middle[:, 1] / FINE_PER_A_SCAN), 0, last).astype(np.intp)
+    upper_end = pieces.depth_um.min(axis=1) - pieces.drawn_um
+    above = (pieces.drawn_um > raster.THINNEST_UM) & (upper_end < top_um[row, column])
+    diameter_um = 2.0 * pieces.drawn_um[above]
+    holder = raster.strokes(
+        pieces.start[above],
+        pieces.end[above],
+        diameter_um / grid.fine_um,
+        grid.shape,
+        rank=diameter_um,
+    )
+    return raster.values_of(holder, diameter_um.astype(np.float32))
+
+
+def _widest_at_a_scans(
+    grid: Grid, fine_map: np.ndarray, shifts: np.ndarray | None
+) -> np.ndarray:
+    """The largest value of a map of the fine grid over the four fine pixels that meet
+    at the centre of each A-scan, read at the place to which the A-scan is displaced."""
+    f, margin, scans = FINE_PER_A_SCAN, grid.margin_px, grid.a_scans
+    before_centre = margin + f * np.arange(scans) + f // 2 - 1
+    rows = np.broadcast_to(before_centre[:, None], (scans, scans))
+    columns = np.broadcast_to(before_centre[None, :], (scans, scans))
+    if shifts is not None:
+        moved = np.asarray(shifts)
+        if moved.shape != (scans, scans, 2) or moved.dtype.kind not in "iu":
+            raise ValueError(
+                "The shifts of a volume are whole fine pixels along x and along y for "
+                f"every A-scan, of the shape {(scans, scans, 2)}; got an array of the "
+                f"type {moved.dtype} and the shape {moved.shape}."
+            )
+        columns = columns + moved[..., 0]
+        rows = rows - moved[..., 1]
+        beyond = min(int(rows.min()), int(columns.min())) < 0
+        if beyond or max(int(rows.max()), int(columns.max())) + 1 >= grid.side_px:
+            raise ValueError(
+                "A shift of a volume reads a map beyond the fine grid of the scene, "
+                f"which reaches {margin} fine pixels beyond the field on every side."
+            )
+    widest = fine_map[rows, columns]
+    for down, right in ((1, 0), (0, 1), (1, 1)):
+        widest = np.maximum(widest, fine_map[rows + down, columns + right])
+    return widest
+
+
+def tail_weights(
+    scene: Scene, slab: str, shifts: np.ndarray | None = None
+) -> np.ndarray | float:
+    """The weight of the tail that the vessels above a slab leave in it: the brightness
+    of the copy of a vessel as a share of the vessel's own.
+
+    It is ``tail_weight`` of the preset, one number for every vessel, where
+    ``tail_by_calibre_um`` is 0. Above 0 it is an array over the A-scans: ``tail_weight``
+    x (1 - exp(-d / ``tail_by_calibre_um``)) / (1 - exp(-35 / ``tail_by_calibre_um``)),
+    with d the lumen diameter, um, of the widest vessel that has lumen above the top of
+    the slab under the A-scan (the largest over the four fine pixels that meet at its
+    centre) and 0 where there is none. The weight is ``tail_weight`` at 35 um and is
+    not held there: under a wider vessel it is more. The scene keeps the map of the
+    calibres for each slab.
+
+    ``shifts`` gives, for a volume whose B-scans are displaced, the place at which
+    every A-scan reads: whole fine pixels along x and along y, of the shape (rows,
+    columns, 2); an A-scan then reads the map at the fine column c + sx and the fine
+    row r - sy of its own place (r, c). ``ValueError`` is raised for a slab that the
+    preset does not have and for a shift that reads beyond the fine grid.
+    """
+    _slab(scene, slab)
+    preset = scene.preset
+    rise_um = preset.tail_by_calibre_um
+    if rise_um == 0:
+        return preset.tail_weight
+    calibre = scene.kept(("calibre above", slab), lambda: _calibre_above(scene, slab))
+    widest_um = _widest_at_a_scans(scene.grid, calibre, shifts).astype(np.float64)
+    # with a rise over next to no length every vessel has the same weight
+    with np.errstate(over="ignore", under="ignore"):
+        of_calibre = np.expm1(-widest_um / rise_um) / math.expm1(
+            -_CALIBRE_OF_TAIL_WEIGHT_UM / rise_um
+        )
+    return preset.tail_weight * of_calibre
+
+
+# ----------------------------------------------------------------------------
+# composition and removal
+# ----------------------------------------------------------------------------
+class Composition(NamedTuple):
+    """A slab of a scan as it is composed of its flow, its tail and its noise, at every
+    A-scan and in the unit of the three: ``linear``, the slab as the device shows it,
+    and ``raw``, the slab before the removal of projections, which has the values of
+    ``linear`` where nothing is removed. Three masks say where a tail acted:
+    ``replica`` where the tail stands above flow and noise before the removal,
+    ``replica_left`` where what is left of it still does afterwards, and
+    ``removed_flow`` where the removal took flow of the slab itself away. The five
+    arrays are each their own."""
+
+    linear: np.ndarray
+    raw: np.ndarray
+    replica: np.ndarray
+    replica_left: np.ndarray
+    removed_flow: np.ndarray
+
+
+def composed(
+    flow: np.ndarray,
+    tail: np.ndarray | None,
+    noise: np.ndarray,
+    rule: SlabRule,
+    residue: float,
+    unit: float,
+) -> Composition:
+    """The picture of a slab before its display, composed of its ``flow``, the ``tail``
+    of the vessels above it and its static ``noise``.
+
+    ``rule`` is the rule of the slab, of which the gain and the removal are read,
+    ``residue`` the share of a tail that the removal leaves and ``unit`` the unit V of
+    the scan. ``tail`` is None for a slab without one: a slab from the inner surface,
+    above which there is no vessel, and every slab of a scan whose tails are off. There
+    are three cases:
+
+    - without a tail the slab is the larger of gain x flow and noise;
+    - with a tail, where the device removes nothing, the largest of gain x flow, tail
+      and noise;
+    - where it removes projections, the flow is kept where it is above residue x tail
+      and is nothing elsewhere, and the slab is the largest of gain x kept, residue x
+      tail and noise. Before the removal it was the slab of the case above.
+
+    ``replica`` is where the tail is above 0 and above gain x flow and noise.
+    ``replica_left`` is where residue x tail is above gain x kept and noise; in a slab
+    without removal all of a replica is left. ``removed_flow`` is where the flow was
+    not kept though gain x flow was above the noise and the flow above 0.2 V.
+    """
+    in_situ = rule.gain * flow
+    nowhere = np.zeros(np.shape(flow), dtype=bool)
+    if tail is None:
+        shown = np.maximum(in_situ, noise)
+        return Composition(shown, shown.copy(), nowhere, nowhere.copy(), nowhere.copy())
+    before = np.maximum(np.maximum(in_situ, tail), noise)
+    replica = (tail > np.maximum(in_situ, noise)) & (tail > 0)
+    if not rule.removal:
+        return Composition(before.copy(), before, replica, replica.copy(), nowhere)
+    left = residue * tail
+    stands_out = flow > left
+    of_kept = np.where(stands_out, in_situ, 0.0)
+    shown = np.maximum(np.maximum(of_kept, left), noise)
+    replica_left = (left > np.maximum(of_kept, noise)) & (tail > 0)
+    removed_flow = (in_situ > noise) & ~stands_out & (flow > _LEAST_REMOVED_FLOW * unit)
+    return Composition(shown, before, replica, replica_left, removed_flow)

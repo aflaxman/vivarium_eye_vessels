@@ -1,8 +1,8 @@
 """The parts of the OCTA instrument fit each other.
 
-The presets, the surfaces, the raster, the scene, the randomiser, the acquisition and
-the measures of a picture are each tested by themselves. These tests hold what one of
-them hands another: the names by which the measures know a device and a slab, the
+The presets, the surfaces, the raster, the scene, the randomiser, the composition, the
+acquisition and the measures of a picture are each tested by themselves. These tests
+hold what one of them hands another: the names by which the measures know a device and a slab, the
 published numbers that two modules hold each in its own form, the networks of the bench
 against what a preset reads of a network, the layer file of a saved network against the
 surfaces, and the geometry. For the last a network of the bench is put on the fine grid
@@ -27,6 +27,13 @@ and the acquisition acts on every setting of a scan or refuses it by its name. A
 the acquisition hands on: its picture of a network of the bench lies where the bench
 reads it, and the measures take the pictures of a shot as they are. None of this loads
 Vivarium or the growth engine.
+
+A slab is composed of its flow, of the tail of the vessels above it and of its static
+noise. Which slab has a tail follows from the surface at which its rule begins, which a
+preset names, a scene cuts and the acquisition asks for; the fields of the noise are
+drawn on the keys of the zones as a scene numbers them; and the record of a shot holds
+what the level of its noise is computed of at every place, which is what a label of the
+vessels that can be seen is drawn against.
 
 Two more seams are those of the forms of a preset and of the roles of a network. A
 preset names the law of a look and the rule of the looks by a word, which the raster
@@ -65,11 +72,12 @@ from octa_helpers import (
     tables_of_roles,
 )
 from scipy import ndimage
+from scipy.special import ndtri
 from skimage.morphology import skeletonize
 
 from vivarium_eye_vessels import octa, vnv
 from vivarium_eye_vessels.octa import acquire as chain
-from vivarium_eye_vessels.octa import raster, scene
+from vivarium_eye_vessels.octa import compose, raster, scene
 from vivarium_eye_vessels.octa.acquire import (
     CELL_KEY,
     acquire,
@@ -135,7 +143,7 @@ LABEL_SIDE = 240
 LABEL_UM = 10.0
 LABEL_PLACES = (0.0, 0.2, 0.45, 0.625, 0.85)
 # The modules that make a picture of a network.
-OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "acquire")
+OF_A_PICTURE = ("presets", "surfaces", "raster", "scene", "randomise", "compose", "acquire")
 # What each of them gives to others: the names that it defines without an underscore
 # before them, in the order in which it defines them. A name more or a name less is a
 # decision about what labels, data sets and reports may build on, and is made here too.
@@ -204,6 +212,16 @@ PUBLIC = {
         "parameters",
         "draw",
     ),
+    "compose": (
+        "reflectance",
+        "flow_factor",
+        "noise_gain",
+        "zone_fields",
+        "static_noise",
+        "tail_weights",
+        "Composition",
+        "composed",
+    ),
     "acquire": (
         "CELL_KEY",
         "FAST_AXES",
@@ -232,8 +250,11 @@ PUBLIC = {
 # module that has them. The speckle of a scan and the unit of its picture are computed
 # with one quantile function for a look that is the mean of Weibull variates, and both
 # refuse a speckle that is correlated over more depth than one number says: the
-# interface has a name for neither.
+# interface has a name for neither. And every Gaussian filter of the instrument, the
+# beam, the smoothing and the local background of the acquisition as the fields of the
+# noise of the composition, is refused beyond one and the same number of pixels.
 TAKEN_FROM_ANOTHER_MODULE = {
+    ("acquire", "compose"): ("_MOST_SIGMA_PX",),
     ("acquire", "presets"): ("_MOST_SPECKLE_DEPTH_UM", "_weibull_quantile"),
 }
 
@@ -421,7 +442,9 @@ def test_a_name_that_is_a_modules_own_is_taken_by_no_other_but_for_those_of_a_li
     same, where two modules have to compute with one and the same thing and the
     interface has no name for it: the speckle of a scan and the unit of its picture
     have one quantile function for a look, and one depth beyond which a speckle is not
-    correlated. A name more is a decision, as a public name is, and it is made here."""
+    correlated; and the filters of the acquisition and of the composition have one
+    width beyond which a filter is refused. A name more is a decision, as a public
+    name is, and it is made here."""
     sources = {
         source.stem: source
         for source in (
@@ -1271,6 +1294,16 @@ def test_a_depth_cell_of_a_scene_gives_the_key_of_its_random_numbers() -> None:
         tuple(generator(seed, "noise", 0, zone).random(3)) for zone in range(len(made.zones))
     ]
     assert len(set(of_zones)) == 2 and not set(of_zones) & set(first.values())
+    # and those are the numbers of which the composition makes the field of a zone: of a
+    # zone that is not correlated, they are the field
+    white = tuple(
+        dataclasses.replace(zone, corr_fast_px=0.0, corr_slow_px=0.0) for zone in device.noise
+    )
+    uncorrelated = dataclasses.replace(device, noise=(white[0], white[1]))
+    of_noise = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), uncorrelated)
+    for zone, field in enumerate(compose.zone_fields(of_noise, seed)):
+        drawn = generator(seed, "noise", 0, zone).standard_normal((100, 100))
+        assert ndtri(field) == pytest.approx(drawn / drawn.std(), abs=1e-6), zone
 
     # No cell that holds lumen has a key below 0, and none a key that could be taken for
     # the number of a stream: a network holds no lumen above or below the depths, and
@@ -1489,12 +1522,13 @@ def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None
     acquisition makes the picture of them. A setting that it neither acted on nor
     refused would give, without a word, a scan that is not the scan that was asked for.
     So every setting, changed alone, changes a picture or is refused by its name, for a
-    step that the chain does not have. One setting changes nothing by itself: the
-    direction of a tilt, while there is no tilt."""
+    step that the chain does not have: those are the two settings of motion, and no
+    other. One setting changes nothing by itself: the direction of a tilt, while there
+    is no tilt. The scan has static noise, through which its signal strength acts."""
     device = small_pattern("plex_3mm")
     nodes, segments, meta, _ = om.parallel_vessels([6.5, 45.0], device.field_mm, 10.0)
     made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
-    speckle_only = Acquisition(background=0.0, tails=0.0, motion=0.0)
+    as_scanned = Acquisition(background=0.5, tails=0.0, motion=0.0)
     changed = {
         "signal": -0.1,
         "display_gain": 1.1,
@@ -1514,11 +1548,11 @@ def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None
     settings = [field.name for field in dataclasses.fields(Acquisition)]
     assert list(changed) == settings
 
-    as_it_was = acquire(made, 3, speckle_only)
+    as_it_was = acquire(made, 3, as_scanned)
     acted_on, refused, without_effect = [], [], []
     for setting in settings:
-        scan = dataclasses.replace(speckle_only, **{setting: changed[setting]})
-        assert getattr(scan, setting) != getattr(speckle_only, setting), setting
+        scan = dataclasses.replace(as_scanned, **{setting: changed[setting]})
+        assert getattr(scan, setting) != getattr(as_scanned, setting), setting
         try:
             shot = acquire(made, 3, scan)
         except NotImplementedError as error:
@@ -1532,10 +1566,94 @@ def test_the_acquisition_acts_on_every_setting_of_a_scan_or_refuses_it() -> None
         (without_effect if same else acted_on).append(setting)
 
     assert without_effect == ["tilt_angle"]
-    # the beam, the speckle and the display are in the chain whatever else is not
-    in_the_chain = {"display_gain", "black_shift", "speckle", "defocus_um", "processing"}
-    assert in_the_chain <= set(acted_on)
-    assert len(acted_on) + len(refused) == len(settings) - 1
+    # the chain has a step for every setting but those of motion, and it says so
+    assert refused == ["blinks", "motion"] == list(chain.settings_without_a_step())
+    assert len(acted_on) == len(settings) - 3
+    # with a tilt its direction acts as well
+    tilted = dataclasses.replace(as_scanned, tilt=0.2)
+    turned = dataclasses.replace(tilted, tilt_angle=1.0)
+    assert not np.array_equal(
+        acquire(made, 3, turned).images["all"], acquire(made, 3, tilted).images["all"]
+    )
+
+
+def test_a_slab_has_a_tail_unless_it_begins_at_the_inner_surface() -> None:
+    """The vessels above a slab leave their tails in it. A preset says by the surface
+    at which the rule of a slab begins whether anything can lie above it; a scene gives
+    a slab from the inner surface every cell above its top; and the acquisition
+    projects a tail for the slabs that begin elsewhere. The inner surface is the first
+    of the surfaces, and every preset has slabs of both kinds."""
+    inner = SURFACES[0]
+    assert inner == "ILM" and chain._INNER_SURFACE == inner
+    nominal_without_motion = Acquisition(motion=0.0)
+    for name, of_list in PRESETS.items():
+        device = small_pattern(name)
+        from_inner = [slab for slab, rule in device.slabs.items() if rule.top[0] == inner]
+        below = [slab for slab in device.slabs if slab not in from_inner]
+        assert from_inner and below == ["deep"], name
+        assert om.SUPERFICIAL in from_inner
+        # a wide vessel that rises above the inner surface, and a capillary beside it
+        nodes, segments, meta, _ = om.parallel_vessels(
+            [6.5, om.PLATEAU_LUMEN_UM], device.field_mm, 10.0, depth_um=20.0
+        )
+        made = scene.build_scene(nodes, segments, meta, flat(FLAT_UM), device)
+        assert made.grid.k_top < 0
+        record = acquire(made, 2, nominal_without_motion).record
+        for slab in device.slabs:
+            assert made.slabs[slab].holds(made.grid.k_top).all() == (slab in from_inner)
+            assert record["replica"][slab].any() == (slab in below), (name, slab)
+            weight = compose.tail_weights(made, slab)
+            assert weight == of_list.tail_weight == device.tail_weight
+        # the picture before the removal is there for the slabs from which the device
+        # removes projections, which are slabs with a tail
+        removing = [slab for slab, rule in device.slabs.items() if rule.removal]
+        assert set(removing) <= set(below)
+        assert list(acquire(made, 2, nominal_without_motion).raw) == removing
+
+
+def test_the_record_of_a_shot_holds_what_the_level_of_its_noise_is_computed_of() -> None:
+    """A label of the vessels that can be seen is drawn against the level that the
+    static noise of a place stays below in 97.5 of 100 scans. Whoever draws it has the
+    scene and the record of the shot, and needs no more: the composition gives the
+    level from the reflectance and the background setting of the record, in units of V,
+    on the grid of the A-scans. On a field without vessels the picture of a slab with
+    one zone lies at or below it at that share of its pixels, also in a scan with a
+    tilt, a vignette and the shadows of floaters; and the reflectance of the record
+    lies as the picture does, its tilt falling towards greater x."""
+    device = PRESETS["angiovue_3mm"]
+    made = scene.build_scene(*om.empty_field(device.field_mm), flat(FLAT_UM), device)
+    scan = Acquisition(
+        signal=-0.05, background=1.2, tilt=0.15, vignette=0.1, floaters=2, motion=0.0
+    )
+    below = {slab: 0.0 for slab in device.slabs}
+    seeds = range(1, 7)
+
+    for seed in seeds:
+        shot = acquire(made, seed, scan)
+        record = shot.record
+        gain = compose.noise_gain(record["reflectance_log10"])
+        for slab in device.slabs:
+            level = compose.static_noise(
+                made, (0.975, 0.975), slab, 1.0, gain, record["acquisition"]["background"]
+            )
+            assert level.shape == shot.linear[slab].shape and (level > 0.0).all()
+            in_v = shot.linear[slab] / record["acquisition"]["display_gain"]
+            below[slab] += float((in_v <= level).mean()) / len(seeds)
+    # the noise of a scan is that of its own fields at its own reflectance, in the unit
+    # of its picture
+    fields = compose.zone_fields(made, seed)
+    for slab in device.slabs:
+        noise = compose.static_noise(made, fields, slab, record["plateau_gain"], gain, 1.2)
+        assert shot.linear[slab] * record["plateau_gain"] == pytest.approx(
+            noise, rel=1e-5, abs=1e-8
+        )
+    assert below[om.SUPERFICIAL] == pytest.approx(0.975, abs=0.003)
+    assert below["deep"] == pytest.approx(0.975, abs=0.003)
+    assert 0.95 < below["all"] < 0.975
+    tilt = record["reflectance_parts"]["tilt"]
+    assert (np.diff(made.grid.x_mm()) > 0).all() and (np.diff(tilt, axis=1) < 0).all()
+    assert not np.diff(tilt, axis=0).any()
+    assert gain.min() >= 0.55 and gain.max() < 1.0
 
 
 # ----------------------------------------------------------------------------
@@ -1684,15 +1802,15 @@ def test_the_measures_take_the_pictures_of_a_shot() -> None:
 
 def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> None:
     """The instrument takes a network as tables. A process that has built a scene, drawn
-    a scan and made a picture has loaded no Vivarium, no component and nothing of the
-    growth engine: of its package the exchange format alone, whose lists a scene checks
-    a network against. So nothing of the instrument can read or advance the generator of
-    an eye."""
+    a scan and made its picture, with static noise and tails, has loaded no Vivarium, no
+    component and nothing of the growth engine: of its package the exchange format
+    alone, whose lists a scene checks a network against. So nothing of the instrument
+    can read or advance the generator of an eye."""
     directory = Path(octa.__file__).parent
     assert all((directory / f"{module}.py").is_file() for module in OF_A_PICTURE)
     script = "\n".join(
         [
-            "import importlib, sys",
+            "import dataclasses, importlib, sys",
             "import pandas as pd",
             f"for module in {OF_A_PICTURE!r}:",
             "    importlib.import_module('vivarium_eye_vessels.octa.' + module)",
@@ -1714,9 +1832,11 @@ def test_a_picture_is_made_without_vivarium_and_without_the_growth_engine() -> N
             "assert made.cell(8).cover.any() and made.pieces.weight[0] > 0.99",
             "scan = randomise.draw(made.preset, 7, 1.0, 'clinic')",
             "randomise.generator(7, 'speckle', 0, 1008).random(3)",
-            "only_speckle = randomise.Acquisition(background=0.0, tails=0.0, motion=0.0)",
-            "shot = acquire.acquire(made, 7, only_speckle)",
+            "for name, value in acquire.settings_without_a_step().items():",
+            "    scan = dataclasses.replace(scan, **{name: value})",
+            "shot = acquire.acquire(made, 7, scan)",
             "assert shot.images['superficial'].max() > 100",
+            "assert shot.images['deep'].any() and shot.record['replica']['deep'].any()",
             "loaded = sorted(name for name in sys.modules if 'vivarium' in name)",
             "print('\\n'.join(loaded))",
         ]

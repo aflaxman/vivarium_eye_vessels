@@ -6,12 +6,13 @@ seed, acquisition)`` takes the cells of the scene through the chain of the instr
 and returns a :class:`Shot`, the exported picture of every slab that was asked for with
 what was computed on the way.
 
-    scan = Acquisition(background=0.0, tails=0.0, motion=0.0)
+    scan = Acquisition(motion=0.0)
     shot = acquire(scene, seed=3, acquisition=scan)
     shot.images["superficial"]          # the exported picture, grey levels 0 to 255
     shot.linear["deep"]                 # the same before the display curve, in units of V
     shot.clean["deep"]                  # the noise-free signal: 1 is free flow
-    shot.record["white"], shot.record["counts"]
+    shot.raw["deep"]                    # the picture before the removal of projections
+    shot.record["white"], shot.record["counts"], shot.record["replica"]["deep"]
 
 **The chain.** Each step is a function of this module that another can take the place
 of. In the order in which a scan passes through them:
@@ -52,10 +53,28 @@ of. In the order in which a scan passes through them:
   signal of free flow, which is the unit V of the picture; with a speckle that is
   correlated in depth that unit is lower, because the cells of a lumen then give a
   projection fewer independent values.
+- *Tails.* A vessel leaves a copy of itself in every slab below it. The tail of a slab
+  that does not begin at the inner surface is a second projection of the cells above
+  its top that are seen (:func:`project` with ``above``), with a speckle of its own
+  from the stream ``tail``, times the weight of the tail
+  (:func:`~vivarium_eye_vessels.octa.compose.tail_weights`) and the tails setting of
+  the scan: the copy of a vessel is that share of a picture value which the vessel
+  could have had, with a grain of its own.
+- *Reflectance.* The flow and the tail of every volume are multiplied by what the
+  reflectance of the scan makes of them
+  (:func:`~vivarium_eye_vessels.octa.compose.reflectance`,
+  :func:`~vivarium_eye_vessels.octa.compose.flow_factor`): signal strength, tilt,
+  vignette and the shadows of floaters.
 - *Merging and smoothing* (:func:`merged`). The volumes of a device that scans twice,
   with crossed fast axes, are merged by their mean, and a Gaussian of ``smooth_px``
   pixels stands for all blur beyond the beam.
-- *Composition.* The flow of a slab is multiplied by the flow gain of its slab rule.
+- *Static noise, composition and removal.* Tissue that does not move gives a signal as
+  well: every slab has the noise of the two depth zones of the preset, which the slabs
+  of a scan share (:func:`~vivarium_eye_vessels.octa.compose.zone_fields`,
+  :func:`~vivarium_eye_vessels.octa.compose.static_noise`). A slab shows the largest
+  of its flow times the flow gain of its rule, its tail and its noise; where the device
+  removes projections, flow is kept where it stands out from what is left of the tail
+  (:func:`~vivarium_eye_vessels.octa.compose.composed`).
 - *Display and export* (:func:`processed`, :func:`white_of_shot`, :func:`grey_levels`,
   :func:`exported`). The picture in units of V, times the display gain of the scan,
   loses the offsets of its rows and a local background where the software of the device
@@ -65,20 +84,13 @@ of. In the order in which a scan passes through them:
   sets it for every picture the level that puts a percentile of the superficial picture
   at a grey level.
 
-**What this chain does not have yet.** Four parts of a scan are not in it: the static
-noise of the two depth zones, the tails that vessels leave in deeper slabs with their
-removal, the reflectance of a scan (signal strength, tilt, vignette, shadows), and
-motion (events, strips, blinks, bright lines). ``acquire`` raises ``NotImplementedError``
-for a setting that asks for one of them, and names it: a scan that it takes has
-``background``, ``tails`` and ``motion`` 0 and none of the other artifacts, as
-``Acquisition(background=0, tails=0, motion=0)`` and ``QUIET`` have.
-:func:`settings_without_a_step` gives those settings, each with the value at which its
-step does nothing. A picture without static noise is black where no vessel is seen. The
-record of a shot has the entries of those parts all the same, with what they hold when
-nothing of the kind happened. Two forms of a preset have no step yet either, and are
-recorded with a shot: a weight of the tail that rises with the calibre
-(``tail_by_calibre_um``) and a scale of the static noise that grows with the tissue
-(``scale_per_um``).
+**What this chain does not have yet.** One part of a scan is not in it: motion (events,
+strips, blinks, bright lines). ``acquire`` raises ``NotImplementedError`` for a setting
+that asks for it, and names it: a scan that it takes has ``motion`` 0 and no blink, as
+``Acquisition(motion=0)`` and ``QUIET`` have. :func:`settings_without_a_step` gives
+those settings, each with the value at which its step does nothing. The record of a
+shot has the entries of that part all the same, with what they hold when nothing of the
+kind happened.
 
 **What a step checks.** ``acquire`` is the door: it refuses what is no scene, no seed
 and no acquisition, a slab that the preset does not have, and a preset with a number
@@ -89,9 +101,12 @@ refused raises whatever numpy, scipy or Pillow make of it. Three things a step r
 by itself, because the wrong value would give a wrong array without a word: a beam of a
 width below 0 (:func:`beam_sigmas_px`), an overlap constant below 0
 (:func:`cell_under_beam`), and a slab that the preset of the scene does not have
-(:func:`project`). And one because it would take memory without bound: a speckle that
+(:func:`project`). And two because they would take memory without bound: a speckle that
 is correlated over more than 500 um of depth (:func:`speckle_normals`,
-:func:`project`).
+:func:`project`), and a Gaussian filter with a sigma of more than 256 pixels of the
+grid that it filters, which is refused wherever the chain filters: the beam
+(:func:`cell_under_beam`), the smoothing (:func:`merged`) and the local background
+(:func:`processed`).
 
 **What a seed fixes.** ``acquire`` is a function of its arguments: the same call gives
 the same arrays. A seed is a whole number from 0 up, of any size
@@ -129,7 +144,8 @@ from scipy import ndimage
 from scipy.signal import lfilter
 from scipy.special import ndtr, ndtri
 
-from vivarium_eye_vessels.octa import raster
+from vivarium_eye_vessels.octa import compose, raster
+from vivarium_eye_vessels.octa.compose import _MOST_SIGMA_PX
 from vivarium_eye_vessels.octa.presets import (
     _MOST_SPECKLE_DEPTH_UM,
     LOOK_LAWS,
@@ -172,17 +188,13 @@ _LEAST_QUANTILE, _MOST_QUANTILE = 1e-300, 1.0 - 1e-16
 _ROW_TREND_ROWS = 15.0
 # The slab whose picture gives the white of a device that sets it for every picture.
 _WHITE_SLAB = "superficial"
+# The surface above which there is no vessel: a slab that begins there has no tail.
+_INNER_SURFACE = "ILM"
 # The settings of a scan whose step this chain does not have, with the value at which
 # that step does nothing and what the step is.
 _WITHOUT_A_STEP: dict[str, tuple[float, str]] = {
-    "signal": (0.0, "the reflectance of a scan"),
-    "background": (0.0, "the static noise of the depth zones"),
-    "tilt": (0.0, "the reflectance of a scan"),
-    "vignette": (0.0, "the reflectance of a scan"),
-    "floaters": (0, "the shadows of opacities"),
     "blinks": (0, "blinks"),
     "motion": (0.0, "residual motion"),
-    "tails": (0.0, "the tails of vessels in deeper slabs"),
 }
 
 _Arguments = ParamSpec("_Arguments")
@@ -205,6 +217,24 @@ def _underflow_is_zero(
     return computed
 
 
+@_underflow_is_zero
+def _in_32_bits(values: np.ndarray) -> np.ndarray:
+    """A map as 32-bit numbers, as a shot holds it. What is too small for such a
+    number, as the shadow of a floater is far from it, is the least that one can be,
+    or 0."""
+    return values.astype(np.float32)
+
+
+def _no_longer_filter(sigma_px: float, what: str) -> None:
+    """Refuse a Gaussian filter with a sigma of more pixels than a filter of the chain
+    may have: its kernel is as long as its sigma, and takes memory with it."""
+    if sigma_px > _MOST_SIGMA_PX:
+        raise ValueError(
+            f"{what} is a Gaussian with a sigma of no more than {_MOST_SIGMA_PX:g} "
+            f"pixels of the grid that it filters; got {sigma_px!r}."
+        )
+
+
 # ----------------------------------------------------------------------------
 # what a scan returns
 # ----------------------------------------------------------------------------
@@ -222,7 +252,7 @@ class Shot:
     resized as the picture is, and what the resize makes beyond their range is cut off:
     ``linear`` is nowhere below 0 and ``clean`` lies between 0 and 1. ``raw`` holds, for
     every slab from which the device removes projections, the picture of that slab
-    before the removal.
+    before the removal, displayed as the picture is.
 
     ``record`` says what acted where: the name of the ``preset`` and the fields in
     which it differs from the preset of that name (``preset_changes``); the ``forms``
@@ -242,9 +272,15 @@ class Shot:
     share of the lumen of each slab that no A-scan sees, because it lies under
     ``looks_max`` looks of blood), ``segments_without_speed`` and
     ``segments_with_speed_0``. The record also has maps on the grid of the A-scans:
-    ``reflectance_log10``, ``rise`` (how far a bright line raised a pixel towards free
-    flow), ``line_gain`` (the gain of a dark line), ``blink``, ``displacement_um``,
-    ``doubling_um`` and, by slab, ``replica``, ``replica_left`` and ``removed_flow``.
+    ``reflectance_log10`` (the logarithm, base 10, of the reflectance of the scan
+    relative to the median scan) and under ``reflectance_parts`` the four parts that
+    it is the sum of (``signal``, ``vignette``, ``tilt``, ``floaters``); ``rise`` (how
+    far a bright line raised a pixel towards free flow), ``line_gain`` (the gain of a
+    dark line), ``blink``, ``displacement_um``, ``doubling_um``; and, by slab, three
+    masks of where a tail acted: ``replica`` (the copy of a vessel above stands over
+    flow and noise before the removal of projections), ``replica_left`` (what the
+    removal leaves of it still does) and ``removed_flow`` (the removal took flow of
+    the slab itself away).
     """
 
     images: dict[str, np.ndarray]
@@ -278,7 +314,8 @@ class Projection(NamedTuple):
     speckled signal over the cells of the slab that are seen), the same without
     speckle (``clean``), the ``looks`` that are seen in the slab, and two sums over the
     A-scans and the cells of the slab: of the ``lumen`` share of the beam, and of the
-    part of it that is ``unseen``."""
+    part of it that is ``unseen``. Where a volume is projected for the tails of its
+    slabs, the cells of a slab are those above its top."""
 
     flow: dict[str, np.ndarray]
     clean: dict[str, np.ndarray]
@@ -347,13 +384,15 @@ def cell_under_beam(
     is the mean number of looks of the lumen that the beam covers. The maps are 32-bit
     numbers, and 0 wherever the beam reaches no lumen of the cell. An overlap constant
     below 0 raises ``ValueError``: with it the signal of a cell would not be a share of
-    free flow.
+    free flow. So does a beam with a sigma of more than 256 fine pixels, whose filter
+    would take memory with its width.
     """
     if not overlap_b >= 0:
         raise ValueError(
             "The overlap constant is the light that static tissue scatters, relative to "
             f"blood: 0 or more; got {overlap_b!r}."
         )
+    _no_longer_filter(max(sigma_px), "The beam of a scan on the fine grid")
     shape = cell.cover.shape
     signal, lumen, looks = (np.zeros(shape, dtype=np.float32) for _ in range(3))
     rows, columns = (np.flatnonzero(cell.cover.any(axis=axis)) for axis in (1, 0))
@@ -611,6 +650,7 @@ def project(
     slabs: Sequence[str],
     looks_max: float | None = None,
     stream: str = "speckle",
+    above: bool = False,
 ) -> Projection:
     """One volume of a scan of a scene, projected into the slabs ``slabs``.
 
@@ -623,6 +663,12 @@ def project(
     the ``stream`` and by the law of a look of the preset), and each slab keeps the
     largest value over its cells that are seen. A cell belongs to a slab at an A-scan
     as the scene says (``Slab.holds``).
+
+    With ``above`` a slab takes, in the place of its own cells, the cells above its top:
+    what the vessels over a slab would show, of which their tail in the slab is made
+    (on the stream ``"tail"``, a speckle of its own under the same looks). A slab from
+    the inner surface has no cell above its top and takes nothing.
+
     Where a slab has no cell that is seen, everything is 0. A slab that is named twice
     is one slab, and one that the preset of the scene does not have raises
     ``ValueError``.
@@ -642,16 +688,21 @@ def project(
     names = list(dict.fromkeys(slabs))
     flow, clean, looks = ({name: np.zeros(shape) for name in names} for _ in range(3))
     lumen, unseen = ({name: 0.0 for name in names} for _ in range(2))
-    above = np.zeros(shape)
+    blood_above = np.zeros(shape)
     for number, k in enumerate(sampled.cells):
         under_beam = sampled.lumen[number].astype(np.float64)
         of_lumen = sampled.looks[number]
-        are_seen = looks_seen(under_beam, of_lumen, above, looks_max)
-        above += under_beam * of_lumen
+        are_seen = looks_seen(under_beam, of_lumen, blood_above, looks_max)
+        blood_above += under_beam * of_lumen
         seen = are_seen > 0
         signal = sampled.signal[number].astype(np.float64)
+        taken = {}
+        for name in names:
+            slab = scene.slabs[name]
+            taken[name] = int(k) < slab.first if above else slab.holds(int(k))
         value = signal
-        if normals is not None and seen.any():
+        # the speckle of a cell is drawn where a slab takes a place at which it is seen
+        if normals is not None and any((seen & inside).any() for inside in taken.values()):
             value = signal * largest_look(
                 normals.of_cell(int(k)),
                 are_seen,
@@ -662,8 +713,7 @@ def project(
         share_seen = np.ones(shape)
         np.divide(are_seen, of_lumen, out=share_seen, where=of_lumen > 0)
         hidden = under_beam * (1.0 - share_seen)
-        for name in names:
-            inside = scene.slabs[name].holds(int(k))
+        for name, inside in taken.items():
             lumen[name] += float(under_beam[inside].sum())
             unseen[name] += float(hidden[inside].sum())
             picked = seen & inside
@@ -680,7 +730,9 @@ def project(
 @_underflow_is_zero
 def merged(volumes: Sequence[np.ndarray], smooth_px: float) -> np.ndarray:
     """One map of a scan from the maps of its volumes: their mean, smoothed with a
-    Gaussian of ``smooth_px`` pixels that repeats the value at the edge."""
+    Gaussian of ``smooth_px`` pixels that repeats the value at the edge. A smoothing
+    over more than 256 pixels raises ``ValueError``."""
+    _no_longer_filter(smooth_px, "The smoothing of a picture (smooth_px)")
     mean = np.zeros(np.shape(volumes[0]))
     for volume in volumes:
         mean += volume / len(volumes)
@@ -702,15 +754,18 @@ def processed(
     is taken with a Gaussian of 15 rows; ``row_offset_removal`` x ``processing`` of it
     is subtracted. The local background is the picture under a Gaussian of the sigma of
     ``local_background``, um; its amount x ``processing`` of it is subtracted. Nothing
-    falls below 0. ``pitch_um`` is the size of a pixel.
+    falls below 0. ``pitch_um`` is the size of a pixel. A local background over more
+    than 256 pixels raises ``ValueError``.
     """
+    amount, sigma_um = display.local_background
+    if amount * processing > 0:
+        _no_longer_filter(sigma_um / pitch_um, "The local background of a display")
     picture = np.asarray(picture_v, dtype=np.float64)
     of_rows = display.row_offset_removal * processing
     if of_rows > 0:
         rows = picture.mean(axis=1)
         trend = ndimage.gaussian_filter1d(rows, _ROW_TREND_ROWS, mode="nearest")
         picture = np.maximum(picture - of_rows * (rows - trend)[:, None], 0.0)
-    amount, sigma_um = display.local_background
     if amount * processing > 0:
         around = ndimage.gaussian_filter(picture, sigma_um / pitch_um, mode="nearest")
         picture = np.maximum(picture - amount * processing * around, 0.0)
@@ -802,10 +857,13 @@ def _check_preset(preset: Preset) -> None:
     display = preset.display
     amount, sigma_um = display.local_background
     percentile, quality = display.white_percentile, display.jpeg_quality
+    pitch_um = 1000.0 * preset.field_mm / preset.a_scans
+    widest = f"0 to {_MOST_SIGMA_PX:g} pixels"
     fields = [
         ("volumes", preset.volumes, preset.volumes in (1, 2), "1 or 2"),
         ("overlap_b", preset.overlap_b, preset.overlap_b >= 0, "0 or more"),
         ("scan_duty", preset.scan_duty, preset.scan_duty >= 0, "0 or more"),
+        ("flow_coupling", preset.flow_coupling, preset.flow_coupling >= 0, "0 or more"),
         ("speckle_cv", preset.speckle_cv, preset.speckle_cv >= 0, "0 or more"),
         (
             "speckle_corr",
@@ -820,7 +878,14 @@ def _check_preset(preset: Preset) -> None:
             f"0 to {_MOST_SPECKLE_DEPTH_UM:g} um",
         ),
         ("looks_max", preset.looks_max, preset.looks_max > 0, "a number above 0"),
-        ("smooth_px", preset.smooth_px, preset.smooth_px >= 0, "0 or more"),
+        ("tail_weight", preset.tail_weight, preset.tail_weight >= 0, "0 or more"),
+        (
+            "removal_residue",
+            preset.removal_residue,
+            preset.removal_residue >= 0,
+            "0 or more",
+        ),
+        ("smooth_px", preset.smooth_px, 0 <= preset.smooth_px <= _MOST_SIGMA_PX, widest),
         ("export_pixels", preset.export_pixels, preset.export_pixels >= 1, "1 or more"),
         ("display.gamma", display.gamma, display.gamma > 0, "a number above 0"),
         ("display.levels", display.levels, 2 <= display.levels <= 256, "2 to 256"),
@@ -845,8 +910,8 @@ def _check_preset(preset: Preset) -> None:
         (
             "display.local_background",
             display.local_background,
-            amount >= 0 and sigma_um >= 0,
-            "an amount and a sigma of 0 or more",
+            amount >= 0 and 0 <= sigma_um <= _MOST_SIGMA_PX * pitch_um,
+            f"an amount of 0 or more and a sigma of {widest} of the picture",
         ),
         (
             "display.row_offset_removal",
@@ -859,6 +924,25 @@ def _check_preset(preset: Preset) -> None:
         (f"slabs.{name}.gain", rule.gain, rule.gain >= 0, "0 or more")
         for name, rule in preset.slabs.items()
     ]
+    for number, zone in enumerate(preset.noise):
+        fields += [
+            (
+                f"noise.{number}.{name}",
+                getattr(zone, name),
+                getattr(zone, name) >= 0,
+                "0 or more",
+            )
+            for name in ("scale", "cells_min", "cells_per_um")
+        ]
+        fields += [
+            (
+                f"noise.{number}.{name}",
+                getattr(zone, name),
+                0 <= getattr(zone, name) <= _MOST_SIGMA_PX,
+                widest,
+            )
+            for name in ("corr_fast_px", "corr_slow_px")
+        ]
     for name, value, fits, takes in fields:
         if not fits:
             raise ValueError(
@@ -881,9 +965,22 @@ def _check_settings(acquisition: Acquisition) -> None:
             raise NotImplementedError(
                 f"The chain of the acquisition has no step for {step} yet: it takes "
                 f"{name} = {off!r} only, and the acquisition has {name} = {value!r}. "
-                "Acquisition(background=0, tails=0, motion=0) and QUIET are scans that "
-                "it takes."
+                "Acquisition(motion=0) and QUIET are scans that it takes."
             )
+
+
+def _check_beam(preset: Preset, acquisition: Acquisition, width_um: float) -> None:
+    """Refuse a scan whose beam is wider on the fine grid than a filter of the chain
+    may be, by the numbers that make it so wide."""
+    sigma_px = max(beam_sigmas_px(preset, width_um))
+    if sigma_px > _MOST_SIGMA_PX:
+        raise ValueError(
+            f"The beam of this scan has a sigma of {sigma_px:g} fine pixels along its "
+            f"fast axis: field 'beam_fwhm_um' of the preset {preset.name!r} is "
+            f"{preset.beam_fwhm_um!r} and its field 'scan_duty' {preset.scan_duty!r}, "
+            f"and setting 'defocus_um' of the acquisition is {acquisition.defocus_um!r}. "
+            f"An acquisition takes a beam of {_MOST_SIGMA_PX:g} fine pixels at most."
+        )
 
 
 def _asked(preset: Preset, slabs: Sequence[str] | None) -> list[str]:
@@ -942,11 +1039,10 @@ def _share(part: float, whole: float) -> float:
     return part / whole if whole > 0 else 0.0
 
 
-def _where_nothing_acted(scene: Scene, names: Sequence[str]) -> dict[str, Any]:
-    """The entries of a record for the parts of a scan that this chain does not have,
-    as they are when nothing of the kind happened: no B-scan was displaced, no line
-    raised or dimmed, the reflectance was that of the median scan everywhere, and no
-    vessel left a copy in a deeper slab."""
+def _where_nothing_moved(scene: Scene) -> dict[str, Any]:
+    """The entries of a record for the part of a scan that this chain does not have, as
+    they are when nothing of the kind happened: no B-scan was displaced, and no line
+    was raised, dimmed or lost."""
     grid = scene.grid
     shape = (grid.a_scans, grid.a_scans)
     volumes = [
@@ -959,19 +1055,15 @@ def _where_nothing_acted(scene: Scene, names: Sequence[str]) -> dict[str, Any]:
         }
         for volume in range(scene.preset.volumes)
     ]
-    entries: dict[str, Any] = {
+    return {
         "volumes": volumes,
         "strips": [],
-        "reflectance_log10": np.zeros(shape, dtype=np.float32),
         "rise": np.zeros(shape, dtype=np.float32),
         "line_gain": np.ones(shape, dtype=np.float32),
         "blink": np.zeros(shape, dtype=bool),
         "displacement_um": np.zeros(shape, dtype=np.float32),
         "doubling_um": np.zeros(shape, dtype=np.float32),
     }
-    for mask in ("replica", "replica_left", "removed_flow"):
-        entries[mask] = {name: np.zeros(shape, dtype=bool) for name in names}
-    return entries
 
 
 def _lumen_outside(scene: Scene, sampled: Sampled, names: Sequence[str]) -> float:
@@ -1006,13 +1098,12 @@ def acquire(
     not changed, but for what it keeps for the beam of the scan.
 
     ``ValueError`` is raised for what is no scene, no seed and no acquisition, for a
-    slab that the preset does not have (the message names the slabs that it has), and
-    for a preset with a number that the chain cannot compute with, by the name of its
-    field. ``NotImplementedError`` is raised for a setting that asks for a part of a
-    scan that the chain does not have yet, as the head of the module says: static
-    noise (``background``), tails (``tails``), reflectance (``signal``, ``tilt``,
-    ``vignette``, ``floaters``) and motion (``motion``, ``blinks``). The nominal scan
-    has three of them.
+    slab that the preset does not have (the message names the slabs that it has), for
+    a preset with a number that the chain cannot compute with, by the name of its
+    field, and for a beam that is wider than a filter of the chain may be, by the
+    numbers that make it so. ``NotImplementedError`` is raised for a setting that asks
+    for the part of a scan that the chain does not have yet, as the head of the module
+    says: motion (``motion``, ``blinks``). The nominal scan has it.
     """
     if not isinstance(scene, Scene):
         raise ValueError(
@@ -1046,23 +1137,69 @@ def acquire(
         computed.append(_WHITE_SLAB)
 
     width_um = beam_um(preset, acquisition)
-    projections, outside = [], []
+    _check_beam(preset, acquisition, width_um)
+    shape = (grid.a_scans, grid.a_scans)
+    log_reflectance, parts = compose.reflectance(shape, acquisition, seed)
+    of_flow = compose.flow_factor(log_reflectance, acquisition.signal, preset.flow_coupling)
+
+    # A slab that does not begin at the inner surface has the tail of the vessels above
+    # it: a second projection of the cells above its top, with its weight.
+    below = [name for name in computed if preset.slabs[name].top[0] != _INNER_SURFACE]
+    weights: dict[str, np.ndarray | float] = {}
+    if acquisition.tails > 0:
+        weights = {name: compose.tail_weights(scene, name) for name in below}
+    with_tail = [name for name in weights if np.any(weights[name] > 0)]
+    projections, copies, outside = [], [], []
     for volume in range(preset.volumes):
         sampled = cells_at_a_scans(scene, width_um, volume)
         projections.append(project(scene, sampled, seed, volume, speckle_cv, computed))
+        if with_tail:
+            copies.append(
+                project(
+                    scene,
+                    sampled,
+                    seed,
+                    volume,
+                    speckle_cv,
+                    with_tail,
+                    stream="tail",
+                    above=True,
+                )
+            )
         outside.append(_lumen_outside(scene, sampled, names))
 
-    before_display, noise_free = {}, {}
+    noise = {name: np.zeros(shape) for name in computed}
+    if acquisition.background > 0:
+        fields = compose.zone_fields(scene, seed)
+        of_noise = compose.noise_gain(log_reflectance)
+        noise = {
+            name: compose.static_noise(
+                scene, fields, name, unit, of_noise, acquisition.background
+            )
+            for name in computed
+        }
+
+    before_display, before_removal, noise_free, made = {}, {}, {}, {}
     for name in computed:
-        flow = merged([volume.flow[name] for volume in projections], preset.smooth_px)
-        # The composition of a slab that has no static noise and no tail of the vessels
-        # above it: its flow, times the flow gain of the slab.
-        composed = preset.slabs[name].gain * flow
-        before_display[name] = composed / unit * acquisition.display_gain
+        flow = merged(
+            [volume.flow[name] * of_flow for volume in projections], preset.smooth_px
+        )
+        tail = None
+        if name in with_tail:
+            weight = weights[name] * acquisition.tails
+            tail = merged(
+                [weight * volume.flow[name] * of_flow for volume in copies], preset.smooth_px
+            )
+        made[name] = compose.composed(
+            flow, tail, noise[name], preset.slabs[name], preset.removal_residue, unit
+        )
+        before_display[name] = made[name].linear / unit * acquisition.display_gain
         if name in names:
             noise_free[name] = merged(
                 [volume.clean[name] for volume in projections], preset.smooth_px
             )
+            if preset.slabs[name].removal:
+                before_removal[name] = made[name].raw / unit * acquisition.display_gain
     ready = {
         name: processed(picture, display, acquisition.processing, grid.pitch_um)
         for name, picture in before_display.items()
@@ -1075,15 +1212,16 @@ def acquire(
     for name in names:
         grey = grey_levels(ready[name], black, white, display.gamma, display.levels)
         images[name] = exported(grey, pixels, display.jpeg_quality)
-        linear[name] = _on_export_grid(
-            before_display[name].astype(np.float32), pixels, least=0.0
-        )
+        linear[name] = _on_export_grid(_in_32_bits(before_display[name]), pixels, least=0.0)
         clean[name] = _on_export_grid(
-            noise_free[name].astype(np.float32), pixels, least=0.0, most=1.0
+            _in_32_bits(noise_free[name]), pixels, least=0.0, most=1.0
         )
-        if preset.slabs[name].removal:
-            # No vessel left a copy: before the removal the slab is the same picture.
-            raw[name] = images[name].copy()
+        if name in before_removal:
+            unremoved = processed(
+                before_removal[name], display, acquisition.processing, grid.pitch_um
+            )
+            grey = grey_levels(unremoved, black, white, display.gamma, display.levels)
+            raw[name] = exported(grey, pixels, display.jpeg_quality)
 
     volumes = len(projections)
     counts = {
@@ -1096,6 +1234,7 @@ def acquire(
         "segments_without_speed": scene.counts["segments_without_speed"],
         "segments_with_speed_0": scene.counts["segments_with_speed_0"],
     }
+    unmoved = _where_nothing_moved(scene)
     record: dict[str, Any] = {
         "preset": preset.name,
         "preset_changes": _preset_changes(preset),
@@ -1108,7 +1247,14 @@ def acquire(
         "network": {
             key: copy.deepcopy(scene.meta.get(key)) for key in ("seed", "anat", "traits")
         },
-        **_where_nothing_acted(scene, names),
+        "volumes": unmoved.pop("volumes"),
+        "strips": unmoved.pop("strips"),
+        "reflectance_log10": _in_32_bits(log_reflectance),
+        "reflectance_parts": {part: _in_32_bits(values) for part, values in parts.items()},
+        **unmoved,
+        "replica": {name: made[name].replica for name in names},
+        "replica_left": {name: made[name].replica_left for name in names},
+        "removed_flow": {name: made[name].removed_flow for name in names},
         "counts": counts,
     }
     return Shot(images=images, linear=linear, clean=clean, raw=raw, record=record)

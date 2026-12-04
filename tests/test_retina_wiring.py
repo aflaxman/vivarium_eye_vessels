@@ -9,6 +9,7 @@ time, hash for hash.
 
 import ast
 import copy
+import json
 import random
 from collections.abc import Callable
 from pathlib import Path
@@ -24,6 +25,7 @@ from vivarium_eye_vessels.retina import (
     VEIN,
     bed_params,
     geometry,
+    interchange,
     network,
     plexus,
     tissue,
@@ -938,6 +940,59 @@ def test_a_rule_may_lay_rows_of_its_own_on_the_segments_of_the_node_table() -> N
     np.testing.assert_array_equal(plan.pathways["flow"], whole.pathways["flow"])
 
 
+def test_a_plan_speaks_of_roles_and_pathways_as_the_files_of_a_network_do(
+    trunk: tuple[wiring.EyePlan, dict[str, int]],
+) -> None:
+    """The role of a row of the drawn table is the role that its pieces have in the
+    files of a network, a kept segment or a stem and no other role of the format, and
+    the name of a pathway is a number that the column ``pathway`` of those files
+    takes. What the description of a network says of a pathway and of what is drawn,
+    the plan has."""
+    kept, stem = interchange.TREE_ROLES
+    assert interchange.ROLES[kept] == "kept segment of the node table"
+    assert interchange.ROLES[stem] == "stem"
+    plan, row = trunk
+    assert (plan.table["role"] == kept).all()
+    state, nodes, _ = by_hand(TRUNK, MIXED)
+    laid = wiring.eye_plan(state, nodes, drawn_rule=with_a_stem)
+    assert sorted(laid.table["role"][laid.twig(row["on_end"])[:2]]) == [stem, stem]
+    assert (laid.table["role"] == stem).sum() == 2 == laid.drawn_record["rows_of_stems"]
+    for role in sorted(set(range(len(interchange.ROLES))) - {kept, stem}):
+
+        def rule(
+            table: pd.DataFrame, layers: Layers, params: dict[str, Any], role: int = role
+        ) -> pd.DataFrame:
+            drawn = wiring.every_row(table, layers, params)
+            drawn.loc[row["on"], "role"] = role
+            return drawn
+
+        with pytest.raises(
+            ValueError, match=r"a role is 0 \(a kept segment\) or 1 \(a stem\)"
+        ):
+            wiring.eye_plan(state, nodes, drawn_rule=rule)
+
+    # a pathway: its name as the files take it, and what a description says of it
+    name = plan.pathways["name"]
+    assert name.dtype == interchange.SEGMENT_COLUMNS["pathway"] and (name >= 0).all()
+    assert stem in interchange.PATHWAY_ROLES and kept not in interchange.PATHWAY_ROLES
+    assert set(plan.pathways["vessel"]) <= set(interchange.KIND_NAMES) - {
+        interchange.CAPILLARY
+    }
+    said_otherwise = {"key": "name", "flow_mm3_s": "flow"}
+    for key in interchange.DESCRIPTION_KEYS["pathways"]:
+        assert said_otherwise.get(key, key) in plan.pathways.columns, key
+    # and the record of the rule is what a description holds beside its fourteen keys
+    assert "drawn" not in interchange.DESCRIPTION_KEYS
+    assert json.loads(json.dumps(laid.drawn_record)) == laid.drawn_record
+    assert list(laid.drawn_record) == [
+        "rule",
+        "rows_of_the_node_table",
+        "rows_kept",
+        "stems",
+        "rows_of_stems",
+    ]
+
+
 Break = Callable[[pd.DataFrame, dict[str, int]], Any]
 
 
@@ -1005,7 +1060,7 @@ BROKEN: dict[str, tuple[Break, str]] = {
         both_veins_as_arteries,
         "of the type of the row of the node table on whose segment it lies",
     ),
-    "a role that the format does not have": (put("role", "on", 2), "a role is 0"),
+    "a role that no drawn vessel has": (put("role", "on", 2), "a role is 0"),
     "a segment that is no row of the node table": (
         put("segment", "on", 12),
         "a segment is the row of the node table on whose segment the row lies",

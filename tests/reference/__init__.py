@@ -10,10 +10,14 @@ which bytes they are.
 
 :mod:`~reference.sources`
     Where the reference files are and that they are the files that were copied; the
-    prototype's code as modules; its run with functions of the package in the place of
-    its own (``substituted``); and whether numpy computes here as it did where the
-    networks were made (``in_reference_environment``), which is where a run of the
-    prototype is its saved network.
+    prototype's code as modules, whole or in part; its run with functions of the
+    package in the place of its own (``substituted``); whether numpy computes here as
+    it did where the networks were made (``in_reference_environment``), which is where
+    a run of the prototype is its saved network; and what a build of the package is
+    fed when it is held against a reference network: the layer model and the plan of
+    the package with the prototype's numbers where the package draws its own
+    (``reference_layers``, ``ReferencePlan``), and the prototype's bed of the nerve
+    fibre layer as a generator of that bed (``reference_nerve_fibre_bed``).
 :mod:`~reference.convert`
     A network that the prototype saved as tables of the exchange format (``as_format``).
 :mod:`~reference.compare`
@@ -25,5 +29,6 @@ which bytes they are.
     made.
 
 ``params.json`` holds the parameters of the beds with which the reference networks were
-built, so that a default that is set anew later does not move the reference.
+built, and ``layer_params.json`` those of the layer model, so that a default that is set
+anew later does not move the reference.
 """

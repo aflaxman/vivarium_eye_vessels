@@ -20,7 +20,8 @@ is used only through :func:`read` or :func:`verified`, which hold its bytes agai
 record: a file that is not there raises :class:`Missing`, so that a test can be skipped
 with the name of what it lacks, and a file with other bytes raises :class:`Changed`.
 ``params.json`` beside it holds the parameters of the beds with which the networks were
-built (:func:`pinned_parameters`).
+built (:func:`pinned_parameters`), and ``layer_params.json`` those of the layer model
+(:func:`pinned_layer_parameters`).
 
 The prototype's code is run from these files and from nowhere else. :func:`prototype`
 compiles each module from the bytes that were checked, never from a compiled file beside
@@ -28,6 +29,23 @@ them, and gives it the eye of a seed from the checked cache, so that nothing is 
 and nothing is run that the record does not name; a run writes nothing into the
 directory. :func:`substituted` is such a run with functions of the package in the place
 of functions of the prototype.
+
+**What is fed in.** The pattern of the beds is the prototype's hash for hash, but three
+things around it draw their numbers otherwise in the prototype: from random generators
+that are seeded with the eye, and from a sine of a place. A build of the package that
+is held against a reference network is given those numbers through the three objects
+that a build is given anyway, so that the code under test is the code of the package:
+
+- :func:`reference_layers`, the layer model of the package with the prototype's traits
+  of the eye and its two noises (:class:`ReferenceLayers`);
+- :class:`ReferencePlan`, the plan of the package with the prototype's numbers for the
+  kinds of the pathways and the beginnings of the collecting venules, for the vessel
+  on top at a crossing, for the course of a vessel and for the waviness of the tissue;
+- :func:`reference_nerve_fibre_bed`, the prototype's own bed of the nerve fibre layer
+  as a generator of that bed.
+
+Each replaces numbers and no rule, and each is made of the checked files of the
+prototype, of all its modules but the one that needs ``networkx``.
 
 A run of the prototype is the saved network only where numpy computes as it did when the
 networks were made: grown from a noise that differs in its sixteenth digit, a bed comes
@@ -51,6 +69,7 @@ import importlib.machinery
 import importlib.util
 import json
 import linecache
+import operator
 import pickle
 import shutil
 import sys
@@ -58,17 +77,31 @@ import types
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pandas as pd
+from reference import convert
+from scipy.spatial import cKDTree
 
-from vivarium_eye_vessels.retina import tissue
+from vivarium_eye_vessels.retina import (
+    ARTERY,
+    VEIN,
+    bed_params,
+    tissue,
+    whatever_numpy_reports,
+)
+from vivarium_eye_vessels.retina.layers import TRAITS, Layers
+from vivarium_eye_vessels.retina.wiring import DrawnRule, EyePlan
 from vivarium_eye_vessels.vnv import reference_data
+
+if TYPE_CHECKING:
+    from vivarium_eye_vessels.retina.nerve_fibre import NerveFibreBed, NerveFibreRequest
 
 DIRECTORY = "capillary_reference"
 CHECKSUMS = Path(__file__).with_name("checksums.json")
 PARAMETERS = Path(__file__).with_name("params.json")
+LAYER_PARAMETERS = Path(__file__).with_name("layer_params.json")
 
 # The eyes whose networks the prototype saved, and those of them whose growth state and
 # node table are cached: the eyes of the reference test.
@@ -94,6 +127,26 @@ PROBE_EYE, PROBE_STREAM, PROBE_LENGTHS, PROBE_WAVES, PROBE_COMPONENTS = (
     6,
 )
 ENVIRONMENT = "0bd97386fda32fdb3d68f83b52cef665292455ad9a0e70902412f279fecee606"
+
+# What the prototype draws otherwise than the package, as its code has it. The
+# wavelengths (mm) of its noise of the lines about the fovea and of its noise of the
+# depth of a bed, which has a component for each of the three beds. The salt of its
+# sine of a place for the vessel that lies on top at a crossing, and those for the bow
+# of a vessel and for the turns, the size and the phase of its swing.
+RING_NOISE_LENGTHS = (0.10, 0.40)
+DEPTH_NOISE_LENGTHS = (0.06, 0.25)
+CROSSING_SALT = 3.0
+COURSE_SALTS = (31.0, 32.0, 33.0, 34.0)
+# Numbers that stand in the prototype's rule of the bed of the nerve fibre layer: the
+# two factors between which it holds the lumen of a capillary, and the share of
+# rpc_length that the ellipse of a candidate is long, of which the reach of the bed is
+# made.
+LUMEN_CLIP = (0.62, 1.45)
+ELLIPSE_ALONG = 0.55
+# The prototype's rule of that bed numbers what it lays from 0 in a graph of its own;
+# the nodes that stand in the field are given to it with numbers from here on, so that
+# what it ties to them can be told from what it lays.
+_STANDING = 1 << 40
 
 # The modules of the prototype by the names under which they import each other, each
 # with its file below the directory.
@@ -142,6 +195,14 @@ def pinned_parameters() -> dict[str, Any]:
     against the reference is given, whatever the defaults have become. Every row of the
     node table is drawn (``stems`` is 0)."""
     return dict(json.loads(PARAMETERS.read_text(encoding="utf-8")))
+
+
+def pinned_layer_parameters() -> dict[str, Any]:
+    """The parameters of the layer model with which the package is held against the
+    reference networks, every one of them by its name (``layer_params.json``): the
+    defaults as they stood when the pattern of the beds was carried into the package,
+    whatever they have become."""
+    return dict(json.loads(LAYER_PARAMETERS.read_text(encoding="utf-8")))
 
 
 def read(name: str) -> bytes:
@@ -288,18 +349,24 @@ class _Prototype(importlib.abc.MetaPathFinder, importlib.abc.Loader):
 
 
 @contextmanager
-def prototype(changed: dict[str, str] | None = None) -> Iterator[dict[str, types.ModuleType]]:
+def prototype(
+    changed: dict[str, str] | None = None, only: Iterable[str] | None = None
+) -> Iterator[dict[str, types.ModuleType]]:
     """The modules of the prototype by their names, for as long as the block runs.
 
     Each is compiled anew from its checked file. ``changed`` gives, for the modules it
-    names, another text to compile, for a copy with something added. The modules find
-    each other by their plain names (``import sprout``) while the block runs; whatever
-    else has such a name is put back afterwards. The eye of a seed comes from
-    :func:`cached_eye`. The prototype imports ``networkx``, which the package does not
-    require: without it the block raises ``ModuleNotFoundError``.
+    names, another text to compile, for a copy with something added. ``only`` names the
+    modules that are wanted: they are loaded with those that they import themselves,
+    and the block is given these and no others. The modules find each other by their
+    plain names (``import sprout``) while the block runs; whatever else has such a name
+    is put back afterwards, and a module that the block gave can be used after it. The
+    eye of a seed comes from :func:`cached_eye`. The prototype's ``wire`` imports
+    ``networkx``, which the package does not require: without it a block that asks for
+    every module, or for that one, raises ``ModuleNotFoundError``.
     """
     changed = changed or {}
-    unknown = sorted(set(changed) - set(MODULE_FILES))
+    wanted = list(MODULE_FILES) if only is None else list(only)
+    unknown = sorted((set(changed) | set(wanted)) - set(MODULE_FILES))
     if unknown:
         raise ValueError(
             f"The prototype has no module {unknown}; its modules are {list(MODULE_FILES)}."
@@ -316,8 +383,12 @@ def prototype(changed: dict[str, str] | None = None) -> Iterator[dict[str, types
     sys.meta_path.insert(0, finder)
     try:
         with np.errstate(all="ignore"):
-            modules = {name: importlib.import_module(name) for name in texts}
-        modules["grow"].grown = modules["plan"].grown = cached_eye
+            for name in wanted:
+                importlib.import_module(name)
+        modules = {name: sys.modules[name] for name in texts if name in sys.modules}
+        for name in ("grow", "plan"):
+            if name in modules:
+                modules[name].grown = cached_eye
         yield modules
     finally:
         sys.meta_path.remove(finder)
@@ -341,7 +412,7 @@ def run(
 
 
 def substituted(
-    seed: int, **functions: Callable[..., Any]
+    seed: int, changed: dict[str, str] | None = None, **functions: Callable[..., Any]
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Nodes and segments of the network that the prototype builds for an eye of the
     reference with functions replaced, as the prototype's own tables.
@@ -352,13 +423,19 @@ def substituted(
     is called. What is put in the place is an adapter: it translates arguments and
     results and holds no rule. With no function named this is the prototype as it is.
 
+    ``changed`` gives other text for the modules it names, as :func:`prototype` takes
+    it: for what the prototype does not call through a module and a name, such as the
+    functions that its build of a field defines inside itself. The text then calls a
+    name of its module that stands for what the package gives, and that name is
+    replaced like any other.
+
     Raises ``ValueError`` for a seed without a cached eye, for a name that the prototype
     does not have and for a replacement that cannot be called, and ``RuntimeError``
     when a replacement was never called: a run that did not use it has judged nothing.
     """
     _check_eye(seed)
     calls: dict[str, int] = {}
-    with prototype() as modules:
+    with prototype(changed) as modules:
         for name, function in functions.items():
             module, _, attribute = name.partition(".")
             if module not in modules or not hasattr(modules[module], attribute):
@@ -393,6 +470,412 @@ def _counted(
         return function(*args, **kwargs)
 
     return counting
+
+
+# ----------------------------------------------------------------------------
+# what is fed in: the numbers of the prototype where the package draws its own
+# ----------------------------------------------------------------------------
+def _traits_by_the_names_of_the_package(eye: dict[str, Any]) -> dict[str, float]:
+    """The traits that the prototype gave an eye, under the names and in the order of
+    ``layers.TRAITS``."""
+    superior, inferior = eye["hump_shift"]
+    traits = {
+        "pit_width": eye["pit_width"],
+        "t_crit": eye["t_crit"],
+        "pit_floor": eye["pit_floor"],
+        "outer_centre": eye["outer_centre"],
+        "layer_scale": eye["layer_scale"],
+        "nfl_scale": eye["nfl_scale"],
+        "hump_shift_superior": superior,
+        "hump_shift_inferior": inferior,
+        "density": eye["density"],
+        **{f"density_bed_{bed}": value for bed, value in enumerate(eye["density_bed"])},
+        "lumen": eye["lumen_um"],
+        "free_zone": eye["free_zone_um"],
+        "blood_flow": eye["blood_flow_ul_min"],
+        "ring_phase": eye["outline_phase"],
+    }
+    if list(traits) != list(TRAITS):
+        raise ValueError(
+            f"The layer model of the package gives an eye the traits {list(TRAITS)}, and "
+            f"the prototype gave its eyes {list(traits)}: the layers of the reference "
+            "cannot be made of the one for the other."
+        )
+    return {name: float(value) for name, value in traits.items()}
+
+
+class ReferenceLayers(Layers):
+    """The layer model of the package for an eye of the reference, with the numbers of
+    the prototype where the package draws its own: the traits of the eye, which the
+    prototype took from a random generator seeded with the eye, and the two noises, of
+    the lines about the fovea and of the depth of a bed, whose waves it took from two
+    more. Every rule is the package's; :func:`reference_layers` makes one of a cached
+    eye.
+
+    ``prototype_traits`` holds the traits as the prototype has them, with its names:
+    what its own functions are given (:func:`reference_nerve_fibre_bed`).
+    """
+
+    def __init__(
+        self,
+        seed: int,
+        anat: dict[str, Any],
+        engine_params: dict[str, Any],
+        params: dict[str, Any] | None = None,
+        *,
+        any_anatomy: bool = False,
+    ) -> None:
+        super().__init__(seed, anat, engine_params, params, any_anatomy=any_anatomy)
+        with prototype(only=("layers", "tissue", "beds")) as modules:
+            noise, streams = modules["tissue"].Noise, modules["beds"].STREAMS
+            eye = modules["layers"].eye_traits(self.seed, anat)
+        self.prototype_traits = eye
+        self.traits = _traits_by_the_names_of_the_package(eye)
+        self._noise_streams = {name: int(streams[name]) for name in ("ring", "depth")}
+        self._ring = noise(self.seed, streams["ring"], RING_NOISE_LENGTHS)
+        self._depth = noise(self.seed, streams["depth"], DEPTH_NOISE_LENGTHS, components=3)
+
+    @whatever_numpy_reports
+    def ring_noise(self, x: np.ndarray | float, y: np.ndarray | float) -> np.ndarray:
+        """The prototype's noise of the lines about the fovea, at places."""
+        x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        return self._ring(x, y)
+
+    @whatever_numpy_reports
+    def depth_noise(
+        self, bed: int, x: np.ndarray | float, y: np.ndarray | float
+    ) -> np.ndarray:
+        """The prototype's noise of the depth of the superficial (1), the intermediate
+        (2) or the deep bed (3), at places."""
+        super().depth_noise(bed, 0.0, 0.0)  # refuses what is no such bed
+        x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        return self._depth(x, y, operator.index(bed) - 1)
+
+    def describe(self) -> dict[str, Any]:
+        """What tells this model from every other: what the layer model of the package
+        says of itself, with the traits that were fed in, and the seeded streams and
+        the wavelengths of the two noises that stand for those of the package."""
+        described = super().describe()
+        described["noises_of_the_prototype"] = {
+            "ring": [self._noise_streams["ring"], *RING_NOISE_LENGTHS],
+            "depth": [self._noise_streams["depth"], *DEPTH_NOISE_LENGTHS],
+        }
+        return described
+
+
+def reference_layers(seed: int, state: dict[str, Any]) -> ReferenceLayers:
+    """The layer model with which the package is held against the reference network of
+    an eye: that of the package, made of the growth state of the eye with the pinned
+    parameters of the layer model, with the prototype's traits and noises in the place
+    of its own (:class:`ReferenceLayers`)."""
+    try:
+        anat, engine = state["anat"], state["params"]
+    except (KeyError, IndexError, TypeError):
+        raise ValueError(
+            "The layers of the reference are made of the growth state of an eye, as "
+            f"cached_eye gives it; got {type(state).__name__} without the anatomy and the "
+            "parameters of an eye."
+        ) from None
+    return ReferenceLayers(seed, anat, engine, pinned_layer_parameters())
+
+
+class ReferencePlan(EyePlan):
+    """The plan of the package for an eye of the reference, with the numbers of the
+    prototype where the package draws its own. Every rule is the package's.
+
+    The prototype drew the kind of a pathway and the beginning of its collecting venule
+    from random generators seeded with the eye, one number per tissue site, and read
+    them at the site of the terminal, or, for a terminal without a site, at its row
+    number counted round the sites. It took the vessel that lies on top at a crossing
+    and the four numbers of the course of a vessel from a sine of the place, and the
+    waviness of the tissue from a noise whose waves a seeded generator gave. The first
+    two enter through :meth:`_kind_draw` and :meth:`_begin_draws`; the three draws of
+    the tissue are replaced whole, and are functions of the last digit of the place at
+    which they are asked.
+
+    ``state`` and ``nodes`` are the growth state and the node table of the eye
+    (:func:`cached_eye`). Without ``params`` the plan is made with the pinned
+    parameters of the beds, and without ``layers`` with :func:`reference_layers` of
+    the eye; layers that are no :class:`ReferenceLayers` are refused, because the flow
+    of the eye and the edge of its deep bed are traits.
+    """
+
+    def __init__(
+        self,
+        state: dict[str, Any],
+        nodes: pd.DataFrame,
+        params: dict[str, Any] | None = None,
+        layers: Layers | None = None,
+        drawn_rule: DrawnRule | None = None,
+    ) -> None:
+        try:
+            seed, sites = operator.index(state["seed"]), len(state["pts"])
+        except (KeyError, IndexError, TypeError):
+            raise ValueError(
+                "A plan of the reference is made of the growth state of an eye, as "
+                f"cached_eye gives it; got {type(state).__name__} without the seed and "
+                "the tissue sites of an eye."
+            ) from None
+        if layers is None:
+            layers = reference_layers(seed, state)
+        if not isinstance(layers, ReferenceLayers):
+            raise ValueError(
+                "A plan of the reference is made with the layers of the reference "
+                f"(reference_layers); got {type(layers).__name__}."
+            )
+        in_force = bed_params.parameters(pinned_parameters() if params is None else params)
+        with prototype(only=("plan", "beds", "tissue")) as modules:
+            theirs, beds, noise = modules["plan"], modules["beds"], modules["tissue"].Noise
+        self._sites = sites
+        self._kind_of_site = {
+            ARTERY: np.random.default_rng([seed, theirs.STREAM_FEED]).random(sites),
+            VEIN: np.random.default_rng([seed, theirs.STREAM_DRAIN]).random(sites),
+        }
+        beginnings = np.random.default_rng([seed, theirs.STREAM_VORTEX])
+        self._direction_of_site = beginnings.uniform(0, 2 * np.pi, sites)
+        self._share_of_site = beginnings.uniform(0.25, 1.0, sites)
+        self._sine_of_the_place = beds._hash01
+        self._waviness = noise(
+            seed, beds.STREAMS["warp"], in_force["warp_lengths"], components=2
+        )
+        super().__init__(state, nodes, in_force, layers, drawn_rule)
+
+    def _of_site(self, site: np.ndarray, row: np.ndarray) -> np.ndarray:
+        """The tissue site at which the prototype reads the numbers of a terminal: its
+        own, or for a terminal without one its row number counted round the sites."""
+        site, row = np.asarray(site, dtype=np.int64), np.asarray(row, dtype=np.int64)
+        return np.where(site >= 0, site, row % self._sites)
+
+    def _kind_draw(self, vtype: np.ndarray, site: np.ndarray, row: np.ndarray) -> np.ndarray:
+        """The prototype's number for the kind of each pathway, one per terminal."""
+        at = self._of_site(site, row)
+        of_arteries, of_veins = self._kind_of_site[ARTERY][at], self._kind_of_site[VEIN][at]
+        return np.where(np.asarray(vtype) == ARTERY, of_arteries, of_veins)
+
+    def _begin_draws(
+        self, vtype: np.ndarray, site: np.ndarray, row: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """The prototype's share and direction of the beginning of the collecting venule
+        of each pathway, one pair per terminal; the share as it was drawn."""
+        at = self._of_site(site, row)
+        return self._share_of_site[at], self._direction_of_site[at]
+
+    def artery_on_top(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """Whether the artery lies above the vein at crossings, as the prototype has
+        it: by its sine of the crossing point, which is given as it was computed."""
+        x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        temporal, nasal = self.params["artery_on_top"]
+        share = np.where(x > self._disc[0], nasal, temporal)
+        return self._sine_of_the_place(x, y, CROSSING_SALT) < share
+
+    def warp(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """The prototype's waviness of the tissue at places: the two components of its
+        noise, by which a node is displaced in x and in y."""
+        x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        return self._waviness(x, y, 0), self._waviness(x, y, 1)
+
+    def course_draws(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """The prototype's four numbers of the course of a vessel, along the last axis:
+        its sine of the middle of the vessel, which is given as it was computed, for
+        the bow and for the turns, the size and the phase of the swing."""
+        x, y = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(y, dtype=float))
+        return np.stack(
+            [self._sine_of_the_place(x, y, salt) for salt in COURSE_SALTS], axis=-1
+        )
+
+
+def reference_nerve_fibre_bed(request: NerveFibreRequest) -> NerveFibreBed:
+    """The bed of the nerve fibre layer that the prototype lays in what a request says
+    stands in a field: a generator of that bed, for a build that is held against a
+    reference network.
+
+    The prototype's own function is called as its field calls it, with a graph of its
+    own to write into, and what it adds to that graph is returned as a bed: the nodes
+    and the pieces of its capillaries in the order in which it lays them, and for each
+    capillary the tie of its end away from the disc and then that of its end towards
+    it, to a node of the superficial bed (role 10), from a feeding node (an arteriole,
+    role 2, of the pathway of that node) or to a draining node (a venule, role 3). So
+    the rule of ``nerve_fibre.radial_capillaries`` is not what is laid here.
+
+    The request has to be of the reference: its layers :class:`ReferenceLayers`, whose
+    traits the prototype's rule reads under its own names, and its ``lumen_clip`` the
+    two factors that stand in that rule. The names of the pieces and of the joins are
+    new, since the prototype has none: hashes of the 1 um cells of the two ends of
+    their capillary and of the number of the piece (from 10) or of the end (4 and 5).
+    """
+    from vivarium_eye_vessels.retina import nerve_fibre
+
+    if not isinstance(request, nerve_fibre.NerveFibreRequest):
+        raise TypeError(
+            "reference_nerve_fibre_bed takes what stands in a field as a "
+            f"NerveFibreRequest; got {type(request).__name__}."
+        )
+    layers, params = request.layers, request.params
+    if not isinstance(layers, ReferenceLayers):
+        raise ValueError(
+            "The prototype lays its bed of the nerve fibre layer in the layers of the "
+            f"reference (reference_layers); the request has {type(layers).__name__}."
+        )
+    if tuple(params["lumen_clip"]) != LUMEN_CLIP:
+        raise ValueError(
+            f"The prototype holds the lumen of a capillary within the factors {LUMEN_CLIP}; "
+            f"the request asks for {tuple(params['lumen_clip'])}."
+        )
+    its_parameters = {
+        "rpc_length": (params["rpc_length"], None),
+        "rpc_length_range": tuple(params["rpc_length_range"]),
+        "rpc_spacing_um": tuple(params["rpc_spacing_um"]),
+        "rpc_from_um": layers.params["rpc_from"],
+        "rpc_full_um": params["rpc_full_um"],
+        "rpc_more": params["rpc_more"],
+        "rpc_depth": tuple(params["rpc_depth"]),
+        "rpc_join": params["rpc_join"],
+        "rpc_reach": params["rpc_reach"],
+        "lumen_sd": params["vessel_lumen_sd"],
+        "a1": params["a1"],
+        "v1": params["v1"],
+    }
+    reach = (
+        0.5 * params["rpc_length_range"][1]
+        + params["rpc_join"]
+        + ELLIPSE_ALONG * params["rpc_length"]
+    )
+    x0, x1, y0, y1 = request.box
+    feeding, draining, mesh, drawn = (
+        request.feeding,
+        request.draining,
+        request.nodes,
+        request.drawn,
+    )
+    # The prototype's rule reads the feeding and the draining nodes as rows of the node
+    # table of the eye and the feeding ones through the twigs of the pathways: here the
+    # rows of one table, the feeding nodes first, each the twig of a pathway of its own
+    # that has the number of its row.
+    fed = len(feeding)
+    standing = {
+        name: np.r_[feeding[name].to_numpy(kind), draining[name].to_numpy(kind)]
+        for name, kind in (("x", float), ("y", float), ("node", np.int64))
+    }
+    radius = np.asarray(drawn.radius, dtype=float)
+    with prototype(only=("field",)) as modules:
+        field, beds = modules["field"], modules["beds"]
+        pathways = [{"vtype": beds.ARTERY, "twig": [row], "index": row} for row in range(fed)]
+        of_the_bed = np.column_stack([mesh["x"].to_numpy(float), mesh["y"].to_numpy(float)])
+        superficial = {
+            "xy": of_the_bed,
+            "lean": mesh["lean"].to_numpy(float),
+            "id": _STANDING + mesh["node"].to_numpy(np.int64),
+        }
+        graph = beds.Net()
+        with np.errstate(all="ignore"):
+            capillaries = field._radial_capillaries(
+                graph,
+                layers.seed,
+                layers.prototype_traits,
+                its_parameters,
+                (x0, y0, x1, y1),
+                pathways,
+                {"x": standing["x"], "y": standing["y"]},
+                _STANDING + standing["node"],
+                np.asarray(drawn.x, dtype=float),
+                np.asarray(drawn.y, dtype=float),
+                radius,
+                2e3 * radius,
+                {"svp": superficial},
+                {"svp": cKDTree(of_the_bed) if len(of_the_bed) else None},
+                request.lumen,
+                fed + np.arange(len(draining), dtype=np.int64),
+            )
+        arteriole, venule, radial = beds.A1, beds.V1, beds.RPC
+    record: dict[str, Any] = {
+        "rule": "radial capillaries, as the prototype lays them",
+        "capillaries": int(capillaries),
+        "nodes": int(graph.count),
+        "pieces": 0,
+        "joined_ends": 0,
+        "fed_ends": 0,
+        "drained_ends": 0,
+    }
+    if graph.count == 0:
+        return nerve_fibre.NerveFibreBed(reach=reach, record=record)
+
+    x, y, depth = (np.concatenate(parts) for parts in (graph.x, graph.y, graph.z))
+    laid = {name: np.concatenate(parts) for name, parts in graph.links.items()}
+    a, b, role = laid["a"], laid["b"], laid["role"]
+    own_a, own_b = a < _STANDING, b < _STANDING
+    piece, tie = own_a & own_b, own_a != own_b
+    known = np.where(piece, role == radial, np.isin(role, (radial, arteriole, venule)))
+    if not ((piece | tie) & known).all():
+        raise ValueError(
+            "The prototype laid a vessel of its bed of the nerve fibre layer that is "
+            "neither a piece of a capillary nor a tie of one to a node that stands."
+        )
+    # a capillary is laid piece after piece from its end away from the disc, then the
+    # tie of that end and the tie of the other
+    first = np.flatnonzero(laid["before"][piece] < 0)
+    of_piece = np.cumsum(laid["before"][piece] < 0) - 1
+    number = np.arange(int(piece.sum())) - first[of_piece]
+    last = np.r_[first[1:], int(piece.sum())] - 1
+    ends = a[piece][first], b[piece][last]
+    of_node = np.empty(graph.count, dtype=np.int64)
+    of_node[a[piece]] = of_node[b[piece]] = of_piece
+    own = np.where(own_a, a, b)[tie]
+    of_tie = of_node[own]
+    end = (own == ends[1][of_tie]).astype(np.int64)
+    cells = [
+        *tissue.cell_names(x[ends[0]], y[ends[0]]),
+        *tissue.cell_names(x[ends[1]], y[ends[1]]),
+    ]
+    stream = tissue.STREAMS["nfl_capillary"]
+    piece_names = tissue.hash_u64(
+        request.key, stream, *(cell[of_piece] for cell in cells), 10 + number
+    )
+    tie_names = tissue.hash_u64(
+        request.key, stream, *(cell[of_tie] for cell in cells), 4 + end
+    )
+    if len(np.unique(np.r_[piece_names, tie_names])) != len(piece_names) + len(tie_names):
+        raise ValueError(
+            "Two capillaries that the prototype laid have both their ends in the same 1 um "
+            "cells: their pieces cannot be named apart by the ends of their capillary."
+        )
+    unit = laid["unit"][tie]
+    pathway = np.where(
+        unit >= 0, feeding["pathway"].to_numpy(np.int64)[np.maximum(unit, 0)], -1
+    )
+    tie_role = convert.ROLE_OF[role[tie]].astype(np.int64)
+    joins = pd.DataFrame(
+        {
+            "own": own,
+            "node": np.where(own_a, b, a)[tie] - _STANDING,
+            "piece": np.full(len(own), -1, dtype=np.int64),
+            "share": np.full(len(own), np.nan),
+            "first": pd.Series(np.where(own_a[tie], "own", "node"), dtype=object),
+            "radius": laid["radius"][tie],
+            "role": tie_role,
+            "pathway": pathway,
+            "name": tie_names,
+        }
+    )
+    record.update(
+        pieces=int(piece.sum()),
+        joined_ends=int((role[tie] == radial).sum()),
+        fed_ends=int((role[tie] == arteriole).sum()),
+        drained_ends=int((role[tie] == venule).sum()),
+    )
+    return nerve_fibre.NerveFibreBed(
+        x=x,
+        y=y,
+        depth=depth,
+        a=a[piece],
+        b=b[piece],
+        radius=laid["radius"][piece],
+        name=piece_names,
+        before=laid["before"][piece],
+        after=laid["after"][piece],
+        joins=joins,
+        reach=reach,
+        record=record,
+    )
 
 
 # ----------------------------------------------------------------------------

@@ -67,10 +67,10 @@ marks its flow as removed.
 A data set is the last seam. It writes the labels of a shot as the arrays of one file
 and describes them from the table of the labels: the names and the types that the
 table gives for the slabs and the policies of a shot are those of the arrays that the
-labels return. And it holds no scan that the acquisition or the labels refuse: while
-either has no step for a setting, a data set renders every scan with that setting at
-the value at which the step does nothing, and takes the settings from the two modules
-that refuse them.
+labels return. And it holds no scan that the labels refuse: the acquisition takes every
+scan, and while the labels have no step for a setting, a data set renders every scan
+with that setting at the value at which the step does nothing, and takes the settings
+from the table in which the labels hold them.
 
 What a module gives to others is a list of names (``PUBLIC``). A name that a module
 marks as its own with an underscore is taken by no other module of the instrument, but
@@ -2766,24 +2766,26 @@ def test_the_data_dictionary_of_a_data_set_describes_every_label_of_a_shot() -> 
     assert len(ds._labels_described(["superficial"], {})) == 41 - 5 - 3 * 6
 
 
-def test_a_data_set_holds_no_scan_that_the_acquisition_or_the_labels_refuse() -> None:
-    """While the acquisition or the labels have no step for a setting of a scan, a data
-    set renders every scan with that setting at the value at which its step does
-    nothing. The settings are those that the two modules refuse, each at the value that
-    its module gives, and no other: a scan that the randomiser draws with its motion is
-    refused as it is drawn, by the acquisition or by the labels, and is taken by both
-    as a data set renders it, with every other setting as it was drawn. When neither
-    module refuses a setting, nothing is left of this rule: it is taken out of the data
-    set, with its column, and this test with it."""
-    of_the_chain = chain.settings_without_a_step()
+def test_a_data_set_holds_no_scan_that_the_labels_refuse() -> None:
+    """The acquisition has a step for every setting of a scan and the labels do not.
+    While the labels have none for a setting, a data set renders every scan with that
+    setting at the value at which its step does nothing. The settings are those that
+    the labels refuse, each at the value that their table gives, and no other: a scan
+    that the randomiser draws with its motion is taken by the acquisition as it is
+    drawn and its shot is refused by the labels, and both take it as a data set
+    renders it, with every other setting as it was drawn. When the labels refuse no
+    setting, nothing is left of this rule: it is taken out of the data set, and this
+    test with it; the column of the settings that were not rendered stays, and is
+    empty."""
     of_the_labels = {name: off for name, (off, _) in lb._WITHOUT_A_STEP.items()}
 
     off = ds._settings_without_a_step()
 
-    assert off == {**of_the_chain, **of_the_labels} and list(off) == sorted(off)
+    assert off == of_the_labels and list(off) == sorted(off)
     assert off, (
-        "No setting of a scan is refused any more: the rule by which octa/dataset.py "
-        "renders a scan without the settings that have no step is to be taken out."
+        "The labels refuse no setting of a scan any more: the rule by which "
+        "octa/dataset.py renders a scan without the settings that have no step is to "
+        "be taken out."
     )
     device = small_pattern("angiovue_3mm")
     tables = network(
@@ -2799,8 +2801,10 @@ def test_a_data_set_holds_no_scan_that_the_acquisition_or_the_labels_refuse() ->
     settings = [field.name for field in dataclasses.fields(Acquisition)]
     for scan in (draw(device, 0), with_a_blink):
         assert scan.motion > 0
-        with pytest.raises(NotImplementedError):
-            lb.labels(made, acquire(made, 3, scan), policies=False)
+        as_drawn = acquire(made, 3, scan)
+        assert as_drawn.record["acquisition"] == dataclasses.asdict(scan)
+        with pytest.raises(NotImplementedError, match="The labels have no step for"):
+            lb.labels(made, as_drawn, policies=False)
         rendered = dataclasses.replace(scan, **off)
         found = lb.labels(made, acquire(made, 3, rendered), policies=False)
         assert found["visible_superficial"].sum() > 300

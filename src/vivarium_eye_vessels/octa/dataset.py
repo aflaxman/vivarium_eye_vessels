@@ -97,12 +97,14 @@ share; anything else under the directory is something else's, and the closing st
 names it in a note. Files of a scan without a row are refused: a run that was stopped
 leaves them, and the command that began the data set writes them again.
 
-**While the instrument has no step for a setting.** The acquisition refuses a scan
-that asks for a step that it does not have, and the labels a shot that they cannot
-follow. Until both have every step, a run renders every scan with each such setting
-at the value at which its step does nothing, and says so: in ``run.json``, in the row
-of every scan (``settings_not_rendered``) and in the README. A data set that is made
-so is for building and testing the command. It is not a data set of the instrument.
+**While the labels have no step for a setting.** The acquisition takes every scan
+that the randomiser draws. The labels refuse a shot that they cannot follow: that of
+a scan with motion or with a blink, for as long as they do not follow a displaced
+B-scan. A data set holds no scan without its labels, so until the labels have every
+step, a run renders every scan with each such setting at the value at which its step
+does nothing, and says so: in ``run.json``, in the row of every scan
+(``settings_not_rendered``) and in the README. A data set that is made so is for
+building and testing the command. It is not a data set of the instrument.
 
 **What is refused.** What is wrong with the arguments is a ``ValueError`` that names
 the entry, raised before anything is read, grown or written; the command makes a usage
@@ -550,7 +552,7 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
                 _TEXT,
                 "",
                 "The settings of the scan that were drawn and not rendered, because "
-                "the instrument has no step for them yet: their names with commas "
+                "the labels have no step for them yet: their names with commas "
                 "between. Each stands in its column at the value at which its step "
                 "does nothing. Empty where every setting was rendered.",
             ),
@@ -1195,12 +1197,13 @@ class _Run:
 
 def _settings_without_a_step() -> dict[str, float | int]:
     """The settings of a scan that a data set cannot hold yet, each with the value at
-    which its step does nothing: those for which the acquisition has no step, and
-    those that the labels of a shot cannot follow. A run renders every scan with
-    these values in their place and says so. When neither the acquisition nor the
-    labels refuse a setting, this function and the rule go."""
-    off: dict[str, float | int] = dict(acquire.settings_without_a_step())
-    off.update({name: value for name, (value, _) in labels._WITHOUT_A_STEP.items()})
+    which its step does nothing: those that the labels of a shot cannot follow, by
+    the table in which the labels hold them. The acquisition takes every setting. A
+    run renders every scan with these values in their place and says so. When the
+    labels refuse no setting, this function and the rule go."""
+    off: dict[str, float | int] = {
+        name: value for name, (value, _) in labels._WITHOUT_A_STEP.items()
+    }
     return dict(sorted(off.items()))
 
 
@@ -3487,7 +3490,7 @@ def _depth_of(cut: Sequence[Any]) -> str:
 
 def _about(closed: _Closed) -> list[str]:
     """The head of a README: what the data set is, in one paragraph, and what it is not
-    while the instrument does not render every setting of a scan."""
+    while the labels do not follow every setting of a scan."""
     settings = closed.settings
     lines = [
         "# Simulated OCTA pictures with labels",
@@ -3507,9 +3510,11 @@ def _about(closed: _Closed) -> list[str]:
     if off:
         lines += [
             *_wrapped(
-                "**This is not a data set of the instrument.** The instrument has no "
+                "**This is not a data set of the instrument.** The labels have no "
                 f"step yet for {_counted(len(off), 'setting')} of a scan: "
-                f"{_joined(list(off))}. Every scan was drawn with "
+                f"{_joined(list(off))}. They would not follow what "
+                + ("it does" if len(off) == 1 else "these do")
+                + " to a picture, so every scan was drawn with "
                 + ("it" if len(off) == 1 else "them")
                 + " and rendered with "
                 + ("it" if len(off) == 1 else "each")

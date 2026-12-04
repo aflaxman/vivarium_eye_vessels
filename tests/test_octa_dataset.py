@@ -15,7 +15,7 @@ What is held:
 - the tree of a run, that a second run writes nothing, and that two commands with eyes
   of their own and a closing step give the files of one run, byte for byte but for the
   seconds of ``times/``;
-- that every scan is rendered with the settings that the instrument has no step for at
+- that every scan is rendered with the settings that the labels have no step for at
   the values at which their steps do nothing, and that rows, ``run.json`` and README
   say so;
 - the folders in the layout of the evaluation harness, with whole eyes on either side
@@ -440,11 +440,12 @@ def test_a_run_that_was_stopped_is_taken_up_again(
 def test_every_scan_is_rendered_without_the_settings_that_have_no_step(
     two_eyes: Path,
 ) -> None:
-    """While the acquisition or the labels refuse a setting of a scan, a data set holds
-    every scan with that setting at the value at which its step does nothing: the
-    scans were drawn with motion, and none has it. The rows name the settings, as
-    run.json does, and the README says what the data set is for. Every other setting
-    of a row is the one that the randomiser drew for the seed of the scan."""
+    """While the labels refuse a setting of a scan, a data set holds every scan with
+    that setting at the value at which its step does nothing: the scans were drawn
+    with motion, which the acquisition takes, and none has it. The rows name the
+    settings, as run.json does, and the README says what the data set is for. Every
+    other setting of a row is the one that the randomiser drew for the seed of the
+    scan."""
     scans = pd.read_parquet(two_eyes / "scans.parquet")
     settings = read_json(two_eyes / "run.json")["settings"]
     off = settings["settings_not_rendered"]
@@ -459,7 +460,8 @@ def test_every_scan_is_rendered_without_the_settings_that_have_no_step(
                 assert row[field.name] == getattr(drawn, field.name), field.name
     head = sentences((two_eyes / "README.md").read_text(encoding="utf-8").split("\n## ")[0])
     assert "**This is not a data set of the instrument.**" in head
-    assert "no step yet for 2 settings of a scan: `blinks` and `motion`" in head
+    assert "The labels have no step yet for 2 settings of a scan: `blinks` and" in head
+    assert "They would not follow what these do to a picture, so every scan was" in head
     assert "(`blinks` 0, `motion` 0.0)" in head and "`settings_not_rendered`" in head
     described = {column.name: column for column in dataset.TABLES["scans.parquet"][1]}
     assert (

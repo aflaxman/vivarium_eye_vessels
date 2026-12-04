@@ -16,9 +16,13 @@ panel rather than to a score:
   expert masks and on rendered eyes
 - :mod:`~vivarium_eye_vessels.vnv.capillary_anatomy`: measurements on a
   three-dimensional network of the exchange format, for the capillary beds, each with
-  the value that it has in real eyes or that any network must have (``TARGETS``; 18 of
-  the 53 name the source of their value); these numbers are diagnostics too, and the
-  package makes no such network yet
+  the value that it has in real eyes or that any network must have (``TARGETS``; 24 of
+  the 72 name the source of their value); these numbers are diagnostics too
+- :mod:`~vivarium_eye_vessels.vnv.capillary_report`: the ``vnv_capillary_report``
+  command, which grows several seeds, builds fields of them with their capillary
+  beds and writes every one of those measurements beside its value, row by row,
+  with the reach of the rules of the beds, the cost of a field and pictures of the
+  beds; there is no sum of the rows
 - :mod:`~vivarium_eye_vessels.vnv.report`: the ``vnv_report`` command, which grows
   several seeds and writes their scorecard and image statistics with a summary; the
   numbers are diagnostics

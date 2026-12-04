@@ -31,10 +31,12 @@ from vivarium_eye_vessels.retina import (
     ARTERY,
     VEIN,
     bed_params,
+    fields,
     hemo,
     interchange,
     layers,
     plexus,
+    tissue,
 )
 from vivarium_eye_vessels.retina.interchange import (
     CONNECTING,
@@ -1497,13 +1499,13 @@ def test_a_line_on_a_picture_is_as_wide_as_asked_and_closes_at_every_angle() -> 
 
     # one tube of radius 5 um and length 100 um: 100 x 10 and the two half circles
     one = (np.array([0.0]), np.array([0.0]), np.array([0.1]), np.array([0.0]))
-    tube = ca._capsules(*one, np.array([0.005]), (-0.05, -0.05, 0.15, 0.05), 0.00025)
+    tube = ca._capsules(*one, np.array([0.005]), (-0.05, 0.15, -0.05, 0.05), 0.00025)
     assert tube.shape == (400, 800)
     assert tube.sum() * 0.00025**2 * 1e6 == pytest.approx(100 * 10 + math.pi * 25, rel=0.01)
     for angle in np.linspace(0.05, 3.1, 23):
         c, s = math.cos(angle), math.sin(angle)
         ends = (np.array([-c]), np.array([-s]), np.array([c]), np.array([s]))
-        line = ca._capsules(*ends, np.array([0.0075]), (-0.5, -0.5, 0.5, 0.5), 0.01)
+        line = ca._capsules(*ends, np.array([0.0075]), (-0.5, 0.5, -0.5, 0.5), 0.01)
         assert ndimage.label(~line)[1] == 2, angle
 
     # the lumen of a wide vessel reaches into a picture beside which its axis runs
@@ -1511,7 +1513,7 @@ def test_a_line_on_a_picture_is_as_wide_as_asked_and_closes_at_every_angle() -> 
     sketch.vessel([(-0.1, 0.0, 0.06), (0.1, 0.0, 0.06)])
     sketch.drawn([(-0.3, 0.22, 0.03), (0.3, 0.22, 0.03)], VEIN, 0.030)
     net = sketch.network()
-    every, box = np.ones(net.piece_count, dtype=bool), (-0.2, -0.2, 0.2, 0.2)
+    every, box = np.ones(net.piece_count, dtype=bool), (-0.2, 0.2, -0.2, 0.2)
     lumens = ca._picture(net, every, box, 0.001, lumens=True)
     assert lumens.shape == (400, 400)
     assert lumens[-10:].all() and not lumens[-11].any()
@@ -1878,6 +1880,31 @@ def test_a_bed_hangs_together_as_far_as_its_capillaries_join() -> None:
     assert ca.largest_part(net, INTERMEDIATE) == {"parts": 1.0, "largest": 1.0}
     nothing = ca.largest_part(net, DEEP)
     assert nothing["parts"] == 0 and math.isnan(nothing["largest"])
+
+
+def test_a_bed_that_joins_in_the_margin_is_two_parts_in_the_field_alone() -> None:
+    """Two rows of capillaries cross a field of 0.8 mm, 0.2 mm apart, and join in the
+    margin through a capillary on one side and through a venule of the bed on the
+    other: one part by its capillaries, two by what the field alone holds. An
+    arteriole of the bed joins a third row to the first inside the field, which the
+    capillaries alone do not: every vessel of the label counts in the field alone."""
+    sketch = Sketch(side=0.8, margin=0.1)
+    depth = BED_DEPTH[SUPERFICIAL]
+    rows = {y: [(-0.46, y, depth), (0.46, y, depth)] for y in (0.1, -0.1, -0.3)}
+    for row in rows.values():
+        # four pieces of 0.23 mm, each with its middle in the field
+        sketch.vessel(row, pieces=4)
+    sketch.vessel([rows[0.1][0], rows[-0.1][0]], pieces=2)
+    sketch.vessel([rows[0.1][1], rows[-0.1][1]], role=VENULE, pieces=2)
+    sketch.vessel([(0.0, -0.1, depth), (0.0, -0.3, depth)], role=ARTERIOLE, pieces=2)
+    net = sketch.network(valid=False)
+    by_capillaries = ca.largest_part(net)
+    assert by_capillaries == {"parts": 2.0, "largest": pytest.approx(2 / 3)}
+    in_the_field = ca.largest_part(net, in_the_field_alone=True)
+    assert in_the_field["parts"] == 2
+    assert in_the_field["largest"] == pytest.approx((0.92 + 0.2 + 0.92) / (3 * 0.92 + 0.2))
+    with pytest.raises(ValueError, match="The bed labels of a network are"):
+        ca.largest_part(net, 7, in_the_field_alone=True)
 
 
 def test_a_bed_covers_the_field_as_far_as_it_was_built(
@@ -5383,6 +5410,57 @@ def test_what_blood_cannot_run_through_is_found_without_a_flow() -> None:
     assert (lonely["vessels"], lonely["on_no_way"]) == (1, 0)
 
 
+def test_a_cut_that_falls_on_a_junction_makes_no_dead_vessel_of_what_goes_on() -> None:
+    """A network holds the pieces whose middle lies in its field and margin. Where the
+    edge cuts at a junction, the junction keeps two of its three vessels and looks like
+    any node of a vessel, and what hung on the eye through the third seems to lead
+    nowhere. It is not counted so: a node near the edge may have lost a piece, and what
+    reaches it may go on. What is dead whatever lies beyond the edge is still found."""
+    d, bed = ON_TOP, BED_DEPTH[SUPERFICIAL]
+    eye = Sketch(side=2.0, margin=0.1)
+    along = (-0.9, -0.6, -0.3, 0.0, 0.3, 0.6, 0.9)
+    eye.drawn([(x, 0.5, d) for x in along], ARTERY, 0.02)
+    eye.drawn([(x, -0.5, d) for x in along], VEIN, 0.02)
+    # a junction between an arteriole and a venule, from which two capillaries run to a
+    # second junction; a venule leaves that one for the vein farther out
+    eye.vessel([(0.3, 0.5, d), (0.3, 0.0, bed)], role=ARTERIOLE)
+    eye.vessel([(0.3, 0.0, bed), (0.3, -0.5, d)], role=VENULE)
+    for bow in (0.05, -0.05):
+        eye.vessel([(x, y, bed) for x, y in ((0.3, 0.0), (0.45, bow), (0.59, 0.0))])
+    eye.vessel([(0.59, 0.0, bed), (0.75, -0.2, bed), (0.9, -0.5, d)], role=VENULE)
+    # two venules from the vein that meet at a node on which an arteriole arrives from
+    # the artery farther out
+    eye.vessel([(-0.3, -0.5, d), (-0.59, -0.3, bed)], role=VENULE)
+    eye.vessel([(-0.59, -0.3, bed), (0.0, -0.5, d)], role=VENULE)
+    eye.vessel([(-0.9, 0.5, d), (-0.75, 0.2, bed), (-0.59, -0.3, bed)], role=ARTERIOLE)
+    # and on the first junction a branch of 141 um that ends blind
+    eye.vessel([(0.3, 0.0, bed), (0.2, 0.1, bed)])
+
+    nothing_else = {"islands": 0.0, "arteries_only": 0.0, "veins_only": 0.0, "neither": 0.0}
+    the_branch = {
+        "blind_ends": 1.0,
+        "on_no_way": 1.0,
+        "on_no_way_mm": pytest.approx(0.02**0.5),
+    }
+    assert ca.without_a_way(eye.network()) == {**the_branch, **nothing_else, "vessels": 9.0}
+
+    # a field of 1 mm with its margin of 0.1 mm ends at 0.6 mm: the second junction and
+    # the node of the two venules lie 10 um inside that edge, and the vessel that leaves
+    # each of them outward has the middle of its first piece beyond it
+    for part in (eye.cut_out((0.0, 0.0), 1.0, 0.1), eye.cut_out((0.0, 0.0), 1.2, 0.0)):
+        net = part.network()
+        for x, y in ((0.59, 0.0), (-0.59, -0.3)):
+            (node,) = np.flatnonzero(np.isclose(net.x, x) & np.isclose(net.y, y))
+            assert net.degree()[node] == 2
+        # the two capillaries are no loop on one node, the two venules no part on veins
+        # alone: each of the four ends at a node from which the eye may go on
+        assert ca.without_a_way(net) == {**the_branch, **nothing_else, "vessels": 7.0}
+    # 30 um inside the edge a node has lost nothing: there the same vessels are dead
+    far = eye.cut_out((0.0, 0.0), 1.04, 0.1).network()
+    assert ca.without_a_way(far)["on_no_way"] == 3.0
+    assert ca.without_a_way(far)["veins_only"] == 1.0
+
+
 def test_a_capillary_inside_the_lumen_of_a_drawn_vessel_is_found() -> None:
     sketch = Sketch(side=1.0, margin=0.1)
     axis, radius = 0.050, 0.030
@@ -5507,13 +5585,24 @@ def test_what_the_removal_of_dead_branches_took_out_is_read_from_the_report_of_t
         dict(removed, left_saved={"pieces": None}),
     ):
         assert ca.left_standing(reporting(record)) is None
-    # what a maker reports is read and not held against the graph, which says of this
-    # honeycomb without a drawn vessel that it is an island, every vessel of it on no way
-    on_the_graph = ca.without_a_way(reporting(dict(removed, left_saved=one_vessel)))
+    # what a maker reports is read and not held against the graph, which says of a
+    # honeycomb without a drawn vessel, well inside what the network holds, that it is
+    # an island, every vessel of it on no way
+    alone = Sketch(side=0.8, margin=0.1)
+    honeycomb(alone, EDGE, 0.3, SUPERFICIAL)
+    reported = dict(alone.meta(), removed=dict(removed, left_saved=one_vessel))
+    island = dataclasses.replace(alone.network(), meta=reported)
+    on_the_graph = ca.without_a_way(island)
+    assert on_the_graph["vessels"] > 100 and ca.left_standing(island) == 21
     assert (on_the_graph["islands"], on_the_graph["on_no_way"]) == (
         1,
         on_the_graph["vessels"],
     )
+    # the honeycomb of the fixture reaches the edge of what its network holds, where
+    # every vessel may go on to an artery or a vein: nothing of it is on no way for sure
+    at_the_edge = ca.without_a_way(reporting(dict(removed, left_saved=one_vessel)))
+    assert (at_the_edge["islands"], at_the_edge["on_no_way"]) == (0, 0)
+    assert at_the_edge["vessels"] > 100 and at_the_edge["neither"] == 0
 
 
 # ----------------------------------------------------------------------------
@@ -5874,11 +5963,12 @@ def test_a_place_that_a_network_does_not_hold_is_refused_by_name(
 ) -> None:
     net, edges = comb
     assert net.margin == 0.1
-    assert net.held() == pytest.approx((-0.5, -0.5, 0.5, 0.5))
-    assert net.held(with_margin=False) == pytest.approx((-0.4, -0.4, 0.4, 0.4))
-    assert net.holds((-0.5, -0.5, 0.5, 0.5)) and not net.holds((-0.5, -0.5, 0.5, 0.501))
-    assert net.holds((-0.4, -0.4, 0.4, 0.4), with_margin=False)
-    assert not net.holds((-0.41, -0.4, 0.4, 0.4), with_margin=False)
+    # a box is x0, x1, y0, y1, as everywhere in the package
+    assert net.held() == pytest.approx((-0.5, 0.5, -0.5, 0.5))
+    assert net.held(with_margin=False) == pytest.approx((-0.4, 0.4, -0.4, 0.4))
+    assert net.holds((-0.5, 0.5, -0.5, 0.5)) and not net.holds((-0.5, 0.5, -0.5, 0.501))
+    assert net.holds((-0.4, 0.4, -0.4, 0.4), with_margin=False)
+    assert not net.holds((-0.41, 0.4, -0.4, 0.4), with_margin=False)
 
     # the windows of the sources lie 2 mm nasal and 1 mm temporal of the fovea, where
     # this field of 0.8 mm at the fovea has nothing: that is no bed of length 0
@@ -6103,7 +6193,7 @@ def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> 
     circle(sketch, 0.36, bed=SUPERFICIAL)
     circle(sketch, 0.55, bed=INTERMEDIATE)
     net = sketch.network()
-    assert net.held() == pytest.approx((-0.6, -0.6, 0.6, 0.6))
+    assert net.held() == pytest.approx((-0.6, 0.6, -0.6, 0.6))
     inner, around = 0.3 - LINE, 2 * math.pi
 
     def band(lo: float, hi: float) -> float:
@@ -6150,7 +6240,7 @@ def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> 
     for sketch in (exactly, less):
         circle(sketch, 0.75, bed=SUPERFICIAL)
     net = exactly.network()
-    assert net.held() == pytest.approx((-1.0, -1.0, 1.0, 1.0))
+    assert net.held() == pytest.approx((-1.0, 1.0, -1.0, 1.0))
     measured = ca.lengths_about_the_zone(net)
     assert list(measured.index) == ["0-45", "0-200", "400-1000"]
     # the plateau on the picture: the ring between the circles of 0.7 and of 1.3 mm, less
@@ -6175,7 +6265,7 @@ def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> 
     # and below it: a band of 100 um reaches 0.3 mm to either side and 0.5 mm up and down
     oval = about_the_fovea(axes=(0.4, 0.2), turned=90.0, side=1.2, centre=(0.35, 0.0))
     net = oval.network()
-    assert net.held() == pytest.approx((-0.35, -0.7, 1.05, 0.7))
+    assert net.held() == pytest.approx((-0.35, 1.05, -0.7, 0.7))
     beside = ca.lengths_about_the_zone(net, bands_um=((0, 100),))
     # the area within a distance of a convex outline: its perimeter times the distance,
     # and a circle of that radius
@@ -6191,7 +6281,7 @@ def test_a_band_about_the_zone_is_measured_where_a_network_holds_all_of_it() -> 
     depth = BED_DEPTH[SUPERFICIAL]
     sketch.vessel([(0.0, 0.0, depth), (0.05, 0.0, depth)])
     net = sketch.network()
-    assert net.held() == pytest.approx((-0.5, -0.8, 0.7, 0.4))
+    assert net.held() == pytest.approx((-0.5, 0.7, -0.8, 0.4))
 
     def two_pixels(x: float, y: float) -> np.ndarray:
         """A band of two pixels: the one at the fovea and the one at a place."""
@@ -6232,12 +6322,71 @@ def test_collecting_venules_per_area_are_those_of_a_ring_that_the_field_holds() 
     # beyond the cut: what such a network shows in the ring is half of what the eye has
     # there, and it gives no number for it
     part = eye.cut_out((0.0, 0.0), 1.0, 0.1).network()
-    assert part.piece_count == 3 and part.holds((-0.6, -0.6, 0.6, 0.6))
+    assert part.piece_count == 3 and part.holds((-0.6, 0.6, -0.6, 0.6))
     found = ca.collecting_venules(part, ring=ring)
     assert found["feet"] == 1 and math.isnan(found["per_mm2"])
     # a ring that ends where the field ends is counted
     within = ca.collecting_venules(part, ring=(0.2, 0.5))
     assert within["per_mm2"] == pytest.approx(1 / (math.pi * (0.5**2 - 0.2**2)))
+
+
+def test_a_box_is_read_alike_by_the_tissue_the_fields_and_the_measurements() -> None:
+    """A box is x0, x1, y0, y1 in every module. Four numbers about the origin are a
+    box in either order, and no check can tell which was meant: so one that is not
+    square about the origin is given here to the tissue, to the fields and to the
+    measurements, which read it alike."""
+    # a field of 1 mm at (0.9, -0.7) holds, with its margin of 0.1 mm, x from 0.3 to 1.5
+    # and y from -1.3 to -0.1
+    sketch = Sketch(centre=(0.9, -0.7), side=1.0, margin=0.1)
+    sketch.vessel([(0.4, -0.8, BED_DEPTH[SUPERFICIAL]), (0.5, -0.8, BED_DEPTH[SUPERFICIAL])])
+    net = sketch.network()
+    held = net.held()
+    assert held == pytest.approx((0.3, 1.5, -1.3, -0.1))
+    assert net.held(with_margin=False) == pytest.approx((0.4, 1.4, -1.2, -0.2))
+
+    # the tissue lays the points of a lattice into what the network holds, and the
+    # fields find every one of them in it
+    key, stream = tissue.seed_key(11), tissue.STREAMS["place"]
+    points, _, _ = tissue.lattice(key, stream, 0.05, held, 0.3)
+    assert len(points) > 500
+    assert 0.3 <= points[:, 0].min() and points[:, 0].max() <= 1.5
+    assert -1.3 <= points[:, 1].min() and points[:, 1].max() <= -0.1
+    assert fields.in_box(held, points[:, 0], points[:, 1]).all()
+    # of the points of a wider box, the fields and the network choose the same: those
+    # that the tissue laid into what the network holds
+    wide, _, _ = tissue.lattice(key, stream, 0.05, (0.0, 2.0, -2.0, 0.0), 0.3)
+    inside = fields.in_box(held, wide[:, 0], wide[:, 1])
+    assert 500 < inside.sum() < len(wide) / 2
+    assert np.array_equal(inside, net.in_field(wide[:, 0], wide[:, 1], inset=-net.margin))
+    assert np.array_equal(wide[inside], points)
+
+    # a box in it that is 1.2 mm wide and 0.4 mm high. The same four numbers as x0, y0,
+    # x1, y1 are no box, and all three readers say so
+    box = (0.3, 1.5, -0.9, -0.5)
+    assert net.holds(box) and not net.holds(box, with_margin=False)
+    assert net.holds((0.4, 1.4, -0.9, -0.5), with_margin=False)
+    assert fields.in_box(box, 1.4, -0.7) and not fields.in_box(box, 0.7, -1.2)
+    in_the_other_order = (0.3, -0.9, 1.5, -0.5)
+    for reads in (
+        lambda: net.holds(in_the_other_order),
+        lambda: fields.in_box(in_the_other_order, 1.4, -0.7),
+        lambda: tissue.lattice(key, stream, 0.05, in_the_other_order, 0.3),
+    ):
+        with pytest.raises(ValueError, match="x0, x1, y0, y1"):
+            reads()
+    for no_box in ((0.3, 1.5, -0.9), (0.3, 1.5, -0.9, math.nan), "a box", None):
+        with pytest.raises(ValueError, match="x0, x1, y0, y1"):
+            net.holds(no_box)
+    # on the picture of the box a row is 1 um of y and a column 1 um of x, and the
+    # vessel lies where it was drawn: 100 um above the lower side, from 100 to 200 um
+    picture = ca._picture(net, np.ones(net.piece_count, dtype=bool), box, 0.001)
+    assert picture.shape == (400, 1200)
+    rows, columns = np.nonzero(picture)
+    assert (rows.min(), rows.max()) == (99, 100)
+    assert (columns.min(), columns.max()) == (99, 200)
+    # a place that the network does not hold is named with what it does hold
+    with pytest.raises(ValueError, match="x from 0.3 to 1.5 and y from -1.3 to -0.1 mm"):
+        ca.bed_lengths(net, centre=(0.9, 0.7), side=0.5)
 
 
 def test_a_bed_label_and_a_choice_of_pieces_are_those_of_the_network(

@@ -12,19 +12,41 @@ and looks up, and what the prototype's files do not state it does not make up.
 What it looks up is the place of every drawn piece in the node table of the eye: the
 row on whose segment it lies (``tree_segment``) and, for a node that stands where a
 row is, that row (``tree_node``), by place, radius and vessel type.
+
+:func:`as_networks` writes the reference networks as the four files of the format, for
+whatever reads networks from a directory, the report of the capillary beds among them:
+
+    python -m reference.convert DIRECTORY [SEED ...]
+
+run from ``tests``. Each network is given the layer grid that the layer model of the
+package makes with the prototype's traits, its blood, where the package solves one, and
+strands as the format defines them: the prototype's ``link``, which :func:`as_format`
+carries, names a strand of growth, several of which can make one vessel between two
+junctions.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import math
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy import sparse
+from scipy.sparse import csgraph
 from scipy.spatial import cKDTree
 
-from vivarium_eye_vessels.retina import interchange, whatever_numpy_reports
+from vivarium_eye_vessels.retina import (
+    capillaries,
+    interchange,
+    network,
+    plexus,
+    whatever_numpy_reports,
+)
 
 # The roles of the prototype, in the order of their numbers in its files, and the role
 # of the format that each of them is.
@@ -461,3 +483,131 @@ def _removed(wiring: dict[str, Any]) -> dict[str, Any]:
         "left": None if wiring["tips_left_bare"] else [],
     }
     return removed
+
+
+def _layer_grid(layers: Any, field: dict[str, Any]) -> dict[str, np.ndarray]:
+    """The surfaces of a layer model over a field and its margin, as a field of the
+    package writes them: on whole multiples of the step of the format, the inner
+    surface at 0."""
+    step, half = interchange.GRID_STEP, field["side"] / 2 + field["margin"]
+    axes = [
+        step * np.arange(math.floor((at - half) / step), math.ceil((at + half) / step) + 1)
+        for at in field["centre"]
+    ]
+    grid_x, grid_y = np.meshgrid(*axes)
+    boundaries = layers.boundaries(grid_x, grid_y)
+    grid = {"x": axes[0], "y": axes[1]}
+    grid[interchange.SURFACES[0]] = np.zeros(grid_x.shape, np.float32)
+    for name in interchange.SURFACES[1:]:
+        grid[name] = boundaries[name].astype(np.float32)
+    return grid
+
+
+def finished_strands(nodes: pd.DataFrame, segments: pd.DataFrame) -> np.ndarray:
+    """The strand of every piece of a network as the format defines it: the vessel
+    between two junctions of the finished network, a junction being a node of a drawn
+    vessel or a node at which other than two pieces that are not drawn meet. Strands
+    are numbered from 0; a drawn piece has -1."""
+    a, b = segments["a"].to_numpy(), segments["b"].to_numpy()
+    drawn = np.isin(segments["role"].to_numpy(), interchange.TREE_ROLES)
+    made = np.flatnonzero(~drawn)
+    on_drawn = np.zeros(len(nodes), dtype=bool)
+    on_drawn[a[drawn]] = on_drawn[b[drawn]] = True
+    ends, piece = np.concatenate([a[made], b[made]]), np.concatenate([made, made])
+    goes_on = (np.bincount(ends, minlength=len(nodes)) == 2) & ~on_drawn
+    order = np.argsort(ends, kind="stable")
+    # the two pieces at a node where a vessel goes on stand side by side in this order
+    pairs = piece[order][goes_on[ends[order]]].reshape(-1, 2)
+    joined = sparse.coo_matrix(
+        (np.ones(len(pairs), np.int8), (pairs[:, 0], pairs[:, 1])),
+        shape=(len(segments), len(segments)),
+    )
+    part = csgraph.connected_components(joined, directed=False)[1]
+    strand = np.full(len(segments), -1, dtype=np.int64)
+    strand[made] = np.unique(part[made], return_inverse=True)[1]
+    return strand
+
+
+@whatever_numpy_reports
+def as_networks(
+    directory: str | Path,
+    seeds: Sequence[int] | None = None,
+    say: Callable[[str], None] = print,
+) -> list[Path]:
+    """Write networks of the reference as networks of the exchange format into a
+    directory and return the beginnings of the names of their files: of every seed
+    (by default the eight eyes of the reference) the field of 3 mm, and of the eye
+    that has one the field of 6 mm.
+
+    The eye of a seed is the cached one where the reference caches it, and else the
+    eye that the package grows of that seed. The layer grid of a network is that of
+    the layer model of the package with the prototype's traits. Where the package
+    solves the blood of a field, each network is solved as a field of the package is,
+    with the pinned parameters and the blood flow that the prototype gave its eye;
+    otherwise its flow stays as the prototype saved it, which is none. The strands
+    are those of the finished network (:func:`finished_strands`), so that what is
+    measured per vessel between two junctions is measured on such vessels. A file of
+    the reference that is absent raises ``reference.sources.Missing``.
+    """
+    from reference import sources  # which imports this module
+
+    out = Path(directory)
+    solve = getattr(capillaries, "_solved", None)
+    params = capillaries.parameters(sources.pinned_parameters())
+    written = []
+    for seed in sources.EYES if seeds is None else seeds:
+        if seed in sources.REFERENCE_EYES:
+            state, table = sources.cached_eye(seed)
+        else:
+            say(f"eye {seed}: growing")
+            state = plexus.run(seed)
+            table = network.vessel_network(state, seed)
+        layers = sources.reference_layers(seed, state)
+        fields = (
+            (sources.FIELD, sources.WIDE_FIELD)
+            if seed == sources.WIDE_EYE
+            else (sources.FIELD,)
+        )
+        for field in fields:
+            say(f"eye {seed}: {field}")
+            nodes, segments, meta = as_format(
+                sources.network_prefix(seed, field), state, table
+            )
+            if solve is not None:
+                (cx, cy), half = meta["field"]["centre"], meta["field"]["side"] / 2
+                half += meta["field"]["margin"]
+                blood = solve(
+                    state["pts"],
+                    plexus.site_demand(state),
+                    table,
+                    layers.traits["blood_flow"] / 60.0,
+                    params,
+                    nodes,
+                    segments,
+                    (cx - half, cx + half, cy - half, cy + half),
+                )
+                speed = np.abs(blood.flow) / (np.pi * segments["radius"].to_numpy() ** 2)
+                nodes = nodes.assign(pressure=blood.pressure)
+                segments = segments.assign(flow=blood.flow, speed=speed)
+                meta = {**meta, "flow": blood.record}
+            segments = segments.assign(strand=finished_strands(nodes, segments))
+            prefix = out / f"eye{seed}_{field}"
+            interchange.save(
+                prefix, nodes, segments, meta, _layer_grid(layers, meta["field"])
+            )
+            written.append(prefix)
+    return written
+
+
+def main(arguments: Sequence[str] | None = None) -> None:
+    """Write the networks of the reference as networks of the exchange format."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("directory", type=Path, help="where the networks are written")
+    parser.add_argument("seeds", type=int, nargs="*", help="the eyes; default: all eight")
+    given = parser.parse_args(arguments)
+    written = as_networks(given.directory, given.seeds or None)
+    print(f"{len(written)} networks in {given.directory}")
+
+
+if __name__ == "__main__":
+    main()
